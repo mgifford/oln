@@ -16,7 +16,7 @@ is applied: it no longer describes the version it was prepared against.
 import copy, hashlib, json, os
 from pathlib import Path
 
-from .model import today
+from .model import record_file, today
 from .validate import validate_record
 
 UPDATES_DIR = 'knowledge/updates'
@@ -93,8 +93,8 @@ def stage(root, record_id, add_sources=(), set_fields=None, set_sources=(), orig
     Staging is idempotent: staging the same change twice merges rather than duplicating, and
     the original base hash is kept so the update stays pinned to the version it described.
     """
-    record_path = Path(root) / 'knowledge' / f'{record_id}.json'
-    if not record_path.exists():
+    record_path = record_file(root, record_id)
+    if record_path is None:
         raise ValueError(f'no record {record_id!r} to update')
     record = json.loads(record_path.read_text(encoding='utf-8'))
     if record.get('review_status') != 'approved':
@@ -152,6 +152,8 @@ def describe(update, record=None):
         old = (record or {}).get(key)
         if value is None:
             parts.append(f'remove {key}')
+        elif isinstance(value, list):
+            parts.append(f'set {key} ({len(value)} item(s))')
         elif old is None:
             parts.append(f'set {key}')
         else:
@@ -166,8 +168,8 @@ def apply_update(root, record_id, reviewer='', note=''):
         return None, [f'no staged update for {record_id!r}']
     if update.get('status') != 'pending':
         return None, [f'the update for {record_id!r} is {update.get("status")}']
-    path = Path(root) / 'knowledge' / f'{record_id}.json'
-    if not path.exists():
+    path = record_file(root, record_id)
+    if path is None:
         return None, [f'the record {record_id!r} no longer exists']
     record = json.loads(path.read_text(encoding='utf-8'))
     if content_hash(record) != update.get('base'):

@@ -52,7 +52,7 @@ def records(root, preview=False):
             and m['path'].startswith('media/') and '..' not in m['path']
         ]
         item['evidence'] = [
-            {k: e[k] for k in ('url', 'type', 'summary', 'limitations') if k in e}
+            {k: e[k] for k in ('url', 'type', 'stance', 'summary', 'limitations') if k in e}
             for e in r.get('evidence', [])
             if isinstance(e, dict) and safe_url(e.get('url'))
             and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
@@ -95,7 +95,9 @@ def _page(cfg, title, body, current, preview, prefix=''):
 
 def _render_record(r, prefix='', registry=None, events=None, level=3):
     head, sub = f'h{level}', f'h{level + 1}'
-    meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}']
+    verification = r.get('verification', 'unverified')
+    meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}',
+            f'Verification: {esc(verification.replace("-", " "))}']
     if r.get('relationship'):
         meta.append(f'Relationship: {esc(r["relationship"])}')
     if r.get('captured_at'):
@@ -142,12 +144,24 @@ def _render_record(r, prefix='', registry=None, events=None, level=3):
         for s in r['sources'])
     if not links:
         links = '<li>No public source recorded.</li>'
-    evidence = ''.join(
-        '<li><a href="{url}">{label}</a>{summary}</li>'.format(
-            url=esc(e['url']), label=esc(e.get('type', 'Evidence')),
-            summary=': ' + esc(e.get('summary', '')) if e.get('summary') else '')
+    def label(value):
+        return str(value or '').replace('-', ' ').capitalize()
+
+    evidence_items = ''.join(
+        '<li><strong>{stance}</strong> — <a href="{url}">{kind}</a>: {summary}{limitation}</li>'
+        .format(stance=esc(label(e.get('stance', 'informs'))),
+                url=esc(e['url']), kind=esc(label(e.get('type', 'evidence'))),
+                summary=esc(e.get('summary', '')),
+                limitation=(f' <em>Limitation:</em> {esc(e["limitations"])}'
+                            if e.get('limitations') else ''))
         for e in r['evidence'])
-    evidence_html = f'<ul>{evidence}</ul>' if evidence else '<p>No public evidence recorded.</p>'
+    if evidence_items:
+        note = (f'<p>{esc(r["verification_note"])}</p>'
+                if r.get('verification_note') else '')
+        evidence_html = f'{note}<ul>{evidence_items}</ul>'
+    else:
+        evidence_html = ('<p>No evidence recorded. Approval means a person published this '
+                         'text; it does not mean the claim was tested or verified.</p>')
     steps = (f'<{sub}>Next steps</{sub}><p>{esc(r["next_steps"])}</p>'
              if r.get('next_steps') else '')
     return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
@@ -155,7 +169,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3):
             f'<p class="meta">{". ".join(meta)}.</p>'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
-            f'<{sub}>Evidence</{sub}>{evidence_html}{steps}</article>')
+            f'<{sub}>What supports this</{sub}>{evidence_html}{steps}</article>')
 
 
 def _sorted_rows(rows):

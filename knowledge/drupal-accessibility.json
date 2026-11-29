@@ -16,7 +16,26 @@
       "position": "States the WCAG 2.2 AA and ATAG 2.0 targets and the limits of what core provides."
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.drupal.org/about/features/accessibility",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "States that Drupal core targets WCAG 2.2 AA for public and administrative interfaces and uses ATAG 2.0 for authoring.",
+      "limitations": "The project's own statement, not an independent audit.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://www.drupal.org/about/features/accessibility",
+      "type": "primary-documentation",
+      "stance": "challenges",
+      "summary": "Says a finished Drupal site is not automatically accessible: configuration, content, modules, themes and custom code decide the result.",
+      "limitations": "Challenges the inference that a core target is a site outcome.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
   "next_steps": "Record which contributed modules and themes change the conformance position for a specific site.",
   "updated_at": "2026-11-29",
   "review_history": [
@@ -25,6 +44,15 @@
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Batch review 2026-11-29: source URL resolves and the summary matches the live source. Licence remains unknown where not recorded."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Evidence added: Drupal's own documentation supports the WCAG 2.2 AA and ATAG 2.0 targets, and also challenges the inference that a core target makes a site accessible. Verification set to partially verified because the source is the project itself.",
+      "change": "update"
     }
-  ]
+  ],
+  "verification": "partially-verified",
+  "verification_note": "The WCAG 2.2 AA and ATAG 2.0 targets are stated by the Drupal project itself. No independent audit of a specific site was made, and the record repeats the project's own warning that a finished site is not automatically accessible."
 }

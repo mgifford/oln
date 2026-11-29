@@ -105,6 +105,23 @@ class TestStaging(unittest.TestCase):
             self.assertEqual(after['title'], 'Platform list, edited by hand')
             self.assertEqual(after['summary'], 'A hand-written summary.')
 
+    def test_record_id_need_not_match_its_filename(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            (root / 'knowledge/oddly-named-file.json').write_text(json.dumps(record(
+                id='different-id', title='Platform list', review_status='approved',
+                summary='Approved summary.',
+                sources=[{'url': 'https://alpha.example/'}])), encoding='utf-8')
+            doc = pathlib.Path(d) / 'doc.md'
+            doc.write_text(DOC, encoding='utf-8')
+            apply(root, plan(root, doc))
+            update = load_update(root, 'different-id')
+            self.assertEqual(update['status'], 'pending')
+            self.assertEqual(main(['--root', str(root), 'approve', 'different-id',
+                                   '--update', '--yes']), 0)
+            saved = json.loads((root / 'knowledge/oddly-named-file.json').read_text())
+            self.assertEqual(len(saved['sources']), 2)
+
     def test_rejected_records_are_skipped(self):
         with tempfile.TemporaryDirectory() as d:
             root, doc = node_with_doc(d, {'review_status': 'rejected'})

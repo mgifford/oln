@@ -24,7 +24,8 @@ Draft format is deliberately plain text, so it is fast to type at a conference:
 import hashlib, json, re
 from pathlib import Path
 
-from .model import ID_RE, banned_host, contact_hits, safe_url, slug, today, write_record
+from .model import (ID_RE, banned_host, contact_hits, record_file, safe_url, slug,
+                    today, write_record)
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
@@ -191,9 +192,9 @@ def promote(root, draft_id, cfg=None):
     record_id = meta.get('public_id') or meta.get('id') or slug(draft['title'])
     if not ID_RE.fullmatch(record_id):
         errors.append(f'{record_id!r} is not a valid record id')
-    existing_path = Path(root) / 'knowledge' / f'{record_id}.json'
+    existing_path = record_file(root, record_id)
     existing = None
-    if existing_path.exists():
+    if existing_path is not None:
         existing = json.loads(existing_path.read_text(encoding='utf-8'))
         if existing.get('review_status') != 'approved':
             errors.append(f'a record with id {record_id!r} already exists and is '

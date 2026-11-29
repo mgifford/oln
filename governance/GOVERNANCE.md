@@ -34,6 +34,13 @@ public content. It belongs in the review queue or the `summary_status` field, ne
 
 ## Evidence
 
+- Publication approval is not verification. `review_status` records that a person allowed the
+  text to be published; `verification` records how far the claim was checked. Never describe a
+  record as verified because it was approved.
+- A record above `unverified` needs evidence and a note stating what was and was not checked.
+  Name the limitation even when it weakens the record.
+- Evidence types are a closed list. Do not invent a type to avoid deciding what kind of
+  evidence you have.
 - Keep each source's position separate. Do not merge positions into a single conclusion.
 - Never fabricate evidence, dates, authors, licences or verification status. Absent
   metadata is recorded as absent.

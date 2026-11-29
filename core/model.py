@@ -18,13 +18,22 @@ TYPES = ('resource', 'project', 'practice', 'skill', 'question',
          'experiment', 'lesson', 'disagreement', 'evidence')
 VISIBILITIES = ('public', 'project', 'team', 'organization', 'partners', 'private')
 REVIEW_STATUSES = ('pending', 'approved', 'rejected')
+
+# Publication and verification are different questions. Approval means a person allowed this
+# text to be published; verification says how far the claim itself has been checked.
+VERIFICATIONS = ('unverified', 'partially-verified', 'verified')
+EVIDENCE_TYPES = ('standard', 'research', 'primary-documentation', 'professional-assessment',
+                  'lived-experience', 'practice-guidance', 'manual-at-test',
+                  'automated-test', 'experiment')
+EVIDENCE_STANCES = ('supports', 'challenges', 'informs')
 PERMISSIONS = ('allow', 'deny', 'unknown')
 
 # Fields copied into public exports. Deliberately an allowlist: anything not
 # listed here never reaches a published file.
 PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'relationship', 'next_steps', 'review_status', 'language',
-                 'licence', 'captured_at', 'updated_at', 'related', 'event')
+                 'licence', 'captured_at', 'updated_at', 'related', 'event',
+                 'verification', 'verification_note')
 
 # All fields the validator understands. Unknown keys are warnings, not errors.
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {
@@ -119,6 +128,26 @@ def record_paths(root, pattern='*.json'):
     updates = (base / 'updates').resolve()
     return [path for path in sorted(base.rglob(pattern))
             if updates not in path.resolve().parents]
+
+
+def record_file(root, record_id):
+    """Path of the record with this id, or None.
+
+    The id and the filename are not guaranteed to match: a record may have been created by
+    hand or renamed. Everything that writes to a record must use this, not a guessed path.
+    """
+    base = _pathlib.Path(root) / 'knowledge'
+    candidate = base / f'{record_id}.json'
+    if candidate.exists():
+        return candidate
+    for path in sorted(base.glob('*.json')):
+        try:
+            record = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if isinstance(record, dict) and record.get('id') == record_id:
+            return path
+    return None
 
 
 def iter_records(root):

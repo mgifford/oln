@@ -282,6 +282,27 @@ A URL that cannot be reached from any check environment is recorded in
 `config/link-check-exceptions.json` with a reason, so an environment-specific block does not
 produce a weekly false alarm. The entry names when it was added and what to recheck.
 
+## Verification
+
+Approval and verification are different questions. `review_status` records that a person
+allowed the text to be published; `verification` records how far the claim itself was checked
+(`unverified`, `partially-verified`, `verified`). Anything above `unverified` requires at least
+one evidence item and a note saying what was and was not checked.
+
+```json
+"verification": "partially-verified",
+"verification_note": "The specification was read; no deployment was tested.",
+"evidence": [{"url": "...", "type": "standard", "stance": "supports",
+              "summary": "Defines the behaviour.", "limitations": "Not a deployment test.",
+              "visibility": "public", "review_status": "approved"}]
+```
+
+Evidence types are closed: `standard`, `research`, `primary-documentation`,
+`professional-assessment`, `lived-experience`, `practice-guidance`, `manual-at-test`,
+`automated-test`, `experiment`. Stances are `supports`, `challenges`, `informs`. The site
+renders each item with its stance and limitation, and an unverified record says plainly that
+approval is not verification.
+
 ## Evidence and disagreement
 
 Keep source positions separate. Record context, contradictory evidence and unresolved

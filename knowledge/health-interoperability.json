@@ -86,7 +86,26 @@
       "position": "Published FHIR implementation guides and profiles, plus related tooling."
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://hl7.org/fhir/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "FHIR defines the resources and interfaces used to exchange health data.",
+      "limitations": "A specification; it does not show that a system implements it.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "SMART App Launch defines how apps launch and request authorised access to FHIR APIs.",
+      "limitations": "A specification; conformance varies by deployment.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
   "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
   "updated_at": "2026-11-29",
   "review_history": [
@@ -102,8 +121,17 @@
       "by": "Mike Gifford",
       "note": "Split one shared annotation into distinct source titles and positions: FHIR defines the exchange resources, SMART App Launch defines app launch and access. The version caveat moved to the record notes.",
       "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "FHIR and SMART App Launch specifications recorded as supporting the record's description of what each defines. Verification is partial: no deployment was tested and profiles vary.",
+      "change": "update"
     }
   ],
   "event": "ehrcon26",
-  "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification."
+  "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification.",
+  "verification": "partially-verified",
+  "verification_note": "The two specifications were checked for what they define. No deployment was tested, and versions and profiles differ by implementation."
 }

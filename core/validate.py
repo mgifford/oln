@@ -7,6 +7,7 @@ software.
 """
 from pathlib import Path
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
+                    VERIFICATIONS, EVIDENCE_TYPES, EVIDENCE_STANCES,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
                     contact_hits, banned_host)
 
@@ -51,6 +52,18 @@ def validate_record(record, topic_ids=None):
             unknown = [t for t in topics if isinstance(t, str) and slug(t) not in topic_ids]
             if unknown:
                 warnings.append('topics not in config/topics.json: ' + ', '.join(unknown))
+
+    verification = record.get('verification', 'unverified')
+    if verification not in VERIFICATIONS:
+        errors.append(f'verification must be one of {", ".join(VERIFICATIONS)}')
+    if 'verification_note' in record and not isinstance(record['verification_note'], str):
+        errors.append('verification_note must be a string')
+    if verification != 'unverified':
+        if not record.get('evidence'):
+            errors.append('a record that is not unverified needs at least one evidence item')
+        if not _is_text(record.get('verification_note')):
+            errors.append('a record that is not unverified needs a verification_note saying '
+                          'what was and was not checked')
 
     if 'event' in record and not isinstance(record['event'], str):
         errors.append('event must be an event id from config/events.json')
@@ -97,6 +110,13 @@ def validate_record(record, topic_ids=None):
         for index, item in enumerate(items, 1):
             if not isinstance(item, dict):
                 continue
+            if field == 'evidence':
+                if item.get('type') not in EVIDENCE_TYPES:
+                    errors.append(f'evidence[{index}].type must be one of '
+                                  f'{", ".join(EVIDENCE_TYPES)}')
+                if item.get('stance') not in EVIDENCE_STANCES:
+                    errors.append(f'evidence[{index}].stance must be one of '
+                                  f'{", ".join(EVIDENCE_STANCES)}')
             banned = banned_host(item.get('url'))
             if banned:
                 errors.append(f'{field}[{index}].url points at {banned}, a domain this '
@@ -152,12 +172,14 @@ def _validate_evidence(evidence):
             continue
         if not safe_url(item.get('url')):
             warnings.append(f'evidence[{index}].url must be an absolute http(s) URL')
+        if not _is_text(item.get('summary')):
+            warnings.append(f'evidence[{index}] needs a summary saying what it shows')
         if item.get('visibility') not in VISIBILITIES:
             warnings.append(f'evidence[{index}].visibility is required and must be'
                             f' one of {", ".join(VISIBILITIES)} (evidence is not exported without it)')
         if item.get('review_status') not in REVIEW_STATUSES:
             warnings.append(f'evidence[{index}].review_status is required for export')
-        for key in sorted(set(item) - {'url', 'type', 'summary', 'limitations',
+        for key in sorted(set(item) - {'url', 'type', 'stance', 'summary', 'limitations',
                                        'visibility', 'review_status', 'revision'}):
             warnings.append(f'evidence[{index}] has unknown field {key!r}')
     return warnings

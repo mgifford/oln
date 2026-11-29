@@ -6,7 +6,7 @@ import argparse, json, os, re, sys
 from pathlib import Path
 
 from .model import (ROOT, ID_RE, TYPES, iter_records, normalise_url,
-                    safe_url, load, slug, today, write_record)
+                    record_file, safe_url, load, slug, today, write_record)
 from .events import current_event, load_events, set_current
 from .validate import validate_tree, validate_record
 
@@ -183,9 +183,9 @@ def cmd_review(root, args):
     if updates:
         print(f'{len(updates)} staged update(s) to published records:')
         for update in updates:
-            record_path = Path(root) / 'knowledge' / f'{update["record_id"]}.json'
+            record_path = record_file(root, update['record_id'])
             record = (json.loads(record_path.read_text(encoding='utf-8'))
-                      if record_path.exists() else {})
+                      if record_path else {})
             state = update.get('status', 'pending')
             label = f'[{state}]' if state != 'pending' else ''
             print(f'- {update["record_id"]}: {record.get("title", "")} {label}'
@@ -605,8 +605,8 @@ def cmd_updates(root, args):
         print('No staged updates.')
         return 0
     for update in updates:
-        path = Path(root) / 'knowledge' / f'{update["record_id"]}.json'
-        record = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        path = record_file(root, update['record_id'])
+        record = json.loads(path.read_text(encoding='utf-8')) if path else {}
         print(f'{update["record_id"]} [{update.get("status")}] '
               f'from {update.get("origin", "unknown")}, staged {update.get("created_at", "")}')
         for line in describe(update, record):

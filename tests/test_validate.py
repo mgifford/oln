@@ -51,6 +51,29 @@ class TestValidateRecord(unittest.TestCase):
             notes='Release 2026-11-29 build 12345678'))
         self.assertEqual([w for w in warnings if 'email address or phone' in w], [])
 
+    def test_verification_requires_evidence_and_a_note(self):
+        errors, _ = validate_record(record(verification='verified'))
+        self.assertTrue(any('at least one evidence item' in e for e in errors))
+        self.assertTrue(any('verification_note' in e for e in errors))
+
+    def test_unknown_verification_value(self):
+        errors, _ = validate_record(record(verification='probably'))
+        self.assertTrue(any('verification must be one of' in e for e in errors))
+
+    def test_absent_verification_means_unverified(self):
+        errors, _ = validate_record(record())
+        self.assertFalse(any('verification' in e for e in errors))
+
+    def test_evidence_type_and_stance_are_closed_vocabularies(self):
+        errors, _ = validate_record(record(evidence=[
+            {'url': 'https://example.org/e', 'type': 'vibes', 'stance': 'supports',
+             'visibility': 'public', 'review_status': 'approved', 'summary': 's'}]))
+        self.assertTrue(any('evidence[1].type must be one of' in e for e in errors))
+        errors, _ = validate_record(record(evidence=[
+            {'url': 'https://example.org/e', 'type': 'standard', 'stance': 'maybe',
+             'visibility': 'public', 'review_status': 'approved', 'summary': 's'}]))
+        self.assertTrue(any('evidence[1].stance must be one of' in e for e in errors))
+
     def test_blocked_domains_are_errors(self):
         for url in ('https://x.com/someone/status/1', 'https://mobile.twitter.com/a',
                     'https://grok.com/x', 'https://grokipedia.com/page'):
@@ -93,9 +116,11 @@ class TestSchemaAlignment(unittest.TestCase):
             captured_at='2026-01-01', updated_at='2026-01-02', community='Community',
             maintainer='Maintainer', ai_processing='deny', redistribution='unknown',
             sources=[{'url': 'https://example.org/a', 'position': 'p', 'revision': 'abc'}],
-            evidence=[{'url': 'https://example.org/e', 'type': 'test', 'summary': 's',
-                       'limitations': 'l', 'visibility': 'public',
-                       'review_status': 'approved', 'revision': '1'}],
+            evidence=[{'url': 'https://example.org/e', 'type': 'standard',
+                       'stance': 'supports', 'summary': 's', 'limitations': 'l',
+                       'visibility': 'public', 'review_status': 'approved', 'revision': '1'}],
+            verification='partially-verified',
+            verification_note='Checked the specification; no independent test.',
             review_history=[{'status': 'approved', 'at': '2026-01-01', 'by': 'x', 'note': 'n'}],
         )
         errors, warnings = validate_record(full)

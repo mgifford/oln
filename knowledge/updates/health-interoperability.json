@@ -1,25 +1,35 @@
 {
   "record_id": "health-interoperability",
   "status": "applied",
-  "base": "b1ab9db60ced97049d960bc5c3f2362acec0fc06bee0124ba4094c95ba8b5236",
+  "base": "46573cf668dcea9fd73a9f85f3698ed143a0b1902da1271f0cf631d635255077",
   "base_status": "approved",
   "created_at": "2026-11-29",
-  "origin": "editorial: split a shared annotation",
+  "origin": "editorial: evidence and verification",
   "add_sources": [],
-  "set_sources": [
-    {
-      "url": "https://hl7.org/fhir/",
-      "title": "HL7 FHIR",
-      "position": "Defines resources and interfaces for exchanging health data."
-    },
-    {
-      "url": "https://hl7.org/fhir/smart-app-launch/",
-      "title": "SMART App Launch",
-      "position": "Defines how apps launch and request authorized access to FHIR APIs."
-    }
-  ],
+  "set_sources": [],
   "set_fields": {
-    "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification."
+    "verification": "partially-verified",
+    "verification_note": "The two specifications were checked for what they define. No deployment was tested, and versions and profiles differ by implementation.",
+    "evidence": [
+      {
+        "url": "https://hl7.org/fhir/",
+        "type": "standard",
+        "stance": "supports",
+        "summary": "FHIR defines the resources and interfaces used to exchange health data.",
+        "limitations": "A specification; it does not show that a system implements it.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://hl7.org/fhir/smart-app-launch/",
+        "type": "standard",
+        "stance": "supports",
+        "summary": "SMART App Launch defines how apps launch and request authorised access to FHIR APIs.",
+        "limitations": "A specification; conformance varies by deployment.",
+        "visibility": "public",
+        "review_status": "approved"
+      }
+    ]
   },
   "updated_at": "2026-11-29",
   "applied_at": "2026-11-29",

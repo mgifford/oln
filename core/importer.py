@@ -18,7 +18,7 @@ Rules:
 import json, re
 from pathlib import Path
 
-from .model import ID_RE, banned_host, safe_url, slug, today, write_record
+from .model import ID_RE, banned_host, record_file, safe_url, slug, today, write_record
 
 EXCLUSIONS_PATH = 'config/import-exclusions.json'
 LINK_RE = re.compile(r'\[([^\]]*)\]\((https?://[^)\s]+)\)')
@@ -316,7 +316,7 @@ def apply(root, result):
     created, updated, staged, skipped = [], [], [], []
     added = 0
     for entry in result['records']:
-        path = root / 'knowledge' / f'{entry["id"]}.json'
+        path = record_file(root, entry['id']) or (root / 'knowledge' / f'{entry["id"]}.json')
         if entry['action'] == 'skip':
             skipped.append(entry['id'])
             continue

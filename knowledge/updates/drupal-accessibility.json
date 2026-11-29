@@ -1,0 +1,37 @@
+{
+  "record_id": "drupal-accessibility",
+  "status": "applied",
+  "base": "cfeac7adfd5663c53734a4a9a01323b1752726db6fa771b40cf23e120f3beeaf",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: evidence and verification",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "verification": "partially-verified",
+    "verification_note": "The WCAG 2.2 AA and ATAG 2.0 targets are stated by the Drupal project itself. No independent audit of a specific site was made, and the record repeats the project's own warning that a finished site is not automatically accessible.",
+    "evidence": [
+      {
+        "url": "https://www.drupal.org/about/features/accessibility",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "summary": "States that Drupal core targets WCAG 2.2 AA for public and administrative interfaces and uses ATAG 2.0 for authoring.",
+        "limitations": "The project's own statement, not an independent audit.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.drupal.org/about/features/accessibility",
+        "type": "primary-documentation",
+        "stance": "challenges",
+        "summary": "Says a finished Drupal site is not automatically accessible: configuration, content, modules, themes and custom code decide the result.",
+        "limitations": "Challenges the inference that a core target is a site outcome.",
+        "visibility": "public",
+        "review_status": "approved"
+      }
+    ]
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}
