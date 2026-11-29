@@ -34,6 +34,7 @@ class TestImport(unittest.TestCase):
                 event='ehrcon26', topic=['health'],
                 fetch=lambda url: PAGE,
                 download=lambda url: image,
+                available=lambda: True,
                 ocr=lambda path: 'EDUCATION, RESEARCH, PRACTICE\nSTANDARDS')
             self.assertEqual(info['text'], 'EDUCATION, RESEARCH, PRACTICE\nSTANDARDS')
             draft = read_draft(root, draft_id)
@@ -51,7 +52,7 @@ class TestImport(unittest.TestCase):
             draft_id, info = import_photo(
                 root, 'https://www.flickr.com/photos/mgifford/2/',
                 fetch=lambda url: PAGE, download=lambda url: image,
-                ocr=lambda path: '')
+                available=lambda: True, ocr=lambda path: '')
             self.assertEqual(info['text'], '')
             self.assertIn('No text was recognised', read_draft(root, draft_id)['body'])
 

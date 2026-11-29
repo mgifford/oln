@@ -81,7 +81,8 @@ def is_flickr_photo(url):
 
 
 def import_photo(root, url, event='', title='', topic=None, run_ocr=True,
-                 fetch=fetch_page, ocr=ocr_image, download=fetch_image, cfg=None):
+                 fetch=fetch_page, ocr=ocr_image, download=fetch_image,
+                 available=ocr_available, cfg=None):
     """Create a local draft from one Flickr photo. Returns (draft_id, info)."""
     if not is_flickr_photo(url):
         raise ValueError('only public Flickr photo pages are accepted')
@@ -93,7 +94,7 @@ def import_photo(root, url, event='', title='', topic=None, run_ocr=True,
 
     text, note = '', ''
     if run_ocr:
-        if ocr_available():
+        if available():
             temporary = download(image_url)
             try:
                 text = ocr(temporary)
