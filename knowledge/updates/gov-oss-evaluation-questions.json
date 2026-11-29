@@ -1,0 +1,16 @@
+{
+  "record_id": "gov-oss-evaluation-questions",
+  "status": "applied",
+  "base": "cca1cee0c0d56b98b35e3aa3268d233eb070b05ef0c2f3e28f2918218b4b2747",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: remove import workflow text",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "next_steps": null
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

@@ -109,7 +109,7 @@ unused subscription placeholder.
 | Photo triage: `--scan` and `--min-chars` so thin slides create no drafts | `core/cli.py` | `tests/test_photo.py` |
 | An event can nominate a summary record, rendered first on its page | `core/events.py`, `core/build.py` | `tests/test_events.py` |
 
-Total: 117 tests. The two new seeds are `pending`, like the rest.
+Total: 137 tests at the end of Phase 3 work. The two new seeds are `pending`, like the rest.
 
 Still not implemented from the original Phase 1 list: nothing was removed, but the
 contribution page, topic pages and draft workflow are not covered by an automated

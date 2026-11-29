@@ -1,0 +1,16 @@
+{
+  "record_id": "gov-oss-usability-sustainability-sovereignty",
+  "status": "applied",
+  "base": "33f3181d5ce0af323241ffd6813b3b1c948f695a829fb8efc4f71f942bf92414",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: remove import workflow text",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "next_steps": null
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

@@ -12,7 +12,6 @@
   "captured_at": "2026-11-29",
   "sources": [],
   "evidence": [],
-  "next_steps": "Edit the auto-generated summary, then review the sources before approval.",
   "notes": "1. What can the agency reuse, and which requirements still call for new development?\n\n2. Can another organization locate the code and license, build it from the documentation, and operate it with its own infrastructure or supplier?\n\n3. Who decides what gets accepted and released? How can users, public agencies, and downstream maintainers take part?\n\n4. Who pays for updates, documentation, security, accessibility, and support after the initial procurement?\n\n5. What evidence shows that people can complete the service's core tasks, including with assistive technology?\n\n6. Which records and decisions can be public? Which data requires restricted access and separate governance?",
   "updated_at": "2026-11-29",
   "review_history": [
@@ -21,6 +20,13 @@
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Maintainer instruction 2026-11-29. Link check that day: 201 ok, 5 blocked (bot filters), 2 unreachable, 0 not-found; five environment-block exceptions recorded in config/link-check-exceptions.json. Summaries written for this import and not independently reviewed by a second person."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Removed import workflow text that had been written into a published field; the summary itself is unchanged.",
+      "change": "update"
     }
   ]
 }

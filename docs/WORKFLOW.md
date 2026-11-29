@@ -130,6 +130,25 @@ Deliberate exclusions belong in `config/import-exclusions.json`, not in your mem
 sessions. That is what stops a vendor link you removed from quietly returning on the next
 import.
 
+## Updating something already published
+
+A published record is not edited by an import or by a draft. The change is staged:
+
+```sh
+python3 scripts/oln.py import notes.md --dry-run   # what would change
+python3 scripts/oln.py import notes.md              # stage only
+python3 scripts/oln.py approve <record-id> --update --note "Why this is right"
+```
+
+The staged update lives in `knowledge/updates/`, never reaches the site or the JSON exports,
+and records the content hash it was prepared against. If the record changed after staging,
+approval refuses and marks the update `stale` — the published version is untouched. Rejecting
+an update also leaves the record exactly as it was.
+
+Editing a record by hand is still allowed, but it changes the base hash: any staged update
+prepared before the edit becomes stale and has to be re-staged. That is the intended cost of
+keeping the published version usable.
+
 ## Sharing as you go
 
 ```sh

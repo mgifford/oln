@@ -57,6 +57,27 @@ python3 scripts/oln.py drift     # where a draft and its public record disagree
 See `docs/WORKFLOW.md` for the draft format, the conference loop, and the rules for what
 must not appear in a public summary.
 
+## Updating a published record
+
+An approved record is public. An import never rewrites it: new material is staged in
+`knowledge/updates/<record-id>.json`, which is excluded from every page and export.
+
+```sh
+python3 scripts/oln.py import notes.md --dry-run   # shows what would be staged
+python3 scripts/oln.py import notes.md             # stages it, record unchanged
+python3 scripts/oln.py review                      # lists records and staged updates
+python3 scripts/oln.py approve <id> --update       # applies, keeping the earlier history
+python3 scripts/oln.py reject <id> --update        # discards, record unchanged
+```
+
+The staged file records the content hash it was prepared against. If the record has changed
+since then, approval refuses and marks the update `stale`, so an update can never be applied
+to a version it did not describe. A proposed update that would fail validation is not
+written at all; the published record stays as it was.
+
+Repeat imports are safe: staging the same source twice merges rather than duplicating, and a
+source already staged is reported as staged rather than new.
+
 ## Importing a compilation
 
 Long lists arrive as documents, often the same one twice. Import reconciles rather than
@@ -110,6 +131,7 @@ public repository.
 | `draft` / `drafts` | Start and list detailed local notes (never published) |
 | `promote` | Condense a local draft into a pending public record |
 | `drift` | Report divergence between a draft and its public record |
+| `updates` | Show staged updates to published records |
 | `import` | Import a curated Markdown compilation without duplicating sources |
 | `check-links` | Check that recorded source URLs still resolve |
 | `event` | List events, or set the current one used for new records |

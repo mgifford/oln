@@ -37,11 +37,13 @@
     },
     {
       "url": "https://hl7.org/fhir/",
-      "position": "FHIR defines resources and interfaces for exchanging health data. SMART App Launch defines how apps launch and request authorized access to FHIR APIs. Compare the versions and profiles required by each deployment."
+      "position": "Defines resources and interfaces for exchanging health data.",
+      "title": "HL7 FHIR"
     },
     {
       "url": "https://hl7.org/fhir/smart-app-launch/",
-      "position": "FHIR defines resources and interfaces for exchanging health data. SMART App Launch defines how apps launch and request authorized access to FHIR APIs. Compare the versions and profiles required by each deployment."
+      "position": "Defines how apps launch and request authorized access to FHIR APIs.",
+      "title": "SMART App Launch"
     },
     {
       "url": "https://www.nature.com/articles/s44482-026-00037-3",
@@ -93,7 +95,15 @@
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Maintainer instruction 2026-11-29. Link check the same day: 77 ok, 5 blocked (401/403/429), 4 unreachable from this network, 0 not-found. Summaries were drafted from the compiled source document for this import."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Split one shared annotation into distinct source titles and positions: FHIR defines the exchange resources, SMART App Launch defines app launch and access. The version caveat moved to the record notes.",
+      "change": "update"
     }
   ],
-  "event": "ehrcon26"
+  "event": "ehrcon26",
+  "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification."
 }

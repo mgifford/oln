@@ -1,0 +1,16 @@
+{
+  "record_id": "gov-oss-governance-funding",
+  "status": "applied",
+  "base": "5d8f2273c1f48a1ba2a689846a840e195bcef9c5759e6b83d6550f70292b4550",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: remove import workflow text",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "next_steps": null
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

@@ -114,6 +114,22 @@ def _cmd_reflective(root, args, kind):
 
 
 def cmd_approve(root, args):
+    if args.update:
+        from .updates import apply_update
+        if not args.yes:
+            answer = input(f'Apply the staged update to {args.id}? [yes/no]: ')
+            if answer.strip().lower() != 'yes':
+                return 1
+        summary, errors = apply_update(root, args.id, reviewer=args.reviewer,
+                                       note=args.note)
+        for message in errors:
+            print(f'error: {message}', file=sys.stderr)
+        if errors:
+            return 1
+        print(f'Applied the staged update to {args.id}:')
+        for line in summary:
+            print(f'  {line}')
+        return 0
     matches = find_record(root, args.id)
     if len(matches) != 1:
         print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
@@ -149,18 +165,36 @@ def cmd_approve(root, args):
 
 
 def cmd_review(root, args):
+    from .updates import describe, pending_updates
     pending = [(p, r) for p, r, _e in iter_records(root)
                if isinstance(r, dict) and r.get('visibility') == 'public'
                and r.get('review_status') == 'pending']
-    if not pending:
-        print('No public records are pending review.')
+    updates = pending_updates(root)
+    if not pending and not updates:
+        print('Nothing is pending review: no unpublished records, no staged updates.')
         return 0
-    print(f'{len(pending)} public record(s) pending review:')
-    for path, record in pending:
-        has_summary = 'summary' if str(record.get('summary', '')).strip() else 'NO SUMMARY'
-        print(f'- {record.get("id")}: {record.get("title")} '
-              f'[{record.get("type")}, {len(record.get("sources", []) or [])} source(s), {has_summary}]')
-    print('\nApprove with: python3 scripts/oln.py approve <id>')
+    if pending:
+        print(f'{len(pending)} public record(s) pending review:')
+        for _path, record in pending:
+            has_summary = 'summary' if str(record.get('summary', '')).strip() else 'NO SUMMARY'
+            print(f'- {record.get("id")}: {record.get("title")} '
+                  f'[{record.get("type")}, {len(record.get("sources", []) or [])} source(s), '
+                  f'{has_summary}]')
+    if updates:
+        print(f'{len(updates)} staged update(s) to published records:')
+        for update in updates:
+            record_path = Path(root) / 'knowledge' / f'{update["record_id"]}.json'
+            record = (json.loads(record_path.read_text(encoding='utf-8'))
+                      if record_path.exists() else {})
+            state = update.get('status', 'pending')
+            label = f'[{state}]' if state != 'pending' else ''
+            print(f'- {update["record_id"]}: {record.get("title", "")} {label}'
+                  f' (from {update.get("origin", "unknown")})')
+            for line in describe(update, record):
+                print(f'    {line}')
+    print('\nApprove a record with: python3 scripts/oln.py approve <id>')
+    if updates:
+        print('Apply a staged update with: python3 scripts/oln.py approve <id> --update')
     return 1 if args.strict else 0
 
 
@@ -264,6 +298,8 @@ def cmd_doctor(root, args):
     print(f'Validation: {len(errors)} error(s), {len(warnings)} warning(s)')
     network = root / 'config/network.json'
     peers = load(network).get('peers', []) if network.exists() else []
+    from .updates import pending_updates
+    print(f'Staged updates: {len(pending_updates(root))}')
     print(f'Configured peers: {len(peers)} (federation import is not implemented)')
     return 1 if errors else 0
 
@@ -530,6 +566,15 @@ def cmd_photo(root, args):
 
 def cmd_reject(root, args):
     """Record a rejection, with the same history discipline as approval."""
+    if args.update:
+        from .updates import reject_update
+        try:
+            reject_update(root, args.id, reviewer=args.reviewer, note=args.note)
+        except ValueError as exc:
+            print(f'error: {exc}', file=sys.stderr)
+            return 1
+        print(f'Discarded the staged update for {args.id}; the published record is unchanged.')
+        return 0
     matches = find_record(root, args.id)
     if len(matches) != 1:
         print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
@@ -547,6 +592,25 @@ def cmd_reject(root, args):
     })
     write_record(path, record)
     print(f'Rejected {args.id}. It is excluded from site/ and preview/.')
+    return 0
+
+
+
+def cmd_updates(root, args):
+    from .updates import load_updates, describe
+    updates = load_updates(root)
+    if not args.all:
+        updates = [u for u in updates if u.get('status') in ('pending', 'stale')]
+    if not updates:
+        print('No staged updates.')
+        return 0
+    for update in updates:
+        path = Path(root) / 'knowledge' / f'{update["record_id"]}.json'
+        record = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        print(f'{update["record_id"]} [{update.get("status")}] '
+              f'from {update.get("origin", "unknown")}, staged {update.get("created_at", "")}')
+        for line in describe(update, record):
+            print(f'  {line}')
     return 0
 
 
@@ -573,6 +637,9 @@ def build_parser():
     review_source.add_argument('--force', action='store_true',
                                help='review a stale detection without re-checking')
 
+    updates = sub.add_parser('updates', help='staged updates to published records')
+    updates.add_argument('--all', action='store_true', help='include applied and rejected')
+
     changes = sub.add_parser('changes', help='tracked sources changed since last review')
     changes.add_argument('--strict', action='store_true')
 
@@ -588,12 +655,16 @@ def build_parser():
     approve.add_argument('--yes', action='store_true', help='skip the interactive confirmation')
     approve.add_argument('--note', default='', help='review note recorded in history')
     approve.add_argument('--reviewer', default='', help='reviewer name (default: $OLN_REVIEWER)')
+    approve.add_argument('--update', action='store_true',
+                         help='apply the staged update instead of approving a record')
 
     reject = sub.add_parser('reject', help='record a rejection, kept in review history')
     reject.add_argument('id')
     reject.add_argument('--yes', action='store_true')
     reject.add_argument('--note', default='')
     reject.add_argument('--reviewer', default='')
+    reject.add_argument('--update', action='store_true',
+                        help='discard the staged update, leaving the record unchanged')
 
     capture = sub.add_parser('capture', help='record a URL with minimal effort')
     capture.add_argument('url')
@@ -704,7 +775,7 @@ def main(argv=None):
     handlers = {
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
-        'reject': cmd_reject,
+        'reject': cmd_reject, 'updates': cmd_updates,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,

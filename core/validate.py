@@ -132,7 +132,9 @@ def _validate_sources(sources):
             warnings.append(f'sources[{index}].url must be an absolute http(s) URL')
         if 'position' in source and not isinstance(source['position'], str):
             warnings.append(f'sources[{index}].position must be a string')
-        for key in sorted(set(source) - {'url', 'position', 'revision'}):
+        if 'title' in source and not isinstance(source['title'], str):
+            warnings.append(f'sources[{index}].title must be a string')
+        for key in sorted(set(source) - {'url', 'title', 'position', 'revision'}):
             warnings.append(f'sources[{index}] has unknown field {key!r}')
     return warnings
 
@@ -208,7 +210,34 @@ def validate_tree(root):
     for rid, paths in seen.items():
         if len(paths) > 1:
             errors.append(f'duplicate id {rid!r} in {", ".join(paths)}')
+
+    errors.extend(_validate_updates(root))
     return errors, warnings
+
+
+def _validate_updates(root):
+    import json
+    directory = Path(root) / 'knowledge' / 'updates'
+    if not directory.exists():
+        return []
+    problems = []
+    for path in sorted(directory.glob('*.json')):
+        rel = path.relative_to(root).as_posix()
+        try:
+            update = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError as exc:
+            problems.append(f'{rel}: not valid JSON ({exc})')
+            continue
+        if not isinstance(update, dict):
+            problems.append(f'{rel}: must be an object')
+            continue
+        if not update.get('record_id'):
+            problems.append(f'{rel}: missing record_id')
+        if update.get('status') not in ('pending', 'stale', 'applied', 'rejected'):
+            problems.append(f'{rel}: unknown status {update.get("status")!r}')
+        if not isinstance(update.get('base'), str):
+            problems.append(f'{rel}: missing base content hash')
+    return problems
 
 
 def _event_ids(root):

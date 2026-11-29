@@ -191,10 +191,36 @@ def promote(root, draft_id, cfg=None):
     record_id = meta.get('public_id') or meta.get('id') or slug(draft['title'])
     if not ID_RE.fullmatch(record_id):
         errors.append(f'{record_id!r} is not a valid record id')
-    if (Path(root) / 'knowledge' / f'{record_id}.json').exists():
-        errors.append(f'a record with id {record_id!r} already exists')
+    existing_path = Path(root) / 'knowledge' / f'{record_id}.json'
+    existing = None
+    if existing_path.exists():
+        existing = json.loads(existing_path.read_text(encoding='utf-8'))
+        if existing.get('review_status') != 'approved':
+            errors.append(f'a record with id {record_id!r} already exists and is '
+                          f'{existing.get("review_status")}; edit it directly instead')
     if errors:
         return None, errors
+
+    if existing:
+        # A published record is never rewritten by a draft: stage a reviewable update.
+        from . import updates as update_store
+        fields = {'title': draft['title'], 'summary': summary}
+        if meta.get('topics'):
+            fields['topics'] = meta['topics']
+        if meta.get('event'):
+            fields['event'] = meta['event']
+        if meta.get('relationship'):
+            fields['relationship'] = meta['relationship']
+        notes_body = public_section(draft['body'])
+        if notes_body:
+            fields['notes'] = notes_body
+        recorded = {source.get('url') for source in existing.get('sources') or []}
+        add_sources = [{'url': url} for url in sources if url not in recorded]
+        update_store.stage(root, record_id, add_sources=add_sources, set_fields=fields,
+                           origin=f'draft: {draft_id}')
+        meta['published_as'] = record_id
+        draft_file(root, draft_id, cfg).write_text(render_draft(draft), encoding='utf-8')
+        return record_id, []
 
     record = {
         'id': record_id,

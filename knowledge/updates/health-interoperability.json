@@ -1,0 +1,27 @@
+{
+  "record_id": "health-interoperability",
+  "status": "applied",
+  "base": "b1ab9db60ced97049d960bc5c3f2362acec0fc06bee0124ba4094c95ba8b5236",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: split a shared annotation",
+  "add_sources": [],
+  "set_sources": [
+    {
+      "url": "https://hl7.org/fhir/",
+      "title": "HL7 FHIR",
+      "position": "Defines resources and interfaces for exchanging health data."
+    },
+    {
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "title": "SMART App Launch",
+      "position": "Defines how apps launch and request authorized access to FHIR APIs."
+    }
+  ],
+  "set_fields": {
+    "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification."
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

@@ -1,0 +1,16 @@
+{
+  "record_id": "gov-oss-digital-public-goods",
+  "status": "applied",
+  "base": "c119c9a42a1280f139690d49f59786ed4aca8e0513c7d87754c0d4f589fbd217",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: remove import workflow text",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "next_steps": null
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

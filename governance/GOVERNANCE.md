@@ -21,6 +21,17 @@ node. Shared software must not contain this node's identity, domain or opinions.
 - `python3 scripts/oln.py approve` refuses records that fail validation, are not public, or
   have no summary. Use `--reviewer` or `$OLN_REVIEWER` so the history names a person.
 
+## Published content is immutable between reviews
+
+An approved record is the published version. It is not rewritten by an import, a draft or a
+script: a change is staged in `knowledge/updates/`, reviewed, and applied as a decision that
+appends to `review_history`. A staged update that no longer matches the record it was
+prepared against returns to review rather than being applied.
+
+Editorial workflow state — "edit the auto-generated summary", "needs a rewrite" — is not
+public content. It belongs in the review queue or the `summary_status` field, never in
+`next_steps` or `summary`.
+
 ## Evidence
 
 - Keep each source's position separate. Do not merge positions into a single conclusion.

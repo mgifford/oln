@@ -1,0 +1,16 @@
+{
+  "record_id": "gov-oss-procurement",
+  "status": "applied",
+  "base": "9f9b26a6e98ecbe49deba4f8a832ddb48a250fcbf93c69c7dcb531578516764e",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: remove import workflow text",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "next_steps": null
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

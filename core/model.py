@@ -30,7 +30,7 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {
     'visibility', 'sources', 'evidence', 'review_history', 'outcome',
     'ai_processing', 'redistribution', 'context', 'community', 'maintainer',
-    'media'}
+    'media', 'summary_status'}
 
 
 def today():
@@ -115,7 +115,10 @@ def normalise_url(url):
 
 
 def record_paths(root, pattern='*.json'):
-    return sorted((_pathlib.Path(root) / 'knowledge').rglob(pattern))
+    base = _pathlib.Path(root) / 'knowledge'
+    updates = (base / 'updates').resolve()
+    return [path for path in sorted(base.rglob(pattern))
+            if updates not in path.resolve().parents]
 
 
 def iter_records(root):

@@ -1,0 +1,16 @@
+{
+  "record_id": "gov-oss-implementations",
+  "status": "applied",
+  "base": "f6f4ea57a88deb5b0501d0e7ca4caaba9d921e0bb27714e6efaeb75b333cb159",
+  "base_status": "approved",
+  "created_at": "2026-11-29",
+  "origin": "editorial: remove import workflow text",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "next_steps": null
+  },
+  "updated_at": "2026-11-29",
+  "applied_at": "2026-11-29",
+  "applied_by": "Mike Gifford"
+}

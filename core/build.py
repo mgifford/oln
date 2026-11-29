@@ -41,7 +41,7 @@ def records(root, preview=False):
         ids.add(r['id'])
         item = {k: r[k] for k in PUBLIC_FIELDS if k in r}
         item['sources'] = [
-            {k: s[k] for k in ('url', 'position', 'revision') if k in s}
+            {k: s[k] for k in ('url', 'title', 'position', 'revision') if k in s}
             for s in r.get('sources', []) if safe_url(s.get('url'))
         ]
         item['media'] = [
@@ -135,8 +135,9 @@ def _render_record(r, prefix='', registry=None, events=None, level=3):
         related = f'<p>Related: {links}</p>'
 
     links = ''.join(
-        '<li><a href="{url}">{url}</a>{position}</li>'.format(
+        '<li><a href="{url}">{label}</a>{position}</li>'.format(
             url=esc(s['url']),
+            label=esc(s.get('title') or s['url']),
             position=': ' + esc(s['position']) if s.get('position') else '')
         for s in r['sources'])
     if not links:
