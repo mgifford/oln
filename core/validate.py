@@ -5,6 +5,7 @@ would corrupt a public export, and warns about everything else. Unknown fields a
 warnings, not errors, so a node can extend its own records without forking shared
 software.
 """
+from pathlib import Path
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
                     contact_hits, banned_host)
@@ -50,6 +51,25 @@ def validate_record(record, topic_ids=None):
             unknown = [t for t in topics if isinstance(t, str) and slug(t) not in topic_ids]
             if unknown:
                 warnings.append('topics not in config/topics.json: ' + ', '.join(unknown))
+
+    if 'event' in record and not isinstance(record['event'], str):
+        errors.append('event must be an event id from config/events.json')
+
+    media = record.get('media')
+    if media is not None:
+        if not isinstance(media, list):
+            errors.append('media must be a list')
+        else:
+            for index, item in enumerate(media, 1):
+                if not isinstance(item, dict):
+                    errors.append(f'media[{index}] must be an object')
+                    continue
+                path = item.get('path')
+                if not (isinstance(path, str) and path.startswith('media/')
+                        and '..' not in path.split('/')):
+                    errors.append(f'media[{index}].path must be a relative path under media/')
+                if not _is_text(item.get('alt')):
+                    errors.append(f'media[{index}] needs non-empty alt text')
 
     for key in ('language', 'licence', 'relationship', 'next_steps', 'notes',
                 'context', 'outcome', 'community', 'maintainer'):
@@ -165,11 +185,20 @@ def validate_tree(root):
     """
     errors, warnings, seen = [], [], {}
     topic_ids = _topic_ids(root)
+    event_ids = _event_ids(root)
     for path, record, parse_error in iter_records(root):
         rel = path.relative_to(root).as_posix()
         if parse_error:
             errors.append(f'{rel}: not valid JSON ({parse_error})')
             continue
+        if isinstance(record, dict):
+            if record.get('event') and event_ids is not None \
+                    and record['event'] not in event_ids:
+                errors.append(f'{rel}: event {record["event"]!r} is not in config/events.json')
+            for item in record.get('media') or []:
+                if isinstance(item, dict) and isinstance(item.get('path'), str):
+                    if not (Path(root) / item['path']).is_file():
+                        errors.append(f'{rel}: media file {item["path"]} is missing')
         record_errors, record_warnings = validate_record(record, topic_ids)
         errors.extend(f'{rel}: {m}' for m in record_errors)
         warnings.extend(f'{rel}: {m}' for m in record_warnings)
@@ -180,6 +209,15 @@ def validate_tree(root):
         if len(paths) > 1:
             errors.append(f'duplicate id {rid!r} in {", ".join(paths)}')
     return errors, warnings
+
+
+def _event_ids(root):
+    import json
+    path = root / 'config/events.json'
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return {event['id'] for event in data.get('events', [])}
 
 
 def _topic_ids(root):

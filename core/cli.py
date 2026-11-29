@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .model import (ROOT, ID_RE, TYPES, iter_records, normalise_url,
                     safe_url, load, slug, today, write_record)
+from .events import current_event, load_events, set_current
 from .validate import validate_tree, validate_record
 
 
@@ -76,6 +77,9 @@ def cmd_capture(root, args):
         return 2
     record = _new_record(root, args.type, args.title or url_slug(args.url).replace('-', ' '),
                          args.why or '', args.topic, [{'url': args.url}])
+    event = getattr(args, 'event', '') or current_event(root)
+    if event:
+        record['event'] = event
     record['id'] = unique_id(root, base)
     if args.title:
         record['title'] = args.title
@@ -92,6 +96,9 @@ def _cmd_reflective(root, args, kind):
         print('error: --source must be an absolute http(s) URL', file=sys.stderr)
         return 2
     record = _new_record(root, kind, args.title, args.summary or '', args.topic, sources)
+    event = getattr(args, 'event', '') or current_event(root)
+    if event:
+        record['event'] = event
     outcome = getattr(args, 'outcome', '')
     if outcome:
         record['outcome'] = outcome
@@ -212,7 +219,8 @@ def cmd_draft(root, args):
     cfg = load(root / 'config/node.json')
     draft_id, path = create_draft(root, args.title, sources=args.source,
                                   topics=args.topic, public_summary=args.summary,
-                                  kind=args.type, cfg=cfg)
+                                  kind=args.type, cfg=cfg,
+                                  event=getattr(args, 'event', '') or current_event(root))
     print(f'Created local draft {path.relative_to(root)} (not public, not committed).')
     print('Fill in the detail, then promote the parts that are safe to publish.')
     print('Only public_summary and a "## Public notes" section are copied when you promote.')
@@ -272,7 +280,8 @@ def cmd_import(root, args):
         result = plan(root, args.path, prefix=args.prefix, kind=args.type,
                       topics=args.topic, excludes=args.exclude, reason=args.reason,
                       topics_map=topics_map, ids_map=ids_map,
-                      summaries_map=summaries_map)
+                      summaries_map=summaries_map,
+                      event=args.event or current_event(root))
     except (OSError, ValueError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2
@@ -298,6 +307,97 @@ def cmd_check_links(root, args):
     if args.strict and blocked(result):
         failing = dict(failing, **blocked(result))
     return 1 if failing else 0
+
+
+
+def cmd_event(root, args):
+    events = load_events(root)
+    if args.id:
+        try:
+            current = set_current(root, args.id)
+        except ValueError as exc:
+            print(f'error: {exc}', file=sys.stderr)
+            return 2
+        print(f'Current event is now {current}.')
+    current = current_event(root)
+    if not events:
+        print('No config/events.json in this node.')
+        return 0
+    for event_id, event in events.items():
+        marker = '*' if event_id == current else ' '
+        print(f'{marker} {event_id}: {event.get("name", "")} ({event.get("start", "")} to '
+              f'{event.get("end", "")}, {event.get("location", "")})')
+    print('\nSet one with: python3 scripts/oln.py event <id>')
+    return 0
+
+
+def cmd_attach(root, args):
+    import shutil
+    from .media import image_size, safe_name
+    matches = find_record(root, args.id)
+    if len(matches) != 1:
+        print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
+        return 1
+    path, record = matches[0]
+    source = Path(args.file)
+    if not source.is_file():
+        print(f'error: {args.file} is not a file', file=sys.stderr)
+        return 2
+    if source.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.gif', '.webp'):
+        print('error: only png, jpg, gif and webp images are accepted', file=sys.stderr)
+        return 2
+    alt = args.alt.strip()
+    if not alt:
+        print('error: --alt is required; a screenshot without a text alternative is not '
+              'publishable', file=sys.stderr)
+        return 2
+    directory = root / 'media' / args.id
+    directory.mkdir(parents=True, exist_ok=True)
+    name = safe_name(source.stem) + source.suffix.lower()
+    counter = 2
+    while (directory / name).exists():
+        name = f'{safe_name(source.stem)}-{counter}{source.suffix.lower()}'
+        counter += 1
+    destination = directory / name
+    shutil.copyfile(source, destination)
+    if destination.stat().st_size > 2_000_000:
+        print(f'warning: {destination.name} is {destination.stat().st_size // 1000} kB; '
+              'compress it before publishing')
+    width, height = image_size(destination)
+    entry = {'path': f'media/{args.id}/{name}', 'alt': alt, 'added': today()}
+    if width and height:
+        entry['width'], entry['height'] = width, height
+    if args.caption:
+        entry['caption'] = args.caption
+    if args.credit:
+        entry['credit'] = args.credit
+    record.setdefault('media', []).append(entry)
+    write_record(path, record)
+    print(f'Attached {entry["path"]} to {args.id}.')
+    print('Review it for personal data before approval: screenshots can carry names, '
+          'faces and patient information.')
+    return 0
+
+
+
+def cmd_tag_event(root, args):
+    from .events import load_events
+    events = load_events(root)
+    if args.event not in events:
+        print(f'error: {args.event!r} is not in config/events.json', file=sys.stderr)
+        return 2
+    changed = 0
+    for record_id in args.ids:
+        matches = find_record(root, record_id)
+        if len(matches) != 1:
+            print(f'warning: no single record {record_id!r}; skipped', file=sys.stderr)
+            continue
+        path, record = matches[0]
+        record['event'] = args.event
+        write_record(path, record)
+        changed += 1
+    print(f'Tagged {changed} record(s) with event {args.event}.')
+    return 0
 
 
 def build_parser():
@@ -330,6 +430,7 @@ def build_parser():
     capture.add_argument('--why', default='', help='what is interesting about it')
     capture.add_argument('--topic', action='append', default=[])
     capture.add_argument('--type', default='resource', choices=TYPES)
+    capture.add_argument('--event', default='', help='event id (default: config current)')
 
 
     draft = sub.add_parser('draft', help='start a detailed local (private) note')
@@ -338,6 +439,7 @@ def build_parser():
     draft.add_argument('--topic', action='append', default=[])
     draft.add_argument('--type', default='lesson', choices=TYPES)
     draft.add_argument('--summary', default='', help='draft public summary, if already clear')
+    draft.add_argument('--event', default='', help='event id (default: config current)')
 
     sub.add_parser('drafts', help='list local drafts and their publication state')
 
@@ -364,6 +466,7 @@ def build_parser():
     importer.add_argument('--exclude', action='append', default=[],
                           help='URL to record as deliberately excluded')
     importer.add_argument('--reason', default='', help='why the excluded URL is out')
+    importer.add_argument('--event', default='', help='event id for new records')
     importer.add_argument('--dry-run', action='store_true')
 
 
@@ -377,6 +480,21 @@ def build_parser():
     links.add_argument('--strict', action='store_true',
                        help='treat blocked responses as failures')
 
+
+    event = sub.add_parser('event', help='show or set the current event')
+    event.add_argument('id', nargs='?', default='')
+
+    tag = sub.add_parser('tag-event', help='attach existing records to an event')
+    tag.add_argument('event')
+    tag.add_argument('ids', nargs='+')
+
+    attach = sub.add_parser('attach', help='attach a screenshot to a record')
+    attach.add_argument('id')
+    attach.add_argument('file')
+    attach.add_argument('--alt', required=True, help='text alternative for the image')
+    attach.add_argument('--caption', default='')
+    attach.add_argument('--credit', default='')
+
     question = sub.add_parser('question', help='record an open research question')
     lesson = sub.add_parser('lesson', help='record an experiential lesson')
     experiment = sub.add_parser('experiment', help='record an experiment or its plan')
@@ -386,6 +504,7 @@ def build_parser():
         p.add_argument('--notes', default='')
         p.add_argument('--source', default='')
         p.add_argument('--topic', action='append', default=[])
+        p.add_argument('--event', default='', help='event id (default: config current)')
     lesson.add_argument('--outcome', default='', choices=('', 'worked', 'failed', 'mixed', 'unknown'))
     return parser
 
@@ -402,7 +521,8 @@ def main(argv=None):
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
-        'check-links': cmd_check_links,
+        'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,
+        'tag-event': cmd_tag_event,
     }
     if args.command in ('question', 'lesson', 'experiment'):
         return _cmd_reflective(root, args, args.command)

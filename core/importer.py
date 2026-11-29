@@ -143,7 +143,7 @@ def _match(section, sources, by_url, by_title):
 
 
 def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason='',
-         topics_map=None, ids_map=None, summaries_map=None):
+         topics_map=None, ids_map=None, summaries_map=None, event=''):
     """Work out what an import would do. Returns (plan_dict, exclusions)."""
     document = parse_document(Path(path).read_text(encoding='utf-8'))
     topics_map = topics_map or {}
@@ -228,6 +228,7 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason='',
         'new_records': unmatched_sections,
         'exclusions': excluded,
         'topics': list(topics),
+        'event': event,
     }
     result['missing_from_file'] = _missing_from_file(root, records)
     return result
@@ -282,6 +283,8 @@ def apply(root, result):
             'evidence': [],
             'next_steps': 'Edit the auto-generated summary, then review the sources before approval.',
         }
+        if result.get('event'):
+            record['event'] = result['event']
         if entry['notes']:
             record['notes'] = entry['notes']
         write_record(path, record)

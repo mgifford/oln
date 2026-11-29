@@ -102,8 +102,11 @@ unused subscription placeholder.
 | Environment-block exceptions so a network block is not reported as link rot | `config/link-check-exceptions.json` | `tests/test_links.py` |
 | Blocked-domain policy (X, Grok, Grokipedia) enforced in validation, import and promotion | `core/model.py`, `core/validate.py`, `core/importer.py` | `tests/test_validate.py`, `tests/test_import.py`, `tests/test_notes.py` |
 | Editorial maps for import ids, topics and summaries | `core/importer.py` | `tests/test_import.py` |
+| Event registry, event pages and current-event defaults | `config/events.json`, `core/events.py`, `core/build.py` | `tests/test_events.py` |
+| Bulk tagging of existing records to an event | `core/cli.py` | `tests/test_events.py` |
+| Screenshot attachment with required alt text, dimensions and figure rendering | `core/media.py`, `core/cli.py` | `tests/test_events.py` |
 
-Total: 73 tests. The two new seeds are `pending`, like the rest.
+Total: 90 tests. The two new seeds are `pending`, like the rest.
 
 Still not implemented from the original Phase 1 list: nothing was removed, but the
 contribution page, topic pages and draft workflow are not covered by an automated

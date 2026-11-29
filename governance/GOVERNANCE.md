@@ -66,6 +66,19 @@ This repository is public. Private collections belong in a separate repository o
 confidentiality boundary: anything committed here should be assumed publishable. Do not
 publish participant identities or identifiable data without documented consent.
 
+## Screenshots and images
+
+- A screenshot must have alt text that says what it shows, not "screenshot". `attach`
+  refuses an image without it.
+- Never publish identifiable patients, clients, participants or colleagues without
+  documented consent. Crop, blur or do not publish.
+- Conference slides are usually the speaker's copyright. Photograph or attach only what you
+  have permission to share, and credit the source in the caption.
+- Review every image for incidental personal data before approval: names in a header bar, a
+  browser profile, a notification, a patient banner.
+- Images live in `media/`, are served from the node's own site, and are never fetched from a
+  third party at page load.
+
 ## Licensing
 
 Publish links and original annotations by default. Do not copy source content whose licence

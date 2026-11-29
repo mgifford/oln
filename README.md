@@ -112,6 +112,9 @@ public repository.
 | `drift` | Report divergence between a draft and its public record |
 | `import` | Import a curated Markdown compilation without duplicating sources |
 | `check-links` | Check that recorded source URLs still resolve |
+| `event` | List events, or set the current one used for new records |
+| `tag-event` | Attach existing records to an event |
+| `attach` | Add a screenshot to a record, with required alt text |
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
@@ -133,6 +136,7 @@ docs/       shared documentation and decision records
 config/     this node's identity, sources, topics, network, ownership map
 knowledge/  this node's published records
 governance/ this node's rules
+media/      screenshots attached to records (served from this site)
 local/      detailed private notes and drafts (gitignored, never deployed)
 ```
 
@@ -143,6 +147,35 @@ is why the test suite can build a different node from a copied config.
 Records use a small common envelope with type-specific extensions; see
 `schemas/record.schema.json`. Unknown fields are reported as warnings and never exported.
 Absent metadata means unknown. Dates, authors and licences are never guessed.
+
+## Events
+
+A record can name the event it came from, so an idea can be traced to the room it was heard
+in rather than to a memory of a week.
+
+```sh
+python3 scripts/oln.py event                 # list; * marks the current event
+python3 scripts/oln.py event gdhf-2026       # new captures and drafts use this event
+python3 scripts/oln.py tag-event ehrcon26 health-clinical-systems health-us-federal-ehr
+```
+
+Events live in `config/events.json`. Each gets a page at `events/<id>.html`, and a record's
+metadata links to its event page. The current event is used automatically by `capture`,
+`draft`, `question`, `lesson`, `experiment` and `import`, so at a conference the flag is not
+repeated.
+
+## Screenshots
+
+```sh
+python3 scripts/oln.py attach health-interoperability slide.png \
+  --alt "Slide listing four FHIR profiling requirements" \
+  --caption "Opening slide" --credit "GDHF 2026 session"
+```
+
+Alt text is required and the command refuses to run without it. Images are copied into
+`media/<record-id>/`, width and height are read from the file header so the page does not
+jump while loading, and the site renders a `<figure>` with caption and credit. Review every
+image for personal data before approval: names, faces, patient banners, browser profiles.
 
 ## Checking links
 

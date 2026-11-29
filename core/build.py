@@ -8,6 +8,7 @@ import json, shutil
 from pathlib import Path
 from .model import safe_url
 from .model import ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug
+from .events import load_events, describe
 from .validate import export_errors
 
 TYPE_LABELS = {
@@ -43,6 +44,13 @@ def records(root, preview=False):
             {k: s[k] for k in ('url', 'position', 'revision') if k in s}
             for s in r.get('sources', []) if safe_url(s.get('url'))
         ]
+        item['media'] = [
+            {k: m[k] for k in ('path', 'alt', 'caption', 'credit', 'width', 'height')
+             if k in m}
+            for m in r.get('media', [])
+            if isinstance(m, dict) and isinstance(m.get('path'), str)
+            and m['path'].startswith('media/') and '..' not in m['path']
+        ]
         item['evidence'] = [
             {k: e[k] for k in ('url', 'type', 'summary', 'limitations') if k in e}
             for e in r.get('evidence', [])
@@ -60,7 +68,7 @@ def _paragraphs(text):
 def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
-             ('contribute.html', 'Contribute')]
+             ('events/index.html', 'Events'), ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
@@ -85,16 +93,31 @@ def _page(cfg, title, body, current, preview, prefix=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
-def _render_record(r, prefix='', registry=None):
-    meta = [f'Type: {r["type"]}', f'Status: {r["review_status"]}']
+def _render_record(r, prefix='', registry=None, events=None):
+    meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}']
     if r.get('relationship'):
-        meta.append(f'Relationship: {r["relationship"]}')
+        meta.append(f'Relationship: {esc(r["relationship"])}')
     if r.get('captured_at'):
-        meta.append(f'Captured: {r["captured_at"]}')
+        meta.append(f'Captured: {esc(r["captured_at"])}')
     if r.get('licence') and r['licence'] != 'unknown':
-        meta.append(f'Licence: {r["licence"]}')
+        meta.append(f'Licence: {esc(r["licence"])}')
+    if r.get('event'):
+        events = events or {}
+        label = events.get(r['event'], {}).get('name', r['event'])
+        meta.append(f'Event: <a href="{prefix}events/{esc(r["event"])}.html">{esc(label)}</a>')
 
     registry = registry or {}
+    figures = ''.join(
+        '<figure><img src="{src}" alt="{alt}"{size} loading="lazy">{caption}</figure>'.format(
+            src=esc(prefix + item['path']), alt=esc(item['alt']),
+            size=(f' width="{int(item["width"])}" height="{int(item["height"])}"'
+                  if item.get('width') and item.get('height') else ''),
+            caption=(f'<figcaption>{esc(item["caption"])}'
+                     + (f' ({esc(item["credit"])})' if item.get('credit') else '')
+                     + '</figcaption>')
+            if item.get('caption') or item.get('credit') else '')
+        for item in (r.get('media') or []))
+
     topics = ''
     if r.get('topics'):
         parts = []
@@ -128,7 +151,7 @@ def _render_record(r, prefix='', registry=None):
     return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
             f'<h3>{esc(r["title"])}</h3>'
             f'<p class="meta">{". ".join(meta)}.</p>'
-            f'<p>{esc(r["summary"])}</p>{notes}{topics}{related}'
+            f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
             f'<h4>Sources and positions</h4><ul>{links}</ul>'
             f'<h4>Evidence</h4>{evidence_html}{steps}</article>')
 
@@ -139,7 +162,7 @@ def _sorted_rows(rows):
     return sorted(ordered, key=lambda r: r.get('captured_at') or '', reverse=True)
 
 
-def _index(cfg, rows, preview, registry=None, prefix=''):
+def _index(cfg, rows, preview, registry=None, prefix='', events=None):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -151,7 +174,7 @@ def _index(cfg, rows, preview, registry=None, prefix=''):
     for kind in order:
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
-        cards = ''.join(_render_record(r, prefix, registry) for r in by_type[kind])
+        cards = ''.join(_render_record(r, prefix, registry, events) for r in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
 
     total = len(rows)
@@ -291,12 +314,12 @@ def _topics_index(cfg, buckets, registry, preview):
     return _page(cfg, 'Topics | ' + cfg['name'], body, 'Topics', preview, '../')
 
 
-def _topic_page(cfg, topic_id, bucket, registry, preview):
+def _topic_page(cfg, topic_id, bucket, registry, preview, events=None):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
         intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
-        listing = ''.join(_render_record(r, '../', registry) for r in records)
+        listing = ''.join(_render_record(r, '../', registry, events) for r in records)
     else:
         intro = (f'<p>No published records in this topic yet. Records appear here after '
                  f'a reviewer approves them.</p>')
@@ -305,6 +328,52 @@ def _topic_page(cfg, topic_id, bucket, registry, preview):
                    f'knowledge library</a>.</p>')
     body = f'<h2>{esc(label)}</h2>' + intro + listing
     return _page(cfg, f'{label} | {cfg["name"]}', body, 'Topics', preview, '../')
+
+
+
+def _events_index(cfg, rows, events, preview):
+    by_event = {}
+    for record in rows:
+        if record.get('event'):
+            by_event.setdefault(record['event'], []).append(record)
+    items = []
+    for event_id, event in sorted(events.items(),
+                                  key=lambda item: item[1].get('start', ''), reverse=True):
+        records = _sorted_rows(by_event.get(event_id, []))
+        count = _plural(len(records), 'record', 'records')
+        when = esc(describe(event))
+        items.append(
+            f'<li><a href="{event_id}.html">{esc(event.get("name", event_id))}</a>'
+            f' ({when}) — {count}</li>')
+    unknown = sorted(set(by_event) - set(events))
+    for event_id in unknown:
+        items.append(f'<li><a href="{event_id}.html">{esc(event_id)}</a> '
+                     f'({_plural(len(by_event[event_id]), "record", "records")})</li>')
+    body = ('<h2>Events</h2><p>Where a record came from. Conferences, workshops and other '
+            'gatherings, so an idea can be traced back to the room it was heard in.</p>'
+            + (f'<ul>{"".join(items)}</ul>' if items else
+               '<p>No events recorded yet.</p>'))
+    return _page(cfg, 'Events | ' + cfg['name'], body, 'Events', preview, '../')
+
+
+def _event_page(cfg, event_id, event, records, registry, events, preview):
+    name = event.get('name', event_id) if event else event_id
+    details = []
+    if event:
+        if event.get('start'):
+            details.append(esc(describe(event)))
+        if event.get('url'):
+            details.append(f'<a href="{esc(event["url"])}">Event website</a>')
+        if event.get('note'):
+            details.append(esc(event['note']))
+    intro = f'<p>{" · ".join(details)}</p>' if details else ''
+    listing = ''.join(_render_record(r, '../', registry, events)
+                      for r in _sorted_rows(records))
+    if not records:
+        listing = ('<p>No published records from this event yet. Records appear here after '
+                   'review.</p>')
+    body = f'<h2>{esc(name)}</h2>{intro}{listing}'
+    return _page(cfg, f'{name} | {cfg["name"]}', body, 'Events', preview, '../')
 
 
 def build(root=ROOT, preview=False):
@@ -344,7 +413,9 @@ def build(root=ROOT, preview=False):
             json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     registry = load_registry(root)
-    (out / 'index.html').write_text(_index(cfg, rows, preview, registry), encoding='utf-8')
+    events = load_events(root)
+    (out / 'index.html').write_text(
+        _index(cfg, rows, preview, registry, '', events), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview), encoding='utf-8')
 
     buckets = _topic_buckets(rows, registry)
@@ -354,7 +425,24 @@ def build(root=ROOT, preview=False):
         _topics_index(cfg, buckets, registry, preview), encoding='utf-8')
     for topic_id, bucket in buckets.items():
         (topics_dir / f'{topic_id}.html').write_text(
-            _topic_page(cfg, topic_id, bucket, registry, preview), encoding='utf-8')
+            _topic_page(cfg, topic_id, bucket, registry, preview, events), encoding='utf-8')
+
+    by_event = {}
+    for record in rows:
+        if record.get('event'):
+            by_event.setdefault(record['event'], []).append(record)
+    events_dir = out / 'events'
+    events_dir.mkdir()
+    (events_dir / 'index.html').write_text(
+        _events_index(cfg, rows, events, preview), encoding='utf-8')
+    for event_id in set(by_event) | set(events):
+        (events_dir / f'{event_id}.html').write_text(
+            _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
+                        registry, events, preview), encoding='utf-8')
+
+    media = Path(root) / 'media'
+    if media.is_dir():
+        shutil.copytree(media, out / 'media')
     return out
 
 

@@ -10,6 +10,7 @@
   ],
   "node": [
     "local",
+    "media",
     "config",
     "knowledge",
     "governance",

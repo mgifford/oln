@@ -28,7 +28,7 @@ from .model import ID_RE, banned_host, contact_hits, safe_url, slug, today, writ
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
-              'topics')
+              'topics', 'event')
 PUBLIC_SECTION = 'Public notes'
 SKELETON = """## Context
 
@@ -115,7 +115,7 @@ def list_drafts(root, cfg=None):
 
 
 def create_draft(root, title, sources=(), topics=(), public_summary='',
-                 kind='lesson', cfg=None):
+                 kind='lesson', cfg=None, event=''):
     directory = draft_dir(root, cfg)
     directory.mkdir(parents=True, exist_ok=True)
     existing = {d['id'] for d in list_drafts(root, cfg)}
@@ -128,6 +128,8 @@ def create_draft(root, title, sources=(), topics=(), public_summary='',
                       'topics': list(topics), 'sources': list(sources)}}
     if public_summary:
         draft['meta']['public_summary'] = public_summary
+    if event:
+        draft['meta']['event'] = event
     path = directory / f'{candidate}.md'
     path.write_text(render_draft(draft), encoding='utf-8')
     return candidate, path
@@ -211,6 +213,8 @@ def promote(root, draft_id, cfg=None):
     notes = public_section(draft['body'])
     if notes:
         record['notes'] = notes
+    if meta.get('event'):
+        record['event'] = meta['event']
     if meta.get('outcome'):
         record['outcome'] = meta['outcome']
 

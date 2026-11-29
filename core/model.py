@@ -24,12 +24,13 @@ PERMISSIONS = ('allow', 'deny', 'unknown')
 # listed here never reaches a published file.
 PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'relationship', 'next_steps', 'review_status', 'language',
-                 'licence', 'captured_at', 'updated_at', 'related')
+                 'licence', 'captured_at', 'updated_at', 'related', 'event')
 
 # All fields the validator understands. Unknown keys are warnings, not errors.
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {
     'visibility', 'sources', 'evidence', 'review_history', 'outcome',
-    'ai_processing', 'redistribution', 'context', 'community', 'maintainer'}
+    'ai_processing', 'redistribution', 'context', 'community', 'maintainer',
+    'media'}
 
 
 def today():

@@ -24,6 +24,9 @@ def node(directory, records=()):
     (root / 'knowledge').mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / 'config/node.json', root / 'config/node.json')
     shutil.copy(ROOT / 'config/network.json', root / 'config/network.json')
+    for name in ('events.json', 'topics.json'):
+        if (ROOT / 'config' / name).exists():
+            shutil.copy(ROOT / 'config' / name, root / 'config' / name)
     for item in records:
         (root / 'knowledge' / f'{item["id"]}.json').write_text(
             json.dumps(item, indent=2), encoding='utf-8')
