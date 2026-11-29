@@ -81,6 +81,10 @@ unused subscription placeholder.
    manifest reports `"licence": "unknown"`. No licence was invented.
 3. **`reviewer` defaults to `unknown`.** Set `OLN_REVIEWER` or pass `--reviewer` so the
    review history names a person.
+4. **The nine health records were approved on 2026-11-29** at the maintainer's instruction.
+   Each review note records the link check from that day (77 ok, 5 blocked, 4 unreachable,
+   0 not-found) and names the blocked or unreachable sources per record. Blocked responses
+   are bot filters, not evidence that a page is gone.
 
 ## Added after Phase 1: conference capture workflow
 
@@ -93,8 +97,9 @@ unused subscription placeholder.
 | Newest-first ordering within each type | `core/build.py` | `tests/test_build.py` |
 | Two verified seed records (Drupal accessibility, Open Source Guides) | `knowledge/` | `python3 scripts/oln.py validate` |
 | Bulk import with section matching, source de-duplication and persistent exclusions | `core/importer.py`, `core/cli.py` | `tests/test_import.py` (9 tests) |
+| Link integrity check with conservative classification and per-record attribution | `core/links.py`, `core/cli.py` | `tests/test_links.py` (10 tests) |
 
-Total: 58 tests. The two new seeds are `pending`, like the rest.
+Total: 68 tests. The two new seeds are `pending`, like the rest.
 
 Still not implemented from the original Phase 1 list: nothing was removed, but the
 contribution page, topic pages and draft workflow are not covered by an automated

@@ -277,6 +277,21 @@ def cmd_import(root, args):
     return 0
 
 
+
+def cmd_check_links(root, args):
+    from .links import check, report, failures, blocked, write_json
+    result = check(root, record_id=args.record, timeout=args.timeout, workers=args.workers)
+    print(report(result, include_blocked=args.include_blocked))
+    if args.json:
+        write_json(result, Path(root) / args.json if not Path(args.json).is_absolute()
+                   else Path(args.json))
+        print(f'Report written to {args.json}')
+    failing = failures(result)
+    if args.strict and blocked(result):
+        failing = dict(failing, **blocked(result))
+    return 1 if failing else 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -337,6 +352,17 @@ def build_parser():
     importer.add_argument('--reason', default='', help='why the excluded URL is out')
     importer.add_argument('--dry-run', action='store_true')
 
+
+    links = sub.add_parser('check-links', help='check that recorded source URLs still resolve')
+    links.add_argument('--record', default='', help='only check one record id')
+    links.add_argument('--timeout', type=int, default=15)
+    links.add_argument('--workers', type=int, default=8)
+    links.add_argument('--json', default='', help='write a JSON report to this path')
+    links.add_argument('--include-blocked', action='store_true',
+                       help='also list 401/403/429 responses')
+    links.add_argument('--strict', action='store_true',
+                       help='treat blocked responses as failures')
+
     question = sub.add_parser('question', help='record an open research question')
     lesson = sub.add_parser('lesson', help='record an experiential lesson')
     experiment = sub.add_parser('experiment', help='record an experiment or its plan')
@@ -362,6 +388,7 @@ def main(argv=None):
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
+        'check-links': cmd_check_links,
     }
     if args.command in ('question', 'lesson', 'experiment'):
         return _cmd_reflective(root, args, args.command)

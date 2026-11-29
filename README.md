@@ -103,6 +103,7 @@ public repository.
 | `promote` | Condense a local draft into a pending public record |
 | `drift` | Report divergence between a draft and its public record |
 | `import` | Import a curated Markdown compilation without duplicating sources |
+| `check-links` | Check that recorded source URLs still resolve |
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
@@ -134,6 +135,21 @@ is why the test suite can build a different node from a copied config.
 Records use a small common envelope with type-specific extensions; see
 `schemas/record.schema.json`. Unknown fields are reported as warnings and never exported.
 Absent metadata means unknown. Dates, authors and licences are never guessed.
+
+## Checking links
+
+A record claims a source. If the source has moved, the record is weaker than it looks:
+
+```sh
+python3 scripts/oln.py check-links --include-blocked
+python3 scripts/oln.py check-links --record health-clinical-systems --json local/links.json
+```
+
+Only `broken` (4xx), `error` (5xx) and `unreachable` (DNS/TLS/timeout) count as failures
+and set a non-zero exit code. `blocked` (401/403/429) is advisory, because a check that
+treats every bot filter as link rot gets ignored within a week. Nothing is edited
+automatically: a person decides whether to replace a link, drop the claim, or accept that
+the page is gone.
 
 ## Evidence and disagreement
 
