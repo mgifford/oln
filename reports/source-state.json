@@ -29,10 +29,10 @@
     },
     "drupal-core-lab": {
       "detail": "commit 2026-11-29",
-      "detected": "978866260308a69b721c70e335d39edf26d3709c",
+      "detected": "4c1f2e1522ce21193f985b8d154ab27a1ac213bf",
       "detected_at": "2026-11-29",
-      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
-      "reviewed": "978866260308a69b721c70e335d39edf26d3709c",
+      "note": "Revision 4c1f2e1 adds #2951317 regression investigation evidence (PR #157). Monitored repository activity; no claim in the linked record changed, so no record edit was made.",
+      "reviewed": "4c1f2e1522ce21193f985b8d154ab27a1ac213bf",
       "reviewed_at": "2026-11-29",
       "reviewed_by": "OLN agent (baseline)"
     },

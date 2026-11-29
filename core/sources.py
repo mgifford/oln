@@ -155,12 +155,20 @@ def check(root, fetcher=fetch, dry_run=False):
     return report
 
 
-def review(root, source_id, reviewer='', note=''):
-    """Mark the currently detected revision as reviewed."""
+def review(root, source_id, reviewer='', note='', force=False):
+    """Mark the currently detected revision as reviewed.
+
+    Refuses a stale detection: reviewing yesterday's revision while a newer one exists
+    would record a review that never happened.
+    """
     state = load_state(root)
     entry = state.get('sources', {}).get(source_id)
     if not entry or not entry.get('detected'):
         raise ValueError(f'no detected revision for {source_id!r}; run check-sources first')
+    if not force and entry.get('detected_at') != today():
+        raise ValueError(f'the detected revision for {source_id!r} is from '
+                         f'{entry.get("detected_at")}; run check-sources first '
+                         f'(or pass --force)')
     entry['reviewed'] = entry['detected']
     entry['reviewed_at'] = today()
     entry['reviewed_by'] = reviewer or os.environ.get('OLN_REVIEWER', 'unknown')

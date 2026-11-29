@@ -48,6 +48,9 @@ change.
 
 - GitHub API calls are unauthenticated locally (60 per hour) and authenticated in CI. A
   rate-limited run reports errors rather than false changes.
+- `review-source` refuses a detection older than today, because reviewing yesterday's
+  revision while a newer one exists would record a review that never happened. This caught
+  a real case: `drupal-core-lab` gained a commit between the baseline and the first review.
 - `web` sources cannot distinguish a cosmetic change from a substantive one. That judgement
   stays with the reviewer.
 - State lives in `reports/source-state.json` and is committed, so a revision change is a

@@ -214,7 +214,8 @@ def cmd_check_sources(root, args):
 def cmd_review_source(root, args):
     from .sources import review
     try:
-        entry = review(root, args.id, reviewer=args.reviewer, note=args.note)
+        entry = review(root, args.id, reviewer=args.reviewer, note=args.note,
+                       force=args.force)
     except ValueError as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 1
@@ -529,6 +530,8 @@ def build_parser():
     review_source.add_argument('id')
     review_source.add_argument('--note', default='')
     review_source.add_argument('--reviewer', default='')
+    review_source.add_argument('--force', action='store_true',
+                               help='review a stale detection without re-checking')
 
     changes = sub.add_parser('changes', help='tracked sources changed since last review')
     changes.add_argument('--strict', action='store_true')

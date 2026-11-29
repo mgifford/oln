@@ -111,6 +111,18 @@ class TestReview(unittest.TestCase):
             self.assertEqual(pending, {'page-one'})
             self.assertEqual(load_state(root)['sources']['repo-one']['reviewed_by'], 'Tester')
 
+    def test_stale_detection_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            state = load_state(root)
+            state['sources']['repo-one']['detected_at'] = '2026-01-01'
+            (root / 'reports/source-state.json').write_text(json.dumps(state), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                review(root, 'repo-one')
+            entry = review(root, 'repo-one', force=True)
+            self.assertEqual(entry['reviewed'], 'a' * 40)
+
     def test_review_requires_a_detected_revision(self):
         with tempfile.TemporaryDirectory() as d:
             root = node_with_sources(d)
