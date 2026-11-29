@@ -160,6 +160,13 @@ python3 scripts/oln.py event gdhf-2026       # new captures and drafts use this 
 python3 scripts/oln.py tag-event ehrcon26 health-clinical-systems health-us-federal-ehr
 ```
 
+An event can nominate one record as its summary, which renders first on the event page with
+the other records below:
+
+```sh
+python3 scripts/oln.py event ehrcon26 --summary ehrcon26-takeaways
+```
+
 Events live in `config/events.json`. Each gets a page at `events/<id>.html`, and a record's
 metadata links to its event page. The current event is used automatically by `capture`,
 `draft`, `question`, `lesson`, `experiment` and `import`, so at a conference the flag is not
@@ -192,6 +199,16 @@ draft is still created with the link and description, and the command says so.
 The output is a **local draft**, never a record. OCR on a 1024px conference photograph
 catches headings and misses body text, and it will happily transcribe a name badge, so a
 person condenses it before anything is published.
+
+Most slides carry little worth keeping, so triage before drafting:
+
+```sh
+python3 scripts/oln.py photo <url> --scan          # read and report, create nothing
+python3 scripts/oln.py photo <url> --min-chars 80  # skip slides with thin text
+```
+
+Draft only the slides that say something. A good one becomes a record whose summary says
+what the slide argued, with the photo as its source.
 
 ## Checking links
 

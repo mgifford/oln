@@ -97,6 +97,32 @@ class TestEventPages(unittest.TestCase):
             self.assertIn('No published records from this event yet', page)
 
 
+class TestEventSummary(unittest.TestCase):
+    def test_summary_record_is_shown_first_and_only_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='takeaways', title='What I took away', review_status='approved',
+                       event='gdhf-2026'),
+                record(id='talk', title='A talk', review_status='approved',
+                       event='gdhf-2026'),
+            ])
+            self.assertEqual(main(['--root', str(root), 'event', 'gdhf-2026',
+                                   '--summary', 'takeaways']), 0)
+            main(['--root', str(root), 'build'])
+            page = (root / 'site/events/gdhf-2026.html').read_text(encoding='utf-8')
+            self.assertIn('<h3>Summary</h3>', page)
+            self.assertIn('What I took away', page)
+            self.assertIn('<h3>Records from this event</h3>', page)
+            self.assertEqual(page.count('What I took away'), 1)
+            self.assertIn('<h4>A talk</h4>', page)
+
+    def test_summary_must_belong_to_the_event(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='other', event='ehrcon26')])
+            self.assertEqual(main(['--root', str(root), 'event', 'gdhf-2026',
+                                   '--summary', 'other']), 2)
+
+
 class TestScreenshots(unittest.TestCase):
     def test_attach_copies_and_renders(self):
         with tempfile.TemporaryDirectory() as d:

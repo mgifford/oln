@@ -311,6 +311,7 @@ def cmd_check_links(root, args):
 
 
 def cmd_event(root, args):
+    from .events import set_summary
     events = load_events(root)
     if args.id:
         try:
@@ -319,6 +320,19 @@ def cmd_event(root, args):
             print(f'error: {exc}', file=sys.stderr)
             return 2
         print(f'Current event is now {current}.')
+    if args.summary:
+        event_id = args.id or current_event(root)
+        matches = find_record(root, args.summary)
+        if len(matches) != 1:
+            print(f'error: no single record {args.summary!r}', file=sys.stderr)
+            return 2
+        record = matches[0][1]
+        if record.get('event') != event_id:
+            print(f'error: {args.summary!r} is not tagged with event {event_id!r}; '
+                  f'tag it first', file=sys.stderr)
+            return 2
+        set_summary(root, event_id, args.summary)
+        print(f'{args.summary} is now the summary for {event_id}.')
     current = current_event(root)
     if not events:
         print('No config/events.json in this node.')
@@ -402,7 +416,7 @@ def cmd_tag_event(root, args):
 
 
 def cmd_photo(root, args):
-    from .flickr import import_photo, ocr_available
+    from .flickr import import_photo, ocr_available, read_photo
     cfg = load(root / 'config/node.json')
     event = args.event or current_event(root)
     failures = 0
@@ -411,9 +425,23 @@ def cmd_photo(root, args):
               file=sys.stderr)
     for url in args.urls:
         try:
+            if args.scan:
+                read = read_photo(url, run_ocr=not args.no_ocr)
+                text = read['text']
+                print(f'{url}  {len(text)} characters')
+                if text:
+                    print('  ' + ' / '.join(text.splitlines()[:4])[:300])
+                elif read['note']:
+                    print('  ' + read['note'])
+                continue
+            read = read_photo(url, run_ocr=not args.no_ocr)
+            if args.min_chars and len(read['text']) < args.min_chars:
+                print(f'Skipped {url}: only {len(read["text"])} characters recognised '
+                      f'(minimum {args.min_chars}).')
+                continue
             draft_id, info = import_photo(root, url, event=event, title=args.title or '',
                                           topic=args.topic, run_ocr=not args.no_ocr,
-                                          cfg=cfg)
+                                          cfg=cfg, read=read)
         except (OSError, ValueError, RuntimeError) as exc:
             print(f'error: {url}: {exc}', file=sys.stderr)
             failures += 1
@@ -514,6 +542,8 @@ def build_parser():
 
     event = sub.add_parser('event', help='show or set the current event')
     event.add_argument('id', nargs='?', default='')
+    event.add_argument('--summary', default='',
+                       help='record id to show as the summary of that event')
 
     photo = sub.add_parser('photo', help='draft text from Flickr photos of slides')
     photo.add_argument('urls', nargs='+')
@@ -521,6 +551,10 @@ def build_parser():
     photo.add_argument('--title', default='')
     photo.add_argument('--topic', action='append', default=[])
     photo.add_argument('--no-ocr', action='store_true')
+    photo.add_argument('--scan', action='store_true',
+                       help='read the image and report, without creating a draft')
+    photo.add_argument('--min-chars', type=int, default=0,
+                       help='skip photos whose recognised text is shorter than this')
 
     tag = sub.add_parser('tag-event', help='attach existing records to an event')
     tag.add_argument('event')

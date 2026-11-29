@@ -35,6 +35,18 @@ def set_current(root, event_id):
     return data['current']
 
 
+def set_summary(root, event_id, record_id):
+    path = Path(root) / EVENTS_PATH
+    data = json.loads(path.read_text(encoding='utf-8'))
+    for event in data.get('events', []):
+        if event['id'] == event_id:
+            event['summary_record'] = record_id
+            path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n',
+                            encoding='utf-8')
+            return record_id
+    raise ValueError(f'{event_id!r} is not in {EVENTS_PATH}')
+
+
 def describe(event):
     start, end = event.get('start', ''), event.get('end', '')
     when = start if start == end else f'{start} to {end}'

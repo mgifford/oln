@@ -80,14 +80,12 @@ def is_flickr_photo(url):
             and (parts.hostname or '').lower() in ALLOWED_HOSTS)
 
 
-def import_photo(root, url, event='', title='', topic=None, run_ocr=True,
-                 fetch=fetch_page, ocr=ocr_image, download=fetch_image,
-                 available=ocr_available, cfg=None):
-    """Create a local draft from one Flickr photo. Returns (draft_id, info)."""
+def read_photo(url, fetch=fetch_page, ocr=ocr_image, download=fetch_image,
+               available=ocr_available, run_ocr=True):
+    """Read one Flickr photo. Returns metadata, recognised text and a note."""
     if not is_flickr_photo(url):
         raise ValueError('only public Flickr photo pages are accepted')
-    html = fetch(url)
-    meta = parse_page(html)
+    meta = parse_page(fetch(url))
     image_url = meta.get('image')
     if not image_url:
         raise ValueError('the photo page did not expose an image')
@@ -104,6 +102,16 @@ def import_photo(root, url, event='', title='', topic=None, run_ocr=True,
                 note = 'No text was recognised; the photo may show a room, people or a blank screen.'
         else:
             note = 'tesseract is not installed, so no text was read from the image.'
+    return {'meta': meta, 'text': text, 'note': note, 'url': url}
+
+
+def import_photo(root, url, event='', title='', topic=None, run_ocr=True,
+                 fetch=fetch_page, ocr=ocr_image, download=fetch_image,
+                 available=ocr_available, cfg=None, read=None):
+    """Create a local draft from one Flickr photo. Returns (draft_id, info)."""
+    read = read or read_photo(url, fetch=fetch, ocr=ocr, download=download,
+                              available=available, run_ocr=run_ocr)
+    meta, text, note = read['meta'], read['text'], read['note']
 
     description = meta.get('description', '')
     heading = title

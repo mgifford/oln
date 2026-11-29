@@ -1,4 +1,4 @@
-import tempfile, unittest
+import pathlib, tempfile, unittest
 
 from core.cli import main
 from core.flickr import import_photo, is_flickr_photo, parse_page
@@ -61,6 +61,36 @@ class TestImport(unittest.TestCase):
             root = node(d)
             with self.assertRaises(ValueError):
                 import_photo(root, 'https://example.org/x')
+
+
+class TestTriage(unittest.TestCase):
+    def test_scan_creates_no_draft(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            image = root / 'photo.jpg'
+            image.write_bytes(b'x')
+            from core.flickr import read_photo
+            result = read_photo('https://www.flickr.com/photos/mgifford/3/',
+                                fetch=lambda url: PAGE,
+                                download=lambda url: image,
+                                available=lambda: True,
+                                ocr=lambda path: 'A slide heading')
+            self.assertEqual(result['text'], 'A slide heading')
+            self.assertFalse((root / 'local').exists())
+
+    def test_min_chars_skips_thin_slides(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            empty = {'meta': {'description': '', 'title': '', 'image': 'x'},
+                     'text': 'Too short', 'note': '', 'url': 'u'}
+            with mock.patch('core.flickr.read_photo', return_value=empty), \
+                    mock.patch('core.flickr.ocr_available', return_value=True):
+                status = main(['--root', str(root), 'photo',
+                               'https://www.flickr.com/photos/mgifford/4/',
+                               '--min-chars', '50'])
+            self.assertEqual(status, 0)
+            self.assertFalse((root / 'local/drafts').exists())
 
 
 class TestCommand(unittest.TestCase):

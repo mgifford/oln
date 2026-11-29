@@ -93,7 +93,8 @@ def _page(cfg, title, body, current, preview, prefix=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
-def _render_record(r, prefix='', registry=None, events=None):
+def _render_record(r, prefix='', registry=None, events=None, level=3):
+    head, sub = f'h{level}', f'h{level + 1}'
     meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}']
     if r.get('relationship'):
         meta.append(f'Relationship: {esc(r["relationship"])}')
@@ -146,14 +147,14 @@ def _render_record(r, prefix='', registry=None, events=None):
             summary=': ' + esc(e.get('summary', '')) if e.get('summary') else '')
         for e in r['evidence'])
     evidence_html = f'<ul>{evidence}</ul>' if evidence else '<p>No public evidence recorded.</p>'
-    steps = (f'<h4>Next steps</h4><p>{esc(r["next_steps"])}</p>'
+    steps = (f'<{sub}>Next steps</{sub}><p>{esc(r["next_steps"])}</p>'
              if r.get('next_steps') else '')
     return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
-            f'<h3>{esc(r["title"])}</h3>'
+            f'<{head}>{esc(r["title"])}</{head}>'
             f'<p class="meta">{". ".join(meta)}.</p>'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
-            f'<h4>Sources and positions</h4><ul>{links}</ul>'
-            f'<h4>Evidence</h4>{evidence_html}{steps}</article>')
+            f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
+            f'<{sub}>Evidence</{sub}>{evidence_html}{steps}</article>')
 
 
 def _sorted_rows(rows):
@@ -367,12 +368,23 @@ def _event_page(cfg, event_id, event, records, registry, events, preview):
         if event.get('note'):
             details.append(esc(event['note']))
     intro = f'<p>{" · ".join(details)}</p>' if details else ''
-    listing = ''.join(_render_record(r, '../', registry, events)
-                      for r in _sorted_rows(records))
-    if not records:
-        listing = ('<p>No published records from this event yet. Records appear here after '
-                   'review.</p>')
-    body = f'<h2>{esc(name)}</h2>{intro}{listing}'
+    summary_id = (event or {}).get('summary_record', '')
+    ordered = _sorted_rows(records)
+    summary = [r for r in ordered if r['id'] == summary_id]
+    rest = [r for r in ordered if r['id'] != summary_id]
+    parts = [f'<h2>{esc(name)}</h2>{intro}']
+    if summary:
+        parts.append('<h3>Summary</h3>')
+        parts.append(''.join(_render_record(r, '../', registry, events, level=4)
+                             for r in summary))
+    if rest:
+        parts.append('<h3>Records from this event</h3>')
+        parts.append(''.join(_render_record(r, '../', registry, events, level=4)
+                             for r in rest))
+    elif not summary:
+        parts.append('<p>No published records from this event yet. Records appear here '
+                     'after review.</p>')
+    body = ''.join(parts)
     return _page(cfg, f'{name} | {cfg["name"]}', body, 'Events', preview, '../')
 
 
