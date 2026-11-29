@@ -20,5 +20,6 @@
   "ai": {
     "provider": "none"
   },
-  "repository": "https://github.com/mgifford/oln"
+  "repository": "https://github.com/mgifford/oln",
+  "licence_note": "Software and content licensing are not yet decided. See README."
 }

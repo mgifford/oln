@@ -1,49 +1,274 @@
-import json, html, pathlib, shutil, re
-from urllib.parse import urlsplit
-ROOT=pathlib.Path(__file__).resolve().parents[1]
-def load(p): return json.loads(p.read_text())
-def esc(v): return html.escape(str(v),quote=True)
-def safe_url(u): return isinstance(u,str) and urlsplit(u).scheme in ('http','https') and bool(urlsplit(u).hostname)
+"""Static public build.
+
+Rendering only. Record primitives live in core.model; validation in core.validate.
+No node identity, owner or product name is hardcoded here: everything comes from
+config/node.json.
+"""
+import json, shutil
+from pathlib import Path
+from .model import safe_url
+from .model import ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS
+from .validate import export_errors
+
+TYPE_LABELS = {
+    'resource': 'Resources', 'project': 'Projects', 'practice': 'Practices',
+    'skill': 'Skills', 'question': 'Questions', 'experiment': 'Experiments',
+    'lesson': 'Lessons', 'disagreement': 'Disagreements', 'evidence': 'Evidence',
+}
+
+CSS = (
+    'body{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;'
+    'color-scheme:light dark;background:Canvas;color:CanvasText}'
+    'a{overflow-wrap:anywhere;color:LinkText}'
+    ':focus-visible{outline:3px solid;outline-offset:3px}'
+    'article{border-block-start:1px solid;padding-block:1rem}'
+    '.meta{font-size:1rem}'
+    'nav ul{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0}'
+    'input,select,textarea,button{font:inherit;max-width:100%}'
+    '[hidden]{display:none}'
+)
+
+
 def records(root, preview=False):
-    result=[]; ids=set()
-    for p in sorted((root/'knowledge').rglob('*.json')):
-        r=load(p)
-        if r.get('visibility')!='public' or r.get('review_status') not in (('approved','pending') if preview else ('approved',)): continue
-        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*',r['id']) or r['id'] in ids: raise ValueError('Invalid or duplicate ID')
+    """Exported record shapes, filtered by visibility and review status."""
+    result, ids = [], set()
+    for _, r, _error in iter_records(root):
+        if not is_public(r, preview):
+            continue
+        if r['id'] in ids:
+            raise ValueError(f'duplicate id {r["id"]}')
         ids.add(r['id'])
-        for k in ('title','type','summary'): 
-            if not isinstance(r[k],str): raise ValueError(k)
-        fields=['id','type','title','summary','topics','relationship','next_steps','review_status']
-        item={k:r[k] for k in fields if k in r}
-        item['sources']=[{k:s[k] for k in ('url','position','revision') if k in s} for s in r.get('sources',[]) if safe_url(s.get('url'))]
-        item['evidence']=[{k:e[k] for k in ('url','type','summary','limitations') if k in e} for e in r.get('evidence',[]) if isinstance(e,dict) and safe_url(e.get('url')) and e.get('visibility')=='public' and e.get('review_status')=='approved']
+        item = {k: r[k] for k in PUBLIC_FIELDS if k in r}
+        item['sources'] = [
+            {k: s[k] for k in ('url', 'position', 'revision') if k in s}
+            for s in r.get('sources', []) if safe_url(s.get('url'))
+        ]
+        item['evidence'] = [
+            {k: e[k] for k in ('url', 'type', 'summary', 'limitations') if k in e}
+            for e in r.get('evidence', [])
+            if isinstance(e, dict) and safe_url(e.get('url'))
+            and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
+        ]
         result.append(item)
     return result
 
-def build(root=ROOT,preview=False):
-    cfg=load(root/'config/node.json'); out=root/('preview' if preview else 'site')
-    if cfg['visibility']!='public': raise ValueError('Public build disabled for private node')
-    rows=records(root,preview)
-    if out.exists(): shutil.rmtree(out)
-    out.mkdir()
-    def write(name,data): (out/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+
+def _paragraphs(text):
+    return ''.join(f'<p>{esc(block)}</p>' for block in str(text).split('\n\n') if block.strip())
+
+
+def _nav(cfg, current, preview):
+    repo = cfg.get('repository', '')
+    items = [('index.html', 'Knowledge library'), ('contribute.html', 'Contribute')]
+    if repo:
+        items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
+        items.append((repo, 'Repository'))
+    links = ''.join(
+        '<li><a href="{href}"{current}>{label}</a></li>'.format(
+            href=esc(href), label=esc(label),
+            current=' aria-current="page"' if label == current else '')
+        for href, label in items)
+    return f'<nav aria-label="Main"><ul>{links}</ul></nav>'
+
+
+def _page(cfg, title, body, current, preview):
+    repo = esc(cfg.get('repository', ''))
+    note = esc(cfg.get('licence_note', ''))
+    footer_bits = [f'<a href="{repo}/blob/main/governance/GOVERNANCE.md">Governance</a>'] if repo else []
+    footer_bits.append('<a href="resources.json">Knowledge JSON</a>')
     if not preview:
-        write('resources.json',rows)
-        write('federation.json',{'schema_version':1,'id':cfg['id'],'name':cfg['name'],'resources':'resources.json'})
-    def count(n,one,many): return f'{n} {one if n==1 else many}'
-    cards=[]
+        footer_bits.append('<a href="federation.json">Federation manifest</a>')
+    footer = ' | '.join(footer_bits)
+    licence = f'<p>{note}</p>' if note else ''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
+
+
+def _render_record(r):
+    meta = [f'Type: {r["type"]}', f'Status: {r["review_status"]}']
+    if r.get('relationship'):
+        meta.append(f'Relationship: {r["relationship"]}')
+    if r.get('captured_at'):
+        meta.append(f'Captured: {r["captured_at"]}')
+    if r.get('licence') and r['licence'] != 'unknown':
+        meta.append(f'Licence: {r["licence"]}')
+
+    topics = f'<p>Topics: {esc(", ".join(r["topics"]))}</p>' if r.get('topics') else ''
+    notes = _paragraphs(r['notes']) if r.get('notes') else ''
+    related = ''
+    if r.get('related'):
+        links = ', '.join(f'<a href="#{esc(x)}">{esc(x)}</a>' for x in r['related'])
+        related = f'<p>Related: {links}</p>'
+
+    links = ''.join(
+        '<li><a href="{url}">{url}</a>{position}</li>'.format(
+            url=esc(s['url']),
+            position=': ' + esc(s['position']) if s.get('position') else '')
+        for s in r['sources'])
+    if not links:
+        links = '<li>No public source recorded.</li>'
+    evidence = ''.join(
+        '<li><a href="{url}">{label}</a>{summary}</li>'.format(
+            url=esc(e['url']), label=esc(e.get('type', 'Evidence')),
+            summary=': ' + esc(e.get('summary', '')) if e.get('summary') else '')
+        for e in r['evidence'])
+    evidence_html = f'<ul>{evidence}</ul>' if evidence else '<p>No public evidence recorded.</p>'
+    steps = (f'<h4>Next steps</h4><p>{esc(r["next_steps"])}</p>'
+             if r.get('next_steps') else '')
+    return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
+            f'<h3>{esc(r["title"])}</h3>'
+            f'<p class="meta">{". ".join(meta)}.</p>'
+            f'<p>{esc(r["summary"])}</p>{notes}{topics}{related}'
+            f'<h4>Sources and positions</h4><ul>{links}</ul>'
+            f'<h4>Evidence</h4>{evidence_html}{steps}</article>')
+
+
+def _index(cfg, rows, preview):
+    by_type = {}
     for r in rows:
-        links=''.join(f'<li><a href="{esc(s["url"])}">{esc(s["url"])}</a>{": "+esc(s["position"]) if s.get("position") else ""}</li>' for s in r['sources'])
-        evidence=''.join(f'<li><a href="{esc(e["url"])}">{esc(e.get("type","Evidence"))}</a>: {esc(e.get("summary",""))} {esc(e.get("limitations",""))}</li>' for e in r['evidence'])
-        meta=[f'Type: {esc(r["type"])}',f'Status: {esc(r["review_status"])}']
-        if r.get('relationship'): meta.append(f'Relationship: {esc(r["relationship"])}')
-        topics=f'<p>Topics: {esc(", ".join(r["topics"]))}</p>' if r.get('topics') else ''
-        steps=f'<h4>Next steps</h4><p>{esc(r["next_steps"])}</p>' if r.get('next_steps') else ''
-        cards.append(f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}"><h3>{esc(r["title"])}</h3><p class="meta">{". ".join(meta)}.</p><p>{esc(r["summary"])}</p>{topics}<h4>Sources and positions</h4><ul>{links}</ul><h4>Evidence</h4>{"<ul>"+evidence+"</ul>" if evidence else "<p>No evidence recorded.</p>"}{steps}</article>')
-    options=''.join(f'<option>{esc(t)}</option>' for t in sorted({r['type'] for r in rows}))
-    sep=' <span aria-hidden="true">|</span> '
-    items=[] if preview else ['<a href="resources.json">Knowledge JSON</a>','<a href="federation.json">Federation manifest</a>']
-    items.append(f'<a href="{esc(cfg.get("repository","https://github.com/mgifford/oln"))}/issues/new/choose">Propose a contribution</a>')
-    nav=sep.join(items)
-    (out/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg['description'])}"><link rel="icon" href="data:,"><title>{esc(cfg['name'])}</title><style>body{{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;color-scheme:light dark;background:Canvas;color:CanvasText}}a{{overflow-wrap:anywhere;color:LinkText}}:focus-visible{{outline:3px solid;outline-offset:3px}}article{{border-block-start:1px solid;padding-block:1rem}}.meta{{font-size:1rem}}input,select{{font:inherit;max-width:100%}}[hidden]{{display:none}}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg['description'])}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p><nav>{nav}</nav></header><main id="main" tabindex="-1"><h2>Knowledge library</h2><div id="filters" hidden><label for="search">Search</label> <input id="search" type="search"><p><label for="kind">Knowledge type</label> <select id="kind"><option value="">All</option>{options}</select></p></div><p id="count" role="status">{count(len(rows),'record','records')}</p>{''.join(cards)}</main><script>const q=document.querySelector('#search'),k=document.querySelector('#kind');document.querySelector('#filters').hidden=false;function filter(){{let n=0;document.querySelectorAll('article').forEach(a=>{{a.hidden=!(a.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!k.value||a.dataset.type===k.value));if(!a.hidden)n++}});document.querySelector('#count').textContent=n+(n===1?' matching record':' matching records')}}q.addEventListener('input',filter);k.addEventListener('change',filter)</script></body></html>''')
-if __name__=='__main__': build()
+        by_type.setdefault(r['type'], []).append(r)
+    order = [t for t in TYPE_LABELS if t in by_type] + sorted(t for t in by_type if t not in TYPE_LABELS)
+
+    sections = []
+    options = []
+    for kind in order:
+        label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
+        options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
+        cards = ''.join(_render_record(r) for r in by_type[kind])
+        sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
+
+    total = len(rows)
+    count_text = f'{total} record' + ('' if total == 1 else 's')
+    if not rows:
+        body_records = ('<p>No approved knowledge records yet. Contributions are proposed '
+                        'through the <a href="contribute.html">contribute page</a> and '
+                        'published only after review.</p>')
+    else:
+        body_records = (f'<div id="filters" hidden><label for="search">Search records</label> '
+                        f'<input id="search" type="search"> '
+                        f'<label for="kind">Knowledge type</label> <select id="kind">'
+                        f'<option value="">All types</option>{"".join(options)}</select></div>'
+                        f'<p id="count" role="status">{count_text}</p>'
+                        + ''.join(sections))
+    body = (f'<h2>Knowledge library</h2>'
+            f'<p>Every record names its public sources. Positions are recorded per source; '
+            f'they are not merged into a single conclusion.</p>{body_records}'
+            f'<script>const q=document.querySelector("#search"),k=document.querySelector("#kind");'
+            f'const f=document.querySelector("#filters");if(f)f.hidden=false;'
+            f'function apply(){{let n=0;document.querySelectorAll("article").forEach(a=>{{'
+            f'const match=a.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!k.value||a.dataset.type===k.value);'
+            f'a.hidden=!match;if(match)n++}});'
+            f'document.querySelectorAll("section[data-type]").forEach(s=>{{s.hidden=!s.querySelector("article:not([hidden])")}});'
+            f'document.querySelector("#count").textContent=n+(n===1?" matching record":" matching records")}}'
+            f'if(q){{q.addEventListener("input",apply);k.addEventListener("change",apply)}}</script>')
+    return _page(cfg, cfg['name'], body, 'Knowledge library', preview)
+
+
+def _contribute(cfg, preview):
+    repo = cfg.get('repository', '')
+    if not repo:
+        body = ('<h2>Contribute</h2><p>This node has no repository configured, so no '
+                'contribution channel is available yet.</p>')
+        return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
+
+    chooser = esc(repo + '/issues/new/choose')
+    bookmarklet = (f"javascript:(()=>{{const t=document.title,u=location.href;"
+                   f"open('{repo}/issues/new?title='+encodeURIComponent(t)+'&body='+encodeURIComponent(u),'_blank')}})()")
+    template = ("Source URL:\n"
+                "What I learned, or what question this raises:\n"
+                "Topics:\n"
+                "Relationship to existing knowledge (agree, extend, contradict, unsure):")
+    body = f'''<h2>Contribute a resource or an observation</h2>
+<p>Contributions are public. Submitting opens a GitHub issue, which a maintainer reviews
+before anything is published. Nothing you submit is added to the knowledge library
+automatically, and no repository credentials are used in this page.</p>
+<form method="get" action="{esc(repo)}/issues/new">
+<p><label for="issue-title">Title</label><br>
+<input id="issue-title" name="title" type="text" size="60" value=""></p>
+<p><label for="issue-body">Details</label><br>
+<textarea id="issue-body" name="body" rows="8" cols="60">{esc(template)}</textarea></p>
+<p><button type="submit">Open a public issue</button>
+<a href="{chooser}">Choose another issue form</a></p>
+</form>
+<noscript><p>JavaScript is off. The form still opens GitHub with your text. If GitHub does
+not pre-fill the issue, copy the details across.</p></noscript>
+<h3>Record a link from any page</h3>
+<p>Drag this link to your bookmarks bar, then activate it on any page to open a public
+issue about that page: <a href="{esc(bookmarklet)}">Record this page</a>.</p>
+<h3>Or prepare the text first</h3>
+<p id="copyhint" hidden>Copy the details above, then paste them into the issue.</p>
+<p><button type="button" id="copy" hidden>Copy details</button> <span id="copystatus" role="status"></span></p>
+<p>Contributions are reviewed by a person. Lived experience is recorded as lived
+experience, and no automated check is treated as an accessibility conformance claim.</p>
+<script>const b=document.querySelector('#copy'),t=document.querySelector('#issue-body'),s=document.querySelector('#copystatus');if(b&&t){{b.hidden=false;document.querySelector('#copyhint').hidden=false;b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(t.value);s.textContent='Details copied.'}}catch(e){{t.select();s.textContent='Copy failed; the text is selected, press Command+C.'}}}})}}</script>'''
+    return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
+
+    chooser = esc(repo + '/issues/new/choose')
+    bookmarklet = (f"javascript:(()=>{{const t=document.title,u=location.href;"
+                   f"open('{repo}/issues/new?title='+encodeURIComponent(t)+'&body='+encodeURIComponent(u),'_blank')}})()")
+    body = f'''<h2>Contribute a resource or an observation</h2>
+<p>Contributions are public. Submitting opens a GitHub issue, which a maintainer reviews
+before anything is published. Nothing you submit is added to the knowledge library
+automatically, and no repository credentials are used in this page.</p>
+<h3>Send a link from the page you are reading</h3>
+<p>Drag this link to your bookmarks bar, then activate it on any page to open a
+pre-filled public issue: <a href="{esc(bookmarklet)}">Record this page</a>.</p>
+<h3>Or open the contribution form</h3>
+<p><a href="{chooser}">Open the contribution form on GitHub</a>. Do not submit private,
+confidential or personal information; issues are public.</p>
+<h3>Prepare the text first</h3>
+<p>Some browsers do not pre-fill issue forms. Copy this template into the issue instead.</p>
+<p><label for="template">Contribution template</label></p>
+<p><textarea id="template" rows="8" cols="60">Source URL:
+What I learned, or what question this raises:
+Topics:
+Relationship to existing knowledge (agree, extend, contradict, unsure):</textarea></p>
+<p><button type="button" id="copy">Copy template</button> <span id="copystatus" role="status"></span></p>
+<p>There is no automated accessibility conformance claim here: contributions are
+reviewed by a person, and lived experience is recorded as lived experience.</p>
+<script>const b=document.querySelector('#copy'),t=document.querySelector('#template'),s=document.querySelector('#copystatus');b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(t.value);s.textContent='Template copied.'}}catch(e){{t.select();s.textContent='Copy failed; the text is selected, press Command+C.'}}}})</script>'''
+    return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
+
+
+def build(root=ROOT, preview=False):
+    root = Path(root)
+    cfg = load(root / 'config/node.json')
+    from .validate import validate_node_config
+    config_errors = validate_node_config(cfg)
+    if config_errors:
+        raise ValueError('; '.join(config_errors))
+    if cfg['visibility'] != 'public':
+        raise ValueError('Public build disabled for a non-public node')
+    blocking = export_errors(root, preview)
+    if blocking:
+        raise ValueError('Refusing to publish invalid records: ' + '; '.join(blocking))
+
+    rows = records(root, preview)
+    out = root / ('preview' if preview else 'site')
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    if not preview:
+        (out / 'resources.json').write_text(
+            json.dumps(rows, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        manifest = {
+            'schema_version': 1,
+            'id': cfg['id'],
+            'name': cfg['name'],
+            'description': cfg.get('description', ''),
+            'url': cfg.get('base_url', ''),
+            'repository': cfg.get('repository', ''),
+            'resources': 'resources.json',
+            'licence': cfg.get('licence', 'unknown'),
+            'sharing': {'public_only': True, 'pending_excluded': True},
+        }
+        (out / 'federation.json').write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+    (out / 'index.html').write_text(_index(cfg, rows, preview), encoding='utf-8')
+    (out / 'contribute.html').write_text(_contribute(cfg, preview), encoding='utf-8')
+    return out
+
+
+if __name__ == '__main__':
+    build()

@@ -1,0 +1,92 @@
+"""Shared record primitives.
+
+Nothing here may assume a particular node: no owner, repository, product or
+domain names. Everything node-specific comes from config/node.json.
+"""
+import json, re
+import pathlib as _pathlib
+from urllib.parse import urlsplit, urlunsplit
+
+ROOT = _pathlib.Path(__file__).resolve().parents[1]
+
+ID_RE = re.compile(r'[a-z0-9][a-z0-9-]*')
+DATE_RE = re.compile(r'\d{4}-\d{2}-\d{2}')
+
+# Recommended knowledge types. Other values are allowed but reported, so that a
+# node can add types without editing shared software.
+TYPES = ('resource', 'project', 'practice', 'skill', 'question',
+         'experiment', 'lesson', 'disagreement', 'evidence')
+VISIBILITIES = ('public', 'project', 'team', 'organization', 'partners', 'private')
+REVIEW_STATUSES = ('pending', 'approved', 'rejected')
+PERMISSIONS = ('allow', 'deny', 'unknown')
+
+# Fields copied into public exports. Deliberately an allowlist: anything not
+# listed here never reaches a published file.
+PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
+                 'relationship', 'next_steps', 'review_status', 'language',
+                 'licence', 'captured_at', 'updated_at', 'related')
+
+# All fields the validator understands. Unknown keys are warnings, not errors.
+KNOWN_FIELDS = set(PUBLIC_FIELDS) | {
+    'visibility', 'sources', 'evidence', 'review_history', 'outcome',
+    'ai_processing', 'redistribution', 'context', 'community', 'maintainer'}
+
+
+def load(path):
+    return json.loads(_pathlib.Path(path).read_text(encoding='utf-8'))
+
+
+def esc(value):
+    import html
+    return html.escape(str(value), quote=True)
+
+
+def safe_url(url):
+    """Only absolute http(s) URLs with a hostname may become links."""
+    if not isinstance(url, str) or len(url) > 2048:
+        return False
+    parts = urlsplit(url.strip())
+    return (parts.scheme in ('http', 'https')
+            and bool(parts.hostname)
+            and not any(c.isspace() for c in url))
+
+
+def normalise_url(url):
+    """Comparable form for duplicate detection. Fragments are dropped."""
+    parts = urlsplit(url.strip())
+    host = (parts.hostname or '').lower()
+    path = parts.path or '/'
+    if len(path) > 1:
+        path = path.rstrip('/')
+    netloc = host if not parts.port else f'{host}:{parts.port}'
+    return urlunsplit((parts.scheme.lower(), netloc, path, parts.query, ''))
+
+
+def record_paths(root, pattern='*.json'):
+    return sorted((_pathlib.Path(root) / 'knowledge').rglob(pattern))
+
+
+def iter_records(root):
+    """Yield (path, record_or_None, parse_error_or_None)."""
+    for path in record_paths(root):
+        try:
+            yield path, load(path), None
+        except (OSError, ValueError) as exc:
+            yield path, None, str(exc)
+
+
+def is_public(record, preview=False):
+    if not isinstance(record, dict):
+        return False
+    if record.get('visibility') != 'public':
+        return False
+    allowed = ('approved', 'pending') if preview else ('approved',)
+    return record.get('review_status') in allowed
+
+
+def fingerprint(record):
+    """Stable content fingerprint of the exported shape of a record."""
+    import hashlib
+    payload = json.dumps({k: record.get(k) for k in PUBLIC_FIELDS},
+                         sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode('utf-8')).hexdigest()

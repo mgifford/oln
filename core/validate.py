@@ -1,0 +1,188 @@
+"""Dependency-free validation for knowledge records.
+
+The validator is deliberately conservative: it fails on structural problems that
+would corrupt a public export, and warns about everything else. Unknown fields are
+warnings, not errors, so a node can extend its own records without forking shared
+software.
+"""
+from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
+                    PERMISSIONS, KNOWN_FIELDS, is_public, iter_records)
+
+
+def _is_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate_record(record):
+    """Return (errors, warnings) for one record."""
+    errors, warnings = [], []
+    if not isinstance(record, dict):
+        return ['record must be a JSON object'], warnings
+
+    rid = record.get('id')
+    if not isinstance(rid, str) or not ID_RE.fullmatch(rid):
+        errors.append('id must match [a-z0-9][a-z0-9-]*')
+
+    for key in ('type', 'title', 'summary'):
+        if not isinstance(record.get(key), str):
+            errors.append(f'{key} must be a string')
+    if record.get('type') not in TYPES:
+        warnings.append(f'type {record.get("type")!r} is not a recommended type'
+                        f' ({", ".join(TYPES)})')
+    if isinstance(record.get('title'), str) and not record['title'].strip():
+        errors.append('title must not be empty')
+
+    if record.get('visibility') not in VISIBILITIES:
+        errors.append(f'visibility must be one of {", ".join(VISIBILITIES)}')
+    if record.get('review_status') not in REVIEW_STATUSES:
+        errors.append(f'review_status must be one of {", ".join(REVIEW_STATUSES)}')
+    if record.get('review_status') == 'approved' and not _is_text(record.get('summary')):
+        errors.append('an approved record needs a non-empty summary')
+
+    topics = record.get('topics')
+    if topics is not None:
+        if not isinstance(topics, list) or not all(_is_text(t) for t in topics):
+            errors.append('topics must be a list of non-empty strings')
+        elif len(set(t.lower() for t in topics)) != len(topics):
+            warnings.append('topics contains duplicates')
+
+    for key in ('language', 'licence', 'relationship', 'next_steps', 'notes',
+                'context', 'outcome', 'community', 'maintainer'):
+        if key in record and not isinstance(record[key], str):
+            errors.append(f'{key} must be a string')
+
+    for key in ('captured_at', 'updated_at'):
+        value = record.get(key)
+        if value is not None and not (isinstance(value, str) and DATE_RE.fullmatch(value)):
+            errors.append(f'{key} must be an ISO date (YYYY-MM-DD)')
+
+    for key in ('ai_processing', 'redistribution'):
+        if key in record and record[key] not in PERMISSIONS:
+            errors.append(f'{key} must be one of {", ".join(PERMISSIONS)}')
+
+    related = record.get('related')
+    if related is not None and (not isinstance(related, list)
+                                or not all(isinstance(r, str) and ID_RE.fullmatch(r) for r in related)):
+        errors.append('related must be a list of record ids')
+
+    warnings.extend(_validate_sources(record.get('sources')))
+    warnings.extend(_validate_evidence(record.get('evidence')))
+    warnings.extend(_validate_history(record.get('review_history')))
+
+    for key in sorted(set(record) - KNOWN_FIELDS):
+        warnings.append(f'unknown field {key!r} is not exported or validated')
+
+    return errors, warnings
+
+
+def _validate_sources(sources):
+    warnings = []
+    if sources is None:
+        return warnings
+    if not isinstance(sources, list):
+        return ['sources must be a list']
+    for index, source in enumerate(sources, 1):
+        if not isinstance(source, dict):
+            warnings.append(f'sources[{index}] must be an object')
+            continue
+        from .model import safe_url
+        if not safe_url(source.get('url')):
+            warnings.append(f'sources[{index}].url must be an absolute http(s) URL')
+        if 'position' in source and not isinstance(source['position'], str):
+            warnings.append(f'sources[{index}].position must be a string')
+        for key in sorted(set(source) - {'url', 'position', 'revision'}):
+            warnings.append(f'sources[{index}] has unknown field {key!r}')
+    return warnings
+
+
+def _validate_evidence(evidence):
+    warnings = []
+    if evidence is None:
+        return warnings
+    if not isinstance(evidence, list):
+        return ['evidence must be a list']
+    from .model import safe_url
+    for index, item in enumerate(evidence, 1):
+        if not isinstance(item, dict):
+            warnings.append(f'evidence[{index}] must be an object')
+            continue
+        if not safe_url(item.get('url')):
+            warnings.append(f'evidence[{index}].url must be an absolute http(s) URL')
+        if item.get('visibility') not in VISIBILITIES:
+            warnings.append(f'evidence[{index}].visibility is required and must be'
+                            f' one of {", ".join(VISIBILITIES)} (evidence is not exported without it)')
+        if item.get('review_status') not in REVIEW_STATUSES:
+            warnings.append(f'evidence[{index}].review_status is required for export')
+        for key in sorted(set(item) - {'url', 'type', 'summary', 'limitations',
+                                       'visibility', 'review_status', 'revision'}):
+            warnings.append(f'evidence[{index}] has unknown field {key!r}')
+    return warnings
+
+
+def _validate_history(history):
+    warnings = []
+    if history is None:
+        return warnings
+    if not isinstance(history, list):
+        return ['review_history must be a list']
+    for index, entry in enumerate(history, 1):
+        if not isinstance(entry, dict):
+            warnings.append(f'review_history[{index}] must be an object')
+            continue
+        if entry.get('status') not in REVIEW_STATUSES:
+            warnings.append(f'review_history[{index}].status must be a review status')
+        if not (isinstance(entry.get('at'), str) and DATE_RE.fullmatch(entry['at'])):
+            warnings.append(f'review_history[{index}].at must be an ISO date')
+    return warnings
+
+
+def validate_tree(root):
+    """Return (errors, warnings) as lists of 'path: message' strings.
+
+    Also enforces unique record ids, the one rule that cannot be checked per file.
+    """
+    errors, warnings, seen = [], [], {}
+    for path, record, parse_error in iter_records(root):
+        rel = path.relative_to(root).as_posix()
+        if parse_error:
+            errors.append(f'{rel}: not valid JSON ({parse_error})')
+            continue
+        record_errors, record_warnings = validate_record(record)
+        errors.extend(f'{rel}: {m}' for m in record_errors)
+        warnings.extend(f'{rel}: {m}' for m in record_warnings)
+        rid = record.get('id') if isinstance(record, dict) else None
+        if isinstance(rid, str):
+            seen.setdefault(rid, []).append(rel)
+    for rid, paths in seen.items():
+        if len(paths) > 1:
+            errors.append(f'duplicate id {rid!r} in {", ".join(paths)}')
+    return errors, warnings
+
+
+def validate_node_config(cfg):
+    errors = []
+    for key in ('schema_version', 'id', 'name', 'description', 'visibility'):
+        if key not in cfg:
+            errors.append(f'config/node.json is missing {key!r}')
+    if cfg.get('visibility') not in VISIBILITIES:
+        errors.append('config/node.json visibility must be a known value')
+    if 'id' in cfg and not ID_RE.fullmatch(str(cfg['id'])):
+        errors.append('config/node.json id must match [a-z0-9][a-z0-9-]*')
+    return errors
+
+
+def export_errors(root, preview=False):
+    """Errors that must block a public build: only records that would be exported.
+
+    A broken private record is reported by `validate` but must not take a node's
+    public site offline.
+    """
+    blocking = []
+    for path, record, parse_error in iter_records(root):
+        rel = path.relative_to(root).as_posix()
+        if parse_error:
+            continue
+        if isinstance(record, dict) and is_public(record, preview):
+            record_errors, _ = validate_record(record)
+            blocking.extend(f'{rel}: {m}' for m in record_errors)
+    return blocking

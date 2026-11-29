@@ -1,34 +1,129 @@
 # Mike Gifford's Open Learning Network (OLN)
 
-Personal public pilot, adjacent to .ai. Shared software is separated from node content so a blank template can be extracted after real use. No mandatory AI provider or database.
+Personal public node of the Open Learning Network: continuous, evidence-informed learning
+about accessibility, Drupal, sustainability, open source and AI-assisted work.
+
+Shared software is separated from node content so a generic template can be extracted
+later. No mandatory AI provider, database or paid service: `python3` and a browser.
+
+The node is a pilot. It does not claim to be a knowledge authority, a conformance system
+or a bookmark manager. Its value is whether the records help someone understand a
+difference in guidance, reproduce an experiment, or improve an upstream project.
 
 ## Start
 
-Python 3.10+; from repository root:
+Python 3.10+; from the repository root:
 
 ```sh
 python3 -m unittest discover -s tests
 python3 scripts/oln.py doctor
-python3 scripts/oln.py preview
+python3 scripts/oln.py build && python3 scripts/oln.py preview
 python3 -m http.server 8000 --directory preview
 ```
 
-Open http://localhost:8000. The 13 seed records are public-source candidates, pending your review. The existing disabled-controls research question is approved as an illustrative question, not a result. Review it before publishing. Preview is local only; never publish it. Never commit confidential data even as pending records in this public repository.
+Open http://localhost:8000. `preview/` includes pending public candidates and is local
+only; never publish it. `site/` is built from approved public records and is deployed by
+`.github/workflows/pages.yml`.
 
-Capture: `python3 scripts/oln.py capture example https://example.org 'Example resource' --topic accessibility`. Edit the JSON to add a summary, source positions, context and evidence. Approve with `python3 scripts/oln.py approve example` after checking accuracy, permissions and licence. `python3 scripts/oln.py reflect` prints a local review inventory; it does not detect changes or synthesize findings. `python3 scripts/oln.py build` generates approved-only `site/`.
+## Capture
 
-## Publish
+```sh
+python3 scripts/oln.py capture https://example.org/article --topic accessibility --why "Why it matters"
+python3 scripts/oln.py question "When should unavailable controls stay focusable?"
+python3 scripts/oln.py lesson "Deploying twice was needed" --outcome failed --summary "The first run failed on a stale cache."
+python3 scripts/oln.py experiment "Compare two fixtures" --summary "Hypothesis: the fixture matters."
+```
 
-Push main to `mgifford/oln`; Pages deploys from the workflow (Settings > Pages, Source: GitHub Actions). Adjust config/node.json if using another name. Review action pins and permissions. Do not publish preview.
+`capture` needs only a URL. It derives an id from the URL, refuses to create a duplicate of
+a recorded source, and writes a pending, public record. Nothing is fetched from the network.
 
-## Ownership and future template
+`question`, `lesson` and `experiment` record investigative and experiential knowledge.
+`lesson` accepts `--outcome worked|failed|mixed|unknown`.
 
-core/, scripts/, tests/, schemas/, examples/ and workflows are candidates for upstream software. config/, knowledge/, governance/, reports/ and this README belong to the node. config/ownership.json records this boundary; no automated updater yet. Extract a generic template later with empty knowledge, blank identity, no peers and independent governance. Keep software updates separate from knowledge exchange. config/network.json is a future subscription configuration, not an active importer. Public manifests omit peer lists. GitLab can host the same static files; no GitLab automation yet.
+## Review and publish
+
+```sh
+python3 scripts/oln.py review            # list pending public records
+python3 scripts/oln.py validate          # schema-level check of every record
+python3 scripts/oln.py approve <id> --note "Checked source, licence and accuracy"
+python3 scripts/oln.py reflect           # local review inventory
+```
+
+`approve` requires public visibility and a non-empty summary, appends a `review_history`
+entry naming the reviewer (`$OLN_REVIEWER` or `--reviewer`), and supports `--yes` for
+non-interactive use. It refuses records that fail validation.
+
+Only records that are both `visibility: public` and `review_status: approved` reach
+`site/`. Public export is an allowlist of fields, so an unlisted field never ships. That
+filter is a safety net, not a confidentiality boundary: never commit private notes to this
+public repository.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `build` / `preview` | Generate `site/` (approved public) or `preview/` (adds pending) |
+| `capture` | Record a URL with minimal effort |
+| `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
+| `review` | List public records pending review (`--strict` exits 1) |
+| `approve` | Record an approval decision with history |
+| `validate` | Report errors and warnings for every record |
+| `sources` | List the configured source registry (registry only) |
+| `doctor` | Counts, validation summary and peer configuration |
+| `reflect` | Print a review inventory, not a change report |
+
+All commands accept `--root <dir>` to operate on another node directory.
+
+## Architecture and ownership
+
+```
+core/       shared software (model, validation, build, CLI)
+scripts/    thin entry points and the build wrapper
+schemas/    the record contract
+tests/      software tests
+docs/       shared documentation and decision records
+config/     this node's identity, sources, network, ownership map
+knowledge/  this node's records
+governance/ this node's rules
+```
+
+`config/ownership.json` records the shared/node split. `core/` contains no owner,
+repository or domain names: every node-specific value comes from `config/node.json`, which
+is why the test suite can build a different node from a copied config.
+
+Records use a small common envelope with type-specific extensions; see
+`schemas/record.schema.json`. Unknown fields are reported as warnings and never exported.
+Absent metadata means unknown. Dates, authors and licences are never guessed.
 
 ## Evidence and disagreement
 
-Keep source positions separate; record context, contradictory evidence and unresolved questions. Lived experience and accessibility professionals are central; automated tools do not establish usability or conformance. Use versioned fixtures and tool versions when recording experiments. Do not publish participant identities without consent. See governance/GOVERNANCE.md.
+Keep source positions separate. Record context, contradictory evidence and unresolved
+questions. Lived experience and accessibility professionals are central; automated tools
+do not establish usability or conformance. Use versioned fixtures and tool versions when
+recording experiments. Do not publish participant identities without consent.
+
+See `governance/GOVERNANCE.md` for the node's rules and `docs/ASSESSMENT.md` for what is
+implemented versus proposed.
+
+## Documentation
+
+- `docs/ASSESSMENT.md` — what works, what is partial, what is only proposed
+- `docs/PHASE-1.md` — Phase 1 deliverables, verification and deferred work
+- `docs/INTEROPERABILITY.md` — projects to reuse, reference or not duplicate
+- `docs/adr/` — architecture decision records
+
+## Publish
+
+Push `main` to `mgifford/oln`. Pages deploys from GitHub Actions (Settings > Pages,
+Source: GitHub Actions). Adjust `config/node.json` when using another name or repository.
+Do not publish `preview/`.
 
 ## Limitations
 
-No remote ingestion, change detection, weekly automation, AI providers, MCP, Mastodon or software sync yet. Public export filters records and evidence, not arbitrary sensitive text inside approved fields. No security audit or manual accessibility audit. Software licence remains undecided; choose before inviting reuse. Seed descriptions are provisional, not independent evaluations.
+No discovery, change detection, AI providers, MCP, feeds, Slack, Mastodon or GitLab
+adapters yet; `config/sources.json` and `config/network.json` are configuration without
+consumers. No content fetcher, so no source revision or content fingerprint yet. No
+Markdown renderer: `notes` renders as escaped paragraphs. Software and content licensing
+remain undecided; the federation manifest reports `unknown` rather than inventing one.
+No security audit and no manual accessibility audit have been performed. Automated
+accessibility checks pass; that is not a conformance claim.

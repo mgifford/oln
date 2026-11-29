@@ -1,7 +1,76 @@
 # Node governance
 
-This node owns its knowledge and chooses its peers independently. Contributions are proposals until reviewed by maintainers. Public availability does not imply permission to redistribute source content. Publish links and original annotations by default.
+This node owns its knowledge and chooses its peers independently. Contributions are
+proposals until a maintainer reviews them: public availability does not imply permission to
+redistribute source content.
 
-Never publish private notes, credentials, confidential information or identifiable participant data without authorization. Keep private collections in separate repositories. AI suggestions are not verified evidence. Preserve disagreements and context; do not manufacture consensus. For accessibility, prioritize lived experience and professional assessment alongside normative requirements and reproducible technical evidence.
+## Ownership
 
-Fork maintainers must replace this policy with their own approved rules and configure their own node identity and peers. No upstream network membership is required.
+`config/ownership.json` records which files are shared software and which belong to this
+node. Shared software must not contain this node's identity, domain or opinions.
+
+## Contribution and review
+
+- Contributions arrive through the public issue form. Do not submit private, confidential
+  or personal information; issues are public.
+- A record is published only when `visibility` is `public` and `review_status` is
+  `approved`. The reviewer records the decision in `review_history`, naming themselves.
+- Before approving, the reviewer checks the source is real and reachable, the summary
+  matches what the source says, the licence and redistribution position are known, the AI
+  processing permission is known, and nothing private is included.
+- `python3 scripts/oln.py approve` refuses records that fail validation, are not public, or
+  have no summary. Use `--reviewer` or `$OLN_REVIEWER` so the history names a person.
+
+## Evidence
+
+- Keep each source's position separate. Do not merge positions into a single conclusion.
+- Never fabricate evidence, dates, authors, licences or verification status. Absent
+  metadata is recorded as absent.
+- Automated tool output is candidate evidence, never a conformance verdict. Record tool
+  and version when reporting an experiment.
+- Lived experience is recorded as lived experience. Professional assessment is recorded as
+  professional assessment. Neither is simulated.
+
+## Disagreement
+
+Preserve disagreement rather than manufacturing consensus. Use the `relationship` field to
+say whether a record agrees, extends, increases specificity, varies by context, contradicts
+or is unresolved. An unresolved question may be published as a question; it must not be
+dressed as a finding.
+
+## Privacy
+
+This repository is public. Private collections belong in a separate repository or in
+`local/`, which is gitignored. Public-export filtering is an additional safeguard, not a
+confidentiality boundary: anything committed here should be assumed publishable. Do not
+publish participant identities or identifiable data without documented consent.
+
+## Licensing
+
+Publish links and original annotations by default. Do not copy source content whose licence
+does not permit redistribution. `licence` describes the described content, not this record.
+Software and content licensing for this node are not yet decided; no licence is implied.
+
+## AI processing
+
+There is no AI provider yet. `ai_processing` records whether a record may be sent to one.
+When a provider is added, `deny` must be enforced before any request, and generated text
+must be labelled as generated. AI output never approves, publishes or settles a
+disagreement.
+
+## Federation
+
+Peers are opt-in and independently chosen. Nothing is inherited from an upstream template.
+A registered source or peer is not automatically trusted or endorsed. Imported material
+keeps its provenance, and a peer's annotation never overwrites another community's.
+
+## Retention
+
+`review_history` is append-only. Corrections are recorded as new entries rather than by
+editing past decisions. Removing a published record is a governance decision, not a
+cleanup task.
+
+## Upstream
+
+Prefer contributing an improvement to the original project over a private workaround.
+Where this node diverges deliberately, record why and what would remove the divergence.

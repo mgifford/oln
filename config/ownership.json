@@ -5,12 +5,14 @@
     "schemas",
     "tests",
     "examples",
+    "docs",
     ".github/workflows"
   ],
   "node": [
     "config",
     "knowledge",
     "governance",
+    "branding",
     "reports",
     "README.md"
   ]

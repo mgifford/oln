@@ -1,16 +1,53 @@
 name: Propose public knowledge
-description: Propose a public link or learning
+description: Propose a public link, question or lesson for the node to review
+title: "[proposal] "
 body:
   - type: markdown
     attributes:
-      value: Do not submit private or confidential information here.
+      value: |
+        Everything here is public. Do not submit private, confidential or personal
+        information, and do not paste participant data. Proposals are reviewed by a
+        maintainer before anything is published.
   - type: input
     id: url
     attributes:
       label: Source URL
+      description: A public page, repository, specification or document.
+      placeholder: https://example.org/article
     validations:
       required: true
   - type: textarea
     id: learning
     attributes:
       label: What did you learn, or what question does this raise?
+      description: State what the source claims, in your own words. Do not merge conflicting sources into one answer.
+    validations:
+      required: true
+  - type: input
+    id: topics
+    attributes:
+      label: Topics
+      description: Comma-separated, for example accessibility, testing, sustainability.
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Relationship to existing knowledge
+      options:
+        - Unsure
+        - New topic
+        - Agrees with an existing record
+        - Adds specificity
+        - Differs by context
+        - Contradicts an existing record
+        - Supersedes an existing record
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: This contains no private, confidential or personal information.
+          required: true
+        - label: I understand nothing is published automatically and a maintainer will review it.
+          required: true

@@ -1,30 +1,102 @@
-import unittest,tempfile,pathlib,json,shutil
-from core.build import ROOT,build
+import json, pathlib, tempfile, unittest
+
+from core.build import build
+from core.model import iter_records
+from tests.support import node, record
+
+
 class TestBuild(unittest.TestCase):
     def test_exports(self):
+        records = [
+            record(id='private-sentinel', visibility='private', review_status='approved'),
+            record(id='pending-sentinel', review_status='pending'),
+            record(id='approved-sentinel', review_status='approved'),
+        ]
         with tempfile.TemporaryDirectory() as d:
-            root=pathlib.Path(d)
-            for name in ('config','knowledge'): shutil.copytree(ROOT/name,root/name)
-            for id,vis,status in [('private-sentinel','private','approved'),('pending-sentinel','public','pending')]:
-                (root/'knowledge'/f'{id}.json').write_text(json.dumps(dict(id=id,title=id,type='lesson',summary=id,visibility=vis,review_status=status)))
-            build(root);build(root,True)
-            for f in (root/'site').iterdir():
-                self.assertNotIn('private-sentinel',f.read_text());self.assertNotIn('pending-sentinel',f.read_text())
-            self.assertIn('pending-sentinel',(root/'preview/index.html').read_text());self.assertNotIn('private-sentinel',(root/'preview/index.html').read_text())
-            self.assertFalse((root/'preview/federation.json').exists())
+            root = node(d, records)
+            build(root)
+            build(root, True)
+            for path in (root / 'site').iterdir():
+                text = path.read_text(encoding='utf-8')
+                self.assertNotIn('private-sentinel', text)
+                self.assertNotIn('pending-sentinel', text)
+            preview = (root / 'preview/index.html').read_text(encoding='utf-8')
+            self.assertIn('pending-sentinel', preview)
+            self.assertNotIn('private-sentinel', preview)
+            self.assertFalse((root / 'preview/federation.json').exists())
+            self.assertFalse((root / 'preview/resources.json').exists())
+            manifest = json.loads((root / 'site/federation.json').read_text())
+            self.assertEqual(manifest['sharing'], {'public_only': True, 'pending_excluded': True})
+            exported = json.loads((root / 'site/resources.json').read_text())
+            self.assertEqual([r['id'] for r in exported], ['approved-sentinel'])
+
     def test_rendered_markup(self):
         with tempfile.TemporaryDirectory() as d:
-            root=pathlib.Path(d)
-            for name in ('config','knowledge'): shutil.copytree(ROOT/name,root/name)
-            for p in (root/'knowledge').glob('*.json'): p.unlink()
-            rec=dict(id='only-one',title='Only one',type='lesson',summary='Single record.',topics=[],visibility='public',review_status='approved',sources=[{'url':'https://example.org/a'}])
-            (root/'knowledge/only-one.json').write_text(json.dumps(rec))
+            root = node(d, [
+                record(id='one', review_status='approved', topics=['testing']),
+                record(id='two', type='question', review_status='approved',
+                       relationship='contextual-difference', title='A question?',
+                       summary='Is this context dependent?'),
+            ])
             build(root)
-            html=(root/'site/index.html').read_text()
-            self.assertIn('1 record<',html);self.assertNotIn('1 records',html)
-            self.assertIn('tabindex="-1"',html)
-            article=html[html.index('<article'):html.index('</article>')]
-            self.assertIn('Type: lesson. Status: approved.',article)
-            self.assertNotIn('Relationship',article);self.assertNotIn('|',article)
-            self.assertNotIn(': </li>',html)
-            self.assertIn('<span aria-hidden="true">|</span>',html)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('2 records', html)
+            self.assertIn('tabindex="-1"', html)
+            self.assertIn('Type: resource. Status: approved.', html)
+            self.assertIn('Relationship: contextual-difference', html)
+            self.assertIn('<section data-type="resource"><h2>Resources</h2>', html)
+            self.assertIn('<section data-type="question"><h2>Questions</h2>', html)
+            self.assertIn('aria-current="page"', html)
+            self.assertIn('contribute.html', html)
+            self.assertTrue((root / 'site/contribute.html').exists())
+
+    def test_single_record_is_not_pluralised(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='only', review_status='approved')])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('>1 record<', html)
+            self.assertNotIn('1 records', html)
+
+    def test_hostile_record_content_is_escaped(self):
+        hostile = record(
+            id='hostile',
+            review_status='approved',
+            title='<script>alert(1)</script>',
+            summary='quote " and <img src=x onerror=alert(2)> and </article>',
+            notes='<b>not markup</b>',
+            sources=[{'url': 'javascript:alert(3)'}],
+        )
+        quoting = record(id='quoting', review_status='approved',
+                         sources=[{'url': 'https://example.org/ok?a=1&b="><script>'}])
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [hostile, quoting])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('<script>alert(1)</script>', html)
+            self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt;', html)
+            self.assertNotIn('onerror=alert(2)>', html)
+            self.assertNotIn('javascript:alert(3)', html)
+            self.assertIn('No public source recorded.', html)
+            self.assertIn('&amp;b=&quot;&gt;&lt;script&gt;', html)
+            self.assertNotIn('<b>not markup</b>', html)
+
+    def test_build_refuses_invalid_approved_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='bad', review_status='approved', summary='  ')])
+            with self.assertRaises(ValueError) as caught:
+                build(root)
+            self.assertIn('bad.json', str(caught.exception))
+
+    def test_broken_private_record_does_not_block_public_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='fine', review_status='approved'),
+                record(id='Bad ID', visibility='private', review_status='approved'),
+            ])
+            build(root)
+            self.assertTrue((root / 'site/index.html').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

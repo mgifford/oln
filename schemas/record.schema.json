@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mgifford/oln/main/schemas/record.schema.json",
+  "title": "OLN knowledge record",
+  "description": "Common metadata envelope for one knowledge record. Node-specific extensions are allowed; unknown fields are reported as warnings and are never exported.",
+  "type": "object",
+  "required": ["id", "type", "title", "summary", "visibility", "review_status"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable identifier and HTML anchor. File is knowledge/<id>.json."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["resource", "project", "practice", "skill", "question", "experiment", "lesson", "disagreement", "evidence"]
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": {
+      "type": "string",
+      "description": "What this record claims, in the record owner's words. Required to be non-empty before approval."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Longer markdown-adjacent text. Rendered as escaped paragraphs."
+    },
+    "topics": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" } },
+    "relationship": {
+      "type": "string",
+      "description": "How this record relates to another: agreement, complementary, specificity, contextual-difference, contradiction, evidentiary-disagreement, normative-disagreement, intentional-divergence, supersession, unresolved."
+    },
+    "next_steps": { "type": "string" },
+    "context": { "type": "string" },
+    "outcome": { "type": "string", "enum": ["worked", "failed", "mixed", "unknown"] },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "project", "team", "organization", "partners", "private"],
+      "description": "Only public records may be exported. Everything else stays out of site/."
+    },
+    "review_status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+    "language": { "type": "string" },
+    "licence": {
+      "type": "string",
+      "description": "Licence of the described content, not of this metadata. Absent means unknown; never guess."
+    },
+    "captured_at": { "type": "string", "format": "date" },
+    "updated_at": { "type": "string", "format": "date" },
+    "community": { "type": "string" },
+    "maintainer": { "type": "string" },
+    "ai_processing": {
+      "type": "string",
+      "enum": ["allow", "deny", "unknown"],
+      "description": "Whether this record may be sent to an AI provider. No provider exists yet; recording the decision now prevents a unauthorised default later."
+    },
+    "redistribution": { "type": "string", "enum": ["allow", "deny", "unknown"] },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "pattern": "^https?://" },
+          "position": { "type": "string", "description": "What this source says. Keep per-source; do not merge." },
+          "revision": { "type": "string", "description": "Commit, version or date reviewed." }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Exported only when visibility is public AND review_status is approved.",
+      "items": {
+        "type": "object",
+        "required": ["url", "visibility", "review_status"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "pattern": "^https?://" },
+          "type": { "type": "string" },
+          "summary": { "type": "string" },
+          "limitations": { "type": "string" },
+          "visibility": { "type": "string", "enum": ["public", "project", "team", "organization", "partners", "private"] },
+          "review_status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+          "revision": { "type": "string" }
+        }
+      }
+    },
+    "review_history": {
+      "type": "array",
+      "description": "Append-only list of review decisions. The current review_status is the latest entry.",
+      "items": {
+        "type": "object",
+        "required": ["status", "at"],
+        "properties": {
+          "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+          "at": { "type": "string", "format": "date" },
+          "by": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

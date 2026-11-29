@@ -1,0 +1,88 @@
+# Phase 1: daily knowledge capture
+
+Status of each deliverable, using the labels the project brief requires.
+Updated 2026-11-29.
+
+## Implemented and tested
+
+| Deliverable | Where | Test |
+|---|---|---|
+| Record schema (JSON Schema 2020-12) | `schemas/record.schema.json` | Schema mirrors the validator; both changed together. |
+| Dependency-free validator | `core/validate.py` | `tests/test_validate.py` (14 tests) |
+| URL-only capture with duplicate detection and ID derivation | `core/cli.py` (`capture`) | `tests/test_cli.py` |
+| Question, lesson and experiment capture | `core/cli.py` | `tests/test_cli.py` |
+| Review workflow with append-only history and non-interactive approval | `core/cli.py` (`review`, `approve`) | `tests/test_cli.py` |
+| `validate`, `sources`, `doctor`, `reflect` commands | `core/cli.py` | `tests/test_cli.py` |
+| Public export allowlist, private and pending exclusion | `core/model.py`, `core/build.py` | `tests/test_build.py` |
+| Escaping of hostile record content | `core/build.py` | `tests/test_build.py` |
+| Build fails closed on invalid approved records | `core/build.py` | `tests/test_build.py` |
+| Content available without JavaScript, grouped by type | `core/build.py` | Browser check with JavaScript disabled: 14 records, 5 sections, 22 links |
+| Accessible contribution form with no client-side credentials | `core/build.py` (`contribute.html`) | axe 4.10.2: 0 violations; form posts `title` and `body` to the issue URL with JavaScript disabled |
+| Node identity removed from shared software | `core/*.py` read `config/node.json` only | `tests/test_build.py` builds with a copied config |
+
+Verification commands:
+
+```sh
+python3 -m unittest discover -s tests   # 30 tests
+python3 scripts/oln.py validate         # 14 records, 0 errors, 0 warnings
+python3 scripts/oln.py build && python3 scripts/oln.py preview
+```
+
+Accessibility evidence for the generated pages: axe-core 4.10.2 reports no violations on
+`index.html` or `contribute.html` in light or dark colour schemes; 320 px reflow shows no
+horizontal scrolling; the skip link moves focus to `<main>`; filters are revealed only
+when JavaScript runs, and all records remain visible when it does not.
+
+## Implemented but not fully tested
+
+- **Approval history.** Entries are appended and validated, but there is no test that a
+  rejected-then-approved record keeps both entries.
+- **`notes` rendering.** Rendered as escaped paragraphs split on blank lines. Not a
+  Markdown parser, and not tested against pathological whitespace.
+- **Federation manifest.** Shape is generated and asserted, but no consumer exists.
+
+## Partially implemented
+
+- **Record model.** The envelope carries id, type, title, summary, notes, topics, related,
+  relationship, next_steps, language, licence, visibility, review status, dates, AI and
+  redistribution permissions, sources, evidence and review history. It does not yet carry
+  authors, owning community, maintainer, source revision, content fingerprint, derivation
+  history or publication status.
+- **Source registry.** `config/sources.json` is listed by `sources` but not consumed by any
+  discovery process.
+- **Governance.** Expanded beyond the original stub, but review requirements and evidence
+  rules are still prose without machine enforcement.
+
+## Proposed, not implemented
+
+Discovery and change detection, AI provider abstraction, disagreement records as linked
+objects, practice evolution, weekly reflection, feeds, Mastodon, MCP, template extraction,
+software synchronisation, Slack and GitLab adapters. `config/network.json` remains an
+unused subscription placeholder.
+
+## Deferred, with reasons
+
+| Deferred item | Reason |
+|---|---|
+| Fetching titles or metadata for a captured URL | Requires network access, timeouts, size limits and redirect rules; shipping it without those would create an SSRF and content-handling surface. |
+| Content fingerprint and source revision | Only meaningful once a fetcher exists. Recording a hash of a URL would look like provenance without being provenance. |
+| Approving the 13 seeded records | The maintainer asked to hold. They remain `pending` and are therefore published only in the local preview. |
+| Markdown rendering of `notes` | Needs a tested sanitiser; escaped paragraphs are safe today. |
+| Per-type pages and stable filtered URLs | The no-JS type sections cover browsing; filtered URLs need a URL design decision. |
+
+## Decisions requiring review
+
+1. **The 13 seed records stay pending.** They are verified (all source URLs return 200 and
+   every summary matches the live project description) but not approved. One command each:
+   `python3 scripts/oln.py approve <id>`.
+2. **Licensing is undecided.** `config/node.json` records that honestly, and the federation
+   manifest reports `"licence": "unknown"`. No licence was invented.
+3. **`reviewer` defaults to `unknown`.** Set `OLN_REVIEWER` or pass `--reviewer` so the
+   review history names a person.
+
+## Next slice
+
+Source registry consumption with deterministic change detection: read
+`config/sources.json`, record a detected revision (ETag, Last-Modified or Git commit),
+keep a separate reviewed revision, and emit a reviewable change report without touching
+record content automatically.
