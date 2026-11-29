@@ -6,7 +6,8 @@ warnings, not errors, so a node can extend its own records without forking share
 software.
 """
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
-                    PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug)
+                    PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
+                    contact_hits)
 
 
 def _is_text(value):
@@ -72,6 +73,11 @@ def validate_record(record, topic_ids=None):
     warnings.extend(_validate_sources(record.get('sources')))
     warnings.extend(_validate_evidence(record.get('evidence')))
     warnings.extend(_validate_history(record.get('review_history')))
+
+    for key in ('title', 'summary', 'notes'):
+        if contact_hits(record.get(key)):
+            warnings.append(f'{key} looks like it contains an email address or phone '
+                            f'number; contact details must not be published')
 
     for key in sorted(set(record) - KNOWN_FIELDS):
         warnings.append(f'unknown field {key!r} is not exported or validated')

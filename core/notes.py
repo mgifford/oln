@@ -24,7 +24,7 @@ Draft format is deliberately plain text, so it is fast to type at a conference:
 import hashlib, json, re
 from pathlib import Path
 
-from .model import ID_RE, safe_url, slug, today, write_record
+from .model import ID_RE, contact_hits, safe_url, slug, today, write_record
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
@@ -176,6 +176,10 @@ def promote(root, draft_id, cfg=None):
         errors.append('draft has no absolute http(s) source URL')
     if meta.get('published_as'):
         errors.append(f'already promoted as {meta["published_as"]!r}')
+    public_bits = ' '.join(str(meta.get(key, '')) for key in ('public_summary',)) + ' ' + public_section(draft['body'])
+    if contact_hits(public_bits):
+        errors.append('the public text looks like it contains an email address or phone '
+                      'number; remove contact details before promoting')
     if meta.get('public_notes'):
         errors.append('use a "## Public notes" section in the draft instead of a '
                       'public_notes field, so the text is kept')

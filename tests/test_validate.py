@@ -39,6 +39,18 @@ class TestValidateRecord(unittest.TestCase):
         _, warnings = validate_record(record(evidence=[{'url': 'https://example.org/e'}]))
         self.assertTrue(any('evidence[1].visibility is required' in w for w in warnings))
 
+    def test_contact_details_warn(self):
+        _, warnings = validate_record(record(summary='Email jane@example.org for access.'))
+        self.assertTrue(any('email address or phone' in w for w in warnings))
+        _, warnings = validate_record(record(notes='Call +1 (555) 010-9999 anytime.'))
+        self.assertTrue(any('email address or phone' in w for w in warnings))
+
+    def test_dates_and_versions_are_not_contact_details(self):
+        _, warnings = validate_record(record(
+            summary='Checked 2026-11-29 against version 4.10.2.',
+            notes='Release 2026-11-29 build 12345678'))
+        self.assertEqual([w for w in warnings if 'email address or phone' in w], [])
+
     def test_bad_date(self):
         errors, _ = validate_record(record(captured_at='yesterday'))
         self.assertTrue(any('ISO date' in e for e in errors))

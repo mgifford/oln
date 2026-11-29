@@ -38,6 +38,24 @@ say whether a record agrees, extends, increases specificity, varies by context, 
 or is unresolved. An unresolved question may be published as a question; it must not be
 dressed as a finding.
 
+## Not a sales channel
+
+This node shares learning, not business development material.
+
+- Records cite independent, open or standards sources. Do not link vendor sales pages,
+  product demos, pricing, or company marketing blogs.
+- Commercial and proprietary systems may be referenced only through independent evidence:
+  oversight reports, audits, peer-reviewed research or public procurement notices.
+- Never record contacts, customer or prospect names, relationship history, pipeline,
+  pricing, bids, or RFP/RFI response material. Those belong in private business systems,
+  not here.
+- A link to an open-source project's own site is fine. A link to a company selling the
+  product is not.
+
+Automated checks warn about email addresses and phone numbers in public fields, and
+`promote` refuses a draft whose public text contains them. Those checks catch accidents,
+not judgement: the reviewer is responsible for the rule above.
+
 ## Privacy
 
 This repository is public. Private collections belong in a separate repository or in

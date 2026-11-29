@@ -157,6 +157,30 @@ class TestPublicNotes(unittest.TestCase):
             self.assertTrue(any('Public notes' in e for e in errors))
             self.assertIn('Draft text', path.read_text(encoding='utf-8'))
 
+    def test_promotion_refuses_contact_details(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'draft', 'Session',
+                  '--source', 'https://example.org/t',
+                  '--summary', 'Contact jane@example.org for the recording.'])
+            record_id, errors = promote(root, 'session')
+            self.assertIsNone(record_id)
+            self.assertTrue(any('contact details' in e for e in errors))
+            self.assertFalse((root / 'knowledge/session.json').exists())
+
+    def test_promotion_refuses_contact_details_in_public_notes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'draft', 'Session',
+                  '--source', 'https://example.org/t', '--summary', 'A claim.'])
+            path = drafts_dir(root) / 'session.md'
+            path.write_text(path.read_text(encoding='utf-8').replace(
+                '## Learnings', '## Public notes\nCall 555 010 9999.\n\n## Learnings'),
+                encoding='utf-8')
+            record_id, errors = promote(root, 'session')
+            self.assertIsNone(record_id)
+            self.assertTrue(any('contact details' in e for e in errors))
+
     def test_section_extraction_ignores_other_headings(self):
         body = '## Context\nprivate\n## Public notes\npublic\n## Evidence\nmore private'
         self.assertEqual(public_section(body), 'public')

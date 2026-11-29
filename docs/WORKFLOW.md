@@ -91,6 +91,11 @@ Do not put in a draft's `public_summary` anything that names a patient, a partic
 colleague or an unannounced partner. If the learning only exists because of a private
 conversation, publish the general principle and record the context privately.
 
+Contact details and sales material never go in public text. `promote` refuses a draft whose
+summary or `## Public notes` contains an email address or phone number, and
+`GOVERNANCE.md` sets the wider rule: no vendor pitches, pricing, prospect names, relationship
+history or RFP/RFI material.
+
 ## Keeping the two tiers honest
 
 ```sh

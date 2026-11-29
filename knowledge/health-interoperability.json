@@ -48,10 +48,6 @@
       "position": "A published mapping approach and a related implementation for exchanging data between openEHR and FHIR. Verify the mappings for the clinical concepts and directions you need."
     },
     {
-      "url": "https://medblocks.com/blog/announcing-medblocks-openfhir-an-open-source-engine-that-bridges-openehr-and-fhir",
-      "position": "A published mapping approach and a related implementation for exchanging data between openEHR and FHIR. Verify the mappings for the clinical concepts and directions you need."
-    },
-    {
       "url": "https://docs.snomed.org/",
       "position": "A clinical terminology and a platform for managing, mapping, and publishing terminologies. Check licensing and jurisdictional requirements for any terminology you adopt."
     },

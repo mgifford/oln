@@ -57,6 +57,26 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+EMAIL_RE = re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+')
+DIGITS_RE = re.compile(r'(?<!\d)(?:\+?\d[\d\s().-]{7,}\d)(?!\d)')
+DATE_ONLY_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def contact_hits(text):
+    """Look for details that must never reach a public record: email addresses and
+    long digit runs that look like phone numbers. Deliberately conservative."""
+    if not isinstance(text, str):
+        return []
+    hits = EMAIL_RE.findall(text)
+    for candidate in DIGITS_RE.findall(text):
+        stripped = candidate.strip()
+        if DATE_ONLY_RE.match(stripped):
+            continue
+        if sum(1 for c in stripped if c.isdigit()) >= 9:
+            hits.append(stripped)
+    return hits
+
+
 def safe_url(url):
     """Only absolute http(s) URLs with a hostname may become links."""
     if not isinstance(url, str) or len(url) > 2048:
