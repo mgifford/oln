@@ -107,9 +107,12 @@ python3 scripts/oln.py build
 python3 -m http.server 8000 --directory site
 ```
 
-Each topic has a stable page: `topics/health.html`, `topics/accessibility.html`,
-`topics/drupal.html`, `topics/open-source.html`. Those URLs are the thing to send to someone
-who asks what you learned, without sending them your working notes.
+Every topic in `config/topics.json` gets a stable page, including before its first record:
+`topics/health.html`, `topics/accessibility.html`, `topics/drupal.html`,
+`topics/open-source.html`. An empty topic says so and links to the contribution page rather
+than returning 404, so a URL is shareable from day one and fills in as records are approved.
+Those URLs are the thing to send to someone who asks what you learned, without sending them
+your working notes.
 
 Published records only appear after approval. Until then they are visible in `preview/`
 locally, which is never deployed.

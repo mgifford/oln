@@ -257,8 +257,11 @@ def load_registry(root):
             for t in data.get('topics', [])}
 
 
-def _topic_buckets(rows):
-    buckets = {}
+def _topic_buckets(rows, registry=None):
+    """One bucket per registered topic, plus any topic a record names but the registry
+    does not. Registered topics get a stable page even before their first record."""
+    buckets = {topic_id: {'label': label, 'records': []}
+               for topic_id, label in (registry or {}).items()}
     for record in rows:
         for topic in record.get('topics') or []:
             topic_id = slug(topic)
@@ -272,9 +275,13 @@ def _plural(count, one, many):
 
 
 def _topics_index(cfg, buckets, registry, preview):
+    def describe(bucket):
+        count = len(bucket['records'])
+        return 'no records yet' if count == 0 else _plural(count, 'record', 'records')
+
     items = ''.join(
         f'<li><a href="{topic_id}.html">{esc(registry.get(topic_id, bucket["label"]))}</a>'
-        f' ({_plural(len(bucket["records"]), "record", "records")})</li>'
+        f' ({describe(bucket)})</li>'
         for topic_id, bucket in sorted(
             buckets.items(), key=lambda item: registry.get(item[0], item[1]['label']).lower()))
     body = ('<h2>Topics</h2><p>Browse the knowledge library by subject. '
@@ -287,9 +294,16 @@ def _topics_index(cfg, buckets, registry, preview):
 def _topic_page(cfg, topic_id, bucket, registry, preview):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
-    body = (f'<h2>{esc(label)}</h2>'
-            f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
-            + ''.join(_render_record(r, '../', registry) for r in records))
+    if records:
+        intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
+        listing = ''.join(_render_record(r, '../', registry) for r in records)
+    else:
+        intro = (f'<p>No published records in this topic yet. Records appear here after '
+                 f'a reviewer approves them.</p>')
+        listing = (f'<p><a href="../contribute.html">Propose a source or a learning</a> '
+                   f'for this topic, or <a href="../index.html">browse the whole '
+                   f'knowledge library</a>.</p>')
+    body = f'<h2>{esc(label)}</h2>' + intro + listing
     return _page(cfg, f'{label} | {cfg["name"]}', body, 'Topics', preview, '../')
 
 
@@ -333,7 +347,7 @@ def build(root=ROOT, preview=False):
     (out / 'index.html').write_text(_index(cfg, rows, preview, registry), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview), encoding='utf-8')
 
-    buckets = _topic_buckets(rows)
+    buckets = _topic_buckets(rows, registry)
     topics_dir = out / 'topics'
     topics_dir.mkdir()
     (topics_dir / 'index.html').write_text(

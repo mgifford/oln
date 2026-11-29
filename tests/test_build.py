@@ -110,7 +110,8 @@ class TestBuild(unittest.TestCase):
             (root / 'config/topics.json').write_text(json.dumps({'topics': [
                 {'id': 'health', 'label': 'Health'},
                 {'id': 'accessibility', 'label': 'Accessibility'},
-                {'id': 'drupal', 'label': 'Drupal'}]}))
+                {'id': 'drupal', 'label': 'Drupal'},
+                {'id': 'procurement', 'label': 'Procurement'}]}))
 
             build(root)
             index = (root / 'site/index.html').read_text(encoding='utf-8')
@@ -127,6 +128,12 @@ class TestBuild(unittest.TestCase):
             self.assertIn('Health record', health)
             self.assertNotIn('Drupal record', health)
             self.assertIn('href="../index.html"', health)
+
+            empty = (root / 'site/topics/procurement.html').read_text(encoding='utf-8')
+            self.assertIn('<h2>Procurement</h2>', empty)
+            self.assertIn('No published records in this topic yet.', empty)
+            self.assertIn('Propose a source', empty)
+            self.assertIn('Procurement</a> (no records yet)', topics_index)
 
     def test_newest_first_within_type(self):
         with tempfile.TemporaryDirectory() as d:
