@@ -261,7 +261,7 @@ def cmd_sources(root, args):
 def cmd_check_sources(root, args):
     from .sources import check, report_text
     try:
-        report = check(root, dry_run=args.dry_run)
+        report = check(root, dry_run=args.dry_run, diffs=not args.no_diff)
     except ValueError as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2
@@ -969,6 +969,8 @@ def build_parser():
     check_sources = sub.add_parser('check-sources',
                                    help='detect the current revision of every tracked source')
     check_sources.add_argument('--dry-run', action='store_true')
+    check_sources.add_argument('--no-diff', action='store_true',
+                               help='detect revisions without printing differences')
 
     review = sub.add_parser('review', help='list public records pending review')
     review.add_argument('--strict', action='store_true', help='exit 1 when anything is pending')

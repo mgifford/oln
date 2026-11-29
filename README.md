@@ -265,8 +265,13 @@ A review names the records it affects, and the change report shows them. Detecte
 reviewed revision is recorded separately and is never silently replaced. Changing a source
 creates a review task, never a record: nothing is imported automatically.
 
+When a source's revision changes, the check prints a **bounded diff** for GitHub sources — the
+changed files with additions, deletions and patch text, capped at eight files and about 3,500
+characters. Web pages are reported as changed without a diff, because their content is not
+stored and guessing would be worse than saying so. `--no-diff` skips the extra request.
+
 `.github/workflows/source-check.yml` runs the same check weekly and keeps one issue current,
-closing it when every source is back at its reviewed revision.
+closing it when every source is back at its reviewed revision. The issue carries the diff.
 
 ## Checking links
 

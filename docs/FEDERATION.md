@@ -105,6 +105,12 @@ python3 scripts/oln.py --root /tmp/oln-b federate-remove node-a
 `tests/test_federation.py` runs exactly this, including tampering, id collisions and
 unsubscription.
 
+## Fetching a diff
+
+A source change can be reviewed without leaving the issue: `check-sources` prints the commit's
+changed files and a bounded patch for GitHub-tracked sources. Web pages report the revision
+change only. See ADR 0011.
+
 ## Limits
 
 - **No discovery and no subscription state.** A peer is a directory someone hands you.

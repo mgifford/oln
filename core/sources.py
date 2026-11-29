@@ -21,6 +21,8 @@ STATE_PATH = 'reports/source-state.json'
 SOURCE_TYPES = ('github-repo', 'github-file', 'web', 'feed')
 USER_AGENT = 'Mozilla/5.0 (compatible; OLN source check; +https://mgifford.github.io/oln/)'
 GITHUB_RE = re.compile(r'^https?://github\.com/([^/]+)/([^/]+?)(?:/|$)')
+DIFF_MAX_FILES = 8
+DIFF_MAX_CHARS = 3500
 
 
 def load_registry(root):
@@ -62,11 +64,11 @@ def save_state(root, state):
                     encoding='utf-8')
 
 
-def fetch(url, headers=None, timeout=25):
+def fetch(url, headers=None, timeout=25, limit=262144):
     """Return (status, headers, body bytes). Raises on transport failure."""
     request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, **(headers or {})})
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.status, dict(response.headers), response.read(262144)
+        return response.status, dict(response.headers), response.read(limit)
 
 
 def github_parts(url):
@@ -123,7 +125,66 @@ def revision_for(source, fetcher=fetch):
     return digest, ('content hash; Last-Modified ' + modified) if modified else 'content hash'
 
 
-def check(root, fetcher=fetch, dry_run=False):
+def _api_headers():
+    headers = {'Accept': 'application/vnd.github+json'}
+    token = os.environ.get('GITHUB_TOKEN', '')
+    if token:
+        headers['Authorization'] = f'Bearer {token}'
+    return headers
+
+
+def _github_path(url):
+    return re.sub(r'^https?://github\.com/[^/]+/[^/]+/(?:blob|raw)/[^/]+/', '', url)
+
+
+def diff_for(source, revision, fetcher=fetch):
+    """A bounded, reviewable difference for a changed source.
+
+    Only GitHub-tracked sources can be diffed: the commit API returns the files and patches.
+    Web pages are not stored, so their change is reported as a revision change without
+    pretending to know what changed.
+    """
+    kind = source.get('type')
+    if kind not in ('github-repo', 'github-file'):
+        return {'available': False,
+                'reason': 'page content is not stored, so only the revision can be compared'}
+    owner, repo = github_parts(source.get('url', ''))
+    if not owner:
+        return {'available': False, 'reason': 'not a GitHub URL'}
+    try:
+        url = f'https://api.github.com/repos/{owner}/{repo}/commits/{revision}'
+        # Commit payloads carry every file's patch and are often larger than the normal cap.
+        if fetcher is fetch:
+            _status, _headers, body = fetch(url, _api_headers(), limit=1_048_576)
+        else:
+            _status, _headers, body = fetcher(url, _api_headers())
+        commit = json.loads(body or b'{}')
+    except Exception as exc:  # noqa: BLE001 - a missing diff is not a failure
+        return {'available': False, 'reason': f'could not read the commit: {exc}'}
+
+    files = commit.get('files') or []
+    if kind == 'github-file':
+        path = _github_path(source.get('url', ''))
+        files = [item for item in files if item.get('filename') == path] or files[:1]
+    total = len(files)
+    if not files:
+        return {'available': False, 'reason': 'the commit reports no changed files'}
+    parts, remaining = [], DIFF_MAX_CHARS
+    for item in files[:DIFF_MAX_FILES]:
+        patch = item.get('patch') or '(no textual patch: binary or too large)'
+        piece = (f"--- {item.get('filename')} "
+                 f"(+{item.get('additions', 0)} -{item.get('deletions', 0)})\n{patch}")
+        if len(piece) > remaining:
+            piece = piece[:remaining] + '\n… truncated'
+        remaining -= len(piece)
+        parts.append(piece)
+        if remaining <= 0:
+            break
+    return {'available': True, 'files': total,
+            'summary': f'{total} file(s) changed', 'text': '\n\n'.join(parts)}
+
+
+def check(root, fetcher=fetch, dry_run=False, diffs=True):
     """Detect the current revision of every enabled source. Returns a report."""
     entries = load_registry(root)
     errors = validate_registry(entries)
@@ -148,15 +209,21 @@ def check(root, fetcher=fetch, dry_run=False):
         previous = known.get(entry['id'], {})
         entry_state = dict(previous)
         entry_state.update({'detected': revision, 'detected_at': stamp, 'detail': detail})
+        changed_now = False
         if not previous:
             report['new'].append((entry['id'], revision))
         elif previous.get('detected') != revision:
             report['changed'].append((entry['id'], previous.get('detected'), revision))
+            changed_now = True
         elif previous.get('reviewed') != revision:
             report['changed'].append((entry['id'], previous.get('reviewed', 'never reviewed'),
                                       revision))
+            changed_now = True
         else:
             report['unchanged'].append(entry['id'])
+        if changed_now and diffs:
+            report.setdefault('diffs', {})[entry['id']] = diff_for(
+                entry, revision, fetcher)
         known[entry['id']] = entry_state
 
     report['affects'] = {source_id: entry.get('affects', [])
@@ -222,6 +289,14 @@ def report_text(report, titles=None):
     for source_id, previous, revision in report['changed']:
         lines.append(f"  changed  {source_id}: {str(previous)[:12]} -> {str(revision)[:12]}"
                      + affected(source_id))
+        diff = (report.get('diffs') or {}).get(source_id)
+        if diff:
+            if diff.get('available'):
+                lines.append(f"    {diff['summary']}")
+                for line in diff['text'].splitlines():
+                    lines.append(f'      {line}')
+            else:
+                lines.append(f"    no diff: {diff['reason']}")
     for source_id, revision in report['new']:
         lines.append(f"  new      {source_id}: {str(revision)[:12]}" + affected(source_id))
     for source_id, message in report['errors']:
