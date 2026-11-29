@@ -142,6 +142,15 @@ automatically, and a source's licence is recorded at review time rather than ass
 
 ## Federation
 
+- Import is a proposal. A received record is pending until a maintainer here approves it; a
+  peer's approval does not transfer.
+- Provenance is recorded and never overwritten: peer, record id, revision and import date.
+- Annotations are local. Do not edit the originating node's text, and do not import its
+  annotations as if they were ours.
+- A bundle's hash detects corruption, not a malicious sender; review what you import.
+- Unsubscribing removes only that peer's records. It does not touch local knowledge.
+
+
 Peers are opt-in and independently chosen. Nothing is inherited from an upstream template.
 A registered source or peer is not automatically trusted or endorsed. Imported material
 keeps its provenance, and a peer's annotation never overwrites another community's.

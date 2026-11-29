@@ -1,0 +1,200 @@
+import json, pathlib, tempfile, unittest
+
+from core.build import build
+from core.cli import main
+from core.federation import export_bundle, import_bundle, read_bundle, remove_peer
+from tests.support import node, record
+
+
+def make_node(directory, node_id, records):
+    root = node(directory, records)
+    cfg = json.loads((root / 'config/node.json').read_text())
+    cfg['id'] = node_id
+    cfg['name'] = f'Node {node_id}'
+    (root / 'config/node.json').write_text(json.dumps(cfg), encoding='utf-8')
+    return root
+
+
+def sample_records():
+    rich = record(id='alpha', title='Alpha', review_status='approved',
+                  verification='partially-verified',
+                  verification_note='Specification read.',
+                  evidence=[{'url': 'https://example.org/spec', 'type': 'standard',
+                             'stance': 'supports', 'summary': 'Defines it.',
+                             'limitations': 'Not a deployment test.',
+                             'visibility': 'public', 'review_status': 'approved'}],
+                  sources=[{'url': 'https://example.org/spec', 'title': 'Spec',
+                            'position': 'Defines it.'}])
+    return [rich, record(id='beta', title='Beta', review_status='approved')]
+
+
+class TestExport(unittest.TestCase):
+    def test_bundle_has_a_manifest_and_matching_hash(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            out = pathlib.Path(d) / 'bundle'
+            manifest = export_bundle(root, out)
+            self.assertEqual(manifest['schema_version'], 2)
+            self.assertEqual(manifest['record_count'], 2)
+            loaded, records, errors = read_bundle(out)
+            self.assertEqual(errors, [])
+            self.assertEqual(len(records), 2)
+            self.assertEqual(loaded['id'], 'node-a')
+
+    def test_build_manifest_matches_export_shape(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            build(root)
+            manifest = json.loads((root / 'site/federation.json').read_text())
+            self.assertEqual(manifest['schema_version'], 2)
+            self.assertIn('resources_sha256', manifest)
+
+
+class TestImport(unittest.TestCase):
+    def test_import_creates_pending_records_with_provenance(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            report = import_bundle(b, bundle)
+            self.assertEqual(sorted(report['imported']), ['alpha', 'beta'])
+            imported = json.loads((b / 'knowledge/alpha.json').read_text())
+            self.assertEqual(imported['review_status'], 'pending')
+            self.assertEqual(imported['visibility'], 'public')
+            self.assertEqual(imported['origin']['node'], 'node-a')
+            self.assertEqual(imported['origin']['record'], 'alpha')
+            self.assertTrue(imported['origin']['revision'])
+            self.assertEqual(imported['evidence'][0]['type'], 'standard')
+
+    def test_imported_records_are_not_published_until_reviewed(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            build(b)
+            html = (b / 'site/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('Alpha', html)
+            main(['--root', str(b), 'approve', 'alpha', '--yes'])
+            build(b)
+            html = (b / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('Alpha', html)
+            self.assertIn('Imported from', html)
+            self.assertIn('node-a', html)
+
+    def test_dry_run_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            report = import_bundle(b, bundle, dry_run=True)
+            self.assertEqual(len(report['imported']), 2)
+            self.assertEqual(list((b / 'knowledge').glob('*.json')), [])
+
+    def test_repeat_import_is_skipped(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            report = import_bundle(b, bundle)
+            self.assertEqual(report['imported'], [])
+            self.assertTrue(all('already imported' in why for _id, why in report['skipped']))
+
+    def test_self_import_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            report = import_bundle(a, bundle)
+            self.assertTrue(any('exported by this node' in e for e in report['errors']))
+
+    def test_tampered_bundle_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            resources = bundle / 'resources.json'
+            resources.write_text(resources.read_text().replace('Alpha', 'Tampered'))
+            _manifest, _records, errors = read_bundle(bundle)
+            self.assertTrue(any('does not match the hash' in e for e in errors))
+            report = import_bundle(b, bundle)
+            self.assertEqual(report['imported'], [])
+
+    def test_local_id_collision_is_skipped(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b',
+                          [record(id='alpha', title='Local alpha', review_status='approved')])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            report = import_bundle(b, bundle)
+            self.assertIn('alpha', [rid for rid, _why in report['skipped']])
+
+    def test_blocked_domain_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = record(id='bad', title='Bad', review_status='approved',
+                         sources=[{'url': 'https://x.com/someone/status/1'}])
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', [bad])
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            # export happens through the public projection, which keeps the source
+            export_bundle(a, bundle)
+            report = import_bundle(b, bundle)
+            self.assertTrue(report['rejected'])
+            self.assertEqual(report['imported'], [])
+
+
+class TestUnsubscribe(unittest.TestCase):
+    def test_remove_peer_deletes_only_its_records(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b',
+                          [record(id='local', title='Local', review_status='approved')])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            removed = remove_peer(b, 'node-a')
+            self.assertEqual(sorted(removed), ['alpha', 'beta'])
+            self.assertEqual([p.stem for p in (b / 'knowledge').glob('*.json')], ['local'])
+
+
+class TestAnnotations(unittest.TestCase):
+    def test_annotation_on_imported_record_is_local_and_rendered(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            self.assertEqual(main(['--root', str(b), 'annotate', 'alpha',
+                                   '--body', 'Relevant here because of X.',
+                                   '--by', 'Node B maintainer']), 0)
+            saved = json.loads((b / 'knowledge/alpha.json').read_text())
+            self.assertEqual(saved['annotations'][0]['by'], 'Node B maintainer')
+            main(['--root', str(b), 'approve', 'alpha', '--yes'])
+            build(b)
+            html = (b / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('Local annotations', html)
+            self.assertIn('Relevant here because of X.', html)
+
+    def test_annotation_on_approved_record_is_staged(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_node(pathlib.Path(d) / 'a', 'node-a',
+                             [record(id='alpha', title='Alpha', review_status='approved')])
+            self.assertEqual(main(['--root', str(root), 'annotate', 'alpha',
+                                   '--body', 'A local reading.']), 0)
+            self.assertNotIn('annotations', json.loads(
+                (root / 'knowledge/alpha.json').read_text()))
+            update = json.loads((root / 'knowledge/updates/alpha.json').read_text())
+            self.assertEqual(update['set_fields']['annotations'][0]['body'],
+                             'A local reading.')
+
+
+if __name__ == '__main__':
+    unittest.main()

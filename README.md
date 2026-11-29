@@ -137,6 +137,10 @@ public repository.
 | `import` | Import a curated Markdown compilation without duplicating sources |
 | `build --audience` | Build for public, team or private scope |
 | `check-links` | Check that recorded source URLs still resolve |
+| `federate-export` | Write a peer bundle of approved public records |
+| `federate-import` | Import a peer bundle as pending records with provenance |
+| `federate-remove` | Remove the records imported from one peer |
+| `annotate` | Add this node's own annotation to a record |
 | `questions` | List research questions by lifecycle state |
 | `question-status` | Move a question between open, testing, answered and abandoned |
 | `event` | List events, or set the current one used for new records |
@@ -341,6 +345,24 @@ Team and private builds default to `local/build/<audience>/`, are never deployed
 build refuses to write them into `site/`. Only the public build writes a federation manifest.
 A non-public record committed to this public repository produces a validation warning: the
 repository is the confidentiality boundary, not the build.
+
+## Federation
+
+A prototype, not a network: two nodes exchange a bundle directory.
+
+```sh
+python3 scripts/oln.py federate-export --out /tmp/oln-bundle
+python3 scripts/oln.py federate-import /tmp/oln-bundle --dry-run
+python3 scripts/oln.py federate-import /tmp/oln-bundle
+```
+
+A bundle is a versioned manifest plus the approved public records, with a hash that covers the
+records. Import checks the version and hash, validates every record, applies the blocked-domain
+and contact rules, and lands each record as a **pending** proposal with an `origin` block.
+Import cannot publish anything. Local ids are never overwritten, and annotations are local:
+this node's reading is added with `annotate`, never merged into the peer's text.
+
+See `docs/FEDERATION.md` for the guarantees and the limits.
 
 ## Verification
 

@@ -775,6 +775,61 @@ def cmd_question_status(root, args):
     return 0
 
 
+
+def cmd_federate_export(root, args):
+    from .federation import export_bundle
+    manifest = export_bundle(root, args.out)
+    print(f"Exported {manifest['record_count']} record(s) from {manifest['id']} to {args.out}")
+    print(f"resources_sha256: {manifest['resources_sha256']}")
+    return 0
+
+
+def cmd_federate_import(root, args):
+    from .federation import import_bundle, report_text
+    report = import_bundle(root, args.directory, records=args.record, dry_run=args.dry_run)
+    print(report_text(report))
+    if report['errors']:
+        return 2
+    return 1 if report['rejected'] else 0
+
+
+def cmd_federate_remove(root, args):
+    from .federation import remove_peer
+    removed = remove_peer(root, args.peer, dry_run=args.dry_run)
+    if not removed:
+        print(f'No records imported from {args.peer!r}.')
+        return 0
+    verb = 'Would remove' if args.dry_run else 'Removed'
+    print(f'{verb} {len(removed)} record(s) from {args.peer}: {", ".join(removed)}')
+    return 0
+
+
+def cmd_annotate(root, args):
+    from .updates import stage
+    if not args.body.strip():
+        print('error: --body must not be empty', file=sys.stderr)
+        return 2
+    matches = find_record(root, args.id)
+    if len(matches) != 1:
+        print(f'error: no single record {args.id!r}', file=sys.stderr)
+        return 1
+    path, record = matches[0]
+    annotations = list(record.get('annotations') or [])
+    annotations.append({'body': args.body.strip(),
+                        'by': args.by or os.environ.get('OLN_REVIEWER', 'unknown'),
+                        'at': today()})
+    if record.get('review_status') == 'approved':
+        stage(root, args.id, set_fields={'annotations': annotations},
+              origin='editorial: local annotation')
+        print(f'Staged a local annotation on {args.id}.')
+        print(f'Apply it with: python3 scripts/oln.py approve {args.id} --update')
+        return 0
+    record['annotations'] = annotations
+    write_record(path, record)
+    print(f'Added a local annotation to {args.id}.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -814,6 +869,23 @@ def build_parser():
                                help='record to revise if this source changed')
     review_source.add_argument('--force', action='store_true',
                                help='review a stale detection without re-checking')
+
+    fed_export = sub.add_parser('federate-export', help='write a peer bundle for other nodes')
+    fed_export.add_argument('--out', required=True)
+
+    fed_import = sub.add_parser('federate-import', help='import a peer bundle as pending records')
+    fed_import.add_argument('directory')
+    fed_import.add_argument('--record', action='append', default=[])
+    fed_import.add_argument('--dry-run', action='store_true')
+
+    fed_remove = sub.add_parser('federate-remove', help='remove records imported from a peer')
+    fed_remove.add_argument('peer')
+    fed_remove.add_argument('--dry-run', action='store_true')
+
+    annotate = sub.add_parser('annotate', help='add this node\'s own annotation to a record')
+    annotate.add_argument('id')
+    annotate.add_argument('--body', required=True)
+    annotate.add_argument('--by', default='')
 
     updates = sub.add_parser('updates', help='staged updates to published records')
     updates.add_argument('--all', action='store_true', help='include applied and rejected')
@@ -971,6 +1043,8 @@ def main(argv=None):
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
         'reject': cmd_reject, 'updates': cmd_updates,
+        'federate-export': cmd_federate_export, 'federate-import': cmd_federate_import,
+        'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,

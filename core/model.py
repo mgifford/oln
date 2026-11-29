@@ -40,7 +40,8 @@ PERMISSIONS = ('allow', 'deny', 'unknown')
 PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'relationship', 'next_steps', 'review_status', 'language',
                  'licence', 'captured_at', 'updated_at', 'related', 'event',
-                 'verification', 'verification_note', 'question_status',
+                 'verification', 'verification_note', 'origin', 'annotations',
+                 'question_status',
                  'hypothesis', 'method', 'expected', 'observed', 'limitations',
                  'result', 'question')
 

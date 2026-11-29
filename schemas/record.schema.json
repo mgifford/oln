@@ -367,6 +367,58 @@
         "inconclusive",
         "incomplete"
       ]
+    },
+    "origin": {
+      "type": "object",
+      "description": "Provenance for a record received from another node.",
+      "required": [
+        "node",
+        "record",
+        "revision",
+        "imported_at"
+      ],
+      "properties": {
+        "node": {
+          "type": "string"
+        },
+        "record": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "imported_at": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "manifest_version": {
+          "type": "integer"
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "description": "This node's own readings of a record received from elsewhere. Independent of the originating node's text.",
+      "items": {
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "by": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

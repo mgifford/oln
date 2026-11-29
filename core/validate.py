@@ -85,6 +85,27 @@ def validate_record(record, topic_ids=None):
     elif any(key in record for key in EXPERIMENT_FIELDS + ('question',)):
         warnings.append('experiment fields are only used on a record of type experiment')
 
+    origin = record.get('origin')
+    if origin is not None:
+        if not isinstance(origin, dict):
+            errors.append('origin must be an object')
+        else:
+            for key in ('node', 'record', 'revision', 'imported_at'):
+                if not _is_text(origin.get(key)):
+                    errors.append(f'origin.{key} must be a non-empty string')
+
+    annotations = record.get('annotations')
+    if annotations is not None:
+        if not isinstance(annotations, list):
+            errors.append('annotations must be a list')
+        else:
+            for index, item in enumerate(annotations, 1):
+                if not isinstance(item, dict) or not _is_text(item.get('body')):
+                    errors.append(f'annotations[{index}] needs a non-empty body')
+                    continue
+                for key in sorted(set(item) - {'body', 'by', 'at'}):
+                    warnings.append(f'annotations[{index}] has unknown field {key!r}')
+
     if 'event' in record and not isinstance(record['event'], str):
         errors.append('event must be an event id from config/events.json')
 
@@ -200,7 +221,8 @@ def _validate_evidence(evidence):
         if item.get('review_status') not in REVIEW_STATUSES:
             warnings.append(f'evidence[{index}].review_status is required for export')
         for key in sorted(set(item) - {'url', 'type', 'stance', 'summary', 'limitations',
-                                       'visibility', 'review_status', 'revision'}):
+                                       'visibility', 'review_status', 'revision',
+                                       'origin'}):
             warnings.append(f'evidence[{index}] has unknown field {key!r}')
     return warnings
 

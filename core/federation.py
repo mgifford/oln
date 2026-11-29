@@ -1,0 +1,224 @@
+"""Peer bundles: export, import and unsubscribe.
+
+Federation here is a file exchange between independently governed nodes, not a network. A
+bundle is a directory with:
+
+    federation.json   manifest: who exported it, what it contains, a hash of the records
+    resources.json    approved public records, with provenance where they came from a peer
+
+Import is a proposal, not a merge: received records land as `pending` public records with an
+`origin` block, and go through the same review gate as anything else. The originating node's
+text is never edited here; this node's readings go in `annotations`.
+
+Nothing is trusted because it is in a bundle: the manifest version, the records hash, every
+record's schema, blocked domains and contact rules all apply before a file is written.
+"""
+import hashlib, json, re
+from pathlib import Path
+
+from .model import banned_host, contact_hits, record_file, safe_url, today, write_record
+from .validate import validate_record
+
+MANIFEST_VERSION = 2
+MANIFEST_NAME = 'federation.json'
+RESOURCES_NAME = 'resources.json'
+EXPORT_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics', 'relationship',
+                 'next_steps', 'review_status', 'language', 'licence', 'captured_at',
+                 'updated_at', 'related', 'event', 'verification', 'verification_note',
+                 'question_status', 'hypothesis', 'method', 'expected', 'observed',
+                 'limitations', 'result', 'question')
+
+
+def bundle_records(root):
+    """Approved public records in their exported shape."""
+    from .build import records
+    return records(root, preview=False, audience='public')
+
+
+def _sha256(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def export_bundle(root, out_dir):
+    """Write a bundle for peers. Returns the manifest."""
+    from .model import load
+    root, out_dir = Path(root), Path(out_dir)
+    cfg = load(root / 'config/node.json')
+    rows = bundle_records(root)
+    payload = json.dumps(rows, indent=2, ensure_ascii=False, sort_keys=True).encode('utf-8')
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / RESOURCES_NAME).write_bytes(payload + b'\n')
+    manifest = {
+        'schema_version': MANIFEST_VERSION,
+        'id': cfg['id'],
+        'name': cfg['name'],
+        'description': cfg.get('description', ''),
+        'url': cfg.get('base_url', ''),
+        'repository': cfg.get('repository', ''),
+        'exported_at': today(),
+        'licence': cfg.get('licence', 'unknown'),
+        'sharing': {'scopes': ['public'], 'annotations': 'local', 'redistribution': 'links'},
+        'resources': RESOURCES_NAME,
+        'resources_sha256': _sha256(payload),
+        'record_count': len(rows),
+    }
+    (out_dir / MANIFEST_NAME).write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    return manifest
+
+
+def read_bundle(directory):
+    """Return (manifest, records, errors). Never raises for bad input."""
+    directory = Path(directory)
+    errors = []
+    manifest_path = directory / MANIFEST_NAME
+    resources_path = directory / RESOURCES_NAME
+    if not manifest_path.exists() or not resources_path.exists():
+        return None, [], [f'{directory} does not contain {MANIFEST_NAME} and {RESOURCES_NAME}']
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    except ValueError as exc:
+        return None, [], [f'manifest is not valid JSON: {exc}']
+    if manifest.get('schema_version') != MANIFEST_VERSION:
+        errors.append(f'unsupported manifest version {manifest.get("schema_version")!r}; '
+                      f'this node reads version {MANIFEST_VERSION}')
+    raw = resources_path.read_text(encoding='utf-8')
+    if manifest.get('resources_sha256') and _sha256(raw.rstrip('\n').encode('utf-8')) \
+            != manifest['resources_sha256']:
+        errors.append('resources.json does not match the hash in the manifest')
+    try:
+        records = json.loads(raw)
+    except ValueError as exc:
+        return manifest, [], errors + [f'resources are not valid JSON: {exc}']
+    if not isinstance(records, list):
+        return manifest, [], errors + ['resources.json must contain a list']
+    return manifest, records, errors
+
+
+def _peer_record(record, manifest, local_node):
+    """Convert a received record into a pending local record with provenance."""
+    origin = {
+        'node': manifest.get('id', 'unknown'),
+        'record': record.get('id', ''),
+        'revision': _sha256(json.dumps(record, sort_keys=True, ensure_ascii=False)
+                            .encode('utf-8'))[:16],
+        'imported_at': today(),
+    }
+    if manifest.get('repository'):
+        origin['repository'] = manifest['repository']
+    origin['manifest_version'] = manifest.get('schema_version', 0)
+    local = {'id': record['id'], 'type': record.get('type', 'resource'),
+             'title': record.get('title', ''), 'summary': record.get('summary', ''),
+             'visibility': 'public', 'review_status': 'pending',
+             'captured_at': record.get('captured_at') or today(),
+             'sources': [], 'evidence': [], 'origin': origin}
+    for key in EXPORT_FIELDS:
+        if key in record and key not in ('id', 'origin', 'annotations', 'review_status'):
+            local[key] = record[key]
+    # Evidence is only accepted with its provenance intact and must be public and reviewed.
+    local['evidence'] = [item for item in record.get('evidence', [])
+                         if isinstance(item, dict)
+                         and item.get('visibility') == 'public'
+                         and item.get('review_status') == 'approved']
+    local['sources'] = [source for source in record.get('sources', [])
+                        if isinstance(source, dict) and safe_url(source.get('url'))]
+    local['annotations'] = []
+    local['visibility'] = 'public'
+    local['review_status'] = 'pending'
+    return local
+
+
+def import_bundle(root, directory, records=None, dry_run=False):
+    """Import a peer bundle as pending records. Returns a report."""
+    from .model import load
+    root = Path(root)
+    local_node = load(root / 'config/node.json').get('id', '')
+    manifest, received, errors = read_bundle(directory)
+    report = {'peer': (manifest or {}).get('id', ''), 'imported': [], 'skipped': [],
+              'rejected': [], 'errors': errors, 'dry_run': dry_run}
+    if errors:
+        return report
+    if manifest and manifest.get('id') == local_node:
+        report['errors'].append('this bundle was exported by this node')
+        return report
+
+    wanted = set(records or [])
+    for record in received:
+        rid = record.get('id') if isinstance(record, dict) else None
+        if not isinstance(record, dict) or not rid:
+            report['rejected'].append(('?', 'record has no id'))
+            continue
+        if wanted and rid not in wanted:
+            continue
+        if record.get('visibility', 'public') != 'public':
+            report['rejected'].append((rid, 'not a public record'))
+            continue
+        local = _peer_record(record, manifest, local_node)
+        problems, _warnings = validate_record(local)
+        if problems:
+            report['rejected'].append((rid, '; '.join(problems)))
+            continue
+        if any(banned_host(source['url']) for source in local['sources']):
+            report['rejected'].append((rid, 'blocked domain in sources'))
+            continue
+        text = ' '.join(str(local.get(key, '')) for key in ('title', 'summary', 'notes'))
+        if contact_hits(text):
+            report['rejected'].append((rid, 'contact details in public text'))
+            continue
+
+        existing = record_file(root, rid)
+        if existing:
+            current = json.loads(existing.read_text(encoding='utf-8'))
+            origin = current.get('origin') or {}
+            if origin.get('node') == local['origin']['node'] \
+                    and origin.get('revision') == local['origin']['revision']:
+                report['skipped'].append((rid, 'already imported at this revision'))
+            elif origin.get('node'):
+                report['skipped'].append((rid, f'already imported from {origin["node"]}; '
+                                               f'peer revision differs, review manually'))
+            else:
+                report['skipped'].append((rid, 'a local record already uses this id'))
+            continue
+
+        if not dry_run:
+            write_record(root / 'knowledge' / f'{rid}.json', local)
+        report['imported'].append(rid)
+    return report
+
+
+def remove_peer(root, peer_id, dry_run=False):
+    """Delete records imported from one peer. Returns the ids removed."""
+    root = Path(root)
+    removed = []
+    for path in sorted((root / 'knowledge').glob('*.json')):
+        try:
+            record = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            continue
+        if (record.get('origin') or {}).get('node') != peer_id:
+            continue
+        removed.append(record.get('id'))
+        if not dry_run:
+            path.unlink()
+    return removed
+
+
+def report_text(report):
+    lines = [f"Peer: {report['peer'] or '(unknown)'}"]
+    lines.append(f"Imported: {len(report['imported'])}" +
+                 (' (dry run)' if report['dry_run'] else ''))
+    for rid in report['imported']:
+        lines.append(f'  + {rid} (pending, provenance recorded)')
+    if report['skipped']:
+        lines.append(f'Skipped: {len(report["skipped"])}')
+        for rid, why in report['skipped']:
+            lines.append(f'  = {rid}: {why}')
+    if report['rejected']:
+        lines.append(f'Rejected: {len(report["rejected"])}')
+        for rid, why in report['rejected']:
+            lines.append(f'  ! {rid}: {why}')
+    for error in report['errors']:
+        lines.append(f'error: {error}')
+    if report['imported'] and not report['dry_run']:
+        lines.append('Imported records are pending: review them and add your own annotations.')
+    return '\n'.join(lines)

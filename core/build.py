@@ -4,12 +4,13 @@ Rendering only. Record primitives live in core.model; validation in core.validat
 No node identity, owner or product name is hardcoded here: everything comes from
 config/node.json.
 """
-import json, shutil
+import hashlib, json, shutil
 from pathlib import Path
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
                     AUDIENCE_RANK, visible_to)
 from .events import load_events, describe
+from .federation import MANIFEST_VERSION
 from .validate import export_errors
 
 TYPE_LABELS = {
@@ -56,7 +57,8 @@ def records(root, preview=False, audience='public'):
             and m['path'].startswith('media/') and '..' not in m['path']
         ]
         item['evidence'] = [
-            {k: e[k] for k in ('url', 'type', 'stance', 'summary', 'limitations') if k in e}
+            {k: e[k] for k in ('url', 'type', 'stance', 'summary', 'limitations',
+                               'visibility', 'review_status') if k in e}
             for e in r.get('evidence', [])
             if isinstance(e, dict) and safe_url(e.get('url'))
             and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
@@ -117,6 +119,13 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         meta.append(f'Licence: {esc(r["licence"])}')
     if r.get('question_status'):
         meta.append(f'Question: {esc(r["question_status"])}')
+    if r.get('origin'):
+        origin = r['origin']
+        node = esc(origin.get('node', ''))
+        source = (f'<a href="{esc(origin["repository"])}">{node}</a>'
+                  if origin.get('repository') else node)
+        meta.append(f'Imported from {source}, record {esc(origin.get("record", ""))}'
+                    f' on {esc(origin.get("imported_at", ""))}')
     if r.get('event'):
         events = events or {}
         label = events.get(r['event'], {}).get('name', r['event'])
@@ -168,6 +177,16 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 limitation=(f' <em>Limitation:</em> {esc(e["limitations"])}'
                             if e.get('limitations') else ''))
         for e in r['evidence'])
+    annotations = ''
+    if r.get('annotations'):
+        items = ''.join(
+            '<li>{body}{by}</li>'.format(
+                body=esc(item.get('body', '')),
+                by=(f' <span class="meta">— {esc(item.get("by", ""))}, '
+                    f'{esc(item.get("at", ""))}</span>' if item.get('by') else ''))
+            for item in r['annotations'])
+        annotations = f'<{sub}>Local annotations</{sub}><ul>{items}</ul>'
+
     experiment_html = ''
     if r.get('type') == 'experiment':
         rows = []
@@ -201,7 +220,8 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             f'<p class="meta">{". ".join(meta)}.</p>'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
-            f'{experiment_html}<{sub}>What supports this</{sub}>{evidence_html}{steps}</article>')
+            f'{annotations}{experiment_html}<{sub}>What supports this</{sub}>'
+            f'{evidence_html}{steps}</article>')
 
 
 def _sorted_rows(rows):
@@ -472,18 +492,20 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     out.mkdir(parents=True)
 
     if not preview:
-        (out / 'resources.json').write_text(
-            json.dumps(rows, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        resources_text = json.dumps(rows, indent=2, ensure_ascii=False) + '\n'
+        (out / 'resources.json').write_text(resources_text, encoding='utf-8')
         manifest = {
-            'schema_version': 1,
+            'schema_version': MANIFEST_VERSION,
             'id': cfg['id'],
             'name': cfg['name'],
             'description': cfg.get('description', ''),
             'url': cfg.get('base_url', ''),
             'repository': cfg.get('repository', ''),
             'resources': 'resources.json',
+            'resources_sha256': hashlib.sha256(resources_text.encode('utf-8')).hexdigest(),
+            'record_count': len(rows),
             'licence': cfg.get('licence', 'unknown'),
-            'sharing': {'public_only': True, 'pending_excluded': True},
+            'sharing': {'public_only': True, 'pending_excluded': True, 'scopes': ['public']},
         }
         if audience == 'public':
             (out / 'federation.json').write_text(

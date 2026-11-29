@@ -28,7 +28,9 @@ class TestBuild(unittest.TestCase):
             self.assertFalse((root / 'preview/federation.json').exists())
             self.assertFalse((root / 'preview/resources.json').exists())
             manifest = json.loads((root / 'site/federation.json').read_text())
-            self.assertEqual(manifest['sharing'], {'public_only': True, 'pending_excluded': True})
+            self.assertEqual(manifest['sharing'],
+                             {'public_only': True, 'pending_excluded': True,
+                              'scopes': ['public']})
             exported = json.loads((root / 'site/resources.json').read_text())
             self.assertEqual([r['id'] for r in exported], ['approved-sentinel'])
 
