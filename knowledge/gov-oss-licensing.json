@@ -1,0 +1,33 @@
+{
+  "id": "gov-oss-licensing",
+  "type": "resource",
+  "title": "Licensing and compliance",
+  "summary": "The Open Source Definition, the OSI licence list and practical licence-compliance guidance for organisations that distribute open-source software.",
+  "topics": [
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://opensource.org/osd",
+      "position": "Criteria for determining whether a license qualifies as open source, and a directory of licenses that meet those criteria."
+    },
+    {
+      "url": "https://opensource.org/licenses",
+      "position": "Criteria for determining whether a license qualifies as open source, and a directory of licenses that meet those criteria."
+    },
+    {
+      "url": "https://www.debian.org/social_contract",
+      "position": "An example of a project spelling out its commitments to users and upstream projects and the software it will distribute."
+    },
+    {
+      "url": "https://osr.finos.org/docs/operations/oslc",
+      "position": "Guidance on setting up license compliance processes and identifying when specialist review may be necessary."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Edit the auto-generated summary, then review the sources before approval."
+}

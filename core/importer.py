@@ -18,7 +18,7 @@ Rules:
 import json, re
 from pathlib import Path
 
-from .model import ID_RE, safe_url, slug, today, write_record
+from .model import ID_RE, banned_host, safe_url, slug, today, write_record
 
 EXCLUSIONS_PATH = 'config/import-exclusions.json'
 LINK_RE = re.compile(r'\[([^\]]*)\]\((https?://[^)\s]+)\)')
@@ -142,9 +142,13 @@ def _match(section, sources, by_url, by_title):
     return None, None
 
 
-def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason=''):
+def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason='',
+         topics_map=None, ids_map=None, summaries_map=None):
     """Work out what an import would do. Returns (plan_dict, exclusions)."""
     document = parse_document(Path(path).read_text(encoding='utf-8'))
+    topics_map = topics_map or {}
+    ids_map = ids_map or {}
+    summaries_map = summaries_map or {}
     by_url, by_title = record_index(root)
     excluded = load_exclusions(root)
     today_str = today()
@@ -162,7 +166,8 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason=''):
             continue
         record_id, matched_by = _match(section, sources, by_url, by_title)
         if not record_id:
-            derived = slug((prefix + '-' if prefix else '') + section['title'])
+            derived = ids_map.get(section['title']) or slug(
+                (prefix + '-' if prefix else '') + section['title'])
             if not ID_RE.fullmatch(derived):
                 raise ValueError(f'cannot derive a record id from section {section["title"]!r}')
             record_id = derived
@@ -171,7 +176,10 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason=''):
         new_sources, skipped_here = [], []
         for source in sources:
             url = source['url']
-            if url in excluded:
+            banned = banned_host(url)
+            if banned:
+                skipped_here.append((url, 'blocked domain: ' + banned))
+            elif url in excluded:
                 skipped_here.append((url, 'excluded: ' + excluded[url].get('reason', '')))
             elif url in by_url:
                 skipped_here.append((url, 'already recorded in ' + by_url[url]))
@@ -179,10 +187,13 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason=''):
                 new_sources.append(source)
 
         notes = section_notes(section)
-        auto_summary = None
+        auto_summary, supplied = None, False
         if matched_by == 'new':
+            supplied = bool(summaries_map.get(section['title']))
             first = section['paragraphs'][0] if section['paragraphs'] else ''
-            if first:
+            if summaries_map.get(section['title']):
+                auto_summary = summaries_map[section['title']]
+            elif first:
                 auto_summary = strip_links(first)[:280].strip()
             elif sources:
                 auto_summary = f'{len(sources)} annotated sources on {section["title"].lower()}.'
@@ -190,8 +201,10 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason=''):
                 auto_summary = section['title'] + '.'
             unmatched_sections.append(record_id)
 
+        section_topics = topics_map.get(section['title'], list(topics))
         records.append({
             'id': record_id,
+            'topics': list(section_topics),
             'section': section['title'],
             'matched_by': matched_by,
             'type': kind or ('practice' if section['items'] and not sources else 'resource'),
@@ -200,6 +213,7 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason=''):
             'new_sources': new_sources,
             'notes': notes,
             'summary': auto_summary,
+            'summary_supplied': supplied,
             'is_new': matched_by == 'new',
         })
         skipped.extend(skipped_here)
@@ -260,7 +274,7 @@ def apply(root, result):
             'type': entry['type'],
             'title': entry['section'],
             'summary': entry['summary'] or entry['section'] + '.',
-            'topics': result['topics'],
+            'topics': entry['topics'],
             'visibility': 'public',
             'review_status': 'pending',
             'captured_at': today(),
@@ -285,8 +299,9 @@ def report(result, applied=None):
     matched = [r for r in result['records'] if not r['is_new']]
     lines.append(f"New records: {len(new)}")
     for entry in new:
-        lines.append(f"  + {entry['id']} ({entry['sources_in_file']} sources, "
-                     f"summary auto-generated)")
+        label = ('summary supplied' if entry['summary_supplied']
+                 else 'summary auto-generated, edit before approving')
+        lines.append(f"  + {entry['id']} ({entry['sources_in_file']} sources, {label})")
     lines.append(f"Matched existing records: {len(matched)}")
     for entry in matched:
         extra = f", +{len(entry['new_sources'])} new" if entry['new_sources'] else ''

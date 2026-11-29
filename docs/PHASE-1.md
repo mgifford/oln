@@ -98,8 +98,11 @@ unused subscription placeholder.
 | Two verified seed records (Drupal accessibility, Open Source Guides) | `knowledge/` | `python3 scripts/oln.py validate` |
 | Bulk import with section matching, source de-duplication and persistent exclusions | `core/importer.py`, `core/cli.py` | `tests/test_import.py` (9 tests) |
 | Link integrity check with conservative classification and per-record attribution | `core/links.py`, `core/cli.py` | `tests/test_links.py` (10 tests) |
+| Weekly scheduled link check that reports through one issue | `.github/workflows/link-check.yml` | Manual `workflow_dispatch` run |
+| Blocked-domain policy (X, Grok, Grokipedia) enforced in validation, import and promotion | `core/model.py`, `core/validate.py`, `core/importer.py` | `tests/test_validate.py`, `tests/test_import.py`, `tests/test_notes.py` |
+| Editorial maps for import ids, topics and summaries | `core/importer.py` | `tests/test_import.py` |
 
-Total: 68 tests. The two new seeds are `pending`, like the rest.
+Total: 73 tests. The two new seeds are `pending`, like the rest.
 
 Still not implemented from the original Phase 1 list: nothing was removed, but the
 contribution page, topic pages and draft workflow are not covered by an automated

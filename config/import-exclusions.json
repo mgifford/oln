@@ -1,6 +1,11 @@
 {
   "excluded": [
     {
+      "url": "https://digitalpublicservices.gov.wales/guidance-and-standards/create-digital-teams/tips-working-open",
+      "reason": "dead link: 404 confirmed 2026-11-29",
+      "added": "2026-11-29"
+    },
+    {
       "url": "https://medblocks.com/blog/announcing-medblocks-openfhir-an-open-source-engine-that-bridges-openehr-and-fhir",
       "reason": "vendor-published blog post",
       "added": "2026-11-29"
@@ -13,6 +18,11 @@
     {
       "url": "https://mustimuhw.com/solutions/software-solutions/mustimuhw-community-electronic-medical-record-cemr/",
       "reason": "vendor product page",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://stripe.com/en-ca/customers/github",
+      "reason": "vendor case study (payment provider marketing)",
       "added": "2026-11-29"
     },
     {

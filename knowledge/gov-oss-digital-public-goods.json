@@ -1,0 +1,91 @@
+{
+  "id": "gov-oss-digital-public-goods",
+  "type": "resource",
+  "title": "Digital public goods, infrastructure, and commons",
+  "summary": "Definitions, registries, governance and financing for digital public goods and digital public infrastructure, including the UN Global Digital Compact context.",
+  "topics": [
+    "open-source",
+    "digital-public-goods",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.digitalpublicgoods.net/registry",
+      "position": "Find recognized projects and understand the criteria used to assess them."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/blog/a-practical-guide-to-the-dpg-standard",
+      "position": "Find recognized projects and understand the criteria used to assess them."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/DPI-DPG-BB-Definitions.pdf",
+      "position": "GovStack definitions for distinguishing shared systems, reusable components, and openly licensed resources."
+    },
+    {
+      "url": "https://dial.global/work/charter-for-digital-public-goods/",
+      "position": "A framework for cooperation on developing, adopting, and sustaining digital public goods."
+    },
+    {
+      "url": "https://www.un.org/pact-for-the-future/en/annex-i-global-digital-compact",
+      "position": "The adopted text includes commitments on digital public goods and digital public infrastructure."
+    },
+    {
+      "url": "https://beeckcenter.georgetown.edu/report/landscape-scan-of-digital-public-goods-use-in-government/",
+      "position": "A Beeck Center study of how governments find, adopt, and use digital public goods."
+    },
+    {
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099031025172027713",
+      "position": "A World Bank paper on digital public infrastructure for development, including policy and implementation considerations."
+    },
+    {
+      "url": "https://www.ucl.ac.uk/bartlett/publications/2025/mar/economics-shared-digital-infrastructures",
+      "position": "A UCL framework for assessing the societal value of shared digital infrastructure."
+    },
+    {
+      "url": "https://ash.harvard.edu/wp-content/uploads/2024/02/best_practices_for_the_governance_of_digital_public_goods.pdf",
+      "position": "An Ash Center report on governance choices and the institutions that sustain digital public goods."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/blog/privacy-and-data-security-framework-for-dpg-standard",
+      "position": "The Digital Public Goods Alliance's explanation of privacy and security considerations for the standard."
+    },
+    {
+      "url": "https://unicef.github.io/publicgoods-accelerator-guide/",
+      "position": "UNICEF guidance for teams developing and improving digital public goods."
+    },
+    {
+      "url": "https://dial.global/work/govstack/",
+      "position": "An initiative to develop reusable building blocks for digital government services."
+    },
+    {
+      "url": "https://dial.global/research/can-we-future-proof-digital-public-goods-rethinking-sustainable-business-models/",
+      "position": "Digital Impact Alliance research on financing deployment and long-term maintenance."
+    },
+    {
+      "url": "https://dhis2.org/shared-services-fee/",
+      "position": "A concrete financing model for shared maintenance and services around an open-source health information platform."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
+      "position": "A dated overview of digital public goods initiatives, adoption, and stewardship."
+    },
+    {
+      "url": "https://dcpc.info/publications/best-practices-guide-for-digital-commons-government-relations/",
+      "position": "Guidance on relationships between digital commons communities and public authorities."
+    },
+    {
+      "url": "https://digital.canada.ca/2026/06/29/the-government-of-canada-through-the-canadian-digital-service-joins-the-digital-public-goods-alliance/",
+      "position": "The Canadian Digital Service's account of why it joined the alliance and how the membership relates to its work."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/blog/open-source-policy-builder",
+      "position": "A Digital Public Goods Alliance resource for organizations developing open-source policies."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Edit the auto-generated summary, then review the sources before approval.",
+  "notes": "A digital public good is an openly licensed digital resource that meets the Digital Public Goods Standard. Digital public infrastructure consists of shared systems that support services at scale and can use digital public goods as components. Operating those systems also requires governance, funding, privacy protections, and accountability."
+}

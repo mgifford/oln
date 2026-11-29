@@ -7,7 +7,7 @@ software.
 """
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
-                    contact_hits)
+                    contact_hits, banned_host)
 
 
 def _is_text(value):
@@ -69,6 +69,18 @@ def validate_record(record, topic_ids=None):
     if related is not None and (not isinstance(related, list)
                                 or not all(isinstance(r, str) and ID_RE.fullmatch(r) for r in related)):
         errors.append('related must be a list of record ids')
+
+    for field in ('sources', 'evidence'):
+        items = record.get(field)
+        if not isinstance(items, list):
+            continue
+        for index, item in enumerate(items, 1):
+            if not isinstance(item, dict):
+                continue
+            banned = banned_host(item.get('url'))
+            if banned:
+                errors.append(f'{field}[{index}].url points at {banned}, a domain this '
+                              f'node does not link to')
 
     warnings.extend(_validate_sources(record.get('sources')))
     warnings.extend(_validate_evidence(record.get('evidence')))

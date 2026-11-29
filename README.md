@@ -68,6 +68,14 @@ python3 scripts/oln.py import notes.md --prefix health --topic health
 ```
 
 Sections become records and each table row's annotation becomes that source's position.
+Sections can be given exact ids, topics and written summaries, so the import does not leave
+editorial work behind:
+
+```sh
+python3 scripts/oln.py import doc.md --prefix gov-oss \
+  --ids-file ids.json --topics-file topics.json --summaries-file summaries.json
+```
+
 A section is matched to an existing record by title first, then by source overlap, so a
 re-import updates instead of creating a second copy. A URL already recorded anywhere is
 skipped; a URL in `config/import-exclusions.json` is never added and the report names it
@@ -150,6 +158,10 @@ and set a non-zero exit code. `blocked` (401/403/429) is advisory, because a che
 treats every bot filter as link rot gets ignored within a week. Nothing is edited
 automatically: a person decides whether to replace a link, drop the claim, or accept that
 the page is gone.
+
+`.github/workflows/link-check.yml` runs the same check weekly and opens one issue, updating
+it on later runs, when a source stops resolving. It does not fail the build for blocked
+responses.
 
 ## Evidence and disagreement
 

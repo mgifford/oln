@@ -157,6 +157,15 @@ class TestPublicNotes(unittest.TestCase):
             self.assertTrue(any('Public notes' in e for e in errors))
             self.assertIn('Draft text', path.read_text(encoding='utf-8'))
 
+    def test_promotion_refuses_blocked_domains(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'draft', 'Session',
+                  '--source', 'https://x.com/someone/status/1', '--summary', 'A claim.'])
+            record_id, errors = promote(root, 'session')
+            self.assertIsNone(record_id)
+            self.assertTrue(any('not linked from this node' in e for e in errors))
+
     def test_promotion_refuses_contact_details(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)

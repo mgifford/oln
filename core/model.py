@@ -57,9 +57,24 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+# Domains this node never links to, whatever the record says. Enforced as a validation
+# error and by the importer, so a policy decision does not depend on someone remembering it.
+BANNED_HOSTS = ('x.com', 'twitter.com', 't.co', 'grok.com', 'grokipedia.com')
+
 EMAIL_RE = re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+')
 DIGITS_RE = re.compile(r'(?<!\d)(?:\+?\d[\d\s().-]{7,}\d)(?!\d)')
 DATE_ONLY_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def banned_host(url):
+    """Return the banned domain a URL belongs to, or None."""
+    if not isinstance(url, str):
+        return None
+    host = (urlsplit(url).hostname or '').lower()
+    for banned in BANNED_HOSTS:
+        if host == banned or host.endswith('.' + banned):
+            return banned
+    return None
 
 
 def contact_hits(text):

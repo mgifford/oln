@@ -17,6 +17,10 @@
       "label": "Data governance"
     },
     {
+      "id": "digital-public-goods",
+      "label": "Digital public goods"
+    },
+    {
       "id": "drupal",
       "label": "Drupal"
     },
@@ -35,6 +39,10 @@
     {
       "id": "interoperability",
       "label": "Interoperability"
+    },
+    {
+      "id": "licensing",
+      "label": "Licensing"
     },
     {
       "id": "open-source",

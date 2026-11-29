@@ -51,6 +51,15 @@ class TestValidateRecord(unittest.TestCase):
             notes='Release 2026-11-29 build 12345678'))
         self.assertEqual([w for w in warnings if 'email address or phone' in w], [])
 
+    def test_blocked_domains_are_errors(self):
+        for url in ('https://x.com/someone/status/1', 'https://mobile.twitter.com/a',
+                    'https://grok.com/x', 'https://grokipedia.com/page'):
+            errors, _ = validate_record(record(sources=[{'url': url}]))
+            self.assertTrue(any('does not link to' in e for e in errors), url)
+        errors, _ = validate_record(record(sources=[{'url': 'https://example.org/x'}],
+                                           summary='x.com is mentioned in text only'))
+        self.assertFalse(any('does not link to' in e for e in errors))
+
     def test_bad_date(self):
         errors, _ = validate_record(record(captured_at='yesterday'))
         self.assertTrue(any('ISO date' in e for e in errors))

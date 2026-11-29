@@ -19,7 +19,7 @@ import json, shutil, socket, subprocess, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .model import safe_url
+from .model import banned_host, safe_url
 
 USER_AGENT = ('Mozilla/5.0 (compatible; OLN link check; '
               '+https://mgifford.github.io/oln/)')
@@ -109,7 +109,8 @@ def collect(root, record_id=None):
 def check(root, record_id=None, timeout=15, workers=8, fetcher=None):
     """Check every recorded URL once. Returns a result dict."""
     fetcher = fetcher or fetch_status
-    targets = collect(root, record_id)
+    targets = [(record, url) for record, url in collect(root, record_id)
+               if not banned_host(url)]
     unique = []
     for _record_id, url in targets:
         if url not in unique:

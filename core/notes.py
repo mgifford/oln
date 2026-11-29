@@ -24,7 +24,7 @@ Draft format is deliberately plain text, so it is fast to type at a conference:
 import hashlib, json, re
 from pathlib import Path
 
-from .model import ID_RE, contact_hits, safe_url, slug, today, write_record
+from .model import ID_RE, banned_host, contact_hits, safe_url, slug, today, write_record
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
@@ -174,6 +174,9 @@ def promote(root, draft_id, cfg=None):
     sources = [s for s in meta['sources'] if safe_url(s)]
     if not sources:
         errors.append('draft has no absolute http(s) source URL')
+    banned = [url for url in sources if banned_host(url)]
+    if banned:
+        errors.append('these domains are not linked from this node: ' + ', '.join(banned))
     if meta.get('published_as'):
         errors.append(f'already promoted as {meta["published_as"]!r}')
     public_bits = ' '.join(str(meta.get(key, '')) for key in ('public_summary',)) + ' ' + public_section(draft['body'])

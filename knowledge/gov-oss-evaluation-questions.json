@@ -1,0 +1,17 @@
+{
+  "id": "gov-oss-evaluation-questions",
+  "type": "practice",
+  "title": "Questions for evaluating an open-source approach",
+  "summary": "Six questions for evaluating an open-source approach: what can be reused, who can build and operate it, who decides, who pays, what evidence exists that people can complete tasks, and which records can be public.",
+  "topics": [
+    "open-source",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [],
+  "evidence": [],
+  "next_steps": "Edit the auto-generated summary, then review the sources before approval.",
+  "notes": "1. What can the agency reuse, and which requirements still call for new development?\n\n2. Can another organization locate the code and license, build it from the documentation, and operate it with its own infrastructure or supplier?\n\n3. Who decides what gets accepted and released? How can users, public agencies, and downstream maintainers take part?\n\n4. Who pays for updates, documentation, security, accessibility, and support after the initial procurement?\n\n5. What evidence shows that people can complete the service's core tasks, including with assistive technology?\n\n6. Which records and decisions can be public? Which data requires restricted access and separate governance?"
+}

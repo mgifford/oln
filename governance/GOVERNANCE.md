@@ -51,6 +51,9 @@ This node shares learning, not business development material.
   not here.
 - A link to an open-source project's own site is fine. A link to a company selling the
   product is not.
+- This node does not link to X (Twitter), Grok or Grokipedia. The validator rejects a record
+  containing one, the importer skips it, and `promote` refuses a draft whose sources include
+  one. The ban is a validation rule, not a matter of remembering.
 
 Automated checks warn about email addresses and phone numbers in public fields, and
 `promote` refuses a draft whose public text contains them. Those checks catch accidents,

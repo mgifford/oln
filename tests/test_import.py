@@ -143,6 +143,42 @@ class TestDeduplication(unittest.TestCase):
             self.assertIn('https://beta.example/', skipped)
             self.assertIn('excluded', skipped['https://beta.example/'])
 
+    def test_blocked_domain_is_never_imported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            doc = write_doc(d, COMPILATION.replace(
+                '| [Beta](https://beta.example/) | The second platform. |',
+                '| [Beta](https://beta.example/) | Second. |\n'
+                '| [Post](https://x.com/someone/status/1) | A post. |'))
+            result = plan(root, doc, prefix='test')
+            skipped = dict(result['skipped'])
+            self.assertIn('https://x.com/someone/status/1', skipped)
+            self.assertIn('blocked domain', skipped['https://x.com/someone/status/1'])
+            apply(root, result)
+            saved = records(root)
+            self.assertNotIn('https://x.com/someone/status/1',
+                             [s['url'] for s in saved['test-platform-list']['sources']])
+
+    def test_topics_file_overrides_per_section(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            doc = write_doc(d)
+            result = plan(root, doc, prefix='test', topics=['fallback'],
+                          topics_map={'Platform list': ['testing', 'open-source']})
+            by_id = {entry['id']: entry for entry in result['records']}
+            self.assertEqual(by_id['test-platform-list']['topics'], ['testing', 'open-source'])
+            self.assertEqual(by_id['test-comparison-questions']['topics'], ['fallback'])
+
+    def test_ids_and_summaries_can_be_supplied(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            doc = write_doc(d)
+            result = plan(root, doc, prefix='test',
+                          ids_map={'Platform list': 'chosen-id'},
+                          summaries_map={'Platform list': 'A written summary.'})
+            by_id = {entry['id']: entry for entry in result['records']}
+            self.assertEqual(by_id['chosen-id']['summary'], 'A written summary.')
+
     def test_dry_run_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)

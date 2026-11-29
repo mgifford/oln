@@ -2,7 +2,7 @@
 
 Kept import-safe (no work at import time) so tests can call main() directly.
 """
-import argparse, os, re, sys
+import argparse, json, os, re, sys
 from pathlib import Path
 
 from .model import (ROOT, ID_RE, TYPES, iter_records, normalise_url,
@@ -263,8 +263,16 @@ def cmd_drift(root, args):
 def cmd_import(root, args):
     from .importer import plan, apply, report
     try:
+        def load_map(value):
+            return json.loads(Path(value).read_text(encoding='utf-8')) if value else {}
+
+        topics_map = load_map(args.topics_file)
+        ids_map = load_map(args.ids_file)
+        summaries_map = load_map(args.summaries_file)
         result = plan(root, args.path, prefix=args.prefix, kind=args.type,
-                      topics=args.topic, excludes=args.exclude, reason=args.reason)
+                      topics=args.topic, excludes=args.exclude, reason=args.reason,
+                      topics_map=topics_map, ids_map=ids_map,
+                      summaries_map=summaries_map)
     except (OSError, ValueError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2
@@ -347,6 +355,12 @@ def build_parser():
                           help='id prefix for new records, for example health')
     importer.add_argument('--type', default='', choices=('',) + TYPES)
     importer.add_argument('--topic', action='append', default=[])
+    importer.add_argument('--topics-file', default='',
+                          help='JSON mapping section titles to topic lists')
+    importer.add_argument('--ids-file', default='',
+                          help='JSON mapping section titles to record ids')
+    importer.add_argument('--summaries-file', default='',
+                          help='JSON mapping section titles to written summaries')
     importer.add_argument('--exclude', action='append', default=[],
                           help='URL to record as deliberately excluded')
     importer.add_argument('--reason', default='', help='why the excluded URL is out')

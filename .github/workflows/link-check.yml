@@ -1,0 +1,68 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check recorded source links
+        id: check
+        run: |
+          set +e
+          python3 scripts/oln.py check-links \
+            --workers 12 --timeout 20 --json link-check.json > link-check.txt 2>&1
+          status=$?
+          set -e
+          cat link-check.txt
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Report failures as one issue
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "Weekly link check on $(date -u +%Y-%m-%d)."
+            echo
+            echo "A recorded source no longer resolves. The records that cite it are named below."
+            echo
+            echo '```'
+            head -n 200 link-check.txt
+            echo '```'
+            echo
+            echo "Nothing was edited automatically. Replace the link, drop the claim, or record why the page is gone."
+          } > body.md
+
+          existing=$(gh issue list --state open \
+            --search 'in:title "Link check: recorded sources"' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            # Keep one issue as the current state rather than a weekly comment thread.
+            gh issue edit "$existing" --body-file body.md
+          else
+            gh issue create --title "Link check: recorded sources need attention" --body-file body.md
+          fi
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check
+          path: |
+            link-check.txt
+            link-check.json
+          if-no-files-found: warn
