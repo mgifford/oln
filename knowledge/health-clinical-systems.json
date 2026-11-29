@@ -1,0 +1,66 @@
+{
+  "id": "health-clinical-systems",
+  "type": "resource",
+  "title": "Clinical systems and public health platforms",
+  "summary": "Open-source and public health platforms for clinical care, aggregate reporting and supply chains. Compare an open standard, an open-source implementation and a vendor offering separately.",
+  "topics": [
+    "health",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.open-emr.org/",
+      "position": "Ambulatory EHR and practice management, including scheduling and billing."
+    },
+    {
+      "url": "https://openmrs.org/",
+      "position": "Modular medical record platform for building and adapting clinical workflows."
+    },
+    {
+      "url": "https://www.bahmni.org/",
+      "position": "Hospital information system built around OpenMRS. Review its approach to connecting clinical workflows with laboratory and other hospital services."
+    },
+    {
+      "url": "https://www.gnuhealth.org/",
+      "position": "Health and hospital information system and related digital health components."
+    },
+    {
+      "url": "https://librehealth.io/",
+      "position": "Umbrella for health IT projects. Check activity at the individual repository before comparing options."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/care",
+      "position": "Digital Public Goods Registry entry for the CARE health platform. See also Open Healthcare Network."
+    },
+    {
+      "url": "https://ohc.network/",
+      "position": "Digital Public Goods Registry entry for the CARE health platform. See also Open Healthcare Network."
+    },
+    {
+      "url": "https://dhis2.org/",
+      "position": "Health information platform for aggregate reporting, surveillance, and individual-level programs through Tracker."
+    },
+    {
+      "url": "https://openlmis.org/",
+      "position": "Logistics management information system for health supply chains."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517630/",
+      "position": "For historical evidence on functionality and user performance, see Comparison of open-source EHR systems. For commercial market context, see Epic and Oracle Health."
+    },
+    {
+      "url": "https://www.epic.com/",
+      "position": "For historical evidence on functionality and user performance, see Comparison of open-source EHR systems. For commercial market context, see Epic and Oracle Health."
+    },
+    {
+      "url": "https://www.oracle.com/health/",
+      "position": "For historical evidence on functionality and user performance, see Comparison of open-source EHR systems. For commercial market context, see Epic and Oracle Health."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
+  "notes": "For historical evidence on functionality and user performance, see Comparison of open-source EHR systems. For commercial market context, see Epic and Oracle Health."
+}

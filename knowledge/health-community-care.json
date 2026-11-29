@@ -1,0 +1,24 @@
+{
+  "id": "health-community-care",
+  "type": "resource",
+  "title": "Community care",
+  "summary": "Community and nurse-led care models that shape what health software must document and coordinate outside hospitals.",
+  "topics": [
+    "health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.buurtzorg.com/our-story",
+      "position": "A nurse-led model of community care. Useful for considering how teams document and coordinate care outside hospitals."
+    },
+    {
+      "url": "https://joinchic.org/",
+      "position": "Resources on community health workers and the conditions needed to support their work. Use this context when identifying who creates health data and who needs to access it."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked."
+}

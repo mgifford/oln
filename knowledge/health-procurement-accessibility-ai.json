@@ -1,0 +1,54 @@
+{
+  "id": "health-procurement-accessibility-ai",
+  "type": "resource",
+  "title": "Procurement, accessibility, and AI",
+  "summary": "Procurement, accessibility and AI resources for health systems, including WCAG 2.2 for patient portals and clinical interfaces, and medical device guidance for AI-enabled systems.",
+  "topics": [
+    "health",
+    "procurement",
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.open-contracting.org/topics/guidance-modernizing-medicaid-benefits-systems/",
+      "position": "Adjacent public-sector procurement and service modernization resources."
+    },
+    {
+      "url": "https://www.cms.gov/medicaid-chip/community-engagement-support/eligibility-made-easy",
+      "position": "Adjacent public-sector procurement and service modernization resources."
+    },
+    {
+      "url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/general",
+      "position": "U.S. payer API implementation context. Consult CMS for the applicable requirements and dates."
+    },
+    {
+      "url": "https://openhealthtechnology.org/",
+      "position": "A foundation focused on the long-term stewardship of open-source health technology."
+    },
+    {
+      "url": "https://discourse.openehr.org/c/community/procurements/24",
+      "position": "Public community discussion of openEHR procurements. Use published tender and award notices for formal details."
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "position": "A web accessibility standard applicable to patient portals and web-based clinical interfaces. Assess key workflows with disabled users and assistive technologies."
+    },
+    {
+      "url": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles",
+      "position": "Guidance for medical device development. Start by identifying an AI system's intended use and where it sits in a clinical workflow."
+    },
+    {
+      "url": "https://cdt.org/wp-content/uploads/2021/02/2021-02-09-CDT-and-eHI-Proposed-Consumer-Privacy-Framework-for-Health-Data-d-FINAL.pdf",
+      "position": "A public policy proposal for consumer health data. Observe its scope and publication date when citing it."
+    },
+    {
+      "url": "https://www.isaree.ai/en",
+      "position": "A vendor example of AI agents for clinical workflows. Evaluate any relevant component's license, data handling, and evidence independently of the product description."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked."
+}

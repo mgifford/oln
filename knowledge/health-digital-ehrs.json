@@ -1,0 +1,28 @@
+{
+  "id": "health-digital-ehrs",
+  "type": "practice",
+  "title": "Open digital health and electronic health records",
+  "summary": "A curated map of open digital health and EHR resources, separated by purpose: clinical systems, interoperability standards, national programmes, oversight, and data governance. The resources are not interchangeable and should be assessed separately.",
+  "notes": "Clinical applications support care delivery. Repositories store structured records. Exchange standards define interfaces. Analytics models support research and reporting. A standard, an implementation and a hosted offering have different owners, licences and evidence, so assess each on its own terms.\n\nEach section below is a separate record. Use the comparison questions before choosing a system, and record which sources were actually checked rather than assuming a listed resource still says what it said when it was added.",
+  "topics": [
+    "health",
+    "open-source",
+    "interoperability"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [],
+  "evidence": [],
+  "related": [
+    "health-clinical-systems",
+    "health-interoperability",
+    "health-public-implementations",
+    "health-us-federal-ehr",
+    "health-indigenous-data-governance",
+    "health-procurement-accessibility-ai",
+    "health-community-care",
+    "health-comparison-questions"
+  ],
+  "next_steps": "Add evidence when a specific comparison is actually tested, and keep the comparison questions current."
+}

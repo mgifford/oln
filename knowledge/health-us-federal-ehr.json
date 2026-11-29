@@ -1,0 +1,50 @@
+{
+  "id": "health-us-federal-ehr",
+  "type": "resource",
+  "title": "U.S. federal EHR modernization",
+  "summary": "U.S. federal electronic health record modernization and its independent oversight. Compare agency announcements with GAO and Inspector General findings rather than relying on either alone.",
+  "topics": [
+    "health",
+    "government",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://digital.va.gov/ehr-modernization/",
+      "position": "The VA's official account of rollout and program updates. Compare agency announcements with independent oversight when assessing progress."
+    },
+    {
+      "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Volume-5-Information-Technology-Programs-and-Electronic-Health-Record-Modernization.pdf",
+      "position": "A dated primary source for program scope and spending plans."
+    },
+    {
+      "url": "https://www.vaoig.gov/",
+      "position": "Independent oversight of deployment, patient safety, implementation, and sustainment."
+    },
+    {
+      "url": "https://www.gao.gov/products/gao-27-109529",
+      "position": "Independent oversight of deployment, patient safety, implementation, and sustainment."
+    },
+    {
+      "url": "https://www.ihs.gov/hit/path-ehr/",
+      "position": "The IHS program and its Patients at the Heart EHR. Follow its milestones and participation separately from the VA rollout."
+    },
+    {
+      "url": "https://www.ihs.gov/hit/",
+      "position": "The IHS program and its Patients at the Heart EHR. Follow its milestones and participation separately from the VA rollout."
+    },
+    {
+      "url": "https://github.com/WorldVistA/docker-vista",
+      "position": "WorldVistA's containerized environment for exploring VistA. Check the repository's current setup and maintenance before reuse."
+    },
+    {
+      "url": "https://www.hardhats.org/projects/New/SetUpHL7.html",
+      "position": "Historical technical documentation for exploring VistA interfaces. Validate it against the specific distribution and environment before reuse."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked."
+}
