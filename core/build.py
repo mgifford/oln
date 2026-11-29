@@ -93,7 +93,7 @@ def _page(cfg, title, body, current, preview, prefix=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
-def _render_record(r, prefix='', registry=None, events=None, level=3):
+def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None):
     head, sub = f'h{level}', f'h{level + 1}'
     verification = r.get('verification', 'unverified')
     meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}',
@@ -104,6 +104,8 @@ def _render_record(r, prefix='', registry=None, events=None, level=3):
         meta.append(f'Captured: {esc(r["captured_at"])}')
     if r.get('licence') and r['licence'] != 'unknown':
         meta.append(f'Licence: {esc(r["licence"])}')
+    if r.get('question_status'):
+        meta.append(f'Question: {esc(r["question_status"])}')
     if r.get('event'):
         events = events or {}
         label = events.get(r['event'], {}).get('name', r['event'])
@@ -155,6 +157,25 @@ def _render_record(r, prefix='', registry=None, events=None, level=3):
                 limitation=(f' <em>Limitation:</em> {esc(e["limitations"])}'
                             if e.get('limitations') else ''))
         for e in r['evidence'])
+    experiment_html = ''
+    if r.get('type') == 'experiment':
+        rows = []
+        question_id = r.get('question')
+        if question_id:
+            titles = titles or {}
+            rows.append(('Question', f'<a href="{prefix}index.html#{esc(question_id)}">'
+                                     f'{esc(titles.get(question_id, question_id))}</a>'))
+        for key, label in (('hypothesis', 'Hypothesis'), ('method', 'Method'),
+                           ('expected', 'Expected'), ('observed', 'Observed'),
+                           ('limitations', 'Limitations'), ('result', 'Result')):
+            if r.get(key):
+                rows.append((label, esc(r[key])))
+        if rows:
+            experiment_html = (f'<{sub}>Experiment</{sub}><dl>'
+                               + ''.join(f'<dt>{label}</dt><dd>{value}</dd>'
+                                         for label, value in rows)
+                               + '</dl>')
+
     if evidence_items:
         note = (f'<p>{esc(r["verification_note"])}</p>'
                 if r.get('verification_note') else '')
@@ -169,7 +190,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3):
             f'<p class="meta">{". ".join(meta)}.</p>'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
-            f'<{sub}>What supports this</{sub}>{evidence_html}{steps}</article>')
+            f'{experiment_html}<{sub}>What supports this</{sub}>{evidence_html}{steps}</article>')
 
 
 def _sorted_rows(rows):
@@ -178,7 +199,7 @@ def _sorted_rows(rows):
     return sorted(ordered, key=lambda r: r.get('captured_at') or '', reverse=True)
 
 
-def _index(cfg, rows, preview, registry=None, prefix='', events=None):
+def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -190,7 +211,8 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None):
     for kind in order:
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
-        cards = ''.join(_render_record(r, prefix, registry, events) for r in by_type[kind])
+        cards = ''.join(_render_record(r, prefix, registry, events, 3, titles)
+                        for r in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
 
     total = len(rows)
@@ -330,12 +352,13 @@ def _topics_index(cfg, buckets, registry, preview):
     return _page(cfg, 'Topics | ' + cfg['name'], body, 'Topics', preview, '../')
 
 
-def _topic_page(cfg, topic_id, bucket, registry, preview, events=None):
+def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=None):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
         intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
-        listing = ''.join(_render_record(r, '../', registry, events) for r in records)
+        listing = ''.join(_render_record(r, '../', registry, events, 3, titles)
+                          for r in records)
     else:
         intro = (f'<p>No published records in this topic yet. Records appear here after '
                  f'a reviewer approves them.</p>')
@@ -372,7 +395,7 @@ def _events_index(cfg, rows, events, preview):
     return _page(cfg, 'Events | ' + cfg['name'], body, 'Events', preview, '../')
 
 
-def _event_page(cfg, event_id, event, records, registry, events, preview):
+def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None):
     name = event.get('name', event_id) if event else event_id
     details = []
     if event:
@@ -390,11 +413,11 @@ def _event_page(cfg, event_id, event, records, registry, events, preview):
     parts = [f'<h2>{esc(name)}</h2>{intro}']
     if summary:
         parts.append('<h3>Summary</h3>')
-        parts.append(''.join(_render_record(r, '../', registry, events, level=4)
+        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles)
                              for r in summary))
     if rest:
         parts.append('<h3>Records from this event</h3>')
-        parts.append(''.join(_render_record(r, '../', registry, events, level=4)
+        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles)
                              for r in rest))
     elif not summary:
         parts.append('<p>No published records from this event yet. Records appear here '
@@ -441,8 +464,9 @@ def build(root=ROOT, preview=False):
 
     registry = load_registry(root)
     events = load_events(root)
+    titles = {row['id']: row['title'] for row in rows}
     (out / 'index.html').write_text(
-        _index(cfg, rows, preview, registry, '', events), encoding='utf-8')
+        _index(cfg, rows, preview, registry, '', events, titles), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview), encoding='utf-8')
 
     buckets = _topic_buckets(rows, registry)
@@ -452,7 +476,8 @@ def build(root=ROOT, preview=False):
         _topics_index(cfg, buckets, registry, preview), encoding='utf-8')
     for topic_id, bucket in buckets.items():
         (topics_dir / f'{topic_id}.html').write_text(
-            _topic_page(cfg, topic_id, bucket, registry, preview, events), encoding='utf-8')
+            _topic_page(cfg, topic_id, bucket, registry, preview, events, titles),
+            encoding='utf-8')
 
     by_event = {}
     for record in rows:
@@ -465,7 +490,7 @@ def build(root=ROOT, preview=False):
     for event_id in set(by_event) | set(events):
         (events_dir / f'{event_id}.html').write_text(
             _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
-                        registry, events, preview), encoding='utf-8')
+                        registry, events, preview, titles), encoding='utf-8')
 
     media = Path(root) / 'media'
     if media.is_dir():

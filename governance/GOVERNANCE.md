@@ -49,6 +49,16 @@ public content. It belongs in the review queue or the `summary_status` field, ne
 - Lived experience is recorded as lived experience. Professional assessment is recorded as
   professional assessment. Neither is simulated.
 
+## Questions, experiments and reflection
+
+- A question's `question_status` is a claim about the question, not about the certainty of any
+  answer. Answering one requires an experiment or evidence, not a change of label.
+- An experiment records what was expected before what was observed, and states its
+  limitations. A result of `supported` means the observation matched the hypothesis under the
+  recorded method; it does not mean the wider claim is true.
+- Reflection is an inventory. Do not present a reflection digest as a finding, and do not let
+  activity — records added, sources checked — stand in for learning.
+
 ## Disagreement
 
 Preserve disagreement rather than manufacturing consensus. Use the `relationship` field to

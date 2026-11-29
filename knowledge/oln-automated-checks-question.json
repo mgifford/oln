@@ -1,0 +1,29 @@
+{
+  "id": "oln-automated-checks-question",
+  "type": "question",
+  "title": "Do this node's own pages pass automated accessibility checks?",
+  "summary": "Whether the generated pages produce axe-core violations under the configured rule set, treated as a baseline for this node rather than a conformance claim.",
+  "topics": [
+    "accessibility",
+    "testing"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "question_status": "answered",
+  "captured_at": "2026-11-29",
+  "sources": [],
+  "evidence": [],
+  "related": [
+    "oln-automated-checks-experiment"
+  ],
+  "next_steps": "Repeat after any template or layout change, and extend beyond automated rules with keyboard and screen reader testing.",
+  "updated_at": "2026-11-29",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Answered by the linked experiment for the automated rule set. The question is not fully answered for usability, which stays open in the experiment's limitations."
+    }
+  ]
+}

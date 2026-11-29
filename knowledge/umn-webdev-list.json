@@ -1,0 +1,48 @@
+{
+  "id": "umn-webdev-list",
+  "type": "resource",
+  "title": "University of Minnesota Webdev list and Web Design Update",
+  "summary": "A long-running mailing list for web designers and developers, with an archive of the Web Design Update newsletter that collects accessibility and web-development references.",
+  "topics": [
+    "accessibility",
+    "html"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "verification": "partially-verified",
+  "verification_note": "Both pages were opened and read on 2026-11-29. What they say about the list and its archive was taken at face value; membership, archive completeness and the accuracy of individual newsletter links were not tested.",
+  "sources": [
+    {
+      "url": "https://www.d.umn.edu/itss/training/online/webdesign/webdev_listserv.html",
+      "title": "Web Design References: Webdev Newsletter",
+      "position": "Introduces the webdev list and the Web Design Update newsletter, and links to past issues."
+    },
+    {
+      "url": "https://groups.google.com/a/d.umn.edu/g/webdev",
+      "title": "webdev Google Group",
+      "position": "The list itself: discussion and announcements for web designers and developers."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.d.umn.edu/itss/training/online/webdesign/webdev_listserv.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "The page describes the list and newsletter and points to its archive.",
+      "limitations": "The list's own description; not an independent assessment of the archive's quality or currency.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
+  "next_steps": "Check whether the newsletter archive is still updated, and whether older links have rotted before citing it as a current source.",
+  "updated_at": "2026-11-29",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Both pages opened and read 2026-11-29. Description is the list's own; archive currency and link quality remain unchecked, and the next step says so."
+    }
+  ]
+}

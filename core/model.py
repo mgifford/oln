@@ -26,6 +26,11 @@ EVIDENCE_TYPES = ('standard', 'research', 'primary-documentation', 'professional
                   'lived-experience', 'practice-guidance', 'manual-at-test',
                   'automated-test', 'experiment')
 EVIDENCE_STANCES = ('supports', 'challenges', 'informs')
+
+# A question has a life beyond publication: it is open, being tested, or settled.
+QUESTION_STATUSES = ('open', 'testing', 'answered', 'abandoned')
+EXPERIMENT_RESULTS = ('supported', 'refuted', 'inconclusive', 'incomplete')
+EXPERIMENT_FIELDS = ('hypothesis', 'method', 'expected', 'observed', 'limitations', 'result')
 PERMISSIONS = ('allow', 'deny', 'unknown')
 
 # Fields copied into public exports. Deliberately an allowlist: anything not
@@ -33,7 +38,9 @@ PERMISSIONS = ('allow', 'deny', 'unknown')
 PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'relationship', 'next_steps', 'review_status', 'language',
                  'licence', 'captured_at', 'updated_at', 'related', 'event',
-                 'verification', 'verification_note')
+                 'verification', 'verification_note', 'question_status',
+                 'hypothesis', 'method', 'expected', 'observed', 'limitations',
+                 'result', 'question')
 
 # All fields the validator understands. Unknown keys are warnings, not errors.
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {

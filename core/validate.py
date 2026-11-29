@@ -8,6 +8,7 @@ software.
 from pathlib import Path
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     VERIFICATIONS, EVIDENCE_TYPES, EVIDENCE_STANCES,
+                    QUESTION_STATUSES, EXPERIMENT_RESULTS, EXPERIMENT_FIELDS,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
                     contact_hits, banned_host)
 
@@ -64,6 +65,24 @@ def validate_record(record, topic_ids=None):
         if not _is_text(record.get('verification_note')):
             errors.append('a record that is not unverified needs a verification_note saying '
                           'what was and was not checked')
+
+    if 'question_status' in record:
+        if record['question_status'] not in QUESTION_STATUSES:
+            errors.append(f'question_status must be one of {", ".join(QUESTION_STATUSES)}')
+        elif record.get('type') != 'question':
+            errors.append('question_status only applies to a record of type question')
+
+    if record.get('type') == 'experiment':
+        if 'result' in record and record['result'] not in EXPERIMENT_RESULTS:
+            errors.append(f'result must be one of {", ".join(EXPERIMENT_RESULTS)}')
+        if 'question' in record and not (isinstance(record['question'], str)
+                                         and ID_RE.fullmatch(record['question'])):
+            errors.append('question must be the id of a question record')
+        for key in EXPERIMENT_FIELDS:
+            if key in record and not isinstance(record[key], str):
+                errors.append(f'{key} must be a string')
+    elif any(key in record for key in EXPERIMENT_FIELDS + ('question',)):
+        warnings.append('experiment fields are only used on a record of type experiment')
 
     if 'event' in record and not isinstance(record['event'], str):
         errors.append('event must be an event id from config/events.json')
@@ -210,12 +229,14 @@ def validate_tree(root):
     errors, warnings, seen = [], [], {}
     topic_ids = _topic_ids(root)
     event_ids = _event_ids(root)
+    collected = []
     for path, record, parse_error in iter_records(root):
         rel = path.relative_to(root).as_posix()
         if parse_error:
             errors.append(f'{rel}: not valid JSON ({parse_error})')
             continue
         if isinstance(record, dict):
+            collected.append((rel, record))
             if record.get('event') and event_ids is not None \
                     and record['event'] not in event_ids:
                 errors.append(f'{rel}: event {record["event"]!r} is not in config/events.json')
@@ -232,6 +253,14 @@ def validate_tree(root):
     for rid, paths in seen.items():
         if len(paths) > 1:
             errors.append(f'duplicate id {rid!r} in {", ".join(paths)}')
+
+    for rel, record in collected:
+        linked = list(record.get('related') or [])
+        if record.get('question'):
+            linked.append(record['question'])
+        for target in linked:
+            if target not in seen:
+                errors.append(f'{rel}: references unknown record {target!r}')
 
     errors.extend(_validate_updates(root))
     return errors, warnings

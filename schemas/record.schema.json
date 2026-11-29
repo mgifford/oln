@@ -328,6 +328,48 @@
     "verification_note": {
       "type": "string",
       "description": "What was and was not checked. Required when verification is not unverified."
+    },
+    "question_status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "testing",
+        "answered",
+        "abandoned"
+      ],
+      "description": "Lifecycle of a research question. Only applies to type question."
+    },
+    "question": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Id of the question record this experiment investigates."
+    },
+    "hypothesis": {
+      "type": "string",
+      "description": "What the experiment expects, stated before running it."
+    },
+    "method": {
+      "type": "string",
+      "description": "How it was run: fixture, tool, version, steps."
+    },
+    "expected": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string",
+      "description": "What the experiment cannot establish."
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "refuted",
+        "inconclusive",
+        "incomplete"
+      ]
     }
   }
 }

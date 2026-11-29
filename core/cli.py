@@ -105,6 +105,12 @@ def _cmd_reflective(root, args, kind):
     outcome = getattr(args, 'outcome', '')
     if outcome:
         record['outcome'] = outcome
+    if kind == 'experiment':
+        for key in ('question', 'hypothesis', 'method', 'expected', 'observed',
+                    'limitations', 'result'):
+            value = getattr(args, key, '')
+            if value:
+                record[key] = value
     if args.notes:
         record['notes'] = args.notes
     path = root / 'knowledge' / f'{record["id"]}.json'
@@ -305,14 +311,103 @@ def cmd_doctor(root, args):
 
 
 def cmd_reflect(root, args):
-    print('# Reflection draft: ' + today())
-    for _, record, _e in iter_records(root):
-        if not isinstance(record, dict) or record.get('visibility') != 'public':
-            continue
-        print('\n## ' + str(record.get('title')) + '\nStatus: ' + str(record.get('review_status')))
-        print(record.get('next_steps') or 'Review and identify learning.')
-    print('\nThis is a review inventory, not a change-detection report or verified synthesis.')
+    """Deterministic inventory since a date. Not an interpretation, not synthesis."""
+    import json as _json
+    from datetime import date, timedelta
+    from .notes import list_drafts
+    from .sources import load_state
+    from .updates import describe, pending_updates
+
+    since = args.since or (date.today() - timedelta(days=7)).isoformat()
+    cfg = load(root / 'config/node.json')
+    records = [r for _p, r, _e in iter_records(root) if isinstance(r, dict)]
+    new = [r for r in records if (r.get('captured_at') or '') >= since]
+    touched = [r for r in records if (r.get('updated_at') or '') >= since
+               and (r.get('captured_at') or '') < since]
+    questions = [r for r in records if r.get('type') == 'question'
+                 and r.get('question_status', 'open') in ('open', 'testing')]
+    experiments = [r for r in records if r.get('type') == 'experiment'
+                   and r.get('result', 'incomplete') in ('incomplete', 'inconclusive')]
+    staged = pending_updates(root)
+    changed = [(source_id, entry) for source_id, entry in
+               load_state(root).get('sources', {}).items()
+               if (entry.get('detected_at') or '') >= since
+               and entry.get('reviewed') != entry.get('detected')]
+    drafts = [d for d in list_drafts(root, cfg) if not d['meta'].get('published_as')]
+
+    payload = {
+        'since': since,
+        'captured': [{'id': r['id'], 'title': r.get('title', '')} for r in new],
+        'updated': [{'id': r['id'], 'title': r.get('title', '')} for r in touched],
+        'staged_updates': [{'record_id': u['record_id'],
+                            'changes': describe(u)} for u in staged],
+        'questions_open': [{'id': r['id'], 'title': r.get('title', ''),
+                            'status': r.get('question_status', 'open')} for r in questions],
+        'experiments_incomplete': [{'id': r['id'], 'title': r.get('title', ''),
+                                    'result': r.get('result', 'incomplete')}
+                                   for r in experiments],
+        'sources_changed': [{'id': source_id, 'detected': entry.get('detected'),
+                             'reviewed': entry.get('reviewed')}
+                            for source_id, entry in changed],
+        'drafts_unpromoted': [d['id'] for d in drafts],
+    }
+
+    lines = [f'# Reflection: {today()}', '', f'Inventory since {since}.', '']
+    sections = (
+        ('Captured', [f"- {r['id']}: {r.get('title', '')}" for r in new]),
+        ('Updated', [f"- {r['id']}: {r.get('title', '')}" for r in touched]),
+        ('Staged updates awaiting review',
+         [f"- {u['record_id']}: " + '; '.join(describe(u)) for u in staged]),
+        ('Questions open or testing',
+         [f"- {r['id']} [{r.get('question_status', 'open')}]: {r.get('title', '')}"
+          for r in questions]),
+        ('Experiments incomplete',
+         [f"- {r['id']} [{r.get('result', 'incomplete')}]: {r.get('title', '')}"
+          for r in experiments]),
+        ('Sources changed and not yet reviewed',
+         [f"- {source_id}: {entry.get('reviewed') or 'never'} -> {entry.get('detected')}"
+          for source_id, entry in changed]),
+        ('Drafts not promoted', [f"- {d['id']}: {d['title']}" for d in drafts]),
+    )
+    for heading, items in sections:
+        lines.append(f'## {heading}')
+        lines.extend(items or ['Nothing.'])
+        lines.append('')
+    lines.append('This is an inventory, not an interpretation. It does not claim anything was learned.')
+
+    text = '\n'.join(lines)
+    if args.json:
+        path = Path(root) / args.json
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_json.dumps(payload, indent=2, ensure_ascii=False) + '\n',
+                        encoding='utf-8')
+        print(f'Reflection written to {args.json}')
+    if args.write:
+        path = Path(root) / args.write
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text + '\n', encoding='utf-8')
+        print(f'Reflection written to {args.write}')
+    if not args.write and not args.json:
+        print(text)
     return 0
+
+
+def cmd_doctor(root, args):
+    records = [r for _, r, _e in iter_records(root) if isinstance(r, dict)]
+    by_status, by_type = {}, {}
+    for record in records:
+        by_status[record.get('review_status')] = by_status.get(record.get('review_status'), 0) + 1
+        by_type[record.get('type')] = by_type.get(record.get('type'), 0) + 1
+    errors, warnings = validate_tree(root)
+    print(f'Records: {len(records)} ({", ".join(f"{k}: {v}" for k, v in sorted(by_status.items())) or "none"})')
+    print(f'Types: {", ".join(f"{k}: {v}" for k, v in sorted(by_type.items())) or "none"}')
+    print(f'Validation: {len(errors)} error(s), {len(warnings)} warning(s)')
+    network = root / 'config/network.json'
+    peers = load(network).get('peers', []) if network.exists() else []
+    from .updates import pending_updates
+    print(f'Staged updates: {len(pending_updates(root))}')
+    print(f'Configured peers: {len(peers)} (federation import is not implemented)')
+    return 1 if errors else 0
 
 
 
@@ -614,6 +709,48 @@ def cmd_updates(root, args):
     return 0
 
 
+
+def cmd_questions(root, args):
+    records = [r for _p, r, _e in iter_records(root)
+               if isinstance(r, dict) and r.get('type') == 'question']
+    if args.status:
+        records = [r for r in records
+                   if r.get('question_status', 'open') == args.status]
+    if not records:
+        print('No questions match.')
+        return 0
+    for record in records:
+        print(f"- {record['id']} [{record.get('question_status', 'open')}] "
+              f"{record.get('title', '')} "
+              f"({len(record.get('sources', []) or [])} source(s))")
+    return 0
+
+
+def cmd_question_status(root, args):
+    from .updates import stage
+    if args.status not in ('open', 'testing', 'answered', 'abandoned'):
+        print('error: status must be open, testing, answered or abandoned', file=sys.stderr)
+        return 2
+    matches = find_record(root, args.id)
+    if len(matches) != 1:
+        print(f'error: no single record {args.id!r}', file=sys.stderr)
+        return 1
+    path, record = matches[0]
+    if record.get('type') != 'question':
+        print(f'error: {args.id!r} is not a question', file=sys.stderr)
+        return 1
+    if record.get('review_status') == 'approved':
+        stage(root, args.id, set_fields={'question_status': args.status},
+              origin='editorial: question status')
+        print(f'Staged question_status={args.status} for {args.id}.')
+        print(f'Apply it with: python3 scripts/oln.py approve {args.id} --update')
+        return 0
+    record['question_status'] = args.status
+    write_record(path, record)
+    print(f'Set question_status={args.status} on {args.id}.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -623,10 +760,22 @@ def build_parser():
 
     for name, help_text in (('build', 'build public site/'), ('preview', 'build preview/'),
                             ('doctor', 'node summary and validation'),
-                            ('reflect', 'print a review inventory'),
                             ('validate', 'validate every record'),
                             ('sources', 'list configured sources')):
         sub.add_parser(name, help=help_text)
+
+    reflect = sub.add_parser('reflect', help='deterministic inventory since a date')
+    reflect.add_argument('--since', default='')
+    reflect.add_argument('--write', default='', help='write Markdown to this path')
+    reflect.add_argument('--json', default='', help='write structured JSON to this path')
+
+    questions = sub.add_parser('questions', help='list research questions by status')
+    questions.add_argument('--status', default='',
+                           choices=('', 'open', 'testing', 'answered', 'abandoned'))
+
+    qstatus = sub.add_parser('question-status', help='set the lifecycle state of a question')
+    qstatus.add_argument('id')
+    qstatus.add_argument('status')
 
     review_source = sub.add_parser('review-source', help='mark a tracked source as reviewed')
     review_source.add_argument('id')
@@ -762,6 +911,14 @@ def build_parser():
         p.add_argument('--topic', action='append', default=[])
         p.add_argument('--event', default='', help='event id (default: config current)')
     lesson.add_argument('--outcome', default='', choices=('', 'worked', 'failed', 'mixed', 'unknown'))
+    experiment.add_argument('--question', default='')
+    experiment.add_argument('--hypothesis', default='')
+    experiment.add_argument('--method', default='')
+    experiment.add_argument('--expected', default='')
+    experiment.add_argument('--observed', default='')
+    experiment.add_argument('--limitations', default='')
+    experiment.add_argument('--result', default='',
+                            choices=('', 'supported', 'refuted', 'inconclusive', 'incomplete'))
     return parser
 
 
@@ -780,7 +937,8 @@ def main(argv=None):
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,
         'check-sources': cmd_check_sources, 'review-source': cmd_review_source,
-        'changes': cmd_changes,
+        'changes': cmd_changes, 'questions': cmd_questions,
+        'question-status': cmd_question_status,
         'tag-event': cmd_tag_event, 'photo': cmd_photo,
     }
     if args.command in ('question', 'lesson', 'experiment'):

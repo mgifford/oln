@@ -134,6 +134,8 @@ public repository.
 | `updates` | Show staged updates to published records |
 | `import` | Import a curated Markdown compilation without duplicating sources |
 | `check-links` | Check that recorded source URLs still resolve |
+| `questions` | List research questions by lifecycle state |
+| `question-status` | Move a question between open, testing, answered and abandoned |
 | `event` | List events, or set the current one used for new records |
 | `tag-event` | Attach existing records to an event |
 | `attach` | Add a screenshot to a record, with required alt text |
@@ -281,6 +283,40 @@ everything resolves again. It does not fail the build for blocked responses.
 A URL that cannot be reached from any check environment is recorded in
 `config/link-check-exceptions.json` with a reason, so an environment-specific block does not
 produce a weekly false alarm. The entry names when it was added and what to recheck.
+
+## Questions, experiments and reflection
+
+A question has a life beyond publication:
+
+```sh
+python3 scripts/oln.py questions --status open
+python3 scripts/oln.py question-status disabled-controls-question testing
+```
+
+`question_status` is `open`, `testing`, `answered` or `abandoned`, and is separate from
+`review_status`. Changing it on a published question is staged and reviewed like any other
+change.
+
+An experiment names the question it investigates and records the parts needed to judge it:
+`hypothesis`, `method`, `expected`, `observed`, `limitations` and a `result` of `supported`,
+`refuted`, `inconclusive` or `incomplete`.
+
+```sh
+python3 scripts/oln.py experiment "Automated checks on the generated site" \
+  --question oln-automated-checks-question \
+  --method "axe-core 4.10.2 in Chromium against the built site" \
+  --observed "0 violations on four pages" --result supported
+```
+
+`reflect` prints a deterministic inventory since a date — captured and updated records,
+staged updates, open questions, incomplete experiments, changed sources, unpromoted drafts:
+
+```sh
+python3 scripts/oln.py reflect --since 2026-11-22 --write reports/reflections/2026-11-29.md
+```
+
+It says in its own output that it is an inventory, not an interpretation. It does not
+summarise, and it does not claim anything was learned.
 
 ## Verification
 
