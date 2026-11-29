@@ -84,6 +84,20 @@ class TestImport(unittest.TestCase):
             self.assertIn('Imported from', html)
             self.assertIn('node-a', html)
 
+    def test_claims_travel_with_an_imported_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            claimed = sample_records()[0]
+            claimed['claims'] = [{'id': 'one', 'text': 'An imported assertion.'}]
+            claimed['evidence'][0]['claim'] = 'one'
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', [claimed])
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            imported = json.loads((b / 'knowledge/alpha.json').read_text())
+            self.assertEqual(imported['claims'][0]['text'], 'An imported assertion.')
+            self.assertEqual(imported['evidence'][0]['claim'], 'one')
+
     def test_dry_run_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())

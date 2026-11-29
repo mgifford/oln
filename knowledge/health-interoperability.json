@@ -91,6 +91,7 @@
       "url": "https://hl7.org/fhir/",
       "type": "standard",
       "stance": "supports",
+      "claim": "fhir-defines",
       "summary": "FHIR defines the resources and interfaces used to exchange health data.",
       "limitations": "A specification; it does not show that a system implements it.",
       "visibility": "public",
@@ -100,6 +101,7 @@
       "url": "https://hl7.org/fhir/smart-app-launch/",
       "type": "standard",
       "stance": "supports",
+      "claim": "smart-launch",
       "summary": "SMART App Launch defines how apps launch and request authorised access to FHIR APIs.",
       "limitations": "A specification; conformance varies by deployment.",
       "visibility": "public",
@@ -107,7 +109,7 @@
     }
   ],
   "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "review_history": [
     {
       "status": "approved",
@@ -128,10 +130,27 @@
       "by": "Mike Gifford",
       "note": "FHIR and SMART App Launch specifications recorded as supporting the record's description of what each defines. Verification is partial: no deployment was tested and profiles vary.",
       "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Split the record into one claim per specification so each standard's evidence attaches to the claim it supports.",
+      "change": "update"
     }
   ],
   "event": "ehrcon26",
   "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification.",
   "verification": "partially-verified",
-  "verification_note": "The two specifications were checked for what they define. No deployment was tested, and versions and profiles differ by implementation."
+  "verification_note": "The two specifications were checked for what they define. No deployment was tested, and versions and profiles differ by implementation.",
+  "claims": [
+    {
+      "id": "fhir-defines",
+      "text": "FHIR defines the resources and interfaces used to exchange health data."
+    },
+    {
+      "id": "smart-launch",
+      "text": "SMART App Launch defines how apps launch and request authorised access to FHIR APIs."
+    }
+  ]
 }

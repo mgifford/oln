@@ -400,6 +400,22 @@ Evidence types are closed: `standard`, `research`, `primary-documentation`,
 renders each item with its stance and limitation, and an unverified record says plainly that
 approval is not verification.
 
+### Claims
+
+A record can name the specific assertions it makes, and evidence can attach to one:
+
+```json
+"claims": [
+  {"id": "wcag-target", "text": "Drupal core targets WCAG 2.2 AA and ATAG 2.0."},
+  {"id": "site-not-automatic", "text": "A finished site is not automatically accessible."}
+],
+"evidence": [{"url": "...", "type": "primary-documentation", "stance": "supports",
+              "claim": "wcag-target", "summary": "...", "limitations": "..."}]
+```
+
+The site renders each claim with its own evidence; evidence without a claim is shown under
+"Other evidence". A claim reference that does not exist is a validation error.
+
 ## Evidence and disagreement
 
 Keep source positions separate. Record context, contradictory evidence and unresolved
@@ -433,9 +449,13 @@ Software in this repository is licensed under the **GNU Affero General Public Li
 version 3 only** (`AGPL-3.0-only`). See `LICENSE`.
 
 Knowledge content — the records in `knowledge/`, their annotations, and the compiled
-descriptions — is **not yet licensed**. Do not assume it may be redistributed. This is a
-separate decision from the software licence, because the content includes material derived
-from other people's work.
+descriptions — is licensed under **Creative Commons Attribution-ShareAlike 4.0
+International** (`CC-BY-SA-4.0`). See `LICENSE-CONTENT`. Attribution: name this node and link
+to the record's public URL. If you remix or build on the content, share alike.
+
+The content licence covers original text written for this node. It does not cover linked
+third-party sources, which keep their own licences, and it does not grant rights to quote
+material from them.
 
 Sources linked from records keep their own licences; a record's `licence` field describes the
 described content, not this repository.

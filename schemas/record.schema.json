@@ -228,6 +228,10 @@
               "informs"
             ],
             "description": "Whether the evidence supports, challenges or merely informs the record's claim."
+          },
+          "claim": {
+            "type": "string",
+            "description": "Id of the claim in this record that the evidence bears on."
           }
         }
       }
@@ -492,6 +496,27 @@
         },
         "at": {
           "type": "string"
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "Specific assertions this record makes. Evidence may attach to one claim; the record summary remains the overall claim.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }

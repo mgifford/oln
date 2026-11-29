@@ -122,9 +122,13 @@ publish participant identities or identifiable data without documented consent.
 
 ## Licensing
 
+Software is AGPL-3.0-only; records, annotations and compiled descriptions are CC-BY-SA-4.0.
+The content licence covers original text only. Linked sources keep their own licences, and the
+licence grants no right to copy or quote their content.
+
 Publish links and original annotations by default. Do not copy source content whose licence
-does not permit redistribution. `licence` describes the described content, not this record.
-Software and content licensing for this node are not yet decided; no licence is implied.
+does not permit redistribution. A record's `licence` field describes the described content,
+not this repository.
 
 ## AI processing
 

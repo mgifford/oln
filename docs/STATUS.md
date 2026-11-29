@@ -17,10 +17,10 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 37, team 0, private 0 |
-| Tests | 200, all passing |
+| Tests | 207, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
-| Content licence | undecided; manifest reports `unknown` |
+| Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
 ## Capability maturity
 
@@ -47,6 +47,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Audience scopes and audience builds | Implemented and tested; no team records yet |
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
+| Claims with attached evidence | Implemented, tested, seeded on 2 records |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI assistance | Not implemented, deliberately |
 | Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |

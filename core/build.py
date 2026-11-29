@@ -58,7 +58,7 @@ def records(root, preview=False, audience='public'):
         ]
         item['evidence'] = [
             {k: e[k] for k in ('url', 'type', 'stance', 'summary', 'limitations',
-                               'visibility', 'review_status') if k in e}
+                               'visibility', 'review_status', 'claim') if k in e}
             for e in r.get('evidence', [])
             if isinstance(e, dict) and safe_url(e.get('url'))
             and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
@@ -170,14 +170,33 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
     def label(value):
         return str(value or '').replace('-', ' ').capitalize()
 
-    evidence_items = ''.join(
-        '<li><strong>{stance}</strong> — <a href="{url}">{kind}</a>: {summary}{limitation}</li>'
-        .format(stance=esc(label(e.get('stance', 'informs'))),
-                url=esc(e['url']), kind=esc(label(e.get('type', 'evidence'))),
-                summary=esc(e.get('summary', '')),
-                limitation=(f' <em>Limitation:</em> {esc(e["limitations"])}'
-                            if e.get('limitations') else ''))
-        for e in r['evidence'])
+    def evidence_item(item):
+        return ('<li><strong>{stance}</strong> — <a href="{url}">{kind}</a>: '
+                '{summary}{limitation}</li>'
+                .format(stance=esc(label(item.get('stance', 'informs'))),
+                        url=esc(item['url']), kind=esc(label(item.get('type', 'evidence'))),
+                        summary=esc(item.get('summary', '')),
+                        limitation=(f' <em>Limitation:</em> {esc(item["limitations"])}'
+                                    if item.get('limitations') else '')))
+
+    claims_html = ''
+    evidence_items = ''.join(evidence_item(item) for item in r['evidence'])
+    if r.get('claims'):
+        claim_list = []
+        claimed = set()
+        for claim in r['claims']:
+            claimed.add(claim.get('id'))
+            attached = [item for item in r['evidence']
+                        if item.get('claim') == claim.get('id')]
+            body = (f'<ul>{"".join(evidence_item(item) for item in attached)}</ul>'
+                    if attached else '<p class="meta">No evidence attached.</p>')
+            claim_list.append(f'<li><strong>{esc(claim.get("text", ""))}</strong>{body}</li>')
+        unclaimed = [item for item in r['evidence'] if item.get('claim') not in claimed]
+        other = (f'<{sub}>Other evidence</{sub}><ul>'
+                 f'{"".join(evidence_item(item) for item in unclaimed)}</ul>'
+                 if unclaimed else '')
+        claims_html = f'<{sub}>Claims</{sub}><ul>{"".join(claim_list)}</ul>{other}'
+        evidence_items = ''
     annotations = ''
     if r.get('annotations'):
         items = ''.join(
@@ -223,7 +242,10 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                                          for label, value in rows)
                                + '</dl>')
 
-    if evidence_items:
+    if claims_html:
+        evidence_html = (f'<p>{esc(r["verification_note"])}</p>'
+                         if r.get('verification_note') else '') + claims_html
+    elif evidence_items:
         note = (f'<p>{esc(r["verification_note"])}</p>'
                 if r.get('verification_note') else '')
         evidence_html = f'{note}<ul>{evidence_items}</ul>'

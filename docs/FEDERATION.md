@@ -14,7 +14,7 @@ That writes two files:
 | File | Contents |
 |---|---|
 | `federation.json` | Manifest: node id and name, repository, export date, licence, sharing policy, record count, `resources_sha256` |
-| `resources.json` | Approved public records in their exported shape, including `origin` where a record itself came from elsewhere |
+| `resources.json` | Approved public records in their exported shape, including `origin` where a record itself came from elsewhere, and `claims` with their evidence |
 
 The manifest's hash covers `resources.json` exactly, so a bundle that has been edited in
 transit is refused rather than imported.

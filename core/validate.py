@@ -113,6 +113,33 @@ def validate_record(record, topic_ids=None):
                                            'on_revision', 'imported_at'}):
                 warnings.append(f'{field}[{index}] has unknown field {key!r}')
 
+    claims = record.get('claims')
+    claim_ids = set()
+    if claims is not None:
+        if not isinstance(claims, list):
+            errors.append('claims must be a list')
+        else:
+            for index, item in enumerate(claims, 1):
+                if not isinstance(item, dict):
+                    errors.append(f'claims[{index}] must be an object')
+                    continue
+                if not _is_text(item.get('id')):
+                    errors.append(f'claims[{index}].id is required')
+                elif item['id'] in claim_ids:
+                    errors.append(f'claims[{index}].id {item["id"]!r} is a duplicate')
+                else:
+                    claim_ids.add(item['id'])
+                if not _is_text(item.get('text')):
+                    errors.append(f'claims[{index}].text is required')
+                for key in sorted(set(item) - {'id', 'text'}):
+                    warnings.append(f'claims[{index}] has unknown field {key!r}')
+
+    for index, item in enumerate(record.get('evidence') or [], 1):
+        if isinstance(item, dict) and item.get('claim') and claims is not None:
+            if item['claim'] not in claim_ids:
+                errors.append(f'evidence[{index}].claim {item["claim"]!r} is not one of '
+                              f'this record\'s claims')
+
     reconciliation = record.get('reconciliation')
     if reconciliation is not None:
         if not isinstance(reconciliation, dict):
@@ -244,7 +271,7 @@ def _validate_evidence(evidence):
             warnings.append(f'evidence[{index}].review_status is required for export')
         for key in sorted(set(item) - {'url', 'type', 'stance', 'summary', 'limitations',
                                        'visibility', 'review_status', 'revision',
-                                       'origin'}):
+                                       'origin', 'claim'}):
             warnings.append(f'evidence[{index}] has unknown field {key!r}')
     return warnings
 
