@@ -1,0 +1,67 @@
+[
+  {
+    "id": "accessibility-md",
+    "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+    "enabled": true
+  },
+  {
+    "id": "accessibility-skills",
+    "url": "https://github.com/mgifford/accessibility-skills",
+    "enabled": true
+  },
+  {
+    "id": "mai-skills",
+    "url": "https://github.com/mikemai2awesome/agent-skills",
+    "enabled": true
+  },
+  {
+    "id": "zivtech-skills",
+    "url": "https://github.com/zivtech/accessibility-skills",
+    "enabled": true
+  },
+  {
+    "id": "drupal-core-lab",
+    "url": "https://github.com/mgifford/drupal-core-lab",
+    "enabled": true
+  },
+  {
+    "id": "open-scans",
+    "url": "https://github.com/mgifford/open-scans",
+    "enabled": true
+  },
+  {
+    "id": "vital-core",
+    "url": "https://github.com/mgifford/vital-core",
+    "enabled": true
+  },
+  {
+    "id": "goose-sighting",
+    "url": "https://github.com/mgifford/record-a-goose-sighting",
+    "enabled": true
+  },
+  {
+    "id": "axe",
+    "url": "https://github.com/dequelabs/axe-core",
+    "enabled": true
+  },
+  {
+    "id": "guidepup",
+    "url": "https://www.guidepup.dev/",
+    "enabled": true
+  },
+  {
+    "id": "playwright-mcp",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "enabled": true
+  },
+  {
+    "id": "wai-users",
+    "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+    "enabled": true
+  },
+  {
+    "id": "wsg",
+    "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+    "enabled": true
+  }
+]

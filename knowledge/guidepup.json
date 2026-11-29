@@ -1,0 +1,19 @@
+{
+  "id": "guidepup",
+  "type": "resource",
+  "title": "Guidepup",
+  "summary": "Screen reader automation for reproducible testing.",
+  "topics": [
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "sources": [
+    {
+      "url": "https://www.guidepup.dev/",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review source and record relevant changes or learning."
+}

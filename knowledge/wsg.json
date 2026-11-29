@@ -1,0 +1,19 @@
+{
+  "id": "wsg",
+  "type": "resource",
+  "title": "Web Sustainability Guidelines",
+  "summary": "W3C guidance for web sustainability.",
+  "topics": [
+    "sustainability"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review source and record relevant changes or learning."
+}

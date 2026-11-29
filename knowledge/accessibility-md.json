@@ -1,0 +1,20 @@
+{
+  "id": "accessibility-md",
+  "type": "practice",
+  "title": "ACCESSIBILITY.md",
+  "summary": "Project governance, implementation guidance and trusted sources.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "sources": [
+    {
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review source and record relevant changes or learning."
+}

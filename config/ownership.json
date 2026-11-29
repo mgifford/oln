@@ -1,0 +1,17 @@
+{
+  "shared": [
+    "core",
+    "scripts",
+    "schemas",
+    "tests",
+    "examples",
+    ".github/workflows"
+  ],
+  "node": [
+    "config",
+    "knowledge",
+    "governance",
+    "reports",
+    "README.md"
+  ]
+}

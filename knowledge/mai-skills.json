@@ -1,0 +1,20 @@
+{
+  "id": "mai-skills",
+  "type": "skill",
+  "title": "Mike Mai’s Agent Skills",
+  "summary": "Native-first frontend and platform-specific coding guidance; adapt to project context.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "sources": [
+    {
+      "url": "https://github.com/mikemai2awesome/agent-skills",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review source and record relevant changes or learning."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "goose-sighting",
+  "type": "project",
+  "title": "Record a Goose Sighting",
+  "summary": "Known-defect playground for investigating accessibility testing gaps.",
+  "topics": [
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "sources": [
+    {
+      "url": "https://github.com/mgifford/record-a-goose-sighting",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review source and record relevant changes or learning."
+}

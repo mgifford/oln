@@ -1,0 +1,16 @@
+name: Propose public knowledge
+description: Propose a public link or learning
+body:
+  - type: markdown
+    attributes:
+      value: Do not submit private or confidential information here.
+  - type: input
+    id: url
+    attributes:
+      label: Source URL
+    validations:
+      required: true
+  - type: textarea
+    id: learning
+    attributes:
+      label: What did you learn, or what question does this raise?

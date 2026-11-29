@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "mgifford-oln",
+  "name": "Mike Gifford | Open Learning Network",
+  "description": "Public learning about accessibility, Drupal, sustainability, open source and AI-assisted work.",
+  "base_url": "https://mgifford.github.io/oln/",
+  "visibility": "public",
+  "peers": [],
+  "topics": [
+    "accessibility",
+    "drupal",
+    "ai",
+    "sustainability",
+    "government",
+    "procurement"
+  ],
+  "publication": {
+    "require_review": true
+  },
+  "ai": {
+    "provider": "none"
+  },
+  "repository": "https://github.com/mgifford/oln"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "wai-users",
+  "type": "resource",
+  "title": "Involving users in evaluating accessibility",
+  "summary": "W3C guidance on involving people with disabilities in evaluation.",
+  "topics": [
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review source and record relevant changes or learning."
+}
