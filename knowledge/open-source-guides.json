@@ -7,7 +7,7 @@
     "open-source"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-11-29",
   "licence": "CC-BY-4.0",
   "sources": [
@@ -17,5 +17,14 @@
     }
   ],
   "evidence": [],
-  "next_steps": "Review which guides are reusable under CC-BY-4.0 with attribution, and which are guidance rather than evidence."
+  "next_steps": "Review which guides are reusable under CC-BY-4.0 with attribution, and which are guidance rather than evidence.",
+  "updated_at": "2026-11-29",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Batch review 2026-11-29: source URL resolves and the summary matches the live source. Licence remains unknown where not recorded."
+    }
+  ]
 }

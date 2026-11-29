@@ -66,15 +66,17 @@ unused subscription placeholder.
 |---|---|
 | Fetching titles or metadata for a captured URL | Requires network access, timeouts, size limits and redirect rules; shipping it without those would create an SSRF and content-handling surface. |
 | Content fingerprint and source revision | Only meaningful once a fetcher exists. Recording a hash of a URL would look like provenance without being provenance. |
-| Approving the 13 seeded records | The maintainer asked to hold. They remain `pending` and are therefore published only in the local preview. |
+| Approving further seed records | The 15 pending records were approved on 2026-11-29; new records start `pending` and are published only after review. |
 | Markdown rendering of `notes` | Needs a tested sanitiser; escaped paragraphs are safe today. |
 | Per-type pages and stable filtered URLs | The no-JS type sections cover browsing; filtered URLs need a URL design decision. |
 
 ## Decisions requiring review
 
-1. **The 13 seed records stay pending.** They are verified (all source URLs return 200 and
-   every summary matches the live project description) but not approved. One command each:
-   `python3 scripts/oln.py approve <id>`.
+1. **Resolved 2026-11-29.** All 15 pending public records were approved by the maintainer
+   after source verification (every URL returned 200 and every summary matched the live
+   project description). Each approval is recorded in that record's `review_history`, with
+   a note stating that the licence remains unknown where it was not recorded. Additions
+   after this point go through `draft`/`promote` and start as `pending` again.
 2. **Licensing is undecided.** `config/node.json` records that honestly, and the federation
    manifest reports `"licence": "unknown"`. No licence was invented.
 3. **`reviewer` defaults to `unknown`.** Set `OLN_REVIEWER` or pass `--reviewer` so the

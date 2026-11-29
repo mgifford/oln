@@ -7,7 +7,7 @@
     "accessibility"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "sources": [
     {
       "url": "https://github.com/mgifford/open-scans",
@@ -15,5 +15,14 @@
     }
   ],
   "evidence": [],
-  "next_steps": "Review source and record relevant changes or learning."
+  "next_steps": "Review source and record relevant changes or learning.",
+  "updated_at": "2026-11-29",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Batch review 2026-11-29: source URL resolves and the summary matches the live source. Licence remains unknown where not recorded."
+    }
+  ]
 }
