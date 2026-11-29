@@ -1,0 +1,70 @@
+# Status
+
+Measured state of this node. The only place maturity claims live. Refresh with the commands
+listed at the end; do not estimate.
+
+| | |
+|---|---|
+| Measured | 2026-11-29, commit `7cf112c` (evidence and learning loop) |
+| Knowledge records | 37, all approved |
+| Source references / unique URLs | 216 / 215 |
+| Sources with a readable title | 4 |
+| Evidence items | 8, across 4 records |
+| Verification | 4 partially verified, 33 unverified, 0 verified |
+| Research questions | 2 (1 open, 1 answered) |
+| Experiments | 1 (supported) |
+| Explicit relationships | 1 (`contextual-difference`) |
+| Tracked sources / reviewed | 17 / 17 |
+| Federation peers / connections | 0 / 0 |
+| Tests | 166, all passing |
+| Site | static, 0 external asset requests, 636 B inline JavaScript |
+
+## Capability maturity
+
+Maturity only. Architectural alignment, limitations and recommended action are in
+`docs/audit/2026-11-29-assessment.md`, which remains the evidence base.
+
+| Capability | Maturity |
+|---|---|
+| Validation, export allowlist, private/pending exclusion | Implemented and tested |
+| Reviewable updates to published records | Implemented, tested, used (9 applied) |
+| Import with reconciliation and persistent exclusions | Implemented, tested, used (2 compilations) |
+| Local drafts and selective promotion | Implemented and tested |
+| Events and event summaries | Implemented, tested, used (2 events) |
+| Source monitoring (commit, file, ETag) | Implemented, tested, used (17 sources) |
+| Link checking | Implemented, tested, weekly |
+| Source titles | Implemented, tested, used (4 sources) |
+| Verification and evidence | Implemented, tested, seeded on 4 records |
+| Question lifecycle | Implemented and tested, 2 questions |
+| Experiments | Implemented and tested, 1 experiment |
+| Reflection inventory | Implemented, deterministic, no synthesis |
+| Media attachments and Flickr/OCR import | Prototype, used twice |
+| Disagreement beyond one record | Not implemented |
+| Practice evolution / supersession | Not implemented |
+| Multiple audiences (team, partner) | Not implemented; `visibility` is public only |
+| Federation exchange | Manifest only, no peers, no import |
+| AI assistance | Not implemented, deliberately |
+| Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |
+| Template extraction | Not implemented, deliberately deferred |
+
+## Known limits
+
+- Automated accessibility only; no keyboard walk, screen reader, forced colours or
+  participant testing. No conformance claim is made.
+- Verification is a maintainer judgement recorded against evidence, not an independent
+  certification.
+- Review is one record at a time.
+- Private notes live outside the repository by convention (`local/`, gitignored), not by
+  encryption.
+- The site is English-only and single-voice; independent annotations do not exist.
+
+## Refresh
+
+```sh
+python3 -m unittest discover -s tests
+python3 scripts/oln.py doctor
+python3 scripts/oln.py validate
+python3 scripts/oln.py sources
+python3 scripts/oln.py questions
+python3 scripts/oln.py changes --strict
+```

@@ -38,15 +38,22 @@ class TestCaptureWithEvent(unittest.TestCase):
     def test_capture_uses_current_event(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
-            main(['--root', str(root), 'capture', 'https://example.org/talk'])
+            main(['--root', str(root), 'capture', 'https://example.org/talk', '--public'])
             self.assertEqual(saved(root, 'talk')['event'], 'gdhf-2026')
 
     def test_explicit_event_overrides(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
             main(['--root', str(root), 'capture', 'https://example.org/talk',
-                  '--event', 'ehrcon26'])
+                  '--event', 'ehrcon26', '--public'])
             self.assertEqual(saved(root, 'talk')['event'], 'ehrcon26')
+
+    def test_private_capture_carries_the_event(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'capture', 'https://example.org/talk'])
+            draft = next((root / 'local/drafts').glob('*.md')).read_text()
+            self.assertIn('event: gdhf-2026', draft)
 
     def test_draft_promotion_keeps_event(self):
         with tempfile.TemporaryDirectory() as d:

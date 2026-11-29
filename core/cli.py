@@ -64,6 +64,7 @@ def _duplicate_source(root, url):
 
 
 def cmd_capture(root, args):
+    """Capture a URL. Private by default; --public writes a pending public record."""
     if not safe_url(args.url):
         print('error: URL must be an absolute http(s) URL', file=sys.stderr)
         return 2
@@ -71,13 +72,30 @@ def cmd_capture(root, args):
     if existing:
         print(f'Already recorded as {existing!r}; not creating a duplicate.')
         return 1
+    event = getattr(args, 'event', '') or current_event(root)
+
+    if not args.public:
+        from .notes import create_draft, list_drafts
+        cfg = load(root / 'config/node.json')
+        for draft in list_drafts(root, cfg):
+            if args.url in (draft['meta'].get('sources') or []):
+                print(f'Already drafted as {draft["id"]!r}; not creating a duplicate.')
+                return 1
+        draft_id, path = create_draft(
+            root, args.title or url_slug(args.url).replace('-', ' '),
+            sources=[args.url], topics=args.topic, public_summary=args.why or '',
+            kind=args.type, cfg=cfg, event=event)
+        print(f'Captured {path.relative_to(root)} (private draft, not committed).')
+        print('Edit it, then promote the part that is safe to publish:')
+        print(f'  python3 scripts/oln.py promote {draft_id}')
+        return 0
+
     base = args.id or url_slug(args.url)
     if not ID_RE.fullmatch(base):
         print('error: --id must match [a-z0-9][a-z0-9-]*', file=sys.stderr)
         return 2
     record = _new_record(root, args.type, args.title or url_slug(args.url).replace('-', ' '),
                          args.why or '', args.topic, [{'url': args.url}])
-    event = getattr(args, 'event', '') or current_event(root)
     if event:
         record['event'] = event
     record['id'] = unique_id(root, base)
@@ -823,6 +841,8 @@ def build_parser():
     capture.add_argument('--topic', action='append', default=[])
     capture.add_argument('--type', default='resource', choices=TYPES)
     capture.add_argument('--event', default='', help='event id (default: config current)')
+    capture.add_argument('--public', action='store_true',
+                         help='write a pending public record instead of a private draft')
 
 
     draft = sub.add_parser('draft', help='start a detailed local (private) note')

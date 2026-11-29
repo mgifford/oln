@@ -29,13 +29,15 @@ only; never publish it. `site/` is built from approved public records and is dep
 
 ```sh
 python3 scripts/oln.py capture https://example.org/article --topic accessibility --why "Why it matters"
+python3 scripts/oln.py capture https://example.org/link --public --why "Safe to publish as-is"
 python3 scripts/oln.py question "When should unavailable controls stay focusable?"
 python3 scripts/oln.py lesson "Deploying twice was needed" --outcome failed --summary "The first run failed on a stale cache."
 python3 scripts/oln.py experiment "Compare two fixtures" --summary "Hypothesis: the fixture matters."
 ```
 
-`capture` needs only a URL. It derives an id from the URL, refuses to create a duplicate of
-a recorded source, and writes a pending, public record. Nothing is fetched from the network.
+`capture` needs only a URL. It writes a **private draft** in `local/drafts/` (gitignored), or
+a pending public record with `--public`. It refuses a duplicate of a recorded source or an
+existing draft, and nothing is fetched from the network.
 
 `question`, `lesson` and `experiment` record investigative and experiential knowledge.
 `lesson` accepts `--outcome worked|failed|mixed|unknown`.
@@ -346,16 +348,19 @@ questions. Lived experience and accessibility professionals are central; automat
 do not establish usability or conformance. Use versioned fixtures and tool versions when
 recording experiments. Do not publish participant identities without consent.
 
-See `governance/GOVERNANCE.md` for the node's rules and `docs/ASSESSMENT.md` for what is
-implemented versus proposed.
+See `governance/GOVERNANCE.md` for the node's rules, `docs/CHARTER.md` for what the project
+is for, and `docs/STATUS.md` for what is actually implemented.
 
 ## Documentation
 
-- `docs/WORKFLOW.md` — capture a note privately, condense it into a public record
-- `docs/ASSESSMENT.md` — what works, what is partial, what is only proposed
-- `docs/PHASE-1.md` — Phase 1 deliverables, verification and deferred work
+- `docs/CHARTER.md` — purpose, non-goals, learning loop, deployment contexts
+- `docs/PRINCIPLES.md` — the commitments and what each forbids
+- `docs/STATUS.md` — measured state and capability maturity (the only such claims)
+- `docs/WORKFLOW.md` — capture privately, condense into a public record
 - `docs/INTEROPERABILITY.md` — projects to reuse, reference or not duplicate
 - `docs/adr/` — architecture decision records
+- `docs/audit/` — the November 2026 audit
+- `docs/archive/` — superseded phase documents, not maintained
 
 ## Publish
 

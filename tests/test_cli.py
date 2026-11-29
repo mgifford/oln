@@ -14,7 +14,7 @@ class TestCapture(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
             self.assertEqual(main(['--root', str(root), 'capture',
-                                   'https://example.org/some-article']), 0)
+                                   'https://example.org/some-article', '--public']), 0)
             saved = knowledge(root)
             self.assertEqual(len(saved), 1)
             created = next(iter(saved.values()))
@@ -28,26 +28,45 @@ class TestCapture(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
             url = 'https://example.org/some-article/'
-            self.assertEqual(main(['--root', str(root), 'capture', url]), 0)
+            self.assertEqual(main(['--root', str(root), 'capture', url, '--public']), 0)
             self.assertEqual(main(['--root', str(root), 'capture',
-                                   'https://example.org/some-article']), 1)
+                                   'https://example.org/some-article', '--public']), 1)
             self.assertEqual(len(knowledge(root)), 1)
 
     def test_unsafe_url_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
-            self.assertEqual(main(['--root', str(root), 'capture', 'javascript:alert(1)']), 2)
+            self.assertEqual(main(['--root', str(root), 'capture',
+                                   'javascript:alert(1)', '--public']), 2)
             self.assertEqual(knowledge(root), {})
 
     def test_id_collision_gets_a_suffix(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='some-article')])
             self.assertEqual(main(['--root', str(root), 'capture',
-                                   'https://elsewhere.example/some-article']), 0)
+                                   'https://elsewhere.example/some-article', '--public']), 0)
             self.assertIn('some-article-2', knowledge(root))
 
 
 class TestReflectiveCommands(unittest.TestCase):
+    def test_capture_is_private_by_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            self.assertEqual(main(['--root', str(root), 'capture',
+                                   'https://example.org/talk']), 0)
+            self.assertEqual(knowledge(root), {})
+            drafts = list((root / 'local/drafts').glob('*.md'))
+            self.assertEqual(len(drafts), 1)
+            self.assertIn('https://example.org/talk', drafts[0].read_text())
+
+    def test_capture_does_not_duplicate_an_existing_draft(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'capture', 'https://example.org/talk'])
+            self.assertEqual(main(['--root', str(root), 'capture',
+                                   'https://example.org/talk']), 1)
+            self.assertEqual(len(list((root / 'local/drafts').glob('*.md'))), 1)
+
     def test_question_lesson_experiment(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
