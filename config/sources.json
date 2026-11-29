@@ -3,7 +3,10 @@
     "id": "accessibility-md",
     "type": "github-repo",
     "url": "https://github.com/mgifford/ACCESSIBILITY.md",
-    "topics": ["accessibility", "ai"],
+    "topics": [
+      "accessibility",
+      "ai"
+    ],
     "trust": "canonical",
     "licence": "MIT",
     "cadence": "monthly",
@@ -13,7 +16,10 @@
     "id": "accessibility-skills",
     "type": "github-repo",
     "url": "https://github.com/mgifford/accessibility-skills",
-    "topics": ["accessibility", "ai"],
+    "topics": [
+      "accessibility",
+      "ai"
+    ],
     "trust": "canonical",
     "licence": "AGPL-3.0",
     "cadence": "monthly",
@@ -23,7 +29,10 @@
     "id": "mai-skills",
     "type": "github-repo",
     "url": "https://github.com/mikemai2awesome/agent-skills",
-    "topics": ["accessibility", "ai"],
+    "topics": [
+      "accessibility",
+      "ai"
+    ],
     "trust": "reference",
     "licence": "MIT",
     "cadence": "monthly",
@@ -33,7 +42,9 @@
     "id": "zivtech-skills",
     "type": "github-repo",
     "url": "https://github.com/zivtech/accessibility-skills",
-    "topics": ["accessibility"],
+    "topics": [
+      "accessibility"
+    ],
     "trust": "reference",
     "licence": "GPL-3.0",
     "cadence": "monthly",
@@ -41,19 +52,26 @@
   },
   {
     "id": "drupal-core-lab",
-    "type": "github-repo",
-    "url": "https://github.com/mgifford/drupal-core-lab",
-    "topics": ["drupal", "accessibility"],
+    "type": "github-file",
+    "url": "https://github.com/mgifford/drupal-core-lab/blob/main/reports/issues/FOCUS.md",
+    "topics": [
+      "drupal",
+      "accessibility"
+    ],
     "trust": "reference",
     "licence": "GPL-3.0",
     "cadence": "monthly",
-    "enabled": true
+    "enabled": true,
+    "note": "Repository activity is constant; the focus ranking is the reviewable signal."
   },
   {
     "id": "open-scans",
-    "type": "github-repo",
-    "url": "https://github.com/mgifford/open-scans",
-    "topics": ["accessibility", "testing"],
+    "type": "github-file",
+    "url": "https://github.com/mgifford/open-scans/blob/main/README.md",
+    "topics": [
+      "accessibility",
+      "testing"
+    ],
     "trust": "reference",
     "licence": "AGPL-3.0",
     "cadence": "monthly",
@@ -61,9 +79,12 @@
   },
   {
     "id": "vital-core",
-    "type": "github-repo",
-    "url": "https://github.com/mgifford/vital-core",
-    "topics": ["accessibility", "government"],
+    "type": "github-file",
+    "url": "https://github.com/mgifford/vital-core/blob/main/README.md",
+    "topics": [
+      "accessibility",
+      "government"
+    ],
     "trust": "reference",
     "licence": "AGPL-3.0",
     "cadence": "monthly",
@@ -73,7 +94,10 @@
     "id": "goose-sighting",
     "type": "github-repo",
     "url": "https://github.com/mgifford/record-a-goose-sighting",
-    "topics": ["accessibility", "testing"],
+    "topics": [
+      "accessibility",
+      "testing"
+    ],
     "trust": "reference",
     "licence": "MIT",
     "cadence": "monthly",
@@ -81,28 +105,38 @@
   },
   {
     "id": "axe",
-    "type": "github-repo",
-    "url": "https://github.com/dequelabs/axe-core",
-    "topics": ["accessibility", "testing"],
+    "type": "github-file",
+    "url": "https://github.com/dequelabs/axe-core/blob/main/CHANGELOG.md",
+    "topics": [
+      "accessibility",
+      "testing"
+    ],
     "trust": "dependency",
     "licence": "MPL-2.0",
     "cadence": "monthly",
-    "enabled": true
+    "enabled": true,
+    "note": "Track releases, not every commit."
   },
   {
     "id": "guidepup",
     "type": "web",
     "url": "https://www.guidepup.dev/",
-    "topics": ["accessibility", "testing"],
+    "topics": [
+      "accessibility",
+      "testing"
+    ],
     "trust": "dependency",
     "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "playwright-mcp",
-    "type": "github-repo",
-    "url": "https://github.com/microsoft/playwright-mcp",
-    "topics": ["ai", "testing"],
+    "type": "github-file",
+    "url": "https://github.com/microsoft/playwright-mcp/blob/main/README.md",
+    "topics": [
+      "ai",
+      "testing"
+    ],
     "trust": "dependency",
     "licence": "Apache-2.0",
     "cadence": "monthly",
@@ -112,7 +146,9 @@
     "id": "wai-users",
     "type": "web",
     "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
-    "topics": ["accessibility"],
+    "topics": [
+      "accessibility"
+    ],
     "trust": "standards",
     "cadence": "quarterly",
     "enabled": true
@@ -121,9 +157,64 @@
     "id": "wsg",
     "type": "web",
     "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
-    "topics": ["sustainability"],
+    "topics": [
+      "sustainability"
+    ],
     "trust": "standards",
     "cadence": "quarterly",
+    "enabled": true
+  },
+  {
+    "id": "accessibility-trusted-sources",
+    "type": "github-file",
+    "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/TRUSTED_SOURCES.yaml",
+    "topics": [
+      "accessibility"
+    ],
+    "trust": "canonical",
+    "licence": "MIT",
+    "cadence": "monthly",
+    "enabled": true,
+    "note": "The canonical trusted-source registry; do not maintain a second copy."
+  },
+  {
+    "id": "accessibility-operating-model",
+    "type": "github-file",
+    "url": "https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md",
+    "topics": [
+      "accessibility",
+      "ai"
+    ],
+    "trust": "canonical",
+    "licence": "AGPL-3.0",
+    "cadence": "monthly",
+    "enabled": true,
+    "note": "Defines the reviewed-alignment sync model this node mirrors."
+  },
+  {
+    "id": "mai-frontend-a11y-skill",
+    "type": "github-file",
+    "url": "https://github.com/mikemai2awesome/agent-skills/blob/main/skills/frontend-a11y/SKILL.md",
+    "topics": [
+      "accessibility",
+      "ai"
+    ],
+    "trust": "reference",
+    "licence": "MIT",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "zivtech-a11y-test-skill",
+    "type": "github-file",
+    "url": "https://github.com/zivtech/accessibility-skills/blob/main/.agents/skills/a11y-test/SKILL.md",
+    "topics": [
+      "accessibility",
+      "testing"
+    ],
+    "trust": "reference",
+    "licence": "GPL-3.0",
+    "cadence": "monthly",
     "enabled": true
   }
 ]

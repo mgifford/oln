@@ -11,6 +11,7 @@ Nothing here edits a knowledge record. A changed source produces a review task, 
 claim.
 """
 import hashlib, json, os, re, urllib.error, urllib.request
+from urllib.parse import quote
 from pathlib import Path
 
 from .model import safe_url, today
@@ -98,12 +99,20 @@ def revision_for(source, fetcher=fetch):
         if not owner:
             raise ValueError('not a github URL')
         path = re.sub(r'^https?://github\.com/[^/]+/[^/]+/(?:blob|raw)/[^/]+/', '', url)
+        if not path or path == url:
+            raise ValueError('could not read a file path from the URL')
+        # The commits endpoint is smaller and more precise than the contents API,
+        # which returns whole files and fails on large ones.
+        query = quote(path, safe='/')
         status, _headers, body = fetcher(
-            f'https://api.github.com/repos/{owner}/{repo}/contents/{path}', api_headers)
-        payload = json.loads(body or b'{}')
-        if not payload.get('sha'):
-            raise ValueError('file has no sha')
-        return payload['sha'], 'file blob'
+            f'https://api.github.com/repos/{owner}/{repo}/commits'
+            f'?path={query}&per_page=1', api_headers)
+        commits = json.loads(body or b'[]')
+        if not commits:
+            raise ValueError('no commits touch this file')
+        commit = commits[0]
+        return commit['sha'], f"file {path}" + \
+            f" ({commit['commit']['committer']['date'][:10]})" 
 
     status, headers, body = fetcher(url)
     etag = headers.get('ETag') or headers.get('etag')
@@ -150,12 +159,14 @@ def check(root, fetcher=fetch, dry_run=False):
             report['unchanged'].append(entry['id'])
         known[entry['id']] = entry_state
 
+    report['affects'] = {source_id: entry.get('affects', [])
+                         for source_id, entry in known.items()}
     if not dry_run:
         save_state(root, state)
     return report
 
 
-def review(root, source_id, reviewer='', note='', force=False):
+def review(root, source_id, reviewer='', note='', force=False, records=None):
     """Mark the currently detected revision as reviewed.
 
     Refuses a stale detection: reviewing yesterday's revision while a newer one exists
@@ -174,6 +185,8 @@ def review(root, source_id, reviewer='', note='', force=False):
     entry['reviewed_by'] = reviewer or os.environ.get('OLN_REVIEWER', 'unknown')
     if note:
         entry['note'] = note
+    if records is not None:
+        entry['affects'] = list(records)
     save_state(root, state)
     return entry
 
@@ -190,15 +203,27 @@ def pending_review(root):
     return pending
 
 
-def report_text(report):
+def report_text(report, titles=None):
+    titles = titles or {}
+
+    def affected(source_id):
+        ids = report.get('affects', {}).get(source_id) or []
+        if not ids:
+            return ''
+        named = ', '.join(f'{record_id}' + (f' ({titles[record_id]})'
+                                            if record_id in titles else '')
+                          for record_id in ids)
+        return '   affects ' + named
+
     lines = [f"Checked {report['checked']} source(s): "
              f"{len(report['changed'])} changed, {len(report['new'])} new, "
              f"{len(report['unchanged'])} unchanged, {len(report['errors'])} error(s), "
              f"{len(report['skipped'])} disabled."]
     for source_id, previous, revision in report['changed']:
-        lines.append(f"  changed  {source_id}: {str(previous)[:12]} -> {str(revision)[:12]}")
+        lines.append(f"  changed  {source_id}: {str(previous)[:12]} -> {str(revision)[:12]}"
+                     + affected(source_id))
     for source_id, revision in report['new']:
-        lines.append(f"  new      {source_id}: {str(revision)[:12]}")
+        lines.append(f"  new      {source_id}: {str(revision)[:12]}" + affected(source_id))
     for source_id, message in report['errors']:
         lines.append(f"  error    {source_id}: {message}")
     if report['changed'] or report['new']:

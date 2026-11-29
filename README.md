@@ -223,11 +223,14 @@ deterministic and separate from review:
 python3 scripts/oln.py sources          # registry and state
 python3 scripts/oln.py check-sources    # fetch current revisions (--dry-run to preview)
 python3 scripts/oln.py changes          # what changed since the last review
-python3 scripts/oln.py review-source axe --note "Read the release notes"
+python3 scripts/oln.py review-source accessibility-trusted-sources \
+  --record accessibility-md --note "Registry changed; record checked"
 ```
 
-A repository is tracked by its latest commit SHA, a web page by its ETag (or a content hash
-when the server sends none). Detected revisions live in `reports/source-state.json`; a
+A repository is tracked by its latest commit SHA, a file by the latest commit that touched
+that path, a web page by its ETag (or a content hash when the server sends none). Busy
+repositories are tracked at file level, because a repository revision changes on any push.
+A review names the records it affects, and the change report shows them. Detected revisions live in `reports/source-state.json`; a
 reviewed revision is recorded separately and is never silently replaced. Changing a source
 creates a review task, never a record: nothing is imported automatically.
 

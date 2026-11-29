@@ -201,13 +201,15 @@ def cmd_sources(root, args):
 
 
 def cmd_check_sources(root, args):
-    from .sources import check, report_text, save_state, load_state
+    from .sources import check, report_text
     try:
         report = check(root, dry_run=args.dry_run)
     except ValueError as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2
-    print(report_text(report))
+    titles = {r['id']: r.get('title', '') for _, r, _e in iter_records(root)
+              if isinstance(r, dict) and r.get('id')}
+    print(report_text(report, titles))
     if args.dry_run:
         print('Dry run: state not written.')
     needs_review = bool(report['changed'] or report['new'] or report['errors'])
@@ -216,9 +218,13 @@ def cmd_check_sources(root, args):
 
 def cmd_review_source(root, args):
     from .sources import review
+    for record_id in args.record:
+        if len(find_record(root, record_id)) != 1:
+            print(f'error: no single record {record_id!r}', file=sys.stderr)
+            return 2
     try:
         entry = review(root, args.id, reviewer=args.reviewer, note=args.note,
-                       force=args.force)
+                       force=args.force, records=args.record or None)
     except ValueError as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 1
@@ -232,10 +238,16 @@ def cmd_changes(root, args):
     if not pending:
         print('No tracked source has changed since its last review.')
         return 0
+    titles = {r['id']: r.get('title', '') for _, r, _e in iter_records(root)
+              if isinstance(r, dict) and r.get('id')}
     print(f'{len(pending)} source(s) changed or never reviewed:')
     for source_id, entry in pending:
+        affected = ', '.join(record_id + (f' ({titles[record_id]})'
+                                          if record_id in titles else '')
+                             for record_id in entry.get('affects', []))
+        suffix = f'  -> affects: {affected}' if affected else ''
         print(f'- {source_id}: reviewed {entry.get("reviewed") or "never"}, '
-              f'detected {entry.get("detected")}')
+              f'detected {entry.get("detected")}{suffix}')
     print('\nReview one with: python3 scripts/oln.py review-source <id>')
     return 1 if args.strict else 0
 
@@ -556,6 +568,8 @@ def build_parser():
     review_source.add_argument('id')
     review_source.add_argument('--note', default='')
     review_source.add_argument('--reviewer', default='')
+    review_source.add_argument('--record', action='append', default=[],
+                               help='record to revise if this source changed')
     review_source.add_argument('--force', action='store_true',
                                help='review a stale detection without re-checking')
 

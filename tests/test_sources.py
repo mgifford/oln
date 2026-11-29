@@ -46,6 +46,22 @@ class TestRevision(unittest.TestCase):
         self.assertEqual(revision, 'b' * 40)
         self.assertIn('commit 2026-11-01', detail)
 
+    def test_github_file_uses_commits_for_path(self):
+        file_source = {'id': 'f', 'type': 'github-file',
+                       'url': 'https://github.com/o/repo/blob/main/docs/FILE.md'}
+        seen = {}
+
+        def fetch(url, headers=None, timeout=25):
+            seen['url'] = url
+            return 200, {}, json.dumps([{
+                'sha': 'd' * 40,
+                'commit': {'committer': {'date': '2026-11-02T00:00:00Z'}}}]).encode()
+
+        revision, detail = revision_for(file_source, fetch)
+        self.assertEqual(revision, 'd' * 40)
+        self.assertIn('path=docs/FILE.md', seen['url'])
+        self.assertIn('FILE.md', detail)
+
     def test_web_prefers_etag(self):
         revision, detail = revision_for(REGISTRY[1], fetcher(etag='abc123'))
         self.assertEqual(revision, 'abc123')
@@ -128,6 +144,37 @@ class TestReview(unittest.TestCase):
             root = node_with_sources(d)
             with self.assertRaises(ValueError):
                 review(root, 'repo-one')
+
+
+class TestRecordLinks(unittest.TestCase):
+    def test_review_records_which_record_it_affects(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            from tests.support import record
+            (root / 'knowledge/axe.json').write_text(
+                json.dumps(record(id='axe', title='axe-core', review_status='approved')),
+                encoding='utf-8')
+            check(root, fetcher=fetcher())
+            review(root, 'repo-one', records=['axe'])
+            self.assertEqual(load_state(root)['sources']['repo-one']['affects'], ['axe'])
+
+    def test_report_names_the_affected_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            from core.sources import pending_review, report_text
+            check(root, fetcher=fetcher())
+            report = check(root, fetcher=fetcher(repo_sha='c' * 40, etag='v2'))
+            report['affects']['repo-one'] = ['axe']
+            text = report_text(report, {'axe': 'axe-core'})
+            self.assertIn('affects axe (axe-core)', text)
+            self.assertTrue(pending_review(root))
+
+    def test_unknown_record_is_refused_by_the_command(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            self.assertEqual(main(['--root', str(root), 'review-source', 'repo-one',
+                                   '--record', 'nope']), 2)
 
 
 class TestCommands(unittest.TestCase):
