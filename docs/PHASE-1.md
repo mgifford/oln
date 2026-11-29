@@ -117,7 +117,6 @@ accessibility test in CI; the axe results in this report were produced by hand.
 
 ## Next slice
 
-Source registry consumption with deterministic change detection: read
-`config/sources.json`, record a detected revision (ETag, Last-Modified or Git commit),
-keep a separate reviewed revision, and emit a reviewable change report without touching
-record content automatically.
+Source monitoring is now implemented — see `docs/PHASE-2.md`. The next step is to point
+`github-file` entries at the few files that actually matter, so a repository's unrelated
+activity does not create review noise, and to let a review link the record it should change.

@@ -173,17 +173,67 @@ def cmd_validate(root, args):
 
 
 def cmd_sources(root, args):
-    path = root / 'config/sources.json'
-    if not path.exists():
+    from .sources import load_registry, load_state
+    entries = load_registry(root)
+    state = load_state(root).get('sources', {})
+    if not entries:
         print('No config/sources.json in this node.')
         return 0
-    entries = load(path)
-    print(f'{len(entries)} configured source(s). Registry only: discovery and change '
-          'detection are not implemented yet.')
+    print(f'{len(entries)} configured source(s). Registry and detected revisions; '
+          'nothing is imported automatically.')
     for entry in entries:
-        state = 'enabled' if entry.get('enabled') else 'disabled'
-        print(f'- {entry.get("id")} [{state}] {entry.get("url")}')
+        tracked = state.get(entry['id'], {})
+        detected = tracked.get('detected')
+        reviewed = tracked.get('reviewed')
+        if not entry.get('enabled', True):
+            mark = 'disabled'
+        elif not detected:
+            mark = 'not checked'
+        elif reviewed == detected:
+            mark = 'reviewed'
+        else:
+            mark = 'CHANGED'
+        print(f'- {entry["id"]}: {entry.get("type")} [{mark}] {entry["url"]}')
     return 0
+
+
+def cmd_check_sources(root, args):
+    from .sources import check, report_text, save_state, load_state
+    try:
+        report = check(root, dry_run=args.dry_run)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 2
+    print(report_text(report))
+    if args.dry_run:
+        print('Dry run: state not written.')
+    needs_review = bool(report['changed'] or report['new'] or report['errors'])
+    return 1 if needs_review else 0
+
+
+def cmd_review_source(root, args):
+    from .sources import review
+    try:
+        entry = review(root, args.id, reviewer=args.reviewer, note=args.note)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 1
+    print(f'Marked {args.id} reviewed at {entry["reviewed"]} on {entry["reviewed_at"]}.')
+    return 0
+
+
+def cmd_changes(root, args):
+    from .sources import pending_review
+    pending = pending_review(root)
+    if not pending:
+        print('No tracked source has changed since its last review.')
+        return 0
+    print(f'{len(pending)} source(s) changed or never reviewed:')
+    for source_id, entry in pending:
+        print(f'- {source_id}: reviewed {entry.get("reviewed") or "never"}, '
+              f'detected {entry.get("detected")}')
+    print('\nReview one with: python3 scripts/oln.py review-source <id>')
+    return 1 if args.strict else 0
 
 
 def cmd_doctor(root, args):
@@ -475,6 +525,18 @@ def build_parser():
                             ('sources', 'list configured sources')):
         sub.add_parser(name, help=help_text)
 
+    review_source = sub.add_parser('review-source', help='mark a tracked source as reviewed')
+    review_source.add_argument('id')
+    review_source.add_argument('--note', default='')
+    review_source.add_argument('--reviewer', default='')
+
+    changes = sub.add_parser('changes', help='tracked sources changed since last review')
+    changes.add_argument('--strict', action='store_true')
+
+    check_sources = sub.add_parser('check-sources',
+                                   help='detect the current revision of every tracked source')
+    check_sources.add_argument('--dry-run', action='store_true')
+
     review = sub.add_parser('review', help='list public records pending review')
     review.add_argument('--strict', action='store_true', help='exit 1 when anything is pending')
 
@@ -596,6 +658,8 @@ def main(argv=None):
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,
+        'check-sources': cmd_check_sources, 'review-source': cmd_review_source,
+        'changes': cmd_changes,
         'tag-event': cmd_tag_event, 'photo': cmd_photo,
     }
     if args.command in ('question', 'lesson', 'experiment'):

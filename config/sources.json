@@ -1,67 +1,129 @@
 [
   {
     "id": "accessibility-md",
+    "type": "github-repo",
     "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+    "topics": ["accessibility", "ai"],
+    "trust": "canonical",
+    "licence": "MIT",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "accessibility-skills",
+    "type": "github-repo",
     "url": "https://github.com/mgifford/accessibility-skills",
+    "topics": ["accessibility", "ai"],
+    "trust": "canonical",
+    "licence": "AGPL-3.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "mai-skills",
+    "type": "github-repo",
     "url": "https://github.com/mikemai2awesome/agent-skills",
+    "topics": ["accessibility", "ai"],
+    "trust": "reference",
+    "licence": "MIT",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "zivtech-skills",
+    "type": "github-repo",
     "url": "https://github.com/zivtech/accessibility-skills",
+    "topics": ["accessibility"],
+    "trust": "reference",
+    "licence": "GPL-3.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "drupal-core-lab",
+    "type": "github-repo",
     "url": "https://github.com/mgifford/drupal-core-lab",
+    "topics": ["drupal", "accessibility"],
+    "trust": "reference",
+    "licence": "GPL-3.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "open-scans",
+    "type": "github-repo",
     "url": "https://github.com/mgifford/open-scans",
+    "topics": ["accessibility", "testing"],
+    "trust": "reference",
+    "licence": "AGPL-3.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "vital-core",
+    "type": "github-repo",
     "url": "https://github.com/mgifford/vital-core",
+    "topics": ["accessibility", "government"],
+    "trust": "reference",
+    "licence": "AGPL-3.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "goose-sighting",
+    "type": "github-repo",
     "url": "https://github.com/mgifford/record-a-goose-sighting",
+    "topics": ["accessibility", "testing"],
+    "trust": "reference",
+    "licence": "MIT",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "axe",
+    "type": "github-repo",
     "url": "https://github.com/dequelabs/axe-core",
+    "topics": ["accessibility", "testing"],
+    "trust": "dependency",
+    "licence": "MPL-2.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "guidepup",
+    "type": "web",
     "url": "https://www.guidepup.dev/",
+    "topics": ["accessibility", "testing"],
+    "trust": "dependency",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "playwright-mcp",
+    "type": "github-repo",
     "url": "https://github.com/microsoft/playwright-mcp",
+    "topics": ["ai", "testing"],
+    "trust": "dependency",
+    "licence": "Apache-2.0",
+    "cadence": "monthly",
     "enabled": true
   },
   {
     "id": "wai-users",
+    "type": "web",
     "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+    "topics": ["accessibility"],
+    "trust": "standards",
+    "cadence": "quarterly",
     "enabled": true
   },
   {
     "id": "wsg",
+    "type": "web",
     "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+    "topics": ["sustainability"],
+    "trust": "standards",
+    "cadence": "quarterly",
     "enabled": true
   }
 ]

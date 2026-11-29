@@ -1,0 +1,139 @@
+import json, pathlib, tempfile, unittest
+
+from core.cli import main
+from core.sources import (check, load_state, pending_review, review, revision_for,
+                          validate_registry)
+from tests.support import node
+
+REGISTRY = [
+    {'id': 'repo-one', 'type': 'github-repo', 'url': 'https://github.com/o/one', 'enabled': True},
+    {'id': 'page-one', 'type': 'web', 'url': 'https://example.org/page', 'enabled': True},
+]
+
+
+def node_with_sources(directory, registry=REGISTRY):
+    root = node(directory)
+    (root / 'config/sources.json').write_text(json.dumps(registry), encoding='utf-8')
+    return root
+
+
+def fetcher(repo_sha='a' * 40, etag='v1', fail=()):
+    def fetch(url, headers=None, timeout=25):
+        if url in fail:
+            raise OSError('network down')
+        if '/commits?per_page=1' in url:
+            return 200, {}, json.dumps([{
+                'sha': repo_sha,
+                'commit': {'committer': {'date': '2026-11-01T00:00:00Z'}}}]).encode()
+        return 200, {'ETag': '"' + etag + '"'}, b'body'
+    return fetch
+
+
+class TestRegistry(unittest.TestCase):
+    def test_rejects_bad_entries(self):
+        errors = validate_registry([
+            {'id': 'a', 'type': 'nope', 'url': 'https://example.org'},
+            {'id': 'a', 'type': 'web', 'url': 'javascript:alert(1)'},
+        ])
+        self.assertTrue(any('type must be' in e for e in errors))
+        self.assertTrue(any('duplicate id' in e for e in errors))
+        self.assertTrue(any('absolute http(s)' in e for e in errors))
+
+
+class TestRevision(unittest.TestCase):
+    def test_github_repo_uses_commit_sha(self):
+        revision, detail = revision_for(REGISTRY[0], fetcher(repo_sha='b' * 40))
+        self.assertEqual(revision, 'b' * 40)
+        self.assertIn('commit 2026-11-01', detail)
+
+    def test_web_prefers_etag(self):
+        revision, detail = revision_for(REGISTRY[1], fetcher(etag='abc123'))
+        self.assertEqual(revision, 'abc123')
+        self.assertEqual(detail, 'ETag')
+
+    def test_web_falls_back_to_content_hash(self):
+        def no_etag(url, headers=None, timeout=25):
+            return 200, {}, b'some content'
+        revision, detail = revision_for(REGISTRY[1], no_etag)
+        self.assertEqual(len(revision), 16)
+        self.assertEqual(detail, 'content hash')
+
+
+class TestCheck(unittest.TestCase):
+    def test_first_run_is_new_and_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            report = check(root, fetcher=fetcher())
+            self.assertEqual(len(report['new']), 2)
+            state = load_state(root)
+            self.assertEqual(state['sources']['repo-one']['detected'], 'a' * 40)
+
+    def test_second_run_is_unchanged_once_reviewed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            for source_id in ('repo-one', 'page-one'):
+                review(root, source_id)
+            report = check(root, fetcher=fetcher())
+            self.assertEqual(report['changed'], [])
+            self.assertEqual(len(report['unchanged']), 2)
+
+    def test_changed_revision_is_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            report = check(root, fetcher=fetcher(repo_sha='c' * 40, etag='v2'))
+            changed = {entry[0] for entry in report['changed']}
+            self.assertEqual(changed, {'repo-one', 'page-one'})
+
+    def test_dry_run_does_not_write(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher(), dry_run=True)
+            self.assertEqual(load_state(root)['sources'], {})
+
+    def test_transport_error_is_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            report = check(root, fetcher=fetcher(fail=('https://example.org/page',)))
+            self.assertEqual(len(report['errors']), 1)
+            self.assertEqual(report['errors'][0][0], 'page-one')
+
+
+class TestReview(unittest.TestCase):
+    def test_review_clears_pending(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            self.assertEqual(len(pending_review(root)), 2)
+            review(root, 'repo-one', reviewer='Tester', note='read it')
+            pending = {entry[0] for entry in pending_review(root)}
+            self.assertEqual(pending, {'page-one'})
+            self.assertEqual(load_state(root)['sources']['repo-one']['reviewed_by'], 'Tester')
+
+    def test_review_requires_a_detected_revision(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            with self.assertRaises(ValueError):
+                review(root, 'repo-one')
+
+
+class TestCommands(unittest.TestCase):
+    def test_changes_and_exit_codes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            self.assertEqual(main(['--root', str(root), 'changes', '--strict']), 1)
+            for source_id in ('repo-one', 'page-one'):
+                main(['--root', str(root), 'review-source', source_id])
+            self.assertEqual(main(['--root', str(root), 'changes', '--strict']), 0)
+
+    def test_sources_command_lists_state(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            check(root, fetcher=fetcher())
+            self.assertEqual(main(['--root', str(root), 'sources']), 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

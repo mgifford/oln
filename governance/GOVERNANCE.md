@@ -94,6 +94,13 @@ When a provider is added, `deny` must be enforced before any request, and genera
 must be labelled as generated. AI output never approves, publishes or settles a
 disagreement.
 
+## Tracked sources
+
+A registered source is not automatically trusted or endorsed. Detecting a new revision is
+not the same as reviewing it: the reviewed revision is recorded separately, and a change
+creates a review task rather than a record. Nothing is imported, quoted or summarised
+automatically, and a source's licence is recorded at review time rather than assumed.
+
 ## Federation
 
 Peers are opt-in and independently chosen. Nothing is inherited from an upstream template.

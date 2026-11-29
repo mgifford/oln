@@ -116,6 +116,9 @@ public repository.
 | `tag-event` | Attach existing records to an event |
 | `attach` | Add a screenshot to a record, with required alt text |
 | `photo` | Draft text from Flickr photos of slides (optional OCR) |
+| `check-sources` | Detect the current revision of each tracked source |
+| `review-source` | Record that a source revision has been reviewed |
+| `changes` | Tracked sources that changed since their last review |
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
@@ -209,6 +212,26 @@ python3 scripts/oln.py photo <url> --min-chars 80  # skip slides with thin text
 
 Draft only the slides that say something. A good one becomes a record whose summary says
 what the slide argued, with the photo as its source.
+
+## Tracked sources
+
+`config/sources.json` registers the upstream projects this node watches. Detection is
+deterministic and separate from review:
+
+```sh
+python3 scripts/oln.py sources          # registry and state
+python3 scripts/oln.py check-sources    # fetch current revisions (--dry-run to preview)
+python3 scripts/oln.py changes          # what changed since the last review
+python3 scripts/oln.py review-source axe --note "Read the release notes"
+```
+
+A repository is tracked by its latest commit SHA, a web page by its ETag (or a content hash
+when the server sends none). Detected revisions live in `reports/source-state.json`; a
+reviewed revision is recorded separately and is never silently replaced. Changing a source
+creates a review task, never a record: nothing is imported automatically.
+
+`.github/workflows/source-check.yml` runs the same check weekly and keeps one issue current,
+closing it when every source is back at its reviewed revision.
 
 ## Checking links
 

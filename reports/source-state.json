@@ -1,0 +1,121 @@
+{
+  "sources": {
+    "accessibility-md": {
+      "detail": "commit 2026-11-15",
+      "detected": "1dec2d33dfa461a5bcef2a595775068c48aa3c54",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "1dec2d33dfa461a5bcef2a595775068c48aa3c54",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "accessibility-skills": {
+      "detail": "commit 2026-11-12",
+      "detected": "3f7adea8127056fbff1e00ba6784acf39cf9cd81",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "3f7adea8127056fbff1e00ba6784acf39cf9cd81",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "axe": {
+      "detail": "commit 2026-11-23",
+      "detected": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "drupal-core-lab": {
+      "detail": "commit 2026-11-29",
+      "detected": "978866260308a69b721c70e335d39edf26d3709c",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "978866260308a69b721c70e335d39edf26d3709c",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "goose-sighting": {
+      "detail": "commit 2026-11-28",
+      "detected": "fef50192f56bd04802e111cdf8727ee2e9a7420e",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "fef50192f56bd04802e111cdf8727ee2e9a7420e",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "guidepup": {
+      "detail": "ETag",
+      "detected": "6ade5958-2f05",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "6ade5958-2f05",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "mai-skills": {
+      "detail": "commit 2026-11-11",
+      "detected": "5ca6fcf3a2d8a181ad597825dc799a250ccae7cd",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "5ca6fcf3a2d8a181ad597825dc799a250ccae7cd",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "open-scans": {
+      "detail": "commit 2026-11-27",
+      "detected": "faa04c77b394bb49b77f6efbcf165a8f8df79b22",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "faa04c77b394bb49b77f6efbcf165a8f8df79b22",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "playwright-mcp": {
+      "detail": "commit 2026-11-18",
+      "detected": "2337aff0213d28db41d3e3daf48cee19b3d0bd82",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "2337aff0213d28db41d3e3daf48cee19b3d0bd82",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "vital-core": {
+      "detail": "commit 2026-11-20",
+      "detected": "8d8f490eeffdc6ed1b8c15c5588294ef7a2e0ab5",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "8d8f490eeffdc6ed1b8c15c5588294ef7a2e0ab5",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "wai-users": {
+      "detail": "content hash; Last-Modified Mon, 23 Nov 2026 11:19:33 GMT",
+      "detected": "104727090bb6c47c",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "104727090bb6c47c",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "wsg": {
+      "detail": "content hash; Last-Modified Fri, 16 Oct 2026 23:49:33 GMT",
+      "detected": "8b3ccf1f828a2a2a",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "8b3ccf1f828a2a2a",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    },
+    "zivtech-skills": {
+      "detail": "commit 2026-11-27",
+      "detected": "f3493f7ecee0fabfbdce62186f52b140fdb0e7ea",
+      "detected_at": "2026-11-29",
+      "note": "Baseline at first detection; source URL and description verified 2026-11-29.",
+      "reviewed": "f3493f7ecee0fabfbdce62186f52b140fdb0e7ea",
+      "reviewed_at": "2026-11-29",
+      "reviewed_by": "OLN agent (baseline)"
+    }
+  }
+}
