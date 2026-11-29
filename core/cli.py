@@ -259,6 +259,24 @@ def cmd_drift(root, args):
     return 1 if args.strict else 0
 
 
+
+def cmd_import(root, args):
+    from .importer import plan, apply, report
+    try:
+        result = plan(root, args.path, prefix=args.prefix, kind=args.type,
+                      topics=args.topic, excludes=args.exclude, reason=args.reason)
+    except (OSError, ValueError) as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 2
+    applied = None
+    if not args.dry_run:
+        applied = apply(root, result)
+    print(report(result, applied))
+    if args.dry_run:
+        print('Dry run: nothing written.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -306,6 +324,19 @@ def build_parser():
     drift_parser = sub.add_parser('drift', help='check drafts against their public records')
     drift_parser.add_argument('--strict', action='store_true')
 
+
+    importer = sub.add_parser(
+        'import', help='import a curated Markdown compilation without duplicating sources')
+    importer.add_argument('path')
+    importer.add_argument('--prefix', default='',
+                          help='id prefix for new records, for example health')
+    importer.add_argument('--type', default='', choices=('',) + TYPES)
+    importer.add_argument('--topic', action='append', default=[])
+    importer.add_argument('--exclude', action='append', default=[],
+                          help='URL to record as deliberately excluded')
+    importer.add_argument('--reason', default='', help='why the excluded URL is out')
+    importer.add_argument('--dry-run', action='store_true')
+
     question = sub.add_parser('question', help='record an open research question')
     lesson = sub.add_parser('lesson', help='record an experiential lesson')
     experiment = sub.add_parser('experiment', help='record an experiment or its plan')
@@ -330,7 +361,7 @@ def main(argv=None):
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
-        'promote': cmd_promote, 'drift': cmd_drift,
+        'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
     }
     if args.command in ('question', 'lesson', 'experiment'):
         return _cmd_reflective(root, args, args.command)

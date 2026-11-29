@@ -1,0 +1,34 @@
+{
+  "excluded": [
+    {
+      "url": "https://medblocks.com/blog/announcing-medblocks-openfhir-an-open-source-engine-that-bridges-openehr-and-fhir",
+      "reason": "vendor-published blog post",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://medblocks.com/blog/jordi-piera-on-building-an-open-platform-in-catalonia",
+      "reason": "vendor-published blog post",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://mustimuhw.com/solutions/software-solutions/mustimuhw-community-electronic-medical-record-cemr/",
+      "reason": "vendor product page",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.epic.com/",
+      "reason": "vendor sales page",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.isaree.ai/en",
+      "reason": "vendor product page",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.oracle.com/health/",
+      "reason": "vendor sales page",
+      "added": "2026-11-29"
+    }
+  ]
+}

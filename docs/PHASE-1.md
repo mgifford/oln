@@ -92,8 +92,9 @@ unused subscription placeholder.
 | Topic registry and `topics/` pages with stable URLs | `config/topics.json`, `core/build.py` | `tests/test_build.py` |
 | Newest-first ordering within each type | `core/build.py` | `tests/test_build.py` |
 | Two verified seed records (Drupal accessibility, Open Source Guides) | `knowledge/` | `python3 scripts/oln.py validate` |
+| Bulk import with section matching, source de-duplication and persistent exclusions | `core/importer.py`, `core/cli.py` | `tests/test_import.py` (9 tests) |
 
-Total: 41 tests. The two new seeds are `pending`, like the rest.
+Total: 58 tests. The two new seeds are `pending`, like the rest.
 
 Still not implemented from the original Phase 1 list: nothing was removed, but the
 contribution page, topic pages and draft workflow are not covered by an automated

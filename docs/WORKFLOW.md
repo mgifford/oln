@@ -111,6 +111,25 @@ python3 scripts/oln.py drift    # where a draft and its public record disagree
 Neither is fixed automatically. A public record is not regenerated from a draft: once
 published, the record is the canonical public text, and the draft is the note it came from.
 
+## Importing a compilation someone hands you
+
+```sh
+python3 scripts/oln.py import compilation.md --prefix health --topic health --dry-run
+python3 scripts/oln.py import compilation.md --prefix health --topic health
+```
+
+The import is idempotent, because the same document will arrive more than once:
+
+- sections are matched to existing records by title, then by source overlap;
+- URLs already recorded are skipped rather than re-added;
+- URLs in `config/import-exclusions.json` are never added, and the report says why;
+- sources that vanish from the document are reported, not deleted;
+- new records are `pending` with an auto-generated summary that needs rewriting.
+
+Deliberate exclusions belong in `config/import-exclusions.json`, not in your memory between
+sessions. That is what stops a vendor link you removed from quietly returning on the next
+import.
+
 ## Sharing as you go
 
 ```sh

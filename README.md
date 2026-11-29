@@ -57,6 +57,24 @@ python3 scripts/oln.py drift     # where a draft and its public record disagree
 See `docs/WORKFLOW.md` for the draft format, the conference loop, and the rules for what
 must not appear in a public summary.
 
+## Importing a compilation
+
+Long lists arrive as documents, often the same one twice. Import reconciles rather than
+duplicates:
+
+```sh
+python3 scripts/oln.py import notes.md --prefix health --topic health --dry-run
+python3 scripts/oln.py import notes.md --prefix health --topic health
+```
+
+Sections become records and each table row's annotation becomes that source's position.
+A section is matched to an existing record by title first, then by source overlap, so a
+re-import updates instead of creating a second copy. A URL already recorded anywhere is
+skipped; a URL in `config/import-exclusions.json` is never added and the report names it
+along with the reason. A source that disappears from the document is reported, not
+deleted. New records start `pending` with an auto-generated summary and a `next_steps`
+reminder to rewrite it.
+
 ## Review and publish
 
 ```sh
@@ -84,6 +102,7 @@ public repository.
 | `draft` / `drafts` | Start and list detailed local notes (never published) |
 | `promote` | Condense a local draft into a pending public record |
 | `drift` | Report divergence between a draft and its public record |
+| `import` | Import a curated Markdown compilation without duplicating sources |
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
