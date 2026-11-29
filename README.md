@@ -372,7 +372,8 @@ python3 scripts/oln.py annotations
 ```
 
 `reconciliation` is `open`, `converged` or `accepted-divergence`; anything but `open` needs a
-note. Differences are allowed to exist, are visible on the page, and are expected to converge —
+note. Every difference is listed at `/disagreements.html`, so a reader can find them without
+reading the whole library. Differences are allowed to exist, are visible on the page, and are expected to converge —
 `accepted-divergence` is a deliberate end state with a reason, not a silent one. Annotating or
 reconciling a published record stages a reviewable update.
 

@@ -235,6 +235,27 @@ class TestReadingsAndReconciliation(unittest.TestCase):
             self.assertIn('Status: open', html)
 
 
+class TestDisagreementsPage(unittest.TestCase):
+    def test_page_lists_open_differences_and_contextual_links(self):
+        with tempfile.TemporaryDirectory() as d:
+            open_record = record(id='open-one', title='Open difference',
+                                 review_status='approved')
+            open_record['reconciliation'] = {'status': 'open', 'note': 'A and B differ'}
+            contextual = record(id='context-one', title='Contextual difference',
+                                review_status='approved',
+                                relationship='contextual-difference')
+            plain = record(id='plain-one', title='Plain record', review_status='approved')
+            root = make_node(pathlib.Path(d) / 'a', 'node-a',
+                             [open_record, contextual, plain])
+            build(root)
+            page = (root / 'site/disagreements.html').read_text(encoding='utf-8')
+            self.assertIn('Open difference', page)
+            self.assertIn('A and B differ', page)
+            self.assertIn('Contextual difference', page)
+            self.assertIn('contextual-difference', page)
+            self.assertNotIn('Plain record', page)
+
+
 class TestAnnotations(unittest.TestCase):
     def test_annotation_on_imported_record_is_local_and_rendered(self):
         with tempfile.TemporaryDirectory() as d:

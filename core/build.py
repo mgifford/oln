@@ -74,7 +74,8 @@ def _paragraphs(text):
 def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
-             ('events/index.html', 'Events'), ('contribute.html', 'Contribute')]
+             ('events/index.html', 'Events'), ('disagreements.html', 'Disagreements'),
+             ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
@@ -480,6 +481,48 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
     return _page(cfg, f'{name} | {cfg["name"]}', body, 'Events', preview, '../', audience)
 
 
+
+def _disagreements(cfg, rows, preview, prefix='', audience='public'):
+    """Every record where readings or sources differ, so differences are discoverable."""
+    groups = (('open', 'Open differences'), ('converged', 'Converged'),
+              ('accepted-divergence', 'Accepted divergence'))
+    buckets = {status: [] for status, _label in groups}
+    context_only = []
+    for record in _sorted_rows(rows):
+        reconciliation = record.get('reconciliation') or {}
+        status = reconciliation.get('status')
+        if status in buckets:
+            buckets[status].append(record)
+        elif record.get('relationship'):
+            context_only.append(record)
+
+    parts = ['<h2>Disagreements</h2>',
+             '<p>Where sources or nodes read something differently. A difference is allowed '
+             'to exist; it is expected to converge or to be recorded as deliberate.</p>']
+    if not any(buckets.values()) and not context_only:
+        parts.append('<p>No differences recorded.</p>')
+    for status, label in groups:
+        records = buckets[status]
+        if not records:
+            continue
+        parts.append(f'<h3>{label} ({len(records)})</h3><ul>')
+        for record in records:
+            note = (record['reconciliation'].get('note') or '')
+            parts.append(
+                f'<li><a href="{prefix}index.html#{esc(record["id"])}">{esc(record["title"])}</a>'
+                + (f' — {esc(note)}' if note else '') + '</li>')
+        parts.append('</ul>')
+    if context_only:
+        parts.append(f'<h3>Contextual differences ({len(context_only)})</h3><ul>')
+        for record in context_only:
+            parts.append(
+                f'<li><a href="{prefix}index.html#{esc(record["id"])}">{esc(record["title"])}</a>'
+                f' — recorded as {esc(record["relationship"])}</li>')
+        parts.append('</ul>')
+    return _page(cfg, 'Disagreements | ' + cfg['name'], ''.join(parts), 'Disagreements',
+                 preview, prefix, audience)
+
+
 def build(root=ROOT, preview=False, audience='public', out=None):
     if audience not in AUDIENCE_RANK:
         raise ValueError(f'audience must be one of {", ".join(AUDIENCE_RANK)}')
@@ -536,6 +579,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
+    (out / 'disagreements.html').write_text(
+        _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
 
     buckets = _topic_buckets(rows, registry)
     topics_dir = out / 'topics'

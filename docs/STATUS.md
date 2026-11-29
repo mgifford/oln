@@ -47,6 +47,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Audience scopes and audience builds | Implemented and tested; no team records yet |
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
+| Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI assistance | Not implemented, deliberately |
 | Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |
 | Private/team hosting (second repository, encryption) | Not implemented; the build supports it, the home does not exist |
