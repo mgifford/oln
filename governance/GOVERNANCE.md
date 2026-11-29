@@ -87,6 +87,17 @@ Automated checks warn about email addresses and phone numbers in public fields, 
 `promote` refuses a draft whose public text contains them. Those checks catch accidents,
 not judgement: the reviewer is responsible for the rule above.
 
+## Audiences
+
+Scopes are `public`, `team` and `private`, and the build includes a record only in an audience
+at or above its scope. Only the public build writes to `site/` and produces a federation
+manifest. A team or private build belongs in `local/build/`, never in this repository's
+published directory.
+
+A non-public record must not be committed to this public repository, because the repository
+is the boundary and the build filter is not. A team node keeps its knowledge in a private
+repository and runs the same code there.
+
 ## Privacy
 
 This repository is public. Private collections belong in a separate repository or in

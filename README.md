@@ -135,6 +135,7 @@ public repository.
 | `drift` | Report divergence between a draft and its public record |
 | `updates` | Show staged updates to published records |
 | `import` | Import a curated Markdown compilation without duplicating sources |
+| `build --audience` | Build for public, team or private scope |
 | `check-links` | Check that recorded source URLs still resolve |
 | `questions` | List research questions by lifecycle state |
 | `question-status` | Move a question between open, testing, answered and abandoned |
@@ -319,6 +320,27 @@ python3 scripts/oln.py reflect --since 2026-11-22 --write reports/reflections/20
 
 It says in its own output that it is an inventory, not an interpretation. It does not
 summarise, and it does not claim anything was learned.
+
+## Audiences
+
+`visibility` is a scope, and the build enforces it:
+
+| Scope | Included in |
+|---|---|
+| `public` | `site/` and every larger audience |
+| `team` | `build --audience team` (and private) only |
+| `private` | `build --audience private` only |
+
+```sh
+python3 scripts/oln.py build                        # site/, public only
+python3 scripts/oln.py build --audience team        # local/build/team/
+python3 scripts/oln.py build --audience private     # local/build/private/
+```
+
+Team and private builds default to `local/build/<audience>/`, are never deployed, and the
+build refuses to write them into `site/`. Only the public build writes a federation manifest.
+A non-public record committed to this public repository produces a validation warning: the
+repository is the confidentiality boundary, not the build.
 
 ## Verification
 

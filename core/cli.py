@@ -323,6 +323,9 @@ def cmd_doctor(root, args):
     network = root / 'config/network.json'
     peers = load(network).get('peers', []) if network.exists() else []
     from .updates import pending_updates
+    print('Scopes: ' + ', '.join(
+        f'{scope}: {sum(1 for r in records if r.get("visibility", "public") == scope)}'
+        for scope in ('public', 'team', 'private')))
     print(f'Staged updates: {len(pending_updates(root))}')
     print(f'Configured peers: {len(peers)} (federation import is not implemented)')
     return 1 if errors else 0
@@ -423,6 +426,9 @@ def cmd_doctor(root, args):
     network = root / 'config/network.json'
     peers = load(network).get('peers', []) if network.exists() else []
     from .updates import pending_updates
+    print('Scopes: ' + ', '.join(
+        f'{scope}: {sum(1 for r in records if r.get("visibility", "public") == scope)}'
+        for scope in ('public', 'team', 'private')))
     print(f'Staged updates: {len(pending_updates(root))}')
     print(f'Configured peers: {len(peers)} (federation import is not implemented)')
     return 1 if errors else 0
@@ -776,11 +782,16 @@ def build_parser():
                         help='node directory (default: repository root)')
     sub = parser.add_subparsers(dest='command', required=True)
 
-    for name, help_text in (('build', 'build public site/'), ('preview', 'build preview/'),
+    for name, help_text in (('preview', 'build preview/ including pending candidates'),
                             ('doctor', 'node summary and validation'),
                             ('validate', 'validate every record'),
                             ('sources', 'list configured sources')):
         sub.add_parser(name, help=help_text)
+
+    build = sub.add_parser('build', help='build the site for an audience')
+    build.add_argument('--audience', default='public', choices=('public', 'team', 'private'))
+    build.add_argument('--out', default=None,
+                       help='output directory (team and private default to local/build/)')
 
     reflect = sub.add_parser('reflect', help='deterministic inventory since a date')
     reflect.add_argument('--since', default='')
@@ -947,7 +958,14 @@ def main(argv=None):
     root = Path(args.root)
     if args.command in ('build', 'preview'):
         from .build import build
-        build(root, preview=args.command == 'preview')
+        try:
+            out = build(root, preview=args.command == 'preview',
+                        audience=getattr(args, 'audience', 'public'),
+                        out=getattr(args, 'out', None))
+        except ValueError as exc:
+            print(f'error: {exc}', file=sys.stderr)
+            return 2
+        print(f'Wrote {out.relative_to(root) if str(out).startswith(str(root)) else out}')
         return 0
     handlers = {
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,

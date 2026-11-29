@@ -16,7 +16,9 @@ DATE_RE = re.compile(r'\d{4}-\d{2}-\d{2}')
 # node can add types without editing shared software.
 TYPES = ('resource', 'project', 'practice', 'skill', 'question',
          'experiment', 'lesson', 'disagreement', 'evidence')
-VISIBILITIES = ('public', 'project', 'team', 'organization', 'partners', 'private')
+VISIBILITIES = ('public', 'team', 'private')
+AUDIENCES = ('public', 'team', 'private')
+AUDIENCE_RANK = {'public': 0, 'team': 1, 'private': 2}
 REVIEW_STATUSES = ('pending', 'approved', 'rejected')
 
 # Publication and verification are different questions. Approval means a person allowed this
@@ -164,6 +166,16 @@ def iter_records(root):
             yield path, load(path), None
         except (OSError, ValueError) as exc:
             yield path, None, str(exc)
+
+
+def visible_to(record, audience='public'):
+    """True when the record's scope is at or below the audience."""
+    if not isinstance(record, dict):
+        return False
+    visibility = record.get('visibility', 'public')
+    if visibility not in AUDIENCE_RANK:
+        return False
+    return AUDIENCE_RANK[visibility] <= AUDIENCE_RANK.get(audience, 0)
 
 
 def is_public(record, preview=False):

@@ -5,6 +5,7 @@ would corrupt a public export, and warns about everything else. Unknown fields a
 warnings, not errors, so a node can extend its own records without forking shared
 software.
 """
+import json
 from pathlib import Path
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     VERIFICATIONS, EVIDENCE_TYPES, EVIDENCE_STANCES,
@@ -229,6 +230,13 @@ def validate_tree(root):
     errors, warnings, seen = [], [], {}
     topic_ids = _topic_ids(root)
     event_ids = _event_ids(root)
+    node_path = root / 'config/node.json'
+    public_node = False
+    if node_path.exists():
+        try:
+            public_node = json.loads(node_path.read_text(encoding='utf-8'))                 .get('visibility') == 'public'
+        except ValueError:
+            public_node = False
     collected = []
     for path, record, parse_error in iter_records(root):
         rel = path.relative_to(root).as_posix()
@@ -237,6 +245,10 @@ def validate_tree(root):
             continue
         if isinstance(record, dict):
             collected.append((rel, record))
+            if public_node and record.get('visibility', 'public') != 'public':
+                warnings.append(f'{rel}: a {record.get("visibility")} record in a public '
+                                f'repository; keep non-public records in a private repository '
+                                f'or in local/')
             if record.get('event') and event_ids is not None \
                     and record['event'] not in event_ids:
                 errors.append(f'{rel}: event {record["event"]!r} is not in config/events.json')

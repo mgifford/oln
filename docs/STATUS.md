@@ -16,7 +16,8 @@ listed at the end; do not estimate.
 | Explicit relationships | 1 (`contextual-difference`) |
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 |
-| Tests | 166, all passing |
+| Scopes in use | public 37, team 0, private 0 |
+| Tests | 180, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 
 ## Capability maturity
@@ -41,10 +42,11 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Media attachments and Flickr/OCR import | Prototype, used twice |
 | Disagreement beyond one record | Not implemented |
 | Practice evolution / supersession | Not implemented |
-| Multiple audiences (team, partner) | Not implemented; `visibility` is public only |
+| Audience scopes and audience builds | Implemented and tested; no team records yet |
 | Federation exchange | Manifest only, no peers, no import |
 | AI assistance | Not implemented, deliberately |
 | Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |
+| Private/team hosting (second repository, encryption) | Not implemented; the build supports it, the home does not exist |
 | Template extraction | Not implemented, deliberately deferred |
 
 ## Known limits

@@ -7,7 +7,8 @@ config/node.json.
 import json, shutil
 from pathlib import Path
 from .model import safe_url
-from .model import ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug
+from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
+                    AUDIENCE_RANK, visible_to)
 from .events import load_events, describe
 from .validate import export_errors
 
@@ -30,11 +31,14 @@ CSS = (
 )
 
 
-def records(root, preview=False):
-    """Exported record shapes, filtered by visibility and review status."""
+def records(root, preview=False, audience='public'):
+    """Exported record shapes, filtered by audience scope and review status."""
     result, ids = [], set()
     for _, r, _error in iter_records(root):
-        if not is_public(r, preview):
+        if not visible_to(r, audience):
+            continue
+        allowed = ('approved', 'pending') if preview else ('approved',)
+        if r.get('review_status') not in allowed:
             continue
         if r['id'] in ids:
             raise ValueError(f'duplicate id {r["id"]}')
@@ -81,7 +85,14 @@ def _nav(cfg, current, preview, prefix=''):
     return f'<nav aria-label="Main"><ul>{links}</ul></nav>'
 
 
-def _page(cfg, title, body, current, preview, prefix=''):
+AUDIENCE_NOTE = {
+    'public': 'Reviewed public knowledge. Open questions are not established findings.',
+    'team': 'Team view: includes team-scoped records. Not for public distribution.',
+    'private': 'Private view: includes private records. Never publish this directory.',
+}
+
+
+def _page(cfg, title, body, current, preview, prefix='', audience='public'):
     repo = esc(cfg.get('repository', ''))
     note = esc(cfg.get('licence_note', ''))
     footer_bits = [f'<a href="{repo}/blob/main/governance/GOVERNANCE.md">Governance</a>'] if repo else []
@@ -90,7 +101,7 @@ def _page(cfg, title, body, current, preview, prefix=''):
         footer_bits.append(f'<a href="{prefix}federation.json">Federation manifest</a>')
     footer = ' | '.join(footer_bits)
     licence = f'<p>{note}</p>' if note else ''
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
 def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None):
@@ -199,7 +210,8 @@ def _sorted_rows(rows):
     return sorted(ordered, key=lambda r: r.get('captured_at') or '', reverse=True)
 
 
-def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None):
+def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None,
+           audience='public'):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -239,15 +251,16 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
             f'document.querySelectorAll("section[data-type]").forEach(s=>{{s.hidden=!s.querySelector("article:not([hidden])")}});'
             f'document.querySelector("#count").textContent=n+(n===1?" matching record":" matching records")}}'
             f'if(q){{q.addEventListener("input",apply);k.addEventListener("change",apply)}}</script>')
-    return _page(cfg, cfg['name'], body, 'Knowledge library', preview, prefix)
+    return _page(cfg, cfg['name'], body, 'Knowledge library', preview, prefix, audience)
 
 
-def _contribute(cfg, preview):
+def _contribute(cfg, preview, audience='public'):
     repo = cfg.get('repository', '')
     if not repo:
         body = ('<h2>Contribute</h2><p>This node has no repository configured, so no '
                 'contribution channel is available yet.</p>')
-        return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
+        return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview,
+                 audience=audience)
 
     chooser = esc(repo + '/issues/new/choose')
     bookmarklet = (f"javascript:(()=>{{const t=document.title,u=location.href;"
@@ -279,7 +292,8 @@ issue about that page: <a href="{esc(bookmarklet)}">Record this page</a>.</p>
 <p>Contributions are reviewed by a person. Lived experience is recorded as lived
 experience, and no automated check is treated as an accessibility conformance claim.</p>
 <script>const b=document.querySelector('#copy'),t=document.querySelector('#issue-body'),s=document.querySelector('#copystatus');if(b&&t){{b.hidden=false;document.querySelector('#copyhint').hidden=false;b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(t.value);s.textContent='Details copied.'}}catch(e){{t.select();s.textContent='Copy failed; the text is selected, press Command+C.'}}}})}}</script>'''
-    return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
+    return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview,
+                 audience=audience)
 
     chooser = esc(repo + '/issues/new/choose')
     bookmarklet = (f"javascript:(()=>{{const t=document.title,u=location.href;"
@@ -305,7 +319,8 @@ Relationship to existing knowledge (agree, extend, contradict, unsure):</textare
 <p>There is no automated accessibility conformance claim here: contributions are
 reviewed by a person, and lived experience is recorded as lived experience.</p>
 <script>const b=document.querySelector('#copy'),t=document.querySelector('#template'),s=document.querySelector('#copystatus');b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(t.value);s.textContent='Template copied.'}}catch(e){{t.select();s.textContent='Copy failed; the text is selected, press Command+C.'}}}})</script>'''
-    return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
+    return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview,
+                 audience=audience)
 
 
 
@@ -335,7 +350,7 @@ def _plural(count, one, many):
     return f'{count} {one if count == 1 else many}'
 
 
-def _topics_index(cfg, buckets, registry, preview):
+def _topics_index(cfg, buckets, registry, preview, audience='public'):
     def describe(bucket):
         count = len(bucket['records'])
         return 'no records yet' if count == 0 else _plural(count, 'record', 'records')
@@ -349,10 +364,11 @@ def _topics_index(cfg, buckets, registry, preview):
             'A record can belong to more than one topic.</p>'
             + (f'<ul>{items}</ul>' if items else
                '<p>No topics yet; records are added after review.</p>'))
-    return _page(cfg, 'Topics | ' + cfg['name'], body, 'Topics', preview, '../')
+    return _page(cfg, 'Topics | ' + cfg['name'], body, 'Topics', preview, '../', audience)
 
 
-def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=None):
+def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=None,
+                audience='public'):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
@@ -366,11 +382,11 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
                    f'for this topic, or <a href="../index.html">browse the whole '
                    f'knowledge library</a>.</p>')
     body = f'<h2>{esc(label)}</h2>' + intro + listing
-    return _page(cfg, f'{label} | {cfg["name"]}', body, 'Topics', preview, '../')
+    return _page(cfg, f'{label} | {cfg["name"]}', body, 'Topics', preview, '../', audience)
 
 
 
-def _events_index(cfg, rows, events, preview):
+def _events_index(cfg, rows, events, preview, audience='public'):
     by_event = {}
     for record in rows:
         if record.get('event'):
@@ -392,10 +408,11 @@ def _events_index(cfg, rows, events, preview):
             'gatherings, so an idea can be traced back to the room it was heard in.</p>'
             + (f'<ul>{"".join(items)}</ul>' if items else
                '<p>No events recorded yet.</p>'))
-    return _page(cfg, 'Events | ' + cfg['name'], body, 'Events', preview, '../')
+    return _page(cfg, 'Events | ' + cfg['name'], body, 'Events', preview, '../', audience)
 
 
-def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None):
+def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None,
+                audience='public'):
     name = event.get('name', event_id) if event else event_id
     details = []
     if event:
@@ -423,10 +440,12 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
         parts.append('<p>No published records from this event yet. Records appear here '
                      'after review.</p>')
     body = ''.join(parts)
-    return _page(cfg, f'{name} | {cfg["name"]}', body, 'Events', preview, '../')
+    return _page(cfg, f'{name} | {cfg["name"]}', body, 'Events', preview, '../', audience)
 
 
-def build(root=ROOT, preview=False):
+def build(root=ROOT, preview=False, audience='public', out=None):
+    if audience not in AUDIENCE_RANK:
+        raise ValueError(f'audience must be one of {", ".join(AUDIENCE_RANK)}')
     root = Path(root)
     cfg = load(root / 'config/node.json')
     from .validate import validate_node_config
@@ -439,8 +458,15 @@ def build(root=ROOT, preview=False):
     if blocking:
         raise ValueError('Refusing to publish invalid records: ' + '; '.join(blocking))
 
-    rows = records(root, preview)
-    out = root / ('preview' if preview else 'site')
+    rows = records(root, preview, audience)
+    if out is not None:
+        out = Path(out)
+    elif audience == 'public':
+        out = root / ('preview' if preview else 'site')
+    else:
+        out = root / 'local' / 'build' / audience
+    if audience != 'public' and out.resolve() == (root / 'site').resolve():
+        raise ValueError('refusing to write a non-public build into site/')
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -459,24 +485,25 @@ def build(root=ROOT, preview=False):
             'licence': cfg.get('licence', 'unknown'),
             'sharing': {'public_only': True, 'pending_excluded': True},
         }
-        (out / 'federation.json').write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        if audience == 'public':
+            (out / 'federation.json').write_text(
+                json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     registry = load_registry(root)
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
     (out / 'index.html').write_text(
-        _index(cfg, rows, preview, registry, '', events, titles), encoding='utf-8')
-    (out / 'contribute.html').write_text(_contribute(cfg, preview), encoding='utf-8')
+        _index(cfg, rows, preview, registry, '', events, titles, audience), encoding='utf-8')
+    (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
 
     buckets = _topic_buckets(rows, registry)
     topics_dir = out / 'topics'
     topics_dir.mkdir()
     (topics_dir / 'index.html').write_text(
-        _topics_index(cfg, buckets, registry, preview), encoding='utf-8')
+        _topics_index(cfg, buckets, registry, preview, audience), encoding='utf-8')
     for topic_id, bucket in buckets.items():
         (topics_dir / f'{topic_id}.html').write_text(
-            _topic_page(cfg, topic_id, bucket, registry, preview, events, titles),
+            _topic_page(cfg, topic_id, bucket, registry, preview, events, titles, audience),
             encoding='utf-8')
 
     by_event = {}
@@ -486,11 +513,11 @@ def build(root=ROOT, preview=False):
     events_dir = out / 'events'
     events_dir.mkdir()
     (events_dir / 'index.html').write_text(
-        _events_index(cfg, rows, events, preview), encoding='utf-8')
+        _events_index(cfg, rows, events, preview, audience), encoding='utf-8')
     for event_id in set(by_event) | set(events):
         (events_dir / f'{event_id}.html').write_text(
             _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
-                        registry, events, preview, titles), encoding='utf-8')
+                        registry, events, preview, titles, audience), encoding='utf-8')
 
     media = Path(root) / 'media'
     if media.is_dir():

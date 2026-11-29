@@ -83,13 +83,10 @@
       "type": "string",
       "enum": [
         "public",
-        "project",
         "team",
-        "organization",
-        "partners",
         "private"
       ],
-      "description": "Only public records may be exported. Everything else stays out of site/."
+      "description": "Audience scope. public is exported to site/; team and private are only included in a build for that audience, which must live outside site/."
     },
     "review_status": {
       "type": "string",
