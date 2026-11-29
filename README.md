@@ -159,9 +159,13 @@ treats every bot filter as link rot gets ignored within a week. Nothing is edite
 automatically: a person decides whether to replace a link, drop the claim, or accept that
 the page is gone.
 
-`.github/workflows/link-check.yml` runs the same check weekly and opens one issue, updating
-it on later runs, when a source stops resolving. It does not fail the build for blocked
-responses.
+`.github/workflows/link-check.yml` runs the same check weekly. It opens one issue when a
+source stops resolving, updates that issue while it stays broken, and closes it when
+everything resolves again. It does not fail the build for blocked responses.
+
+A URL that cannot be reached from any check environment is recorded in
+`config/link-check-exceptions.json` with a reason, so an environment-specific block does not
+produce a weekly false alarm. The entry names when it was added and what to recheck.
 
 ## Evidence and disagreement
 

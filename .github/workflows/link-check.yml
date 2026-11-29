@@ -57,6 +57,19 @@ jobs:
             gh issue create --title "Link check: recorded sources need attention" --body-file body.md
           fi
 
+      - name: Close the issue when everything resolves
+        if: steps.check.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open \
+            --search 'in:title "Link check: recorded sources"' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" \
+              --comment "Weekly link check: all recorded sources resolve again."
+          fi
+
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@v4

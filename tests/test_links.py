@@ -38,6 +38,7 @@ class TestClassification(unittest.TestCase):
     def test_classes(self):
         self.assertEqual(classify(200), 'ok')
         self.assertEqual(classify(204), 'ok')
+        self.assertEqual(classify(402), 'blocked')
         self.assertEqual(classify(403), 'blocked')
         self.assertEqual(classify(429), 'blocked')
         self.assertEqual(classify(404), 'broken')
@@ -94,6 +95,21 @@ class TestCheck(unittest.TestCase):
                              ['one', 'two'])
             self.assertIn('https://example.org/gone', failures(result))
             self.assertNotIn('https://example.org/blocked', failures(result))
+
+    def test_exceptions_are_skipped_and_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', sources=[{'url': 'https://example.org/blocked'}]),
+                            record(id='two', sources=[{'url': 'https://example.org/ok'}])])
+            (root / 'config/link-check-exceptions.json').write_text(json.dumps({
+                'exceptions': [{'url': 'https://example.org/blocked',
+                                'reason': 'network block', 'added': '2026-11-29'}]}))
+            result = check(root, fetcher=fake_fetcher(
+                {'https://example.org/ok': (200, 'https://example.org/ok', None)}))
+            self.assertEqual(result['checked'], 1)
+            self.assertIn('https://example.org/blocked', result['excepted'])
+            self.assertEqual(result['excepted']['https://example.org/blocked']['reason'],
+                             'network block')
+            self.assertEqual(failures(result), {})
 
     def test_unreachable_is_classified(self):
         with tempfile.TemporaryDirectory() as d:

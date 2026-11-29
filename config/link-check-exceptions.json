@@ -1,0 +1,24 @@
+{
+  "exceptions": [
+    {
+      "url": "https://www.health.gov.au/resources/publications/sparked-program-review-evaluation-report-2023-2025?language=en",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network or WAF block. Recheck in a browser from Australia.",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.digitalhealth.gov.au/sites/default/files/documents/national-framework-for-digital-health-standards.pdf",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network or WAF block. Recheck in a browser from Australia.",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.ihs.gov/hit/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.ihs.gov/hit/path-ehr/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-29"
+    }
+  ]
+}

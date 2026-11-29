@@ -15,7 +15,7 @@ Classification is deliberately conservative:
 Only ``broken``, ``error`` and ``unreachable`` are failures. ``blocked`` is advisory,
 because a check that treats every Cloudflare 403 as rot would be ignored within a week.
 """
-import json, shutil, socket, subprocess, urllib.error, urllib.request
+import json, shutil, socket, subprocess, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -31,7 +31,7 @@ def classify(status):
         return 'unreachable'
     if 200 <= status < 300:
         return 'ok'
-    if status in (401, 403, 429):
+    if status in (401, 402, 403, 429):
         return 'blocked'
     if 300 <= status < 400:
         return 'blocked'
@@ -42,7 +42,19 @@ def classify(status):
     return 'error'
 
 
+TRANSIENT = (None, 429, 500, 502, 503, 504)
+EXCEPTIONS_PATH = 'config/link-check-exceptions.json'
+
+
 def fetch_status(url, timeout=15):
+    status, final, error = _fetch_once(url, timeout)
+    if status in TRANSIENT:
+        time.sleep(2)
+        status, final, error = _fetch_once(url, timeout)
+    return status, final, error
+
+
+def _fetch_once(url, timeout=15):
     """Return (status or None, final_url, error_message or None).
 
     Prefers curl, because it enforces a hard deadline (urllib can block on DNS for longer
@@ -54,7 +66,7 @@ def fetch_status(url, timeout=15):
             completed = subprocess.run(
                 [curl, '-s', '-o', '/dev/null', '-w', '%{http_code}\t%{url_effective}',
                  '-L', '--max-redirs', '5', '--max-time', str(timeout),
-                 '-A', USER_AGENT, url],
+                 '--http1.1', '-A', USER_AGENT, url],
                 capture_output=True, text=True, timeout=timeout + 10)
             code, _sep, final = completed.stdout.partition('\t')
             code = code.strip()
@@ -85,6 +97,14 @@ def _fetch_urllib(url, timeout=15):
         return None, url, str(exc)
 
 
+def load_exceptions(root):
+    path = Path(root) / EXCEPTIONS_PATH
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return {entry['url']: entry for entry in data.get('exceptions', [])}
+
+
 def collect(root, record_id=None):
     """[(record_id, url)] for every source and evidence URL in the node."""
     targets = []
@@ -109,8 +129,9 @@ def collect(root, record_id=None):
 def check(root, record_id=None, timeout=15, workers=8, fetcher=None):
     """Check every recorded URL once. Returns a result dict."""
     fetcher = fetcher or fetch_status
+    exceptions = load_exceptions(root)
     targets = [(record, url) for record, url in collect(root, record_id)
-               if not banned_host(url)]
+               if not banned_host(url) and url not in exceptions]
     unique = []
     for _record_id, url in targets:
         if url not in unique:
@@ -144,6 +165,8 @@ def check(root, record_id=None, timeout=15, workers=8, fetcher=None):
         'records': len({record for record, _url in targets}),
         'timeout': timeout,
         'counts': counts,
+        'excepted': {url: entry for url, entry in exceptions.items()
+                     if any(url == target for _record, target in collect(root, record_id))},
         'urls': {url: dict(info, records=owners.get(url, []))
                  for url, info in results.items()},
     }
@@ -165,6 +188,10 @@ def report(result, include_blocked=False):
              f"(timeout {result['timeout']}s).",
              ', '.join(f'{name}: {counts.get(name, 0)}'
                        for name in ('ok', 'blocked', 'broken', 'error', 'unreachable'))]
+    if result.get('excepted'):
+        lines.append(f"Excepted by config/link-check-exceptions.json: {len(result['excepted'])}")
+        for url, entry in sorted(result['excepted'].items()):
+            lines.append(f"  ~ {url} ({entry.get('reason', '')})")
     broken = failures(result)
     if broken:
         lines.append('')
