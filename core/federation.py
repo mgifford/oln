@@ -44,7 +44,9 @@ def export_bundle(root, out_dir):
     from .model import load
     root, out_dir = Path(root), Path(out_dir)
     cfg = load(root / 'config/node.json')
-    rows = bundle_records(root)
+    # One hop only: this node's own annotations travel, other nodes' readings do not.
+    rows = [{key: value for key, value in row.items() if key != 'readings'}
+            for row in bundle_records(root)]
     payload = json.dumps(rows, indent=2, ensure_ascii=False, sort_keys=True).encode('utf-8')
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / RESOURCES_NAME).write_bytes(payload + b'\n')
@@ -56,7 +58,9 @@ def export_bundle(root, out_dir):
         'url': cfg.get('base_url', ''),
         'repository': cfg.get('repository', ''),
         'exported_at': today(),
-        'licence': cfg.get('licence', 'unknown'),
+        'licence': cfg.get('software_licence', cfg.get('licence', 'unknown')),
+        'software_licence': cfg.get('software_licence', 'unknown'),
+        'content_licence': cfg.get('content_licence', 'unknown'),
         'sharing': {'scopes': ['public'], 'annotations': 'local', 'redistribution': 'links'},
         'resources': RESOURCES_NAME,
         'resources_sha256': _sha256(payload),
@@ -122,6 +126,18 @@ def _peer_record(record, manifest, local_node):
                          and item.get('review_status') == 'approved']
     local['sources'] = [source for source in record.get('sources', [])
                         if isinstance(source, dict) and safe_url(source.get('url'))]
+    peer_annotations = [item for item in (record.get('annotations') or [])
+                        if isinstance(item, dict) and isinstance(item.get('body'), str)
+                        and item['body'].strip()]
+    local['readings'] = [{
+        'id': item.get('id') or f"{manifest.get('id', 'peer')}-{index}",
+        'node': manifest.get('id', 'unknown'),
+        'body': item['body'],
+        'by': item.get('by', ''),
+        'at': item.get('at') or today(),
+        'on_revision': item.get('on_revision', ''),
+        'imported_at': today(),
+    } for index, item in enumerate(peer_annotations, 1)]
     local['annotations'] = []
     local['visibility'] = 'public'
     local['review_status'] = 'pending'

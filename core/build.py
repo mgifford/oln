@@ -187,6 +187,22 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             for item in r['annotations'])
         annotations = f'<{sub}>Local annotations</{sub}><ul>{items}</ul>'
 
+    readings = ''
+    if r.get('readings'):
+        items = ''.join(
+            '<li><strong>{node}</strong>: {body} <span class="meta">imported {when}</span></li>'
+            .format(node=esc(item.get('node', '')), body=esc(item.get('body', '')),
+                    when=esc(item.get('imported_at', '')))
+            for item in r['readings'])
+        readings = f'<{sub}>Readings from other nodes</{sub}><ul>{items}</ul>'
+
+    reconciliation_html = ''
+    if r.get('reconciliation'):
+        state = r['reconciliation']
+        note = f' — {esc(state["note"])}' if state.get('note') else ''
+        reconciliation_html = (f'<{sub}>Reconciliation</{sub}>'
+                               f'<p>Status: {esc(state.get("status", ""))}{note}</p>')
+
     experiment_html = ''
     if r.get('type') == 'experiment':
         rows = []
@@ -220,7 +236,8 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             f'<p class="meta">{". ".join(meta)}.</p>'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
-            f'{annotations}{experiment_html}<{sub}>What supports this</{sub}>'
+            f'{annotations}{readings}{reconciliation_html}{experiment_html}'
+            f'<{sub}>What supports this</{sub}>'
             f'{evidence_html}{steps}</article>')
 
 
@@ -504,7 +521,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             'resources': 'resources.json',
             'resources_sha256': hashlib.sha256(resources_text.encode('utf-8')).hexdigest(),
             'record_count': len(rows),
-            'licence': cfg.get('licence', 'unknown'),
+            'licence': cfg.get('software_licence', cfg.get('licence', 'unknown')),
+            'software_licence': cfg.get('software_licence', 'unknown'),
+            'content_licence': cfg.get('content_licence', 'unknown'),
             'sharing': {'public_only': True, 'pending_excluded': True, 'scopes': ['public']},
         }
         if audience == 'public':

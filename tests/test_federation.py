@@ -164,6 +164,77 @@ class TestUnsubscribe(unittest.TestCase):
             self.assertEqual([p.stem for p in (b / 'knowledge').glob('*.json')], ['local'])
 
 
+class TestReadingsAndReconciliation(unittest.TestCase):
+    def test_peer_annotations_arrive_as_readings_not_local_annotations(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            main(['--root', str(a), 'annotate', 'alpha', '--body', 'Node A reading',
+                  '--by', 'A maintainer'])
+            main(['--root', str(a), 'approve', 'alpha', '--update', '--yes',
+                  '--note', 'Apply the annotation'])
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            imported = json.loads((b / 'knowledge/alpha.json').read_text())
+            self.assertEqual(imported['annotations'], [])
+            self.assertEqual(len(imported['readings']), 1)
+            self.assertEqual(imported['readings'][0]['node'], 'node-a')
+            self.assertEqual(imported['readings'][0]['body'], 'Node A reading')
+
+    def test_export_carries_local_annotations_but_not_readings(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            import_bundle(b, bundle)
+            main(['--root', str(b), 'approve', 'alpha', '--yes'])
+            main(['--root', str(b), 'annotate', 'alpha', '--body', 'Node B reading'])
+            main(['--root', str(b), 'approve', 'alpha', '--update', '--yes'])
+            from_b = pathlib.Path(d) / 'bundle-b'
+            export_bundle(b, from_b)
+            rows = json.loads((from_b / 'resources.json').read_text())
+            alpha = next(row for row in rows if row['id'] == 'alpha')
+            self.assertEqual([item['body'] for item in alpha['annotations']],
+                             ['Node B reading'])
+            self.assertNotIn('readings', alpha)
+
+    def test_reconcile_on_a_pending_record_is_direct(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_node(pathlib.Path(d) / 'a', 'node-a',
+                             [record(id='alpha', title='Alpha')])
+            self.assertEqual(main(['--root', str(root), 'reconcile', 'alpha', 'open',
+                                   '--note', 'Readings differ on emphasis']), 0)
+            saved = json.loads((root / 'knowledge/alpha.json').read_text())
+            self.assertEqual(saved['reconciliation']['status'], 'open')
+
+    def test_reconcile_on_an_approved_record_is_staged(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_node(pathlib.Path(d) / 'a', 'node-a',
+                             [record(id='alpha', title='Alpha', review_status='approved')])
+            self.assertEqual(main(['--root', str(root), 'reconcile', 'alpha', 'converged',
+                                   '--note', 'Agreed on the same reading']), 0)
+            self.assertNotIn('reconciliation',
+                             json.loads((root / 'knowledge/alpha.json').read_text()))
+            update = json.loads((root / 'knowledge/updates/alpha.json').read_text())
+            self.assertEqual(update['set_fields']['reconciliation']['status'], 'converged')
+
+    def test_readings_and_reconciliation_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            rich = record(id='alpha', title='Alpha', review_status='approved')
+            rich['readings'] = [{'id': 'a1', 'node': 'node-a', 'body': 'A different reading',
+                                 'at': '2026-11-30', 'imported_at': '2026-11-30'}]
+            rich['reconciliation'] = {'status': 'open', 'note': 'Comparing the two'}
+            root = make_node(pathlib.Path(d) / 'b', 'node-b', [rich])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('Readings from other nodes', html)
+            self.assertIn('A different reading', html)
+            self.assertIn('Reconciliation', html)
+            self.assertIn('Status: open', html)
+
+
 class TestAnnotations(unittest.TestCase):
     def test_annotation_on_imported_record_is_local_and_rendered(self):
         with tempfile.TemporaryDirectory() as d:

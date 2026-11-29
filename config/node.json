@@ -21,5 +21,7 @@
     "provider": "none"
   },
   "repository": "https://github.com/mgifford/oln",
-  "licence_note": "Software and content licensing are not yet decided. See README."
+  "licence_note": "Software is AGPL-3.0-only. Knowledge content licensing is not yet decided; see README.",
+  "software_licence": "AGPL-3.0-only",
+  "content_licence": "unknown"
 }

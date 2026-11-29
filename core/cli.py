@@ -776,6 +776,57 @@ def cmd_question_status(root, args):
 
 
 
+def cmd_reconcile(root, args):
+    from .updates import stage
+    if args.status not in ('open', 'converged', 'accepted-divergence'):
+        print('error: status must be open, converged or accepted-divergence', file=sys.stderr)
+        return 2
+    matches = find_record(root, args.id)
+    if len(matches) != 1:
+        print(f'error: no single record {args.id!r}', file=sys.stderr)
+        return 1
+    path, record = matches[0]
+    reconciliation = {'status': args.status, 'at': today(),
+                      'by': args.by or os.environ.get('OLN_REVIEWER', 'unknown')}
+    if args.note:
+        reconciliation['note'] = args.note
+    if record.get('review_status') == 'approved':
+        stage(root, args.id, set_fields={'reconciliation': reconciliation},
+              origin='editorial: reconciliation')
+        print(f'Staged reconciliation status={args.status} for {args.id}.')
+        print(f'Apply it with: python3 scripts/oln.py approve {args.id} --update')
+        return 0
+    record['reconciliation'] = reconciliation
+    write_record(path, record)
+    print(f'Set reconciliation status={args.status} on {args.id}.')
+    return 0
+
+
+def cmd_annotations(root, args):
+    records = [r for _p, r, _e in iter_records(root) if isinstance(r, dict)]
+    if args.record:
+        records = [r for r in records if r.get('id') == args.record]
+    shown = 0
+    for record in records:
+        local = record.get('annotations') or []
+        received = record.get('readings') or []
+        reconciliation = record.get('reconciliation') or {}
+        if not (local or received or reconciliation):
+            continue
+        shown += 1
+        print(f"{record['id']}: {record.get('title', '')}")
+        for item in local:
+            print(f"  local [{item.get('id')}] {item.get('body')[:90]}")
+        for item in received:
+            print(f"  from {item.get('node')}: {item.get('body')[:90]}")
+        if reconciliation:
+            print(f"  reconciliation: {reconciliation.get('status')} "
+                  f"{reconciliation.get('note') or ''}")
+    if not shown:
+        print('No annotations, readings or reconciliations.')
+    return 0
+
+
 def cmd_federate_export(root, args):
     from .federation import export_bundle
     manifest = export_bundle(root, args.out)
@@ -805,7 +856,7 @@ def cmd_federate_remove(root, args):
 
 
 def cmd_annotate(root, args):
-    from .updates import stage
+    from .updates import content_hash, stage
     if not args.body.strip():
         print('error: --body must not be empty', file=sys.stderr)
         return 2
@@ -814,19 +865,31 @@ def cmd_annotate(root, args):
         print(f'error: no single record {args.id!r}', file=sys.stderr)
         return 1
     path, record = matches[0]
+    node_id = load(root / 'config/node.json').get('id', 'unknown')
     annotations = list(record.get('annotations') or [])
-    annotations.append({'body': args.body.strip(),
-                        'by': args.by or os.environ.get('OLN_REVIEWER', 'unknown'),
-                        'at': today()})
+    base = slug(args.body)[:24] or 'annotation'
+    existing = {item.get('id') for item in annotations}
+    annotation_id, counter = base, 2
+    while annotation_id in existing:
+        annotation_id = f'{base}-{counter}'
+        counter += 1
+    annotations.append({
+        'id': annotation_id,
+        'node': node_id,
+        'body': args.body.strip(),
+        'by': args.by or os.environ.get('OLN_REVIEWER', 'unknown'),
+        'at': today(),
+        'on_revision': content_hash(record)[:16],
+    })
     if record.get('review_status') == 'approved':
         stage(root, args.id, set_fields={'annotations': annotations},
               origin='editorial: local annotation')
-        print(f'Staged a local annotation on {args.id}.')
+        print(f'Staged local annotation {annotation_id} on {args.id}.')
         print(f'Apply it with: python3 scripts/oln.py approve {args.id} --update')
         return 0
     record['annotations'] = annotations
     write_record(path, record)
-    print(f'Added a local annotation to {args.id}.')
+    print(f'Added local annotation {annotation_id} to {args.id}.')
     return 0
 
 
@@ -881,6 +944,16 @@ def build_parser():
     fed_remove = sub.add_parser('federate-remove', help='remove records imported from a peer')
     fed_remove.add_argument('peer')
     fed_remove.add_argument('--dry-run', action='store_true')
+
+    reconcile = sub.add_parser('reconcile', help='record how two readings were reconciled')
+    reconcile.add_argument('id')
+    reconcile.add_argument('status')
+    reconcile.add_argument('--note', default='')
+    reconcile.add_argument('--by', default='')
+
+    annotations = sub.add_parser('annotations',
+                                 help='list annotations, readings and reconciliations')
+    annotations.add_argument('--record', default='')
 
     annotate = sub.add_parser('annotate', help='add this node\'s own annotation to a record')
     annotate.add_argument('id')
@@ -1045,6 +1118,7 @@ def main(argv=None):
         'reject': cmd_reject, 'updates': cmd_updates,
         'federate-export': cmd_federate_export, 'federate-import': cmd_federate_import,
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
+        'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,

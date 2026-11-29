@@ -33,6 +33,10 @@ EVIDENCE_STANCES = ('supports', 'challenges', 'informs')
 QUESTION_STATUSES = ('open', 'testing', 'answered', 'abandoned')
 EXPERIMENT_RESULTS = ('supported', 'refuted', 'inconclusive', 'incomplete')
 EXPERIMENT_FIELDS = ('hypothesis', 'method', 'expected', 'observed', 'limitations', 'result')
+
+# Two nodes may read the same record differently. Differences are allowed, tracked, and
+# expected to converge; accepted divergence is a deliberate end state, not a default.
+RECONCILIATION_STATUSES = ('open', 'converged', 'accepted-divergence')
 PERMISSIONS = ('allow', 'deny', 'unknown')
 
 # Fields copied into public exports. Deliberately an allowlist: anything not
@@ -41,6 +45,7 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'relationship', 'next_steps', 'review_status', 'language',
                  'licence', 'captured_at', 'updated_at', 'related', 'event',
                  'verification', 'verification_note', 'origin', 'annotations',
+                 'readings', 'reconciliation',
                  'question_status',
                  'hypothesis', 'method', 'expected', 'observed', 'limitations',
                  'result', 'question')

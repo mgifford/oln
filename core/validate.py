@@ -10,6 +10,7 @@ from pathlib import Path
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     VERIFICATIONS, EVIDENCE_TYPES, EVIDENCE_STANCES,
                     QUESTION_STATUSES, EXPERIMENT_RESULTS, EXPERIMENT_FIELDS,
+                    RECONCILIATION_STATUSES,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
                     contact_hits, banned_host)
 
@@ -94,17 +95,38 @@ def validate_record(record, topic_ids=None):
                 if not _is_text(origin.get(key)):
                     errors.append(f'origin.{key} must be a non-empty string')
 
-    annotations = record.get('annotations')
-    if annotations is not None:
-        if not isinstance(annotations, list):
-            errors.append('annotations must be a list')
+    for field in ('annotations', 'readings'):
+        items = record.get(field)
+        if items is None:
+            continue
+        if not isinstance(items, list):
+            errors.append(f'{field} must be a list')
+            continue
+        for index, item in enumerate(items, 1):
+            if not isinstance(item, dict):
+                errors.append(f'{field}[{index}] must be an object')
+                continue
+            for key in ('id', 'node', 'body', 'at'):
+                if not _is_text(item.get(key)):
+                    errors.append(f'{field}[{index}].{key} is required')
+            for key in sorted(set(item) - {'id', 'node', 'body', 'by', 'at',
+                                           'on_revision', 'imported_at'}):
+                warnings.append(f'{field}[{index}] has unknown field {key!r}')
+
+    reconciliation = record.get('reconciliation')
+    if reconciliation is not None:
+        if not isinstance(reconciliation, dict):
+            errors.append('reconciliation must be an object')
         else:
-            for index, item in enumerate(annotations, 1):
-                if not isinstance(item, dict) or not _is_text(item.get('body')):
-                    errors.append(f'annotations[{index}] needs a non-empty body')
-                    continue
-                for key in sorted(set(item) - {'body', 'by', 'at'}):
-                    warnings.append(f'annotations[{index}] has unknown field {key!r}')
+            if reconciliation.get('status') not in RECONCILIATION_STATUSES:
+                errors.append('reconciliation.status must be one of '
+                              f'{", ".join(RECONCILIATION_STATUSES)}')
+            if reconciliation.get('status') != 'open' \
+                    and not _is_text(reconciliation.get('note')):
+                errors.append('a reconciled or accepted difference needs a note saying why')
+            if 'at' in reconciliation and not (isinstance(reconciliation['at'], str)
+                                               and DATE_RE.fullmatch(reconciliation['at'])):
+                errors.append('reconciliation.at must be an ISO date')
 
     if 'event' in record and not isinstance(record['event'], str):
         errors.append('event must be an event id from config/events.json')

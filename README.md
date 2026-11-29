@@ -362,6 +362,20 @@ and contact rules, and lands each record as a **pending** proposal with an `orig
 Import cannot publish anything. Local ids are never overwritten, and annotations are local:
 this node's reading is added with `annotate`, never merged into the peer's text.
 
+A peer's annotations arrive as **readings**, never merged into this node's own annotations:
+
+```sh
+python3 scripts/oln.py annotate <record-id> --body "Our reading" --by "Maintainer"
+python3 scripts/oln.py reconcile <record-id> open --note "A reads this as X; we read it as Y"
+python3 scripts/oln.py reconcile <record-id> converged --note "Agreed on one reading"
+python3 scripts/oln.py annotations
+```
+
+`reconciliation` is `open`, `converged` or `accepted-divergence`; anything but `open` needs a
+note. Differences are allowed to exist, are visible on the page, and are expected to converge —
+`accepted-divergence` is a deliberate end state with a reason, not a silent one. Annotating or
+reconciling a published record stages a reviewable update.
+
 See `docs/FEDERATION.md` for the guarantees and the limits.
 
 ## Verification
@@ -411,6 +425,19 @@ is for, and `docs/STATUS.md` for what is actually implemented.
 Push `main` to `mgifford/oln`. Pages deploys from GitHub Actions (Settings > Pages,
 Source: GitHub Actions). Adjust `config/node.json` when using another name or repository.
 Do not publish `preview/`.
+
+## Licensing
+
+Software in this repository is licensed under the **GNU Affero General Public License,
+version 3 only** (`AGPL-3.0-only`). See `LICENSE`.
+
+Knowledge content — the records in `knowledge/`, their annotations, and the compiled
+descriptions — is **not yet licensed**. Do not assume it may be redistributed. This is a
+separate decision from the software licence, because the content includes material derived
+from other people's work.
+
+Sources linked from records keep their own licences; a record's `licence` field describes the
+described content, not this repository.
 
 ## Limitations
 

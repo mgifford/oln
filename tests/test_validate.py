@@ -83,6 +83,17 @@ class TestValidateRecord(unittest.TestCase):
                                            summary='x.com is mentioned in text only'))
         self.assertFalse(any('does not link to' in e for e in errors))
 
+    def test_reconciliation_needs_a_note_once_it_is_settled(self):
+        errors, _ = validate_record(record(reconciliation={'status': 'converged'}))
+        self.assertTrue(any('needs a note' in e for e in errors))
+        errors, _ = validate_record(record(reconciliation={'status': 'nearly'}))
+        self.assertTrue(any('reconciliation.status must be one of' in e for e in errors))
+
+    def test_annotations_need_identity_and_a_node(self):
+        errors, _ = validate_record(record(annotations=[{'body': 'A reading'}]))
+        self.assertTrue(any('annotations[1].id is required' in e for e in errors))
+        self.assertTrue(any('annotations[1].node is required' in e for e in errors))
+
     def test_bad_date(self):
         errors, _ = validate_record(record(captured_at='yesterday'))
         self.assertTrue(any('ISO date' in e for e in errors))

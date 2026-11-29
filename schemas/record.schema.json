@@ -400,13 +400,22 @@
     },
     "annotations": {
       "type": "array",
-      "description": "This node's own readings of a record received from elsewhere. Independent of the originating node's text.",
+      "description": "This node's own readings of the record, each identified and pinned to the revision it responded to.",
       "items": {
         "type": "object",
         "required": [
-          "body"
+          "id",
+          "node",
+          "body",
+          "at"
         ],
         "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
           "body": {
             "type": "string",
             "minLength": 1
@@ -416,7 +425,73 @@
           },
           "at": {
             "type": "string"
+          },
+          "on_revision": {
+            "type": "string"
           }
+        }
+      }
+    },
+    "readings": {
+      "type": "array",
+      "description": "Readings received from other nodes. Never merged into local annotations.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "node",
+          "body",
+          "at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "by": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "on_revision": {
+            "type": "string"
+          },
+          "imported_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "description": "State of the difference between local and received readings.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "converged",
+            "accepted-divergence"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "by": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
         }
       }
     }

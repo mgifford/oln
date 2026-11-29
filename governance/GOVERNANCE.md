@@ -146,7 +146,11 @@ automatically, and a source's licence is recorded at review time rather than ass
   peer's approval does not transfer.
 - Provenance is recorded and never overwritten: peer, record id, revision and import date.
 - Annotations are local. Do not edit the originating node's text, and do not import its
-  annotations as if they were ours.
+  annotations as if they were ours; they arrive as readings attributed to that node.
+- A difference between readings is tracked with `reconciliation`: `open` while it is being
+  worked through, then `converged` or `accepted-divergence` with a note. Do not leave a
+  difference open indefinitely merely because it is uncomfortable, and do not mark one
+  converged without saying what changed.
 - A bundle's hash detects corruption, not a malicious sender; review what you import.
 - Unsubscribing removes only that peer's records. It does not touch local knowledge.
 

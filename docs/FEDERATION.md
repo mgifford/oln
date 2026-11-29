@@ -40,15 +40,30 @@ python3 scripts/oln.py federate-import /tmp/oln-bundle
 
 ## Independent annotations
 
-The originating node's text is never edited here. This node's reading goes in `annotations`:
+The originating node's text is never edited here. This node's reading goes in `annotations`,
+each with an id, the node that made it, the date and the revision it responded to:
 
 ```sh
 python3 scripts/oln.py annotate <record-id> --body "Why this matters here" --by "Maintainer"
 ```
 
-Annotations on an approved record are staged for review like any other published change.
-Annotations received from a peer are deliberately **not** imported: they belong to that node,
-and merging them would blur whose reading is whose.
+A peer's annotations arrive as **readings**: same body, the peer's node id, and the import
+date. They are never merged into local annotations. Export carries this node's annotations and
+strips readings, so a bundle is one hop of interpretation, not a chain.
+
+## Differences and reconciliation
+
+Two nodes may read the same record differently. That is allowed, visible, and tracked:
+
+```sh
+python3 scripts/oln.py reconcile <record-id> open --note "A reads it as X; we read it as Y"
+python3 scripts/oln.py reconcile <record-id> converged --note "Agreed after checking the spec"
+python3 scripts/oln.py reconcile <record-id> accepted-divergence --note "Different scope, on purpose"
+```
+
+`open` differences are listed by `annotations`; anything else requires a note saying why. The
+reconciliation state travels in the bundle, so the peer sees how the difference was resolved.
+Reconciling a published record stages an update like any other change.
 
 ## Unsubscribing
 
