@@ -1,0 +1,21 @@
+{
+  "id": "drupal-accessibility",
+  "type": "practice",
+  "title": "Drupal accessibility",
+  "summary": "Drupal core targets WCAG 2.2 AA for public and administrative interfaces, and the community uses ATAG 2.0 for authoring. A finished site is not automatically accessible: configuration, content, contributed modules and themes still determine the result.",
+  "topics": [
+    "drupal",
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.drupal.org/about/features/accessibility",
+      "position": "States the WCAG 2.2 AA and ATAG 2.0 targets and the limits of what core provides."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Record which contributed modules and themes change the conformance position for a specific site."
+}

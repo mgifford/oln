@@ -7,7 +7,7 @@ config/node.json.
 import json, shutil
 from pathlib import Path
 from .model import safe_url
-from .model import ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS
+from .model import ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug
 from .validate import export_errors
 
 TYPE_LABELS = {
@@ -57,33 +57,35 @@ def _paragraphs(text):
     return ''.join(f'<p>{esc(block)}</p>' for block in str(text).split('\n\n') if block.strip())
 
 
-def _nav(cfg, current, preview):
+def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
-    items = [('index.html', 'Knowledge library'), ('contribute.html', 'Contribute')]
+    items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
+             ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
     links = ''.join(
         '<li><a href="{href}"{current}>{label}</a></li>'.format(
-            href=esc(href), label=esc(label),
+            href=esc(href if href.startswith(('http://', 'https://')) else prefix + href),
+            label=esc(label),
             current=' aria-current="page"' if label == current else '')
         for href, label in items)
     return f'<nav aria-label="Main"><ul>{links}</ul></nav>'
 
 
-def _page(cfg, title, body, current, preview):
+def _page(cfg, title, body, current, preview, prefix=''):
     repo = esc(cfg.get('repository', ''))
     note = esc(cfg.get('licence_note', ''))
     footer_bits = [f'<a href="{repo}/blob/main/governance/GOVERNANCE.md">Governance</a>'] if repo else []
-    footer_bits.append('<a href="resources.json">Knowledge JSON</a>')
     if not preview:
-        footer_bits.append('<a href="federation.json">Federation manifest</a>')
+        footer_bits.append(f'<a href="{prefix}resources.json">Knowledge JSON</a>')
+        footer_bits.append(f'<a href="{prefix}federation.json">Federation manifest</a>')
     footer = ' | '.join(footer_bits)
     licence = f'<p>{note}</p>' if note else ''
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending public candidates. Do not publish.' if preview else 'Reviewed public knowledge. Open questions are not established findings.'}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
-def _render_record(r):
+def _render_record(r, prefix='', registry=None):
     meta = [f'Type: {r["type"]}', f'Status: {r["review_status"]}']
     if r.get('relationship'):
         meta.append(f'Relationship: {r["relationship"]}')
@@ -92,11 +94,20 @@ def _render_record(r):
     if r.get('licence') and r['licence'] != 'unknown':
         meta.append(f'Licence: {r["licence"]}')
 
-    topics = f'<p>Topics: {esc(", ".join(r["topics"]))}</p>' if r.get('topics') else ''
+    registry = registry or {}
+    topics = ''
+    if r.get('topics'):
+        parts = []
+        for topic in r['topics']:
+            topic_id = slug(topic)
+            parts.append(f'<a href="{prefix}topics/{topic_id}.html">'
+                         f'{esc(registry.get(topic_id, topic))}</a>')
+        topics = '<p>Topics: ' + ', '.join(parts) + '</p>'
     notes = _paragraphs(r['notes']) if r.get('notes') else ''
     related = ''
     if r.get('related'):
-        links = ', '.join(f'<a href="#{esc(x)}">{esc(x)}</a>' for x in r['related'])
+        links = ', '.join(f'<a href="{prefix}index.html#{esc(x)}">{esc(x)}</a>'
+                          for x in r['related'])
         related = f'<p>Related: {links}</p>'
 
     links = ''.join(
@@ -122,7 +133,14 @@ def _render_record(r):
             f'<h4>Evidence</h4>{evidence_html}{steps}</article>')
 
 
-def _index(cfg, rows, preview):
+def _sorted_rows(rows):
+    """Newest capture first; ties alphabetical by title."""
+    ordered = sorted(rows, key=lambda r: r['title'].lower())
+    return sorted(ordered, key=lambda r: r.get('captured_at') or '', reverse=True)
+
+
+def _index(cfg, rows, preview, registry=None, prefix=''):
+    rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
         by_type.setdefault(r['type'], []).append(r)
@@ -133,15 +151,15 @@ def _index(cfg, rows, preview):
     for kind in order:
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
-        cards = ''.join(_render_record(r) for r in by_type[kind])
+        cards = ''.join(_render_record(r, prefix, registry) for r in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
 
     total = len(rows)
     count_text = f'{total} record' + ('' if total == 1 else 's')
     if not rows:
-        body_records = ('<p>No approved knowledge records yet. Contributions are proposed '
-                        'through the <a href="contribute.html">contribute page</a> and '
-                        'published only after review.</p>')
+        body_records = (f'<p>No approved knowledge records yet. Contributions are proposed '
+                        f'through the <a href="{prefix}contribute.html">contribute page</a> and '
+                        f'published only after review.</p>')
     else:
         body_records = (f'<div id="filters" hidden><label for="search">Search records</label> '
                         f'<input id="search" type="search"> '
@@ -160,7 +178,7 @@ def _index(cfg, rows, preview):
             f'document.querySelectorAll("section[data-type]").forEach(s=>{{s.hidden=!s.querySelector("article:not([hidden])")}});'
             f'document.querySelector("#count").textContent=n+(n===1?" matching record":" matching records")}}'
             f'if(q){{q.addEventListener("input",apply);k.addEventListener("change",apply)}}</script>')
-    return _page(cfg, cfg['name'], body, 'Knowledge library', preview)
+    return _page(cfg, cfg['name'], body, 'Knowledge library', preview, prefix)
 
 
 def _contribute(cfg, preview):
@@ -229,6 +247,52 @@ reviewed by a person, and lived experience is recorded as lived experience.</p>
     return _page(cfg, 'Contribute | ' + cfg['name'], body, 'Contribute', preview)
 
 
+
+def load_registry(root):
+    path = Path(root) / 'config/topics.json'
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return {t['id']: t.get('label', t['id'].replace('-', ' ').capitalize())
+            for t in data.get('topics', [])}
+
+
+def _topic_buckets(rows):
+    buckets = {}
+    for record in rows:
+        for topic in record.get('topics') or []:
+            topic_id = slug(topic)
+            bucket = buckets.setdefault(topic_id, {'label': topic, 'records': []})
+            bucket['records'].append(record)
+    return buckets
+
+
+def _plural(count, one, many):
+    return f'{count} {one if count == 1 else many}'
+
+
+def _topics_index(cfg, buckets, registry, preview):
+    items = ''.join(
+        f'<li><a href="{topic_id}.html">{esc(registry.get(topic_id, bucket["label"]))}</a>'
+        f' ({_plural(len(bucket["records"]), "record", "records")})</li>'
+        for topic_id, bucket in sorted(
+            buckets.items(), key=lambda item: registry.get(item[0], item[1]['label']).lower()))
+    body = ('<h2>Topics</h2><p>Browse the knowledge library by subject. '
+            'A record can belong to more than one topic.</p>'
+            + (f'<ul>{items}</ul>' if items else
+               '<p>No topics yet; records are added after review.</p>'))
+    return _page(cfg, 'Topics | ' + cfg['name'], body, 'Topics', preview, '../')
+
+
+def _topic_page(cfg, topic_id, bucket, registry, preview):
+    label = registry.get(topic_id, bucket['label'])
+    records = _sorted_rows(bucket['records'])
+    body = (f'<h2>{esc(label)}</h2>'
+            f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
+            + ''.join(_render_record(r, '../', registry) for r in records))
+    return _page(cfg, f'{label} | {cfg["name"]}', body, 'Topics', preview, '../')
+
+
 def build(root=ROOT, preview=False):
     root = Path(root)
     cfg = load(root / 'config/node.json')
@@ -265,8 +329,18 @@ def build(root=ROOT, preview=False):
         (out / 'federation.json').write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
-    (out / 'index.html').write_text(_index(cfg, rows, preview), encoding='utf-8')
+    registry = load_registry(root)
+    (out / 'index.html').write_text(_index(cfg, rows, preview, registry), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview), encoding='utf-8')
+
+    buckets = _topic_buckets(rows)
+    topics_dir = out / 'topics'
+    topics_dir.mkdir()
+    (topics_dir / 'index.html').write_text(
+        _topics_index(cfg, buckets, registry, preview), encoding='utf-8')
+    for topic_id, bucket in buckets.items():
+        (topics_dir / f'{topic_id}.html').write_text(
+            _topic_page(cfg, topic_id, bucket, registry, preview), encoding='utf-8')
     return out
 
 

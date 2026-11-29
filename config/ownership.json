@@ -9,6 +9,7 @@
     ".github/workflows"
   ],
   "node": [
+    "local",
     "config",
     "knowledge",
     "governance",

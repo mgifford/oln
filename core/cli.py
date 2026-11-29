@@ -2,23 +2,12 @@
 
 Kept import-safe (no work at import time) so tests can call main() directly.
 """
-import argparse, datetime, json, os, re, sys
+import argparse, os, re, sys
 from pathlib import Path
 
-from .model import (ROOT, ID_RE, TYPES, is_public, iter_records, normalise_url,
-                    safe_url, load)
+from .model import (ROOT, ID_RE, TYPES, iter_records, normalise_url,
+                    safe_url, load, slug, today, write_record)
 from .validate import validate_tree, validate_record
-
-
-def today():
-    return datetime.date.today().isoformat()
-
-
-def slug(text, limit=48):
-    value = re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
-    if len(value) > limit:
-        value = value[:limit].rsplit('-', 1)[0]
-    return value or 'record'
 
 
 def url_slug(url):
@@ -43,10 +32,6 @@ def find_record(root, record_id):
     matches = [(p, r) for p, r, _e in iter_records(root)
                if isinstance(r, dict) and r.get('id') == record_id]
     return matches
-
-
-def write_record(path, record):
-    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def _new_record(root, kind, title, summary='', topics=None, sources=None):
@@ -221,6 +206,58 @@ def cmd_reflect(root, args):
     return 0
 
 
+
+def cmd_draft(root, args):
+    from .notes import create_draft
+    cfg = load(root / 'config/node.json')
+    draft_id, path = create_draft(root, args.title, sources=args.source,
+                                  topics=args.topic, public_summary=args.summary,
+                                  kind=args.type, cfg=cfg)
+    print(f'Created local draft {path.relative_to(root)} (not public, not committed).')
+    print('Fill in the detail, then promote the parts that are safe to publish.')
+    return 0
+
+
+def cmd_drafts(root, args):
+    from .notes import list_drafts
+    cfg = load(root / 'config/node.json')
+    drafts = list_drafts(root, cfg)
+    if not drafts:
+        print('No local drafts. Create one with: python3 scripts/oln.py draft "Title"')
+        return 0
+    for draft in drafts:
+        state = draft['meta'].get('published_as')
+        state = f'published as {state}' if state else 'local only'
+        summary = 'has public summary' if draft['meta'].get('public_summary') else 'NO public summary'
+        print(f'- {draft["id"]}: {draft["title"]} [{state}, {summary}]')
+    return 0
+
+
+def cmd_promote(root, args):
+    from .notes import promote
+    cfg = load(root / 'config/node.json')
+    record_id, errors = promote(root, args.id, cfg)
+    for message in errors:
+        print(f'error: {message}', file=sys.stderr)
+    if errors:
+        return 1
+    print(f'Promoted {args.id} to public record {record_id!r} (pending review).')
+    print(f'Approve it with: python3 scripts/oln.py approve {record_id}')
+    return 0
+
+
+def cmd_drift(root, args):
+    from .notes import drift
+    cfg = load(root / 'config/node.json')
+    findings = drift(root, cfg)
+    if not findings:
+        print('No divergence between local drafts and their public records.')
+        return 0
+    for draft_id, reason in findings:
+        print(f'- {draft_id}: {reason}')
+    return 1 if args.strict else 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -252,6 +289,22 @@ def build_parser():
     capture.add_argument('--topic', action='append', default=[])
     capture.add_argument('--type', default='resource', choices=TYPES)
 
+
+    draft = sub.add_parser('draft', help='start a detailed local (private) note')
+    draft.add_argument('title')
+    draft.add_argument('--source', action='append', default=[])
+    draft.add_argument('--topic', action='append', default=[])
+    draft.add_argument('--type', default='lesson', choices=TYPES)
+    draft.add_argument('--summary', default='', help='draft public summary, if already clear')
+
+    sub.add_parser('drafts', help='list local drafts and their publication state')
+
+    promote_parser = sub.add_parser('promote', help='condense a local draft into a public record')
+    promote_parser.add_argument('id')
+
+    drift_parser = sub.add_parser('drift', help='check drafts against their public records')
+    drift_parser.add_argument('--strict', action='store_true')
+
     question = sub.add_parser('question', help='record an open research question')
     lesson = sub.add_parser('lesson', help='record an experiential lesson')
     experiment = sub.add_parser('experiment', help='record an experiment or its plan')
@@ -275,7 +328,8 @@ def main(argv=None):
     handlers = {
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
-        'capture': cmd_capture,
+        'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
+        'promote': cmd_promote, 'drift': cmd_drift,
     }
     if args.command in ('question', 'lesson', 'experiment'):
         return _cmd_reflective(root, args, args.command)

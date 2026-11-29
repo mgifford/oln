@@ -16,7 +16,9 @@ class TestBuild(unittest.TestCase):
             root = node(d, records)
             build(root)
             build(root, True)
-            for path in (root / 'site').iterdir():
+            for path in (root / 'site').rglob('*'):
+                if not path.is_file():
+                    continue
                 text = path.read_text(encoding='utf-8')
                 self.assertNotIn('private-sentinel', text)
                 self.assertNotIn('pending-sentinel', text)
@@ -96,6 +98,45 @@ class TestBuild(unittest.TestCase):
             ])
             build(root)
             self.assertTrue((root / 'site/index.html').exists())
+
+    def test_topic_pages(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='health-one', review_status='approved', topics=['health', 'accessibility'],
+                       title='Health record', captured_at='2026-11-29'),
+                record(id='drupal-one', review_status='approved', topics=['drupal'],
+                       title='Drupal record', captured_at='2026-11-20'),
+            ])
+            (root / 'config/topics.json').write_text(json.dumps({'topics': [
+                {'id': 'health', 'label': 'Health'},
+                {'id': 'accessibility', 'label': 'Accessibility'},
+                {'id': 'drupal', 'label': 'Drupal'}]}))
+
+            build(root)
+            index = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('href="topics/index.html"', index)
+            self.assertIn('href="topics/health.html"', index)
+            self.assertIn('href="topics/accessibility.html"', index)
+
+            topics_index = (root / 'site/topics/index.html').read_text(encoding='utf-8')
+            self.assertIn('Health</a> (1 record)', topics_index)
+            self.assertIn('../index.html', topics_index)
+
+            health = (root / 'site/topics/health.html').read_text(encoding='utf-8')
+            self.assertIn('<h2>Health</h2>', health)
+            self.assertIn('Health record', health)
+            self.assertNotIn('Drupal record', health)
+            self.assertIn('href="../index.html"', health)
+
+    def test_newest_first_within_type(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='older', review_status='approved', title='Older', captured_at='2026-01-01'),
+                record(id='newer', review_status='approved', title='Newer', captured_at='2026-11-29'),
+            ])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertLess(html.index('Newer'), html.index('Older'))
 
 
 if __name__ == '__main__':

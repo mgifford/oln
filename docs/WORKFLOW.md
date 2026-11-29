@@ -1,0 +1,115 @@
+# Capturing and sharing: the two-tier workflow
+
+You keep detailed notes. Strangers read a condensed claim. OLN supports that split without
+keeping the same content twice.
+
+```
+detailed local note  ──promote──▶  public record (pending)  ──approve──▶  published
+(local/drafts/, private)           (knowledge/, public)                 (site/)
+```
+
+The public record is a **reduction**, not a copy. `promote` refuses to run until you write
+`public_summary`, and it never copies the body of the note. That is the no-redundancy rule:
+one document holds the detail, one holds the claim, and the link runs only from private to
+public, so a published file never points at a private path.
+
+`local/` is gitignored. Nothing in it is committed or deployed, and the public build never
+reads it.
+
+## At a conference: the loop
+
+```sh
+# 1. Capture while it is fresh (offline, no network call)
+python3 scripts/oln.py draft "Session: accessible forms in health services" \
+  --source https://example.org/talk --topic health --topic accessibility
+
+# 2. Open the note and write the detail
+$EDITOR local/drafts/session-accessible-forms-in-health-services.md
+
+# 3. Condense the one thing worth sharing, then promote
+python3 scripts/oln.py promote session-accessible-forms-in-health-services
+
+# 4. Review and publish
+python3 scripts/oln.py review
+python3 scripts/oln.py approve <record-id> --reviewer "Mike Gifford" \
+  --note "Source checked at the session; licence is the event page."
+```
+
+Steps 1 and 3 are the only ones that touch data; step 4 is the same gate as everything else.
+
+## The draft format
+
+Plain text, no YAML parser, fast to type on a phone-sized editor:
+
+```
+# Session: accessible forms in health services
+
+id: session-accessible-forms-in-health-services
+type: lesson
+captured_at: 2026-11-29
+topics: health, accessibility
+source: https://example.org/talk
+public_summary: Form errors in clinical services need to name the field and keep entered data.
+
+## Context
+...
+
+## Learnings
+...
+
+## Evidence
+...
+
+## Open questions
+...
+```
+
+- `public_summary` is required for promotion. One or two sentences that stand alone.
+- `source:` may repeat; at least one absolute http(s) URL is required to promote.
+- `topics:` use ids from `config/topics.json`; links on the site point at
+  `topics/<id>.html`.
+- `type:` defaults to `lesson`. `resource`, `question`, `experiment` and `practice` work too.
+- `outcome:` accepts `worked`, `failed`, `mixed`, `unknown` for lessons.
+- `relationship:` accepts the vocabulary in `schemas/record.schema.json`.
+
+The section names match the handoff format you already use in `ai-home` (Context,
+Learnings, Evidence, Open questions), so condensing is a reduction rather than a rewrite.
+
+## Where the detail lives
+
+`local/drafts/` is the default. If you keep the fuller version in a private repository such
+as `ai-home`, put a pointer in the draft body (`Handoff: ai-home/handoffs/... 2026-11-27`)
+rather than copying it. The public record never carries that pointer.
+
+Do not put in a draft's `public_summary` anything that names a patient, a participant, a
+colleague or an unannounced partner. If the learning only exists because of a private
+conversation, publish the general principle and record the context privately.
+
+## Keeping the two tiers honest
+
+```sh
+python3 scripts/oln.py drafts   # what exists, and what has been promoted
+python3 scripts/oln.py drift    # where a draft and its public record disagree
+```
+
+`drift` reports two things:
+
+- the public record changed after promotion (someone edited it directly);
+- the draft's `public_summary` changed after promotion (re-promote to publish the change).
+
+Neither is fixed automatically. A public record is not regenerated from a draft: once
+published, the record is the canonical public text, and the draft is the note it came from.
+
+## Sharing as you go
+
+```sh
+python3 scripts/oln.py build
+python3 -m http.server 8000 --directory site
+```
+
+Each topic has a stable page: `topics/health.html`, `topics/accessibility.html`,
+`topics/drupal.html`, `topics/open-source.html`. Those URLs are the thing to send to someone
+who asks what you learned, without sending them your working notes.
+
+Published records only appear after approval. Until then they are visible in `preview/`
+locally, which is never deployed.

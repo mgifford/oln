@@ -40,6 +40,23 @@ a recorded source, and writes a pending, public record. Nothing is fetched from 
 `question`, `lesson` and `experiment` record investigative and experiential knowledge.
 `lesson` accepts `--outcome worked|failed|mixed|unknown`.
 
+## Detail in private, claim in public
+
+Detailed notes stay local (`local/drafts/`, gitignored) and are condensed into public
+records. Promotion never copies the note: it requires a `public_summary` you write, so the
+public record is a reduction rather than a duplicate.
+
+```sh
+python3 scripts/oln.py draft "Session: accessible forms in health services" \
+  --source https://example.org/talk --topic health --topic accessibility
+$EDITOR local/drafts/session-accessible-forms-in-health-services.md
+python3 scripts/oln.py promote session-accessible-forms-in-health-services
+python3 scripts/oln.py drift     # where a draft and its public record disagree
+```
+
+See `docs/WORKFLOW.md` for the draft format, the conference loop, and the rules for what
+must not appear in a public summary.
+
 ## Review and publish
 
 ```sh
@@ -64,6 +81,9 @@ public repository.
 |---|---|
 | `build` / `preview` | Generate `site/` (approved public) or `preview/` (adds pending) |
 | `capture` | Record a URL with minimal effort |
+| `draft` / `drafts` | Start and list detailed local notes (never published) |
+| `promote` | Condense a local draft into a pending public record |
+| `drift` | Report divergence between a draft and its public record |
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
@@ -82,9 +102,10 @@ scripts/    thin entry points and the build wrapper
 schemas/    the record contract
 tests/      software tests
 docs/       shared documentation and decision records
-config/     this node's identity, sources, network, ownership map
-knowledge/  this node's records
+config/     this node's identity, sources, topics, network, ownership map
+knowledge/  this node's published records
 governance/ this node's rules
+local/      detailed private notes and drafts (gitignored, never deployed)
 ```
 
 `config/ownership.json` records the shared/node split. `core/` contains no owner,
@@ -107,6 +128,7 @@ implemented versus proposed.
 
 ## Documentation
 
+- `docs/WORKFLOW.md` — capture a note privately, condense it into a public record
 - `docs/ASSESSMENT.md` — what works, what is partial, what is only proposed
 - `docs/PHASE-1.md` — Phase 1 deliverables, verification and deferred work
 - `docs/INTEROPERABILITY.md` — projects to reuse, reference or not duplicate
@@ -120,8 +142,9 @@ Do not publish `preview/`.
 
 ## Limitations
 
-No discovery, change detection, AI providers, MCP, feeds, Slack, Mastodon or GitLab
-adapters yet; `config/sources.json` and `config/network.json` are configuration without
+Local drafts are not synchronised with any other repository, including the private
+`ai-home`; move text deliberately. No discovery, change detection, AI providers, MCP, feeds,
+Slack, Mastodon or GitLab adapters yet; `config/sources.json` and `config/network.json` are configuration without
 consumers. No content fetcher, so no source revision or content fingerprint yet. No
 Markdown renderer: `notes` renders as escaped paragraphs. Software and content licensing
 remain undecided; the federation manifest reports `unknown` rather than inventing one.

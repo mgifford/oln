@@ -80,6 +80,23 @@ unused subscription placeholder.
 3. **`reviewer` defaults to `unknown`.** Set `OLN_REVIEWER` or pass `--reviewer` so the
    review history names a person.
 
+## Added after Phase 1: conference capture workflow
+
+| Deliverable | Where | Test |
+|---|---|---|
+| Local drafts (plain text, gitignored) and `draft`/`drafts` commands | `core/notes.py`, `core/cli.py` | `tests/test_notes.py` |
+| `promote` condenses a draft; never copies the body | `core/notes.py` | `tests/test_notes.py` |
+| `drift` reports draft/record divergence in both directions | `core/notes.py` | `tests/test_notes.py` |
+| Topic registry and `topics/` pages with stable URLs | `config/topics.json`, `core/build.py` | `tests/test_build.py` |
+| Newest-first ordering within each type | `core/build.py` | `tests/test_build.py` |
+| Two verified seed records (Drupal accessibility, Open Source Guides) | `knowledge/` | `python3 scripts/oln.py validate` |
+
+Total: 41 tests. The two new seeds are `pending`, like the rest.
+
+Still not implemented from the original Phase 1 list: nothing was removed, but the
+contribution page, topic pages and draft workflow are not covered by an automated
+accessibility test in CI; the axe results in this report were produced by hand.
+
 ## Next slice
 
 Source registry consumption with deterministic change detection: read

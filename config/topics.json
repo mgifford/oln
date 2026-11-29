@@ -1,0 +1,15 @@
+{
+  "topics": [
+    { "id": "accessibility", "label": "Accessibility" },
+    { "id": "assistive-technology", "label": "Assistive technology" },
+    { "id": "ai", "label": "AI" },
+    { "id": "drupal", "label": "Drupal" },
+    { "id": "government", "label": "Government" },
+    { "id": "health", "label": "Health" },
+    { "id": "html", "label": "HTML" },
+    { "id": "open-source", "label": "Open source" },
+    { "id": "procurement", "label": "Procurement" },
+    { "id": "sustainability", "label": "Sustainability" },
+    { "id": "testing", "label": "Testing" }
+  ]
+}

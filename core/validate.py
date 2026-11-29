@@ -6,14 +6,14 @@ warnings, not errors, so a node can extend its own records without forking share
 software.
 """
 from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
-                    PERMISSIONS, KNOWN_FIELDS, is_public, iter_records)
+                    PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug)
 
 
 def _is_text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def validate_record(record):
+def validate_record(record, topic_ids=None):
     """Return (errors, warnings) for one record."""
     errors, warnings = [], []
     if not isinstance(record, dict):
@@ -45,6 +45,10 @@ def validate_record(record):
             errors.append('topics must be a list of non-empty strings')
         elif len(set(t.lower() for t in topics)) != len(topics):
             warnings.append('topics contains duplicates')
+        if topic_ids is not None and isinstance(topics, list):
+            unknown = [t for t in topics if isinstance(t, str) and slug(t) not in topic_ids]
+            if unknown:
+                warnings.append('topics not in config/topics.json: ' + ', '.join(unknown))
 
     for key in ('language', 'licence', 'relationship', 'next_steps', 'notes',
                 'context', 'outcome', 'community', 'maintainer'):
@@ -142,12 +146,13 @@ def validate_tree(root):
     Also enforces unique record ids, the one rule that cannot be checked per file.
     """
     errors, warnings, seen = [], [], {}
+    topic_ids = _topic_ids(root)
     for path, record, parse_error in iter_records(root):
         rel = path.relative_to(root).as_posix()
         if parse_error:
             errors.append(f'{rel}: not valid JSON ({parse_error})')
             continue
-        record_errors, record_warnings = validate_record(record)
+        record_errors, record_warnings = validate_record(record, topic_ids)
         errors.extend(f'{rel}: {m}' for m in record_errors)
         warnings.extend(f'{rel}: {m}' for m in record_warnings)
         rid = record.get('id') if isinstance(record, dict) else None
@@ -157,6 +162,15 @@ def validate_tree(root):
         if len(paths) > 1:
             errors.append(f'duplicate id {rid!r} in {", ".join(paths)}')
     return errors, warnings
+
+
+def _topic_ids(root):
+    import json
+    path = root / 'config/topics.json'
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return {t['id'] for t in data.get('topics', [])}
 
 
 def validate_node_config(cfg):

@@ -1,0 +1,21 @@
+{
+  "id": "open-source-guides",
+  "type": "resource",
+  "title": "Open Source Guides",
+  "summary": "Community guides covering how to launch, grow and sustain an open source project, including maintainer health, governance and contribution workflows.",
+  "topics": [
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-11-29",
+  "licence": "CC-BY-4.0",
+  "sources": [
+    {
+      "url": "https://opensource.guide/",
+      "position": "Publishes the guide set; the repository states CC-BY-4.0."
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Review which guides are reusable under CC-BY-4.0 with attribution, and which are guidance rather than evidence."
+}

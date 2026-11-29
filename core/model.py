@@ -3,7 +3,7 @@
 Nothing here may assume a particular node: no owner, repository, product or
 domain names. Everything node-specific comes from config/node.json.
 """
-import json, re
+import datetime, json, re
 import pathlib as _pathlib
 from urllib.parse import urlsplit, urlunsplit
 
@@ -30,6 +30,22 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {
     'visibility', 'sources', 'evidence', 'review_history', 'outcome',
     'ai_processing', 'redistribution', 'context', 'community', 'maintainer'}
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+def slug(text, limit=48):
+    value = re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
+    if len(value) > limit:
+        value = value[:limit].rsplit('-', 1)[0]
+    return value or 'record'
+
+
+def write_record(path, record):
+    _pathlib.Path(path).write_text(
+        json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def load(path):
