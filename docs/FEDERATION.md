@@ -15,6 +15,7 @@ That writes two files:
 |---|---|
 | `federation.json` | Manifest: node id and name, repository, export date, licence, sharing policy, record count, `resources_sha256` |
 | `resources.json` | Approved public records in their exported shape, including `origin` where a record itself came from elsewhere, and `claims` with their evidence |
+| `sources.json` | The source catalogue: one entry per unique source with the records citing it |
 
 The manifest's hash covers `resources.json` exactly, so a bundle that has been edited in
 transit is refused rather than imported.
@@ -64,6 +65,19 @@ python3 scripts/oln.py reconcile <record-id> accepted-divergence --note "Differe
 `open` differences are listed by `annotations`; anything else requires a note saying why. The
 reconciliation state travels in the bundle, so the peer sees how the difference was resolved.
 Reconciling a published record stages an update like any other change.
+
+## Shared sources
+
+Source ids are derived from the normalised URL, so an import can tell you that a peer cites a
+document you already cite. The import report names the local record:
+
+```
+Sources already cited here: 1
+  ~ https://example.org/shared (also cited by local-record)
+```
+
+That is the smallest useful form of "we are talking about the same thing"; the readings can
+still differ, and that difference is what `reconciliation` records.
 
 ## Unsubscribing
 

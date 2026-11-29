@@ -145,6 +145,18 @@ def record_paths(root, pattern='*.json'):
             if updates not in path.resolve().parents]
 
 
+def source_id(url):
+    """Stable identity for a source URL, derived from its normalised form.
+
+    Two records citing the same document share this id without sharing a position or a title:
+    the source is the same object, the readings of it are not.
+    """
+    if not safe_url(url):
+        return None
+    import hashlib
+    return 'src-' + hashlib.sha256(normalise_url(url).encode('utf-8')).hexdigest()[:10]
+
+
 def record_file(root, record_id):
     """Path of the record with this id, or None.
 

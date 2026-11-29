@@ -379,6 +379,20 @@ reconciling a published record stages a reviewable update.
 
 See `docs/FEDERATION.md` for the guarantees and the limits.
 
+## Sources and their identity
+
+Every source gets a stable id derived from its normalised URL, so two records citing the same
+document share the id while keeping their own title and position:
+
+```sh
+python3 -c "from core.model import source_id; print(source_id('https://Example.org/a/#x'))"
+# src-b5b10dd042
+```
+
+`site/sources.json` is the catalogue of unique sources with the records that cite them, and
+`/sources.html` is the readable version. Peer bundles include the catalogue, and an import
+reports which of the peer's sources this node already cites.
+
 ## Verification
 
 Approval and verification are different questions. `review_status` records that a person

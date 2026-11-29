@@ -8,7 +8,7 @@ import hashlib, json, shutil
 from pathlib import Path
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
-                    AUDIENCE_RANK, visible_to)
+                    source_id, AUDIENCE_RANK, visible_to)
 from .events import load_events, describe
 from .federation import MANIFEST_VERSION
 from .validate import export_errors
@@ -46,7 +46,8 @@ def records(root, preview=False, audience='public'):
         ids.add(r['id'])
         item = {k: r[k] for k in PUBLIC_FIELDS if k in r}
         item['sources'] = [
-            {k: s[k] for k in ('url', 'title', 'position', 'revision') if k in s}
+            {'id': source_id(s['url']),
+             **{k: s[k] for k in ('url', 'title', 'position', 'revision') if k in s}}
             for s in r.get('sources', []) if safe_url(s.get('url'))
         ]
         item['media'] = [
@@ -74,8 +75,8 @@ def _paragraphs(text):
 def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
-             ('events/index.html', 'Events'), ('disagreements.html', 'Disagreements'),
-             ('contribute.html', 'Contribute')]
+             ('sources.html', 'Sources'), ('events/index.html', 'Events'),
+             ('disagreements.html', 'Disagreements'), ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
@@ -545,6 +546,42 @@ def _disagreements(cfg, rows, preview, prefix='', audience='public'):
                  preview, prefix, audience)
 
 
+
+def source_catalogue(rows):
+    """One entry per unique source, with the records that cite it."""
+    entries = {}
+    for record in rows:
+        for source in record['sources']:
+            entry = entries.setdefault(source['id'], {
+                'id': source['id'], 'url': source['url'], 'titles': [], 'cited_by': []})
+            if source.get('title') and source['title'] not in entry['titles']:
+                entry['titles'].append(source['title'])
+            if record['id'] not in entry['cited_by']:
+                entry['cited_by'].append(record['id'])
+    return sorted(entries.values(), key=lambda entry: entry['url'])
+
+
+def _sources_page(cfg, rows, preview, prefix='', audience='public'):
+    catalogue = source_catalogue(rows)
+    titles = {record['id']: record['title'] for record in rows}
+    items = []
+    for entry in catalogue:
+        label = entry['titles'][0] if entry['titles'] else entry['url']
+        citing = ', '.join(
+            f'<a href="{prefix}index.html#{esc(record_id)}">{esc(titles.get(record_id, record_id))}</a>'
+            for record_id in entry['cited_by'])
+        extra = (f' <span class="meta">also titled: {esc(", ".join(entry["titles"][1:]))}</span>'
+                 if len(entry['titles']) > 1 else '')
+        items.append(f'<li><a href="{esc(entry["url"])}">{esc(label)}</a>{extra}'
+                     f' — cited by {citing}</li>')
+    body = ('<h2>Sources</h2>'
+            f'<p>{len(catalogue)} unique source(s) across {len(rows)} record(s). '
+            'Each source has a stable id, so two records citing the same URL are visibly '
+            'citing the same thing while keeping their own readings.</p>'
+            + (f'<ul>{"".join(items)}</ul>' if items else '<p>No sources recorded yet.</p>'))
+    return _page(cfg, 'Sources | ' + cfg['name'], body, 'Sources', preview, prefix, audience)
+
+
 def build(root=ROOT, preview=False, audience='public', out=None):
     if audience not in AUDIENCE_RANK:
         raise ValueError(f'audience must be one of {", ".join(AUDIENCE_RANK)}')
@@ -576,6 +613,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     if not preview:
         resources_text = json.dumps(rows, indent=2, ensure_ascii=False) + '\n'
         (out / 'resources.json').write_text(resources_text, encoding='utf-8')
+        catalogue = source_catalogue(rows)
+        (out / 'sources.json').write_text(
+            json.dumps({'schema_version': 1, 'sources': catalogue},
+                       indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         manifest = {
             'schema_version': MANIFEST_VERSION,
             'id': cfg['id'],
@@ -584,6 +625,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             'url': cfg.get('base_url', ''),
             'repository': cfg.get('repository', ''),
             'resources': 'resources.json',
+            'sources': 'sources.json',
+            'source_count': len(catalogue),
             'resources_sha256': hashlib.sha256(resources_text.encode('utf-8')).hexdigest(),
             'record_count': len(rows),
             'licence': cfg.get('software_licence', cfg.get('licence', 'unknown')),
@@ -603,6 +646,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
+    (out / 'sources.html').write_text(
+        _sources_page(cfg, rows, preview, '', audience), encoding='utf-8')
 
     buckets = _topic_buckets(rows, registry)
     topics_dir = out / 'topics'

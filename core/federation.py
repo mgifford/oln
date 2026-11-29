@@ -16,7 +16,8 @@ record's schema, blocked domains and contact rules all apply before a file is wr
 import hashlib, json, re
 from pathlib import Path
 
-from .model import banned_host, contact_hits, record_file, safe_url, today, write_record
+from .model import (banned_host, contact_hits, iter_records, record_file, safe_url,
+                    source_id, today, write_record)
 from .validate import validate_record
 
 MANIFEST_VERSION = 2
@@ -50,6 +51,11 @@ def export_bundle(root, out_dir):
     payload = json.dumps(rows, indent=2, ensure_ascii=False, sort_keys=True).encode('utf-8')
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / RESOURCES_NAME).write_bytes(payload + b'\n')
+    from .build import source_catalogue
+    catalogue = source_catalogue(rows)
+    (out_dir / 'sources.json').write_text(
+        json.dumps({'schema_version': 1, 'sources': catalogue},
+                   indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     manifest = {
         'schema_version': MANIFEST_VERSION,
         'id': cfg['id'],
@@ -63,6 +69,8 @@ def export_bundle(root, out_dir):
         'content_licence': cfg.get('content_licence', 'unknown'),
         'sharing': {'scopes': ['public'], 'annotations': 'local', 'redistribution': 'links'},
         'resources': RESOURCES_NAME,
+        'sources': 'sources.json',
+        'source_count': len(catalogue),
         'resources_sha256': _sha256(payload),
         'record_count': len(rows),
     }
@@ -158,6 +166,16 @@ def import_bundle(root, directory, records=None, dry_run=False):
         report['errors'].append('this bundle was exported by this node')
         return report
 
+    local_sources = {}
+    for _path, existing_record, _error in iter_records(root):
+        if not isinstance(existing_record, dict):
+            continue
+        for source in existing_record.get('sources') or []:
+            if isinstance(source, dict) and safe_url(source.get('url')):
+                local_sources.setdefault(source_id(source['url']),
+                                         existing_record.get('id', ''))
+
+    report['shared_sources'] = []
     wanted = set(records or [])
     for record in received:
         rid = record.get('id') if isinstance(record, dict) else None
@@ -196,6 +214,11 @@ def import_bundle(root, directory, records=None, dry_run=False):
                 report['skipped'].append((rid, 'a local record already uses this id'))
             continue
 
+        for source in local['sources']:
+            sid = source_id(source['url'])
+            owner = local_sources.get(sid)
+            if owner and owner != rid:
+                report['shared_sources'].append((source['url'], owner, rid))
         if not dry_run:
             write_record(root / 'knowledge' / f'{rid}.json', local)
         report['imported'].append(rid)
@@ -229,6 +252,10 @@ def report_text(report):
         lines.append(f'Skipped: {len(report["skipped"])}')
         for rid, why in report['skipped']:
             lines.append(f'  = {rid}: {why}')
+    if report.get('shared_sources'):
+        lines.append(f"Sources already cited here: {len(report['shared_sources'])}")
+        for url, owner, imported in report['shared_sources'][:5]:
+            lines.append(f'  ~ {url} (also cited by {owner})')
     if report['rejected']:
         lines.append(f'Rejected: {len(report["rejected"])}')
         for rid, why in report['rejected']:
