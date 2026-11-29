@@ -57,6 +57,9 @@ public_summary: Form errors in clinical services need to name the field and keep
 ## Learnings
 ...
 
+## Public notes
+Two or three paragraphs that can stand alone in public.
+
 ## Evidence
 ...
 
@@ -65,6 +68,9 @@ public_summary: Form errors in clinical services need to name the field and keep
 ```
 
 - `public_summary` is required for promotion. One or two sentences that stand alone.
+- A `## Public notes` section is copied verbatim into the public record as `notes`, so it can
+  carry two or three shareable paragraphs. **No other section is copied.** If the section is
+  absent, the public record has no notes.
 - `source:` may repeat; at least one absolute http(s) URL is required to promote.
 - `topics:` use ids from `config/topics.json`; links on the site point at
   `topics/<id>.html`.

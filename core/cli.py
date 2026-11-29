@@ -215,6 +215,7 @@ def cmd_draft(root, args):
                                   kind=args.type, cfg=cfg)
     print(f'Created local draft {path.relative_to(root)} (not public, not committed).')
     print('Fill in the detail, then promote the parts that are safe to publish.')
+    print('Only public_summary and a "## Public notes" section are copied when you promote.')
     return 0
 
 

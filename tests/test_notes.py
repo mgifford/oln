@@ -2,7 +2,7 @@ import json, tempfile, unittest
 from pathlib import Path
 
 from core.cli import main
-from core.notes import drift, parse_draft, promote, render_draft
+from core.notes import drift, parse_draft, promote, public_section, render_draft
 from tests.support import node, record
 
 
@@ -117,6 +117,49 @@ class TestDrift(unittest.TestCase):
                   '--summary', 'Public sentence.'])
             promote(root, 'session')
             self.assertEqual(drift(root), [])
+
+
+class TestPublicNotes(unittest.TestCase):
+    def test_only_the_public_section_is_copied(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'draft', 'Session',
+                  '--source', 'https://example.org/t', '--summary', 'A claim.'])
+            path = drafts_dir(root) / 'session.md'
+            path.write_text(path.read_text(encoding='utf-8').replace(
+                '## Learnings',
+                '## Public notes\n\nTwo public paragraphs.\n\nSecond paragraph.\n\n## Learnings'),
+                encoding='utf-8')
+            promote(root, 'session')
+            saved = public_record(root, 'session')
+            self.assertEqual(saved['notes'], 'Two public paragraphs.\n\nSecond paragraph.')
+
+    def test_no_public_section_means_no_notes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'draft', 'Session',
+                  '--source', 'https://example.org/t', '--summary', 'A claim.'])
+            promote(root, 'session')
+            self.assertNotIn('notes', public_record(root, 'session'))
+
+    def test_public_notes_field_is_refused_not_lost(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            main(['--root', str(root), 'draft', 'Session',
+                  '--source', 'https://example.org/t', '--summary', 'A claim.'])
+            path = drafts_dir(root) / 'session.md'
+            text = path.read_text(encoding='utf-8')
+            path.write_text(text.replace('public_summary: A claim.',
+                                         'public_summary: A claim.\npublic_notes: Draft text'),
+                            encoding='utf-8')
+            record_id, errors = promote(root, 'session')
+            self.assertIsNone(record_id)
+            self.assertTrue(any('Public notes' in e for e in errors))
+            self.assertIn('Draft text', path.read_text(encoding='utf-8'))
+
+    def test_section_extraction_ignores_other_headings(self):
+        body = '## Context\nprivate\n## Public notes\npublic\n## Evidence\nmore private'
+        self.assertEqual(public_section(body), 'public')
 
 
 class TestDraftsAreNotPublished(unittest.TestCase):

@@ -28,7 +28,8 @@ from .model import ID_RE, safe_url, slug, today, write_record
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
-              'topics', 'public_notes')
+              'topics')
+PUBLIC_SECTION = 'Public notes'
 SKELETON = """## Context
 
 ## Learnings
@@ -76,7 +77,7 @@ def parse_draft(text):
 def render_draft(draft):
     meta, lines = draft['meta'], [f"# {draft['title']}", '']
     for key in FRONT_KEYS:
-        if key in ('topics', 'public_notes'):
+        if key == 'topics':
             continue
         if meta.get(key):
             lines.append(f'{key}: {meta[key]}')
@@ -132,6 +133,23 @@ def create_draft(root, title, sources=(), topics=(), public_summary='',
     return candidate, path
 
 
+def public_section(body, name=PUBLIC_SECTION):
+    """Return one named '## section' from the draft body, or ''.
+
+    Only this section is ever copied to a public record. Everything else in the body
+    stays local, which is what keeps the detailed note and the public record from
+    duplicating each other.
+    """
+    captured, keep = [], False
+    for line in (body or '').split('\n'):
+        if line.startswith('## '):
+            keep = line[3:].strip().lower() == name.lower()
+            continue
+        if keep:
+            captured.append(line)
+    return '\n'.join(captured).strip()
+
+
 def public_shape(record):
     """The part of a public record a draft is responsible for."""
     return {key: record.get(key) for key in
@@ -158,6 +176,9 @@ def promote(root, draft_id, cfg=None):
         errors.append('draft has no absolute http(s) source URL')
     if meta.get('published_as'):
         errors.append(f'already promoted as {meta["published_as"]!r}')
+    if meta.get('public_notes'):
+        errors.append('use a "## Public notes" section in the draft instead of a '
+                      'public_notes field, so the text is kept')
     record_id = meta.get('public_id') or meta.get('id') or slug(draft['title'])
     if not ID_RE.fullmatch(record_id):
         errors.append(f'{record_id!r} is not a valid record id')
@@ -180,6 +201,9 @@ def promote(root, draft_id, cfg=None):
     }
     if meta.get('relationship'):
         record['relationship'] = meta['relationship']
+    notes = public_section(draft['body'])
+    if notes:
+        record['notes'] = notes
     if meta.get('outcome'):
         record['outcome'] = meta['outcome']
 
