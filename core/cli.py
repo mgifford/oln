@@ -400,6 +400,37 @@ def cmd_tag_event(root, args):
     return 0
 
 
+
+def cmd_photo(root, args):
+    from .flickr import import_photo, ocr_available
+    cfg = load(root / 'config/node.json')
+    event = args.event or current_event(root)
+    failures = 0
+    if not ocr_available() and not args.no_ocr:
+        print('warning: tesseract is not installed, so no text will be read from the images',
+              file=sys.stderr)
+    for url in args.urls:
+        try:
+            draft_id, info = import_photo(root, url, event=event, title=args.title or '',
+                                          topic=args.topic, run_ocr=not args.no_ocr,
+                                          cfg=cfg)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f'error: {url}: {exc}', file=sys.stderr)
+            failures += 1
+            continue
+        print(f'Drafted {draft_id} from {url}')
+        if info['text']:
+            preview = ' / '.join(line for line in info['text'].splitlines()[:3])
+            print(f'  read {len(info["text"])} characters: {preview[:160]}')
+        elif info['note']:
+            print(f'  {info["note"]}')
+    if failures:
+        print(f'{failures} photo(s) failed.', file=sys.stderr)
+        return 1
+    print('\nDrafts are private. Condense them with promote when something is worth sharing.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -484,6 +515,13 @@ def build_parser():
     event = sub.add_parser('event', help='show or set the current event')
     event.add_argument('id', nargs='?', default='')
 
+    photo = sub.add_parser('photo', help='draft text from Flickr photos of slides')
+    photo.add_argument('urls', nargs='+')
+    photo.add_argument('--event', default='')
+    photo.add_argument('--title', default='')
+    photo.add_argument('--topic', action='append', default=[])
+    photo.add_argument('--no-ocr', action='store_true')
+
     tag = sub.add_parser('tag-event', help='attach existing records to an event')
     tag.add_argument('event')
     tag.add_argument('ids', nargs='+')
@@ -522,7 +560,7 @@ def main(argv=None):
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,
-        'tag-event': cmd_tag_event,
+        'tag-event': cmd_tag_event, 'photo': cmd_photo,
     }
     if args.command in ('question', 'lesson', 'experiment'):
         return _cmd_reflective(root, args, args.command)

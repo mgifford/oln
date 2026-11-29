@@ -78,6 +78,8 @@ publish participant identities or identifiable data without documented consent.
   browser profile, a notification, a patient banner.
 - Images live in `media/`, are served from the node's own site, and are never fetched from a
   third party at page load.
+- Text recognised from a photograph is a draft, not a quotation. Check it against the slide
+  before repeating it, and treat any name it picked up as personal data.
 
 ## Licensing
 

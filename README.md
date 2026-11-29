@@ -115,6 +115,7 @@ public repository.
 | `event` | List events, or set the current one used for new records |
 | `tag-event` | Attach existing records to an event |
 | `attach` | Add a screenshot to a record, with required alt text |
+| `photo` | Draft text from Flickr photos of slides (optional OCR) |
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
@@ -177,6 +178,21 @@ Alt text is required and the command refuses to run without it. Images are copie
 jump while loading, and the site renders a `<figure>` with caption and credit. Review every
 image for personal data before approval: names, faces, patient banners, browser profiles.
 
+## Photos of slides
+
+```sh
+python3 scripts/oln.py photo https://www.flickr.com/photos/mgifford/55551774395/ \
+  --event ehrcon26 --topic health
+```
+
+No Flickr API key: the public photo page already publishes the image, description and date.
+If `tesseract` is installed, the slide text is read and placed in the draft; without it the
+draft is still created with the link and description, and the command says so.
+
+The output is a **local draft**, never a record. OCR on a 1024px conference photograph
+catches headings and misses body text, and it will happily transcribe a name badge, so a
+person condenses it before anything is published.
+
 ## Checking links
 
 A record claims a source. If the source has moved, the record is weaker than it looks:
@@ -232,5 +248,6 @@ Slack, Mastodon or GitLab adapters yet; `config/sources.json` and `config/networ
 consumers. No content fetcher, so no source revision or content fingerprint yet. No
 Markdown renderer: `notes` renders as escaped paragraphs. Software and content licensing
 remain undecided; the federation manifest reports `unknown` rather than inventing one.
-No security audit and no manual accessibility audit have been performed. Automated
+`photo` needs `tesseract` for OCR and degrades without it; every other command runs on a
+stock Python install. No security audit and no manual accessibility audit have been performed. Automated
 accessibility checks pass; that is not a conformance claim.
