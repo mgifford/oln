@@ -126,7 +126,7 @@ def collect(root, record_id=None):
     return targets
 
 
-def check(root, record_id=None, timeout=15, workers=8, fetcher=None):
+def check(root, record_id=None, timeout=15, workers=8, fetcher=None, retry_delay=3):
     """Check every recorded URL once. Returns a result dict."""
     fetcher = fetcher or fetch_status
     exceptions = load_exceptions(root)
@@ -149,6 +149,19 @@ def check(root, record_id=None, timeout=15, workers=8, fetcher=None):
                 'error': error,
                 'result': classify(status),
             }
+
+    # One delayed second pass over the failures only. Runners see transient DNS and
+    # 5xx responses often enough that a single miss is not evidence.
+    retry = [url for url, info in results.items() if info['result'] in FAILURES]
+    if retry and retry_delay is not None:
+        if retry_delay:
+            time.sleep(retry_delay)
+        for url in retry:
+            status, final_url, error = fetcher(url, timeout)
+            info = {'status': status, 'final_url': final_url, 'error': error,
+                    'result': classify(status)}
+            if info['result'] == 'ok':
+                results[url] = info
 
     owners = {}
     for record, url in targets:

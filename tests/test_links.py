@@ -88,7 +88,7 @@ class TestCheck(unittest.TestCase):
                 'https://example.org/blocked': (403, 'https://example.org/blocked', None),
                 'https://example.org/gone': (404, 'https://example.org/gone', None),
             })
-            result = check(root, fetcher=fetch)
+            result = check(root, retry_delay=0, fetcher=fetch)
             self.assertEqual(result['checked'], 3)
             self.assertEqual(result['counts'], {'ok': 1, 'blocked': 1, 'broken': 1})
             self.assertEqual(sorted(result['urls']['https://example.org/a']['records']),
@@ -103,7 +103,7 @@ class TestCheck(unittest.TestCase):
             (root / 'config/link-check-exceptions.json').write_text(json.dumps({
                 'exceptions': [{'url': 'https://example.org/blocked',
                                 'reason': 'network block', 'added': '2026-11-29'}]}))
-            result = check(root, fetcher=fake_fetcher(
+            result = check(root, retry_delay=0, fetcher=fake_fetcher(
                 {'https://example.org/ok': (200, 'https://example.org/ok', None)}))
             self.assertEqual(result['checked'], 1)
             self.assertIn('https://example.org/blocked', result['excepted'])
@@ -111,19 +111,34 @@ class TestCheck(unittest.TestCase):
                              'network block')
             self.assertEqual(failures(result), {})
 
+    def test_second_pass_clears_a_transient_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', sources=[{'url': 'https://example.org/flaky'}])])
+            calls = {'n': 0}
+
+            def flaky(url, timeout):
+                calls['n'] += 1
+                if calls['n'] == 1:
+                    return 503, url, None
+                return 200, url, None
+
+            result = check(root, retry_delay=0, fetcher=flaky)
+            self.assertEqual(result['counts'].get('ok'), 1)
+            self.assertEqual(failures(result), {})
+
     def test_unreachable_is_classified(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', sources=[{'url': 'https://example.org/x'}])])
             fetch = fake_fetcher(
                 {'https://example.org/x': (None, 'https://example.org/x', 'timeout')})
-            result = check(root, fetcher=fetch)
+            result = check(root, retry_delay=0, fetcher=fetch)
             self.assertEqual(result['counts']['unreachable'], 1)
 
     def test_report_names_the_record(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='claims', title='A claim',
                                    sources=[{'url': 'https://example.org/gone'}])])
-            result = check(root, fetcher=fake_fetcher({}))
+            result = check(root, retry_delay=0, fetcher=fake_fetcher({}))
             text = report(result)
             self.assertIn('https://example.org/gone', text)
             self.assertIn('recorded in: claims', text)
