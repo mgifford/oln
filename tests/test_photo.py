@@ -6,16 +6,16 @@ from core.notes import draft_file, read_draft
 from tests.support import node
 
 PAGE = '''<meta property="og:title" content="20260922_085932">
-<meta property="og:description" content="openehr.org/ehrcon26/programme/">
+<meta property="og:description" content="example.org/programme/">
 <meta property="og:image" content="https://live.staticflickr.com/65535/1_abc_b.jpg">
-<meta property="og:url" content="https://www.flickr.com/photos/mgifford/1/">
+<meta property="og:url" content="https://www.flickr.com/photos/example/1/">
 <meta property="og:image:width" content="1024">'''
 
 
 class TestParsing(unittest.TestCase):
     def test_metadata(self):
         meta = parse_page(PAGE)
-        self.assertEqual(meta['description'], 'openehr.org/ehrcon26/programme/')
+        self.assertEqual(meta['description'], 'example.org/programme/')
         self.assertEqual(meta['image'], 'https://live.staticflickr.com/65535/1_abc_b.jpg')
 
     def test_only_flickr_photo_pages(self):
@@ -30,18 +30,18 @@ class TestImport(unittest.TestCase):
             image = root / 'photo.jpg'
             image.write_bytes(b'x')
             draft_id, info = import_photo(
-                root, 'https://www.flickr.com/photos/mgifford/1/',
-                event='ehrcon26', topic=['health'],
+                root, 'https://www.flickr.com/photos/example/1/',
+                event='event-one', topic=['health'],
                 fetch=lambda url: PAGE,
                 download=lambda url: image,
                 available=lambda: True,
                 ocr=lambda path: 'EDUCATION, RESEARCH, PRACTICE\nSTANDARDS')
             self.assertEqual(info['text'], 'EDUCATION, RESEARCH, PRACTICE\nSTANDARDS')
             draft = read_draft(root, draft_id)
-            self.assertEqual(draft['meta']['event'], 'ehrcon26')
-            self.assertIn('https://www.flickr.com/photos/mgifford/1/', draft['meta']['sources'][0])
+            self.assertEqual(draft['meta']['event'], 'event-one')
+            self.assertIn('https://www.flickr.com/photos/example/1/', draft['meta']['sources'][0])
             self.assertIn('EDUCATION, RESEARCH, PRACTICE', draft['body'])
-            self.assertIn('openehr.org/ehrcon26/programme/', draft['body'])
+            self.assertIn('example.org/programme/', draft['body'])
             self.assertTrue(draft_file(root, draft_id).exists())
 
     def test_blank_ocr_is_reported_not_invented(self):
@@ -50,7 +50,7 @@ class TestImport(unittest.TestCase):
             image = root / 'photo.jpg'
             image.write_bytes(b'x')
             draft_id, info = import_photo(
-                root, 'https://www.flickr.com/photos/mgifford/2/',
+                root, 'https://www.flickr.com/photos/example/2/',
                 fetch=lambda url: PAGE, download=lambda url: image,
                 available=lambda: True, ocr=lambda path: '')
             self.assertEqual(info['text'], '')
@@ -70,7 +70,7 @@ class TestTriage(unittest.TestCase):
             image = root / 'photo.jpg'
             image.write_bytes(b'x')
             from core.flickr import read_photo
-            result = read_photo('https://www.flickr.com/photos/mgifford/3/',
+            result = read_photo('https://www.flickr.com/photos/example/3/',
                                 fetch=lambda url: PAGE,
                                 download=lambda url: image,
                                 available=lambda: True,
@@ -87,7 +87,7 @@ class TestTriage(unittest.TestCase):
             with mock.patch('core.flickr.read_photo', return_value=empty), \
                     mock.patch('core.flickr.ocr_available', return_value=True):
                 status = main(['--root', str(root), 'photo',
-                               'https://www.flickr.com/photos/mgifford/4/',
+                               'https://www.flickr.com/photos/example/4/',
                                '--min-chars', '50'])
             self.assertEqual(status, 0)
             self.assertFalse((root / 'local/drafts').exists())

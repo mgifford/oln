@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 37, team 0, private 0 |
-| Tests | 221, all passing |
+| Tests | 231, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -50,6 +50,8 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
 | Claims with attached evidence | Implemented, tested, seeded on 2 records |
 | Source identity, catalogue and sources page | Implemented and tested; 215 unique sources |
+| Template export | Implemented and tested; the exported node passes its own suite and builds |
+| Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI assistance | Not implemented, deliberately |
 | Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |

@@ -191,7 +191,14 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                         if item.get('claim') == claim.get('id')]
             body = (f'<ul>{"".join(evidence_item(item) for item in attached)}</ul>'
                     if attached else '<p class="meta">No evidence attached.</p>')
-            claim_list.append(f'<li><strong>{esc(claim.get("text", ""))}</strong>{body}</li>')
+            claim_note = ''
+            state = claim.get('reconciliation')
+            if state:
+                note = f' — {esc(state["note"])}' if state.get('note') else ''
+                claim_note = (f'<p class="meta">Difference: {esc(state.get("status", ""))}'
+                              f'{note}</p>')
+            claim_list.append(
+                f'<li><strong>{esc(claim.get("text", ""))}</strong>{claim_note}{body}</li>')
         unclaimed = [item for item in r['evidence'] if item.get('claim') not in claimed]
         other = (f'<{sub}>Other evidence</{sub}><ul>'
                  f'{"".join(evidence_item(item) for item in unclaimed)}</ul>'
