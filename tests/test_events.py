@@ -108,6 +108,7 @@ class TestEventSummary(unittest.TestCase):
             ])
             self.assertEqual(main(['--root', str(root), 'event', 'gdhf-2026',
                                    '--summary', 'takeaways']), 0)
+            self.assertEqual(current_event(root), 'gdhf-2026')
             main(['--root', str(root), 'build'])
             page = (root / 'site/events/gdhf-2026.html').read_text(encoding='utf-8')
             self.assertIn('<h3>Summary</h3>', page)

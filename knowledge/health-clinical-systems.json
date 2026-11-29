@@ -63,5 +63,6 @@
       "by": "Mike Gifford",
       "note": "Maintainer instruction 2026-11-29. Link check the same day: 77 ok, 5 blocked (401/403/429), 4 unreachable from this network, 0 not-found. Summaries were drafted from the compiled source document for this import."
     }
-  ]
+  ],
+  "event": "ehrcon26"
 }

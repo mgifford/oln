@@ -313,7 +313,9 @@ def cmd_check_links(root, args):
 def cmd_event(root, args):
     from .events import set_summary
     events = load_events(root)
-    if args.id:
+    if args.summary:
+        pass
+    elif args.id:
         try:
             current = set_current(root, args.id)
         except ValueError as exc:

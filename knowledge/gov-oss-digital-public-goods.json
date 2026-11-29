@@ -9,7 +9,7 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-11-29",
   "sources": [
     {
@@ -87,5 +87,14 @@
   ],
   "evidence": [],
   "next_steps": "Edit the auto-generated summary, then review the sources before approval.",
-  "notes": "A digital public good is an openly licensed digital resource that meets the Digital Public Goods Standard. Digital public infrastructure consists of shared systems that support services at scale and can use digital public goods as components. Operating those systems also requires governance, funding, privacy protections, and accountability."
+  "notes": "A digital public good is an openly licensed digital resource that meets the Digital Public Goods Standard. Digital public infrastructure consists of shared systems that support services at scale and can use digital public goods as components. Operating those systems also requires governance, funding, privacy protections, and accountability.",
+  "updated_at": "2026-11-29",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-29",
+      "by": "Mike Gifford",
+      "note": "Maintainer instruction 2026-11-29. Link check that day: 201 ok, 5 blocked (bot filters), 2 unreachable, 0 not-found; five environment-block exceptions recorded in config/link-check-exceptions.json. Summaries written for this import and not independently reviewed by a second person."
+    }
+  ]
 }
