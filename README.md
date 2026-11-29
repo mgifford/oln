@@ -122,6 +122,7 @@ public repository.
 | `question`, `lesson`, `experiment` | Record investigative and experiential knowledge |
 | `review` | List public records pending review (`--strict` exits 1) |
 | `approve` | Record an approval decision with history |
+| `reject` | Record a rejection, which keeps the record out of every build |
 | `validate` | Report errors and warnings for every record |
 | `sources` | List the configured source registry (registry only) |
 | `doctor` | Counts, validation summary and peer configuration |

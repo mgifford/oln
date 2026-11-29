@@ -109,11 +109,38 @@ unused subscription placeholder.
 | Photo triage: `--scan` and `--min-chars` so thin slides create no drafts | `core/cli.py` | `tests/test_photo.py` |
 | An event can nominate a summary record, rendered first on its page | `core/events.py`, `core/build.py` | `tests/test_events.py` |
 
-Total: 100 tests. The two new seeds are `pending`, like the rest.
+Total: 117 tests. The two new seeds are `pending`, like the rest.
 
 Still not implemented from the original Phase 1 list: nothing was removed, but the
 contribution page, topic pages and draft workflow are not covered by an automated
 accessibility test in CI; the axe results in this report were produced by hand.
+
+## Phase 1 follow-ups
+
+Found while auditing Phase 1 against the brief, after Phase 2 shipped.
+
+Fixed now:
+
+- The schema had drifted from the validator: `event` and `media` were validated but
+  undocumented. Both are in `schemas/record.schema.json`, and a test now fails if any known
+  field is missing from the schema.
+- Rejection was not exposed as a command, although the status existed and ADR 0003 admitted
+  the gap. `reject` now records the decision in `review_history` and keeps the record out of
+  every build; a later `approve` adds a second entry rather than erasing the first.
+- `examples/` was empty. It now holds a synthetic fixture and says plainly that it is not
+  knowledge.
+- `capture` printed "(pending, public)" without explaining that the file is committed to a
+  public repository even before review. It now says so and points at `draft`.
+
+Still open, and each needs a decision rather than more code:
+
+| Item | Why it matters | Recommendation |
+|---|---|---|
+| `capture` writes public records by default | Fastest command at a conference also commits to the public repo | Make `draft` the default and require `--public`; this changes documented behaviour, so it needs a decision |
+| Review is one record at a time | After a conference there may be 20 drafts | Add `review --event` and `approve --event` for batch review with one note |
+| Search only filters the library page | Topic and event pages cannot be searched | Add a client-side filter to those pages, or adopt Pagefind if the library grows |
+| No accessibility check in CI | axe is run by hand | Add a Playwright+axe job, or a dependency-free structural check (one `h1`, landmarks, skip-link target, labelled images) |
+| `notes` is plain paragraphs | Long-form records cannot use links or lists | Add a tested sanitiser before rendering Markdown |
 
 ## Next slice
 

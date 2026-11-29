@@ -1,0 +1,31 @@
+{
+  "id": "example-record",
+  "type": "lesson",
+  "title": "Example record (synthetic, not knowledge)",
+  "summary": "A fictional record used to show the envelope: sources with per-source positions, an event, topics, and a screenshot with alt text.",
+  "notes": "This file is a fixture. It is not part of the knowledge library and is never published.",
+  "topics": ["testing"],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "example-event",
+  "captured_at": "2026-01-01",
+  "sources": [
+    {
+      "url": "https://example.org/session",
+      "position": "States the claim this fictional record is about.",
+      "revision": "2026-01-01"
+    }
+  ],
+  "media": [
+    {
+      "path": "media/example-record/slide.png",
+      "alt": "Slide with three bullet points about the fictional claim",
+      "caption": "Opening slide",
+      "credit": "Example session",
+      "width": 1024,
+      "height": 576
+    }
+  ],
+  "evidence": [],
+  "next_steps": "Replace the fictional sources with real ones, or delete this file."
+}

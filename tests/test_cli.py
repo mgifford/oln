@@ -90,6 +90,27 @@ class TestReviewWorkflow(unittest.TestCase):
             root = node(d, [record(id='secret', visibility='private')])
             self.assertEqual(main(['--root', str(root), 'approve', 'secret', '--yes']), 1)
 
+    def test_reject_is_recorded_and_excluded(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='doubtful', summary='A claim.')])
+            self.assertEqual(main(['--root', str(root), 'reject', 'doubtful', '--yes',
+                                   '--reviewer', 'Test Maintainer',
+                                   '--note', 'Source does not support the claim']), 0)
+            saved = knowledge(root)['doubtful']
+            self.assertEqual(saved['review_status'], 'rejected')
+            self.assertEqual(saved['review_history'][0]['status'], 'rejected')
+            self.assertEqual(main(['--root', str(root), 'build']), 0)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('doubtful', html)
+
+    def test_reject_can_be_reversed_by_approval(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='again', summary='A claim.')])
+            main(['--root', str(root), 'reject', 'again', '--yes'])
+            self.assertEqual(main(['--root', str(root), 'approve', 'again', '--yes']), 0)
+            statuses = [entry['status'] for entry in knowledge(root)['again']['review_history']]
+            self.assertEqual(statuses, ['rejected', 'approved'])
+
     def test_review_strict(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='pending')])

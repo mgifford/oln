@@ -86,6 +86,9 @@ def cmd_capture(root, args):
     path = root / 'knowledge' / f'{record["id"]}.json'
     write_record(path, record)
     print(f'Created {path.relative_to(root)} (pending, public).')
+    print('This record is committed to the public repository. Pending records are not '
+          'published on the site, but they are public in git; use draft for anything that '
+          'should stay private.')
     print('Next: add a summary with --why or by editing the file, then approve it.')
     return 0
 
@@ -512,6 +515,29 @@ def cmd_photo(root, args):
     return 0
 
 
+
+def cmd_reject(root, args):
+    """Record a rejection, with the same history discipline as approval."""
+    matches = find_record(root, args.id)
+    if len(matches) != 1:
+        print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
+        return 1
+    path, record = matches[0]
+    if not args.yes:
+        answer = input(f"Reject {args.id}? It stays out of every build. [yes/no]: ")
+        if answer.strip().lower() != 'yes':
+            return 1
+    reviewer = args.reviewer or os.environ.get('OLN_REVIEWER', 'unknown')
+    record['review_status'] = 'rejected'
+    record['updated_at'] = today()
+    record.setdefault('review_history', []).append({
+        'status': 'rejected', 'at': today(), 'by': reviewer, 'note': args.note or '',
+    })
+    write_record(path, record)
+    print(f'Rejected {args.id}. It is excluded from site/ and preview/.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -548,6 +574,12 @@ def build_parser():
     approve.add_argument('--yes', action='store_true', help='skip the interactive confirmation')
     approve.add_argument('--note', default='', help='review note recorded in history')
     approve.add_argument('--reviewer', default='', help='reviewer name (default: $OLN_REVIEWER)')
+
+    reject = sub.add_parser('reject', help='record a rejection, kept in review history')
+    reject.add_argument('id')
+    reject.add_argument('--yes', action='store_true')
+    reject.add_argument('--note', default='')
+    reject.add_argument('--reviewer', default='')
 
     capture = sub.add_parser('capture', help='record a URL with minimal effort')
     capture.add_argument('url')
@@ -658,6 +690,7 @@ def main(argv=None):
     handlers = {
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
+        'reject': cmd_reject,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,

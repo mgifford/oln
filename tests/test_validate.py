@@ -79,6 +79,12 @@ class TestSchemaAlignment(unittest.TestCase):
         schema = json.loads((ROOT / 'schemas/record.schema.json').read_text(encoding='utf-8'))
         self.assertEqual(set(schema['properties']) - KNOWN_FIELDS, set())
 
+    def test_every_known_field_is_documented(self):
+        import json
+        from core.model import ROOT, KNOWN_FIELDS
+        schema = json.loads((ROOT / 'schemas/record.schema.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(KNOWN_FIELDS - set(schema['properties'])), [])
+
     def test_record_using_every_documented_field_validates(self):
         full = record(
             id='full', type='lesson', title='Title', summary='Summary', notes='Notes',
