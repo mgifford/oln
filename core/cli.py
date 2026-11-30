@@ -1032,6 +1032,17 @@ def cmd_export_bookmarks(root, args):
     return 0
 
 
+def cmd_import_bookmarks(root, args):
+    from .bookmark_import import apply, plan, report
+    cfg = load(root / 'config/node.json')
+    if args.dry_run:
+        result = plan(root, args.path, cfg=cfg, limit=args.limit)
+    else:
+        result = apply(root, args.path, cfg=cfg, topics=args.topic, limit=args.limit)
+    print(report(result, applied=not args.dry_run))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -1110,6 +1121,13 @@ def build_parser():
     software_update.add_argument('--from', dest='source', required=True)
     software_update.add_argument('--apply', action='store_true')
     software_update.add_argument('--backup', default='')
+
+    import_bookmarks = sub.add_parser('import-bookmarks',
+                                      help='create private drafts from a bookmarks export')
+    import_bookmarks.add_argument('path')
+    import_bookmarks.add_argument('--topic', action='append', default=[])
+    import_bookmarks.add_argument('--limit', type=int, default=0)
+    import_bookmarks.add_argument('--dry-run', action='store_true')
 
     bookmarks = sub.add_parser('export-bookmarks',
                                help='export sources as a standard bookmarks file')
@@ -1288,6 +1306,7 @@ def main(argv=None):
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'export-template': cmd_export_template, 'share': cmd_share,
         'export-bookmarks': cmd_export_bookmarks,
+        'import-bookmarks': cmd_import_bookmarks,
         'software-status': cmd_software_status, 'software-update': cmd_software_update,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,

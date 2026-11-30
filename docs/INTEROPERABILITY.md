@@ -33,9 +33,16 @@ source's position and the records that cite it:
 python3 scripts/oln.py export-bookmarks --out bookmarks.html
 ```
 
-OLN keeps review, claims and evidence; the library keeps capture, tagging and archiving. There
-is no API integration and no import from a library yet — a library is the inbox, not the
-publisher.
+OLN keeps review, claims and evidence; the library keeps capture, tagging and archiving. The
+other direction also exists: `import-bookmarks` reads any Netscape export into **private
+drafts**, skipping sources already recorded or already drafted, so a library can be the inbox.
+
+```sh
+python3 scripts/oln.py import-bookmarks ~/Downloads/bookmarks.html --topic indigenous-health
+```
+
+There is no API integration and nothing is published by the import — a library is the inbox,
+not the publisher.
 
 ## Concrete artefacts worth reusing
 

@@ -143,6 +143,7 @@ public repository.
 | `annotate` | Add this node's own annotation to a record |
 | `export-template` | Write a blank node without this node's content |
 | `export-bookmarks` | Write sources as a standard bookmarks file for a link library |
+| `import-bookmarks` | Create private drafts from a bookmarks export |
 | `software-status` | Version, and shared files that differ from the recorded release |
 | `software-update` | Compare with, and apply, a software release |
 | `questions` | List research questions by lifecycle state |
