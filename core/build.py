@@ -11,6 +11,7 @@ from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slu
                     source_id, AUDIENCE_RANK, visible_to, ID_RE)
 from .events import load_events, describe
 from .federation import MANIFEST_VERSION
+from .sources import source_change_gaps
 from .validate import export_errors
 
 TYPE_LABELS = {
@@ -618,7 +619,7 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
 
 
 
-def _gaps_page(cfg, rows, graph, preview, audience='public'):
+def _gaps_page(cfg, rows, graph, preview, audience='public', source_gaps=None):
     from .graph import knowledge_gaps
     gaps = knowledge_gaps(graph, rows)
     titles = {record['id']: record.get('title', record['id']) for record in rows}
@@ -662,6 +663,37 @@ def _gaps_page(cfg, rows, graph, preview, audience='public'):
                         f'({len(gaps["records_without_shared_features"])})</h3>'
                         '<p>Nothing in this record is shared with another public record.</p>'
                         f'<ul>{items}</ul>')
+    if source_gaps:
+        changed = source_gaps.get('changed') or []
+        if changed:
+            items = []
+            for item in changed:
+                detail = f' — {esc(item["detail"])}' if item.get('detail') else ''
+                when = (f' (detected {esc(item["detected_at"])})'
+                        if item.get('detected_at') else '')
+                reviewed = (f'; last reviewed {esc(item["reviewed_at"])}'
+                            if item.get('reviewed_at') else '')
+                affected = (', '.join(link(rid) for rid in item['records'])
+                            if item['records'] else 'no public record is mapped to it')
+                items.append(f'<li><strong>{esc(item["id"])}</strong>{detail}{when}'
+                             f'{reviewed}. Affects: {affected}.</li>')
+            sections.append('<h3>Tracked sources changed since review '
+                            f'({len(changed)})</h3>'
+                            '<p>A changed revision is a review task, not a finding. Read the '
+                            'source and record whether the affected record still holds. This is '
+                            'derived from the last committed source check.</p>'
+                            f'<ul>{"".join(items)}</ul>')
+        without = source_gaps.get('records_without_tracked_source') or []
+        if without:
+            items = ''.join(f'<li>{link(rid)}</li>' for rid in without)
+            sections.append('<h3>Records with no tracked source '
+                            f'({len(without)} of {len(rows)})</h3>'
+                            f'<p>The registry tracks '
+                            f'{_plural(source_gaps["tracked"], "source", "sources")}. '
+                            'These records cite no source it tracks (some cite no sources at '
+                            'all), so a change does not open a review task. This is a coverage '
+                            'limit, not a judgement about the record.</p>'
+                            f'<ul>{items}</ul>')
     if sections:
         body = ('<h2>Knowledge gaps</h2>'
                 '<p>Review opportunities, not quality judgements. A new or specialised record '
@@ -1144,6 +1176,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     neighborhoods = graph_neighborhoods(graph)
     write_graph(graph, out / 'graph')
     edges = _supersession_edges(rows)
+    source_gaps = source_change_gaps(root, rows)
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience,
                edges=edges, neighborhoods=neighborhoods),
@@ -1154,7 +1187,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'connections.html').write_text(
         _connections_page(cfg, graph, preview, audience), encoding='utf-8')
     (out / 'gaps.html').write_text(
-        _gaps_page(cfg, rows, graph, preview, audience), encoding='utf-8')
+        _gaps_page(cfg, rows, graph, preview, audience, source_gaps=source_gaps),
+        encoding='utf-8')
     (out / 'llms.txt').write_text(llms_text(cfg, rows), encoding='utf-8')
     (out / 'sources.html').write_text(
         _sources_page(cfg, rows, preview, '', audience), encoding='utf-8')

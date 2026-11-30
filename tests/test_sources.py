@@ -2,8 +2,8 @@ import json, pathlib, tempfile, unittest
 
 from core.cli import main
 from core.sources import (check, load_state, pending_review, review, revision_for,
-                          validate_registry)
-from tests.support import node
+                          source_change_gaps, validate_registry)
+from tests.support import node, record
 
 REGISTRY = [
     {'id': 'repo-one', 'type': 'github-repo', 'url': 'https://github.com/o/one', 'enabled': True},
@@ -192,6 +192,48 @@ class TestCommands(unittest.TestCase):
             root = node_with_sources(d)
             check(root, fetcher=fetcher())
             self.assertEqual(main(['--root', str(root), 'sources']), 0)
+
+
+class TestSourceChangeGaps(unittest.TestCase):
+    def test_changed_source_names_affected_records(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            (root / 'reports').mkdir()
+            (root / 'reports/source-state.json').write_text(json.dumps({'sources': {
+                'repo-one': {'detected': 'b' * 40, 'reviewed': 'a' * 40,
+                             'detected_at': '2026-12-01', 'reviewed_at': '2026-11-01',
+                             'detail': 'commit 2026-12-01', 'affects': ['one']},
+                'page-one': {'detected': 'v1', 'reviewed': 'v1', 'affects': ['two']},
+            }}), encoding='utf-8')
+            rows = [
+                record(id='one', sources=[{'url': 'https://github.com/o/one'}]),
+                record(id='two', sources=[{'url': 'https://example.org/page'}]),
+            ]
+            gaps = source_change_gaps(root, rows)
+            self.assertEqual([item['id'] for item in gaps['changed']], ['repo-one'])
+            self.assertEqual(gaps['changed'][0]['records'], ['one'])
+            self.assertEqual(gaps['records_without_tracked_source'], [])
+            self.assertEqual(gaps['tracked'], 2)
+
+    def test_no_tracked_source_is_a_coverage_gap(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d)
+            rows = [record(id='three', sources=[{'url': 'https://example.org/other'}])]
+            gaps = source_change_gaps(root, rows)
+            self.assertEqual(gaps['changed'], [])
+            self.assertEqual(gaps['records_without_tracked_source'], ['three'])
+
+    def test_node_without_registry_has_no_source_gaps(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            self.assertIsNone(source_change_gaps(root, [record(id='one')]))
+
+    def test_disabled_sources_are_not_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node_with_sources(d, registry=[
+                {'id': 'off', 'type': 'web', 'url': 'https://example.org/off',
+                 'enabled': False}])
+            self.assertIsNone(source_change_gaps(root, [record(id='one')]))
 
 
 if __name__ == '__main__':

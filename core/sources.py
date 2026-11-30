@@ -14,7 +14,7 @@ import hashlib, json, os, re, urllib.error, urllib.request
 from urllib.parse import quote
 from pathlib import Path
 
-from .model import safe_url, today
+from .model import safe_url, source_id, today
 
 REGISTRY_PATH = 'config/sources.json'
 STATE_PATH = 'reports/source-state.json'
@@ -268,6 +268,64 @@ def pending_review(root):
         if entry.get('reviewed') != entry.get('detected'):
             pending.append((source_id, entry))
     return pending
+
+
+def source_change_gaps(root, rows):
+    """Review opportunities that connect tracked sources to public records.
+
+    Returns None when no enabled source is tracked, so a node without source monitoring does
+    not show coverage gaps. A changed tracked source is a review task; a record with no
+    tracked source cannot produce one. Neither is a judgement about the record.
+    """
+    entries = [entry for entry in load_registry(root) if entry.get('enabled', True)]
+    tracked_ids = {entry['id'] for entry in entries if entry.get('id')}
+    if not tracked_ids:
+        return None
+    state = load_state(root).get('sources', {})
+
+    url_sources = {}
+    for entry in entries:
+        url_id = source_id(entry.get('url'))
+        if url_id and entry.get('id'):
+            url_sources.setdefault(url_id, set()).add(entry['id'])
+
+    record_sources = {}
+    for record in rows:
+        found = set()
+        for source in record.get('sources') or []:
+            url = source.get('url') if isinstance(source, dict) else None
+            source_url_id = source_id(url) if url and safe_url(url) else None
+            found |= url_sources.get(source_url_id, set())
+        for source_key, entry in state.items():
+            if source_key not in tracked_ids:
+                continue
+            affects = entry.get('affects') or []
+            if isinstance(affects, list) and record['id'] in affects:
+                found.add(source_key)
+        record_sources[record['id']] = found
+
+    changed = []
+    for source_key, entry in sorted(state.items()):
+        if source_key not in tracked_ids:
+            continue
+        detected = entry.get('detected')
+        if not detected or entry.get('reviewed') == detected:
+            continue
+        changed.append({
+            'id': source_key,
+            'detail': entry.get('detail', ''),
+            'detected_at': entry.get('detected_at', ''),
+            'reviewed_at': entry.get('reviewed_at', ''),
+            'records': sorted(record_id for record_id, ids in record_sources.items()
+                              if source_key in ids),
+        })
+
+    without = [record['id'] for record in rows if not record_sources[record['id']]]
+    return {
+        'tracked': len(tracked_ids),
+        'changed': changed,
+        'records_without_tracked_source': without,
+    }
 
 
 def report_text(report, titles=None):

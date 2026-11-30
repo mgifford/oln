@@ -202,6 +202,40 @@ class TestGapsPage(unittest.TestCase):
             self.assertIn('Experiments without questions', html)
             self.assertIn('not quality judgements', html)
 
+    def test_source_change_gaps_are_listed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(
+                id='one', title='One', review_status='approved', topics=['testing'],
+                sources=[{'url': 'https://github.com/o/one'}])])
+            (root / 'config/sources.json').write_text(json.dumps([
+                {'id': 'repo-one', 'type': 'github-repo',
+                 'url': 'https://github.com/o/one', 'enabled': True}]), encoding='utf-8')
+            (root / 'reports').mkdir()
+            (root / 'reports/source-state.json').write_text(json.dumps({'sources': {
+                'repo-one': {'detected': 'b' * 40, 'reviewed': 'a' * 40,
+                             'detected_at': '2026-12-01', 'reviewed_at': '2026-11-01',
+                             'detail': 'commit 2026-12-01', 'affects': ['one']}}}),
+                encoding='utf-8')
+            site = build(root)
+            html = (site / 'gaps.html').read_text(encoding='utf-8')
+            self.assertIn('Tracked sources changed since review (1)', html)
+            self.assertIn('repo-one', html)
+            self.assertIn('commit 2026-12-01', html)
+            self.assertIn('last reviewed 2026-11-01', html)
+            self.assertIn('One', html)
+
+    def test_records_with_no_tracked_source_are_listed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(
+                id='lonely', title='Lonely', review_status='approved', topics=['testing'])])
+            (root / 'config/sources.json').write_text(json.dumps([
+                {'id': 'other', 'type': 'web',
+                 'url': 'https://example.org/tracked', 'enabled': True}]), encoding='utf-8')
+            site = build(root)
+            html = (site / 'gaps.html').read_text(encoding='utf-8')
+            self.assertIn('Records with no tracked source (1 of 1)', html)
+            self.assertIn('Lonely', html)
+
     def test_clean_graph_has_no_gaps_at_these_definitions(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [
