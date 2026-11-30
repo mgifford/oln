@@ -11,8 +11,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    name: Python ${{ matrix.python-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor stated in docs/TECHNICAL.md, plus a current release.
+        python-version: ['3.9', '3.12']
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
       - run: python3 -m unittest discover -s tests
       - run: python3 scripts/oln.py validate
       - run: python3 scripts/oln.py build

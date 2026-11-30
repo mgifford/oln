@@ -43,7 +43,9 @@ The diagram describes the logical architecture, not a live multi-user service. H
 
 ## Install and validate
 
-Python 3.10 or later and Git are required. Commands below work in a POSIX shell, including macOS zsh. Tesseract is optional for slide OCR.
+Python 3.9 or later and Git are required; the test suite runs on 3.9 and 3.12 in CI, and
+3.12 is recommended. Commands below work in a POSIX shell, including macOS zsh. Tesseract is
+optional for slide OCR.
 
 ```sh
 git clone https://github.com/mgifford/oln.git

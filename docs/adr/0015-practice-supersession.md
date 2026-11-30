@@ -101,6 +101,10 @@ annotations stay local.
 
 ## Implementation checklist
 
+Update 2026-12-01: items 1-3 and 5 are implemented on the guide branch (schema and model,
+validation, rendering, tests). Item 4 (CLI flags) and Phase B remain. The checklist below is
+kept as written.
+
 Not part of this ADR, and not started:
 
 1. `supersedes` in `schemas/record.schema.json` and `core/model.py`.
