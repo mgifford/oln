@@ -106,6 +106,7 @@ Examples that inform this work include:
 - [Zivtech Accessibility Skills](https://github.com/zivtech/accessibility-skills)
 - [CivicActions AI Runbook](https://github.com/CivicActions/ai-runbook-jh)
 - [Agent Skills open specification](https://agentskills.io/)
+- [Open Source Accessibility Framework](https://github.com/open-source-accessibility/Open-Source-Accessibility-Framework)
 
 These projects represent different approaches to developing and sharing guidance for AI-assisted work. OLN seeks to make their relationships, complementary strengths, differences and supporting evidence easier to discover.
 

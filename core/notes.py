@@ -29,7 +29,7 @@ from .model import (ID_RE, banned_host, contact_hits, record_file, safe_url, slu
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
-              'topics', 'event', 'handoff', 'handoff_sha256')
+              'topics', 'event', 'series', 'handoff', 'handoff_sha256')
 PUBLIC_SECTION = 'Public notes'
 SKELETON = """## Context
 
@@ -210,6 +210,8 @@ def promote(root, draft_id, cfg=None):
             fields['topics'] = meta['topics']
         if meta.get('event'):
             fields['event'] = meta['event']
+        if meta.get('series'):
+            fields['series'] = meta['series']
         if meta.get('relationship'):
             fields['relationship'] = meta['relationship']
         notes_body = public_section(draft['body'])
@@ -242,6 +244,8 @@ def promote(root, draft_id, cfg=None):
         record['notes'] = notes
     if meta.get('event'):
         record['event'] = meta['event']
+    if meta.get('series'):
+        record['series'] = meta['series']
     if meta.get('outcome'):
         record['outcome'] = meta['outcome']
 
