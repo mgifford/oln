@@ -4,7 +4,7 @@ Rendering only. Record primitives live in core.model; validation in core.validat
 No node identity, owner or product name is hardcoded here: everything comes from
 config/node.json.
 """
-import hashlib, json, shutil
+import hashlib, json, re, shutil
 from pathlib import Path
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
@@ -283,12 +283,15 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
     superseded = ''
     newer_info = (edges or {}).get(r['id'])
     if newer_info:
-        newer, edge = newer_info
-        when = f' on {esc(edge["at"])}' if edge.get('at') else ''
-        note = f' — {esc(edge["note"])}' if edge.get('note') else ''
-        superseded = (f'<p class="meta superseded"><strong>Superseded</strong> by '
-                      f'<a href="{prefix}index.html#{esc(newer["id"])}">'
-                      f'{esc(newer.get("title", newer["id"]))}</a>{when}{note}.</p>')
+        parts = []
+        for newer, edge in newer_info:
+            when = f' on {esc(edge["at"])}' if edge.get('at') else ''
+            note = f' — {esc(edge["note"])}' if edge.get('note') else ''
+            parts.append(
+                f'<a href="{prefix}index.html#{esc(newer["id"])}">'
+                f'{esc(newer.get("title", newer["id"]))}</a>{when}{note}')
+        superseded = ('<p class="meta superseded"><strong>Superseded</strong> by '
+                      + '; '.join(parts) + '.</p>')
     supersedes_html = ''
     if r.get('supersedes'):
         items = ''.join(
@@ -326,7 +329,7 @@ def _supersession_edges(records):
                 continue
             target = edge.get('id')
             if isinstance(target, str) and target in by_id:
-                edges.setdefault(target, (record, edge))
+                edges.setdefault(target, []).append((record, edge))
     return edges
 
 
@@ -758,31 +761,55 @@ def _guide_item(record, prefix):
     return '<article>' + ''.join(parts) + '</article>'
 
 
-def _guide_page(cfg, guide, records, edition, preview, prefix, audience):
-    superseded = _supersession_edges(records)
+def _citation(guide, edition):
+    text = (guide.get('citation') or '').strip()
+    return text.replace('{edition}', edition) if text else ''
+
+
+def _edition_links(editions):
+    items = [f'<li><a href="{esc(edition)}.html">{esc(edition)}</a> | '
+             f'<a href="{esc(edition)}.md">Markdown</a></li>' for edition in editions]
+    items.append('<li><a href="changelog.md">Changelog</a></li>')
+    return '<h3>Editions</h3><ul>' + ''.join(items) + '</ul>'
+
+
+def _guide_page(cfg, guide, records, edition, preview, prefix, audience,
+                editions=None, edges=None):
+    superseded = edges if edges is not None else _supersession_edges(records)
     rows = _guide_items(records, superseded, None if edition == 'latest' else edition)
-    shown = {r['id'] for r in rows}
     toc = ''.join(f'<li><a href="#{esc(r.get("id", ""))}">{esc(r.get("title", ""))}</a></li>'
                   for r in rows)
     label = 'Latest edition' if edition == 'latest' else f'Edition {esc(edition)}'
+    citation = ''
+    cite_edition = (editions[0] if edition == 'latest' and editions
+                    else ('' if edition == 'latest' else edition))
+    if guide.get('citation') and cite_edition:
+        citation = (f'<p class="meta">Cite this edition: '
+                    f'{esc(_citation(guide, cite_edition))}</p>')
     body = (f'<h2>{esc(guide["title"])}</h2>'
             f'<p>{label}. {esc(guide.get("description", ""))}</p>'
             + _paragraphs(guide.get('intro', ''))
+            + citation
+            + _edition_links(editions or [])
             + (f'<nav aria-label="In this edition"><h3>In this edition</h3>'
                f'<ul>{toc}</ul></nav>' if toc else
                '<p>No practices in this edition yet. Items appear after a reviewer '
                'approves them.</p>')
             + ''.join(_guide_item(r, prefix) for r in rows))
     by_id = {r['id']: r for r in records}
-    retired = [(by_id[target], newer, edge)
-               for target, (newer, edge) in superseded.items() if target in by_id]
+    retired = []
+    for target, pairs in superseded.items():
+        old = by_id.get(target)
+        if old is None:
+            continue
+        for newer, edge in pairs:
+            retired.append((old, newer, edge))
     if retired:
         items = ''.join(
             '<li>{old} superseded by {new}{when}{note}.</li>'.format(
                 old=esc(old.get('title', old['id'])),
-                new=(f'<a href="#{esc(newer["id"])}">{esc(newer.get("title", newer["id"]))}</a>'
-                     if newer['id'] in shown else
-                     esc(newer.get('title', newer['id']))),
+                new=(f'<a href="{prefix}index.html#{esc(newer["id"])}">'
+                     f'{esc(newer.get("title", newer["id"]))}</a>'),
                 when=f' on {esc(edge["at"])}' if edge.get('at') else '',
                 note=f' ({esc(edge["note"])})' if edge.get('note') else '')
             for old, newer, edge in sorted(retired, key=lambda item: item[0].get('title', '')))
@@ -792,67 +819,100 @@ def _guide_page(cfg, guide, records, edition, preview, prefix, audience):
                  prefix, audience)
 
 
-def _guide_markdown(cfg, guide, records, edition):
+def _md_escape(value):
+    """Escape text that is inserted into a generated Markdown document."""
+    text = str(value).replace('\\', '\\\\')
+    for character in '`*_{}[]<>#|!':
+        text = text.replace(character, '\\' + character)
+    return re.sub(r'^(\s*)(#{1,6}\s|[-+*>]\s|\d+\.\s)', r'\1\\\2',
+                  text, flags=re.MULTILINE)
+
+
+def _md_url(url):
+    return str(url).replace(' ', '%20').replace('<', '%3C').replace('>', '%3E')
+
+
+def _md_link(label, url):
+    return f'[{_md_escape(label)}](<{_md_url(url)}>)'
+
+
+def _guide_markdown(cfg, guide, records, edition, editions=None, edges=None):
     base = (cfg.get('base_url') or '').rstrip('/')
 
     def link(page):
         return f'{base}/{page}' if base else page
 
-    rows = _guide_items(records, _supersession_edges(records),
-                        None if edition == 'latest' else edition)
-    lines = [f'# {guide["title"]}', '']
+    superseded = edges if edges is not None else _supersession_edges(records)
+    rows = _guide_items(records, superseded, None if edition == 'latest' else edition)
+    series = guide.get('series', '')
+    lines = [f'# {_md_escape(guide["title"])}', '']
     if edition != 'latest':
-        lines += [f'Edition {edition}.', '']
+        lines += [f'Edition {_md_escape(edition)}.', '']
     if guide.get('description'):
-        lines += [guide['description'], '']
+        lines += [_md_escape(guide['description']), '']
     for block in str(guide.get('intro', '')).split('\n\n'):
         if block.strip():
-            lines += [block.strip(), '']
+            lines += [_md_escape(block.strip()), '']
+    if guide.get('citation'):
+        cite_edition = (editions[0] if edition == 'latest' and editions else edition)
+        lines += [f'Citation: {_md_escape(_citation(guide, cite_edition))}', '']
+    edition_links = [_md_link(entry, link(f'guides/{series}/{entry}.html'))
+                     for entry in editions or []]
+    edition_links.append(_md_link('changelog', link(f'guides/{series}/changelog.md')))
+    lines += ['Editions: ' + ', '.join(edition_links), '']
     for r in rows:
-        lines += [f'## {r.get("title", "")}', '',
-                  f'Approved {_approved_edition(r)}. Type: {r.get("type", "")}.', '']
+        lines += [f'## {_md_escape(r.get("title", ""))}', '',
+                  f'Approved {_md_escape(_approved_edition(r))}. '
+                  f'Type: {_md_escape(r.get("type", ""))}.', '']
         if r.get('summary'):
-            lines += [r['summary'], '']
+            lines += [_md_escape(r['summary']), '']
         for block in str(r.get('notes') or '').split('\n\n'):
             if block.strip():
-                lines += [block.strip(), '']
+                lines += [_md_escape(block.strip()), '']
         if r.get('next_steps'):
-            lines += ['What I would do differently: ' + r['next_steps'], '']
+            lines += ['What I would do differently: ' + _md_escape(r['next_steps']), '']
         for e in r.get('evidence') or []:
             if isinstance(e, dict) and e.get('url'):
                 label = e.get('summary') or e.get('type') or 'evidence'
-                lines.append(f'- Evidence: [{label}]({e["url"]})')
-        lines += ['', f'Record: {link("index.html")}#{r.get("id", "")}', '']
-    licence = cfg.get('content_licence', 'unknown')
-    lines += [f'Licence: {licence}. Published by {cfg["name"]}. Corrections welcome.',
-              '']
+                lines.append(f'- Evidence: {_md_link(label, e["url"])}')
+        lines += ['', 'Record: ' + _md_link(r.get('id', ''),
+                                            link('index.html') + '#' + r.get('id', '')), '']
+    licence = _md_escape(cfg.get('content_licence', 'unknown'))
+    lines += [f'Licence: {licence}. Published by {_md_escape(cfg["name"])}. '
+              'Corrections welcome.', '']
     return '\n'.join(lines)
 
 
-def _guide_changelog(guide, records):
-    superseded = _supersession_edges(records)
+def _guide_changelog(guide, records, edges=None):
+    superseded = edges if edges is not None else _supersession_edges(records)
     live = [r for r in records if r['id'] not in superseded]
     by_edition = {}
     for record in live:
         by_edition.setdefault(_approved_edition(record), []).append(record)
-    lines = [f'# Changelog: {guide["title"]}', '']
+    lines = [f'# Changelog: {_md_escape(guide["title"])}', '']
     for edition in sorted(by_edition, reverse=True):
-        lines += [f'## {edition}', '']
+        lines += [f'## {_md_escape(edition)}', '']
         for record in sorted(by_edition[edition], key=lambda r: r.get('title', '')):
-            lines.append(f'- Added or revised: {record.get("title", "")}')
+            lines.append(f'- Added or revised: {_md_escape(record.get("title", ""))}')
         lines.append('')
-    if superseded:
-        by_id = {r['id']: r for r in records}
+    by_id = {r['id']: r for r in records}
+    retired = []
+    for target, pairs in superseded.items():
+        old = by_id.get(target)
+        if old is None:
+            continue
+        for newer, edge in pairs:
+            retired.append((old, newer, edge))
+    if retired:
         lines += ['## Retired', '']
-        for target in sorted(superseded, key=lambda t: by_id.get(t, {}).get('title', t)):
-            old = by_id.get(target)
-            if old is None:
-                continue
-            newer, edge = superseded[target]
-            when = f', {edge["at"]}' if edge.get('at') else ''
-            note = f': {edge["note"]}' if edge.get('note') else ''
-            lines.append(f'- {old.get("title", target)} superseded by '
-                         f'{newer.get("title", newer["id"])}{when}{note}')
+        for old, newer, edge in sorted(retired,
+                                       key=lambda item: (item[0].get('title', ''),
+                                                         item[1].get('title', ''))):
+            when = f", {edge['at']}" if edge.get('at') else ''
+            note = f": {edge['note']}" if edge.get('note') else ''
+            lines.append(f'- {_md_escape(old.get("title", old["id"]))} superseded by '
+                         f'{_md_escape(newer.get("title", newer["id"]))}{_md_escape(when)}'
+                         f'{_md_escape(note)}')
         lines.append('')
     return '\n'.join(lines)
 
@@ -975,7 +1035,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     counts = {}
     for guide in guides:
         found = _series_records(root, guide['series'], preview, audience)
-        counts[guide['series']] = len(_guide_items(found, _supersession_edges(found)))
+        counts[guide['series']] = len(_guide_items(found, edges))
     (guides_dir / 'index.html').write_text(
         _guides_index(cfg, guides, counts, preview, audience), encoding='utf-8')
     for guide in guides:
@@ -987,14 +1047,16 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         for edition in editions:
             (series_dir / f'{edition}.html').write_text(
                 _guide_page(cfg, guide, series_records, edition, preview, '../../',
-                            audience), encoding='utf-8')
+                            audience, editions=editions, edges=edges), encoding='utf-8')
             (series_dir / f'{edition}.md').write_text(
-                _guide_markdown(cfg, guide, series_records, edition), encoding='utf-8')
+                _guide_markdown(cfg, guide, series_records, edition, editions=editions,
+                                edges=edges), encoding='utf-8')
         (series_dir / 'index.html').write_text(
-            _guide_page(cfg, guide, series_records, 'latest', preview, '../../', audience),
+            _guide_page(cfg, guide, series_records, 'latest', preview, '../../', audience,
+                        editions=editions, edges=edges),
             encoding='utf-8')
         (series_dir / 'changelog.md').write_text(
-            _guide_changelog(guide, series_records), encoding='utf-8')
+            _guide_changelog(guide, series_records, edges=edges), encoding='utf-8')
 
     media = Path(root) / 'media'
     if media.is_dir():

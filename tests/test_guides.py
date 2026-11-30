@@ -137,6 +137,83 @@ class TestGuides(unittest.TestCase):
             errors, _ = validate_tree(root)
             self.assertTrue(any('supersedes cycle' in e for e in errors), errors)
 
+
+    def test_citation_is_rendered_per_edition(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [practice(id='p', title='P')])
+            (root / 'config/guides.json').write_text(json.dumps({'guides': [
+                {'series': 'working-with-ai', 'title': 'Working with AI',
+                 'citation': 'Example, edition {edition}.'}]}), encoding='utf-8')
+            site = build(root)
+            html = (site / 'guides/working-with-ai/index.html').read_text(encoding='utf-8')
+            self.assertIn('Cite this edition: Example, edition 2026-11.', html)
+            md = (site / 'guides/working-with-ai/2026-11.md').read_text(encoding='utf-8')
+            self.assertIn('Citation: Example, edition 2026-11.', md)
+
+    def test_editions_and_changelog_are_linked(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                practice(id='later', title='Later practice'),
+                practice(id='earlier', title='Earlier practice',
+                         review_history=[{'status': 'approved', 'at': '2026-10-02'}]),
+            ])
+            series_guide(root)
+            site = build(root)
+            html = (site / 'guides/working-with-ai/index.html').read_text(encoding='utf-8')
+            for target in ('2026-10.html', '2026-10.md', '2026-11.html',
+                           '2026-11.md', 'changelog.md'):
+                self.assertIn(target, html)
+
+    def test_multiple_successors_are_all_listed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                practice(id='old', title='Old practice'),
+                practice(id='new-one', title='New one', supersedes=[
+                    {'id': 'old', 'at': '2026-11-05', 'note': 'First replacement.'}]),
+                practice(id='new-two', title='New two', supersedes=[
+                    {'id': 'old', 'at': '2026-11-06', 'note': 'Second replacement.'}]),
+            ])
+            series_guide(root)
+            site = build(root)
+            index = (site / 'index.html').read_text(encoding='utf-8')
+            start = index.index('id="old"')
+            article = index[start:index.index('</article>', start)]
+            self.assertIn('New one', article)
+            self.assertIn('New two', article)
+            guide = (site / 'guides/working-with-ai/index.html').read_text(encoding='utf-8')
+            self.assertIn('New one', guide)
+            self.assertIn('New two', guide)
+
+    def test_cross_series_supersession_is_retired_in_the_old_guide(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                practice(id='old', title='Old practice', series='series-a'),
+                practice(id='new', title='New practice', series='series-b', supersedes=[
+                    {'id': 'old', 'at': '2026-11-05', 'note': 'Moved series.'}]),
+            ])
+            (root / 'config/guides.json').write_text(json.dumps({'guides': [
+                {'series': 'series-a', 'title': 'Series A'},
+                {'series': 'series-b', 'title': 'Series B'}]}), encoding='utf-8')
+            site = build(root)
+            old_guide = (site / 'guides/series-a/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('id="old"', old_guide)
+            self.assertIn('Retired', old_guide)
+            self.assertIn('href="../../index.html#new"', old_guide)
+            new_guide = (site / 'guides/series-b/index.html').read_text(encoding='utf-8')
+            self.assertIn('id="new"', new_guide)
+
+    def test_markdown_escapes_record_text(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [practice(
+                id='p', title='# [A] *B*', summary='A [link] and *stars*',
+                notes='- dash')])
+            series_guide(root)
+            site = build(root)
+            md = (site / 'guides/working-with-ai/2026-11.md').read_text(encoding='utf-8')
+            self.assertIn('## \\# \\[A\\] \\*B\\*', md)
+            self.assertIn('A \\[link\\] and \\*stars\\*', md)
+            self.assertIn('\\- dash', md)
+
     def test_imported_dangling_supersession_is_a_warning(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [practice(
