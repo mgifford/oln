@@ -32,7 +32,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Validation, export allowlist, private/pending exclusion | Implemented and tested |
 | Reviewable updates to published records | Implemented, tested, used (9 applied) |
 | Import with reconciliation and persistent exclusions | Implemented, tested, used (2 compilations) |
-| Local drafts and selective promotion | Implemented and tested |
+| Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |
 | Source monitoring (commit, file, ETag) | Implemented, tested, used (17 sources) |
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
