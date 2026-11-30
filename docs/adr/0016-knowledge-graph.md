@@ -61,11 +61,14 @@ The graph is a **derived representation** of the public export, not a second kno
 - There is no high-degree penalty, concept hierarchy or claim-level evidence coverage.
 - Pairwise comparison is acceptable at 49 records and bounded by the rare-feature cutoff, but
   it is still O(n²).
-- No website neighborhood or MCP tools yet; those are the next slice.
+- Record cards in the knowledge library show backlinks, shared sources and a separately
+  labelled suggestion list. Topic and event pages stay focused on their own records. There is no
+  unexpected-connections page, concept explorer or MCP tool yet.
 - Only the public scope is built. Team and private graphs would need independently constructed
   outputs, not a filtered public one.
 
 ## Implementation
 
-`core/graph.py`, `scripts/oln.py graph`, `tests/test_graph.py`. This is the first milestone;
-website presentation and MCP tools are not included.
+`core/graph.py`, `scripts/oln.py graph`, `tests/test_graph.py`, and the related-knowledge
+section on record cards in the knowledge library. Topic and event pages are unchanged. MCP tools
+and a cross-record explorer are not included.

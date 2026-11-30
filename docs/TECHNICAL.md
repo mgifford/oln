@@ -272,6 +272,11 @@ Structural edges (`references`, `cites`, `has-topic`, `asserts`, evidence, `inve
 their reasons, and are never rendered as facts. There is no database, AI provider or graph
 library.
 
+Record cards in the knowledge library include a related-knowledge section: **Referenced by**,
+**Shared sources** and, separately, **Suggested connections** with the reason and a "not a
+finding" note. Topic and event pages stay focused on their own records. All of it is plain HTML
+and works without JavaScript.
+
 ## Federation and software updates
 
 These are independent operations.

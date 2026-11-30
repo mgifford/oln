@@ -47,11 +47,12 @@ def _source_label(titles, url):
     return url
 
 
-def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT):
+def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows=None):
     root = Path(root)
     cfg = json.loads((root / 'config/node.json').read_text(encoding='utf-8'))
     node = cfg['id']
-    rows = public_records(root, preview=False, audience=audience)
+    if rows is None:
+        rows = public_records(root, preview=False, audience=audience)
     topic_labels = _topic_labels(root)
 
     nodes, edge_set = {}, set()
@@ -100,6 +101,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT):
                 source_titles[sid].add(source['title'].strip())
             snode = add(_node(node, 'source', sid), 'source',
                         _source_label(source_titles[sid], url))
+            nodes[snode]['url'] = url
             edge(rnode, snode, 'cites')
 
         for item in record.get('evidence') or []:
@@ -114,6 +116,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT):
             source_urls[sid] = url
             snode = add(_node(node, 'source', sid), 'source',
                         _source_label(source_titles.get(sid, set()), url))
+            nodes[snode]['url'] = url
             claim = item.get('claim')
             target = claim_nodes.get(claim, rnode)
             stance = item.get('stance') or 'informs'
@@ -310,3 +313,58 @@ def shortest_path(graph, start, end, max_hops=4):
 
 def record_node(node, record_id):
     return _node(node, 'record', record_id)
+
+
+def neighborhoods(graph):
+    """Per-record backlinks, shared sources and suggestions for a page section."""
+    nodes = {item['id']: item for item in graph['nodes']}
+    prefix = f"oln:{graph['manifest']['node']}:record:"
+
+    def short(node_id):
+        return node_id[len(prefix):] if node_id.startswith(prefix) else node_id
+
+    record_ids = {node_id for node_id, item in nodes.items() if item['type'] == 'record'}
+    cites, source_records, backlinks = defaultdict(set), defaultdict(set), defaultdict(list)
+    for edge in graph['edges']:
+        if edge['type'] == 'cites' and edge['source'] in record_ids:
+            cites[edge['source']].add(edge['target'])
+            source_records[edge['target']].add(edge['source'])
+        elif (edge['type'] == 'references' and edge['source'] in record_ids
+              and edge['target'] in record_ids):
+            backlinks[edge['target']].append(edge['source'])
+
+    suggestion_map = defaultdict(list)
+    for suggestion in graph['suggestions']:
+        if suggestion['source'] in record_ids and suggestion['target'] in record_ids:
+            suggestion_map[suggestion['source']].append((suggestion, suggestion['target']))
+            suggestion_map[suggestion['target']].append((suggestion, suggestion['source']))
+
+    result = {}
+    for rid in record_ids:
+        shared = []
+        for sid in sorted(cites[rid]):
+            others = sorted(source_records[sid] - {rid})
+            if not others:
+                continue
+            shared.append({
+                'label': nodes[sid]['label'],
+                'url': nodes[sid].get('url', ''),
+                'records': [{'id': short(other), 'title': nodes[other]['label']}
+                            for other in others],
+            })
+        suggestions = []
+        for suggestion, other in sorted(
+                suggestion_map[rid], key=lambda item: (-item[0]['score'], item[1])):
+            suggestions.append({
+                'id': short(other),
+                'title': nodes[other]['label'],
+                'score': suggestion['score'],
+                'explanation': suggestion['explanation'],
+            })
+        result[short(rid)] = {
+            'backlinks': [{'id': short(other), 'title': nodes[other]['label']}
+                          for other in sorted(backlinks[rid])],
+            'shared_sources': shared[:5],
+            'suggestions': suggestions[:5],
+        }
+    return result

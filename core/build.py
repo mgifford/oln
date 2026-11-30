@@ -110,7 +110,45 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public'):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
-def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None):
+def _neighborhood_html(data, prefix, sub):
+    """Render related knowledge derived from the graph; suggestions stay separate."""
+    if not data:
+        return ''
+    parts = []
+    backlinks = data.get('backlinks') or []
+    if backlinks:
+        items = ''.join(
+            f'<li><a href="{prefix}index.html#{esc(item["id"])}">{esc(item["title"])}</a></li>'
+            for item in backlinks)
+        parts.append(f'<{sub}>Referenced by</{sub}><ul>{items}</ul>')
+    shared = data.get('shared_sources') or []
+    if shared:
+        items = []
+        for entry in shared:
+            records = ', '.join(
+                f'<a href="{prefix}index.html#{esc(item["id"])}">{esc(item["title"])}</a>'
+                for item in entry['records'])
+            source = (f'<a href="{esc(entry["url"])}">{esc(entry["label"])}</a>'
+                      if entry.get('url') else esc(entry['label']))
+            items.append(f'<li>{source} — also cited by {records}</li>')
+        parts.append(f'<{sub}>Shared sources</{sub}><ul>{"".join(items)}</ul>')
+    suggestions = data.get('suggestions') or []
+    if suggestions:
+        items = ''.join(
+            f'<li><a href="{prefix}index.html#{esc(item["id"])}">{esc(item["title"])}</a>: '
+            f'{esc(item["explanation"])} '
+            f'<span class="meta">(score {item["score"]:.2f}; suggested, not reviewed)</span>'
+            '</li>' for item in suggestions)
+        parts.append(
+            f'<{sub}>Suggested connections</{sub}>'
+            '<p class="meta">Generated from uncommon shared sources or topics. '
+            'A suggestion is not a finding.</p>'
+            f'<ul>{items}</ul>')
+    return ''.join(parts)
+
+
+def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None,
+                   neighborhood=None):
     head, sub = f'h{level}', f'h{level + 1}'
     verification = r.get('verification', 'unverified')
     meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}',
@@ -281,6 +319,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             f'<{head}>{esc(r["title"])}</{head}>'
             f'<p class="meta">{". ".join(meta)}.</p>'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
+            f'{_neighborhood_html(neighborhood, prefix, sub)}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
             f'{annotations}{readings}{reconciliation_html}{experiment_html}'
             f'<{sub}>What supports this</{sub}>'
@@ -294,7 +333,7 @@ def _sorted_rows(rows):
 
 
 def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None,
-           audience='public'):
+           audience='public', neighborhoods=None):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -306,7 +345,8 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
     for kind in order:
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
-        cards = ''.join(_render_record(r, prefix, registry, events, 3, titles)
+        cards = ''.join(_render_record(r, prefix, registry, events, 3, titles,
+                                       (neighborhoods or {}).get(r['id']))
                         for r in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
 
@@ -455,12 +495,13 @@ def _topics_index(cfg, buckets, registry, preview, audience='public'):
 
 
 def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=None,
-                audience='public'):
+                audience='public', neighborhoods=None):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
         intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
-        listing = ''.join(_render_record(r, '../', registry, events, 3, titles)
+        listing = ''.join(_render_record(r, '../', registry, events, 3, titles,
+                                         (neighborhoods or {}).get(r['id']))
                           for r in records)
     else:
         intro = (f'<p>No published records in this topic yet. Records appear here after '
@@ -499,7 +540,7 @@ def _events_index(cfg, rows, events, preview, audience='public'):
 
 
 def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None,
-                audience='public'):
+                audience='public', neighborhoods=None):
     name = event.get('name', event_id) if event else event_id
     details = []
     if event:
@@ -517,11 +558,13 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
     parts = [f'<h2>{esc(name)}</h2>{intro}']
     if summary:
         parts.append('<h3>Summary</h3>')
-        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles)
+        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles,
+                                            (neighborhoods or {}).get(r['id']))
                              for r in summary))
     if rest:
         parts.append('<h3>Records from this event</h3>')
-        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles)
+        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles,
+                                            (neighborhoods or {}).get(r['id']))
                              for r in rest))
     elif not summary:
         parts.append('<p>No published records from this event yet. Records appear here '
@@ -693,8 +736,12 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     registry = load_registry(root)
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
+    from .graph import build_graph, neighborhoods as graph_neighborhoods
+    neighborhoods = graph_neighborhoods(
+        build_graph(root, audience=audience, rows=rows))
     (out / 'index.html').write_text(
-        _index(cfg, rows, preview, registry, '', events, titles, audience), encoding='utf-8')
+        _index(cfg, rows, preview, registry, '', events, titles, audience, neighborhoods),
+        encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
@@ -723,7 +770,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     for event_id in set(by_event) | set(events):
         (events_dir / f'{event_id}.html').write_text(
             _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
-                        registry, events, preview, titles, audience), encoding='utf-8')
+                        registry, events, preview, titles, audience),
+            encoding='utf-8')
 
     media = Path(root) / 'media'
     if media.is_dir():

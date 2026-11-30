@@ -1,5 +1,6 @@
 import contextlib, io, json, pathlib, tempfile, unittest
 
+from core.build import build
 from core.cli import main
 from core.graph import build_graph, shortest_path
 from core.model import source_id
@@ -116,6 +117,28 @@ class TestPath(unittest.TestCase):
             self.assertEqual(reverse[0]['direction'], 'reverse')
             self.assertIsNone(shortest_path(graph, 'oln:test-node:record:a',
                                             'oln:test-node:record:missing'))
+
+
+class TestNeighborhoods(unittest.TestCase):
+    def test_backlinks_shared_sources_and_suggestions_are_separate(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', sources=[
+                    {'url': 'https://example.org/rare', 'title': 'Rare source'}]),
+                record(id='b', title='B', review_status='approved', sources=[
+                    {'url': 'https://example.org/rare/', 'title': 'Rare source'}]),
+                record(id='c', title='C', review_status='approved', related=['a']),
+            ])
+            site = build(root)
+            html = (site / 'index.html').read_text(encoding='utf-8')
+            start = html.index('id="a"')
+            article = html[start:html.index('</article>', start)]
+            self.assertIn('Referenced by', article)
+            self.assertIn('C', article)
+            self.assertIn('Shared sources', article)
+            self.assertIn('Rare source', article)
+            self.assertIn('Suggested connections', article)
+            self.assertIn('A suggestion is not a finding', article)
 
 
 class TestCommands(unittest.TestCase):
