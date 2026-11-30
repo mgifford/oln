@@ -545,6 +545,30 @@
           }
         }
       }
+    },
+    "assisted_by": {
+      "type": "array",
+      "description": "AI assistance in preparing this record, disclosed per record so readers can weigh it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

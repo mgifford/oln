@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 37, team 0, private 0 |
-| Tests | 252, all passing |
+| Tests | 256, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -58,7 +58,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Youth health data sources | 2 records: 7 U.S. general sources, plus the NSCH Indigenous children brief (2022-2024) |
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
-| AI assistance | Not implemented, deliberately |
+| AI-assisted drafting | Disclosed per record in `assisted_by`; human review required; no runtime AI provider |
 | Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |
 | Private/team hosting (second repository, encryption) | Not implemented; the build supports it, the home does not exist |
 | Template extraction | Not implemented, deliberately deferred |

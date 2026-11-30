@@ -1,14 +1,21 @@
 {
   "record_id": "us-youth-health-data-sources",
   "status": "applied",
-  "base": "ab1cd9900d915ae944d0c74402734c08e7cf0a300f01f582d2678985991ee44d",
+  "base": "598d38ecba3ebc69a4a170db778e01323145aa6e97eb6dbf4e823854a64391d0",
   "base_status": "approved",
   "created_at": "2026-11-30",
-  "origin": "editorial: keep terminology in our own voice",
+  "origin": "editorial: disclose AI assistance",
   "add_sources": [],
   "set_sources": [],
   "set_fields": {
-    "summary": "A starting set of U.S. sources for youth health data: national surveys, state comparisons and data centres. They provide context, denominators and comparison, but these seven are general youth sources rather than Indigenous-specific ones. The NSCH page links an Indigenous-specific children's health brief, recorded separately here. One entry is trade press summarising a commercial ranking."
+    "assisted_by": [
+      {
+        "tool": "DeepSeek Harness",
+        "model": "deepseek-flash",
+        "role": "drafting",
+        "at": "2026-11-30"
+      }
+    ]
   },
   "updated_at": "2026-11-30",
   "applied_at": "2026-11-30",

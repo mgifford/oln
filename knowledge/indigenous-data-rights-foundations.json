@@ -115,6 +115,21 @@
       "at": "2026-11-30",
       "by": "Mike Gifford",
       "note": "Assessed from abstracts and quoted Article 31 text; the UN page, Wiley and IHS full texts were blocked from this network. The sufficiency claim is attributed to the commentaries, not presented as this node's finding."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Disclose AI assistance: drafted with DeepSeek Harness, sources read and reviewed by a person.",
+      "change": "update"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
     }
   ]
 }

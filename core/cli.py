@@ -956,6 +956,39 @@ def cmd_software_update(root, args):
     return 0
 
 
+def cmd_share(root, args):
+    matches = find_record(root, args.id)
+    if len(matches) != 1:
+        print(f'error: no single record {args.id!r}', file=sys.stderr)
+        return 1
+    _path, record = matches[0]
+    if record.get('visibility') != 'public' or record.get('review_status') != 'approved':
+        print('error: only approved public records can be shared; this one is '
+              f"{record.get('visibility')}/{record.get('review_status')}", file=sys.stderr)
+        return 1
+    cfg = load(root / 'config/node.json')
+    base = (cfg.get('base_url') or '').rstrip('/')
+    link = f"{base}/index.html#{record.get('id')}" if base else f"index.html#{record.get('id')}"
+    verification = (record.get('verification') or 'unverified').replace('-', ' ')
+    print(record.get('title', ''))
+    print()
+    print(record.get('summary', ''))
+    print()
+    print(f'Link: {link}')
+    print(f'Verification: {verification}')
+    if record.get('assisted_by'):
+        labels = []
+        for item in record['assisted_by']:
+            label = item.get('tool', '')
+            if item.get('model'):
+                label += f" ({item['model']})"
+            if item.get('role'):
+                label += f", {item['role']}"
+            labels.append(label)
+        print('AI assistance: ' + '; '.join(labels))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -1034,6 +1067,9 @@ def build_parser():
     software_update.add_argument('--from', dest='source', required=True)
     software_update.add_argument('--apply', action='store_true')
     software_update.add_argument('--backup', default='')
+
+    share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
+    share.add_argument('id')
 
     template = sub.add_parser('export-template',
                               help='write a blank node without this node\'s content')
@@ -1201,7 +1237,7 @@ def main(argv=None):
         'federate-export': cmd_federate_export, 'federate-import': cmd_federate_import,
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
-        'export-template': cmd_export_template,
+        'export-template': cmd_export_template, 'share': cmd_share,
         'software-status': cmd_software_status, 'software-update': cmd_software_update,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,

@@ -1,4 +1,4 @@
-import json, tempfile, unittest
+import contextlib, io, json, tempfile, unittest
 
 from core.cli import main
 from tests.support import node, record
@@ -85,6 +85,29 @@ class TestReflectiveCommands(unittest.TestCase):
             lesson = next(r for r in saved.values() if r['type'] == 'lesson')
             self.assertEqual(lesson['outcome'], 'failed')
             self.assertEqual(lesson['review_status'], 'pending')
+
+
+class TestShare(unittest.TestCase):
+    def test_share_prints_title_summary_link_and_caveat(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', title='One', summary='A shareable summary.',
+                                   review_status='approved', visibility='public')])
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(['--root', str(root), 'share', 'one']), 0)
+            text = out.getvalue()
+            self.assertIn('One', text)
+            self.assertIn('A shareable summary.', text)
+            self.assertIn('https://example.org/index.html#one', text)
+            self.assertIn('Verification: unverified', text)
+
+    def test_share_refuses_a_pending_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one')])
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                self.assertEqual(main(['--root', str(root), 'share', 'one']), 1)
+            self.assertIn('only approved public records', err.getvalue())
 
 
 class TestReviewWorkflow(unittest.TestCase):

@@ -76,6 +76,21 @@
       "by": "Mike Gifford",
       "note": "Reworded the summary to use Indigenous in our own voice; the official category remains in the source title.",
       "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Disclose AI assistance: drafted with DeepSeek Harness, sources read and reviewed by a person.",
+      "change": "update"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
     }
   ]
 }

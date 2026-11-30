@@ -399,6 +399,18 @@ Tribal Nations as legal entities. Source titles are quoted as written; summaries
 follow the guidance. Validation warns on terms worth reviewing, and imports report terminology
 found in the document.
 
+## AI assistance
+
+Records may be drafted with a model, and the record says so:
+
+```json
+"assisted_by": [{"tool": "DeepSeek Harness", "model": "deepseek-flash", "role": "drafting"}]
+```
+
+The page shows "AI-assisted", a person reviews and approves, and a model may not supply
+evidence or approve anything. `python3 scripts/oln.py share <record-id>` prints a Slack-ready
+summary, link and verification caveat.
+
 ## Sources and their identity
 
 Every source gets a stable id derived from its normalised URL, so two records citing the same

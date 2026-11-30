@@ -119,6 +119,16 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         meta.append(f'Captured: {esc(r["captured_at"])}')
     if r.get('licence') and r['licence'] != 'unknown':
         meta.append(f'Licence: {esc(r["licence"])}')
+    if r.get('assisted_by'):
+        labels = []
+        for item in r['assisted_by']:
+            label = item.get('tool', '')
+            if item.get('model'):
+                label += f" ({item['model']})"
+            if item.get('role'):
+                label += f", {item['role']}"
+            labels.append(label)
+        meta.append('AI-assisted: ' + '; '.join(labels))
     if r.get('question_status'):
         state = r['question_status']
         readable = {'open': 'open', 'testing': 'being tested',

@@ -94,6 +94,12 @@ class TestValidateRecord(unittest.TestCase):
         self.assertTrue(any('annotations[1].id is required' in e for e in errors))
         self.assertTrue(any('annotations[1].node is required' in e for e in errors))
 
+    def test_assisted_by_needs_a_tool(self):
+        errors, _ = validate_record(record(assisted_by=[{'model': 'x'}]))
+        self.assertTrue(any('assisted_by[1].tool is required' in e for e in errors))
+        errors, _ = validate_record(record(assisted_by='x'))
+        self.assertTrue(any('assisted_by must be a list' in e for e in errors))
+
     def test_bad_date(self):
         errors, _ = validate_record(record(captured_at='yesterday'))
         self.assertTrue(any('ISO date' in e for e in errors))

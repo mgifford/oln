@@ -98,6 +98,21 @@
       "at": "2026-11-30",
       "by": "Mike Gifford",
       "note": "Read the origins archive, Sam Heard's history and the DHCF interview in full. The formal lineage is GEHR and Australian informatics, not an Aboriginal health service; the 2010 NT deployment and the practice-shaped priorities rest on the architect's account."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Disclose AI assistance: drafted with DeepSeek Harness, sources read and reviewed by a person.",
+      "change": "update"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
     }
   ]
 }

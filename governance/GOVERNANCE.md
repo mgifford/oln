@@ -144,6 +144,16 @@ not the same as reviewing it: the reviewed revision is recorded separately, and 
 creates a review task rather than a record. Nothing is imported, quoted or summarised
 automatically, and a source's licence is recorded at review time rather than assumed.
 
+## AI assistance
+
+- A model may draft a record, a summary or an analysis. A person reviews and approves it.
+- Disclose the assistance in `assisted_by` on the record: tool, model and role. The page shows
+  it as "AI-assisted".
+- A model must not supply evidence, invent a source, claim verification, or approve a record.
+- Approval still means a person published the text; it does not mean the text is verified.
+- `ai_processing` on a record remains a permission for future runtime use. No runtime AI is
+  configured (`ai.provider: none`).
+
 ## Terminology
 
 - Use **Indigenous** in this node's own words. Name the specific Nation or community when known.

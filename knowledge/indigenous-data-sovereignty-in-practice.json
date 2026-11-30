@@ -66,6 +66,21 @@
       "at": "2026-11-30",
       "by": "Mike Gifford",
       "note": "Assessed from Crossref metadata and the open abstract. The full text is paywalled, so the claims are limited to the abstract and were not checked against the article's methods or results."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Disclose AI assistance: drafted with DeepSeek Harness, sources read and reviewed by a person.",
+      "change": "update"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
     }
   ]
 }

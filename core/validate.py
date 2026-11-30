@@ -217,6 +217,23 @@ def validate_record(record, topic_ids=None):
         for term, guidance in term_hits(record.get(key)):
             warnings.append(f'{key} contains {term!r}: {guidance}')
 
+    assisted = record.get('assisted_by')
+    if assisted is not None:
+        if not isinstance(assisted, list):
+            errors.append('assisted_by must be a list')
+        else:
+            for index, item in enumerate(assisted, 1):
+                if not isinstance(item, dict):
+                    errors.append(f'assisted_by[{index}] must be an object')
+                    continue
+                if not _is_text(item.get('tool')):
+                    errors.append(f'assisted_by[{index}].tool is required')
+                if 'at' in item and not (isinstance(item['at'], str)
+                                         and DATE_RE.fullmatch(item['at'])):
+                    errors.append(f'assisted_by[{index}].at must be an ISO date')
+                for key in sorted(set(item) - {'tool', 'model', 'role', 'at'}):
+                    warnings.append(f'assisted_by[{index}] has unknown field {key!r}')
+
     for key in sorted(set(record) - KNOWN_FIELDS):
         warnings.append(f'unknown field {key!r} is not exported or validated')
 

@@ -112,6 +112,18 @@ class TestClaims(unittest.TestCase):
             self.assertNotIn('Other evidence', html)
 
 
+class TestAssistanceDisclosure(unittest.TestCase):
+    def test_ai_assistance_is_rendered(self):
+        assisted = record(id='assisted', review_status='approved',
+                          assisted_by=[{'tool': 'DeepSeek Harness',
+                                        'model': 'deepseek-flash', 'role': 'drafting'}])
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [assisted])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('AI-assisted: DeepSeek Harness (deepseek-flash), drafting', html)
+
+
 class TestExport(unittest.TestCase):
     def test_verification_and_evidence_survive_export(self):
         with tempfile.TemporaryDirectory() as d:

@@ -80,6 +80,21 @@
       "at": "2026-11-30",
       "by": "Mike Gifford",
       "note": "Read the four-page brief through a text-rendering proxy after direct fetches were blocked. Claims and figures are the brief's own; not independently re-analysed."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Disclose AI assistance: drafted with DeepSeek Harness, sources read and reviewed by a person.",
+      "change": "update"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
     }
   ]
 }
