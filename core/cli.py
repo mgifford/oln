@@ -1024,6 +1024,14 @@ def cmd_share(root, args):
     return 0
 
 
+def cmd_export_bookmarks(root, args):
+    from .bookmarks import export
+    count = export(root, args.out)
+    print(f'Wrote {count} source(s) to {args.out} as Netscape bookmarks.')
+    print('Import it into Linkding, Linkwarden, Shaarli or a browser.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -1102,6 +1110,10 @@ def build_parser():
     software_update.add_argument('--from', dest='source', required=True)
     software_update.add_argument('--apply', action='store_true')
     software_update.add_argument('--backup', default='')
+
+    bookmarks = sub.add_parser('export-bookmarks',
+                               help='export sources as a standard bookmarks file')
+    bookmarks.add_argument('--out', required=True)
 
     share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
     share.add_argument('id')
@@ -1275,6 +1287,7 @@ def main(argv=None):
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'export-template': cmd_export_template, 'share': cmd_share,
+        'export-bookmarks': cmd_export_bookmarks,
         'software-status': cmd_software_status, 'software-update': cmd_software_update,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,

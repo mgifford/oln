@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 37, team 0, private 0 |
-| Tests | 258, all passing |
+| Tests | 262, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -49,8 +49,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
 | Claims with attached evidence | Implemented, tested, seeded on 2 records |
-| Source identity, catalogue and sources page | Implemented and tested; 215 unique sources |
+| Source identity, catalogue and sources page | Implemented and tested; 251 unique sources |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
+| Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
 | Indigenous health and data sovereignty | 11 records, 1 testing and 2 open questions; Canadian practice case added |

@@ -23,6 +23,20 @@ is archived. Licences are the repository's stated SPDX identifier.
 | [linkwarden](https://github.com/linkwarden/linkwarden) | Self-hosted collaborative bookmark manager | AGPL-3.0 | 2026-11-26 | Reference only |
 | [linkding](https://github.com/sissbruecker/linkding) | Minimal self-hosted bookmark manager | MIT | 2026-11-13 | Reference only |
 
+## Reuse in practice
+
+The bookmark apps above are a **handoff**, not a dependency. `export-bookmarks` writes the
+Netscape bookmarks format that Linkding, Linkwarden, Shaarli and browsers import, with each
+source's position and the records that cite it:
+
+```sh
+python3 scripts/oln.py export-bookmarks --out bookmarks.html
+```
+
+OLN keeps review, claims and evidence; the library keeps capture, tagging and archiving. There
+is no API integration and no import from a library yet — a library is the inbox, not the
+publisher.
+
 ## Concrete artefacts worth reusing
 
 1. **`ACCESSIBILITY.md/examples/TRUSTED_SOURCES.yaml`** (MIT) is already a machine-readable
