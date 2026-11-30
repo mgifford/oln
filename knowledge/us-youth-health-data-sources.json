@@ -1,0 +1,66 @@
+{
+  "id": "us-youth-health-data-sources",
+  "type": "resource",
+  "title": "U.S. youth health data sources",
+  "summary": "A starting set of U.S. sources for youth health data: national surveys, state rankings and data centres. They provide context, denominators and comparison, but none is Indigenous-specific, so use them alongside Nation or community data rather than instead of it. One entry is trade press summarising a commercial ranking, not a primary source.",
+  "topics": [
+    "youth",
+    "health",
+    "indigenous-youth"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.childhealthdata.org/browse/rankings-temp",
+      "title": "Data Resource Center: state rankings",
+      "position": "The Data Resource Center's state ranking tables from the National Survey of Children's Health. The path is marked 'temp'; if it moves, use childhealthdata.org."
+    },
+    {
+      "url": "https://opa.hhs.gov/adolescent-health/adolescent-health-data",
+      "title": "HHS Office of Population Affairs: adolescent health data",
+      "position": "The Office of Population Affairs' adolescent health data page, including a demographic profile of America's diverse adolescents and links to federal data sources."
+    },
+    {
+      "url": "https://actforyouth.org/adolescence/demographics/health.cfm",
+      "title": "ACT for Youth: youth statistics, health",
+      "position": "A sourced summary of national adolescent health statistics by topic: insurance, diet, activity, sleep, mental health, mortality and violence. Updated April 2025, with some New York examples."
+    },
+    {
+      "url": "https://www.cdc.gov/nchs/fastats/adolescent-health.htm",
+      "title": "CDC NCHS FastStats: adolescent health",
+      "position": "NCHS quick statistics on adolescent health, with links to the underlying tables and reports."
+    },
+    {
+      "url": "https://www.beckersbehavioralhealth.com/rankings/states-with-the-most-fewest-at-risk-youth/",
+      "title": "Becker's: states with the most and fewest at-risk youth",
+      "position": "Trade press reporting a WalletHub ranking of states on 15 education, employment and health metrics. A secondary ranking, not a primary data source, and the 'at-risk' framing needs care."
+    },
+    {
+      "url": "https://mchb.hrsa.gov/data-research/national-survey-childrens-health",
+      "title": "HRSA: National Survey of Children's Health",
+      "position": "The National Survey of Children's Health: national and state estimates on children's health, family context and care, including adolescent indicators."
+    },
+    {
+      "url": "https://datacenter.aecf.org/data#USA/1/0/char/0",
+      "title": "Annie E. Casey Foundation: KIDS COUNT Data Center",
+      "position": "State and national indicators of child and youth well-being, including the foundation's overall child well-being index."
+    }
+  ],
+  "claims": [],
+  "evidence": [],
+  "verification": "unverified",
+  "related": [
+    "openehr-indigenous-data-sovereignty-question"
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Read the ACT for Youth and OPA pages in full. CDC, HRSA, AECF, the Data Resource Center and Becker's returned 403 from this network; their descriptions are based on the sites' stated purpose and search results. Becker's is labelled as secondary trade press, and the temp path on the Data Resource Center is flagged."
+    }
+  ]
+}
