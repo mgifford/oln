@@ -1,4 +1,4 @@
-import contextlib, io, json, tempfile, unittest
+import contextlib, io, json, pathlib, tempfile, unittest
 
 from core.cli import main
 from tests.support import node, record
@@ -85,6 +85,35 @@ class TestReflectiveCommands(unittest.TestCase):
             lesson = next(r for r in saved.values() if r['type'] == 'lesson')
             self.assertEqual(lesson['outcome'], 'failed')
             self.assertEqual(lesson['review_status'], 'pending')
+
+
+class TestDraftFromHandoff(unittest.TestCase):
+    def test_draft_links_the_handoff_without_copying_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            handoff = pathlib.Path(d) / 'handoff.md'
+            handoff.write_text('# Secret title\n\n## Context\n\nSensitive detail.\n',
+                               encoding='utf-8')
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(['--root', str(root), 'draft',
+                                       '--from-handoff', str(handoff)]), 0)
+            draft = next((root / 'local/drafts').glob('*.md'))
+            text = draft.read_text(encoding='utf-8')
+            self.assertIn('handoff: ' + str(handoff), text)
+            self.assertIn('handoff_sha256: ', text)
+            self.assertIn('# Secret title', text)
+            self.assertNotIn('Sensitive detail.', text)
+            self.assertNotIn('event:', text)
+
+    def test_missing_handoff_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(main(['--root', str(root), 'draft',
+                                       '--from-handoff', str(pathlib.Path(d) / 'nope.md')]), 2)
+            self.assertIn('no handoff file', err.getvalue())
 
 
 class TestShare(unittest.TestCase):

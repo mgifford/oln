@@ -436,13 +436,48 @@ def cmd_doctor(root, args):
 
 
 def cmd_draft(root, args):
-    from .notes import create_draft
+    import hashlib
+    from .notes import create_draft, read_draft, render_draft
     cfg = load(root / 'config/node.json')
-    draft_id, path = create_draft(root, args.title, sources=args.source,
+    title = (args.title or '').strip()
+    handoff = None
+    if args.from_handoff:
+        source = Path(args.from_handoff).expanduser()
+        if not source.is_file():
+            print(f'error: no handoff file at {source}', file=sys.stderr)
+            return 2
+        text = source.read_text(encoding='utf-8', errors='replace')
+        if len(text) > 1_000_000:
+            print('error: handoff is larger than 1 MB; point at it instead', file=sys.stderr)
+            return 2
+        if not title:
+            import re
+            heading = re.search(r'^#\s+(.+)$', text, re.M)
+            if heading:
+                title = heading.group(1).strip()
+            else:
+                stem = re.sub(r'^\d{4}-\d{2}-\d{2}-', '', source.stem)
+                title = (stem.replace('-', ' ').strip().capitalize() or source.stem)
+        handoff = (source, hashlib.sha256(text.encode('utf-8')).hexdigest()[:16])
+    if not title:
+        print('error: give a title, or a handoff with a heading', file=sys.stderr)
+        return 2
+    draft_id, path = create_draft(root, title, sources=args.source,
                                   topics=args.topic, public_summary=args.summary,
                                   kind=args.type, cfg=cfg,
-                                  event=getattr(args, 'event', '') or current_event(root))
+                                  event=(args.event if handoff
+                                         else getattr(args, 'event', '') or current_event(root)))
+    if handoff:
+        draft = read_draft(root, draft_id, cfg)
+        draft['meta']['handoff'] = str(handoff[0])
+        draft['meta']['handoff_sha256'] = handoff[1]
+        draft['body'] = (f'Handoff: {handoff[0]}\nsha256: {handoff[1]}\n\n'
+                         + draft['body'])
+        path.write_text(render_draft(draft), encoding='utf-8')
     print(f'Created local draft {path.relative_to(root)} (not public, not committed).')
+    if handoff:
+        print(f'Linked handoff {handoff[0]} (sha256 {handoff[1]}).')
+        print('The handoff stays private; only the summary you write is ever promoted.')
     print('Fill in the detail, then promote the parts that are safe to publish.')
     print('Only public_summary and a "## Public notes" section are copied when you promote.')
     return 0
@@ -1120,7 +1155,9 @@ def build_parser():
 
 
     draft = sub.add_parser('draft', help='start a detailed local (private) note')
-    draft.add_argument('title')
+    draft.add_argument('title', nargs='?', default='')
+    draft.add_argument('--from-handoff', default='',
+                       help='point at a private handoff; only a pointer and hash are stored')
     draft.add_argument('--source', action='append', default=[])
     draft.add_argument('--topic', action='append', default=[])
     draft.add_argument('--type', default='lesson', choices=TYPES)

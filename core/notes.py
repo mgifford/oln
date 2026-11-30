@@ -29,7 +29,7 @@ from .model import (ID_RE, banned_host, contact_hits, record_file, safe_url, slu
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
-              'topics', 'event')
+              'topics', 'event', 'handoff', 'handoff_sha256')
 PUBLIC_SECTION = 'Public notes'
 SKELETON = """## Context
 
