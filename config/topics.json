@@ -37,6 +37,18 @@
       "label": "HTML"
     },
     {
+      "id": "indigenous",
+      "label": "Indigenous"
+    },
+    {
+      "id": "indigenous-health",
+      "label": "Indigenous health"
+    },
+    {
+      "id": "indigenous-youth",
+      "label": "Indigenous youth"
+    },
+    {
       "id": "interoperability",
       "label": "Interoperability"
     },

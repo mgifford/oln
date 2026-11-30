@@ -391,6 +391,14 @@ reconciling a published record stages a reviewable update.
 
 See `docs/FEDERATION.md` for the guarantees and the limits.
 
+## Writing about Indigenous peoples
+
+`docs/TERMINOLOGY.md` sets the wording for this node's own voice: **Indigenous** by default,
+Inuit rather than Eskimo, Inuktut or Inuktitut for the language, and "Tribal" only for US
+Tribal Nations as legal entities. Source titles are quoted as written; summaries and positions
+follow the guidance. Validation warns on terms worth reviewing, and imports report terminology
+found in the document.
+
 ## Sources and their identity
 
 Every source gets a stable id derived from its normalised URL, so two records citing the same

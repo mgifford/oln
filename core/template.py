@@ -12,7 +12,7 @@ from pathlib import Path
 TEMPLATE_ID = 'example-node'
 COPY_DIRS = ('core', 'scripts', 'schemas', 'tests', 'examples')
 COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore', 'VERSION')
-COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md')
+COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md', 'TERMINOLOGY.md')
 COPY_WORKFLOWS = ('pages.yml', 'link-check.yml', 'source-check.yml')
 
 NODE_CONFIG = {

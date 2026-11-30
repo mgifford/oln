@@ -19,6 +19,7 @@ import json, re
 from pathlib import Path
 
 from .model import ID_RE, banned_host, record_file, safe_url, slug, today, write_record
+from .terminology import term_hits
 
 EXCLUSIONS_PATH = 'config/import-exclusions.json'
 LINK_RE = re.compile(r'\[([^\]]*)\]\((https?://[^)\s]+)\)')
@@ -181,7 +182,8 @@ def _match(section, sources, by_url, by_title):
 def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason='',
          topics_map=None, ids_map=None, summaries_map=None, event=''):
     """Work out what an import would do. Returns (plan_dict)."""
-    document = parse_document(Path(path).read_text(encoding='utf-8'))
+    raw_text = Path(path).read_text(encoding='utf-8')
+    document = parse_document(raw_text)
     by_url, by_title, by_id = record_index(root)
     from . import updates as update_store
     staged = {u['record_id']: u for u in update_store.load_updates(root)
@@ -286,6 +288,7 @@ def plan(root, path, prefix='', kind='', topics=(), excludes=(), reason='',
         'topics': list(topics),
         'event': event,
         'shared': shared_all,
+        'terminology': sorted({term for term, _guidance in term_hits(raw_text)}),
     }
     result['missing_from_file'] = _missing_from_file(root, records)
     return result
@@ -407,6 +410,10 @@ def report(result, applied=None):
             lines.append(f"  ? {item['section']}: one annotation covers "
                          f"{len(item['urls'])} links")
 
+    if result.get('terminology'):
+        lines.append('Terminology to review: ' + ', '.join(result['terminology']))
+        lines.append('  Use Indigenous in this node\'s own words; use Inuit, Inuktut or '
+                     'Inuktitut, never Eskimo. Official names may keep their wording.')
     if result.get('missing_from_file'):
         lines.append('In the record but no longer in the document (kept):')
         for record_id, urls in result['missing_from_file']:

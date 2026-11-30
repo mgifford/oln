@@ -144,6 +144,15 @@ not the same as reviewing it: the reviewed revision is recorded separately, and 
 creates a review task rather than a record. Nothing is imported, quoted or summarised
 automatically, and a source's licence is recorded at review time rather than assumed.
 
+## Terminology
+
+- Use **Indigenous** in this node's own words. Name the specific Nation or community when known.
+- Never use "Eskimo"; use Inuit, and Inuktut or Inuktitut for the language.
+- "Tribal" is acceptable for US Tribal Nations as legal or political entities, not as a general
+  descriptor. "Indian" stays inside official names and quotations.
+- Quote a source's title as its author wrote it, and write positions in our own words. See
+  `docs/TERMINOLOGY.md`.
+
 ## Federation
 
 - Import is a proposal. A received record is pending until a maintainer here approves it; a

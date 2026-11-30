@@ -13,6 +13,7 @@ from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     RECONCILIATION_STATUSES,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
                     contact_hits, banned_host)
+from .terminology import term_hits
 
 
 def _is_text(value):
@@ -213,6 +214,8 @@ def validate_record(record, topic_ids=None):
         if contact_hits(record.get(key)):
             warnings.append(f'{key} looks like it contains an email address or phone '
                             f'number; contact details must not be published')
+        for term, guidance in term_hits(record.get(key)):
+            warnings.append(f'{key} contains {term!r}: {guidance}')
 
     for key in sorted(set(record) - KNOWN_FIELDS):
         warnings.append(f'unknown field {key!r} is not exported or validated')
