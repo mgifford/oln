@@ -172,7 +172,11 @@ def handle(root, method, params):
     if method == 'initialize':
         return {'protocolVersion': params.get('protocolVersion') or PROTOCOL,
                 'capabilities': {'tools': {}, 'resources': {}},
-                'serverInfo': {'name': SERVER, 'version': read_version(root)}}
+                'serverInfo': {'name': SERVER, 'version': read_version(root)},
+                'instructions': ('Approved public records only. Read AGENTS.md first. '
+                                 'Use search_records and get_record, cite the record URL, '
+                                 'and never propose writes through this server: changes go '
+                                 'through an issue or a pull request.')}
     if method == 'ping':
         return {}
     if method == 'tools/list':
