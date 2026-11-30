@@ -5,7 +5,7 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-01, commit `06771d5` (merge of the graph and guide branches) |
+| Measured | 2026-12-01, commit `f44b2d7` (source-change gaps) |
 | Knowledge records | 49, all approved |
 | Source references / unique URLs | 257 / 251 |
 | Sources with a readable title | 46 |
@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 49, team 0, private 0 |
-| Tests | 296, all passing (3.9 and 3.12) |
+| Tests | 302, all passing (3.9 and 3.12) |
 | Site | static, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -34,7 +34,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |
-| Source monitoring (commit, file, ETag) | Implemented, tested, used (17 sources) |
+| Source monitoring (commit, file, ETag) | Implemented, tested, used (17 sources); changed sources and records with no tracked source are listed on `/gaps.html` |
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
 | Link checking | Implemented, tested, weekly |
 | Source titles | Implemented, tested, used (46 sources) |
@@ -79,6 +79,11 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Private notes live outside the repository by convention (`local/`, gitignored), not by
   encryption.
 - The site is English-only and single-voice; independent annotations do not exist.
+- Source-change detection covers the 17 tracked sources. 35 of the 49 public records cite no
+  tracked source, so a change to their sources does not open a review task; `/gaps.html` calls
+  this a coverage limit, not a defect.
+- `/gaps.html` reads the committed `reports/source-state.json`. A `check-sources` run that is
+  not committed is not reflected on the page.
 - Supersession is a reviewer judgement, not proof that the new practice is better. ADR 0015
   Phase B (roles, notification and the objection window) is not implemented, so structural
   changes still need maintainer approval.
