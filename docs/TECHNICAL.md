@@ -275,8 +275,10 @@ library.
 Record cards in the knowledge library include a related-knowledge section: **Referenced by**,
 **Shared sources** and, separately, **Suggested connections** with the reason and a "not a
 finding" note. Topic and event pages stay focused on their own records. `/connections.html`
-lists the same suggestions as a review queue. All of it is plain HTML and works without
-JavaScript.
+lists the same suggestions as a review queue; `/gaps.html` lists deterministic review
+opportunities (records with no record edges, claims without their own evidence, questions
+without experiments, experiments without questions, records with no shared source or topic).
+All of it is plain HTML and works without JavaScript.
 
 ## Federation and software updates
 

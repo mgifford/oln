@@ -178,6 +178,52 @@ class TestConnectionsPage(unittest.TestCase):
             self.assertIn('not a judgement', html)
 
 
+class TestGapsPage(unittest.TestCase):
+    def test_page_lists_review_opportunities(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='lonely', title='Lonely', review_status='approved',
+                       topics=['testing'],
+                       claims=[{'id': 'c1', 'text': 'Unsupported claim.'}]),
+                record(id='q', type='question', title='Question', review_status='approved',
+                       question_status='open', topics=['testing']),
+                record(id='e', type='experiment', title='Experiment',
+                       review_status='approved', topics=['testing']),
+                record(id='shared', title='Shared', review_status='approved',
+                       topics=['testing']),
+            ])
+            site = build(root)
+            html = (site / 'gaps.html').read_text(encoding='utf-8')
+            self.assertIn('Knowledge gaps', html)
+            self.assertIn('No record-to-record connections', html)
+            self.assertIn('Lonely', html)
+            self.assertIn('Unsupported claim.', html)
+            self.assertIn('Questions without experiments', html)
+            self.assertIn('Experiments without questions', html)
+            self.assertIn('not quality judgements', html)
+
+    def test_clean_graph_has_no_gaps_at_these_definitions(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', topics=['testing'],
+                       related=['b'],
+                       claims=[{'id': 'c1', 'text': 'Supported.'}],
+                       evidence=[{'url': 'https://example.org/e', 'type': 'research',
+                                  'stance': 'supports', 'summary': 'Supports.',
+                                  'limitations': 'One study.', 'claim': 'c1',
+                                  'visibility': 'public', 'review_status': 'approved'}]),
+                record(id='b', title='B', review_status='approved', topics=['testing'],
+                       related=['a']),
+                record(id='q', type='question', title='Q', review_status='approved',
+                       question_status='open', topics=['testing']),
+                record(id='e', type='experiment', title='E', review_status='approved',
+                       topics=['testing'], question='q'),
+            ])
+            site = build(root)
+            html = (site / 'gaps.html').read_text(encoding='utf-8')
+            self.assertIn('No gaps at these definitions.', html)
+
+
 class TestCommands(unittest.TestCase):
     def test_build_stats_and_path(self):
         with tempfile.TemporaryDirectory() as d:

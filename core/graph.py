@@ -421,3 +421,71 @@ def find_paths(graph, start, end, max_hops=4, limit=3):
                 step['direction'] = 'reverse'
             queue.append((target, steps + [step], seen | {target}))
     return results
+
+
+def knowledge_gaps(graph, rows):
+    """Deterministic review opportunities derived from the public graph.
+
+    These are not quality judgements: a new or specialised record may reasonably have no
+    neighbours, and a claim may be intentionally record-level rather than evidence-linked.
+    """
+    nodes = {item['id']: item for item in graph['nodes']}
+    prefix = f"oln:{graph['manifest']['node']}:record:"
+
+    def short(node_id):
+        return node_id[len(prefix):] if node_id.startswith(prefix) else node_id
+
+    record_ids = {node_id for node_id, item in nodes.items() if item['type'] == 'record'}
+    record_edges = set()
+    for edge in graph['edges']:
+        if (edge['type'] in ('references', 'investigates', 'supersedes')
+                and edge['source'] in record_ids and edge['target'] in record_ids):
+            record_edges.add(edge['source'])
+            record_edges.add(edge['target'])
+
+    by_id = {record['id']: record for record in rows}
+    question_ids = {record['id'] for record in rows if record.get('type') == 'question'}
+    experiment_questions = {record.get('question') for record in rows
+                            if record.get('type') == 'experiment' and record.get('question')}
+
+    claims_without_evidence = []
+    for record in rows:
+        evidence_claims = {item.get('claim') for item in record.get('evidence') or []
+                           if isinstance(item, dict)}
+        for claim in record.get('claims') or []:
+            if not isinstance(claim, dict) or not claim.get('id'):
+                continue
+            if claim['id'] not in evidence_claims:
+                claims_without_evidence.append({
+                    'record': record['id'], 'claim': claim['id'],
+                    'text': claim.get('text', '')})
+
+    feature_counts = Counter()
+    record_features = {}
+    for record in rows:
+        features = set()
+        for topic in record.get('topics') or []:
+            features.add('topic:' + slug(topic))
+        for source in record.get('sources') or []:
+            url = source.get('url') if isinstance(source, dict) else None
+            sid = source_id(url) if url and safe_url(url) else None
+            if sid:
+                features.add('source:' + sid)
+        record_features[record['id']] = features
+        feature_counts.update(features)
+
+    return {
+        'records_without_edges': [record['id'] for record in rows
+                                  if prefix + record['id'] not in record_edges],
+        'claims_without_evidence': claims_without_evidence,
+        'questions_without_experiments': [record['id'] for record in rows
+                                           if record['id'] in question_ids
+                                           and record['id'] not in experiment_questions],
+        'experiments_without_questions': [record['id'] for record in rows
+                                          if record.get('type') == 'experiment'
+                                          and not record.get('question')],
+        'records_without_shared_features': [
+            record['id'] for record in rows
+            if not any(feature_counts[feature] > 1
+                       for feature in record_features[record['id']])],
+    }

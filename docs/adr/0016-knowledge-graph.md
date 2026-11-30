@@ -66,14 +66,14 @@ The graph is a **derived representation** of the public export, not a second kno
 - Record cards in the knowledge library show backlinks, shared sources and a separately
   labelled suggestion list. Topic and event pages stay focused on their own records. MCP exposes
   graph neighbors, bounded paths, shared sources and metrics. `/connections.html` lists the
-  suggestions as candidates for review. There is no concept explorer, gap report or review
-  workflow for accepting or rejecting a suggestion.
+  suggestions as candidates, and `/gaps.html` lists deterministic review opportunities. There is
+  no concept explorer or review workflow for accepting or rejecting a suggestion.
 - Only the public scope is built. Team and private graphs would need independently constructed
   outputs, not a filtered public one.
 
 ## Implementation
 
 `core/graph.py`, `scripts/oln.py graph`, `tests/test_graph.py`, the related-knowledge section on
-record cards in the knowledge library, `/connections.html`, and the read-only MCP tools
-`get_neighbors`, `find_paths`, `find_shared_sources` and `get_graph_metrics`. Topic and event
-pages are unchanged.
+record cards in the knowledge library, `/connections.html`, `/gaps.html`, and the read-only MCP
+tools `get_neighbors`, `find_paths`, `find_shared_sources` and `get_graph_metrics`. Topic and
+event pages are unchanged.

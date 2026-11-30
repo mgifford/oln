@@ -77,7 +77,7 @@ def _nav(cfg, current, preview, prefix=''):
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
              ('sources.html', 'Sources'), ('events/index.html', 'Events'),
              ('disagreements.html', 'Disagreements'), ('connections.html', 'Connections'),
-             ('contribute.html', 'Contribute')]
+             ('gaps.html', 'Gaps'), ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
@@ -575,6 +575,61 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
 
 
 
+def _gaps_page(cfg, rows, graph, preview, audience='public'):
+    from .graph import knowledge_gaps
+    gaps = knowledge_gaps(graph, rows)
+    titles = {record['id']: record.get('title', record['id']) for record in rows}
+
+    def link(record_id):
+        return (f'<a href="index.html#{esc(record_id)}">'
+                f'{esc(titles.get(record_id, record_id))}</a>')
+
+    sections = []
+    if gaps['records_without_edges']:
+        items = ''.join(f'<li>{link(rid)}</li>' for rid in gaps['records_without_edges'])
+        sections.append('<h3>No record-to-record connections '
+                        f'({len(gaps["records_without_edges"])})</h3>'
+                        '<p>No explicit reference, investigation or supersession in either '
+                        'direction. Suggested connections may still exist.</p>'
+                        f'<ul>{items}</ul>')
+    if gaps['claims_without_evidence']:
+        items = ''.join(
+            f'<li>{link(item["record"])} — {esc(item["text"])}</li>'
+            for item in gaps['claims_without_evidence'])
+        sections.append('<h3>Claims without their own evidence '
+                        f'({len(gaps["claims_without_evidence"])})</h3>'
+                        '<p>The record may have evidence attached to the record rather than '
+                        'to this claim.</p>' + f'<ul>{items}</ul>')
+    if gaps['questions_without_experiments']:
+        items = ''.join(f'<li>{link(rid)}</li>'
+                        for rid in gaps['questions_without_experiments'])
+        sections.append('<h3>Questions without experiments '
+                        f'({len(gaps["questions_without_experiments"])})</h3>'
+                        f'<ul>{items}</ul>')
+    if gaps['experiments_without_questions']:
+        items = ''.join(f'<li>{link(rid)}</li>'
+                        for rid in gaps['experiments_without_questions'])
+        sections.append('<h3>Experiments without questions '
+                        f'({len(gaps["experiments_without_questions"])})</h3>'
+                        f'<ul>{items}</ul>')
+    if gaps['records_without_shared_features']:
+        items = ''.join(f'<li>{link(rid)}</li>'
+                        for rid in gaps['records_without_shared_features'])
+        sections.append('<h3>No shared source or topic '
+                        f'({len(gaps["records_without_shared_features"])})</h3>'
+                        '<p>Nothing in this record is shared with another public record.</p>'
+                        f'<ul>{items}</ul>')
+    if sections:
+        body = ('<h2>Knowledge gaps</h2>'
+                '<p>Review opportunities, not quality judgements. A new or specialised record '
+                'may have few connections; a claim may deliberately sit at record level.</p>'
+                + ''.join(sections))
+    else:
+        body = ('<h2>Knowledge gaps</h2>'
+                '<p>No gaps at these definitions.</p>')
+    return _page(cfg, 'Gaps | ' + cfg['name'], body, 'Gaps', preview, '', audience)
+
+
 def _connections_page(cfg, graph, preview, audience='public'):
     nodes = {item['id']: item for item in graph['nodes']}
     prefix = f"oln:{graph['manifest']['node']}:record:"
@@ -707,7 +762,8 @@ def llms_text(cfg, rows):
              f'- [Federation manifest]({path("federation.json")})',
              f'- [Knowledge graph]({path("graph/manifest.json")})',
              f'- [Contribute]({path("contribute.html")})',
-             f'- [Connections]({path("connections.html")})']
+             f'- [Connections]({path("connections.html")})',
+             f'- [Knowledge gaps]({path("gaps.html")})']
     if repo:
         lines += [f'- [Agent guide]({repo}/blob/main/AGENTS.md)',
                   f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)']
@@ -791,6 +847,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
     (out / 'connections.html').write_text(
         _connections_page(cfg, graph, preview, audience), encoding='utf-8')
+    (out / 'gaps.html').write_text(
+        _gaps_page(cfg, rows, graph, preview, audience), encoding='utf-8')
     (out / 'llms.txt').write_text(llms_text(cfg, rows), encoding='utf-8')
     (out / 'sources.html').write_text(
         _sources_page(cfg, rows, preview, '', audience), encoding='utf-8')
