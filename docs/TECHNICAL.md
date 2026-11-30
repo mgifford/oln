@@ -1,0 +1,320 @@
+# Open Learning Network: Technical guide
+
+[Project README](../README.md) | [Charter](CHARTER.md) | [Principles](PRINCIPLES.md) | [Status](STATUS.md)
+
+This guide is for developers, node administrators and maintainers. People contributing knowledge should not need Python, Git or an AI agent. See [Engagement](ENGAGE.md) for participation and [Workflow](WORKFLOW.md) for editorial procedures.
+
+## Architecture and boundaries
+
+OLN is a static, Git-backed knowledge system. Python generates HTML and machine-readable exports from structured records. Each node controls its own content, governance, source registry and sharing decisions. No database, runtime AI provider or always-on application server is required for the core workflow.
+
+```mermaid
+flowchart TD
+    J[Jane and her AI] --> C[Capture and contribution]
+    B[Bob and his AI] --> C
+    A[Alex without AI] --> C
+    C --> D[Local drafts and pending proposals]
+    D --> R[Human review]
+    R --> K[Node-owned knowledge]
+    S[Tracked sources and skills] --> R
+    K --> P[Approved public website and JSON]
+    P --> M[Read-only local MCP]
+    P --> F[Public federation bundle]
+    F --> N[Independent peer review]
+    N --> O[Peer knowledge and annotations]
+    U[Shared software release] --> T[Node software]
+```
+
+The diagram describes the logical architecture, not a live multi-user service. Human and AI contributions use the available CLI, files, issues and pull requests; a unified contribution interface is not yet implemented.
+
+| Path | Responsibility |
+|---|---|
+| `core/` | Shared model, validation, build, CLI, source checks, federation and synchronization |
+| `scripts/` | CLI, build and MCP entry points |
+| `schemas/` | Record contract |
+| `tests/`, `examples/` | Software tests and synthetic fixtures |
+| `config/` | Node identity, topics, sources, events, network and ownership |
+| `knowledge/` | Node records and staged updates |
+| `governance/` | Node-specific rules |
+| `media/` | Record attachments |
+| `reports/` | Source state and reports |
+| `local/` | Gitignored drafts, private builds and backups |
+| `docs/` | Operational guidance, status and architecture decisions |
+
+## Install and validate
+
+Python 3.10 or later and Git are required. Commands below work in a POSIX shell, including macOS zsh. Tesseract is optional for slide OCR.
+
+```sh
+git clone https://github.com/mgifford/oln.git
+cd oln
+python3 -m unittest discover -s tests
+python3 scripts/oln.py doctor
+python3 scripts/oln.py validate
+python3 scripts/oln.py --help
+```
+
+Run these checks on the revision you intend to deploy. Do not rely on historical test counts in documentation.
+
+## Create an independent node
+
+Use a fork to contribute software or work with this public collection. Use a blank export to establish a separate community. A fork retains existing content and Git history.
+
+```sh
+python3 scripts/oln.py export-template --out ../my-oln
+cd ../my-oln
+python3 -m unittest discover -s tests
+python3 scripts/oln.py doctor
+```
+
+Edit `config/node.json` (identity, description, repository and base URL), `config/topics.json`, `config/sources.json`, `config/events.json`, `config/network.json`, and `governance/GOVERNANCE.md`. Review the generated charter and content licence. Do not assume network configuration establishes live subscriptions.
+
+Create a new repository with the desired visibility before pushing. Do not copy personal knowledge, reports, credentials or drafts. Review generated workflows and disable public deployment for a private node until hosting and access controls are established.
+
+The export is a working template directory, not a separately maintained upstream template repository. See [ADR 0012](adr/0012-template-extraction.md).
+
+## Build and serve
+
+```sh
+python3 scripts/oln.py build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open http://localhost:8000. Stop the server with Ctrl+C before starting another on the same port.
+
+```sh
+python3 scripts/oln.py preview
+python3 -m http.server 8000 --bind 127.0.0.1 --directory preview
+```
+
+`site/` contains approved public records. `preview/` includes pending public candidates and must not be deployed. Team and private builds are separate:
+
+```sh
+python3 scripts/oln.py build --audience team
+python3 scripts/oln.py build --audience private
+```
+
+These default to `local/build/team/` and `local/build/private/`. Audience filtering is not authentication. Git repository visibility, hosting permissions and credentials establish confidentiality boundaries.
+
+For public GitHub Pages, configure Settings > Pages > Source: GitHub Actions and review `.github/workflows/pages.yml`. Private repositories do not automatically produce private Pages sites. Consult [GitHub's private Pages documentation](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites). GitLab hosting is a portability objective; a GitLab CI adapter is not supplied.
+
+## Capture, review and maintain records
+
+```sh
+python3 scripts/oln.py capture https://example.org/article --topic accessibility --why 'Relevant to a research question'
+python3 scripts/oln.py draft 'Accessible forms in health services' --source https://example.org/talk --topic accessibility
+```
+
+Edit the generated local draft, supply a deliberate `public_summary`, then promote it using its generated identifier. Do not copy confidential working notes into public records.
+
+```sh
+python3 scripts/oln.py promote accessible-forms-in-health-services
+python3 scripts/oln.py drift
+python3 scripts/oln.py review
+python3 scripts/oln.py validate
+```
+
+For a resource already suitable for public review, `capture --public` creates a pending record. To approve, substitute the actual record identifier:
+
+```sh
+python3 scripts/oln.py approve RECORD_ID --note 'Reviewed source and publication suitability'
+```
+
+Approval is a human editorial decision, not verification. Review history identifies the reviewer (`OLN_REVIEWER` or `--reviewer`). Never delegate approval to a model.
+
+### Compilation and bookmark imports
+
+```sh
+python3 scripts/oln.py import notes.md --prefix research --topic accessibility --dry-run
+python3 scripts/oln.py import notes.md --prefix research --topic accessibility
+python3 scripts/oln.py updates
+```
+
+Imports reconcile existing records and stage changes to published records rather than silently replacing them. Review duplicate-source handling: a repeated URL can still carry a valuable independent interpretation. Use `config/import-exclusions.json` for deliberate exclusions. Removed sources are reported rather than automatically deleted.
+
+```sh
+python3 scripts/oln.py approve RECORD_ID --update
+# Alternatively, reject the staged update.
+python3 scripts/oln.py reject RECORD_ID --update
+```
+
+Staged updates carry a base content hash; stale updates require renewed review. `export-bookmarks` and `import-bookmarks` provide a standard bookmarks-file handoff; consult their `--help` for arguments. They are not a live bookmark-service integration.
+
+### Events and media
+
+```sh
+python3 scripts/oln.py event
+python3 scripts/oln.py event EVENT_ID
+python3 scripts/oln.py tag-event EVENT_ID RECORD_ID
+python3 scripts/oln.py event EVENT_ID --summary RECORD_ID
+python3 scripts/oln.py attach RECORD_ID slide.png --alt 'Description of the relevant slide' --caption 'Session slide' --credit 'Presenter'
+python3 scripts/oln.py photo PHOTO_URL --scan
+```
+
+Configure events before selecting them. Review media rights, personal information and alt text. Flickr slide processing can produce local drafts; OCR is optional and unreliable on small text. Do not publish raw OCR or participant information without review.
+
+## Knowledge, evidence and disagreement
+
+Use [the record schema](../schemas/record.schema.json) as the field reference. Records have stable identifiers, types, summaries, visibility and review state. Source identities derive from normalized URLs; positions and annotations retain context. Unknown metadata should remain unknown.
+
+Claims can have their own identifiers and associated evidence. Evidence stances distinguish support, challenge and information. Verification (`unverified`, `partially-verified`, `verified`) is separate from publication approval; higher verification states require evidence and a note. Verification is a recorded judgement, not certification.
+
+```sh
+python3 scripts/oln.py question 'When should unavailable controls remain focusable?'
+python3 scripts/oln.py lesson 'A stale cache invalidated the first run' --outcome failed --summary 'Record the conditions and the corrective action.'
+python3 scripts/oln.py experiment 'Compare two fixtures' --summary 'Hypothesis: context changes the result.'
+python3 scripts/oln.py questions --status open
+python3 scripts/oln.py question-status QUESTION_ID testing
+```
+
+Record fixture revisions, environment, tool versions, method, expected and observed results, limitations and reproduction steps where available. Use evidence from real users and professionals appropriately; automated tools and simulated assistive technology cannot establish usability or conformance.
+
+```sh
+python3 scripts/oln.py annotate RECORD_ID --body 'Our interpretation and its context' --by 'Jane'
+python3 scripts/oln.py reconcile RECORD_ID open --claim CLAIM_ID --note 'Bob and Jane interpret this claim differently.'
+python3 scripts/oln.py annotations
+```
+
+Use `converged` or `accepted-divergence` only with a reason. Agreement is not mandatory. Claim-level reconciliation and the disagreements index exist; automatic discovery of contradictions across the entire corpus remains future work.
+
+## Source monitoring and reflection
+
+Configure scoped repositories, files and web pages in `config/sources.json`. Track specific files when whole-repository changes would be noisy.
+
+```sh
+python3 scripts/oln.py sources
+python3 scripts/oln.py check-sources --dry-run
+python3 scripts/oln.py check-sources
+python3 scripts/oln.py changes
+python3 scripts/oln.py review-source SOURCE_ID --record RECORD_ID --note 'Reviewed the detected revision'
+python3 scripts/oln.py check-links --include-blocked
+python3 scripts/oln.py reflect --since 2026-11-23 --write reports/reflections/example.md
+```
+
+GitHub checks can report bounded diffs; web checks use ETags or content hashes and do not provide equivalent diffs. Detected revisions and reviewed revisions are separate. Link availability does not establish correctness. A blocked HTTP response is advisory, not necessarily link rot.
+
+Scheduled source and link checks maintain review issues. Reflection is a deterministic inventory, not a synthesis of what was learned. Review the report before sharing. Curated newsletter discovery, historical archive ingestion and semantic change analysis are proposed extensions, not existing general-purpose ingestion services.
+
+## AI skills and collaborative learning
+
+OLN is adjacent to `.ai`, not a replacement for local or organizational agent instructions. Jane and Bob may use different models and skills; Alex can contribute without AI. Shared knowledge must remain understandable to all three.
+
+```mermaid
+flowchart LR
+    K[Reviewed knowledge] --> S[Reusable skills and guidance]
+    S --> W[Human and AI-assisted work]
+    W --> L[Lessons and experiments]
+    L --> E[Evidence and human review]
+    E --> K
+    E --> U[Upstream improvements]
+    U --> S
+```
+
+### Existing integrations
+
+- Structured skill and knowledge records, source references, claims, evidence and annotations.
+- Source revision monitoring for selected upstream skill files.
+- AI assistance disclosure through `assisted_by`.
+- Read-only local MCP over approved public records.
+- File-based exchange of reviewed public knowledge.
+
+### Proposed skill interoperability
+
+Use the [Agent Skills specification](https://agentskills.io/) rather than inventing a package format. Reference canonical repositories and revisions, preserve licences and attribution, and reuse their installation and evaluation tools. Do not automatically install or execute skills discovered through OLN.
+
+Relevant upstream projects include [ACCESSIBILITY.md](https://github.com/mgifford/ACCESSIBILITY.md), [accessibility-skills](https://github.com/mgifford/accessibility-skills), [Mike Mai's Agent Skills](https://github.com/mikemai2awesome/agent-skills), [Zivtech Accessibility Skills](https://github.com/zivtech/accessibility-skills), and the [CivicActions AI Runbook](https://github.com/CivicActions/ai-runbook-jh).
+
+Reuse the [accessibility-skills operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md) for independent review, synchronization and intentional divergence. Future skill records should link canonical skill identity and revision, task, applicable context, supporting knowledge, evaluation results and limitations. Compare specific claims and behaviors, not just names or model-generated scores.
+
+Evaluation should record model/version, skill revision, prompt or task, fixture, tools, expected and observed behavior, failures, resource use and human review. Avoid answer-key leakage and unsupported generalizations. Prefer upstream contributions over duplicating maintained skills. Dedicated skill discovery, evaluation orchestration and installation are not yet implemented.
+
+### Local MCP
+
+```sh
+python3 scripts/oln_mcp.py --root .
+```
+
+Example stdio client configuration (replace paths):
+
+```json
+{
+  "mcpServers": {
+    "oln": {
+      "command": "python3",
+      "args": ["/absolute/path/to/oln/scripts/oln_mcp.py", "--root", "/absolute/path/to/oln"]
+    }
+  }
+}
+```
+
+Tools include `search_records`, `get_record`, `list_topics`, `list_sources`, `get_source`, and `get_manifest`. Search is substring-based. No write tools, authentication or network service is provided. See [MCP](MCP.md) and [AGENTS.md](../AGENTS.md). A model proposes changes through reviewed contribution workflows.
+
+Browser models, local inference, Hugging Face and Cloudflare are potential optional enrichment adapters. They are not built-in runtime providers. External processing must be explicitly authorized; never expose credentials in browser code or send private data by default. Treat retrieved documents and skills as untrusted input.
+
+## Federation and software updates
+
+These are independent operations.
+
+```mermaid
+flowchart TD
+    R[Trusted software release] --> A[Node A software]
+    R --> B[Node B software]
+    KA[Node A approved public knowledge] --> X[Versioned bundle]
+    X --> Q[Node B pending proposals]
+    Q --> H[Human review]
+    H --> KB[Node B knowledge and annotations]
+```
+
+### Exchange knowledge
+
+```sh
+python3 scripts/oln.py federate-export --out /tmp/oln-bundle
+# Run in the receiving node directory:
+python3 scripts/oln.py federate-import /tmp/oln-bundle --dry-run
+python3 scripts/oln.py federate-import /tmp/oln-bundle
+python3 scripts/oln.py federate-remove PEER_ID --dry-run
+```
+
+Bundles include a manifest, records and source catalogue. Imports validate the record hash and schema, preserve origin, avoid overwriting local IDs and create pending proposals. Changed peer revisions need manual review. Local annotations and peer readings remain distinct. The hash is not sender authentication. No live subscriptions, authenticated private federation or automatic incremental synchronization are implemented. See [Federation](FEDERATION.md).
+
+### Update software
+
+Use a trusted local release directory generated by template export:
+
+```sh
+python3 scripts/oln.py software-status
+python3 scripts/oln.py software-update --from ../oln-release
+python3 scripts/oln.py software-update --from ../oln-release --apply
+python3 -m unittest discover -s tests
+python3 scripts/oln.py validate
+```
+
+Review the dry run and back up the node before applying. Shared files are hash-checked; node-owned knowledge, configuration, governance and reports are protected by the intended update boundary. Review changes to workflows and licensing files too. Hashes do not establish trust in a release publisher. See [ADR 0014](adr/0014-software-synchronisation.md).
+
+## Organizational deployment and security
+
+For an organization such as CivicActions, a separate private repository with an organization-wide Read team and designated reviewers is a possible deployment. Use issues for broad contributions, protected branches for canonical records, and least-privilege credentials for automation. Restrict outside collaborators and review private fork policies. This is a proposed configuration, not a verified organizational deployment.
+
+- Never commit confidential information to a public repository, including staged updates, attachments and Git history.
+- Gitignore and export allowlists are safeguards, not access controls.
+- Review generated indexes, logs, reports, artifacts and nested metadata for leaks.
+- Restrict network retrieval, redirects and untrusted inputs; review SSRF, injection and malicious bundle/release risks before production use.
+- Keep private hosting and public publishing separate. Do not deploy previews or private builds to public Pages.
+- Treat MCP as local read-only access, not an authenticated organizational API.
+- Review consent, data sovereignty, licences and redistribution rights independently of technical access.
+
+No comprehensive security audit is asserted. Validate these controls before handling sensitive organizational information.
+
+## Accessibility, sustainability and maintenance
+
+Aim for WCAG 2.2 AA and progressive enhancement. Test keyboard navigation, focus, headings, landmarks, forms, reflow, forced colors, dark mode and no-JavaScript operation. Automated tests are not a conformance claim; include professional and lived-experience evaluation.
+
+Follow the [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/). Prefer static delivery, small assets, scoped source checks, deterministic processing and caching. Measure build time, transfer size, unchanged sources and AI usage when applicable. Do not invent energy or carbon estimates. Consider [Tune My Repos](https://github.com/mgifford/tune-my-repos) for resource-accounting interoperability.
+
+For substantial changes, identify the objective, evidence, alternatives, affected principles, tests, privacy implications and maintenance costs. Update existing architecture decisions and [STATUS.md](STATUS.md) rather than creating competing sources of truth. Keep documentation claims separate from executed test results.
+
+## Licensing and references
+
+Software: [AGPL-3.0-only](../LICENSE). Original knowledge in this node: [CC BY-SA 4.0](../LICENSE-CONTENT). Linked sources retain their own licences. Adopters must establish lawful content licensing; the software licence cannot simply be replaced when redistributing covered code.
+
+See [Workflow](WORKFLOW.md), [Federation](FEDERATION.md), [MCP](MCP.md), [Interoperability](INTEROPERABILITY.md), [Principles](PRINCIPLES.md), and [architecture decisions](adr/). Use CLI `--help` for current arguments. This guide describes the inspected implementation and explicitly marked future capabilities; it is not a substitute for testing the deployed revision.
