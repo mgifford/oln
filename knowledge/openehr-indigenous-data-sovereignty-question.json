@@ -1,0 +1,34 @@
+{
+  "id": "openehr-indigenous-data-sovereignty-question",
+  "type": "question",
+  "title": "What would Indigenous data sovereignty require of an openEHR-based shared health record?",
+  "summary": "Whether openEHR's archetype and provenance design can support community authority, patient-controlled sharing and records that follow the person rather than the institution, and what governance and procurement would still be required.",
+  "topics": [
+    "indigenous-health",
+    "data-governance",
+    "health",
+    "interoperability"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "question_status": "testing",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "sources": [],
+  "evidence": [],
+  "related": [
+    "openehr-indigenous-lineage",
+    "indigenous-data-governance-standards",
+    "indigenous-health-data-evaluation-question",
+    "health-interoperability",
+    "openehr-data-sovereignty-fit"
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Kept open and marked testing: the fit record is a first test, not an answer."
+    }
+  ]
+}

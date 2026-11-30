@@ -1,0 +1,120 @@
+{
+  "id": "indigenous-data-rights-foundations",
+  "type": "resource",
+  "title": "Indigenous data rights: the foundation and its limits",
+  "summary": "UNDRIP Article 31 grounds Indigenous data sovereignty in cultural heritage and self-determination. CARE and OCAP turn that into practice; in the United States, Indigenous nations exercise sovereignty through legal authority, data use agreements and Indigenous epidemiology centres.",
+  "topics": [
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html",
+      "title": "United Nations Declaration on the Rights of Indigenous Peoples",
+      "position": "The declaration text. Article 31 covers cultural heritage, traditional knowledge and intellectual property."
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/hpja.70055",
+      "title": "The time has come: Indigenous Peoples and data sovereignty",
+      "position": "Commentary arguing that Article 31 recognises Indigenous data sovereignty and that Indigenous Peoples must exercise it."
+    },
+    {
+      "url": "https://link.springer.com/chapter/10.1007/978-981-19-5554-9_1",
+      "title": "Indigenous data sovereignty: Kukutai and Taylor",
+      "position": "Chapter tracing the concept to the rights and interests of Indigenous peoples in data about their people, lifeways and territories."
+    },
+    {
+      "url": "https://www.ihs.gov/diabetes/files/?fileName=6831_Handout_Tribal_Data",
+      "title": "Tribal data sovereignty (IHS handout)",
+      "position": "Describes Tribal sovereignty over research, data use agreements and legal authority over data collected on Tribal lands or about citizens."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12197306/",
+      "title": "Rectifying genocidal data stewardship: sharing data with Tribal entities",
+      "position": "Commentary on sharing public health data with Tribes and Tribal Epidemiology Centers by default."
+    }
+  ],
+  "claims": [
+    {
+      "id": "undrip-foundation",
+      "text": "UNDRIP Article 31 is the foundation for Indigenous data sovereignty, but on its own it is not sufficient."
+    },
+    {
+      "id": "tribal-practice",
+      "text": "In the United States, Indigenous data sovereignty is exercised through legal authority, data use agreements and Indigenous epidemiology centres."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "undrip-foundation",
+      "summary": "Article 31 recognises rights to maintain, control, protect and develop cultural heritage, traditional knowledge and intellectual property.",
+      "limitations": "The UN page was blocked from this network; Article 31 wording was assessed from quotations in the commentaries.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/hpja.70055",
+      "type": "research",
+      "stance": "supports",
+      "claim": "undrip-foundation",
+      "summary": "Argues that Article 31 embodies Indigenous data sovereignty and that it must be exercised in practice.",
+      "limitations": "Full text returned 403 from this network; assessed from the abstract and search summary.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://link.springer.com/chapter/10.1007/978-981-19-5554-9_1",
+      "type": "research",
+      "stance": "supports",
+      "claim": "undrip-foundation",
+      "summary": "Locates data sovereignty in the rights and interests of Indigenous peoples in data about their people, lifeways and territories.",
+      "limitations": "Assessed from the chapter abstract, not the full chapter.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://www.ihs.gov/diabetes/files/?fileName=6831_Handout_Tribal_Data",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "tribal-practice",
+      "summary": "Sets out Tribal authority, data use agreements and data systems as ways to exercise sovereignty.",
+      "limitations": "The handout did not respond from this network; assessed from the search summary. Recheck from the United States.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12197306/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "tribal-practice",
+      "summary": "Argues for sharing public health data with Tribes and Tribal Epidemiology Centers by default.",
+      "limitations": "Assessed from the abstract and search summary.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
+  "verification": "partially-verified",
+  "verification_note": "Read the available abstracts and quoted Article 31 text; the full texts of the commentaries, the UN page and the IHS handout could not be opened from this network. The sufficiency claim is their argument, not this node's finding.",
+  "related": [
+    "indigenous-data-governance-standards",
+    "ihs-health-information-systems",
+    "openehr-indigenous-lineage"
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Assessed from abstracts and quoted Article 31 text; the UN page, Wiley and IHS full texts were blocked from this network. The sufficiency claim is attributed to the commentaries, not presented as this node's finding."
+    }
+  ]
+}
