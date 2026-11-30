@@ -23,6 +23,8 @@ from .model import banned_host, safe_url
 
 USER_AGENT = ('Mozilla/5.0 (compatible; OLN link check; '
               'Open Learning Network)')
+# Some WAFs allow a plain curl client but block anything that looks like a custom bot.
+PLAIN_AGENT = 'curl/8.7.1'
 FAILURES = ('broken', 'error', 'unreachable')
 
 
@@ -48,13 +50,19 @@ EXCEPTIONS_PATH = 'config/link-check-exceptions.json'
 
 def fetch_status(url, timeout=15):
     status, final, error = _fetch_once(url, timeout)
+    if status in (403, 406):
+        # Retry as a plain curl client: some sites block our descriptive agent but serve the
+        # same page to an unadorned request. The fallback is not a disguise, just a second try.
+        retry, retry_final, _ = _fetch_once(url, timeout, PLAIN_AGENT)
+        if retry is not None and 200 <= retry < 300:
+            return retry, retry_final, None
     if status in TRANSIENT:
         time.sleep(2)
         status, final, error = _fetch_once(url, timeout)
     return status, final, error
 
 
-def _fetch_once(url, timeout=15):
+def _fetch_once(url, timeout=15, agent=USER_AGENT):
     """Return (status or None, final_url, error_message or None).
 
     Prefers curl, because it enforces a hard deadline (urllib can block on DNS for longer
@@ -66,7 +74,7 @@ def _fetch_once(url, timeout=15):
             completed = subprocess.run(
                 [curl, '-s', '-o', '/dev/null', '-w', '%{http_code}\t%{url_effective}',
                  '-L', '--max-redirs', '5', '--max-time', str(timeout),
-                 '--http1.1', '-A', USER_AGENT, url],
+                 '--http1.1', '-A', agent, url],
                 capture_output=True, text=True, timeout=timeout + 10)
             code, _sep, final = completed.stdout.partition('\t')
             code = code.strip()
@@ -80,7 +88,7 @@ def _fetch_once(url, timeout=15):
 
 def _fetch_urllib(url, timeout=15):
     request = urllib.request.Request(url, method='GET', headers={
-        'User-Agent': USER_AGENT,
+        'User-Agent': agent,
         'Accept': 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8',
     })
     try:

@@ -6,7 +6,7 @@ listed at the end; do not estimate.
 | | |
 |---|---|
 | Measured | 2026-11-29, commit `7cf112c` (evidence and learning loop) |
-| Knowledge records | 47, all approved |
+| Knowledge records | 48, all approved |
 | Source references / unique URLs | 216 / 215 |
 | Sources with a readable title | 4 |
 | Evidence items | 8, across 4 records |
@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 37, team 0, private 0 |
-| Tests | 251, all passing |
+| Tests | 252, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -53,9 +53,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
-| Indigenous health and data sovereignty | 9 records, 1 testing and 2 open questions; the youth topic has no published records yet |
+| Indigenous health and data sovereignty | 10 records, 1 testing and 2 open questions; the youth topic now has the NSCH brief |
 | openEHR and Indigenous data authority | 1 fit-test record against CARE/OCAP and the six evaluation questions |
-| Youth health data sources | 1 record, 7 U.S. sources; general youth data, not Indigenous-specific |
+| Youth health data sources | 2 records: 7 U.S. general sources, plus the NSCH Indigenous children brief (2022-2024) |
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI assistance | Not implemented, deliberately |

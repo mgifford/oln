@@ -1,7 +1,8 @@
 import contextlib, http.server, json, tempfile, threading, unittest
 
 from core.cli import main
-from core.links import FAILURES, check, classify, collect, failures, report
+from core.links import (FAILURES, check, classify, collect, failures, fetch_status,
+                        report)
 from tests.support import node, record
 
 
@@ -16,9 +17,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 
+class AgentHandler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        blocked = 'OLN link check' in (self.headers.get('User-Agent') or '')
+        self.send_response(403 if blocked else 200)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
 @contextlib.contextmanager
-def serve():
-    server = http.server.HTTPServer(('127.0.0.1', 0), Handler)
+def serve(handler=Handler):
+    server = http.server.HTTPServer(('127.0.0.1', 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -72,6 +84,14 @@ class TestCollect(unittest.TestCase):
             ])
             self.assertEqual([url for _r, url in collect(root, 'two')],
                              ['https://example.org/b'])
+
+
+class TestAgentFallback(unittest.TestCase):
+    def test_a_page_that_blocks_our_agent_is_retried_plainly(self):
+        with serve(AgentHandler) as base:
+            status, final, error = fetch_status(f'{base}/ok')
+        self.assertEqual(status, 200)
+        self.assertIsNone(error)
 
 
 class TestCheck(unittest.TestCase):
