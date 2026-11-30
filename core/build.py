@@ -76,7 +76,8 @@ def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
              ('sources.html', 'Sources'), ('events/index.html', 'Events'),
-             ('disagreements.html', 'Disagreements'), ('contribute.html', 'Contribute')]
+             ('disagreements.html', 'Disagreements'), ('connections.html', 'Connections'),
+             ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
@@ -574,6 +575,45 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
 
 
 
+def _connections_page(cfg, graph, preview, audience='public'):
+    nodes = {item['id']: item for item in graph['nodes']}
+    prefix = f"oln:{graph['manifest']['node']}:record:"
+
+    def short(node_id):
+        return node_id[len(prefix):] if node_id.startswith(prefix) else node_id
+
+    suggestions = graph.get('suggestions') or []
+    if suggestions:
+        cards = []
+        for suggestion in suggestions:
+            left, right = suggestion['source'], suggestion['target']
+            reasons = [reason['label'] for reason in suggestion['reasons']
+                       if reason.get('specific')]
+            cards.append(
+                '<article><h3><a href="index.html#{left}">{left_title}</a> and '
+                '<a href="index.html#{right}">{right_title}</a></h3>'
+                '<p>{explanation}</p>'
+                '<p class="meta">Score {score:.2f}; generated from {reasons}. '
+                'Suggested, not reviewed; not a finding.</p></article>'.format(
+                    left=esc(short(left)),
+                    right=esc(short(right)),
+                    left_title=esc(nodes.get(left, {}).get('label', short(left))),
+                    right_title=esc(nodes.get(right, {}).get('label', short(right))),
+                    explanation=esc(suggestion.get('explanation', '')),
+                    score=suggestion.get('score', 0),
+                    reasons=esc(', '.join(reasons) or 'shared features')))
+        body = ('<h2>Connections</h2>'
+                '<p>Records that share an uncommon source or topic. These are generated '
+                'candidates for a person to review; they are not relationships and not '
+                'findings.</p>' + ''.join(cards))
+    else:
+        body = ('<h2>Connections</h2>'
+                '<p>No suggested connections at the current threshold. This is not a '
+                'judgement that the knowledge is disconnected.</p>')
+    return _page(cfg, 'Connections | ' + cfg['name'], body, 'Connections', preview,
+                 '', audience)
+
+
 def _disagreements(cfg, rows, preview, prefix='', audience='public'):
     """Every record where readings or sources differ, so differences are discoverable."""
     groups = (('open', 'Open differences'), ('converged', 'Converged'),
@@ -666,7 +706,8 @@ def llms_text(cfg, rows):
              f'- [Source catalogue]({path("sources.json")})',
              f'- [Federation manifest]({path("federation.json")})',
              f'- [Knowledge graph]({path("graph/manifest.json")})',
-             f'- [Contribute]({path("contribute.html")})']
+             f'- [Contribute]({path("contribute.html")})',
+             f'- [Connections]({path("connections.html")})']
     if repo:
         lines += [f'- [Agent guide]({repo}/blob/main/AGENTS.md)',
                   f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)']
@@ -748,6 +789,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
+    (out / 'connections.html').write_text(
+        _connections_page(cfg, graph, preview, audience), encoding='utf-8')
     (out / 'llms.txt').write_text(llms_text(cfg, rows), encoding='utf-8')
     (out / 'sources.html').write_text(
         _sources_page(cfg, rows, preview, '', audience), encoding='utf-8')

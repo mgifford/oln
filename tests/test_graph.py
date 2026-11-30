@@ -151,6 +151,33 @@ class TestNeighborhoods(unittest.TestCase):
             self.assertIn('A suggestion is not a finding', article)
 
 
+class TestConnectionsPage(unittest.TestCase):
+    def test_page_lists_suggestions_as_candidates(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='Alpha', review_status='approved', sources=[
+                    {'url': 'https://example.org/rare', 'title': 'Rare source'}]),
+                record(id='b', title='Beta', review_status='approved', sources=[
+                    {'url': 'https://example.org/rare/', 'title': 'Rare source'}]),
+            ])
+            site = build(root)
+            html = (site / 'connections.html').read_text(encoding='utf-8')
+            self.assertIn('Alpha', html)
+            self.assertIn('Beta', html)
+            self.assertIn('Suggested, not reviewed', html)
+            self.assertIn('not a finding', html)
+            self.assertIn('index.html#a', html)
+            self.assertIn('index.html#b', html)
+
+    def test_empty_page_does_not_call_records_disconnected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', title='One', review_status='approved')])
+            site = build(root)
+            html = (site / 'connections.html').read_text(encoding='utf-8')
+            self.assertIn('No suggested connections', html)
+            self.assertIn('not a judgement', html)
+
+
 class TestCommands(unittest.TestCase):
     def test_build_stats_and_path(self):
         with tempfile.TemporaryDirectory() as d:

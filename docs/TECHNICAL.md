@@ -274,8 +274,9 @@ library.
 
 Record cards in the knowledge library include a related-knowledge section: **Referenced by**,
 **Shared sources** and, separately, **Suggested connections** with the reason and a "not a
-finding" note. Topic and event pages stay focused on their own records. All of it is plain HTML
-and works without JavaScript.
+finding" note. Topic and event pages stay focused on their own records. `/connections.html`
+lists the same suggestions as a review queue. All of it is plain HTML and works without
+JavaScript.
 
 ## Federation and software updates
 
