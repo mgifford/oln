@@ -1,0 +1,11 @@
+{
+  "guides": [
+    {
+      "series": "working-with-ai",
+      "title": "Working with AI",
+      "description": "Monthly, first-person notes on planning, reviewing and testing AI-assisted work, each with the evidence behind it.",
+      "intro": "This is a record of what I tried and what happened, not a set of recommendations. Each item names the evidence so you can judge whether it applies to your work. Where an item has been replaced, it is listed as retired rather than quietly rewritten.",
+      "citation": "Mike Gifford, Working with AI (edition 2026-11), Open Learning Network."
+    }
+  ]
+}

@@ -14,6 +14,35 @@
   ],
   "additionalProperties": true,
   "properties": {
+    "series": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Optional guide this record belongs to, for example working-with-ai. A monthly guide is generated from the records that share the value."
+    },
+    "supersedes": {
+      "type": "array",
+      "description": "Practices this record replaces (ADR 0015). The old record is not edited; the build shows the reverse edge and a Superseded label.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Id of the practice being replaced."
+          },
+          "at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "ISO date of the decision."
+          },
+          "note": {
+            "type": "string",
+            "description": "Why it was replaced. Required when this record is public."
+          }
+        }
+      }
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$",

@@ -8,7 +8,7 @@ import hashlib, json, shutil
 from pathlib import Path
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
-                    source_id, AUDIENCE_RANK, visible_to)
+                    source_id, AUDIENCE_RANK, visible_to, ID_RE)
 from .events import load_events, describe
 from .federation import MANIFEST_VERSION
 from .validate import export_errors
@@ -29,6 +29,7 @@ CSS = (
     'nav ul{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0}'
     'input,select,textarea,button{font:inherit;max-width:100%}'
     '[hidden]{display:none}'
+    '@media print{nav{display:none}article{break-inside:avoid}}'
 )
 
 
@@ -76,6 +77,7 @@ def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
              ('sources.html', 'Sources'), ('events/index.html', 'Events'),
+             ('guides/index.html', 'Guides'),
              ('disagreements.html', 'Disagreements'), ('contribute.html', 'Contribute')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
@@ -110,7 +112,8 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public'):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
 
 
-def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None):
+def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None,
+                   edges=None):
     head, sub = f'h{level}', f'h{level + 1}'
     verification = r.get('verification', 'unverified')
     meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}',
@@ -277,10 +280,30 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                          'text; it does not mean the claim was tested or verified.</p>')
     steps = (f'<{sub}>Next steps</{sub}><p>{esc(r["next_steps"])}</p>'
              if r.get('next_steps') else '')
+    superseded = ''
+    newer_info = (edges or {}).get(r['id'])
+    if newer_info:
+        newer, edge = newer_info
+        when = f' on {esc(edge["at"])}' if edge.get('at') else ''
+        note = f' — {esc(edge["note"])}' if edge.get('note') else ''
+        superseded = (f'<p class="meta superseded"><strong>Superseded</strong> by '
+                      f'<a href="{prefix}index.html#{esc(newer["id"])}">'
+                      f'{esc(newer.get("title", newer["id"]))}</a>{when}{note}.</p>')
+    supersedes_html = ''
+    if r.get('supersedes'):
+        items = ''.join(
+            '<li><a href="{prefix}index.html#{target}">{label}</a>{when}{note}</li>'.format(
+                prefix=prefix, target=esc(edge.get('id', '')),
+                label=esc((titles or {}).get(edge.get('id'), edge.get('id', ''))),
+                when=f' on {esc(edge["at"])}' if edge.get('at') else '',
+                note=f' — {esc(edge["note"])}' if edge.get('note') else '')
+            for edge in r['supersedes'] if isinstance(edge, dict))
+        if items:
+            supersedes_html = f'<{sub}>Supersedes</{sub}><ul>{items}</ul>'
     return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
             f'<{head}>{esc(r["title"])}</{head}>'
-            f'<p class="meta">{". ".join(meta)}.</p>'
-            f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}'
+            f'<p class="meta">{". ".join(meta)}.</p>{superseded}'
+            f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}{supersedes_html}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
             f'{annotations}{readings}{reconciliation_html}{experiment_html}'
             f'<{sub}>What supports this</{sub}>'
@@ -293,8 +316,22 @@ def _sorted_rows(rows):
     return sorted(ordered, key=lambda r: r.get('captured_at') or '', reverse=True)
 
 
+def _supersession_edges(records):
+    """old id -> (new record, edge), computed from the supersedes lists (ADR 0015)."""
+    by_id = {r['id']: r for r in records}
+    edges = {}
+    for record in records:
+        for edge in record.get('supersedes') or []:
+            if not isinstance(edge, dict):
+                continue
+            target = edge.get('id')
+            if isinstance(target, str) and target in by_id:
+                edges.setdefault(target, (record, edge))
+    return edges
+
+
 def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None,
-           audience='public'):
+           audience='public', edges=None):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -306,7 +343,7 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
     for kind in order:
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
-        cards = ''.join(_render_record(r, prefix, registry, events, 3, titles)
+        cards = ''.join(_render_record(r, prefix, registry, events, 3, titles, edges)
                         for r in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
 
@@ -455,12 +492,12 @@ def _topics_index(cfg, buckets, registry, preview, audience='public'):
 
 
 def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=None,
-                audience='public'):
+                audience='public', edges=None):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
         intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
-        listing = ''.join(_render_record(r, '../', registry, events, 3, titles)
+        listing = ''.join(_render_record(r, '../', registry, events, 3, titles, edges)
                           for r in records)
     else:
         intro = (f'<p>No published records in this topic yet. Records appear here after '
@@ -499,7 +536,7 @@ def _events_index(cfg, rows, events, preview, audience='public'):
 
 
 def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None,
-                audience='public'):
+                audience='public', edges=None):
     name = event.get('name', event_id) if event else event_id
     details = []
     if event:
@@ -517,11 +554,11 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
     parts = [f'<h2>{esc(name)}</h2>{intro}']
     if summary:
         parts.append('<h3>Summary</h3>')
-        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles)
+        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles, edges)
                              for r in summary))
     if rest:
         parts.append('<h3>Records from this event</h3>')
-        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles)
+        parts.append(''.join(_render_record(r, '../', registry, events, 4, titles, edges)
                              for r in rest))
     elif not summary:
         parts.append('<p>No published records from this event yet. Records appear here '
@@ -633,6 +670,209 @@ def llms_text(cfg, rows):
     return '\n'.join(lines)
 
 
+GUIDES_FILE = 'config/guides.json'
+
+
+def load_guides(root):
+    """Guides configured for this node. An absent file means no guides."""
+    path = Path(root) / GUIDES_FILE
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding='utf-8'))
+    guides = []
+    for item in data.get('guides', []):
+        if not isinstance(item, dict) or not isinstance(item.get('series'), str):
+            raise ValueError(f'{GUIDES_FILE}: every guide needs a series id')
+        if not ID_RE.fullmatch(item['series']):
+            raise ValueError(f'{GUIDES_FILE}: series {item["series"]!r} must match '
+                             f'[a-z0-9][a-z0-9-]*')
+        if not isinstance(item.get('title'), str) or not item['title'].strip():
+            raise ValueError(f'{GUIDES_FILE}: guide {item["series"]!r} needs a title')
+        guides.append(item)
+    return guides
+
+
+def _approved_edition(record):
+    """YYYY-MM of the latest approval, else the capture month, else 'undated'."""
+    dates = [entry.get('at') for entry in record.get('review_history') or []
+             if isinstance(entry, dict) and entry.get('status') == 'approved'
+             and isinstance(entry.get('at'), str)]
+    if dates:
+        return max(dates)[:7]
+    captured = record.get('captured_at')
+    if isinstance(captured, str) and len(captured) >= 7:
+        return captured[:7]
+    return 'undated'
+
+
+def _series_records(root, series, preview, audience):
+    """Full records in one series. PUBLIC_FIELDS drops review_history, so read records."""
+    allowed = ('approved', 'pending') if preview else ('approved',)
+    found = []
+    for _path, record, error in iter_records(root):
+        if error or not isinstance(record, dict):
+            continue
+        if record.get('series') != series:
+            continue
+        if record.get('review_status') not in allowed or not visible_to(record, audience):
+            continue
+        found.append(record)
+    return found
+
+
+def _guide_items(records, superseded=None, upto=None):
+    """Current items, newest edition first, with superseded records excluded."""
+    live = [r for r in records if r['id'] not in (superseded or {})]
+    if upto is not None:
+        live = [r for r in live if _approved_edition(r) <= upto]
+    return sorted(live, key=lambda r: (_approved_edition(r), r.get('title', '')),
+                  reverse=True)
+
+
+def _guide_item(record, prefix):
+    rid = esc(record.get('id', ''))
+    parts = [
+        f'<h3 id="{rid}">{esc(record.get("title", ""))}</h3>',
+        '<p class="meta">'
+        + esc(str(record.get('type', 'practice')).capitalize())
+        + f' | approved {esc(_approved_edition(record))}'
+        + f' | verification: {esc(record.get("verification", "unverified"))}</p>',
+    ]
+    if record.get('summary'):
+        parts.append(f'<p>{esc(record["summary"])}</p>')
+    if record.get('notes'):
+        parts.append(_paragraphs(record['notes']))
+    if record.get('next_steps'):
+        parts.append('<h4>What I would do differently</h4>'
+                     f'<p>{esc(record["next_steps"])}</p>')
+    evidence = [e for e in (record.get('evidence') or [])
+                if isinstance(e, dict) and e.get('url')]
+    if evidence:
+        items = ''.join(
+            '<li><a href="{url}">{label}</a>{summary}</li>'.format(
+                url=esc(e['url']), label=esc(e.get('type', 'evidence')),
+                summary=': ' + esc(e.get('summary', '')) if e.get('summary') else '')
+            for e in evidence)
+        parts.append(f'<h4>Evidence</h4><ul>{items}</ul>')
+    parts.append(f'<p class="meta">Record: <a href="{prefix}index.html#{rid}">{rid}</a></p>')
+    return '<article>' + ''.join(parts) + '</article>'
+
+
+def _guide_page(cfg, guide, records, edition, preview, prefix, audience):
+    superseded = _supersession_edges(records)
+    rows = _guide_items(records, superseded, None if edition == 'latest' else edition)
+    shown = {r['id'] for r in rows}
+    toc = ''.join(f'<li><a href="#{esc(r.get("id", ""))}">{esc(r.get("title", ""))}</a></li>'
+                  for r in rows)
+    label = 'Latest edition' if edition == 'latest' else f'Edition {esc(edition)}'
+    body = (f'<h2>{esc(guide["title"])}</h2>'
+            f'<p>{label}. {esc(guide.get("description", ""))}</p>'
+            + _paragraphs(guide.get('intro', ''))
+            + (f'<nav aria-label="In this edition"><h3>In this edition</h3>'
+               f'<ul>{toc}</ul></nav>' if toc else
+               '<p>No practices in this edition yet. Items appear after a reviewer '
+               'approves them.</p>')
+            + ''.join(_guide_item(r, prefix) for r in rows))
+    by_id = {r['id']: r for r in records}
+    retired = [(by_id[target], newer, edge)
+               for target, (newer, edge) in superseded.items() if target in by_id]
+    if retired:
+        items = ''.join(
+            '<li>{old} superseded by {new}{when}{note}.</li>'.format(
+                old=esc(old.get('title', old['id'])),
+                new=(f'<a href="#{esc(newer["id"])}">{esc(newer.get("title", newer["id"]))}</a>'
+                     if newer['id'] in shown else
+                     esc(newer.get('title', newer['id']))),
+                when=f' on {esc(edge["at"])}' if edge.get('at') else '',
+                note=f' ({esc(edge["note"])})' if edge.get('note') else '')
+            for old, newer, edge in sorted(retired, key=lambda item: item[0].get('title', '')))
+        body += ('<h3>Retired</h3><p>These practices were replaced. Each old record keeps '
+                 f'its page and its text.</p><ul>{items}</ul>')
+    return _page(cfg, f'{guide["title"]} | {cfg["name"]}', body, 'Guides', preview,
+                 prefix, audience)
+
+
+def _guide_markdown(cfg, guide, records, edition):
+    base = (cfg.get('base_url') or '').rstrip('/')
+
+    def link(page):
+        return f'{base}/{page}' if base else page
+
+    rows = _guide_items(records, None if edition == 'latest' else edition)
+    lines = [f'# {guide["title"]}', '']
+    if edition != 'latest':
+        lines += [f'Edition {edition}.', '']
+    if guide.get('description'):
+        lines += [guide['description'], '']
+    for block in str(guide.get('intro', '')).split('\n\n'):
+        if block.strip():
+            lines += [block.strip(), '']
+    for r in rows:
+        lines += [f'## {r.get("title", "")}', '',
+                  f'Approved {_approved_edition(r)}. Type: {r.get("type", "")}.', '']
+        if r.get('summary'):
+            lines += [r['summary'], '']
+        for block in str(r.get('notes') or '').split('\n\n'):
+            if block.strip():
+                lines += [block.strip(), '']
+        if r.get('next_steps'):
+            lines += ['What I would do differently: ' + r['next_steps'], '']
+        for e in r.get('evidence') or []:
+            if isinstance(e, dict) and e.get('url'):
+                label = e.get('summary') or e.get('type') or 'evidence'
+                lines.append(f'- Evidence: [{label}]({e["url"]})')
+        lines += ['', f'Record: {link("index.html")}#{r.get("id", "")}', '']
+    licence = cfg.get('content_licence', 'unknown')
+    lines += [f'Licence: {licence}. Published by {cfg["name"]}. Corrections welcome.',
+              '']
+    return '\n'.join(lines)
+
+
+def _guide_changelog(guide, records):
+    superseded = _supersession_edges(records)
+    live = [r for r in records if r['id'] not in superseded]
+    by_edition = {}
+    for record in live:
+        by_edition.setdefault(_approved_edition(record), []).append(record)
+    lines = [f'# Changelog: {guide["title"]}', '']
+    for edition in sorted(by_edition, reverse=True):
+        lines += [f'## {edition}', '']
+        for record in sorted(by_edition[edition], key=lambda r: r.get('title', '')):
+            lines.append(f'- Added or revised: {record.get("title", "")}')
+        lines.append('')
+    if superseded:
+        by_id = {r['id']: r for r in records}
+        lines += ['## Retired', '']
+        for target in sorted(superseded, key=lambda t: by_id.get(t, {}).get('title', t)):
+            old = by_id.get(target)
+            if old is None:
+                continue
+            newer, edge = superseded[target]
+            when = f', {edge["at"]}' if edge.get('at') else ''
+            note = f': {edge["note"]}' if edge.get('note') else ''
+            lines.append(f'- {old.get("title", target)} superseded by '
+                         f'{newer.get("title", newer["id"])}{when}{note}')
+        lines.append('')
+    return '\n'.join(lines)
+
+
+def _guides_index(cfg, guides, counts, preview, audience):
+    if guides:
+        items = ''.join(
+            '<li><a href="{series}/index.html">{title}</a> | {count} item(s). {description}</li>'
+            .format(series=esc(g['series']), title=esc(g['title']),
+                    count=counts.get(g['series'], 0),
+                    description=esc(g.get('description', '')))
+            for g in guides)
+        body = ('<h2>Guides</h2><p>Curated editions generated from approved records. '
+                'An item is a practice with evidence, not a feed post.</p>'
+                f'<ul>{items}</ul>')
+    else:
+        body = ('<h2>Guides</h2><p>No guides are configured for this node yet. Add them '
+                'in <code>config/guides.json</code>.</p>')
+    return _page(cfg, 'Guides | ' + cfg['name'], body, 'Guides', preview, '', audience)
+
+
 def build(root=ROOT, preview=False, audience='public', out=None):
     if audience not in AUDIENCE_RANK:
         raise ValueError(f'audience must be one of {", ".join(AUDIENCE_RANK)}')
@@ -693,8 +933,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     registry = load_registry(root)
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
+    edges = _supersession_edges(rows)
     (out / 'index.html').write_text(
-        _index(cfg, rows, preview, registry, '', events, titles, audience), encoding='utf-8')
+        _index(cfg, rows, preview, registry, '', events, titles, audience, edges),
+        encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
@@ -709,7 +951,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _topics_index(cfg, buckets, registry, preview, audience), encoding='utf-8')
     for topic_id, bucket in buckets.items():
         (topics_dir / f'{topic_id}.html').write_text(
-            _topic_page(cfg, topic_id, bucket, registry, preview, events, titles, audience),
+            _topic_page(cfg, topic_id, bucket, registry, preview, events, titles, audience,
+                        edges),
             encoding='utf-8')
 
     by_event = {}
@@ -723,7 +966,34 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     for event_id in set(by_event) | set(events):
         (events_dir / f'{event_id}.html').write_text(
             _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
-                        registry, events, preview, titles, audience), encoding='utf-8')
+                        registry, events, preview, titles, audience, edges), encoding='utf-8')
+
+    guides = load_guides(root)
+    guides_dir = out / 'guides'
+    guides_dir.mkdir()
+    counts = {}
+    for guide in guides:
+        found = _series_records(root, guide['series'], preview, audience)
+        counts[guide['series']] = len(_guide_items(found, _supersession_edges(found)))
+    (guides_dir / 'index.html').write_text(
+        _guides_index(cfg, guides, counts, preview, audience), encoding='utf-8')
+    for guide in guides:
+        series_dir = guides_dir / guide['series']
+        series_dir.mkdir()
+        series_records = _series_records(root, guide['series'], preview, audience)
+        editions = sorted({_approved_edition(r) for r in series_records} - {'undated'},
+                          reverse=True)
+        for edition in editions:
+            (series_dir / f'{edition}.html').write_text(
+                _guide_page(cfg, guide, series_records, edition, preview, '../../',
+                            audience), encoding='utf-8')
+            (series_dir / f'{edition}.md').write_text(
+                _guide_markdown(cfg, guide, series_records, edition), encoding='utf-8')
+        (series_dir / 'index.html').write_text(
+            _guide_page(cfg, guide, series_records, 'latest', preview, '../../', audience),
+            encoding='utf-8')
+        (series_dir / 'changelog.md').write_text(
+            _guide_changelog(guide, series_records), encoding='utf-8')
 
     media = Path(root) / 'media'
     if media.is_dir():

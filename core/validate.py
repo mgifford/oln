@@ -20,6 +20,39 @@ def _is_text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _supersedes_errors(record):
+    """Local rules for one record's supersedes list (ADR 0015)."""
+    errors = []
+    value = record['supersedes']
+    if not isinstance(value, list) or not value:
+        return ['supersedes must be a non-empty list']
+    public = record.get('visibility', 'public') == 'public'
+    seen = set()
+    for index, edge in enumerate(value, 1):
+        label = f'supersedes item {index}'
+        if not isinstance(edge, dict):
+            errors.append(f'{label} must be an object')
+            continue
+        target = edge.get('id')
+        if not isinstance(target, str) or not ID_RE.fullmatch(target):
+            errors.append(f'{label} needs an id matching [a-z0-9][a-z0-9-]*')
+        elif target == record.get('id'):
+            errors.append('supersedes must not name the record itself')
+        elif target in seen:
+            errors.append(f'supersedes names {target!r} twice')
+        else:
+            seen.add(target)
+        at = edge.get('at')
+        if at is not None and (not isinstance(at, str) or not DATE_RE.fullmatch(at)):
+            errors.append(f'{label}: at must be an ISO date (YYYY-MM-DD)')
+        note = edge.get('note')
+        if note is not None and not isinstance(note, str):
+            errors.append(f'{label}: note must be a string')
+        if public and not (isinstance(note, str) and note.strip()):
+            errors.append(f'{label}: note is required when the record is public')
+    return errors
+
+
 def validate_record(record, topic_ids=None):
     """Return (errors, warnings) for one record."""
     errors, warnings = [], []
@@ -56,6 +89,14 @@ def validate_record(record, topic_ids=None):
             unknown = [t for t in topics if isinstance(t, str) and slug(t) not in topic_ids]
             if unknown:
                 warnings.append('topics not in config/topics.json: ' + ', '.join(unknown))
+
+    if 'series' in record:
+        if not _is_text(record.get('series')):
+            errors.append('series must be a non-empty string')
+        elif not ID_RE.fullmatch(record['series']):
+            errors.append('series must match [a-z0-9][a-z0-9-]*')
+    if 'supersedes' in record:
+        errors.extend(_supersedes_errors(record))
 
     verification = record.get('verification', 'unverified')
     if verification not in VERIFICATIONS:
@@ -372,6 +413,40 @@ def validate_tree(root):
         for target in linked:
             if target not in seen:
                 errors.append(f'{rel}: references unknown record {target!r}')
+        for edge in record.get('supersedes') or []:
+            if not isinstance(edge, dict):
+                continue
+            target = edge.get('id')
+            if not isinstance(target, str) or target in seen:
+                continue
+            message = f'{rel}: supersedes unknown record {target!r}'
+            if record.get('origin'):
+                warnings.append(message)
+            else:
+                errors.append(message)
+
+    edges = {}
+    for rel, record in collected:
+        rid = record.get('id')
+        if isinstance(rid, str):
+            edges[rid] = [edge.get('id') for edge in (record.get('supersedes') or [])
+                          if isinstance(edge, dict) and isinstance(edge.get('id'), str)]
+
+    def reaches_start(start):
+        visited, stack = set(), list(edges.get(start, []))
+        while stack:
+            current = stack.pop()
+            if current == start:
+                return True
+            if current in visited:
+                continue
+            visited.add(current)
+            stack.extend(edges.get(current, []))
+        return False
+
+    for rid in edges:
+        if reaches_start(rid):
+            errors.append(f'record {rid!r}: supersedes cycle')
 
     errors.extend(_validate_updates(root))
     return errors, warnings
