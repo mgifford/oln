@@ -72,6 +72,12 @@ class TestGuides(unittest.TestCase):
             self.assertNotIn('Later practice', october)
             self.assertIn('Earlier practice', november)
             self.assertIn('Later practice', november)
+            october_md = (guide / '2026-10.md').read_text(encoding='utf-8')
+            november_md = (guide / '2026-11.md').read_text(encoding='utf-8')
+            self.assertIn('Earlier practice', october_md)
+            self.assertNotIn('Later practice', october_md)
+            self.assertIn('Earlier practice', november_md)
+            self.assertIn('Later practice', november_md)
 
     def test_superseded_is_retired_not_rewritten(self):
         with tempfile.TemporaryDirectory() as d:
@@ -93,6 +99,9 @@ class TestGuides(unittest.TestCase):
             self.assertIn('New practice', latest)
             changelog = (guide / 'changelog.md').read_text(encoding='utf-8')
             self.assertIn('Old practice superseded by New practice', changelog)
+            edition_md = (guide / '2026-11.md').read_text(encoding='utf-8')
+            self.assertNotIn('Old practice', edition_md)
+            self.assertIn('New practice', edition_md)
             index = (site / 'index.html').read_text(encoding='utf-8')
             self.assertIn('class="meta superseded"', index)
             self.assertIn('Supersedes', index)

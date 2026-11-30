@@ -798,7 +798,8 @@ def _guide_markdown(cfg, guide, records, edition):
     def link(page):
         return f'{base}/{page}' if base else page
 
-    rows = _guide_items(records, None if edition == 'latest' else edition)
+    rows = _guide_items(records, _supersession_edges(records),
+                        None if edition == 'latest' else edition)
     lines = [f'# {guide["title"]}', '']
     if edition != 'latest':
         lines += [f'Edition {edition}.', '']
