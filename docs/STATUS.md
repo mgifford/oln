@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 49, team 0, private 0 |
-| Tests | 272, all passing |
+| Tests | 278, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -42,6 +42,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Question lifecycle | Implemented and tested, 4 questions |
 | Experiments | Implemented and tested, 1 experiment |
 | Reflection inventory | Implemented, deterministic, no synthesis |
+| Knowledge graph | Derived public graph, structural edges, explainable suggestions, metrics and bounded paths; no website or MCP yet |
 | Media attachments and Flickr/OCR import | Prototype, used twice |
 | Disagreement beyond one record | Not implemented |
 | Practice evolution / supersession | Not implemented |

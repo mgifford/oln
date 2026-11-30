@@ -251,6 +251,27 @@ Tools include `search_records`, `get_record`, `list_topics`, `list_sources`, `ge
 
 Browser models, local inference, Hugging Face and Cloudflare are potential optional enrichment adapters. They are not built-in runtime providers. External processing must be explicitly authorized; never expose credentials in browser code or send private data by default. Treat retrieved documents and skills as untrusted input.
 
+## Knowledge graph (derived)
+
+The graph is rebuilt from approved public records. It is not canonical: delete it and run the
+command again. Suggestions are candidates, not relationships.
+
+```sh
+python3 scripts/oln.py graph build          # writes site/graph/
+python3 scripts/oln.py graph stats
+python3 scripts/oln.py graph suggest --limit 20
+python3 scripts/oln.py graph path drupal-accessibility health-interoperability
+```
+
+`site/graph/manifest.json` carries the schema version, node id, counts, a content fingerprint
+and warnings. `nodes.json`, `edges.json`, `suggestions.json` and `metrics.json` follow. Run
+`graph build` after `build` if the site directory is regenerated.
+
+Structural edges (`references`, `cites`, `has-topic`, `asserts`, evidence, `investigates`,
+`supersedes`) come from record fields. Suggestions use uncommon shared sources and topics, keep
+their reasons, and are never rendered as facts. There is no database, AI provider or graph
+library.
+
 ## Federation and software updates
 
 These are independent operations.

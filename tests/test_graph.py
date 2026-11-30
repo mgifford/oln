@@ -1,0 +1,146 @@
+import contextlib, io, json, pathlib, tempfile, unittest
+
+from core.cli import main
+from core.graph import build_graph, shortest_path
+from core.model import source_id
+from tests.support import node, record
+
+
+def by_id(graph):
+    return {item['id']: item for item in graph['nodes']}
+
+
+def edge_set(graph):
+    return {(item['source'], item['target'], item['type']) for item in graph['edges']}
+
+
+class TestStructure(unittest.TestCase):
+    def test_identities_and_structural_edges(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(
+                id='one', title='One', review_status='approved',
+                topics=['Accessibility', 'html'],
+                sources=[{'url': 'https://Example.org/a/#x', 'title': 'A source'}],
+                claims=[{'id': 'c1', 'text': 'A claim.'}],
+                evidence=[{'url': 'https://example.org/evidence', 'type': 'research',
+                           'stance': 'supports', 'summary': 'Supports it.',
+                           'limitations': 'One study.', 'claim': 'c1',
+                           'visibility': 'public', 'review_status': 'approved'}],
+                related=['two'])])
+            (root / 'knowledge/two.json').write_text(json.dumps(record(
+                id='two', title='Two', review_status='approved')))
+            graph = build_graph(root)
+            nodes = by_id(graph)
+            sid = source_id('https://Example.org/a/#x')
+            self.assertIn('oln:test-node:record:one', nodes)
+            self.assertIn(f'oln:test-node:source:{sid}', nodes)
+            self.assertIn('oln:test-node:claim:one:c1', nodes)
+            self.assertIn('oln:test-node:topic:accessibility', nodes)
+            self.assertEqual(nodes['oln:test-node:topic:html']['label'], 'html')
+            edges = edge_set(graph)
+            self.assertIn(('oln:test-node:record:one',
+                           f'oln:test-node:source:{sid}', 'cites'), edges)
+            self.assertIn(('oln:test-node:record:one',
+                           'oln:test-node:claim:one:c1', 'asserts'), edges)
+            self.assertIn((f'oln:test-node:source:{source_id("https://example.org/evidence")}',
+                           'oln:test-node:claim:one:c1', 'evidence-supports'), edges)
+            self.assertIn(('oln:test-node:record:one',
+                           'oln:test-node:record:two', 'references'), edges)
+
+    def test_same_input_same_graph(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(
+                id='one', review_status='approved', topics=['accessibility'],
+                sources=[{'url': 'https://example.org/a', 'title': 'A'}])])
+            self.assertEqual(build_graph(root), build_graph(root))
+
+    def test_pending_and_private_records_are_absent(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='public', review_status='approved', title='PUBLIC'),
+                record(id='pending', title='PENDINGMARKER'),
+                record(id='private', title='PRIVATEMARKER', visibility='private',
+                       review_status='approved'),
+            ])
+            text = json.dumps(build_graph(root))
+            self.assertIn('PUBLIC', text)
+            self.assertNotIn('PENDINGMARKER', text)
+            self.assertNotIn('PRIVATEMARKER', text)
+            self.assertNotIn('oln:test-node:record:pending', text)
+            self.assertNotIn('oln:test-node:record:private', text)
+
+
+class TestSuggestions(unittest.TestCase):
+    def test_only_uncommon_features_are_suggested(self):
+        with tempfile.TemporaryDirectory() as d:
+            records = [record(id=f'r{i}', title=f'R{i}', review_status='approved',
+                              topics=['accessibility']) for i in range(10)]
+            records[0]['sources'] = [{'url': 'https://example.org/rare', 'title': 'Rare'}]
+            records[1]['sources'] = [{'url': 'https://example.org/rare/', 'title': 'Rare'}]
+            records[2]['related'] = ['r3']
+            root = node(d, records)
+            graph = build_graph(root)
+            pairs = {frozenset((s['source'], s['target'])) for s in graph['suggestions']}
+            self.assertIn(frozenset(('oln:test-node:record:r0',
+                                     'oln:test-node:record:r1')), pairs)
+            self.assertNotIn(frozenset(('oln:test-node:record:r2',
+                                        'oln:test-node:record:r3')), pairs)
+            broad_only = frozenset(('oln:test-node:record:r4',
+                                    'oln:test-node:record:r5'))
+            self.assertNotIn(broad_only, pairs)
+            suggestion = next(s for s in graph['suggestions']
+                              if frozenset((s['source'], s['target'])) ==
+                              frozenset(('oln:test-node:record:r0',
+                                         'oln:test-node:record:r1')))
+            self.assertEqual(suggestion['status'], 'suggested')
+            self.assertIn('rare', ' '.join(r['label'].lower()
+                                           for r in suggestion['reasons']))
+
+
+class TestPath(unittest.TestCase):
+    def test_bounded_path_and_reverse_direction(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', review_status='approved', related=['b']),
+                record(id='b', review_status='approved', related=['c']),
+                record(id='c', review_status='approved'),
+            ])
+            graph = build_graph(root)
+            path = shortest_path(graph, 'oln:test-node:record:a',
+                                 'oln:test-node:record:c', max_hops=3)
+            self.assertEqual(len(path), 2)
+            self.assertIsNone(shortest_path(graph, 'oln:test-node:record:a',
+                                           'oln:test-node:record:c', max_hops=1))
+            reverse = shortest_path(graph, 'oln:test-node:record:b',
+                                    'oln:test-node:record:a', max_hops=1)
+            self.assertEqual(reverse[0]['direction'], 'reverse')
+            self.assertIsNone(shortest_path(graph, 'oln:test-node:record:a',
+                                            'oln:test-node:record:missing'))
+
+
+class TestCommands(unittest.TestCase):
+    def test_build_stats_and_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', related=['b']),
+                record(id='b', title='B', review_status='approved'),
+            ])
+            out = pathlib.Path(d) / 'graph'
+            self.assertEqual(main(['--root', str(root), 'graph', 'build',
+                                   '--out', str(out)]), 0)
+            for name in ('manifest.json', 'nodes.json', 'edges.json',
+                         'suggestions.json', 'metrics.json'):
+                self.assertTrue((out / name).is_file(), name)
+            stats = io.StringIO()
+            with contextlib.redirect_stdout(stats):
+                self.assertEqual(main(['--root', str(root), 'graph', 'stats']), 0)
+            self.assertIn('"records": 2', stats.getvalue())
+            path = io.StringIO()
+            with contextlib.redirect_stdout(path):
+                self.assertEqual(main(['--root', str(root), 'graph', 'path',
+                                       'a', 'b', '--out', str(out)]), 0)
+            self.assertIn('references', path.getvalue())
+
+
+if __name__ == '__main__':
+    unittest.main()

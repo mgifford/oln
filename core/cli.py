@@ -1043,6 +1043,51 @@ def cmd_import_bookmarks(root, args):
     return 0
 
 
+def cmd_graph(root, args):
+    import json
+    from .graph import build_graph, load_graph, record_node, shortest_path, write_graph
+    from .model import load
+    if args.graph_command == 'build':
+        graph = build_graph(root, audience=args.audience)
+        out = Path(args.out)
+        if not out.is_absolute():
+            out = root / out
+        write_graph(graph, out)
+        print(f"Wrote {graph['metrics']['nodes']} node(s) and "
+              f"{graph['metrics']['edges']} edge(s) to {out}.")
+        print(f"{graph['metrics']['records']} record(s), "
+              f"{graph['metrics']['suggestions']} suggestion(s); "
+              f"fingerprint {graph['manifest']['fingerprint'][:12]}.")
+        return 0
+    if args.graph_command == 'stats':
+        graph = build_graph(root)
+        print(json.dumps(graph['metrics'], indent=2))
+        return 0
+    out = Path(args.out)
+    if not out.is_absolute():
+        out = root / out
+    try:
+        graph = load_graph(out)
+    except FileNotFoundError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 2
+    if args.graph_command == 'suggest':
+        for suggestion in graph['suggestions'][:args.limit]:
+            print(f"{suggestion['score']:.4f}  {suggestion['source']}  <->  "
+                  f"{suggestion['target']}")
+            print(f"        {suggestion['explanation']}")
+        if not graph['suggestions']:
+            print('No suggestions at the current threshold.')
+        return 0
+    cfg = load(root / 'config/node.json')
+    node = cfg['id']
+    start = args.start if args.start.startswith('oln:') else record_node(node, args.start)
+    end = args.end if args.end.startswith('oln:') else record_node(node, args.end)
+    result = shortest_path(graph, start, end, args.max_hops)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -1132,6 +1177,21 @@ def build_parser():
     bookmarks = sub.add_parser('export-bookmarks',
                                help='export sources as a standard bookmarks file')
     bookmarks.add_argument('--out', required=True)
+
+    graph = sub.add_parser('graph', help='derived knowledge graph and suggestions')
+    graph_sub = graph.add_subparsers(dest='graph_command', required=True)
+    graph_build = graph_sub.add_parser('build', help='write graph JSON')
+    graph_build.add_argument('--out', default='site/graph')
+    graph_build.add_argument('--audience', default='public', choices=('public',))
+    graph_sub.add_parser('stats', help='print graph metrics')
+    graph_suggest = graph_sub.add_parser('suggest', help='print candidate associations')
+    graph_suggest.add_argument('--out', default='site/graph')
+    graph_suggest.add_argument('--limit', type=int, default=20)
+    graph_path = graph_sub.add_parser('path', help='shortest path between two records')
+    graph_path.add_argument('start')
+    graph_path.add_argument('end')
+    graph_path.add_argument('--out', default='site/graph')
+    graph_path.add_argument('--max-hops', type=int, default=4)
 
     share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
     share.add_argument('id')
@@ -1305,6 +1365,7 @@ def main(argv=None):
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'export-template': cmd_export_template, 'share': cmd_share,
+        'graph': cmd_graph,
         'export-bookmarks': cmd_export_bookmarks,
         'import-bookmarks': cmd_import_bookmarks,
         'software-status': cmd_software_status, 'software-update': cmd_software_update,
