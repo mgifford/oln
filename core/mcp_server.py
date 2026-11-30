@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from .build import llms_text, records as public_records, source_catalogue
+from .graph import build_graph, find_paths, neighborhoods, neighbors
 from .model import load, source_id
 from .version import read_version
 
@@ -72,7 +73,26 @@ TOOLS = [
     _tool('get_source', 'Get one source and the records that cite it.',
           {'id': {'type': 'string'}}, ['id']),
     _tool('get_manifest', 'Get the federation manifest for this node.'),
+    _tool('get_neighbors', 'List graph neighbors of a record.',
+          {'id': {'type': 'string'}, 'limit': {'type': 'integer'}}, ['id']),
+    _tool('find_paths', 'Find up to three simple paths between two records.',
+          {'start': {'type': 'string'}, 'end': {'type': 'string'},
+           'max_hops': {'type': 'integer'}, 'limit': {'type': 'integer'}},
+          ['start', 'end']),
+    _tool('find_shared_sources', 'List sources a record shares with other records.',
+          {'id': {'type': 'string'}}, ['id']),
+    _tool('get_graph_metrics', 'Get graph counts and the content fingerprint.'),
 ]
+
+
+def _graph(root):
+    return build_graph(root)
+
+
+def _resolve(graph, value):
+    if value.startswith('oln:'):
+        return value
+    return f"oln:{graph['manifest']['node']}:record:{value}"
 
 
 def _text_result(payload):
@@ -126,6 +146,30 @@ def _call(root, name, args):
             if entry['id'] == args.get('id'):
                 return _text_result(entry)
         raise RpcError(-32602, f"no source {args.get('id')!r}")
+    if name == 'get_neighbors':
+        graph = _graph(root)
+        found = neighbors(graph, _resolve(graph, args.get('id', '')),
+                          int(args.get('limit') or 20))
+        if found is None:
+            raise RpcError(-32602, f"no record {args.get('id')!r}")
+        return _text_result(found)
+    if name == 'find_paths':
+        graph = _graph(root)
+        paths = find_paths(graph, _resolve(graph, args.get('start', '')),
+                           _resolve(graph, args.get('end', '')),
+                           int(args.get('max_hops') or 4),
+                           int(args.get('limit') or 3))
+        return _text_result(paths)
+    if name == 'find_shared_sources':
+        graph = _graph(root)
+        record_id = _resolve(graph, args.get('id', ''))
+        short = record_id.rsplit(':', 1)[-1]
+        data = neighborhoods(graph).get(short, {})
+        return _text_result(data.get('shared_sources', []))
+    if name == 'get_graph_metrics':
+        graph = _graph(root)
+        return _text_result({'metrics': graph['metrics'],
+                             'fingerprint': graph['manifest']['fingerprint']})
     if name == 'get_manifest':
         path = Path(root) / 'site/federation.json'
         if path.exists():
@@ -174,9 +218,11 @@ def handle(root, method, params):
                 'capabilities': {'tools': {}, 'resources': {}},
                 'serverInfo': {'name': SERVER, 'version': read_version(root)},
                 'instructions': ('Approved public records only. Read AGENTS.md first. '
-                                 'Use search_records and get_record, cite the record URL, '
-                                 'and never propose writes through this server: changes go '
-                                 'through an issue or a pull request.')}
+                                 'Use search_records and get_record, and the graph tools '
+                                 'get_neighbors, find_paths and find_shared_sources to explore '
+                                 'connections. Cite the record URL, and never propose writes '
+                                 'through this server: changes go through an issue or a pull '
+                                 'request.')}
     if method == 'ping':
         return {}
     if method == 'tools/list':

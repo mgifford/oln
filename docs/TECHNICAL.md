@@ -264,8 +264,8 @@ python3 scripts/oln.py graph path drupal-accessibility health-interoperability
 ```
 
 `site/graph/manifest.json` carries the schema version, node id, counts, a content fingerprint
-and warnings. `nodes.json`, `edges.json`, `suggestions.json` and `metrics.json` follow. Run
-`graph build` after `build` if the site directory is regenerated.
+and warnings. `nodes.json`, `edges.json`, `suggestions.json` and `metrics.json` follow. `build`
+writes the graph too; `graph build` is for rebuilding it alone or writing elsewhere.
 
 Structural edges (`references`, `cites`, `has-topic`, `asserts`, evidence, `investigates`,
 `supersedes`) come from record fields. Suggestions use uncommon shared sources and topics, keep

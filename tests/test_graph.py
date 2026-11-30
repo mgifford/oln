@@ -55,6 +55,16 @@ class TestStructure(unittest.TestCase):
                 sources=[{'url': 'https://example.org/a', 'title': 'A'}])])
             self.assertEqual(build_graph(root), build_graph(root))
 
+    def test_build_writes_the_graph(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved',
+                                   sources=[{'url': 'https://example.org/a'}])])
+            site = build(root)
+            self.assertTrue((site / 'graph/manifest.json').is_file())
+            self.assertTrue((site / 'graph/nodes.json').is_file())
+            manifest = json.loads((site / 'federation.json').read_text())
+            self.assertEqual(manifest['graph'], 'graph/manifest.json')
+
     def test_pending_and_private_records_are_absent(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [

@@ -368,3 +368,56 @@ def neighborhoods(graph):
             'suggestions': suggestions[:5],
         }
     return result
+
+
+def neighbors(graph, record_id, limit=20):
+    """Adjacent graph nodes for one record, with edge type and direction."""
+    nodes = {item['id']: item for item in graph['nodes']}
+    if record_id not in nodes or nodes[record_id]['type'] != 'record':
+        return None
+    found = []
+    for edge in graph['edges']:
+        if edge['source'] == record_id:
+            other, direction = edge['target'], 'out'
+        elif edge['target'] == record_id:
+            other, direction = edge['source'], 'in'
+        else:
+            continue
+        item = nodes.get(other)
+        if item is None:
+            continue
+        entry = {'id': other, 'type': item['type'], 'title': item['label'],
+                 'relationship': edge['type'], 'direction': direction}
+        if item.get('url'):
+            entry['url'] = item['url']
+        found.append(entry)
+    found.sort(key=lambda item: (item['type'], item['relationship'], item['id']))
+    return found[:max(0, limit)]
+
+
+def find_paths(graph, start, end, max_hops=4, limit=3):
+    """Up to `limit` simple paths, shortest first; directed edges are marked when reversed."""
+    nodes = {item['id'] for item in graph['nodes']}
+    if start not in nodes or end not in nodes:
+        return []
+    adjacency = defaultdict(list)
+    for edge in graph['edges']:
+        adjacency[edge['source']].append((edge['target'], edge))
+        adjacency[edge['target']].append((edge['source'], edge))
+    results = []
+    queue = deque([(start, [], {start})])
+    while queue and len(results) < limit:
+        current, steps, seen = queue.popleft()
+        if current == end:
+            results.append(steps)
+            continue
+        if len(steps) >= max_hops:
+            continue
+        for target, edge in adjacency[current]:
+            if target in seen:
+                continue
+            step = {'from': current, 'to': target, 'edge': edge}
+            if edge['source'] != current:
+                step['direction'] = 'reverse'
+            queue.append((target, steps + [step], seen | {target}))
+    return results

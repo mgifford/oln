@@ -37,6 +37,8 @@ The graph is a **derived representation** of the public export, not a second kno
 - Commands: `graph build`, `graph stats`, `graph suggest`, `graph path`. Paths are bounded,
   undirected for exploration, and mark an edge traversed in reverse.
 - No database, graph library, AI provider, embeddings or GraphQL.
+- `build` writes `site/graph/` from the same rows it renders; the standalone `graph build` can
+  write elsewhere.
 
 ## Consequences
 
@@ -62,13 +64,15 @@ The graph is a **derived representation** of the public export, not a second kno
 - Pairwise comparison is acceptable at 49 records and bounded by the rare-feature cutoff, but
   it is still O(n²).
 - Record cards in the knowledge library show backlinks, shared sources and a separately
-  labelled suggestion list. Topic and event pages stay focused on their own records. There is no
-  unexpected-connections page, concept explorer or MCP tool yet.
+  labelled suggestion list. Topic and event pages stay focused on their own records. MCP exposes
+  graph neighbors, bounded paths, shared sources and metrics. There is no unexpected-connections
+  page or concept explorer yet.
 - Only the public scope is built. Team and private graphs would need independently constructed
   outputs, not a filtered public one.
 
 ## Implementation
 
-`core/graph.py`, `scripts/oln.py graph`, `tests/test_graph.py`, and the related-knowledge
-section on record cards in the knowledge library. Topic and event pages are unchanged. MCP tools
-and a cross-record explorer are not included.
+`core/graph.py`, `scripts/oln.py graph`, `tests/test_graph.py`, the related-knowledge section on
+record cards in the knowledge library, and the read-only MCP tools `get_neighbors`, `find_paths`,
+`find_shared_sources` and `get_graph_metrics`. Topic and event pages are unchanged. A
+cross-record explorer page is not included.

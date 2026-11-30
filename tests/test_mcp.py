@@ -64,6 +64,33 @@ class TestServer(unittest.TestCase):
             proc.stdin.close()
             proc.wait(timeout=10)
 
+    def test_graph_tools(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', sources=[
+                    {'url': 'https://example.org/rare', 'title': 'Rare'}]),
+                record(id='b', title='B', review_status='approved', sources=[
+                    {'url': 'https://example.org/rare/', 'title': 'Rare'}]),
+                record(id='c', title='C', review_status='approved', related=['a']),
+            ])
+            proc = start(root)
+
+            def call(mid, name, arguments):
+                send(proc, {'jsonrpc': '2.0', 'id': mid, 'method': 'tools/call',
+                            'params': {'name': name, 'arguments': arguments}})
+                return json.loads(receive(proc)['result']['content'][0]['text'])
+
+            neighbours = call(1, 'get_neighbors', {'id': 'a'})
+            self.assertTrue(any(item['id'].endswith(':record:c') for item in neighbours))
+            shared = call(2, 'find_shared_sources', {'id': 'a'})
+            self.assertEqual(shared[0]['records'][0]['id'], 'b')
+            paths = call(3, 'find_paths', {'start': 'c', 'end': 'b', 'max_hops': 3})
+            self.assertTrue(paths)
+            metrics = call(4, 'get_graph_metrics', {})
+            self.assertEqual(metrics['metrics']['records'], 3)
+            proc.stdin.close()
+            proc.wait(timeout=10)
+
     def test_resource_read_returns_llms_text(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', review_status='approved',

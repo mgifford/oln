@@ -30,6 +30,10 @@ Client configuration for any stdio MCP client:
 | `list_sources` | optional `query` | unique sources with citing records |
 | `get_source` | `id` | one source and the records citing it |
 | `get_manifest` | — | the federation manifest |
+| `get_neighbors` | `id`, optional `limit` | adjacent records, sources, topics and claims with edge type and direction |
+| `find_paths` | `start`, `end`, optional `max_hops`, `limit` | up to three simple paths, shortest first, with reverse markers |
+| `find_shared_sources` | `id` | sources the record shares with other records |
+| `get_graph_metrics` | — | graph counts and content fingerprint |
 
 ## Resources
 

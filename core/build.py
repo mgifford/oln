@@ -665,6 +665,7 @@ def llms_text(cfg, rows):
              f'- [Knowledge records]({path("resources.json")})',
              f'- [Source catalogue]({path("sources.json")})',
              f'- [Federation manifest]({path("federation.json")})',
+             f'- [Knowledge graph]({path("graph/manifest.json")})',
              f'- [Contribute]({path("contribute.html")})']
     if repo:
         lines += [f'- [Agent guide]({repo}/blob/main/AGENTS.md)',
@@ -721,6 +722,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             'resources': 'resources.json',
             'sources': 'sources.json',
             'llms': 'llms.txt',
+            'graph': 'graph/manifest.json',
             'source_count': len(catalogue),
             'resources_sha256': hashlib.sha256(resources_text.encode('utf-8')).hexdigest(),
             'record_count': len(rows),
@@ -736,9 +738,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     registry = load_registry(root)
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
-    from .graph import build_graph, neighborhoods as graph_neighborhoods
-    neighborhoods = graph_neighborhoods(
-        build_graph(root, audience=audience, rows=rows))
+    from .graph import build_graph, neighborhoods as graph_neighborhoods, write_graph
+    graph = build_graph(root, audience=audience, rows=rows)
+    neighborhoods = graph_neighborhoods(graph)
+    write_graph(graph, out / 'graph')
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience, neighborhoods),
         encoding='utf-8')

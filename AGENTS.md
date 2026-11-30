@@ -70,7 +70,8 @@ when the record asserts something checkable. `python3 scripts/oln.py validate` m
 - **Static files** at the site root: `resources.json` (records), `sources.json` (catalogue),
   `federation.json` (manifest), `llms.txt` (what to read first).
 - **MCP**, read-only, stdio: `python3 scripts/oln_mcp.py --root .`. Tools: `search_records`,
-  `get_record`, `list_topics`, `list_sources`, `get_source`, `get_manifest`. Resources:
+  `get_record`, `list_topics`, `list_sources`, `get_source`, `get_manifest`, `get_neighbors`,
+  `find_paths`, `find_shared_sources`, `get_graph_metrics`. Resources:
   `oln://llms.txt`, `oln://resources.json`, `oln://sources.json`, `oln://federation.json`.
   Pending records and drafts are invisible; there is no write API. See `docs/MCP.md`.
 - To change anything, use an issue or a pull request. Nothing is published by a tool call.
