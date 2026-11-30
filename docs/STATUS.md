@@ -44,7 +44,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Reflection inventory | Implemented, deterministic, no synthesis |
 | Media attachments and Flickr/OCR import | Prototype, used twice |
 | Disagreement beyond one record | Not implemented |
-| Practice evolution / supersession | Not implemented |
+| Practice evolution / supersession | Not implemented; policy proposed in ADR 0015 |
 | Audience scopes and audience builds | Implemented and tested; no team records yet |
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
