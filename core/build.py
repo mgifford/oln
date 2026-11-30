@@ -120,7 +120,10 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
     if r.get('licence') and r['licence'] != 'unknown':
         meta.append(f'Licence: {esc(r["licence"])}')
     if r.get('question_status'):
-        meta.append(f'Question: {esc(r["question_status"])}')
+        state = r['question_status']
+        readable = {'open': 'open', 'testing': 'being tested',
+                    'answered': 'answered', 'abandoned': 'abandoned'}.get(state, state)
+        meta.append(f'Question: {esc(readable)}')
     if r.get('origin'):
         origin = r['origin']
         node = esc(origin.get('node', ''))
