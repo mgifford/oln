@@ -62,6 +62,12 @@ python3 scripts/oln.py reconcile <record-id> converged --note "Agreed after chec
 python3 scripts/oln.py reconcile <record-id> accepted-divergence --note "Different scope, on purpose"
 ```
 
+A difference can be recorded against one claim rather than the whole record:
+
+```sh
+python3 scripts/oln.py reconcile <record-id> open --claim <claim-id> --note "Nodes differ here"
+```
+
 `open` differences are listed by `annotations`; anything else requires a note saying why. The
 reconciliation state travels in the bundle, so the peer sees how the difference was resolved.
 Reconciling a published record stages an update like any other change.

@@ -790,15 +790,28 @@ def cmd_reconcile(root, args):
                       'by': args.by or os.environ.get('OLN_REVIEWER', 'unknown')}
     if args.note:
         reconciliation['note'] = args.note
+
+    fields = {}
+    if args.claim:
+        claims = [dict(claim) for claim in record.get('claims') or []]
+        target = next((claim for claim in claims if claim.get('id') == args.claim), None)
+        if target is None:
+            print(f'error: {args.id!r} has no claim {args.claim!r}', file=sys.stderr)
+            return 1
+        target['reconciliation'] = reconciliation
+        fields['claims'] = claims
+    else:
+        fields['reconciliation'] = reconciliation
+
+    where = f'claim {args.claim!r}' if args.claim else 'the record'
     if record.get('review_status') == 'approved':
-        stage(root, args.id, set_fields={'reconciliation': reconciliation},
-              origin='editorial: reconciliation')
-        print(f'Staged reconciliation status={args.status} for {args.id}.')
+        stage(root, args.id, set_fields=fields, origin='editorial: reconciliation')
+        print(f'Staged reconciliation status={args.status} for {where} on {args.id}.')
         print(f'Apply it with: python3 scripts/oln.py approve {args.id} --update')
         return 0
-    record['reconciliation'] = reconciliation
+    record.update(fields)
     write_record(path, record)
-    print(f'Set reconciliation status={args.status} on {args.id}.')
+    print(f'Set reconciliation status={args.status} on {where} of {args.id}.')
     return 0
 
 
@@ -893,6 +906,17 @@ def cmd_annotate(root, args):
     return 0
 
 
+def cmd_export_template(root, args):
+    from .template import export_template, report_text
+    try:
+        result = export_template(root, args.out, force=args.force)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 2
+    print(report_text(result))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -949,6 +973,8 @@ def build_parser():
     reconcile.add_argument('id')
     reconcile.add_argument('status')
     reconcile.add_argument('--note', default='')
+    reconcile.add_argument('--claim', default='',
+                           help='reconcile one claim instead of the whole record')
     reconcile.add_argument('--by', default='')
 
     annotations = sub.add_parser('annotations',
@@ -959,6 +985,11 @@ def build_parser():
     annotate.add_argument('id')
     annotate.add_argument('--body', required=True)
     annotate.add_argument('--by', default='')
+
+    template = sub.add_parser('export-template',
+                              help='write a blank node without this node\'s content')
+    template.add_argument('--out', required=True)
+    template.add_argument('--force', action='store_true')
 
     updates = sub.add_parser('updates', help='staged updates to published records')
     updates.add_argument('--all', action='store_true', help='include applied and rejected')
@@ -1121,6 +1152,7 @@ def main(argv=None):
         'federate-export': cmd_federate_export, 'federate-import': cmd_federate_import,
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
+        'export-template': cmd_export_template,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,

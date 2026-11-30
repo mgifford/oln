@@ -141,6 +141,7 @@ public repository.
 | `federate-import` | Import a peer bundle as pending records with provenance |
 | `federate-remove` | Remove the records imported from one peer |
 | `annotate` | Add this node's own annotation to a record |
+| `export-template` | Write a blank node without this node's content |
 | `questions` | List research questions by lifecycle state |
 | `question-status` | Move a question between open, testing, answered and abandoned |
 | `event` | List events, or set the current one used for new records |
@@ -377,7 +378,11 @@ python3 scripts/oln.py annotations
 ```
 
 `reconciliation` is `open`, `converged` or `accepted-divergence`; anything but `open` needs a
-note. Every difference is listed at `/disagreements.html`, so a reader can find them without
+note. A difference can be recorded against one claim instead of the whole record:
+
+```sh
+python3 scripts/oln.py reconcile <record-id> open --claim <claim-id> --note "Nodes differ here"
+``` Every difference is listed at `/disagreements.html`, so a reader can find them without
 reading the whole library. Differences are allowed to exist, are visible on the page, and are expected to converge —
 `accepted-divergence` is a deliberate end state with a reason, not a silent one. Annotating or
 reconciling a published record stages a reviewable update.
@@ -478,6 +483,19 @@ material from them.
 
 Sources linked from records keep their own licences; a record's `licence` field describes the
 described content, not this repository.
+
+## Exporting a template
+
+```sh
+python3 scripts/oln.py export-template --out ../open-learning-network
+```
+
+The exported node contains the software, schemas, tests, example fixtures, workflows and
+reusable documentation, with a blank identity, no events, no topics, no sources and no peers.
+It excludes knowledge, reports, media, local drafts, this node's status and decision records.
+It must pass its own test suite, validate and build — the test suite enforces that.
+
+See ADR 0012 for what is included and what a template deliberately does not do.
 
 ## Limitations
 

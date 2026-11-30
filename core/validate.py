@@ -131,7 +131,11 @@ def validate_record(record, topic_ids=None):
                     claim_ids.add(item['id'])
                 if not _is_text(item.get('text')):
                     errors.append(f'claims[{index}].text is required')
-                for key in sorted(set(item) - {'id', 'text'}):
+                if 'reconciliation' in item:
+                    errors.extend(
+                        f'claims[{index}]: {message}'
+                        for message in _reconciliation_errors(item['reconciliation']))
+                for key in sorted(set(item) - {'id', 'text', 'reconciliation'}):
                     warnings.append(f'claims[{index}] has unknown field {key!r}')
 
     for index, item in enumerate(record.get('evidence') or [], 1):
@@ -142,18 +146,7 @@ def validate_record(record, topic_ids=None):
 
     reconciliation = record.get('reconciliation')
     if reconciliation is not None:
-        if not isinstance(reconciliation, dict):
-            errors.append('reconciliation must be an object')
-        else:
-            if reconciliation.get('status') not in RECONCILIATION_STATUSES:
-                errors.append('reconciliation.status must be one of '
-                              f'{", ".join(RECONCILIATION_STATUSES)}')
-            if reconciliation.get('status') != 'open' \
-                    and not _is_text(reconciliation.get('note')):
-                errors.append('a reconciled or accepted difference needs a note saying why')
-            if 'at' in reconciliation and not (isinstance(reconciliation['at'], str)
-                                               and DATE_RE.fullmatch(reconciliation['at'])):
-                errors.append('reconciliation.at must be an ISO date')
+        errors.extend(_reconciliation_errors(reconciliation))
 
     if 'event' in record and not isinstance(record['event'], str):
         errors.append('event must be an event id from config/events.json')
@@ -225,6 +218,21 @@ def validate_record(record, topic_ids=None):
         warnings.append(f'unknown field {key!r} is not exported or validated')
 
     return errors, warnings
+
+
+def _reconciliation_errors(value, where='reconciliation'):
+    errors = []
+    if not isinstance(value, dict):
+        return [f'{where} must be an object']
+    if value.get('status') not in RECONCILIATION_STATUSES:
+        errors.append(f'{where}.status must be one of '
+                      f'{", ".join(RECONCILIATION_STATUSES)}')
+    if value.get('status') != 'open' and not _is_text(value.get('note')):
+        errors.append(f'a settled {where} needs a note saying why')
+    if 'at' in value and not (isinstance(value['at'], str)
+                              and DATE_RE.fullmatch(value['at'])):
+        errors.append(f'{where}.at must be an ISO date')
+    return errors
 
 
 def _validate_sources(sources):

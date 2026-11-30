@@ -19,7 +19,7 @@ from .model import safe_url, today
 REGISTRY_PATH = 'config/sources.json'
 STATE_PATH = 'reports/source-state.json'
 SOURCE_TYPES = ('github-repo', 'github-file', 'web', 'feed')
-USER_AGENT = 'Mozilla/5.0 (compatible; OLN source check; +https://mgifford.github.io/oln/)'
+USER_AGENT = 'Mozilla/5.0 (compatible; OLN source check; Open Learning Network)'
 GITHUB_RE = re.compile(r'^https?://github\.com/([^/]+)/([^/]+?)(?:/|$)')
 DIFF_MAX_FILES = 8
 DIFF_MAX_CHARS = 3500

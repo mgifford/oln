@@ -16,7 +16,7 @@ from pathlib import Path
 from .model import slug
 from .notes import create_draft, draft_file, parse_draft, read_draft, render_draft
 
-USER_AGENT = 'Mozilla/5.0 (compatible; OLN photo import; +https://mgifford.github.io/oln/)'
+USER_AGENT = 'Mozilla/5.0 (compatible; OLN photo import; Open Learning Network)'
 META_RE = r'<meta property="og:{name}" content="([^"]*)"'
 ALLOWED_HOSTS = ('flickr.com', 'www.flickr.com')
 

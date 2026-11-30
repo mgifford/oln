@@ -22,7 +22,7 @@ from pathlib import Path
 from .model import banned_host, safe_url
 
 USER_AGENT = ('Mozilla/5.0 (compatible; OLN link check; '
-              '+https://mgifford.github.io/oln/)')
+              'Open Learning Network)')
 FAILURES = ('broken', 'error', 'unreachable')
 
 

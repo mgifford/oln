@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/mgifford/oln/main/schemas/record.schema.json",
+  "$id": "urn:oln:record:1",
   "title": "OLN knowledge record",
   "description": "Common metadata envelope for one knowledge record. Node-specific extensions are allowed; unknown fields are reported as warnings and are never exported.",
   "type": "object",
@@ -516,6 +516,32 @@
           "text": {
             "type": "string",
             "minLength": 1
+          },
+          "reconciliation": {
+            "type": "object",
+            "description": "State of a difference about this claim specifically.",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "converged",
+                  "accepted-divergence"
+                ]
+              },
+              "note": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              }
+            }
           }
         }
       }
