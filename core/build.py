@@ -100,6 +100,8 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public'):
     repo = esc(cfg.get('repository', ''))
     note = esc(cfg.get('licence_note', ''))
     footer_bits = [f'<a href="{repo}/blob/main/governance/GOVERNANCE.md">Governance</a>'] if repo else []
+    if repo:
+        footer_bits.append(f'<a href="{repo}/blob/main/AGENTS.md">Agent guide</a>')
     if not preview:
         footer_bits.append(f'<a href="{prefix}resources.json">Knowledge JSON</a>')
         footer_bits.append(f'<a href="{prefix}federation.json">Federation manifest</a>')
@@ -367,6 +369,10 @@ not pre-fill the issue, copy the details across.</p></noscript>
 <h3>Record a link from any page</h3>
 <p>Drag this link to your bookmarks bar, then activate it on any page to open a public
 issue about that page: <a href="{esc(bookmarklet)}">Record this page</a>.</p>
+<h3>Short guides</h3>
+<p><a href="{repo}/blob/main/docs/ENGAGE.md">Engaging with this node</a> is the technical
+version. <a href="{repo}/blob/main/AGENTS.md">AGENTS.md</a> is the same for AI tools. Both are
+short; the long version is the workflow documentation.</p>
 <h3>Or prepare the text first</h3>
 <p id="copyhint" hidden>Copy the details above, then paste them into the issue.</p>
 <p><button type="button" id="copy" hidden>Copy details</button> <span id="copystatus" role="status"></span></p>
@@ -602,6 +608,31 @@ def _sources_page(cfg, rows, preview, prefix='', audience='public'):
     return _page(cfg, 'Sources | ' + cfg['name'], body, 'Sources', preview, prefix, audience)
 
 
+def llms_text(cfg, rows):
+    base = (cfg.get('base_url') or '').rstrip('/')
+    repo = cfg.get('repository', '')
+    def path(name):
+        return f'{base}/{name}' if base else name
+    sources = len({source['id'] for record in rows for source in record['sources']})
+    lines = [f"# {cfg['name']}", '',
+             f"> {cfg.get('description', '')}", '',
+             'A review-gated public knowledge node. Records are JSON; each names its sources '
+             "and keeps each source's position separate. Approval is not verification.", '',
+             '## Files',
+             f'- [Knowledge records]({path("resources.json")})',
+             f'- [Source catalogue]({path("sources.json")})',
+             f'- [Federation manifest]({path("federation.json")})',
+             f'- [Contribute]({path("contribute.html")})']
+    if repo:
+        lines += [f'- [Agent guide]({repo}/blob/main/AGENTS.md)',
+                  f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)']
+    lines += ['', '## For AI tools',
+              '- Read AGENTS.md before changing anything.',
+              '- Read-only MCP: `python3 scripts/oln_mcp.py --root .` (stdio, no writes).',
+              '', '## Counts', f'- {len(rows)} records, {sources} unique sources', '']
+    return '\n'.join(lines)
+
+
 def build(root=ROOT, preview=False, audience='public', out=None):
     if audience not in AUDIENCE_RANK:
         raise ValueError(f'audience must be one of {", ".join(AUDIENCE_RANK)}')
@@ -646,6 +677,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             'repository': cfg.get('repository', ''),
             'resources': 'resources.json',
             'sources': 'sources.json',
+            'llms': 'llms.txt',
             'source_count': len(catalogue),
             'resources_sha256': hashlib.sha256(resources_text.encode('utf-8')).hexdigest(),
             'record_count': len(rows),
@@ -666,6 +698,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
+    (out / 'llms.txt').write_text(llms_text(cfg, rows), encoding='utf-8')
     (out / 'sources.html').write_text(
         _sources_page(cfg, rows, preview, '', audience), encoding='utf-8')
 

@@ -1,0 +1,82 @@
+import json, pathlib, subprocess, sys, tempfile, unittest
+
+from core.model import ROOT
+from tests.support import node, record
+
+SERVER = ROOT / 'scripts/oln_mcp.py'
+
+
+def start(root):
+    return subprocess.Popen([sys.executable, str(SERVER), '--root', str(root)],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+
+
+def send(proc, message):
+    proc.stdin.write(json.dumps(message) + '\n')
+    proc.stdin.flush()
+
+
+def receive(proc):
+    return json.loads(proc.stdout.readline())
+
+
+class TestServer(unittest.TestCase):
+    def test_initialize_and_tool_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            proc = start(node(d))
+            send(proc, {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
+                        'params': {'protocolVersion': '2024-11-05'}})
+            init = receive(proc)
+            self.assertEqual(init['result']['serverInfo']['name'], 'oln')
+            self.assertIn('tools', init['result']['capabilities'])
+            send(proc, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'})
+            tools = [tool['name'] for tool in receive(proc)['result']['tools']]
+            self.assertIn('search_records', tools)
+            self.assertIn('get_record', tools)
+            proc.stdin.close()
+            proc.wait(timeout=10)
+
+    def test_search_and_get_a_public_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', title='Open record', summary='About testing.',
+                                   review_status='approved', visibility='public')])
+            proc = start(root)
+            send(proc, {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+                        'params': {'name': 'search_records',
+                                   'arguments': {'query': 'testing'}}})
+            result = receive(proc)['result']['content'][0]['text']
+            self.assertIn('"id": "one"', result)
+            send(proc, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/call',
+                        'params': {'name': 'get_record', 'arguments': {'id': 'one'}}})
+            self.assertIn('Open record', receive(proc)['result']['content'][0]['text'])
+            proc.stdin.close()
+            proc.wait(timeout=10)
+
+    def test_pending_records_are_invisible(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='draft', title='Pending record')])
+            proc = start(root)
+            send(proc, {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+                        'params': {'name': 'search_records', 'arguments': {'query': 'Pending'}}})
+            result = receive(proc)['result']['content'][0]['text']
+            self.assertEqual(json.loads(result), [])
+            proc.stdin.close()
+            proc.wait(timeout=10)
+
+    def test_resource_read_returns_llms_text(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved',
+                                   visibility='public')])
+            proc = start(root)
+            send(proc, {'jsonrpc': '2.0', 'id': 1, 'method': 'resources/read',
+                        'params': {'uri': 'oln://llms.txt'}})
+            text = receive(proc)['result']['contents'][0]['text']
+            self.assertIn('resources.json', text)
+            self.assertIn('AGENTS.md', text)
+            proc.stdin.close()
+            proc.wait(timeout=10)
+
+
+if __name__ == '__main__':
+    unittest.main()

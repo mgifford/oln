@@ -11,8 +11,9 @@ from pathlib import Path
 
 TEMPLATE_ID = 'example-node'
 COPY_DIRS = ('core', 'scripts', 'schemas', 'tests', 'examples')
-COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore', 'VERSION')
-COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md', 'TERMINOLOGY.md')
+COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore', 'VERSION', 'AGENTS.md')
+COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md', 'TERMINOLOGY.md',
+             'ENGAGE.md', 'MCP.md')
 COPY_WORKFLOWS = ('pages.yml', 'link-check.yml', 'source-check.yml')
 
 NODE_CONFIG = {
@@ -101,6 +102,9 @@ python3 -m http.server 8000 --directory site
    default; `--public` writes a pending record instead.
 
 ## Learn the workflow
+
+- `AGENTS.md` and `docs/ENGAGE.md` — how people and AI tools should engage.
+
 
 - `docs/WORKFLOW.md` — private drafts, promotion, review.
 - `docs/FEDERATION.md` — peer bundles, import as proposal, annotations and reconciliation.

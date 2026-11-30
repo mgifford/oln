@@ -34,6 +34,16 @@ class TestBuild(unittest.TestCase):
             exported = json.loads((root / 'site/resources.json').read_text())
             self.assertEqual([r['id'] for r in exported], ['approved-sentinel'])
 
+    def test_llms_txt_lists_the_machine_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', title='One', review_status='approved',
+                                   visibility='public')])
+            build(root)
+            text = (root / 'site/llms.txt').read_text(encoding='utf-8')
+            self.assertIn('resources.json', text)
+            self.assertIn('federation.json', text)
+            self.assertIn('AGENTS.md', text)
+
     def test_rendered_markup(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [

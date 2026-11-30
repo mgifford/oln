@@ -10,6 +10,14 @@ The node is a pilot. It does not claim to be a knowledge authority, a conformanc
 or a bookmark manager. Its value is whether the records help someone understand a
 difference in guidance, reproduce an experiment, or improve an upstream project.
 
+## Engaging
+
+- **Technical contributors:** [docs/ENGAGE.md](docs/ENGAGE.md) — the short version.
+- **AI agents:** [AGENTS.md](AGENTS.md) — same rules, machine-facing.
+- **Machine index:** [`/llms.txt`](https://mgifford.github.io/oln/llms.txt) — what to read first.
+- **MCP:** `python3 scripts/oln_mcp.py` — read-only tools over approved public records;
+  see [docs/MCP.md](docs/MCP.md).
+
 ## Start
 
 Python 3.10+; from the repository root:
