@@ -24,6 +24,41 @@
       "url": "https://www.softwareheritage.org/",
       "reason": "resolves from the maintainer network in curl and in a browser, but no response from GitHub Actions runners; likely a runner IP block",
       "added": "2026-11-29"
+    },
+    {
+      "url": "https://www.ihs.gov/SelfGovernance/aboutus/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
+    },
+    {
+      "url": "https://www.ihs.gov/urban/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
+    },
+    {
+      "url": "https://www.ihs.gov/newsroom/factsheets/purchasedreferredcare/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
+    },
+    {
+      "url": "https://www.ihs.gov/PRC/eligibility/requirements-eligibility/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
+    },
+    {
+      "url": "https://www.ihs.gov/rpms/applications/clinical/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
+    },
+    {
+      "url": "https://www.ihs.gov/cis/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
+    },
+    {
+      "url": "https://www.ihs.gov/newsroom/ihs-blog/october-2026-blogs/path-ehr-go-live-lawton-supports-a-new-phase-of-modernization/",
+      "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
+      "added": "2026-11-30"
     }
   ]
 }

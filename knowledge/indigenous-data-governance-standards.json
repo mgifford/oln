@@ -1,0 +1,81 @@
+{
+  "id": "indigenous-data-governance-standards",
+  "type": "resource",
+  "title": "Indigenous data governance and provenance",
+  "summary": "Standards and tools for Indigenous authority over data: the CARE principles, U.S. Indigenous data sovereignty resources, a provenance standard (IEEE 2890-2025), and Local Contexts labels and notices that carry community protocols into metadata.",
+  "topics": [
+    "indigenous",
+    "indigenous-health",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.gida-global.org/careprinciples",
+      "title": "CARE Principles for Indigenous Data Governance",
+      "position": "The Global Indigenous Data Alliance's principles of Collective Benefit, Authority to Control, Responsibility, and Ethics. Use them to ask who benefits and who has authority over collection, access and reuse."
+    },
+    {
+      "url": "https://usindigenousdatanetwork.org/",
+      "title": "U.S. Indigenous Data Sovereignty Network",
+      "position": "U.S.-focused resources and research on Indigenous data sovereignty and Tribal data governance."
+    },
+    {
+      "url": "https://indigenousdatalab.org/",
+      "title": "The Collaboratory for Indigenous Data Governance",
+      "position": "Research and resources on Indigenous data sovereignty, governance and practice."
+    },
+    {
+      "url": "https://fnigc.ca/ocap-training/",
+      "title": "First Nations principles of OCAP®",
+      "position": "The First Nations Information Governance Centre's training and resources on Ownership, Control, Access and Possession in a First Nations context in Canada."
+    },
+    {
+      "url": "https://standards.ieee.org/ieee/2890/10318/",
+      "title": "IEEE 2890-2025: Provenance of Indigenous Peoples’ Data",
+      "position": "A recommended practice for documenting the origins and provenance of data about or related to Indigenous Peoples."
+    },
+    {
+      "url": "https://localcontexts.org/labels/traditional-knowledge-labels/",
+      "title": "Local Contexts Traditional Knowledge Labels",
+      "position": "Community-applied Traditional Knowledge Labels that make protocols and responsibilities visible in metadata. Applied by the community, not the institution."
+    },
+    {
+      "url": "https://localcontexts.org/notices/disclosure-notices/",
+      "title": "Local Contexts Disclosure Notices",
+      "position": "Institution-applied Disclosure Notices that state protocols and permissions. Compare with the community-applied Labels."
+    },
+    {
+      "url": "https://abundant-intelligences.net/",
+      "title": "Abundant Intelligences",
+      "position": "Research on AI grounded in Indigenous knowledge systems. Use it as a starting point for questions about whose knowledge a system uses and who governs that use."
+    }
+  ],
+  "evidence": [],
+  "summary_status": "written",
+  "updated_at": "2026-11-30",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Reviewed the compiled reference and each source where reachable. Descriptions follow the sources; OCAP and the Collaboratory were completed from the same compilation rather than duplicated silently."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Corrected import artefacts before publication: removed the auto-applied current event, restored the six sources lost when the governance list was reordered, and cleaned a list dash.",
+      "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Removed the auto-applied current event from the governance record as well; the sources were corrected in the previous update.",
+      "change": "update"
+    }
+  ]
+}

@@ -502,7 +502,7 @@ def cmd_import(root, args):
                       topics=args.topic, excludes=args.exclude, reason=args.reason,
                       topics_map=topics_map, ids_map=ids_map,
                       summaries_map=summaries_map,
-                      event=args.event or current_event(root))
+                      event=args.event)
     except (OSError, ValueError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2

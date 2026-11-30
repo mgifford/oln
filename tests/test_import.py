@@ -179,6 +179,21 @@ class TestDeduplication(unittest.TestCase):
             by_id = {entry['id']: entry for entry in result['records']}
             self.assertEqual(by_id['chosen-id']['summary'], 'A written summary.')
 
+    def test_import_does_not_apply_the_current_event_by_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            self.assertEqual(main(['--root', str(root), 'import', str(write_doc(d))]), 0)
+            saved = records(root)
+            self.assertNotIn('event', saved['platform-list'])
+            self.assertEqual(saved['platform-list']['review_status'], 'pending')
+
+    def test_import_can_tag_an_event_explicitly(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            self.assertEqual(main(['--root', str(root), 'import', str(write_doc(d)),
+                                   '--event', 'event-two']), 0)
+            self.assertEqual(records(root)['platform-list']['event'], 'event-two')
+
     def test_dry_run_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)

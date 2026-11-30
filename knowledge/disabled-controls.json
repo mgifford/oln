@@ -43,7 +43,7 @@
   "next_steps": "Compare keyboard navigation, activation prevention and screen reader behavior; seek professional and lived-experience feedback.",
   "verification": "unverified",
   "verification_note": "This is an open question. The sources describe native behaviour and a practitioner preference; neither settles when an unavailable control should stay focusable.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "review_history": [
     {
       "status": "approved",
@@ -51,6 +51,14 @@
       "by": "Mike Gifford",
       "note": "Two pieces of evidence recorded as informing rather than settling the question: the WHATWG definition and practitioner guidance. The question stays unverified; no study or user testing exists.",
       "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Recorded the lifecycle state the question was already in: open.",
+      "change": "update"
     }
-  ]
+  ],
+  "question_status": "open"
 }

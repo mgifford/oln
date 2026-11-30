@@ -1,0 +1,16 @@
+{
+  "record_id": "ihs-health-information-systems",
+  "status": "applied",
+  "base": "8a67765d54443df41ee0c4af5fdc79a28d94f3c478bfdade088b8695695f04cd",
+  "base_status": "approved",
+  "created_at": "2026-11-30",
+  "origin": "correction: import auto-tagged the current event",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "event": null
+  },
+  "updated_at": "2026-11-30",
+  "applied_at": "2026-11-30",
+  "applied_by": "Mike Gifford"
+}

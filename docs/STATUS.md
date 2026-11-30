@@ -6,18 +6,18 @@ listed at the end; do not estimate.
 | | |
 |---|---|
 | Measured | 2026-11-29, commit `7cf112c` (evidence and learning loop) |
-| Knowledge records | 37, all approved |
+| Knowledge records | 42, all approved |
 | Source references / unique URLs | 216 / 215 |
 | Sources with a readable title | 4 |
 | Evidence items | 8, across 4 records |
 | Verification | 4 partially verified, 33 unverified, 0 verified |
-| Research questions | 2 (1 open, 1 answered) |
+| Research questions | 3 (2 open, 1 answered) |
 | Experiments | 1 (supported) |
 | Explicit relationships | 1 (`contextual-difference`) |
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 37, team 0, private 0 |
-| Tests | 249, all passing |
+| Tests | 251, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -39,7 +39,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Link checking | Implemented, tested, weekly |
 | Source titles | Implemented, tested, used (4 sources) |
 | Verification and evidence | Implemented, tested, seeded on 4 records |
-| Question lifecycle | Implemented and tested, 2 questions |
+| Question lifecycle | Implemented and tested, 3 questions |
 | Experiments | Implemented and tested, 1 experiment |
 | Reflection inventory | Implemented, deterministic, no synthesis |
 | Media attachments and Flickr/OCR import | Prototype, used twice |
@@ -53,6 +53,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
+| Indigenous health and data sovereignty | 5 records, 19 sources, 1 open question; the youth topic has no published records yet |
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI assistance | Not implemented, deliberately |

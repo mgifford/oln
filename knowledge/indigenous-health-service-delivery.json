@@ -1,0 +1,65 @@
+{
+  "id": "indigenous-health-service-delivery",
+  "type": "resource",
+  "title": "U.S. Indigenous health service delivery and referrals",
+  "summary": "How U.S. Indigenous health services are delivered beyond a single facility: self-governance compacts, urban Indigenous health organizations, and Purchased/Referred Care, including eligibility and the limits of an outside referral.",
+  "topics": [
+    "indigenous",
+    "indigenous-health",
+    "health",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.ihs.gov/SelfGovernance/aboutus/",
+      "title": "IHS Office of Tribal Self-Governance",
+      "position": "Explains Title I self-determination contracting and Title V self-governance compacting under the Indian Self-Determination and Education Assistance Act."
+    },
+    {
+      "url": "https://www.ihs.gov/urban/",
+      "title": "IHS Office of Urban Indian Health Programs",
+      "position": "Information about Urban Indian Organizations and the programs through which IHS supports them."
+    },
+    {
+      "url": "https://www.nihb.org/",
+      "title": "National Indian Health Board",
+      "position": "Tribal health policy resources and updates from a national Tribal health organization."
+    },
+    {
+      "url": "https://www.ihs.gov/newsroom/factsheets/purchasedreferredcare/",
+      "title": "IHS Purchased/Referred Care fact sheet",
+      "position": "How IHS describes Purchased/Referred Care (PRC) for services outside IHS or Tribal facilities, including notification and authorization."
+    },
+    {
+      "url": "https://www.ihs.gov/PRC/eligibility/requirements-eligibility/",
+      "title": "IHS Purchased/Referred Care eligibility requirements",
+      "position": "Eligibility requirements for PRC. An outside referral alone does not guarantee payment; check the local program."
+    },
+    {
+      "url": "https://www.ou.edu/nativenationscenter/research/prc-and-cancer",
+      "title": "Purchased/Referred Care and Cancer",
+      "position": "A Native Nations Center for Tribal Policy Research report on PRC and cancer care. It discusses eligibility, medical priorities, staffing, claims, and options for Tribal consideration."
+    }
+  ],
+  "evidence": [],
+  "summary_status": "written",
+  "updated_at": "2026-11-30",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Reviewed the compiled reference. Positions follow the IHS, NIHB and Native Nations Center descriptions; IHS pages were unreachable from this network, so they are recorded as unverified."
+    },
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Corrected import artefacts before publication: removed the auto-applied current event, restored the six sources lost when the governance list was reordered, and cleaned a list dash.",
+      "change": "update"
+    }
+  ]
+}
