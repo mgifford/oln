@@ -142,6 +142,8 @@ public repository.
 | `federate-remove` | Remove the records imported from one peer |
 | `annotate` | Add this node's own annotation to a record |
 | `export-template` | Write a blank node without this node's content |
+| `software-status` | Version, and shared files that differ from the recorded release |
+| `software-update` | Compare with, and apply, a software release |
 | `questions` | List research questions by lifecycle state |
 | `question-status` | Move a question between open, testing, answered and abandoned |
 | `event` | List events, or set the current one used for new records |
@@ -496,6 +498,22 @@ It excludes knowledge, reports, media, local drafts, this node's status and deci
 It must pass its own test suite, validate and build — the test suite enforces that.
 
 See ADR 0012 for what is included and what a template deliberately does not do.
+
+## Updating the software
+
+The template writes a `release.json` manifest (version plus a hash per shared file), so a node
+can take software fixes without touching its knowledge:
+
+```sh
+python3 scripts/oln.py software-status
+python3 scripts/oln.py software-update --from ../oln-release          # dry run
+python3 scripts/oln.py software-update --from ../oln-release --apply  # writes
+```
+
+Only shared paths are written. Knowledge, configuration, governance, reports, media, local
+drafts, the charter, status and ADRs are protected even if a release lists them. Every file is
+hash-checked, a broken release is refused as a whole, and replaced files are backed up under
+`local/backup/` first. See ADR 0014.
 
 ## Limitations
 
