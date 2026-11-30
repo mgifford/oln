@@ -6,7 +6,7 @@ listed at the end; do not estimate.
 | | |
 |---|---|
 | Measured | 2026-11-29, commit `7cf112c` (evidence and learning loop) |
-| Knowledge records | 48, all approved |
+| Knowledge records | 49, all approved |
 | Source references / unique URLs | 216 / 215 |
 | Sources with a readable title | 4 |
 | Evidence items | 8, across 4 records |
@@ -53,7 +53,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
-| Indigenous health and data sovereignty | 10 records, 1 testing and 2 open questions; the youth topic now has the NSCH brief |
+| Indigenous health and data sovereignty | 11 records, 1 testing and 2 open questions; Canadian practice case added |
 | openEHR and Indigenous data authority | 1 fit-test record against CARE/OCAP and the six evaluation questions |
 | Youth health data sources | 2 records: 7 U.S. general sources, plus the NSCH Indigenous children brief (2022-2024) |
 | Claim-level reconciliation | Implemented and tested |

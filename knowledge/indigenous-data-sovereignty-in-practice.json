@@ -1,0 +1,71 @@
+{
+  "id": "indigenous-data-sovereignty-in-practice",
+  "type": "resource",
+  "title": "From commitment to practice: Indigenous data sovereignty in a Canadian health system",
+  "summary": "A peer-reviewed practice article on turning commitments to First Nations, Inuit and Métis data sovereignty into practice. It names a 'freezing effect' - data collected but under-analysed, under-reported or avoided for fear of misuse - and describes how Providence Health Care in British Columbia used Indigenous-led governance, data stewardship and better self-identification to monitor inequities and improve care.",
+  "topics": [
+    "indigenous",
+    "indigenous-health",
+    "data-governance",
+    "health"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://doi.org/10.1177/08404704261444735",
+      "title": "From Commitment to Practice: Advancing Indigenous Data Sovereignty in Health Systems",
+      "position": "Johnson, Lemchuk-Favel and Beck, Healthcare Management Forum, published online 29 April 2026. The abstract is open; the full text may require a subscription."
+    }
+  ],
+  "claims": [
+    {
+      "id": "freezing-effect",
+      "text": "Health organizations collect Indigenous data but under-analyse, under-report or avoid it because of uncertainty and fear of misuse, which can hide anti-Indigenous racism and inequities in care."
+    },
+    {
+      "id": "governance-enables-use",
+      "text": "Indigenous-led governance, data stewardship and improved self-identification processes can enable ethical use of Indigenous health data for equity monitoring and quality improvement."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://doi.org/10.1177/08404704261444735",
+      "type": "research",
+      "stance": "supports",
+      "claim": "freezing-effect",
+      "summary": "The abstract describes a 'freezing effect' where Indigenous data are collected but under-analysed, under-reported or avoided, perpetuating invisibility of racism and inequities.",
+      "limitations": "Abstract only; the full text is paywalled.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://doi.org/10.1177/08404704261444735",
+      "type": "research",
+      "stance": "supports",
+      "claim": "governance-enables-use",
+      "summary": "The abstract reports that Indigenous-led governance structures, data stewardship and self-identification improvements at Providence Health Care enabled ethical use for inequity monitoring and quality improvement.",
+      "limitations": "Abstract only; outcomes are described by the authors and were not independently assessed.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
+  "notes": "Citation: Johnson H, Lemchuk-Favel L, Beck L. From Commitment to Practice: Advancing Indigenous Data Sovereignty in Health Systems. Healthcare Management Forum, 2026. Grounded in UNDRIP; the abstract is open and the full text may require a subscription.",
+  "verification": "partially-verified",
+  "verification_note": "Read the Crossref metadata and the public abstract. The full text is paywalled, so the claims are limited to what the abstract states and were not checked against the article's methods or results.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards",
+    "indigenous-health-data-evaluation-question"
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-11-30",
+      "by": "Mike Gifford",
+      "note": "Assessed from Crossref metadata and the open abstract. The full text is paywalled, so the claims are limited to the abstract and were not checked against the article's methods or results."
+    }
+  ]
+}
