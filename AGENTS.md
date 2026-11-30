@@ -3,6 +3,13 @@
 Open Learning Network (OLN) is a review-gated knowledge node: JSON records in `knowledge/`,
 a static site in `site/`, no server and no runtime AI. Read this before changing anything.
 
+## If you also work in ai-home
+
+`~/.ai` is Mike's private baseline and changes often. For non-trivial work use its ModelCheck
+line and handoff note. OLN policy governs OLN content; ai-home governs its own. Mark a
+substantive disagreement in the handoff and default to the local context. See
+`docs/AI-GOVERNANCE.md`; never copy private text or paths here.
+
 ## Read first
 
 1. `docs/CHARTER.md` — what this is for, and what it refuses to be.
