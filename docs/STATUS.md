@@ -5,18 +5,18 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-11-29, commit `7cf112c` (evidence and learning loop) |
+| Measured | 2026-11-30, commit `2e99782` (base of this change) |
 | Knowledge records | 49, all approved |
-| Source references / unique URLs | 216 / 215 |
-| Sources with a readable title | 4 |
-| Evidence items | 8, across 4 records |
-| Verification | 4 partially verified, 33 unverified, 0 verified |
+| Source references / unique URLs | 257 / 251 |
+| Sources with a readable title | 46 |
+| Evidence items | 29, across 10 records |
+| Verification | 9 partially verified, 40 unverified, 0 verified |
 | Research questions | 4 (2 open, 1 testing, 1 answered) |
 | Experiments | 1 (supported) |
 | Explicit relationships | 1 (`contextual-difference`) |
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
-| Scopes in use | public 37, team 0, private 0 |
+| Scopes in use | public 49, team 0, private 0 |
 | Tests | 272, all passing |
 | Site | static, 0 external asset requests, 636 B inline JavaScript |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
@@ -30,15 +30,15 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Capability | Maturity |
 |---|---|
 | Validation, export allowlist, private/pending exclusion | Implemented and tested |
-| Reviewable updates to published records | Implemented, tested, used (9 applied) |
-| Import with reconciliation and persistent exclusions | Implemented, tested, used (2 compilations) |
+| Reviewable updates to published records | Implemented, tested, used (23 applied) |
+| Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |
 | Source monitoring (commit, file, ETag) | Implemented, tested, used (17 sources) |
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
 | Link checking | Implemented, tested, weekly |
-| Source titles | Implemented, tested, used (4 sources) |
-| Verification and evidence | Implemented, tested, seeded on 4 records |
+| Source titles | Implemented, tested, used (46 sources) |
+| Verification and evidence | Implemented, tested, used on 10 records |
 | Question lifecycle | Implemented and tested, 4 questions |
 | Experiments | Implemented and tested, 1 experiment |
 | Reflection inventory | Implemented, deterministic, no synthesis |
@@ -62,9 +62,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI-assisted drafting | Disclosed per record in `assisted_by`; human review required; no runtime AI provider |
-| Team collaboration, MCP, mobile, Mastodon, Slack | Not implemented, deferred |
+| Team collaboration, mobile, Mastodon, Slack | Not implemented, deferred |
 | Private/team hosting (second repository, encryption) | Not implemented; the build supports it, the home does not exist |
-| Template extraction | Not implemented, deliberately deferred |
+| Separate template repository | Not implemented; export exists, the repo split is deferred |
 
 ## Known limits
 
