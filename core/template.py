@@ -11,7 +11,7 @@ from pathlib import Path
 
 TEMPLATE_ID = 'example-node'
 COPY_DIRS = ('core', 'scripts', 'schemas', 'tests', 'examples')
-COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore')
+COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore', 'VERSION')
 COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md')
 COPY_WORKFLOWS = ('pages.yml', 'link-check.yml', 'source-check.yml')
 
@@ -107,6 +107,20 @@ python3 -m http.server 8000 --directory site
 - `docs/CHARTER.md`, `docs/PRINCIPLES.md` — what the project is for and what it forbids.
 - `examples/` — synthetic fixtures, not knowledge.
 
+## Updating the software
+
+This node carries `release.json`: its software version and a hash per shared file. To take a
+newer release:
+
+```sh
+python3 scripts/oln.py software-status
+python3 scripts/oln.py software-update --from ../path-to-release          # dry run
+python3 scripts/oln.py software-update --from ../path-to-release --apply
+```
+
+Only shared software is written; knowledge, configuration, governance and reports are
+protected, and replaced files are backed up under `local/backup/`.
+
 ## Limits
 
 No discovery, no authentication, no AI, no hosting beyond static files and a scheduled
@@ -198,6 +212,11 @@ def export_template(root, out, force=False):
     _write_json(out / 'config/sources.json', [])
     _write_json(out / 'config/import-exclusions.json', {'excluded': []})
     _write_json(out / 'config/link-check-exceptions.json', {'exceptions': []})
+
+    from .sync import write_release
+    from .version import read_version
+    write_release(out, read_version(root))
+    generated.append('release.json')
     generated.extend([
         'config/node.json', 'config/network.json', 'config/ownership.json',
         'config/topics.json', 'config/events.json', 'config/sources.json',

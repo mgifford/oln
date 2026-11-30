@@ -917,6 +917,45 @@ def cmd_export_template(root, args):
     return 0
 
 
+def cmd_software_status(root, args):
+    from .sync import status
+    report = status(root)
+    print(f"Version: {report['version']} (recorded release: {report['release'] or 'none'})")
+    if report['diverged']:
+        print(f"Shared files edited here: {len(report['diverged'])}")
+        for relative in report['diverged']:
+            print(f'  ~ {relative}')
+    if report['missing']:
+        print(f"Shared files missing: {len(report['missing'])}")
+        for relative in report['missing']:
+            print(f'  ! {relative}')
+    if not report['diverged'] and not report['missing'] and report['release']:
+        print('Shared files match the recorded release.')
+    return 0
+
+
+def cmd_software_update(root, args):
+    from .sync import apply_update, compare, report_text
+    try:
+        if args.apply:
+            result = apply_update(root, args.source, backup_root=args.backup or None)
+        else:
+            plan = compare(root, args.source)
+    except (OSError, ValueError) as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 2
+    if not args.apply:
+        print(report_text(plan))
+        print('Dry run: nothing written. Pass --apply to write.')
+        return 0
+    print(f"Updated to version {result['version']}: {len(result['copied'])} file(s).")
+    for relative in result['copied']:
+        print(f'  wrote {relative}')
+    print(f'Backup: {result["backup"]} (gitignored)')
+    print('Knowledge, configuration, governance and reports were not touched.')
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog='oln.py', description='Open Learning Network node operations.')
@@ -985,6 +1024,16 @@ def build_parser():
     annotate.add_argument('id')
     annotate.add_argument('--body', required=True)
     annotate.add_argument('--by', default='')
+
+    software_status = sub.add_parser('software-status',
+                                     help='version and divergence from the recorded release')
+    software_status.add_argument('--version', action='store_true')
+
+    software_update = sub.add_parser('software-update',
+                                     help='update shared software from a release directory')
+    software_update.add_argument('--from', dest='source', required=True)
+    software_update.add_argument('--apply', action='store_true')
+    software_update.add_argument('--backup', default='')
 
     template = sub.add_parser('export-template',
                               help='write a blank node without this node\'s content')
@@ -1153,6 +1202,7 @@ def main(argv=None):
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'export-template': cmd_export_template,
+        'software-status': cmd_software_status, 'software-update': cmd_software_update,
         'capture': cmd_capture, 'draft': cmd_draft, 'drafts': cmd_drafts,
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,
