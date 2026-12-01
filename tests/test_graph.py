@@ -108,6 +108,48 @@ class TestSuggestions(unittest.TestCase):
                                            for r in suggestion['reasons']))
 
 
+    def test_generic_topic_alone_is_not_suggested(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', topics=['html'],
+                       sources=[{'url': 'https://example.org/a'}]),
+                record(id='b', title='B', review_status='approved', topics=['html'],
+                       sources=[{'url': 'https://example.org/b'}]),
+            ])
+            (root / 'config/topics.json').write_text(json.dumps({'topics': [
+                {'id': 'html', 'label': 'HTML', 'generic': True}]}), encoding='utf-8')
+            self.assertEqual(build_graph(root)['suggestions'], [])
+
+    def test_generic_topic_with_a_shared_source_is_suggested(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', topics=['html'],
+                       sources=[{'url': 'https://example.org/shared', 'title': 'Shared paper'}]),
+                record(id='b', title='B', review_status='approved', topics=['html'],
+                       sources=[{'url': 'https://example.org/shared', 'title': 'Shared paper'}]),
+            ])
+            (root / 'config/topics.json').write_text(json.dumps({'topics': [
+                {'id': 'html', 'label': 'HTML', 'generic': True}]}), encoding='utf-8')
+            suggestions = build_graph(root)['suggestions']
+            self.assertEqual(len(suggestions), 1)
+            self.assertIn('Shared paper', suggestions[0]['explanation'])
+            self.assertNotIn('HTML', suggestions[0]['explanation'])
+
+    def test_narrow_topic_alone_is_still_suggested(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='a', title='A', review_status='approved', topics=['drupal'],
+                       sources=[{'url': 'https://example.org/a'}]),
+                record(id='b', title='B', review_status='approved', topics=['drupal'],
+                       sources=[{'url': 'https://example.org/b'}]),
+            ])
+            (root / 'config/topics.json').write_text(json.dumps({'topics': [
+                {'id': 'drupal', 'label': 'Drupal'}]}), encoding='utf-8')
+            suggestions = build_graph(root)['suggestions']
+            self.assertEqual(len(suggestions), 1)
+            self.assertIn('Drupal', suggestions[0]['explanation'])
+
+
 class TestPath(unittest.TestCase):
     def test_bounded_path_and_reverse_direction(self):
         with tempfile.TemporaryDirectory() as d:

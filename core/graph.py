@@ -41,6 +41,25 @@ def _topic_labels(root):
     return labels
 
 
+def _generic_topics(root):
+    """Topic slugs that are too broad to justify a suggestion on their own.
+
+    This is a meaning judgement, not a frequency one: a topic can be uncommon and still be a
+    poor reason to connect two records (HTML, Sustainability). Nodes mark such topics in
+    config/topics.json with "generic": true.
+    """
+    path = Path(root) / 'config/topics.json'
+    if not path.exists():
+        return set()
+    generic = set()
+    for item in json.loads(path.read_text(encoding='utf-8')).get('topics', []):
+        if not isinstance(item, dict) or not item.get('id'):
+            continue
+        if item.get('generic') is True:
+            generic.add(slug(item['id']))
+    return generic
+
+
 def _source_label(titles, url):
     if titles:
         return sorted(titles)[0]
@@ -165,6 +184,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
     total = len(rows)
     # Features shared by more than a tenth of the records are too broad to suggest on their own.
     rare_cutoff = max(2, total // 10)
+    generic_topics = {_node(node, 'topic', key) for key in _generic_topics(root)}
     record_edges = {(item['source'], item['target']) for item in edges
                     if item['type'] in ('references', 'investigates', 'supersedes')}
     record_pairs = {frozenset(pair) for pair in record_edges}
@@ -177,7 +197,8 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
         shared = features[left] & features[right]
         if not shared:
             continue
-        specific = [feature for feature in shared if frequency[feature] <= rare_cutoff]
+        specific = [feature for feature in shared
+                    if frequency[feature] <= rare_cutoff and feature not in generic_topics]
         if not specific:
             continue
         weights = {feature: math.log((total + 1) / (frequency[feature] + 1)) + 1

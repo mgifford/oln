@@ -34,7 +34,8 @@
     },
     {
       "id": "html",
-      "label": "HTML"
+      "label": "HTML",
+      "generic": true
     },
     {
       "id": "indigenous",
@@ -66,7 +67,8 @@
     },
     {
       "id": "sustainability",
-      "label": "Sustainability"
+      "label": "Sustainability",
+      "generic": true
     },
     {
       "id": "testing",
