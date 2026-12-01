@@ -1,5 +1,7 @@
 import json, pathlib, subprocess, sys, tempfile, unittest
+from unittest import mock
 
+from core import mcp_server
 from core.model import ROOT
 from tests.support import node, record
 
@@ -46,7 +48,7 @@ class TestServer(unittest.TestCase):
                         'params': {'name': 'search_records',
                                    'arguments': {'query': 'testing'}}})
             result = receive(proc)['result']['content'][0]['text']
-            self.assertIn('"id": "one"', result)
+            self.assertEqual([item['id'] for item in json.loads(result)], ['one'])
             send(proc, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/call',
                         'params': {'name': 'get_record', 'arguments': {'id': 'one'}}})
             self.assertIn('Open record', receive(proc)['result']['content'][0]['text'])
@@ -103,6 +105,36 @@ class TestServer(unittest.TestCase):
             self.assertIn('AGENTS.md', text)
             proc.stdin.close()
             proc.wait(timeout=10)
+
+
+class TestBounds(unittest.TestCase):
+    def test_path_search_depth_and_count_are_capped(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved')])
+            with mock.patch.object(mcp_server, 'find_paths', return_value=[]) as search:
+                mcp_server.handle(root, 'tools/call', {
+                    'name': 'find_paths',
+                    'arguments': {'start': 'one', 'end': 'one',
+                                  'max_hops': 1000, 'limit': 1000}})
+            self.assertEqual(search.call_args.args[3:],
+                             (mcp_server.MAX_HOPS, mcp_server.MAX_PATHS))
+
+    def test_source_list_is_short_and_compact_unless_asked(self):
+        rows = [record(id=f'r{index}', review_status='approved',
+                       sources=[{'url': f'https://example.org/{index}'}])
+                for index in range(25)]
+
+        def listed(arguments):
+            result = mcp_server.handle(root, 'tools/call',
+                                       {'name': 'list_sources', 'arguments': arguments})
+            text = result['content'][0]['text']
+            self.assertNotIn('\n', text)
+            return json.loads(text)
+
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, rows)
+            self.assertEqual(len(listed({})), 20)
+            self.assertEqual(len(listed({'limit': 100})), 25)
 
 
 if __name__ == '__main__':

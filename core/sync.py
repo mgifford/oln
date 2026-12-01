@@ -5,8 +5,11 @@ a hash per shared file) plus the files themselves. Updating is a comparison and 
 merge:
 
 - only shared paths are ever written; knowledge, configuration, governance, reports, media and
-  local drafts are protected even if a release lists them;
-- every file is hash-checked before it is copied, so a corrupted or edited release is refused;
+  local drafts are protected even if a release lists them, and any other path a release lists
+  (a git hook, an absolute path, a path climbing out with `..`) is ignored and reported;
+- every file is checked against the hash in `release.json` before it is copied, so a corrupted
+  or partly copied release is refused. The hashes travel with the files, so they cannot show
+  who made the release: use a release only from a source you trust;
 - overwritten files are backed up first, under `local/backup/`, which is gitignored;
 - the default is a dry run. Writing requires `--apply`.
 
@@ -15,7 +18,7 @@ upstream is allowed, and the update shows what it would replace.
 """
 import hashlib, json, shutil
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 RELEASE_NAME = 'release.json'
 RELEASE_SCHEMA_VERSION = 1
@@ -38,6 +41,17 @@ def is_protected(relative):
     relative = str(relative).replace('\\', '/')
     return any(relative == prefix or relative.startswith(prefix + '/')
                for prefix in PROTECTED)
+
+
+def is_shared(relative):
+    """True for a relative path the software owns: a shared file, or one inside a shared
+    directory. Absolute paths, backslashes and `..` never qualify."""
+    if not isinstance(relative, str) or '\\' in relative:
+        return False
+    path = PurePosixPath(relative)
+    if path.is_absolute() or '..' in path.parts:
+        return False
+    return relative in SHARED_FILES or (len(path.parts) > 1 and path.parts[0] in SHARED_DIRS)
 
 
 def shared_files(root):
@@ -100,10 +114,13 @@ def compare(root, release_dir):
     """What an update would change. Reads only the release and the local node."""
     root = Path(root)
     release = read_release(release_dir)
-    changed, same, protected, invalid, missing = [], [], [], [], []
+    changed, same, protected, invalid, missing, outside = [], [], [], [], [], []
     for relative, expected in sorted(release['files'].items()):
         if is_protected(relative):
             protected.append(relative)
+            continue
+        if not is_shared(relative):
+            outside.append(relative)
             continue
         source = Path(release_dir) / relative
         if not source.is_file():
@@ -120,7 +137,8 @@ def compare(root, release_dir):
         else:
             same.append(relative)
     return {'version': release.get('version', '?'), 'changed': changed, 'same': same,
-            'protected': protected, 'invalid': invalid, 'missing': missing}
+            'protected': protected, 'invalid': invalid, 'missing': missing,
+            'outside': outside}
 
 
 def apply_update(root, release_dir, backup_root=None):
@@ -172,6 +190,8 @@ def report_text(plan):
         lines.append(f'  {kind:6} {relative}')
     if plan['protected']:
         lines.append(f'Ignored (protected): {len(plan["protected"])}')
+    if plan.get('outside'):
+        lines.append(f'Ignored (not shared software): {", ".join(plan["outside"])}')
     if plan['invalid']:
         lines.append(f'Refused (hash mismatch): {", ".join(plan["invalid"])}')
     if plan['missing']:

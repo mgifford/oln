@@ -1,4 +1,5 @@
 import contextlib, http.server, json, tempfile, threading, unittest
+from unittest import mock
 
 from core.cli import main
 from core.links import (FAILURES, check, classify, collect, failures, fetch_status,
@@ -31,7 +32,9 @@ class AgentHandler(http.server.BaseHTTPRequestHandler):
 @contextlib.contextmanager
 def serve(handler=Handler):
     server = http.server.HTTPServer(('127.0.0.1', 0), handler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    # A short poll interval lets shutdown() return at once instead of after 0.5 s.
+    thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01},
+                              daemon=True)
     thread.start()
     try:
         yield f'http://127.0.0.1:{server.server_port}'
@@ -90,6 +93,13 @@ class TestAgentFallback(unittest.TestCase):
     def test_a_page_that_blocks_our_agent_is_retried_plainly(self):
         with serve(AgentHandler) as base:
             status, final, error = fetch_status(f'{base}/ok')
+        self.assertEqual(status, 200)
+        self.assertIsNone(error)
+
+    def test_the_same_retry_works_without_curl(self):
+        with serve(AgentHandler) as base, \
+                mock.patch('core.links.shutil.which', return_value=None):
+            status, _final, error = fetch_status(f'{base}/ok')
         self.assertEqual(status, 200)
         self.assertIsNone(error)
 
@@ -165,6 +175,12 @@ class TestCheck(unittest.TestCase):
 
 
 class TestCommand(unittest.TestCase):
+    def setUp(self):
+        # The command pauses before retrying failures; the pause is not under test.
+        patcher = mock.patch('core.links.time.sleep')
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_healthy_links_exit_zero(self):
         with serve() as base:
             with tempfile.TemporaryDirectory() as d:

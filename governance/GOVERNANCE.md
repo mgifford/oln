@@ -19,7 +19,8 @@ node. Shared software must not contain this node's identity, domain or opinions.
   matches what the source says, the licence and redistribution position are known, the AI
   processing permission is known, and nothing private is included.
 - `python3 scripts/oln.py approve` refuses records that fail validation, are not public, or
-  have no summary. Use `--reviewer` or `$OLN_REVIEWER` so the history names a person.
+  have no summary. `approve`, `reject` and `review-source` also refuse to run until
+  `--reviewer` or `$OLN_REVIEWER` names the person deciding.
 
 ## Published content is immutable between reviews
 
@@ -116,7 +117,10 @@ publish participant identities or identifiable data without documented consent.
 - Review every image for incidental personal data before approval: names in a header bar, a
   browser profile, a notification, a patient banner.
 - Images live in `media/`, are served from the node's own site, and are never fetched from a
-  third party at page load.
+  third party at page load. The build copies only images that a published record references.
+- `attach` removes EXIF, XMP, IPTC and text metadata (location, device, capture time) from JPEG
+  and PNG before the file is stored. It refuses a JPEG that EXIF rotates and a WebP carrying
+  metadata: save a clean copy and attach that. Visible content still needs review.
 - Text recognised from a photograph is a draft, not a quotation. Check it against the slide
   before repeating it, and treat any name it picked up as personal data.
 

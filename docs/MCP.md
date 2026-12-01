@@ -27,11 +27,11 @@ Client configuration for any stdio MCP client:
 | `search_records` | `query`, optional `topic`, `limit` | id, title, summary, topics, verification, URL |
 | `get_record` | `id` | the full public record |
 | `list_topics` | — | topic ids with record counts |
-| `list_sources` | optional `query` | unique sources with citing records |
+| `list_sources` | optional `query`, `limit` | unique sources with citing records |
 | `get_source` | `id` | one source and the records citing it |
 | `get_manifest` | — | the federation manifest |
 | `get_neighbors` | `id`, optional `limit` | adjacent records, sources, topics and claims with edge type and direction |
-| `find_paths` | `start`, `end`, optional `max_hops`, `limit` | up to three simple paths, shortest first, with reverse markers |
+| `find_paths` | `start`, `end`, optional `max_hops` (4, at most 6), `limit` (3, at most 10) | simple paths, shortest first, with reverse markers |
 | `find_shared_sources` | `id` | sources the record shares with other records |
 | `get_graph_metrics` | — | graph counts and content fingerprint |
 
@@ -51,4 +51,6 @@ Client configuration for any stdio MCP client:
   pull request, where a person reviews it.
 - Search is a case-insensitive substring over title, summary, notes, id and topics. There is no
   semantic search and no ranking beyond the order of records.
-- `limit` defaults to 10 for search; there is no cursor pagination.
+- `limit` defaults to 10 for search and 20 for sources; there is no cursor pagination. Read
+  `oln://sources.json` for the whole catalogue.
+- Results are compact JSON (no indentation), to keep model token use down.

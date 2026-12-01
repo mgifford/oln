@@ -12,6 +12,8 @@ When someone discovers a better way to solve a problem, that learning should be 
 
 ```mermaid
 flowchart TD
+    accTitle: People and their AI tools sharing learning through OLN
+    accDescr: Jane in Community A and Bob in Community B each work with their own AI. Jane and Bob exchange reviewed contributions with OLN, and their AI tools exchange authorized knowledge and skills with it. Alex takes part without AI and exchanges knowledge and experience with OLN. OLN holds the shared knowledge, skills, evidence and lessons.
     subgraph A[Community A]
         J[Jane] <--> JA[Jane's AI]
     end
@@ -67,6 +69,8 @@ This is an illustrative scenario, not a report of an actual experiment or partic
 
 ```mermaid
 flowchart TD
+    accTitle: The OLN learning cycle
+    accDescr: A repeating cycle of seven steps. Discover knowledge, compare guidance and skills, apply guidance with or without AI, capture successes, failures and limitations, investigate and validate evidence, improve knowledge and skills, then share selectively and contribute upstream, which leads back to discovery.
     D[Discover knowledge] --> C[Compare guidance and skills]
     C --> W[Apply guidance with or without AI]
     W --> E[Capture successes, failures and limitations]

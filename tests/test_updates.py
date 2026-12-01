@@ -118,7 +118,7 @@ class TestStaging(unittest.TestCase):
             update = load_update(root, 'different-id')
             self.assertEqual(update['status'], 'pending')
             self.assertEqual(main(['--root', str(root), 'approve', 'different-id',
-                                   '--update', '--yes']), 0)
+                                   '--update', '--yes', '--reviewer', 'Test Maintainer']), 0)
             saved = json.loads((root / 'knowledge/oddly-named-file.json').read_text())
             self.assertEqual(len(saved['sources']), 2)
 
@@ -160,7 +160,8 @@ class TestApplyingUpdates(unittest.TestCase):
             edited = saved(root)
             edited['summary'] = 'Changed after staging.'
             (root / 'knowledge/platform-list.json').write_text(json.dumps(edited), encoding='utf-8')
-            status = main(['--root', str(root), 'approve', 'platform-list', '--update', '--yes'])
+            status = main(['--root', str(root), 'approve', 'platform-list', '--update', '--yes',
+                           '--reviewer', 'Test Maintainer'])
             self.assertEqual(status, 1)
             self.assertEqual(load_update(root, 'platform-list')['status'], 'stale')
             self.assertEqual(saved(root)['summary'], 'Changed after staging.')
@@ -170,7 +171,8 @@ class TestApplyingUpdates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root, doc = node_with_doc(d)
             stage(root, 'platform-list', set_fields={'title': ''})
-            status = main(['--root', str(root), 'approve', 'platform-list', '--update', '--yes'])
+            status = main(['--root', str(root), 'approve', 'platform-list', '--update', '--yes',
+                           '--reviewer', 'Test Maintainer'])
             self.assertEqual(status, 1)
             self.assertEqual(saved(root)['title'], 'Platform list')
             self.assertEqual(saved(root)['review_status'], 'approved')
@@ -180,7 +182,7 @@ class TestApplyingUpdates(unittest.TestCase):
             root, doc = node_with_doc(d)
             apply(root, plan(root, doc))
             self.assertEqual(main(['--root', str(root), 'reject', 'platform-list',
-                                   '--update', '--yes']), 0)
+                                   '--update', '--yes', '--reviewer', 'Test Maintainer']), 0)
             self.assertEqual(load_update(root, 'platform-list')['status'], 'rejected')
             self.assertEqual(len(saved(root)['sources']), 1)
 

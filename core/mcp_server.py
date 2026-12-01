@@ -15,6 +15,8 @@ from .version import read_version
 
 PROTOCOL = '2024-11-05'
 SERVER = 'oln'
+MAX_HOPS = 6
+MAX_PATHS = 10
 
 
 class RpcError(Exception):
@@ -68,14 +70,17 @@ TOOLS = [
     _tool('get_record', 'Get one approved public record by id.',
           {'id': {'type': 'string'}}, ['id']),
     _tool('list_topics', 'List topics with the number of approved records in each.'),
-    _tool('list_sources', 'List unique sources, optionally filtered by text.',
-          {'query': {'type': 'string'}}),
+    _tool('list_sources', 'List unique sources, optionally filtered by text (default 20; '
+                          'read oln://sources.json for the whole catalogue).',
+          {'query': {'type': 'string'},
+           'limit': {'type': 'integer', 'description': 'Maximum results (default 20).'}}),
     _tool('get_source', 'Get one source and the records that cite it.',
           {'id': {'type': 'string'}}, ['id']),
     _tool('get_manifest', 'Get the federation manifest for this node.'),
     _tool('get_neighbors', 'List graph neighbors of a record.',
           {'id': {'type': 'string'}, 'limit': {'type': 'integer'}}, ['id']),
-    _tool('find_paths', 'Find up to three simple paths between two records.',
+    _tool('find_paths', 'Find simple paths between two records (default 3 paths of up to 4 '
+                        'hops; at most 10 paths of 6 hops).',
           {'start': {'type': 'string'}, 'end': {'type': 'string'},
            'max_hops': {'type': 'integer'}, 'limit': {'type': 'integer'}},
           ['start', 'end']),
@@ -95,9 +100,13 @@ def _resolve(graph, value):
     return f"oln:{graph['manifest']['node']}:record:{value}"
 
 
+def _compact(payload):
+    """JSON without indentation: clients parse it, and whitespace costs model tokens."""
+    return json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
+
+
 def _text_result(payload):
-    return {'content': [{'type': 'text',
-                         'text': json.dumps(payload, indent=2, ensure_ascii=False)}]}
+    return {'content': [{'type': 'text', 'text': _compact(payload)}]}
 
 
 def _call(root, name, args):
@@ -141,7 +150,7 @@ def _call(root, name, args):
                 catalogue = [entry for entry in catalogue
                              if query in entry['url'].lower()
                              or any(query in title.lower() for title in entry['titles'])]
-            return _text_result(catalogue)
+            return _text_result(catalogue[:max(1, int(args.get('limit') or 20))])
         for entry in catalogue:
             if entry['id'] == args.get('id'):
                 return _text_result(entry)
@@ -155,10 +164,11 @@ def _call(root, name, args):
         return _text_result(found)
     if name == 'find_paths':
         graph = _graph(root)
+        # Path enumeration grows quickly with depth, so a client cannot ask for more.
         paths = find_paths(graph, _resolve(graph, args.get('start', '')),
                            _resolve(graph, args.get('end', '')),
-                           int(args.get('max_hops') or 4),
-                           int(args.get('limit') or 3))
+                           min(max(int(args.get('max_hops') or 4), 1), MAX_HOPS),
+                           min(max(int(args.get('limit') or 3), 1), MAX_PATHS))
         return _text_result(paths)
     if name == 'find_shared_sources':
         graph = _graph(root)
@@ -199,10 +209,9 @@ def _read_resource(root, uri):
     if uri == 'oln://llms.txt':
         return llms_text(_cfg(root), rows)
     if uri == 'oln://resources.json':
-        return json.dumps(rows, indent=2, ensure_ascii=False)
+        return _compact(rows)
     if uri == 'oln://sources.json':
-        return json.dumps({'schema_version': 1, 'sources': source_catalogue(rows)},
-                          indent=2, ensure_ascii=False)
+        return _compact({'schema_version': 1, 'sources': source_catalogue(rows)})
     if uri == 'oln://federation.json':
         path = Path(root) / 'site/federation.json'
         if path.exists():

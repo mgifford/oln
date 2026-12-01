@@ -184,7 +184,8 @@ class TestCommands(unittest.TestCase):
             check(root, fetcher=fetcher())
             self.assertEqual(main(['--root', str(root), 'changes', '--strict']), 1)
             for source_id in ('repo-one', 'page-one'):
-                main(['--root', str(root), 'review-source', source_id])
+                main(['--root', str(root), 'review-source', source_id,
+                      '--reviewer', 'Test Maintainer'])
             self.assertEqual(main(['--root', str(root), 'changes', '--strict']), 0)
 
     def test_sources_command_lists_state(self):

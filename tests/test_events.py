@@ -1,4 +1,4 @@
-import json, tempfile, unittest
+import json, tempfile, unittest, zlib
 
 from core.cli import main
 from core.events import current_event, load_events, set_current
@@ -7,6 +7,45 @@ from tests.support import node, record
 # A 2x3 PNG header is enough: only the header is parsed for dimensions.
 PNG = (b'\x89PNG\r\n\x1a\n' + (13).to_bytes(4, 'big') + b'IHDR'
        + (2).to_bytes(4, 'big') + (3).to_bytes(4, 'big'))
+
+# Stand-in for a location, device or author in image metadata.
+PRIVATE = b'GPS 45.42N 75.69W'
+
+
+def jpeg_segment(marker, payload):
+    return bytes([0xFF, marker]) + (len(payload) + 2).to_bytes(2, 'big') + payload
+
+
+def exif(orientation):
+    """Big-endian EXIF block whose first directory holds only an Orientation tag."""
+    entry = ((0x0112).to_bytes(2, 'big') + (3).to_bytes(2, 'big') + (1).to_bytes(4, 'big')
+             + orientation.to_bytes(2, 'big') + b'\x00\x00')
+    return (b'Exif\x00\x00MM\x00\x2a' + (8).to_bytes(4, 'big') + (1).to_bytes(2, 'big')
+            + entry + (0).to_bytes(4, 'big') + PRIVATE)
+
+
+def jpeg(orientation=1):
+    """A 2x3 JPEG with JFIF, EXIF and a comment before the frame and scan."""
+    return (b'\xff\xd8'
+            + jpeg_segment(0xE0, b'JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00')
+            + jpeg_segment(0xE1, exif(orientation))
+            + jpeg_segment(0xFE, b'Taken by ' + PRIVATE)
+            + jpeg_segment(0xC0, b'\x08' + (3).to_bytes(2, 'big') + (2).to_bytes(2, 'big')
+                           + b'\x01\x01\x11\x00')
+            + b'\xff\xda' + (8).to_bytes(2, 'big') + b'\x01\x01\x00\x00\x3f\x00'
+            + b'\x12\x34\xff\xd9')
+
+
+def png_chunk(kind, data):
+    return (len(data).to_bytes(4, 'big') + kind + data
+            + zlib.crc32(kind + data).to_bytes(4, 'big'))
+
+
+PNG_WITH_TEXT = (b'\x89PNG\r\n\x1a\n'
+                 + png_chunk(b'IHDR', (2).to_bytes(4, 'big') + (3).to_bytes(4, 'big')
+                             + b'\x08\x02\x00\x00\x00')
+                 + png_chunk(b'tEXt', b'Comment\x00' + PRIVATE)
+                 + png_chunk(b'IEND', b''))
 
 
 def saved(root, record_id):
@@ -167,6 +206,62 @@ class TestScreenshots(unittest.TestCase):
             text.write_text('not an image', encoding='utf-8')
             self.assertEqual(main(['--root', str(root), 'attach', 'shot', str(text),
                                    '--alt', 'something']), 2)
+
+    def attach(self, root, name, data):
+        image = root / name
+        image.write_bytes(data)
+        return main(['--root', str(root), 'attach', 'shot', str(image),
+                     '--alt', 'Slide with four bullet points'])
+
+    def test_attach_removes_jpeg_metadata(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='shot')])
+            self.assertEqual(self.attach(root, 'photo.jpg', jpeg()), 0)
+            entry = saved(root, 'shot')['media'][0]
+            stored = (root / entry['path']).read_bytes()
+            self.assertNotIn(PRIVATE, stored)
+            self.assertNotIn(b'Exif', stored)
+            self.assertIn(b'JFIF', stored)
+            self.assertTrue(stored.endswith(b'\x12\x34\xff\xd9'))
+            self.assertEqual((entry['width'], entry['height']), (2, 3))
+
+    def test_attach_removes_png_text(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='shot')])
+            self.assertEqual(self.attach(root, 'screen.png', PNG_WITH_TEXT), 0)
+            entry = saved(root, 'shot')['media'][0]
+            stored = (root / entry['path']).read_bytes()
+            self.assertNotIn(PRIVATE, stored)
+            self.assertIn(b'IHDR', stored)
+            self.assertIn(b'IEND', stored)
+            self.assertEqual((entry['width'], entry['height']), (2, 3))
+
+    def test_attach_refuses_a_rotated_jpeg_rather_than_turning_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='shot')])
+            self.assertEqual(self.attach(root, 'photo.jpg', jpeg(orientation=6)), 2)
+            self.assertNotIn('media', saved(root, 'shot'))
+            self.assertFalse((root / 'media').exists())
+
+    def test_attach_refuses_webp_with_metadata(self):
+        exif_chunk = b'EXIF' + (len(PRIVATE)).to_bytes(4, 'little') + PRIVATE + b'\x00'
+        body = b'WEBP' + b'VP8X' + (10).to_bytes(4, 'little') + bytes(10) + exif_chunk
+        webp = b'RIFF' + len(body).to_bytes(4, 'little') + body
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='shot')])
+            self.assertEqual(self.attach(root, 'photo.webp', webp), 2)
+            self.assertNotIn('media', saved(root, 'shot'))
+
+    def test_unpublished_images_stay_out_of_the_site(self):
+        pending = record(id='pending-shot')
+        pending['media'] = [{'path': 'media/pending-shot/x.png', 'alt': 'A slide'}]
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [pending, record(id='shown', review_status='approved')])
+            for path in ('media/pending-shot/x.png', 'media/unreferenced/y.png'):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_bytes(PNG)
+            self.assertEqual(main(['--root', str(root), 'build']), 0)
+            self.assertFalse((root / 'site/media').exists())
 
     def test_missing_media_file_is_a_validation_error(self):
         broken = record(id='shot', review_status='approved')

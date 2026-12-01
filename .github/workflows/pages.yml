@@ -3,6 +3,9 @@ name: Publish public knowledge
 on:
   push:
     branches: [main]
+    # The site is built from records and config, never from these files, so a push that only
+    # changes them would publish an identical site. workflow_dispatch still forces a run.
+    paths-ignore: ['docs/**', '*.md']
   workflow_dispatch:
 
 permissions:
@@ -18,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: python3 -m unittest discover -s tests
+      - run: python3 -m unittest discover -s tests -b
       - run: python3 scripts/oln.py validate
       - run: python3 scripts/build.py
 
@@ -34,12 +37,16 @@ jobs:
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add -A
-          if git diff --cached --quiet; then
+          # The build is deterministic, so a tree identical to the published one means nothing
+          # changed. Not pushing also avoids a Pages deployment. (A fresh `git init` has no
+          # previous commit to diff against, so `git diff --cached` could never detect this.)
+          if git fetch -q --depth 1 origin gh-pages 2>/dev/null \
+              && [ "$(git write-tree)" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
             echo "No changes to publish."
             exit 0
           fi
           git commit -q -m "Publish site from ${GITHUB_SHA}"
           git branch -M gh-pages
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push --force origin gh-pages

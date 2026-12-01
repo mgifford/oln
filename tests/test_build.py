@@ -63,6 +63,9 @@ class TestBuild(unittest.TestCase):
             self.assertIn('aria-current="page"', html)
             self.assertIn('contribute.html', html)
             self.assertTrue((root / 'site/contribute.html').exists())
+            # No CI job runs an accessibility check, so the footer must not claim one passed.
+            self.assertIn('Targets WCAG 2.2 AA. No conformance claim is made.', html)
+            self.assertNotIn('checks pass', html)
 
     def test_single_record_is_not_pluralised(self):
         with tempfile.TemporaryDirectory() as d:
@@ -94,6 +97,17 @@ class TestBuild(unittest.TestCase):
             self.assertIn('No public source recorded.', html)
             self.assertIn('&amp;b=&quot;&gt;&lt;script&gt;', html)
             self.assertNotIn('<b>not markup</b>', html)
+
+    def test_ai_assistance_labels_are_escaped(self):
+        assisted = record(id='assisted', review_status='approved',
+                          assisted_by=[{'tool': '<img src=x onerror=alert(1)>',
+                                        'model': 'm<b>'}])
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [assisted])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('<img src=x', html)
+            self.assertIn('AI-assisted: &lt;img src=x onerror=alert(1)&gt; (m&lt;b&gt;)', html)
 
     def test_build_refuses_invalid_approved_record(self):
         with tempfile.TemporaryDirectory() as d:

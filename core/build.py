@@ -111,7 +111,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public'):
         footer_bits.append(f'<a href="{prefix}federation.json">Federation manifest</a>')
     footer = ' | '.join(footer_bits)
     licence = f'<p>{note}</p>' if note else ''
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. Automated checks pass; that is not a conformance claim.</p></footer></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></footer></body></html>'''
 
 
 def _neighborhood_html(data, prefix, sub):
@@ -171,7 +171,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 label += f" ({item['model']})"
             if item.get('role'):
                 label += f", {item['role']}"
-            labels.append(label)
+            labels.append(esc(label))
         meta.append('AI-assisted: ' + '; '.join(labels))
     if r.get('question_status'):
         state = r['question_status']
@@ -1227,16 +1227,17 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     guides = load_guides(root)
     guides_dir = out / 'guides'
     guides_dir.mkdir()
-    counts = {}
+    counts, by_series = {}, {}
     for guide in guides:
         found = _series_records(root, guide['series'], preview, audience)
+        by_series[guide['series']] = found
         counts[guide['series']] = len(_guide_items(found, edges))
     (guides_dir / 'index.html').write_text(
         _guides_index(cfg, guides, counts, preview, audience), encoding='utf-8')
     for guide in guides:
         series_dir = guides_dir / guide['series']
         series_dir.mkdir()
-        series_records = _series_records(root, guide['series'], preview, audience)
+        series_records = by_series[guide['series']]
         editions = sorted({_approved_edition(r) for r in series_records} - {'undated'},
                           reverse=True)
         for edition in editions:
@@ -1253,9 +1254,14 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         (series_dir / 'changelog.md').write_text(
             _guide_changelog(guide, series_records, edges=edges), encoding='utf-8')
 
-    media = Path(root) / 'media'
-    if media.is_dir():
-        shutil.copytree(media, out / 'media')
+    # Copy only images that an exported record references: a file in media/ belonging to a
+    # pending or non-public record must not reach the site by being on disk.
+    for item in (entry for row in rows for entry in row.get('media', [])):
+        source = Path(root) / item['path']
+        if source.is_file():
+            target = out / item['path']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
     return out
 
 

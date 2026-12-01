@@ -137,15 +137,26 @@ def _cmd_reflective(root, args, kind):
     return 0
 
 
+def _reviewer(args):
+    """The person making a review decision, or None after saying why one is needed."""
+    name = (args.reviewer or os.environ.get('OLN_REVIEWER', '')).strip()
+    if not name:
+        print('error: name the reviewer with --reviewer or $OLN_REVIEWER; the review '
+              'history must record who decided', file=sys.stderr)
+    return name or None
+
+
 def cmd_approve(root, args):
     if args.update:
         from .updates import apply_update
+        reviewer = _reviewer(args)
+        if not reviewer:
+            return 2
         if not args.yes:
             answer = input(f'Apply the staged update to {args.id}? [yes/no]: ')
             if answer.strip().lower() != 'yes':
                 return 1
-        summary, errors = apply_update(root, args.id, reviewer=args.reviewer,
-                                       note=args.note)
+        summary, errors = apply_update(root, args.id, reviewer=reviewer, note=args.note)
         for message in errors:
             print(f'error: {message}', file=sys.stderr)
         if errors:
@@ -170,11 +181,13 @@ def cmd_approve(root, args):
     if not str(record.get('summary', '')).strip():
         print('error: add a summary describing what this record claims', file=sys.stderr)
         return 1
+    reviewer = _reviewer(args)
+    if not reviewer:
+        return 2
     if not args.yes:
         answer = input('Confirm source, accuracy, licensing and public sharing review [yes/no]: ')
         if answer.strip().lower() != 'yes':
             return 1
-    reviewer = args.reviewer or os.environ.get('OLN_REVIEWER', 'unknown')
     record['review_status'] = 'approved'
     record['updated_at'] = today()
     record.setdefault('review_history', []).append({
@@ -280,8 +293,11 @@ def cmd_review_source(root, args):
         if len(find_record(root, record_id)) != 1:
             print(f'error: no single record {record_id!r}', file=sys.stderr)
             return 2
+    reviewer = _reviewer(args)
+    if not reviewer:
+        return 2
     try:
-        entry = review(root, args.id, reviewer=args.reviewer, note=args.note,
+        entry = review(root, args.id, reviewer=reviewer, note=args.note,
                        force=args.force, records=args.record or None)
     except ValueError as exc:
         print(f'error: {exc}', file=sys.stderr)
@@ -308,27 +324,6 @@ def cmd_changes(root, args):
               f'detected {entry.get("detected")}{suffix}')
     print('\nReview one with: python3 scripts/oln.py review-source <id>')
     return 1 if args.strict else 0
-
-
-def cmd_doctor(root, args):
-    records = [r for _, r, _e in iter_records(root) if isinstance(r, dict)]
-    by_status, by_type = {}, {}
-    for record in records:
-        by_status[record.get('review_status')] = by_status.get(record.get('review_status'), 0) + 1
-        by_type[record.get('type')] = by_type.get(record.get('type'), 0) + 1
-    errors, warnings = validate_tree(root)
-    print(f'Records: {len(records)} ({", ".join(f"{k}: {v}" for k, v in sorted(by_status.items())) or "none"})')
-    print(f'Types: {", ".join(f"{k}: {v}" for k, v in sorted(by_type.items())) or "none"}')
-    print(f'Validation: {len(errors)} error(s), {len(warnings)} warning(s)')
-    network = root / 'config/network.json'
-    peers = load(network).get('peers', []) if network.exists() else []
-    from .updates import pending_updates
-    print('Scopes: ' + ', '.join(
-        f'{scope}: {sum(1 for r in records if r.get("visibility", "public") == scope)}'
-        for scope in ('public', 'team', 'private')))
-    print(f'Staged updates: {len(pending_updates(root))}')
-    print(f'Configured peers: {len(peers)} (federation import is not implemented)')
-    return 1 if errors else 0
 
 
 def cmd_reflect(root, args):
@@ -430,7 +425,8 @@ def cmd_doctor(root, args):
         f'{scope}: {sum(1 for r in records if r.get("visibility", "public") == scope)}'
         for scope in ('public', 'team', 'private')))
     print(f'Staged updates: {len(pending_updates(root))}')
-    print(f'Configured peers: {len(peers)} (federation import is not implemented)')
+    print(f'Configured peers: {len(peers)} (exchange bundles with federate-export and '
+          'federate-import)')
     return 1 if errors else 0
 
 
@@ -604,8 +600,7 @@ def cmd_event(root, args):
 
 
 def cmd_attach(root, args):
-    import shutil
-    from .media import image_size, safe_name
+    from .media import image_size, safe_name, strip_metadata
     matches = find_record(root, args.id)
     if len(matches) != 1:
         print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
@@ -623,6 +618,11 @@ def cmd_attach(root, args):
         print('error: --alt is required; a screenshot without a text alternative is not '
               'publishable', file=sys.stderr)
         return 2
+    try:
+        data, removed = strip_metadata(source.read_bytes())
+    except ValueError as exc:
+        print(f'error: {args.file} was not attached: {exc}', file=sys.stderr)
+        return 2
     directory = root / 'media' / args.id
     directory.mkdir(parents=True, exist_ok=True)
     name = safe_name(source.stem) + source.suffix.lower()
@@ -631,7 +631,9 @@ def cmd_attach(root, args):
         name = f'{safe_name(source.stem)}-{counter}{source.suffix.lower()}'
         counter += 1
     destination = directory / name
-    shutil.copyfile(source, destination)
+    destination.write_bytes(data)
+    if removed:
+        print(f'Removed image metadata: {", ".join(removed)}.')
     if destination.stat().st_size > 2_000_000:
         print(f'warning: {destination.name} is {destination.stat().st_size // 1000} kB; '
               'compress it before publishing')
@@ -720,10 +722,13 @@ def cmd_photo(root, args):
 
 def cmd_reject(root, args):
     """Record a rejection, with the same history discipline as approval."""
+    reviewer = _reviewer(args)
+    if not reviewer:
+        return 2
     if args.update:
         from .updates import reject_update
         try:
-            reject_update(root, args.id, reviewer=args.reviewer, note=args.note)
+            reject_update(root, args.id, reviewer=reviewer, note=args.note)
         except ValueError as exc:
             print(f'error: {exc}', file=sys.stderr)
             return 1
@@ -738,7 +743,6 @@ def cmd_reject(root, args):
         answer = input(f"Reject {args.id}? It stays out of every build. [yes/no]: ")
         if answer.strip().lower() != 'yes':
             return 1
-    reviewer = args.reviewer or os.environ.get('OLN_REVIEWER', 'unknown')
     record['review_status'] = 'rejected'
     record['updated_at'] = today()
     record.setdefault('review_history', []).append({
