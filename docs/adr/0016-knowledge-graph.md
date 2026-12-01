@@ -30,8 +30,10 @@ The graph is a **derived representation** of the public export, not a second kno
 - **Suggestions** are separate objects, never edges: `origin: shared-features`,
   `status: suggested`, a score, reasons with feature frequency and weight, and a plain
   explanation. A shared feature must be uncommon (frequency at most `max(2, N // 10)`) for a
-  pair to be suggested; a broad topic alone is not enough. Pairs already joined by a structural
-  record-to-record edge are excluded. At most `SUGGESTION_LIMIT` (40) are kept.
+  pair to be suggested; a broad topic alone is not enough. A topic marked `generic: true` in
+  `config/topics.json` never counts as the specific feature on its own; a shared source or a
+  non-generic topic still does. Pairs already joined by a structural record-to-record edge are
+  excluded. At most `SUGGESTION_LIMIT` (40) are kept.
 - Output is deterministic JSON with a content fingerprint and no timestamp in the content:
   `site/graph/{manifest,nodes,edges,suggestions,metrics}.json`.
 - Commands: `graph build`, `graph stats`, `graph suggest`, `graph path`. Paths are bounded,
@@ -45,15 +47,19 @@ The graph is a **derived representation** of the public export, not a second kno
 - The graph can be deleted and rebuilt from Git at any time; it is not canonical.
 - The public graph cannot disclose a private record because it never sees one.
 - Suggestions are reviewable and explainable, not assertions. A suggestion is not a finding.
-- The current corpus produces about ten suggestions, including a genuine cross-domain one:
+- The current corpus produces six suggestions, including a genuine cross-domain one:
   `axe` and `oln-automated-checks-experiment` share axe-core.
 - The 44 explicit references and the one typed relationship remain distinguishable from the
   candidate list.
 - First corpus run: 336 nodes, 467 edges, 10 suggestions. The strong case is `axe` and
   `oln-automated-checks-experiment` sharing axe-core. The weak cases are a question and a link
   list sharing only the `HTML` topic, and the three sustainability records sharing only
-  `sustainability`. They are kept because the explanation is honest, and they are exactly why a
-  suggestion is not a relationship.
+  `sustainability`. They were initially kept because the explanation was honest. A later
+  generic-topic tuning suppresses them; they remain the reason a suggestion is not a
+  relationship.
+- Tuning 2026-12-01: HTML, Sustainability, Testing and Procurement are marked `generic` in
+  `config/topics.json`. They stay in the graph and in the reason list, but cannot justify a
+  suggestion on their own. The 49-record corpus drops from 10 suggestions to 6, all useful.
 
 ## Limits
 

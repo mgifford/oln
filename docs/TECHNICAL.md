@@ -270,16 +270,19 @@ and warnings. `nodes.json`, `edges.json`, `suggestions.json` and `metrics.json` 
 writes the graph too; `graph build` is for rebuilding it alone or writing elsewhere.
 
 Structural edges (`references`, `cites`, `has-topic`, `asserts`, evidence, `investigates`,
-`supersedes`) come from record fields. Suggestions use uncommon shared sources and topics, keep
-their reasons, and are never rendered as facts. There is no database, AI provider or graph
-library.
+`supersedes`) come from record fields. Suggestions use uncommon shared sources and non-generic
+topics, keep their reasons, and are never rendered as facts. A topic marked `generic: true` in
+`config/topics.json` (currently HTML, Sustainability, Testing and Procurement) never justifies a
+suggestion on its own; a shared source or a narrow topic still does. There is no database, AI
+provider or graph library.
 
 Record cards in the knowledge library include a related-knowledge section: **Referenced by**,
 **Shared sources** and, separately, **Suggested connections** with the reason and a "not a
 finding" note. Topic and event pages stay focused on their own records. `/connections.html`
 lists the same suggestions as a review queue; `/gaps.html` lists deterministic review
 opportunities (records with no record edges, claims without their own evidence, questions
-without experiments, experiments without questions, records with no shared source or topic).
+without experiments, experiments without questions, records with no shared source or topic,
+tracked sources changed since review, and records with no tracked source).
 All of it is plain HTML and works without JavaScript.
 
 ## Federation and software updates

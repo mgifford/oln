@@ -51,8 +51,8 @@ false positive, while suggestion 7 (ranked seventh) is more useful than its scor
 
 If the heuristic is developed later, the smallest useful change is to distinguish shared
 sources (URLs, DOIs) from shared topics and to suppress a suggestion whose only specific
-feature is a generic topic. That is a heuristic change, not an accept/reject workflow, and is
-deliberately not made in this session.
+feature is a generic topic. That is a heuristic change, not an accept/reject workflow, and was
+not made during the original evaluation; see the update below.
 
 ## The gaps page
 
@@ -69,9 +69,31 @@ without questions, records with no shared source or topic) are empty on this dat
 
 ## Recommendation
 
-Do not build an accept/reject workflow yet. Five of ten suggestions are worth acting on, which
-is enough to justify the page as a review aid but not enough to justify a queue, roles or
-automatic edges. If the suggestions are acted on, do it as explicit references or typed
-relationships through the normal review path. Re-run this evaluation after the corpus grows;
-the useful cases are concentrated in the Indigenous data governance and Drupal groups, so the
-result may not generalise.
+Do not build an accept/reject workflow yet. At the time of writing, five of ten suggestions
+were worth acting on, which is enough to justify the page as a review aid but not enough to
+justify a queue, roles or automatic edges. If the suggestions are acted on, do it as explicit
+references or typed relationships through the normal review path. Re-run this evaluation after
+the corpus grows; the useful cases are concentrated in the Indigenous data governance and
+Drupal groups, so the result may not generalise.
+
+## Update: generic-topic tuning (2026-12-01)
+
+The tuning recommended above was implemented after this evaluation.
+
+- **Rule:** a topic may be marked `"generic": true` in `config/topics.json`. Generic topics stay
+  in the graph and in each suggestion's reason list, but they never count as the specific
+  feature that justifies a suggestion. A shared source or a non-generic topic still does.
+- **Marked:** `html`, `sustainability`, `testing` and `procurement`. Testing and procurement sit
+  just above the current cutoff; as the corpus grows, the integer cutoff can promote a
+  five-record activity, so they are marked ahead of the next data addition.
+- **Result on 49 records:** 10 suggestions become **6**, and all 6 were judged useful in this
+  evaluation: axe/axe-core, Drupal, the three Indigenous data governance pairs, and federal
+  EHR/IHS. The HTML pair and both sustainability pairs disappear, as does the weak sibling pair.
+- **Trade-off:** precision improves, but a genuinely related pair that shares only a broad topic
+  (for example, a question and a practice about testing) no longer appears. The remedy is an
+  explicit `related` or `references` link, or a shared source, not a weaker heuristic.
+- **Maintenance:** the generic flag is a curated meaning judgement, not an automatic rule. Re-run
+  the evaluation after new data and mark new broad topics; a new topic can still produce noise
+  until it is marked.
+- `/gaps.html` also gained source-change sections: tracked sources changed since review, and
+  records with no tracked source. Those are separate from the graph gap definitions above.
