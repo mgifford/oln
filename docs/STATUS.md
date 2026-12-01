@@ -5,7 +5,7 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-01, branch `fix/review-findings` at `406a444` (review fixes, not yet merged) |
+| Measured | 2026-12-01, branch `fix/review-findings` at `b171963` (review fixes merged with `main`, not yet merged into it) |
 | Knowledge records | 52, all approved |
 | Source references / unique URLs | 262 / 256 |
 | Sources with a readable title | 49 |
@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 52, team 0, private 0 |
-| Tests | 319, all passing on 3.12 and 3.14 locally; the 3.9 CI job has not run on this branch |
+| Tests | 320, all passing on 3.9 and 3.12 (CI, pull request 9) and 3.14 (local) |
 | Site | static, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |

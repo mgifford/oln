@@ -70,9 +70,14 @@ goals), a performance, energy and token review, and the fixes made from both on 
   back-off; mocking the sleep took them to 0.2 s, and the suite went from 14 s to about 4 s. The
   build imported the HTTP stack it never uses. With that import deferred and guide series
   counted once, a build takes about 0.17 s, down from about 0.29 s.
-- **The 3.9 floor was checked by grammar, not by running.** Python 3.9 is not installed here.
-  The changed files parse with the 3.9 grammar and use no 3.10 APIs, but only the CI job proves
-  it.
+- **The 3.9 floor was checked by grammar first, then by running.** Python 3.9 is not
+  installed here. The changed files parsed with the 3.9 grammar and used no 3.10 APIs; the
+  pull request's CI run then passed 320 tests on CPython 3.9.25.
+- **A push run and a pull request run can disagree on the same commit.** The push run used
+  the branch's own `ci.yml`, which still asked for 3.9 on `ubuntu-latest` (now 26.04, with no
+  3.9 build), and stopped before any test ran. The pull request run used the merge with `main`,
+  which already ran 3.9 on 24.04, and passed. Read which run failed, and why, before
+  touching code; here the fix was merging `main`, not changing the tests.
 
 ## Governance and process
 
@@ -90,7 +95,7 @@ goals), a performance, energy and token review, and the fixes made from both on 
 
 ## Open at wrap-up
 
-- The branch is not pushed or merged. The 3.9/3.12 CI matrix has not run on it.
+- The branch is open as pull request 9 and not merged. Its CI passes on 3.9 and 3.12.
 - Mermaid titles and descriptions follow the documented syntax but were not render-checked.
 - Manual accessibility testing (keyboard, screen reader, forced colours, zoom) is still
   outstanding for every page.
@@ -112,7 +117,6 @@ goals), a performance, energy and token review, and the fixes made from both on 
 
 1. `git status`, the current branch and `origin/main` before changing anything.
 2. `python3 -m unittest discover -s tests -b`, `validate`, `build`.
-3. After merging this branch, confirm the CI matrix ran on 3.9 and 3.12, and that a docs-only
-   push does not redeploy.
+3. After merging this branch, confirm that a docs-only push to `main` does not redeploy.
 4. Attach a test image with `attach` and confirm the stored file has no location data.
 5. Run measurements and any destructive cleanup only in a scratch copy.
