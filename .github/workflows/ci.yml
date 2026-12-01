@@ -10,13 +10,19 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     name: Python ${{ matrix.python-version }}
     strategy:
       fail-fast: false
       matrix:
-        # The floor stated in docs/TECHNICAL.md, plus a current release.
-        python-version: ['3.9', '3.12']
+        # The floor stated in docs/TECHNICAL.md, plus a current release. setup-python has
+        # no 3.9 build for the Ubuntu 26.04 image behind ubuntu-latest yet, so the floor
+        # job runs on 24.04, where 3.9 is published; the current release stays on latest.
+        include:
+          - python-version: '3.9'
+            os: ubuntu-24.04
+          - python-version: '3.12'
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
