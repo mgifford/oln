@@ -21,6 +21,47 @@ from .model import safe_url, slug, source_id
 SCHEMA_VERSION = 1
 SUGGESTION_LIMIT = 40
 
+# Every structural edge type build_graph can emit, published in graph/manifest.json so a reader
+# of edges.json need not guess. `from` and `to` are node types; `field` is the record field the
+# edge is read from. Keep this in step with build_graph: a test checks that they match.
+_PUBLIC_ONLY = ' Dropped, with a manifest warning, when that record is not in the public export.'
+EDGE_TYPES = {
+    'asserts': {
+        'from': ['record'], 'to': ['claim'], 'field': 'claims',
+        'description': 'The record states this claim.'},
+    'has-topic': {
+        'from': ['record'], 'to': ['topic'], 'field': 'topics',
+        'description': 'The record is filed under this topic.'},
+    'cites': {
+        'from': ['record'], 'to': ['source'], 'field': 'sources',
+        'description': "The record cites this source. Each source's own position stays in the "
+                       'record, not in the graph.'},
+    'evidence-supports': {
+        'from': ['source'], 'to': ['claim', 'record'], 'field': 'evidence',
+        'description': 'Evidence from this source supports the claim it names, or the record '
+                       'when it names no claim.'},
+    'evidence-challenges': {
+        'from': ['source'], 'to': ['claim', 'record'], 'field': 'evidence',
+        'description': 'Evidence from this source challenges the claim it names, or the record '
+                       'when it names no claim.'},
+    'evidence-informs': {
+        'from': ['source'], 'to': ['claim', 'record'], 'field': 'evidence',
+        'description': 'Evidence from this source informs the claim it names, or the record '
+                       'when it names no claim, without supporting or challenging it.'},
+    'references': {
+        'from': ['record'], 'to': ['record'], 'field': 'related',
+        'description': 'The record lists the other record as related.' + _PUBLIC_ONLY},
+    'investigates': {
+        'from': ['record'], 'to': ['record'], 'field': 'question',
+        'description': 'The experiment record investigates this question record. The field is '
+                       'meant for experiments; on other record types the validator warns.'
+                       + _PUBLIC_ONLY},
+    'supersedes': {
+        'from': ['record'], 'to': ['record'], 'field': 'supersedes',
+        'description': 'The record replaces this older record, which is not edited.'
+                       + _PUBLIC_ONLY},
+}
+
 
 def _node(node, kind, *parts):
     return f"oln:{node}:{kind}:" + ":".join(str(part) for part in parts)
@@ -277,6 +318,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
         'suggestion_count': len(suggestions),
         'fingerprint': fingerprint,
         'files': ['nodes.json', 'edges.json', 'suggestions.json', 'metrics.json'],
+        'edge_types': EDGE_TYPES,
         'warnings': sorted(set(warnings)),
     }
     return {'manifest': manifest, 'nodes': content['nodes'], 'edges': edges,

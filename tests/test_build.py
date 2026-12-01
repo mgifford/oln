@@ -43,6 +43,24 @@ class TestBuild(unittest.TestCase):
             self.assertIn('resources.json', text)
             self.assertIn('federation.json', text)
             self.assertIn('AGENTS.md', text)
+            # The MCP server needs a clone; the repository comes from config, not a constant.
+            self.assertIn('clone https://example.org/node, then run '
+                          '`python3 scripts/oln_mcp.py --root .`', text)
+            self.assertIn('(https://example.org/node/blob/main/docs/MCP.md)', text)
+            self.assertIn('relationships between records, sources, topics and claims', text)
+            self.assertIn('describes each edge type', text)
+            self.assertNotIn('github.com', text)
+
+    def test_footer_links_llms_txt_on_every_page_depth(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved', topics=['testing'])])
+            build(root)
+            site = root / 'site'
+            self.assertIn('<a href="llms.txt">For AI tools</a>',
+                          (site / 'index.html').read_text(encoding='utf-8'))
+            self.assertIn('<a href="../llms.txt">For AI tools</a>',
+                          (site / 'topics/testing.html').read_text(encoding='utf-8'))
+            self.assertTrue((site / 'llms.txt').is_file())
 
     def test_rendered_markup(self):
         with tempfile.TemporaryDirectory() as d:

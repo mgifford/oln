@@ -276,8 +276,9 @@ python3 scripts/oln.py graph suggest --limit 20
 python3 scripts/oln.py graph path drupal-accessibility health-interoperability
 ```
 
-`site/graph/manifest.json` carries the schema version, node id, counts, a content fingerprint
-and warnings. `nodes.json`, `edges.json`, `suggestions.json` and `metrics.json` follow. `build`
+`site/graph/manifest.json` carries the schema version, node id, counts, a content fingerprint,
+a description of each edge type (`edge_types`, from `EDGE_TYPES` in `core/graph.py`) and
+warnings. `nodes.json`, `edges.json`, `suggestions.json` and `metrics.json` follow. `build`
 writes the graph too; `graph build` is for rebuilding it alone or writing elsewhere.
 
 Structural edges (`references`, `cites`, `has-topic`, `asserts`, evidence, `investigates`,

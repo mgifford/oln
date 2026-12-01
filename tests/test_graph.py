@@ -65,6 +65,33 @@ class TestStructure(unittest.TestCase):
             manifest = json.loads((site / 'federation.json').read_text())
             self.assertEqual(manifest['graph'], 'graph/manifest.json')
 
+    def test_manifest_describes_every_edge_type(self):
+        def evidence(stance):
+            return {'url': f'https://example.org/{stance}', 'type': 'research',
+                    'stance': stance, 'summary': 'S.', 'limitations': 'L.', 'claim': 'c1',
+                    'visibility': 'public', 'review_status': 'approved'}
+
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='q', type='question', title='Q?', review_status='approved'),
+                record(id='old', title='Old', review_status='approved'),
+                record(id='exp', type='experiment', title='Exp', review_status='approved',
+                       question='q', topics=['testing'], related=['old'],
+                       supersedes=[{'id': 'old', 'note': 'Replaced.'}],
+                       claims=[{'id': 'c1', 'text': 'A claim.'}],
+                       evidence=[evidence('supports'), evidence('challenges'),
+                                 evidence('informs')]),
+            ])
+            graph = build_graph(root)
+            emitted = {item['type'] for item in graph['edges']}
+            described = graph['manifest']['edge_types']
+            self.assertEqual(emitted, set(described))
+            for spec in described.values():
+                self.assertEqual(set(spec), {'from', 'to', 'field', 'description'})
+            site = build(root)
+            written = json.loads((site / 'graph/manifest.json').read_text())
+            self.assertEqual(written['edge_types'], described)
+
     def test_pending_and_private_records_are_absent(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [
