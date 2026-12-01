@@ -109,6 +109,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public'):
     if not preview:
         footer_bits.append(f'<a href="{prefix}resources.json">Knowledge JSON</a>')
         footer_bits.append(f'<a href="{prefix}federation.json">Federation manifest</a>')
+        footer_bits.append(f'<a href="{prefix}llms.txt">For AI tools</a>')
     footer = ' | '.join(footer_bits)
     licence = f'<p>{note}</p>' if note else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(cfg.get('description',''))}"><link rel="icon" href="data:,"><title>{esc(title)}</title><style>{CSS}</style></head><body><a href="#main">Skip to content</a><header><h1>{esc(cfg['name'])}</h1><p>{esc(cfg.get('description',''))}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></footer></body></html>'''
@@ -835,7 +836,9 @@ def llms_text(cfg, rows):
              f'- [Knowledge records]({path("resources.json")})',
              f'- [Source catalogue]({path("sources.json")})',
              f'- [Federation manifest]({path("federation.json")})',
-             f'- [Knowledge graph]({path("graph/manifest.json")})',
+             f'- [Knowledge graph]({path("graph/manifest.json")}): relationships between '
+             'records, sources, topics and claims. The manifest describes each edge type; '
+             'suggestions.json holds candidates, not relationships.',
              f'- [Contribute]({path("contribute.html")})',
              f'- [Connections]({path("connections.html")})',
              f'- [Knowledge gaps]({path("gaps.html")})']
@@ -844,8 +847,15 @@ def llms_text(cfg, rows):
                   f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)']
     lines += ['', '## For AI tools',
               '- Read AGENTS.md before changing anything.',
-              '- Read-only MCP: `python3 scripts/oln_mcp.py --root .` (stdio, no writes).',
-              '', '## Counts', f'- {len(rows)} records, {sources} unique sources', '']
+              '- The files above need no install: fetch them directly.']
+    if repo:
+        lines += [f'- Read-only MCP server (stdio, no writes) for local tools: clone {repo}, '
+                  'then run `python3 scripts/oln_mcp.py --root .` in the clone. Client '
+                  f'configuration: [MCP guide]({repo}/blob/main/docs/MCP.md).']
+    else:
+        lines += ['- Read-only MCP server (stdio, no writes) for local tools: run '
+                  '`python3 scripts/oln_mcp.py --root .` in a clone of this node.']
+    lines += ['', '## Counts', f'- {len(rows)} records, {sources} unique sources', '']
     return '\n'.join(lines)
 
 

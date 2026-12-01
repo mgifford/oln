@@ -150,3 +150,22 @@ Neither project should require the other to function.
 The [personal OLN implementation](https://github.com/mgifford/oln) provides structured knowledge records, source monitoring, reviewed publication, a file-based federation prototype and read-only access for AI agents. More extensive skill discovery, comparison, evaluation and federation remain areas for development. The collaboration model described here is an architectural objective, not a claim that every workflow is implemented.
 
 **Independent communities. Shared learning. Better guidance for humans and AI alike.**
+
+## Use with an AI tool
+
+An agent that can read the web needs nothing installed. The published site has plain files to fetch:
+
+- [`llms.txt`](https://mgifford.github.io/oln/llms.txt): what to read first
+- [`resources.json`](https://mgifford.github.io/oln/resources.json): approved public records
+- [`sources.json`](https://mgifford.github.io/oln/sources.json): the source catalogue
+- [`graph/manifest.json`](https://mgifford.github.io/oln/graph/manifest.json): the knowledge graph files, with a description of each relationship (edge) type
+
+A tool that runs on your own computer can also use the read-only MCP server. It needs a clone of this repository and Python 3.9 or later, has no dependencies, and cannot write:
+
+```sh
+git clone https://github.com/mgifford/oln.git
+cd oln
+python3 scripts/oln_mcp.py --root .
+```
+
+To connect a client such as a desktop AI app or a code editor, give it the script and the clone as absolute paths. [docs/MCP.md](docs/MCP.md) has the configuration JSON and the list of tools. Read [AGENTS.md](AGENTS.md) before proposing a change; nothing is published by a tool call.
