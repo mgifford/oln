@@ -10,7 +10,7 @@ appears as a reviewable diff and a reviewed revision is never silently replaced.
 Nothing here edits a knowledge record. A changed source produces a review task, not a new
 claim.
 """
-import hashlib, json, os, re, urllib.error, urllib.request
+import hashlib, json, os, re
 from urllib.parse import quote
 from pathlib import Path
 
@@ -66,6 +66,7 @@ def save_state(root, state):
 
 def fetch(url, headers=None, timeout=25, limit=262144):
     """Return (status, headers, body bytes). Raises on transport failure."""
+    import urllib.request  # here, so a build that never fetches does not load the HTTP stack
     request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, **(headers or {})})
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return response.status, dict(response.headers), response.read(limit)

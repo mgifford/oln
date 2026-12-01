@@ -70,8 +70,10 @@ TOOLS = [
     _tool('get_record', 'Get one approved public record by id.',
           {'id': {'type': 'string'}}, ['id']),
     _tool('list_topics', 'List topics with the number of approved records in each.'),
-    _tool('list_sources', 'List unique sources, optionally filtered by text.',
-          {'query': {'type': 'string'}}),
+    _tool('list_sources', 'List unique sources, optionally filtered by text (default 20; '
+                          'read oln://sources.json for the whole catalogue).',
+          {'query': {'type': 'string'},
+           'limit': {'type': 'integer', 'description': 'Maximum results (default 20).'}}),
     _tool('get_source', 'Get one source and the records that cite it.',
           {'id': {'type': 'string'}}, ['id']),
     _tool('get_manifest', 'Get the federation manifest for this node.'),
@@ -98,9 +100,13 @@ def _resolve(graph, value):
     return f"oln:{graph['manifest']['node']}:record:{value}"
 
 
+def _compact(payload):
+    """JSON without indentation: clients parse it, and whitespace costs model tokens."""
+    return json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
+
+
 def _text_result(payload):
-    return {'content': [{'type': 'text',
-                         'text': json.dumps(payload, indent=2, ensure_ascii=False)}]}
+    return {'content': [{'type': 'text', 'text': _compact(payload)}]}
 
 
 def _call(root, name, args):
@@ -144,7 +150,7 @@ def _call(root, name, args):
                 catalogue = [entry for entry in catalogue
                              if query in entry['url'].lower()
                              or any(query in title.lower() for title in entry['titles'])]
-            return _text_result(catalogue)
+            return _text_result(catalogue[:max(1, int(args.get('limit') or 20))])
         for entry in catalogue:
             if entry['id'] == args.get('id'):
                 return _text_result(entry)
@@ -203,10 +209,9 @@ def _read_resource(root, uri):
     if uri == 'oln://llms.txt':
         return llms_text(_cfg(root), rows)
     if uri == 'oln://resources.json':
-        return json.dumps(rows, indent=2, ensure_ascii=False)
+        return _compact(rows)
     if uri == 'oln://sources.json':
-        return json.dumps({'schema_version': 1, 'sources': source_catalogue(rows)},
-                          indent=2, ensure_ascii=False)
+        return _compact({'schema_version': 1, 'sources': source_catalogue(rows)})
     if uri == 'oln://federation.json':
         path = Path(root) / 'site/federation.json'
         if path.exists():

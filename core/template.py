@@ -84,7 +84,7 @@ documentation from a working node, with that node's knowledge removed.
 Python 3.10+; from the repository root:
 
 ```sh
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests -b
 python3 scripts/oln.py doctor
 python3 scripts/oln.py build
 python3 -m http.server 8000 --directory site

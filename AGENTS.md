@@ -10,19 +10,24 @@ line and handoff note. OLN policy governs OLN content; ai-home governs its own. 
 substantive disagreement in the handoff and default to the local context. See
 `docs/AI-GOVERNANCE.md`; never copy private text or paths here.
 
-## Read first
+## Read when the task needs it
 
-1. `docs/CHARTER.md` — what this is for, and what it refuses to be.
-2. `docs/PRINCIPLES.md` — the hard rules.
-3. `docs/WORKFLOW.md` — capture, draft, promote, review.
-4. `schemas/record.schema.json` — every field.
-5. `governance/GOVERNANCE.md` — review, privacy, terminology, AI assistance.
-6. `docs/TERMINOLOGY.md` — required if you write about Indigenous peoples.
+The hard rules below summarise the documents. Open a document when your task touches it,
+not by default.
+
+| When you are | Read |
+|---|---|
+| Changing scope, adding a capability, a service or a scheduled job | `docs/CHARTER.md`, `docs/PRINCIPLES.md` |
+| Capturing, drafting or promoting | `docs/WORKFLOW.md` |
+| Writing or editing a record | `schemas/record.schema.json` |
+| Reviewing, approving, or handling privacy, images, licences or AI assistance | `governance/GOVERNANCE.md` |
+| Writing about Indigenous peoples | `docs/TERMINOLOGY.md` (required) |
+| Checking what exists and what has been measured | `docs/STATUS.md` |
 
 ## Commands
 
 ```sh
-python3 -m unittest discover -s tests   # full suite; no network, no dependencies
+python3 -m unittest discover -s tests -b   # full suite; -b shows output only for failures
 python3 scripts/oln.py validate          # schema, sources, evidence, references
 python3 scripts/oln.py build             # site/ from approved public records
 python3 scripts/oln.py doctor            # counts and warnings

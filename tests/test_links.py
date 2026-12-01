@@ -32,7 +32,9 @@ class AgentHandler(http.server.BaseHTTPRequestHandler):
 @contextlib.contextmanager
 def serve(handler=Handler):
     server = http.server.HTTPServer(('127.0.0.1', 0), handler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    # A short poll interval lets shutdown() return at once instead of after 0.5 s.
+    thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01},
+                              daemon=True)
     thread.start()
     try:
         yield f'http://127.0.0.1:{server.server_port}'
@@ -173,6 +175,12 @@ class TestCheck(unittest.TestCase):
 
 
 class TestCommand(unittest.TestCase):
+    def setUp(self):
+        # The command pauses before retrying failures; the pause is not under test.
+        patcher = mock.patch('core.links.time.sleep')
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_healthy_links_exit_zero(self):
         with serve() as base:
             with tempfile.TemporaryDirectory() as d:

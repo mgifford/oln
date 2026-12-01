@@ -93,7 +93,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 ## Refresh
 
 ```sh
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests -b
 python3 scripts/oln.py doctor
 python3 scripts/oln.py validate
 python3 scripts/oln.py sources

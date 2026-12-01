@@ -1222,16 +1222,17 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     guides = load_guides(root)
     guides_dir = out / 'guides'
     guides_dir.mkdir()
-    counts = {}
+    counts, by_series = {}, {}
     for guide in guides:
         found = _series_records(root, guide['series'], preview, audience)
+        by_series[guide['series']] = found
         counts[guide['series']] = len(_guide_items(found, edges))
     (guides_dir / 'index.html').write_text(
         _guides_index(cfg, guides, counts, preview, audience), encoding='utf-8')
     for guide in guides:
         series_dir = guides_dir / guide['series']
         series_dir.mkdir()
-        series_records = _series_records(root, guide['series'], preview, audience)
+        series_records = by_series[guide['series']]
         editions = sorted({_approved_edition(r) for r in series_records} - {'undated'},
                           reverse=True)
         for edition in editions:
