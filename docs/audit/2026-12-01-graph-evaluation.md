@@ -95,5 +95,10 @@ The tuning recommended above was implemented after this evaluation.
 - **Maintenance:** the generic flag is a curated meaning judgement, not an automatic rule. Re-run
   the evaluation after new data and mark new broad topics; a new topic can still produce noise
   until it is marked.
+- **After the Working with AI edition merged (52 records):** the tuning still yields 6
+  suggestions. The three new practices share only the `testing` topic, so they add no candidates;
+  an explicit `related` link or a series edge would represent that relationship better.
 - `/gaps.html` also gained source-change sections: tracked sources changed since review, and
-  records with no tracked source. Those are separate from the graph gap definitions above.
+  records with no tracked source. At 52 records it reports 28 records with no explicit edge,
+  3 questions without experiments, and 38 of 52 records with no tracked source. Those are
+  separate from the graph gap definitions above.

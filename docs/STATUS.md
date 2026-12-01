@@ -5,18 +5,18 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-01, commit `9ae9086` (generic-topic graph tuning) |
-| Knowledge records | 49, all approved |
-| Source references / unique URLs | 257 / 251 |
-| Sources with a readable title | 46 |
-| Evidence items | 29, across 10 records |
-| Verification | 9 partially verified, 40 unverified, 0 verified |
+| Measured | 2026-12-01, commit `9b822ba` (Working with AI edition merged) |
+| Knowledge records | 52, all approved |
+| Source references / unique URLs | 262 / 256 |
+| Sources with a readable title | 49 |
+| Evidence items | 35, across 13 records |
+| Verification | 12 partially verified, 40 unverified, 0 verified |
 | Research questions | 4 (2 open, 1 testing, 1 answered) |
 | Experiments | 1 (supported) |
 | Explicit relationships | 1 (`contextual-difference`) |
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
-| Scopes in use | public 49, team 0, private 0 |
+| Scopes in use | public 52, team 0, private 0 |
 | Tests | 305, all passing (3.9 and 3.12) |
 | Site | static, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
@@ -53,7 +53,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Source identity, catalogue and sources page | Implemented and tested; 251 unique sources |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` |
-| Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. No record carries a `series` yet, so `/guides/` is configured and empty |
+| Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths |
@@ -79,7 +79,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Private notes live outside the repository by convention (`local/`, gitignored), not by
   encryption.
 - The site is English-only and single-voice; independent annotations do not exist.
-- Source-change detection covers the 17 tracked sources. 35 of the 49 public records cite no
+- Source-change detection covers the 17 tracked sources. 38 of the 52 public records cite no
   tracked source, so a change to their sources does not open a review task; `/gaps.html` calls
   this a coverage limit, not a defect.
 - Suggestion quality depends on curated generic topics. A broad topic added with new data can
@@ -89,8 +89,6 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Supersession is a reviewer judgement, not proof that the new practice is better. ADR 0015
   Phase B (roles, notification and the objection window) is not implemented, so structural
   changes still need maintainer approval.
-- Guide editions have no content yet: `config/guides.json` configures one series, but no record
-  carries a `series` field.
 
 ## Refresh
 
