@@ -10,6 +10,15 @@ OLN is a static, Git-backed knowledge system. Python generates HTML and machine-
 
 ```mermaid
 flowchart TD
+    accTitle: How knowledge moves through an OLN node
+    accDescr {
+      Jane and her AI, Bob and his AI, and Alex without AI all feed capture and contribution.
+      Contributions become local drafts and pending proposals, which go to human review.
+      Tracked sources and skills also inform that review. Review produces node-owned knowledge,
+      published as an approved public website and JSON. That output feeds a read-only local MCP
+      server and a public federation bundle. A peer reviews the bundle independently, producing
+      peer knowledge and annotations. Separately, a shared software release updates the node software.
+    }
     J[Jane and her AI] --> C[Capture and contribution]
     B[Bob and his AI] --> C
     A[Alex without AI] --> C
@@ -203,6 +212,8 @@ OLN is adjacent to `.ai`, not a replacement for local or organizational agent in
 
 ```mermaid
 flowchart LR
+    accTitle: How reviewed knowledge and skills improve each other
+    accDescr: Reviewed knowledge feeds reusable skills and guidance, which support human and AI-assisted work. That work produces lessons and experiments, which go through evidence and human review. Review updates the reviewed knowledge and also produces upstream improvements, which feed back into the skills and guidance.
     K[Reviewed knowledge] --> S[Reusable skills and guidance]
     S --> W[Human and AI-assisted work]
     W --> L[Lessons and experiments]
@@ -291,6 +302,8 @@ These are independent operations.
 
 ```mermaid
 flowchart TD
+    accTitle: Software updates and knowledge exchange are separate
+    accDescr: A trusted software release updates the software of Node A and Node B. Separately, Node A approved public knowledge goes into a versioned bundle, which arrives at Node B as pending proposals. Human review at Node B turns them into Node B knowledge and annotations.
     R[Trusted software release] --> A[Node A software]
     R --> B[Node B software]
     KA[Node A approved public knowledge] --> X[Versioned bundle]
