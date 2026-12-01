@@ -78,7 +78,7 @@ class TestImport(unittest.TestCase):
             build(b)
             html = (b / 'site/index.html').read_text(encoding='utf-8')
             self.assertNotIn('Alpha', html)
-            main(['--root', str(b), 'approve', 'alpha', '--yes'])
+            main(['--root', str(b), 'approve', 'alpha', '--yes', '--reviewer', 'Test Maintainer'])
             build(b)
             html = (b / 'site/index.html').read_text(encoding='utf-8')
             self.assertIn('Alpha', html)
@@ -208,7 +208,7 @@ class TestReadingsAndReconciliation(unittest.TestCase):
             main(['--root', str(a), 'annotate', 'alpha', '--body', 'Node A reading',
                   '--by', 'A maintainer'])
             main(['--root', str(a), 'approve', 'alpha', '--update', '--yes',
-                  '--note', 'Apply the annotation'])
+                  '--note', 'Apply the annotation', '--reviewer', 'Test Maintainer'])
             b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
             bundle = pathlib.Path(d) / 'bundle'
             export_bundle(a, bundle)
@@ -226,9 +226,10 @@ class TestReadingsAndReconciliation(unittest.TestCase):
             bundle = pathlib.Path(d) / 'bundle'
             export_bundle(a, bundle)
             import_bundle(b, bundle)
-            main(['--root', str(b), 'approve', 'alpha', '--yes'])
+            main(['--root', str(b), 'approve', 'alpha', '--yes', '--reviewer', 'Test Maintainer'])
             main(['--root', str(b), 'annotate', 'alpha', '--body', 'Node B reading'])
-            main(['--root', str(b), 'approve', 'alpha', '--update', '--yes'])
+            main(['--root', str(b), 'approve', 'alpha', '--update', '--yes',
+                  '--reviewer', 'Test Maintainer'])
             from_b = pathlib.Path(d) / 'bundle-b'
             export_bundle(b, from_b)
             rows = json.loads((from_b / 'resources.json').read_text())
@@ -306,7 +307,7 @@ class TestAnnotations(unittest.TestCase):
                                    '--by', 'Node B maintainer']), 0)
             saved = json.loads((b / 'knowledge/alpha.json').read_text())
             self.assertEqual(saved['annotations'][0]['by'], 'Node B maintainer')
-            main(['--root', str(b), 'approve', 'alpha', '--yes'])
+            main(['--root', str(b), 'approve', 'alpha', '--yes', '--reviewer', 'Test Maintainer'])
             build(b)
             html = (b / 'site/index.html').read_text(encoding='utf-8')
             self.assertIn('Local annotations', html)

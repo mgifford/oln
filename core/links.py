@@ -83,10 +83,10 @@ def _fetch_once(url, timeout=15, agent=USER_AGENT):
             return int(code), (final.strip() or url), None
         except subprocess.TimeoutExpired:
             return None, url, 'timeout'
-    return _fetch_urllib(url, timeout)
+    return _fetch_urllib(url, timeout, agent)
 
 
-def _fetch_urllib(url, timeout=15):
+def _fetch_urllib(url, timeout=15, agent=USER_AGENT):
     request = urllib.request.Request(url, method='GET', headers={
         'User-Agent': agent,
         'Accept': 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8',

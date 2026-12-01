@@ -1,4 +1,5 @@
-import contextlib, io, json, pathlib, tempfile, unittest
+import contextlib, io, json, os, pathlib, tempfile, unittest
+from unittest import mock
 
 from core.cli import main
 from tests.support import node, record
@@ -150,6 +151,20 @@ class TestReviewWorkflow(unittest.TestCase):
             self.assertEqual(saved['review_history'][0]['by'], 'Test Maintainer')
             self.assertEqual(saved['review_history'][0]['note'], 'Checked source')
 
+    def test_review_decisions_need_a_named_reviewer(self):
+        environment = {k: v for k, v in os.environ.items() if k != 'OLN_REVIEWER'}
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.dict(os.environ, environment, clear=True):
+            root = node(d, [record(id='ready', summary='A claim.')])
+            self.assertEqual(main(['--root', str(root), 'approve', 'ready', '--yes']), 2)
+            self.assertEqual(main(['--root', str(root), 'reject', 'ready', '--yes']), 2)
+            self.assertEqual(knowledge(root)['ready']['review_status'], 'pending')
+            self.assertNotIn('review_history', knowledge(root)['ready'])
+            os.environ['OLN_REVIEWER'] = 'Named Reviewer'
+            self.assertEqual(main(['--root', str(root), 'approve', 'ready', '--yes']), 0)
+            self.assertEqual(knowledge(root)['ready']['review_history'][-1]['by'],
+                             'Named Reviewer')
+
     def test_approve_requires_summary(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='empty', summary='')])
@@ -177,8 +192,9 @@ class TestReviewWorkflow(unittest.TestCase):
     def test_reject_can_be_reversed_by_approval(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='again', summary='A claim.')])
-            main(['--root', str(root), 'reject', 'again', '--yes'])
-            self.assertEqual(main(['--root', str(root), 'approve', 'again', '--yes']), 0)
+            main(['--root', str(root), 'reject', 'again', '--yes', '--reviewer', 'Test Maintainer'])
+            self.assertEqual(main(['--root', str(root), 'approve', 'again', '--yes',
+                                   '--reviewer', 'Test Maintainer']), 0)
             statuses = [entry['status'] for entry in knowledge(root)['again']['review_history']]
             self.assertEqual(statuses, ['rejected', 'approved'])
 

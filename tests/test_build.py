@@ -63,6 +63,9 @@ class TestBuild(unittest.TestCase):
             self.assertIn('aria-current="page"', html)
             self.assertIn('contribute.html', html)
             self.assertTrue((root / 'site/contribute.html').exists())
+            # No CI job runs an accessibility check, so the footer must not claim one passed.
+            self.assertIn('Targets WCAG 2.2 AA. No conformance claim is made.', html)
+            self.assertNotIn('checks pass', html)
 
     def test_single_record_is_not_pluralised(self):
         with tempfile.TemporaryDirectory() as d:

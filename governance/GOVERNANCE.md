@@ -19,7 +19,8 @@ node. Shared software must not contain this node's identity, domain or opinions.
   matches what the source says, the licence and redistribution position are known, the AI
   processing permission is known, and nothing private is included.
 - `python3 scripts/oln.py approve` refuses records that fail validation, are not public, or
-  have no summary. Use `--reviewer` or `$OLN_REVIEWER` so the history names a person.
+  have no summary. `approve`, `reject` and `review-source` also refuse to run until
+  `--reviewer` or `$OLN_REVIEWER` names the person deciding.
 
 ## Published content is immutable between reviews
 

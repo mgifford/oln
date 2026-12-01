@@ -1,4 +1,5 @@
 import contextlib, http.server, json, tempfile, threading, unittest
+from unittest import mock
 
 from core.cli import main
 from core.links import (FAILURES, check, classify, collect, failures, fetch_status,
@@ -90,6 +91,13 @@ class TestAgentFallback(unittest.TestCase):
     def test_a_page_that_blocks_our_agent_is_retried_plainly(self):
         with serve(AgentHandler) as base:
             status, final, error = fetch_status(f'{base}/ok')
+        self.assertEqual(status, 200)
+        self.assertIsNone(error)
+
+    def test_the_same_retry_works_without_curl(self):
+        with serve(AgentHandler) as base, \
+                mock.patch('core.links.shutil.which', return_value=None):
+            status, _final, error = fetch_status(f'{base}/ok')
         self.assertEqual(status, 200)
         self.assertIsNone(error)
 
