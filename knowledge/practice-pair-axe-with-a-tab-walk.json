@@ -9,7 +9,7 @@
     "testing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-01",
   "updated_at": "2026-12-01",
   "verification": "partially-verified",
@@ -47,6 +47,14 @@
       "stance": "supports",
       "visibility": "public",
       "review_status": "approved"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-01",
+      "by": "Mike Gifford",
+      "note": "Source and wording checked."
     }
   ]
 }
