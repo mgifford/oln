@@ -12,7 +12,7 @@ from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     QUESTION_STATUSES, EXPERIMENT_RESULTS, EXPERIMENT_FIELDS,
                     RECONCILIATION_STATUSES,
                     PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
-                    contact_hits, banned_host)
+                    contact_hits, banned_host, safe_url)
 from .terminology import term_hits
 
 
@@ -136,6 +136,8 @@ def validate_record(record, topic_ids=None):
             for key in ('node', 'record', 'revision', 'imported_at'):
                 if not _is_text(origin.get(key)):
                     errors.append(f'origin.{key} must be a non-empty string')
+            if 'repository' in origin and not safe_url(origin['repository']):
+                errors.append('origin.repository must be an absolute http(s) URL')
 
     for field in ('annotations', 'readings'):
         items = record.get(field)

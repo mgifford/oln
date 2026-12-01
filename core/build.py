@@ -171,7 +171,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 label += f" ({item['model']})"
             if item.get('role'):
                 label += f", {item['role']}"
-            labels.append(label)
+            labels.append(esc(label))
         meta.append('AI-assisted: ' + '; '.join(labels))
     if r.get('question_status'):
         state = r['question_status']
@@ -1248,9 +1248,14 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         (series_dir / 'changelog.md').write_text(
             _guide_changelog(guide, series_records, edges=edges), encoding='utf-8')
 
-    media = Path(root) / 'media'
-    if media.is_dir():
-        shutil.copytree(media, out / 'media')
+    # Copy only images that an exported record references: a file in media/ belonging to a
+    # pending or non-public record must not reach the site by being on disk.
+    for item in (entry for row in rows for entry in row.get('media', [])):
+        source = Path(root) / item['path']
+        if source.is_file():
+            target = out / item['path']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
     return out
 
 

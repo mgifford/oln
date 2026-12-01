@@ -15,6 +15,8 @@ from .version import read_version
 
 PROTOCOL = '2024-11-05'
 SERVER = 'oln'
+MAX_HOPS = 6
+MAX_PATHS = 10
 
 
 class RpcError(Exception):
@@ -75,7 +77,8 @@ TOOLS = [
     _tool('get_manifest', 'Get the federation manifest for this node.'),
     _tool('get_neighbors', 'List graph neighbors of a record.',
           {'id': {'type': 'string'}, 'limit': {'type': 'integer'}}, ['id']),
-    _tool('find_paths', 'Find up to three simple paths between two records.',
+    _tool('find_paths', 'Find simple paths between two records (default 3 paths of up to 4 '
+                        'hops; at most 10 paths of 6 hops).',
           {'start': {'type': 'string'}, 'end': {'type': 'string'},
            'max_hops': {'type': 'integer'}, 'limit': {'type': 'integer'}},
           ['start', 'end']),
@@ -155,10 +158,11 @@ def _call(root, name, args):
         return _text_result(found)
     if name == 'find_paths':
         graph = _graph(root)
+        # Path enumeration grows quickly with depth, so a client cannot ask for more.
         paths = find_paths(graph, _resolve(graph, args.get('start', '')),
                            _resolve(graph, args.get('end', '')),
-                           int(args.get('max_hops') or 4),
-                           int(args.get('limit') or 3))
+                           min(max(int(args.get('max_hops') or 4), 1), MAX_HOPS),
+                           min(max(int(args.get('limit') or 3), 1), MAX_PATHS))
         return _text_result(paths)
     if name == 'find_shared_sources':
         graph = _graph(root)

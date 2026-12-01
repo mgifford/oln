@@ -2,8 +2,8 @@ import hashlib, json, pathlib, tempfile, unittest
 
 from core.cli import main
 from core.model import ROOT
-from core.sync import (apply_update, build_release, compare, is_protected, status,
-                       write_release)
+from core.sync import (apply_update, build_release, compare, is_protected, is_shared,
+                       status, write_release)
 from tests.support import node, record
 
 
@@ -82,6 +82,32 @@ class TestCompareAndApply(unittest.TestCase):
             saved = json.loads((root / 'knowledge/keep.json').read_text())
             self.assertEqual(saved['id'], 'keep')
             self.assertEqual((root / 'core/build.py').read_text(encoding='utf-8'), 'new')
+
+    def test_paths_outside_the_shared_software_are_never_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = pathlib.Path(d)
+            root = node(base / 'a' / 'node')
+            release = make_release(base / 'b' / 'release', {
+                '.git/hooks/pre-commit': '#!/bin/sh\n',
+                '../escaped.txt': 'outside the node',
+                'docs/TECHNICAL.md': 'node-owned documentation',
+                'core/build.py': 'new',
+            })
+            plan = compare(root, release)
+            self.assertEqual(plan['outside'], ['../escaped.txt', '.git/hooks/pre-commit',
+                                               'docs/TECHNICAL.md'])
+            apply_update(root, release)
+            self.assertFalse((root / '.git/hooks/pre-commit').exists())
+            self.assertFalse((base / 'a' / 'escaped.txt').exists())
+            self.assertFalse((root / 'docs/TECHNICAL.md').exists())
+            self.assertEqual((root / 'core/build.py').read_text(encoding='utf-8'), 'new')
+
+    def test_shared_paths_are_relative_and_inside_shared_software(self):
+        self.assertTrue(is_shared('core/build.py'))
+        self.assertTrue(is_shared('VERSION'))
+        for path in ('/etc/passwd', '../core/x.py', 'core/../../x.py', 'core\\x.py', 'core',
+                     '.git/hooks/pre-commit', 'docs/TECHNICAL.md'):
+            self.assertFalse(is_shared(path), path)
 
     def test_applying_records_the_installed_release(self):
         with tempfile.TemporaryDirectory() as d:

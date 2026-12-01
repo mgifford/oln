@@ -116,7 +116,8 @@ def _peer_record(record, manifest, local_node):
                             .encode('utf-8'))[:16],
         'imported_at': today(),
     }
-    if manifest.get('repository'):
+    # The repository becomes a link on this node's pages, so only an http(s) URL is kept.
+    if safe_url(manifest.get('repository')):
         origin['repository'] = manifest['repository']
     origin['manifest_version'] = manifest.get('schema_version', 0)
     local = {'id': record['id'], 'type': record.get('type', 'resource'),

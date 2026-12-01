@@ -323,7 +323,7 @@ python3 -m unittest discover -s tests
 python3 scripts/oln.py validate
 ```
 
-Review the dry run and back up the node before applying. Shared files are hash-checked; node-owned knowledge, configuration, governance and reports are protected by the intended update boundary. Review changes to workflows and licensing files too. Hashes do not establish trust in a release publisher. See [ADR 0014](adr/0014-software-synchronisation.md).
+Review the dry run and back up the node before applying. Shared files are hash-checked; node-owned knowledge, configuration, governance and reports are protected, and any other path a release lists (a git hook, an absolute path, a `..` path) is reported and ignored. Review changes to workflows and licensing files too. Hashes do not establish trust in a release publisher. See [ADR 0014](adr/0014-software-synchronisation.md).
 
 ## Organizational deployment and security
 

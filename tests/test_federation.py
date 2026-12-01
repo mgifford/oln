@@ -3,6 +3,7 @@ import json, pathlib, tempfile, unittest
 from core.build import build
 from core.cli import main
 from core.federation import export_bundle, import_bundle, read_bundle, remove_peer
+from core.validate import validate_record
 from tests.support import node, record
 
 
@@ -162,6 +163,28 @@ class TestImport(unittest.TestCase):
             report = import_bundle(b, bundle)
             self.assertTrue(report['rejected'])
             self.assertEqual(report['imported'], [])
+
+    def test_a_peer_repository_that_is_not_a_web_url_is_dropped(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_node(pathlib.Path(d) / 'a', 'node-a', sample_records())
+            b = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            bundle = pathlib.Path(d) / 'bundle'
+            export_bundle(a, bundle)
+            # The manifest is not covered by the records hash, so a peer can set anything.
+            manifest = json.loads((bundle / 'federation.json').read_text())
+            manifest['repository'] = 'javascript:alert(document.domain)'
+            (bundle / 'federation.json').write_text(json.dumps(manifest), encoding='utf-8')
+            report = import_bundle(b, bundle)
+            self.assertEqual(sorted(report['imported']), ['alpha', 'beta'])
+            origin = json.loads((b / 'knowledge/alpha.json').read_text())['origin']
+            self.assertNotIn('repository', origin)
+
+    def test_an_unsafe_origin_repository_is_a_validation_error(self):
+        imported = record(origin={'node': 'peer', 'record': 'x', 'revision': 'abc',
+                                  'imported_at': '2026-01-01',
+                                  'repository': 'javascript:alert(1)'})
+        errors, _warnings = validate_record(imported)
+        self.assertIn('origin.repository must be an absolute http(s) URL', errors)
 
 
 class TestUnsubscribe(unittest.TestCase):

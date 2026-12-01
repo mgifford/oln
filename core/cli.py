@@ -604,8 +604,7 @@ def cmd_event(root, args):
 
 
 def cmd_attach(root, args):
-    import shutil
-    from .media import image_size, safe_name
+    from .media import image_size, safe_name, strip_metadata
     matches = find_record(root, args.id)
     if len(matches) != 1:
         print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
@@ -623,6 +622,11 @@ def cmd_attach(root, args):
         print('error: --alt is required; a screenshot without a text alternative is not '
               'publishable', file=sys.stderr)
         return 2
+    try:
+        data, removed = strip_metadata(source.read_bytes())
+    except ValueError as exc:
+        print(f'error: {args.file} was not attached: {exc}', file=sys.stderr)
+        return 2
     directory = root / 'media' / args.id
     directory.mkdir(parents=True, exist_ok=True)
     name = safe_name(source.stem) + source.suffix.lower()
@@ -631,7 +635,9 @@ def cmd_attach(root, args):
         name = f'{safe_name(source.stem)}-{counter}{source.suffix.lower()}'
         counter += 1
     destination = directory / name
-    shutil.copyfile(source, destination)
+    destination.write_bytes(data)
+    if removed:
+        print(f'Removed image metadata: {", ".join(removed)}.')
     if destination.stat().st_size > 2_000_000:
         print(f'warning: {destination.name} is {destination.stat().st_size // 1000} kB; '
               'compress it before publishing')

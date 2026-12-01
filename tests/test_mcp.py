@@ -1,5 +1,7 @@
 import json, pathlib, subprocess, sys, tempfile, unittest
+from unittest import mock
 
+from core import mcp_server
 from core.model import ROOT
 from tests.support import node, record
 
@@ -103,6 +105,19 @@ class TestServer(unittest.TestCase):
             self.assertIn('AGENTS.md', text)
             proc.stdin.close()
             proc.wait(timeout=10)
+
+
+class TestBounds(unittest.TestCase):
+    def test_path_search_depth_and_count_are_capped(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved')])
+            with mock.patch.object(mcp_server, 'find_paths', return_value=[]) as search:
+                mcp_server.handle(root, 'tools/call', {
+                    'name': 'find_paths',
+                    'arguments': {'start': 'one', 'end': 'one',
+                                  'max_hops': 1000, 'limit': 1000}})
+            self.assertEqual(search.call_args.args[3:],
+                             (mcp_server.MAX_HOPS, mcp_server.MAX_PATHS))
 
 
 if __name__ == '__main__':
