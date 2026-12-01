@@ -57,6 +57,34 @@ class TestGuides(unittest.TestCase):
                     self.assertNotIn('PRIVATEMARKER', text, path.name)
                     self.assertNotIn('Not in series', text, path.name)
 
+    def test_guide_renders_only_public_approved_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                practice(id='mixed', title='Mixed evidence', evidence=[
+                    {'type': 'manual-at-test', 'url': 'https://example.org/ok',
+                     'summary': 'PUBLIC-EVIDENCE-MARKER', 'stance': 'supports',
+                     'visibility': 'public', 'review_status': 'approved'},
+                    {'type': 'manual-at-test', 'url': 'https://example.org/private',
+                     'summary': 'PRIVATE-EVIDENCE-MARKER', 'stance': 'supports',
+                     'visibility': 'private', 'review_status': 'approved'},
+                    {'type': 'manual-at-test', 'url': 'https://example.org/pending',
+                     'summary': 'PENDING-EVIDENCE-MARKER', 'stance': 'supports',
+                     'visibility': 'public', 'review_status': 'pending'},
+                ]),
+            ])
+            series_guide(root)
+            site = build(root)
+            html = (site / 'guides' / 'working-with-ai' / '2026-11.html').read_text(
+                encoding='utf-8')
+            md = (site / 'guides' / 'working-with-ai' / '2026-11.md').read_text(
+                encoding='utf-8')
+            for text in (html, md):
+                self.assertIn('PUBLIC-EVIDENCE-MARKER', text)
+                for marker in ('PRIVATE-EVIDENCE-MARKER', 'PENDING-EVIDENCE-MARKER',
+                               'https://example.org/private',
+                               'https://example.org/pending'):
+                    self.assertNotIn(marker, text)
+
     def test_edition_is_cumulative(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [

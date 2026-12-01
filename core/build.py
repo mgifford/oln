@@ -908,6 +908,13 @@ def _guide_items(records, superseded=None, upto=None):
                   reverse=True)
 
 
+def _public_evidence(record):
+    """Evidence a public guide may render: the same filter records() applies on export."""
+    return [e for e in (record.get('evidence') or [])
+            if isinstance(e, dict) and safe_url(e.get('url'))
+            and e.get('visibility') == 'public' and e.get('review_status') == 'approved']
+
+
 def _guide_item(record, prefix):
     rid = esc(record.get('id', ''))
     parts = [
@@ -924,8 +931,7 @@ def _guide_item(record, prefix):
     if record.get('next_steps'):
         parts.append('<h4>What I would do differently</h4>'
                      f'<p>{esc(record["next_steps"])}</p>')
-    evidence = [e for e in (record.get('evidence') or [])
-                if isinstance(e, dict) and e.get('url')]
+    evidence = _public_evidence(record)
     if evidence:
         items = ''.join(
             '<li><a href="{url}">{label}</a>{summary}</li>'.format(
@@ -1047,10 +1053,9 @@ def _guide_markdown(cfg, guide, records, edition, editions=None, edges=None):
                 lines += [_md_escape(block.strip()), '']
         if r.get('next_steps'):
             lines += ['What I would do differently: ' + _md_escape(r['next_steps']), '']
-        for e in r.get('evidence') or []:
-            if isinstance(e, dict) and e.get('url'):
-                label = e.get('summary') or e.get('type') or 'evidence'
-                lines.append(f'- Evidence: {_md_link(label, e["url"])}')
+        for e in _public_evidence(r):
+            label = e.get('summary') or e.get('type') or 'evidence'
+            lines.append(f'- Evidence: {_md_link(label, e["url"])}')
         lines += ['', 'Record: ' + _md_link(r.get('id', ''),
                                             link('index.html') + '#' + r.get('id', '')), '']
     licence = _md_escape(cfg.get('content_licence', 'unknown'))
