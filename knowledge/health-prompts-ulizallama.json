@@ -10,7 +10,7 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
   "updated_at": "2026-12-02",
@@ -40,7 +40,7 @@
       "summary": "The project page describes a two-way SMS service with an AI-enabled helpdesk that triages questions and triggers a referral when a risk is identified.",
       "limitations": "The project's own description; the service was not observed or evaluated.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://jacarandahealth.org/ypoagriw/2024/08/PROMPTS_Jacaranda-Health.pdf",
@@ -50,7 +50,7 @@
       "summary": "The 2024 report states 2.9 million users, 900+ partner facilities, 22 Kenyan counties, and deployment in Kenya, Ghana, Eswatini and Nigeria.",
       "limitations": "Self-reported project figures with no independent audit, comparison group or method note for the outcome percentages.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://jacarandahealth.org/ypoagriw/2024/08/PROMPTS_Jacaranda-Health.pdf",
@@ -60,7 +60,7 @@
       "summary": "The report states that Jacaranda has open-sourced the LLM that powers PROMPTS so other innovators can adapt it.",
       "limitations": "The statement covers the model, not the service, its data or its workflows.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://huggingface.co/Jacaranda/UlizaLlama",
@@ -70,7 +70,7 @@
       "summary": "The model is published in the Jacaranda organisation on Hugging Face, and its card and repository metadata as retrieved declare no licence.",
       "limitations": "Absence of licence metadata is not a legal finding, and a licence could be added later; model cards change.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -107,6 +107,14 @@
       "model": "deepseek-flash",
       "role": "drafted the record and checked the project pages and model metadata",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }

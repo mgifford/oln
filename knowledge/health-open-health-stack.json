@@ -11,7 +11,7 @@
     "digital-public-goods"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
   "updated_at": "2026-12-02",
@@ -75,7 +75,7 @@
       "summary": "The foundation's site describes a Linux Foundation-hosted foundation with three pillars: FHIR Foundations, OHS Player and AI Commons.",
       "limitations": "The project's own site; governance documents and membership terms were not read.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://docs.ohs.foundation/fhir-foundations/",
@@ -85,7 +85,7 @@
       "summary": "The pillar page lists Kotlin FHIR and Kotlin FHIRPath, the KMP and Android FHIR SDKs, Info Gateway and FHIR Data Pipes, and states R4, R4B and R5 support in the core libraries.",
       "limitations": "Documentation describes intended support; it does not show that a deployment uses it.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://docs.ohs.foundation/fhir-foundations/",
@@ -95,7 +95,7 @@
       "summary": "The Android FHIR SDK is marked as in maintenance, with the Kotlin Multiplatform FHIR SDK named as the active successor for new projects.",
       "limitations": "A documentation status, not a support commitment or release date.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://app.digitalpublicgoods.net/a/12111",
@@ -105,7 +105,7 @@
       "summary": "The DPGA record for Open Health Stack gives application 12111, DPG ID GID0090320, status DPG, a review on 28 January 2025, an expiry of 28 January 2026 and a refresher application created on 29 November 2025.",
       "limitations": "The entry describes the pre-foundation suite and names Google Health as owner; registration status and expiry should be re-checked each time they are cited.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://raw.githubusercontent.com/ohs-foundation/fhir-gateway/main/LICENSE",
@@ -115,7 +115,7 @@
       "summary": "The fhir-gateway LICENSE file is Apache-2.0 even though GitHub reports the repository as NOASSERTION, so the licence file is better evidence than the repository badge.",
       "limitations": "Only two repositories were read; OHS Player and AI Commons licences were not checked, and no legal reading was made.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://ohs.foundation/foundation",
@@ -125,7 +125,7 @@
       "summary": "The foundation page states the move from a Google-led project, lists Governing Board seats including one for Google, and names WHO as a non-voting observer.",
       "limitations": "The foundation's own summary; the charter and participation agreement it refers to were not found linked or read.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://ohs.foundation/projects",
@@ -135,7 +135,7 @@
       "summary": "The AI Commons section lists a WHO partnership, evals and benchmarks, and Health MCPs marked proposed, with links to the charter and community pages but no repository.",
       "limitations": "A status label on a project page; it may change as the pillar develops, and the GitHub organisation was not searched for unlisted AI repositories.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://ohs.foundation/members",
@@ -145,7 +145,7 @@
       "summary": "The supporting organisations section, described as not official Foundation members, includes Jacaranda Health and SUMMIT Institute for Development.",
       "limitations": "Organisation names are logo alternative text; a listing says nothing about which components, if any, a supporter uses.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -211,6 +211,14 @@
       "model": "Claude",
       "role": "compared the draft with the foundation, projects and members pages and added sources, claims and notes from them; the model's developer, Anthropic, is listed on the site as a premier member or strategic partner; later added the community page and the GDHF AI Evals handout",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }

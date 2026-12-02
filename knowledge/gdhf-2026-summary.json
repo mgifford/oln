@@ -11,7 +11,7 @@
     "data-governance"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
   "updated_at": "2026-12-02",
@@ -36,7 +36,7 @@
       "summary": "The event's own site states that GDHF 2026 is its first convening in Asia, in Bangkok on 2-4 December 2026, co-hosted by Thailand's Ministry of Public Health with WHO Thailand's support.",
       "limitations": "The event's own marketing page; it does not verify attendance or programme quality.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://www.gdhf.digital/programme",
@@ -46,7 +46,7 @@
       "summary": "The programme page lists the seven 2026 tracks and describes the conference as hybrid, with poster presentations in person.",
       "limitations": "The full session agenda is behind registration, so this page supports the track structure only.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -84,6 +84,14 @@
       "model": "deepseek-flash",
       "role": "drafted the summary and the what-this-event-added reading, and checked the event pages",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }

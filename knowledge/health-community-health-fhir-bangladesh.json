@@ -10,7 +10,7 @@
     "interoperability"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
   "updated_at": "2026-12-02",
@@ -45,7 +45,7 @@
       "summary": "The case study states 4,500 community health workers and 1,500 other providers serving over 90 million beneficiaries across 64 districts.",
       "limitations": "A partner case study published by the SDK provider; not independently audited and not peer-reviewed.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://developers.google.com/open-health-stack/stories/mpower",
@@ -55,7 +55,7 @@
       "summary": "Ona's OpenSRP FHIR app is described as built on the Android FHIR SDK, with mPower working with the Open Health Stack and Ona teams on enhancements for BRAC's programme.",
       "limitations": "A description of the stack by a participant; the code was not traced end to end.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://developers.google.com/open-health-stack/stories/mpower",
@@ -65,7 +65,7 @@
       "summary": "The case study reports average improvements of about 35 times for households and services, 3.5 times for patients and 8 times for pagination after SDK changes.",
       "limitations": "No baseline, dataset, device set or measurement method is published, so the figures cannot be reproduced.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://github.com/Mpower-social",
@@ -75,7 +75,7 @@
       "summary": "The public organisation has fourteen repositories, mostly forks, including an Apache-2.0 FHIR Core / OpenSRP 2 fork, and no repository matching the poster's chatbot.",
       "limitations": "Repository metadata is a snapshot; a private or renamed repository could exist, and forked code does not establish what the organisation deploys.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -114,6 +114,14 @@
       "model": "deepseek-flash",
       "role": "drafted the record and checked the case study and repository metadata",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }

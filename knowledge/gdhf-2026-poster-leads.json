@@ -12,7 +12,7 @@
     "data-governance"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
   "updated_at": "2026-12-02",
@@ -54,6 +54,14 @@
       "model": "deepseek-flash",
       "role": "drafted the inventory from the supplied research pack and checked the event pages",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }

@@ -10,7 +10,7 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
   "updated_at": "2026-12-02",
@@ -30,7 +30,7 @@
       "summary": "The guide's home page states version 0.5.0, Informative standards status, maturity level 1, and a FHIR 4.0.1 basis, published by DGHS under the Ministry of Health and Family Welfare.",
       "limitations": "A publication page for the guide; it does not show adoption or conformance by any system.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://fhir.dghs.gov.bd/core/",
@@ -40,7 +40,7 @@
       "summary": "The guide presents itself as part of the Bangladesh Digital Health Blueprint, defining national FHIR profiles, value sets and terminology bindings, with an ICD-11 implementation section.",
       "limitations": "Scope as stated by the publisher; the profiles and bindings themselves were not reviewed.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://fhir.dghs.gov.bd/core/",
@@ -50,7 +50,7 @@
       "summary": "A public sandbox at sandbox.fhir.dghs.gov.bd is described as supporting FHIR R4 and implementing the BD Core profiles and terminology bindings for testing only.",
       "limitations": "The sandbox was not queried; the claim is the guide's description of it.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://fhir.dghs.gov.bd/core/",
@@ -60,7 +60,7 @@
       "summary": "The guide includes a large-language-model implementation assistant and states that it can make mistakes and must be checked against the guide.",
       "limitations": "The assistant was not tested; its accuracy and data handling are unknown.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -98,6 +98,14 @@
       "model": "deepseek-flash",
       "role": "drafted the record from the implementation guide's home page",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }

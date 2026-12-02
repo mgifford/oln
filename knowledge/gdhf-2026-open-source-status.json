@@ -11,7 +11,7 @@
     "health"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
@@ -67,6 +67,14 @@
       "model": "deepseek-flash",
       "role": "drafted the question from the research pack and the sources checked",
       "at": "2026-12-02"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Reviewed sources and poster provenance; poster claims remain unverified where noted."
     }
   ]
 }
