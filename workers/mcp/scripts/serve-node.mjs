@@ -4,7 +4,7 @@
  *
  *   OLN_BASE_URL=https://example.org/oln/ PORT=8788 node scripts/serve-node.mjs
  *
- * On a public hostname, also set ALLOWED_HOSTNAMES=mcp.example.org so Host checks pass.
+ * On a public hostname, also set MCP_ALLOWED_HOSTS=mcp.example.org so Host checks pass.
  * Node's fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY=1 is set.
  */
 import { createServer } from 'node:http';
@@ -14,8 +14,7 @@ const MAX_BODY = 65_536;
 const app = createApp({
   env: {
     OLN_BASE_URL: process.env.OLN_BASE_URL ?? '',
-    ALLOWED_HOSTNAMES: process.env.ALLOWED_HOSTNAMES,
-    ALLOWED_ORIGIN_HOSTNAMES: process.env.ALLOWED_ORIGIN_HOSTNAMES,
+    MCP_ALLOWED_HOSTS: process.env.MCP_ALLOWED_HOSTS,
     RATE_LIMIT_PER_MINUTE: process.env.RATE_LIMIT_PER_MINUTE,
   },
 });

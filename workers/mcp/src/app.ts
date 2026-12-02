@@ -1,7 +1,7 @@
 /**
  * HTTP routes: `/` (documentation), `/health` (status and snapshot), `/mcp` (MCP).
  *
- * Everything here is stateless apart from the in-isolate file cache and a best-effort rate
+ * Everything here is stateless apart from the in-isolate file cache and the fallback rate
  * limiter, both of which are lost when the isolate is recycled. There is no database, no
  * Durable Object and no model inference.
  */
@@ -13,11 +13,14 @@ import { VERSION } from './version.ts';
 
 export interface Env {
   OLN_BASE_URL: string;
-  /** Optional: comma-separated hostnames this Worker answers on, for a custom domain. */
-  ALLOWED_HOSTNAMES?: string;
-  /** Optional: comma-separated browser Origin hostnames allowed to call /mcp, or "*". */
-  ALLOWED_ORIGIN_HOSTNAMES?: string;
-  /** Optional: requests per minute per client address and isolate (default 120). */
+  /**
+   * Optional, for a custom domain: comma-separated hostnames clients use. Also the browser
+   * Origin allowlist. Same name as the WCAG_by_Role server, so both are configured alike.
+   */
+  MCP_ALLOWED_HOSTS?: string;
+  /** Cloudflare Rate Limiting binding (wrangler.jsonc); per Cloudflare location. */
+  MCP_RATE_LIMITER?: RateLimit;
+  /** Requests per minute per client for the fallback limiter, used off Cloudflare (default 120). */
   RATE_LIMIT_PER_MINUTE?: string;
 }
 
@@ -117,14 +120,30 @@ export function createApp(options: AppOptions) {
     configError = (error as Error).message;
   }
   const limiter = new RateLimiter(Number(env.RATE_LIMIT_PER_MINUTE) || 120, now);
-  const origins = env.ALLOWED_ORIGIN_HOSTNAMES?.trim() === '*' ? '*' as const
-    : list(env.ALLOWED_ORIGIN_HOSTNAMES);
   const mcp = upstream ? createMcpHandler(() => createServer(upstream as Upstream), {
     route: '/mcp',
     maxRequestBodySize: MAX_REQUEST_BYTES,
-    allowedHostnames: list(env.ALLOWED_HOSTNAMES),
-    allowedOriginHostnames: origins,
+    allowedHostnames: list(env.MCP_ALLOWED_HOSTS),
+    allowedOriginHostnames: list(env.MCP_ALLOWED_HOSTS),
   }) : undefined;
+
+  /**
+   * Cloudflare's Rate Limiting binding when deployed (per location, about 120 a minute per
+   * client); the per-isolate counter otherwise, or if the binding fails, so a limiter outage
+   * does not take the service down.
+   */
+  async function rateLimit(request: Request): Promise<{ ok: boolean; retryAfter: number }> {
+    const client = request.headers.get('cf-connecting-ip')?.trim() || 'anonymous';
+    if (env.MCP_RATE_LIMITER) {
+      try {
+        const { success } = await env.MCP_RATE_LIMITER.limit({ key: client });
+        return { ok: success, retryAfter: 60 };
+      } catch {
+        // fall through to the per-isolate limiter
+      }
+    }
+    return limiter.check(client);
+  }
 
   async function health(request: Request): Promise<Response> {
     const origin = new URL(request.url).origin;
@@ -190,8 +209,7 @@ export function createApp(options: AppOptions) {
         });
       }
       if (request.method !== 'OPTIONS') {
-        const client = request.headers.get('cf-connecting-ip') ?? 'unknown';
-        const verdict = limiter.check(client);
+        const verdict = await rateLimit(request);
         if (!verdict.ok) {
           return json({ jsonrpc: '2.0', id: null,
                         error: { code: -32000, message: 'rate limit reached; try again shortly' } },
@@ -242,15 +260,18 @@ function page(origin: string, upstream: Upstream | undefined): string {
 :root{color-scheme:light dark;--fg:#1a1a1a;--bg:#fff;--muted:#555;--line:#ccc;--accent:#0b4f8a}
 @media (prefers-color-scheme:dark){:root{--fg:#f0f0f0;--bg:#121212;--muted:#c4c4c4;--line:#444;--accent:#8ec5ff}}
 body{margin:0 auto;max-width:48rem;padding:1.5rem;font:1rem/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
-a{color:var(--accent)} a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)} a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0} .skip:focus{left:1rem;top:1rem;padding:.25rem .5rem;background:var(--bg)}
+@media (forced-colors:active){a:focus-visible{outline-color:Highlight} th,td,pre{border-color:CanvasText}}
 code,pre{font-family:ui-monospace,monospace;font-size:.95em}
-pre{overflow-x:auto;padding:.75rem;border:1px solid var(--line)}
-table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);padding:.4rem;text-align:left;vertical-align:top}
+pre{overflow-x:auto;padding:.75rem;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%} td,th{overflow-wrap:anywhere} th,td{border:1px solid var(--line);padding:.4rem;text-align:left;vertical-align:top}
 .muted{color:var(--muted)}
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
 <h1>OLN read-only MCP server</h1>
 <p>This service answers <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> requests about the approved, public records of an Open Learning Network node. It reads only the files the node publishes, cannot write anything, uses no AI model, and needs no account.</p>
 <h2>Connect</h2>
