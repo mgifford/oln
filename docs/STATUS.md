@@ -85,6 +85,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Source-change detection covers the 17 tracked sources. 38 of the 52 public records cite no
   tracked source, so a change to their sources does not open a review task; `/gaps.html` calls
   this a coverage limit, not a defect.
+- Three skill reviews are open human tasks (`docs/HUMAN-TODO.md`). Each needs a person to
+  read the upstream at the pinned revision; the tooling prepares the worksheet and
+  nothing else.
 - Skill guidance sheets are only as good as the pinned revision. The three skill records pin the
   revision source tracking recorded, which is an agent baseline rather than a person reading the
   skill at that commit. The axe run recorded below predates the four skill pages.

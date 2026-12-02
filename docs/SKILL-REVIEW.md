@@ -124,3 +124,9 @@ These are open, and the worksheet does not pretend otherwise:
   reconciliation exist for that, but a skill-specific disagreement path does not.
 - **Verification thresholds.** What must be true for `partially-verified` on a skill is not
   defined beyond "evidence plus a verification note".
+
+## Open reviews
+
+The three skill records that currently need this procedure are listed, with the specific
+questions for each, in `docs/HUMAN-TODO.md`. Those items are human on purpose: an agent may run
+the worksheet command and draft wording, but the reading and the decision are not delegable.
