@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "kind": "skill-inventory",
+  "record": "zivtech-skills",
+  "collections": [
+    {
+      "url": "https://github.com/zivtech/accessibility-skills",
+      "revision": "f3493f7",
+      "skill_count": 21,
+      "skills": [
+        {
+          "front_matter": true,
+          "name": "a11y-content-judgment",
+          "description": "Load this skill when an audit needs the judgment-shaped WCAG criteria that scanners cannot decide — are page titles, headings, form labels, link text in context, and image alternatives actually useful, meaningful, and descriptive for the person relying on them (2.4.2, 2.4.6, 2.4.4, 1.1.1), and is navigation consistent across pages (3.2.3, 3.2.4)? It inventories every such element across a URL list, attaches deterministic heuristic flags, has a model draft a per-row judgment with a rationale, and hands the rows to a named human ratifier as a CSV. Output is a DRAFT until human ratification; ratification does not itself create a criterion outcome. Never use it to flip an outcome-map cell, to judge criteria that need interaction or assistive technology, or as a substitute for a11y-test's measurement.",
+          "license": "Apache-2.0",
+          "version": "0.1.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic; scripts need Node 20+ and playwright",
+          "path": ".agents/skills/a11y-content-judgment/SKILL.md",
+          "sha256": "ee893cda6ccb67affde34ae6a77b5fa23df9fcfb8383174d0f906e516c2ffd52"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-critic",
+          "description": "Use when you have an existing component, flow, or interface and need an evidence-backed accessibility design review after basic checks pass. Best for WCAG 2.2 compliance, focus management, ARIA pattern quality, semantics, and state communication gaps automated tools miss.",
+          "license": "Apache-2.0",
+          "version": "1.1.1",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".agents/skills/a11y-critic/SKILL.md",
+          "sha256": "1a9d465a0f73402467402a4eea6cfea12e5b2c9abcfe258469177a8c4f231276"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-planner",
+          "description": "Use when you know what component, flow, or interface you need but not yet the right accessibility approach. Best for turning WCAG 2.2 requirements into an accessible implementation plan with WAI-ARIA APG patterns before code hardens bad interaction and state patterns.",
+          "license": "Apache-2.0",
+          "version": "1.1.0",
+          "author": "zivtech",
+          "compatibility": "Codex-compatible; protocol is model-agnostic",
+          "path": ".agents/skills/a11y-planner/SKILL.md",
+          "sha256": "fd37873cbc370a7a83402fa226b723bf1b7cfb98ee56e0738957117c30aa6c1d"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-role-audit",
+          "description": "ARRM-based accessibility role audit — responsibility-based review lenses",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "Codex CLI mirror of .claude/skills/a11y-role-audit/SKILL.md",
+          "path": ".agents/skills/a11y-role-audit/SKILL.md",
+          "sha256": "fe630dc89abf7df88a5273e457b83a60974450cecb9792761b1cb71f22f7e146"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-test",
+          "description": "Use when you need to run real accessibility tests — Playwright keyboard interactions, axe-core scanning, visual regression, and WCAG 2.2 compliance checks. The measurement layer that feeds evidence into a11y-critic reviews.",
+          "license": "Apache-2.0",
+          "version": "1.4.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".agents/skills/a11y-test/SKILL.md",
+          "sha256": "baa5e39d117c36e98cf5d0424bb1551806e8141992dfa32c606e4f9a8e1974fb"
+        },
+        {
+          "front_matter": true,
+          "name": "acr-reporting",
+          "description": "Load this skill whenever you are converting a finished audit-scope accessibility evaluation into an Accessibility Conformance Report (ACR) draft in the OpenACR format, validating or rendering OpenACR YAML, or preparing the handoff to GSA's ACR Editor (https://acreditor.section508.gov/). Report-level companion to bug-reporting: findings→issues is bug-reporting; evaluation-report→ACR is this skill. Output is always a DRAFT for human review and sign-off — never a final or signed ACR. Under no circumstances map an untested Level A/AA criterion to any adherence term, derive a conformance term from finding severity, or invent metadata values (contacts, dates, versions).",
+          "license": "Apache-2.0",
+          "version": "0.1.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".agents/skills/acr-reporting/SKILL.md",
+          "sha256": "44f7cee88ed11c415ecc9a05a7516f46fc70a2fb5a5d9a6e05c3a8722e282324"
+        },
+        {
+          "front_matter": true,
+          "name": "bug-reporting",
+          "description": "Load this skill whenever you are filing, reviewing, or generating accessibility bug reports — whether from automated tool output, manual testing, or AI agent scans. The purpose of this skill is to make accessibility errors easier to report accurately, so that developers can reproduce, understand, and fix them without additional back-and-forth. Absolutely always include the required fields (URL, XPath, HTML snippet, WCAG SC, rule ID, severity, frequency) in every report. Under no circumstances file a vague report that omits the failing element, the WCAG criterion, or the steps to reproduce.",
+          "license": "MIT",
+          "version": "1.0.0",
+          "author": "mgifford",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".agents/skills/bug-reporting/SKILL.md",
+          "sha256": "63bf590adbed27c327224d28408026dacbb69e69bb3284ec57952166cb23c9a2"
+        },
+        {
+          "front_matter": true,
+          "name": "maintain-accessibility-skills",
+          "description": "Safely maintain the public accessibility-skills repository. Use when adding tracked-file hygiene scanners, proving whether reset or rebase work was lost, splitting mixed changes into focused commits, or recovering review-worthy commits made on the local default branch.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": ".agents/skills/maintain-accessibility-skills/SKILL.md",
+          "sha256": "07aab94368ad77866ab7288b154fc2235d77496a2e0ac74d77a277cf6509d0f0"
+        },
+        {
+          "front_matter": true,
+          "name": "perspective-audit",
+          "description": "Deep accessibility review from 7 access perspectives — activated by escalation from a11y-planner or a11y-critic when one or more perspectives are flagged at MEDIUM or HIGH alarm level.",
+          "license": "Apache-2.0",
+          "version": "1.0.1",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".agents/skills/perspective-audit/SKILL.md",
+          "sha256": "159b1119122a42750513c5eb235b8868f951bd5dcb9537b8fd7f53cbe29c792f"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-content-judgment",
+          "description": "Load this skill when an audit needs the judgment-shaped WCAG criteria that scanners cannot decide — are page titles, headings, form labels, link text in context, and image alternatives actually useful, meaningful, and descriptive for the person relying on them (2.4.2, 2.4.6, 2.4.4, 1.1.1), and is navigation consistent across pages (3.2.3, 3.2.4)? It inventories every such element across a URL list, attaches deterministic heuristic flags, has a model draft a per-row judgment with a rationale, and hands the rows to a named human ratifier as a CSV. Output is a DRAFT until human ratification; ratification does not itself create a criterion outcome. Never use it to flip an outcome-map cell, to judge criteria that need interaction or assistive technology, or as a substitute for a11y-test's measurement.",
+          "license": "Apache-2.0",
+          "version": "0.1.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic; scripts need Node 20+ and playwright",
+          "path": ".claude/skills/a11y-content-judgment/SKILL.md",
+          "sha256": "ee893cda6ccb67affde34ae6a77b5fa23df9fcfb8383174d0f906e516c2ffd52"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-critic",
+          "description": "Use when you have an existing component, flow, or interface and need an evidence-backed accessibility design review after basic checks pass. Best for WCAG 2.2 compliance, focus management, ARIA pattern quality, semantics, and state communication gaps automated tools miss.",
+          "license": "Apache-2.0",
+          "version": "1.1.1",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/a11y-critic/SKILL.md",
+          "sha256": "1a9d465a0f73402467402a4eea6cfea12e5b2c9abcfe258469177a8c4f231276"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-planner",
+          "description": "Use when you know what component, flow, or interface you need but not yet the right accessibility approach. Best for turning WCAG 2.2 requirements into an accessible implementation plan with WAI-ARIA APG patterns before code hardens bad interaction and state patterns.",
+          "license": "Apache-2.0",
+          "version": "1.1.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/a11y-planner/SKILL.md",
+          "sha256": "6233bea434cbc8ed5e74ef2dd87175cf9f6bdb8b8c16905d306291dd677731fd"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-role-audit",
+          "description": "ARRM-based accessibility role audit — runs responsibility-based review lenses (visual design, UX design, front-end dev, content authoring, business analysis, testing) to produce role-attributed findings. Complements the access-method perspectives in perspective-audit.",
+          "license": "Apache-2.0",
+          "version": "1.0.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/a11y-role-audit/SKILL.md",
+          "sha256": "deca8caed1d44843abdf18e2cec72f99044fc595842d6480d289f4c65c16bd14"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-test",
+          "description": "Use when you need to run real accessibility tests — Playwright keyboard interactions, axe-core scanning, visual regression, and WCAG 2.2 compliance checks. The measurement layer that feeds evidence into a11y-critic reviews.",
+          "license": "Apache-2.0",
+          "version": "1.4.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/a11y-test/SKILL.md",
+          "sha256": "baa5e39d117c36e98cf5d0424bb1551806e8141992dfa32c606e4f9a8e1974fb"
+        },
+        {
+          "front_matter": true,
+          "name": "a11y-workflow",
+          "description": "Orchestrate the a11y accessibility lifecycle: scout → plan → critique → [perspective audit] → test → critique. Dual-mode: full lifecycle automation or step-by-step dispatch. Spawns specialist agents at depth-1 from the main session.",
+          "license": "Apache-2.0",
+          "version": "1.1.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code only — orchestrates Claude Code subagent spawning",
+          "path": ".claude/skills/a11y-workflow/SKILL.md",
+          "sha256": "5cf29a0d4bc2928c84d24a57840b7f7f676f42fe95590fbb6a6002943f44089f"
+        },
+        {
+          "front_matter": true,
+          "name": "acr-reporting",
+          "description": "Load this skill whenever you are converting a finished audit-scope accessibility evaluation into an Accessibility Conformance Report (ACR) draft in the OpenACR format, validating or rendering OpenACR YAML, or preparing the handoff to GSA's ACR Editor (https://acreditor.section508.gov/). Report-level companion to bug-reporting: findings→issues is bug-reporting; evaluation-report→ACR is this skill. Output is always a DRAFT for human review and sign-off — never a final or signed ACR. Under no circumstances map an untested Level A/AA criterion to any adherence term, derive a conformance term from finding severity, or invent metadata values (contacts, dates, versions).",
+          "license": "Apache-2.0",
+          "version": "0.1.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/acr-reporting/SKILL.md",
+          "sha256": "44f7cee88ed11c415ecc9a05a7516f46fc70a2fb5a5d9a6e05c3a8722e282324"
+        },
+        {
+          "front_matter": true,
+          "name": "bug-reporting",
+          "description": "Load this skill whenever you are filing, reviewing, or generating accessibility bug reports — whether from automated tool output, manual testing, or AI agent scans. The purpose of this skill is to make accessibility errors easier to report accurately, so that developers can reproduce, understand, and fix them without additional back-and-forth. Absolutely always include the required fields (URL, XPath, HTML snippet, WCAG SC, rule ID, severity, frequency) in every report. Under no circumstances file a vague report that omits the failing element, the WCAG criterion, or the steps to reproduce.",
+          "license": "MIT",
+          "version": "1.0.0",
+          "author": "mgifford",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/bug-reporting/SKILL.md",
+          "sha256": "63bf590adbed27c327224d28408026dacbb69e69bb3284ec57952166cb23c9a2"
+        },
+        {
+          "front_matter": true,
+          "name": "drupal-a11y-patch-eval",
+          "description": "Evaluate a Drupal accessibility patch end-to-end: baseline evidence, patch hygiene, after-patch verification, manual/AT checks, critic gate, and upstream handoff. Evidence-gated — never VERIFIED without before/after proof under the same conditions.",
+          "license": "Apache-2.0",
+          "version": "0.2.0",
+          "author": "zivtech",
+          "compatibility": "Claude Code only — orchestrates subagents, DDEV, and local worktrees",
+          "path": ".claude/skills/drupal-a11y-patch-eval/SKILL.md",
+          "sha256": "5c4700f715dbf75c4bc4848e590e50e5f1dcad074c2dcb1e8a2fe507f7aafdd9"
+        },
+        {
+          "front_matter": true,
+          "name": "maintain-accessibility-skills",
+          "description": "Safely maintain the public accessibility-skills repository. Use when adding tracked-file hygiene scanners, proving whether reset or rebase work was lost, splitting mixed changes into focused commits, or recovering review-worthy commits made on the local default branch.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": ".claude/skills/maintain-accessibility-skills/SKILL.md",
+          "sha256": "07aab94368ad77866ab7288b154fc2235d77496a2e0ac74d77a277cf6509d0f0"
+        },
+        {
+          "front_matter": true,
+          "name": "perspective-audit",
+          "description": "Deep accessibility review from 7 access perspectives — activated by escalation from a11y-planner or a11y-critic when one or more perspectives are flagged at MEDIUM or HIGH alarm level.",
+          "license": "Apache-2.0",
+          "version": "1.0.1",
+          "author": "zivtech",
+          "compatibility": "Claude Code-compatible; protocol is model-agnostic",
+          "path": ".claude/skills/perspective-audit/SKILL.md",
+          "sha256": "159b1119122a42750513c5eb235b8868f951bd5dcb9537b8fd7f53cbe29c792f"
+        },
+        {
+          "front_matter": true,
+          "name": "verify",
+          "description": "How to verify changes in this prompt-only repo: reproduce committed evidence-harness recipes from scratch, don't re-run CI. Covers the evals/results/* harness pattern.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": ".claude/skills/verify/SKILL.md",
+          "sha256": "c0dce12d8e2e47cca7b069ba83b345ad93fdc1b6eecafaf40d701e3abf414c87"
+        }
+      ],
+      "collection_licence": "GPL-3.0"
+    }
+  ]
+}

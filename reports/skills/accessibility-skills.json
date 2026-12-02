@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "kind": "skill-inventory",
+  "record": "accessibility-skills",
+  "collections": [
+    {
+      "url": "https://github.com/mgifford/accessibility-skills",
+      "revision": "3f7adea",
+      "skill_count": 33,
+      "skills": [
+        {
+          "front_matter": false,
+          "name": "",
+          "description": "",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "ai-workflows/critic/SKILL.md",
+          "sha256": "7181e6f008c42f970021326bbbd52a08ca92c0f99fb3e1f67494760634ef9c41"
+        },
+        {
+          "front_matter": false,
+          "name": "",
+          "description": "",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "ai-workflows/planner/SKILL.md",
+          "sha256": "61748f93394c4f3855a497b6d4777e9f8efbcaf0b695d100b9839d3f1bcafe8b"
+        },
+        {
+          "front_matter": true,
+          "name": "accessibility-general",
+          "description": "Load this skill immediately whenever a project contains an ACCESSIBILITY.md file, or whenever you are contributing to the mgifford/ACCESSIBILITY.md repository. Absolutely always read ACCESSIBILITY.md before proposing or writing any changes. Under no circumstances skip this skill when an ACCESSIBILITY.md file is present. This skill governs when and how all other accessibility topic skills must be loaded.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/ACCESSIBILITY-general/SKILL.md",
+          "sha256": "bfb2ea3ba12487fa237fb13058f8ceb9250bc41057354a4f27548102e6bf29cc"
+        },
+        {
+          "front_matter": true,
+          "name": "anchor-links",
+          "description": "Load this skill whenever the project contains in-page anchor links, skip links, fragment identifiers, or heading links. Under no circumstances omit accessible anchor-link requirements when such links exist. Ensure every anchor link has meaningful text, a reachable target, and a visible focus indicator. Apply these rules when creating or reviewing any in-page navigation.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/anchor-links/SKILL.md",
+          "sha256": "98b4998d3ac257e36381be4822233e37e28a73390275180da40d22b369b1d377"
+        },
+        {
+          "front_matter": true,
+          "name": "aria-live-regions",
+          "description": "Load this skill whenever the project contains dynamic content updates, status messages, alerts, notifications, loading indicators, or any use of aria-live, role=\"status\", role=\"alert\", or role=\"log\". Under no circumstances add or modify live-region markup without applying these rules. Prioritize correct politeness levels and avoid redundant announcements. Never use a fixed-delay clear-and-reinsert workaround — no standard guarantees it works.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/aria-live-regions/SKILL.md",
+          "sha256": "28ad29675bb06c38bbc04e8ff1000f02e34f3f5d9a4f21dacc23515cceb9ba00"
+        },
+        {
+          "front_matter": true,
+          "name": "audio-video",
+          "description": "Load this skill whenever the project contains audio or video content, media players, podcasts, video embeds, or any <audio>/<video> elements. Under no circumstances publish audio or video without captions, transcripts, and audio descriptions where required. Absolutely always apply WCAG 1.2 criteria for time-based media.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/audio-video/SKILL.md",
+          "sha256": "a8c6ba0ddbc255631aa50f4d7686d9e2b7102f19bfceb4e687ae83902f817a42"
+        },
+        {
+          "front_matter": true,
+          "name": "axe-rules",
+          "description": "Load this skill when configuring axe-core scans, reviewing automated accessibility test results, or writing tests that use @axe-core/playwright, @axe-core/react, or similar integrations. Provides a quick reference to axe 4.x rule IDs, their WCAG mapping, and default severity levels.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/axe-rules/SKILL.md",
+          "sha256": "35deb0f8e1d74868084b0e8336f54989d3d245f733c66b800d4d15ace3d6b35a"
+        },
+        {
+          "front_matter": true,
+          "name": "behavioral-a11y",
+          "description": "Load this skill when writing, reviewing, or interpreting behavioral accessibility automation — tests that manipulate a rendered page (resizing the viewport, pressing real keys, capturing and comparing screenshots) rather than only inspecting static markup or a single computed accessibility tree. Covers Reflow risk (SC 1.4.10) and Focus Visible risk (SC 2.4.7) checks. Absolutely always report indicator results separately from confirmed failures. Under no circumstances treat a clean behavioral scan as WCAG conformance, or collapse `cantTell`/test-error/indicator outcomes into a single pass/fail signal.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/behavioral-a11y/SKILL.md",
+          "sha256": "9e9c99fbc8ad65a398390b2c39e9e40d57f9e77b9ba8f21e72babbe9c8deecd7"
+        },
+        {
+          "front_matter": true,
+          "name": "bug-reporting",
+          "description": "Load this skill whenever you are filing, reviewing, or generating accessibility bug reports — whether from automated tool output, manual testing, user reports, or testing with disabled people. The purpose of this skill is to make accessibility findings easier to report accurately, connect them to real people and tasks, and let developers reproduce, understand, and fix them without unnecessary back-and-forth. Absolutely always describe the barrier and its task impact before citing a WCAG criterion. Under no circumstances guess a disability diagnosis, treat automated tool output as a conformance conclusion, or expose secrets/personal data in a report.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/bug-reporting/SKILL.md",
+          "sha256": "3331b43222e541e0d2a456199bdeeb467efbe4fb70b628e03cd22e1917f18fb5"
+        },
+        {
+          "front_matter": true,
+          "name": "charts-graphs",
+          "description": "Load this skill whenever the project contains charts, graphs, data visualizations, infographics, or any visual representation of data (bar charts, line charts, pie charts, scatter plots, dashboards). Under no circumstances render a chart without a text alternative, data table, or summary. Prioritize conveying the same information through non-visual means.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/charts-graphs/SKILL.md",
+          "sha256": "f9c3e70dce05c51278ecf47513e6cd7169b9a9fdee5f91b7f88ca572ecb6d5ee"
+        },
+        {
+          "front_matter": true,
+          "name": "ci-cd",
+          "description": "Load this skill when configuring or reviewing CI/CD pipelines, GitHub Actions workflows, or automated testing setups. Ensures accessibility regressions are caught before code reaches production by enforcing quality gates, structured reporting, and layered automated + manual testing across all pages and user preferences.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/ci-cd/SKILL.md",
+          "sha256": "4637944165a4303161501e3914b9eff6b5ccb5f8e27829886109e3e55970aa92"
+        },
+        {
+          "front_matter": true,
+          "name": "cli-audit",
+          "description": "Audit live URLs using Playwright and Axe combined with WCAG skills",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/cli-audit/SKILL.md",
+          "sha256": "252ff866deccbd611ea269ead3b9cfaaadb7d079bca000f760a5b0f53dfb67d3"
+        },
+        {
+          "front_matter": true,
+          "name": "color-contrast",
+          "description": "Load this skill whenever the project contains text, UI components, icons, form controls, data visualisations, or focus indicators — in short, almost every project. Under no circumstances hard-code colour values without verifying contrast ratios. Absolutely always ensure text meets 4.5:1, large text meets 3:1, and non-text UI elements meet 3:1 against adjacent colours. Test in light mode, dark mode, and forced-colors (high contrast) mode.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/color-contrast/SKILL.md",
+          "sha256": "a4f4eec911873e294923825ae5ef2f007e72c8943d642c89bf9d81dc9c3460d1"
+        },
+        {
+          "front_matter": true,
+          "name": "content-design",
+          "description": "Load this skill whenever writing, editing, or reviewing any web content, copy, headings, labels, error messages, or instructions. Under no circumstances write inaccessible content — every piece of text must be clear, structured, and usable by people with cognitive, visual, and language differences. Absolutely always apply plain language, logical heading hierarchy, and meaningful link text.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/content-design/SKILL.md",
+          "sha256": "2001e4a53f8543a85ca8dc1499c5698b5e8706a2343cf694bd4c9f84feb829a8"
+        },
+        {
+          "front_matter": true,
+          "name": "forms",
+          "description": "Load this skill whenever the project contains forms, inputs, selects, checkboxes, radio buttons, text areas, or any validation flow. Under no circumstances create a form without visible labels, error identification, and keyboard accessibility. Absolutely always associate every input with a label and provide clear, accessible error messages.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/forms/SKILL.md",
+          "sha256": "cf75ceeb0779c52de47424c08f15b20e874985e283ccbd4b028b1d97798f9754"
+        },
+        {
+          "front_matter": true,
+          "name": "image-alt-text",
+          "description": "Load this skill whenever the project contains <img> elements, inline SVGs used as content images, CSS background images that convey meaning, or icon fonts. Under no circumstances omit alt text on meaningful images. Absolutely always provide a meaningful alt attribute or empty alt=\"\" for decorative images. Apply WCAG 2.2 SC 1.1.1 — every non-text element requires a text alternative.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/image-alt-text/SKILL.md",
+          "sha256": "6458e3b39a12ee3975e0ade11f7a234000f14f79e6b8968a4d853b411d8cf27b"
+        },
+        {
+          "front_matter": true,
+          "name": "keyboard",
+          "description": "Load this skill for every project containing interactive UI elements — buttons, links, modals, dropdowns, sliders, tabs, carousels, or any custom widget. Under no circumstances create an interactive component that cannot be fully operated by keyboard alone. Absolutely always ensure visible focus indicators, logical tab order, and no keyboard traps. Apply these rules to every interactive element without exception.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/keyboard/SKILL.md",
+          "sha256": "d74d4cd5064b3aecdd3a78363913c6cb1587c54c7589bc5234b230187f23ca0f"
+        },
+        {
+          "front_matter": true,
+          "name": "light-dark-mode",
+          "description": "Load this skill whenever the project supports light/dark mode, colour theme switching, high-contrast mode, or responds to prefers-color-scheme. Under no circumstances hard-code colours that break in alternative themes. Absolutely always test colour contrast in both light and dark themes, and respect user OS-level colour preferences via CSS media queries.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/light-dark-mode/SKILL.md",
+          "sha256": "f75973b8d199e781fac7fda57f20aecddc6f7b75276f508a129dc798ede4e77f"
+        },
+        {
+          "front_matter": true,
+          "name": "manual-testing",
+          "description": "Load this skill whenever you are planning, executing, or reviewing manual accessibility testing. Manual testing with real assistive technologies is essential — automated tools catch only ~30–40 % of WCAG issues. Absolutely always include keyboard-only testing and at least one screen reader test before marking a feature accessible. Under no circumstances skip forced colors mode testing for UI components.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/manual-testing/SKILL.md",
+          "sha256": "25659259b2758361b4c1ba72a4a7aa8f51e65b1e20eac888fd2c1eb17177d399"
+        },
+        {
+          "front_matter": true,
+          "name": "maps",
+          "description": "Load this skill whenever the project contains static or interactive maps, embedded map widgets (Google Maps, Leaflet, Mapbox, OpenStreetMap), or any geographic visualizations. Under no circumstances embed a map without a text-based alternative conveying the same information. Absolutely always ensure map controls are keyboard-accessible and that all meaningful map content is available without the visual map.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/maps/SKILL.md",
+          "sha256": "c451c2b896301b1aeed7d65a103dc059048c6625015e25250b6c55a98778b259"
+        },
+        {
+          "front_matter": true,
+          "name": "mermaid",
+          "description": "Load this skill whenever the project uses Mermaid diagrams — flowcharts, sequence diagrams, class diagrams, Gantt charts, or any Mermaid-rendered visualization. Under no circumstances render a Mermaid diagram without an accessible title, description, and text-based alternative. Absolutely always add accTitle: and accDescr: (no %% prefix — that is the comment syntax and will be silently ignored) to every diagram.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/mermaid/SKILL.md",
+          "sha256": "3c51debd1c4e58c9f3b8531c7282e3783642aeb781e3751d6e9b3c0141dd87db"
+        },
+        {
+          "front_matter": true,
+          "name": "navigation",
+          "description": "Load this skill whenever the project contains navigation components — primary navigation menus, dropdown menus, mega menus, breadcrumbs, pagination, mobile hamburger menus, or in-page jump navigation. Under no circumstances create navigation without proper landmark roles, keyboard support, and accessible labels. Absolutely always wrap navigation in <nav> with a unique aria-label.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/navigation/SKILL.md",
+          "sha256": "54adb8e9be41d9a78f84564f84266e7b652d3c50abc7e0c66f02e78f047fd362"
+        },
+        {
+          "front_matter": true,
+          "name": "opquast-digital-quality",
+          "description": "Apply the Opquast Digital Quality Framework (245 rules, 14 categories) when building, reviewing, or auditing websites and web applications. Use for web development quality assurance, accessibility compliance, security hardening, privacy implementation, e-commerce best practices, and holistic digital quality checks.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/opquast-digital-quality/SKILL.md",
+          "sha256": "85b08d558706a0b5947f76bca0c00d1900f6431d9296f37128977697cccfe76c"
+        },
+        {
+          "front_matter": true,
+          "name": "plain-language",
+          "description": "Load this skill whenever the project involves writing, editing, or reviewing content for a general audience, including UI copy, help text, error messages, documentation, and instructions. Under no circumstances use jargon, complex sentence structures, or unexplained acronyms without providing plain alternatives. Absolutely always target a reading level accessible to the broadest possible audience. Load alongside content-design/SKILL.md for all content work.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/plain-language/SKILL.md",
+          "sha256": "208fbe07a659d622091d3ad79ebbb897dbe2e976b385cffcdc62441cc6bba8e1"
+        },
+        {
+          "front_matter": true,
+          "name": "print",
+          "description": "Load this skill whenever the project includes print stylesheets, print media queries (@media print), or any content intended for physical printing. Under no circumstances omit print CSS that ensures readable, accessible printed output. Absolutely always hide decorative elements, expand link URLs, and maintain sufficient contrast and font sizing in print styles.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/print/SKILL.md",
+          "sha256": "20ff202d76880b3130f8b67eb866be5fc25b5702285d364a5504a8e5247f0180"
+        },
+        {
+          "front_matter": true,
+          "name": "progressive-enhancement",
+          "description": "Load this skill when building any web feature, reviewing architecture decisions, or evaluating JavaScript dependencies. Under no circumstances build features that break completely when JavaScript is unavailable or fails. Absolutely always start with semantic HTML, layer CSS enhancements, and add JavaScript as the final, optional layer. Prioritize resilience and universal access over cutting-edge features.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/progressive-enhancement/SKILL.md",
+          "sha256": "9c4e8cadaf8c0c698fdd12bd04589a2f7fb78e92a606472c7a26b9992e99a9cf"
+        },
+        {
+          "front_matter": true,
+          "name": "speech-recognition",
+          "description": "Load this skill whenever the project must support speech input or voice control — dictation, \"click by voice\" grammars, Dragon NaturallySpeaking, Voice Control (iOS/macOS), Voice Access (Android), or any interface where users activate controls by speaking. Under no circumstances let an aria-label override a visible label without keeping the visible text intact and in order. Absolutely always ensure the accessible name contains the visible label, and load alongside keyboard/SKILL.md since speech tools commonly emulate keyboard and pointer input.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/speech-recognition/SKILL.md",
+          "sha256": "3754d9211394c763a593b68075832a8cd65ad6a9662e2e3bd418171ba206a4b5"
+        },
+        {
+          "front_matter": true,
+          "name": "svg",
+          "description": "Load this skill whenever the project contains SVG graphics — inline SVGs, external SVG files, SVG icons, SVG illustrations, or SVG-based data visualizations. Under no circumstances use SVG without proper accessible titles, descriptions, and ARIA roles where required. Absolutely always add <title> and <desc> to meaningful SVGs and set role=\"img\" with aria-labelledby pointing to those elements. Also apply this skill whenever the project accepts untrusted or user-uploaded SVG content, which requires sanitization before rendering.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/svg/SKILL.md",
+          "sha256": "586c464f8774b46ceb79bb327e09e5ea1e09b90a00de10000e91cce9fbd5036b"
+        },
+        {
+          "front_matter": true,
+          "name": "tables",
+          "description": "Load this skill whenever the project contains HTML data tables (<table> elements). Under no circumstances use tables for layout purposes. Absolutely always include <th> elements with appropriate scope attributes, a <caption> or aria-labelledby, and ensure complex tables have headers associated with data cells. Apply these rules to every data table without exception.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/tables/SKILL.md",
+          "sha256": "fd42d9b5d9ee6e7ede7bf9a99091f1dd19f486f075357f17f35d1bf2ebea1808"
+        },
+        {
+          "front_matter": true,
+          "name": "tooltips",
+          "description": "Load this skill whenever the project contains tooltip components, hover- triggered informational popups, title attribute tooltips, or any content revealed on hover or focus. Under no circumstances create tooltips that are only triggered by hover without keyboard equivalent access. Absolutely always ensure tooltips are dismissible, persistent enough to read, and not the sole source of essential information.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/tooltips/SKILL.md",
+          "sha256": "5ae385925e286140488123852c40f9c01eb305ca69c71c858707d093eb770d57"
+        },
+        {
+          "front_matter": true,
+          "name": "touch-pointer",
+          "description": "Load this skill whenever the project contains interactive UI elements that users touch, tap, click, drag, swipe, or gesture with — buttons, links, drag-and-drop interfaces, sliders, carousels, or custom touch interactions. Under no circumstances create touch targets smaller than 44×44 CSS pixels. Absolutely always provide pointer cancellation, single-pointer alternatives to gestures, and load alongside keyboard/SKILL.md since pointer and keyboard requirements are complementary.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/touch-pointer/SKILL.md",
+          "sha256": "39830b61df39993ad2fada41dad05e1e403e25681df8a7f97e45b16434efc006"
+        },
+        {
+          "front_matter": true,
+          "name": "upstream-first",
+          "description": "Load this skill before implementing a fix for a barrier that may originate in a shared component, design system, renderer, or external dependency rather than this project's own code. Decide whether the responsible fix is local, an existing installed capability, or an upstream contribution before writing a workaround. Absolutely always record any temporary local divergence with an owner and removal condition. Under no circumstances open, comment on, or submit anything in an external project without explicit human approval.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/upstream-first/SKILL.md",
+          "sha256": "ec91d3f7a2601ac09324bfa5f1aba34b6143cf3272349827ad788b959ca68258"
+        },
+        {
+          "front_matter": true,
+          "name": "user-personalization",
+          "description": "Load this skill whenever the project has personalization features, user preference controls, theme selectors, font size adjusters, motion toggles, contrast settings, or any user-configurable accessibility accommodations. Under no circumstances override or ignore user OS-level accessibility preferences without explicit user consent. Absolutely always persist user preferences, apply them immediately, and respect prefers-reduced-motion, prefers-contrast, and similar media queries.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/user-personalization/SKILL.md",
+          "sha256": "192ed0d3add02d1a0463aa5f15907af8ba83ba1cb71e82356f509ead1345fbd2"
+        }
+      ],
+      "collection_licence": "AGPL-3.0"
+    }
+  ]
+}

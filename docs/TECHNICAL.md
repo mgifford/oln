@@ -265,6 +265,17 @@ upstream linked at the pinned revision, the tracked skill files at their revisio
 questions to answer, and the exact staging command. The reading and the decision stay a
 person's; the procedure and its open questions are in `docs/SKILL-REVIEW.md`.
 
+**Skill inventory (on demand).** `python3 scripts/oln.py skill-inventory [--record ID]` reads
+each approved `skill` record's pinned GitHub collection and writes `reports/skills/<id>.json`:
+one row per `SKILL.md` with its front matter name, the publisher's own "use when" description,
+licence, version, author, path and content hash. It never touches the build, and the report is a
+catalogue, not an adoption: 64 skill files across three collections at the 2026-12-02 pins,
+including nine zivtech names duplicated between `.agents/skills/` and `.claude/skills/`.
+It needs the network and honours `GITHUB_TOKEN`; a recursive tree larger than the 256 KB default
+is requested at 8 MB, and a tree GitHub marks truncated is an error rather than a partial
+inventory. A missing front matter is recorded as such, not as a blank skill. Refresh the reports
+and commit them after review, like `reports/source-state.json`.
+
 **Fabric interop.** Fabric (MIT) reads a pattern from a directory containing `system.md`. To use
 a sheet with it, copy the Markdown into a custom patterns directory:
 
