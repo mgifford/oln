@@ -11,7 +11,7 @@ from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     VERIFICATIONS, EVIDENCE_TYPES, EVIDENCE_STANCES,
                     QUESTION_STATUSES, EXPERIMENT_RESULTS, EXPERIMENT_FIELDS,
                     RECONCILIATION_STATUSES,
-                    PERMISSIONS, KNOWN_FIELDS, is_public, iter_records, slug,
+                    PERMISSIONS, KNOWN_FIELDS, SOURCE_ROLES, is_public, iter_records, slug,
                     contact_hits, banned_host, safe_url)
 from .terminology import term_hits
 
@@ -321,7 +321,11 @@ def _validate_sources(sources):
             warnings.append(f'sources[{index}].position must be a string')
         if 'title' in source and not isinstance(source['title'], str):
             warnings.append(f'sources[{index}].title must be a string')
-        for key in sorted(set(source) - {'url', 'title', 'position', 'revision'}):
+        role = source.get('role')
+        if role is not None and role not in SOURCE_ROLES:
+            warnings.append(f'sources[{index}].role must be one of '
+                            f'{", ".join(SOURCE_ROLES)}')
+        for key in sorted(set(source) - {'url', 'title', 'position', 'revision', 'role'}):
             warnings.append(f'sources[{index}] has unknown field {key!r}')
     return warnings
 
