@@ -32,12 +32,14 @@ Any MCP client that supports Streamable HTTP:
 ```json
 {
   "mcpServers": {
-    "oln": { "type": "http", "url": "https://oln-mcp.<your-account>.workers.dev/mcp" }
+    "oln": { "type": "http", "url": "https://oln-mcp.mike-gifford.workers.dev/mcp" }
   }
 }
 ```
 
-Claude Code: `claude mcp add --transport http oln https://oln-mcp.<your-account>.workers.dev/mcp`.
+Claude Code: `claude mcp add --transport http oln https://oln-mcp.mike-gifford.workers.dev/mcp`.
+
+That is this node's endpoint. Another node that deploys its own copy uses its own address.
 
 ## Local development
 
@@ -85,7 +87,7 @@ npx wrangler deploy
 npm run verify -- https://oln-mcp.mike-gifford.workers.dev
 ```
 
-For this node the endpoint will be `https://oln-mcp.mike-gifford.workers.dev/mcp`: the
+For this node the endpoint is `https://oln-mcp.mike-gifford.workers.dev/mcp`: the
 account's workers.dev subdomain is `mike-gifford`, the same one that serves
 `wcag-by-role-mcp`, which is deployed the same way. GitHub Pages stays a static publisher and
 its workflow does not run `wrangler deploy`; do not change that without the owner's approval.
@@ -195,7 +197,7 @@ between the first records found for each term. It prints what it retrieved; it d
 the question.
 
 ```sh
-node scripts/explore.mjs https://oln-mcp.<your-account>.workers.dev \
+node scripts/explore.mjs https://oln-mcp.mike-gifford.workers.dev \
   "Global Digital Health Forum" "digital public good" "FHIR" "openEHR"
 ```
 

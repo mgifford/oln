@@ -40,8 +40,8 @@ It uses only the Python standard library, makes no network calls, and cannot wri
 Deployment, configuration, security boundaries, costs and other hosts are in
 [workers/mcp/README.md](../workers/mcp/README.md). A remote endpoint is advertised in
 `llms.txt` and `federation.json` only when `mcp_endpoint` is set in `config/node.json`, which is
-done in a reviewed change after the deployed URL has passed `npm run verify`. This node does not
-advertise one yet.
+done in a reviewed change after the deployed URL has passed `npm run verify`. This node's
+endpoint, which passed on 2 December 2026, is `https://oln-mcp.mike-gifford.workers.dev/mcp`.
 
 ## Tools
 
