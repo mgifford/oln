@@ -149,6 +149,21 @@ Editing a record by hand is still allowed, but it changes the base hash: any sta
 prepared before the edit becomes stale and has to be re-staged. That is the intended cost of
 keeping the published version usable.
 
+## Reviewing a skill record
+
+A skill record needs a human read, not just a published summary. The procedure is in
+`docs/SKILL-REVIEW.md`; the short version:
+
+```sh
+python3 scripts/oln.py skill-review --record <id>     # local/reviews/skills/<id>.md
+# read the upstream at the pinned revision, answer the five questions, then stage:
+python3 scripts/oln.py updates
+python3 scripts/oln.py approve <id> --update --reviewer "You" --note "What you read"
+```
+
+The worksheet is a private working note under `local/`. Staging an update does not publish
+anything; applying it is the same review gate as for any other record.
+
 ## Sharing as you go
 
 ```sh
