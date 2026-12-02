@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3**. Last written 2026-12-02, after the pins in `knowledge/updates/` were applied.
+Open: **3 reviews**, plus the surface typing in item 4. Last written 2026-12-03.
 
 ## How an item closes
 
@@ -128,6 +128,28 @@ python3 scripts/oln.py updates
 ```
 
 ---
+
+## 4. Type each project's surfaces
+
+The records do not yet say which repository belongs to a project, or which API or MCP server it
+exposes. Those are ownership judgements, so they are here rather than in a script:
+
+```sh
+python3 scripts/oln.py surfaces
+```
+
+At 2026-12-03 that reports eight projects with no `repository` role and three skill records with
+no `skills` role. For each one:
+
+- Find the project's **own** repository — not a dependency, not a licence file it cites. Note
+  who owns it in the position line.
+- Record an `api` or `mcp` role only where a source says the project exposes one. The position
+  is the claim; exercising the endpoint would be evidence, with a method.
+- Stage the change with `set_sources` carrying `role`, `position` and a revision if known.
+- If the project genuinely has no repository (a standard, a programme, a community), say so in
+  the position rather than pointing at something that merely mentions it.
+
+Done when `surfaces` shows no unexplained gap.
 
 ## What is already done, so a reviewer does not redo it
 

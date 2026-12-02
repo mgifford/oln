@@ -206,6 +206,25 @@ GitHub checks can report bounded diffs; web checks use ETags or content hashes a
 
 Scheduled source and link checks maintain review issues. Reflection is a deterministic inventory, not a synthesis of what was learned. Review the report before sharing. Curated newsletter discovery, historical archive ingestion and semantic change analysis are proposed extensions, not existing general-purpose ingestion services.
 
+## Typed sources and surfaces
+
+A source is a citation by default. An optional `role` marks it as a surface of the project
+itself: `repository`, `api`, `mcp`, `data`, `documentation` or `skills` (ADR 0018).
+
+- `repository` means the project's **own** code home, never a dependency or a cited file.
+- `api` and `mcp` point at an endpoint or the page documenting it. A role is a claim from the
+  source, not a test of the endpoint: exercising it belongs in `evidence`, with a method.
+- `skills` points at a directory where the project publishes skills. Per-skill detail is the
+  inventory's job, not the record's.
+- No role means a citation, so existing records are unchanged and valid.
+- `validate` warns on an unknown role. `build` exports the role in `resources.json` and renders
+  it as a label on the record card.
+- `python3 scripts/oln.py surfaces [--json PATH]` reports coverage and gaps, and fetches
+  nothing.
+
+At 2026-12-03 eight projects name no `repository` and three skill records name no `skills`;
+`surfaces` lists them. Assigning a role is a reviewer decision, staged like any record change.
+
 ## AI skills and collaborative learning
 
 OLN is adjacent to `.ai`, not a replacement for local or organizational agent instructions. Jane and Bob may use different models and skills; Alex can contribute without AI. Shared knowledge must remain understandable to all three.

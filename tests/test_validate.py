@@ -30,6 +30,22 @@ class TestValidateRecord(unittest.TestCase):
         _, warnings = validate_record(record(sources=[{'url': 'javascript:alert(1)'}]))
         self.assertTrue(any('absolute http(s) URL' in w for w in warnings))
 
+    def test_typed_source_role_is_accepted(self):
+        _errors, warnings = validate_record(record(sources=[
+            {'url': 'https://github.com/example/project', 'role': 'repository',
+             'position': 'The project repository.'}]))
+        self.assertFalse(any('role' in w for w in warnings), warnings)
+
+    def test_unknown_source_role_warns(self):
+        _errors, warnings = validate_record(record(sources=[
+            {'url': 'https://example.org/x', 'role': 'not-a-role'}]))
+        self.assertTrue(any('role must be one of' in w for w in warnings), warnings)
+
+    def test_role_is_not_reported_as_an_unknown_field(self):
+        _errors, warnings = validate_record(record(sources=[
+            {'url': 'https://example.org/x', 'role': 'api'}]))
+        self.assertFalse(any('unknown field' in w for w in warnings), warnings)
+
     def test_unknown_field_is_a_warning_not_an_error(self):
         errors, warnings = validate_record(record(typo_field='x'))
         self.assertEqual(errors, [])
