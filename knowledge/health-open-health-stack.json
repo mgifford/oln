@@ -1,0 +1,139 @@
+{
+  "id": "health-open-health-stack",
+  "type": "project",
+  "title": "Open Health Stack: FHIR building blocks under a foundation",
+  "summary": "Open Health Stack is a Linux Foundation-hosted foundation for FHIR-native health software, organised in three pillars: FHIR Foundations (Kotlin libraries, client SDKs and back-end services), OHS Player (a reference runtime and starter apps) and AI Commons. Its FHIR libraries are Apache-2.0 where checked, but the Digital Public Goods registration describes the Google-owned suite rather than the current foundation, its review expired in January 2026, and projects built on the stack are not covered.",
+  "notes": "Open Health Stack describes itself as an independent, community-owned home for open-source building blocks, hosted by the Linux Foundation, and says it is recruiting founding members ahead of an official launch at the World Health Assembly in 2027. Its three pillars are FHIR Foundations, OHS Player and AI Commons. Premier members and strategic partners named on the site include Google, Anthropic, Endless Health and the World Health Organization.\n\nThe FHIR Foundations pillar is the most concrete. It publishes Kotlin FHIR (the data model) and Kotlin FHIRPath (expression evaluation); the Kotlin Multiplatform FHIR SDK with engine, data capture, workflow and knowledge libraries; the Android FHIR SDK, which the documentation marks as in maintenance; and back-end services for access control and analytics (Info Gateway and FHIR Data Pipes). The core libraries support FHIR R4, R4B and R5 as separate artifacts, while the SDKs support R4.\n\nLicences have to be checked component by component, and by reading the licence file rather than the repository badge. The kotlin-fhir and fhir-gateway repositories both contain an Apache-2.0 LICENSE file, but GitHub's API reports fhir-gateway as NOASSERTION while reporting kotlin-fhir as Apache-2.0. The licence file is the better evidence. OHS Player and AI Commons were not checked. Open-source dependencies do not establish that a complete system built on them is open source.\n\nThe Digital Public Goods Alliance entry describes a suite owned by Google Health, with source hosted in the google organisation and no mention of the foundation or of OHS Player and AI Commons. Application 12111, DPG ID GID0090320, status DPG, was reviewed on 28 January 2025 with an expiry of 28 January 2026, and a refresher application was created on 29 November 2025. Its review having expired is a reason to re-check the entry rather than assume current registration. The entry also names deployments and partners: it says the Summit Institute for Development is working with Indonesia's Digital Transformation Office on FHIR-based solutions, and lists mPower in Bangladesh as a technical partner adopting OHS components. That connects two of the GDHF poster leads to this stack at component level, not to the posters' service claims.\n\nThe Global Digital Health Forum 2026 lead for this foundation is recorded, unverified, in gdhf-2026-poster-leads.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "digital-public-goods"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-02",
+  "updated_at": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://ohs.foundation/",
+      "position": "The foundation describes itself as independent and hosted by the Linux Foundation, names its three pillars and members, and says it is recruiting founding members ahead of a launch at WHA 2027.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "url": "https://docs.ohs.foundation/fhir-foundations/",
+      "position": "The FHIR Foundations page, updated 27 November 2026, lists the core libraries, client SDKs and back-end services, marks the Android FHIR SDK as in maintenance, and states the supported FHIR versions.",
+      "revision": "Updated 2026-11-27; checked 2026-12-02"
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/a/12111",
+      "position": "DPGA application 12111 for Open Health Stack: DPG status, application and review dates, expiry, licence, owner, repositories, deployments and named partners.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "url": "https://github.com/ohs-foundation/kotlin-fhir",
+      "position": "Repository for the Kotlin FHIR data model; GitHub reports Apache-2.0.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ohs-foundation/fhir-gateway/main/LICENSE",
+      "position": "The Apache-2.0 licence file in the FHIR gateway repository. GitHub's repository metadata reports no recognised licence for this repository.",
+      "revision": "Checked 2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://ohs.foundation/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ohs-three-pillars",
+      "summary": "The foundation's site describes a Linux Foundation-hosted foundation with three pillars: FHIR Foundations, OHS Player and AI Commons.",
+      "limitations": "The project's own site; governance documents and membership terms were not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://docs.ohs.foundation/fhir-foundations/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ohs-fhir-components",
+      "summary": "The pillar page lists Kotlin FHIR and Kotlin FHIRPath, the KMP and Android FHIR SDKs, Info Gateway and FHIR Data Pipes, and states R4, R4B and R5 support in the core libraries.",
+      "limitations": "Documentation describes intended support; it does not show that a deployment uses it.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://docs.ohs.foundation/fhir-foundations/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ohs-android-maintenance",
+      "summary": "The Android FHIR SDK is marked as in maintenance, with the Kotlin Multiplatform FHIR SDK named as the active successor for new projects.",
+      "limitations": "A documentation status, not a support commitment or release date.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/a/12111",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ohs-dpg",
+      "summary": "The DPGA record for Open Health Stack gives application 12111, DPG ID GID0090320, status DPG, a review on 28 January 2025, an expiry of 28 January 2026 and a refresher application created on 29 November 2025.",
+      "limitations": "The entry describes the pre-foundation suite and names Google Health as owner; registration status and expiry should be re-checked each time they are cited.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ohs-foundation/fhir-gateway/main/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ohs-licence-files",
+      "summary": "The fhir-gateway LICENSE file is Apache-2.0 even though GitHub reports the repository as NOASSERTION, so the licence file is better evidence than the repository badge.",
+      "limitations": "Only two repositories were read; OHS Player and AI Commons licences were not checked, and no legal reading was made.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-summary",
+    "gdhf-2026-poster-leads",
+    "health-community-health-fhir-bangladesh",
+    "health-interoperability",
+    "health-digital-ehrs",
+    "gov-oss-digital-public-goods",
+    "gov-oss-licensing",
+    "gdhf-2026-open-source-status"
+  ],
+  "next_steps": "Read the foundation charter and membership terms, check OHS Player and AI Commons licences, confirm whether the DPGA refresher was reviewed, and re-check the registry entry with a date each time it is cited.",
+  "verification": "partially-verified",
+  "verification_note": "Checked on 2026-12-02: the foundation and FHIR Foundations pages, the DPGA application record, two licence files and GitHub licence metadata. Not checked: the charter, membership terms, OHS Player and AI Commons code and licences, release maturity, the current status of the DPGA refresher, or any deployment using these components.",
+  "claims": [
+    {
+      "id": "ohs-three-pillars",
+      "text": "Open Health Stack is a Linux Foundation-hosted foundation with three pillars: FHIR Foundations, OHS Player and AI Commons."
+    },
+    {
+      "id": "ohs-fhir-components",
+      "text": "The FHIR Foundations pillar publishes Kotlin FHIR libraries, Kotlin Multiplatform client SDKs, a maintenance-mode Android SDK, and back-end access-control and analytics services."
+    },
+    {
+      "id": "ohs-android-maintenance",
+      "text": "The Android FHIR SDK is in maintenance mode, and the Kotlin Multiplatform FHIR SDK is the documented successor for new projects."
+    },
+    {
+      "id": "ohs-dpg",
+      "text": "The Digital Public Goods Alliance lists Open Health Stack (application 12111, DPG ID GID0090320), reviewed on 28 January 2025 with an expiry of 28 January 2026 and a refresher created on 29 November 2025."
+    },
+    {
+      "id": "ohs-licence-files",
+      "text": "The kotlin-fhir and fhir-gateway repositories both carry an Apache-2.0 LICENSE file, although GitHub metadata reports fhir-gateway as NOASSERTION."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record and checked the linked pages, registry entry and licence files",
+      "at": "2026-12-02"
+    }
+  ]
+}

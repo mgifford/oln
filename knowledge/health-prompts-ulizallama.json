@@ -1,0 +1,111 @@
+{
+  "id": "health-prompts-ulizallama",
+  "type": "project",
+  "title": "PROMPTS and UlizaLlama: maternal health messaging in Kenya",
+  "summary": "PROMPTS is Jacaranda Health's two-way SMS service for pregnant and postpartum women, with an AI-assisted helpdesk that triages questions and triggers referral. Jacaranda says it open-sourced the language model behind the service as UlizaLlama, which is published on Hugging Face without a declared licence; the service itself is not shown to be open source.",
+  "notes": "PROMPTS works over SMS, so it reaches basic phones without data charges, and combines stage-specific messages, appointment reminders, an AI-assisted question triage, a human nurse helpdesk and client feedback. The project reports that mothers can also use voice and messaging channels, and that the content can be customised for languages including Amharic and Twi.\n\nThe 2024 PROMPTS report gives 2.9 million users, more than 900 partner facilities, 22 Kenyan counties and deployment in four countries: Kenya, Ghana, Eswatini and Nigeria. It also reports outcome figures such as 81% of pregnant users attending four antenatal visits and 90% of flagged high-risk mothers getting hospital care. Those are the project's own figures from its own report; no independent evaluation was checked, and the report does not publish a comparison group.\n\nOn openness, the report says Jacaranda has open-sourced the LLM that powers PROMPTS. The model, UlizaLlama, is published in the Jacaranda organisation on Hugging Face as a 7-billion-parameter Swahili and English model. Its model card and repository metadata as retrieved on 2 December 2026 declare no licence, so the terms for reuse are unclear. The open-sourced artefact is the model, not the PROMPTS service or its data.\n\nThe GDHF 2026 poster for this work is photographed and unverified. It is described as naming Ona Insights and Tanzania among partners and countries; the 2024 report names neither, listing Ghana and Eswatini instead. That difference is unresolved and may reflect a newer deployment. Nothing here establishes a partnership with Ona, and the poster is not treated as evidence for one.",
+  "topics": [
+    "health",
+    "ai",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-02",
+  "updated_at": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://jacarandahealth.org/prompts/",
+      "position": "Project page: two-way SMS, AI-enabled helpdesk triage, referral, stage-specific messages, and a reported 2.4 million mothers enrolled.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "url": "https://jacarandahealth.org/ypoagriw/2024/08/PROMPTS_Jacaranda-Health.pdf",
+      "position": "2024 PROMPTS report: service design, impact claims, 2.9 million users, four named countries, and the statement that the LLM behind PROMPTS was open-sourced.",
+      "revision": "2024 report; checked 2026-12-02"
+    },
+    {
+      "url": "https://huggingface.co/Jacaranda/UlizaLlama",
+      "position": "Model page for the published Swahili and English language model, with the model card and files. No licence is declared in the metadata retrieved.",
+      "revision": "Last modified 2023-11-22; checked 2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://jacarandahealth.org/prompts/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "prompts-service",
+      "summary": "The project page describes a two-way SMS service with an AI-enabled helpdesk that triages questions and triggers a referral when a risk is identified.",
+      "limitations": "The project's own description; the service was not observed or evaluated.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://jacarandahealth.org/ypoagriw/2024/08/PROMPTS_Jacaranda-Health.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "prompts-scale-2024",
+      "summary": "The 2024 report states 2.9 million users, 900+ partner facilities, 22 Kenyan counties, and deployment in Kenya, Ghana, Eswatini and Nigeria.",
+      "limitations": "Self-reported project figures with no independent audit, comparison group or method note for the outcome percentages.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://jacarandahealth.org/ypoagriw/2024/08/PROMPTS_Jacaranda-Health.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "prompts-llm-open",
+      "summary": "The report states that Jacaranda has open-sourced the LLM that powers PROMPTS so other innovators can adapt it.",
+      "limitations": "The statement covers the model, not the service, its data or its workflows.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://huggingface.co/Jacaranda/UlizaLlama",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "prompts-llm-licence",
+      "summary": "The model is published in the Jacaranda organisation on Hugging Face, and its card and repository metadata as retrieved declare no licence.",
+      "limitations": "Absence of licence metadata is not a legal finding, and a licence could be added later; model cards change.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-summary",
+    "gdhf-2026-poster-leads",
+    "health-community-care",
+    "gov-oss-licensing",
+    "gdhf-2026-open-source-status"
+  ],
+  "next_steps": "Find the model's licence or the project's terms of use, check whether UlizaLlama is still maintained, and obtain an independent evaluation of the service before repeating any outcome figure.",
+  "verification": "partially-verified",
+  "verification_note": "Checked on 2026-12-02: the project page, the 2024 report, and the Hugging Face model metadata. Not checked: the service in operation, the report's methods and outcome calculations, the model's performance, the licence situation beyond the absence of metadata, or the poster's partnership and country claims.",
+  "claims": [
+    {
+      "id": "prompts-service",
+      "text": "PROMPTS delivers stage-specific pregnancy and postpartum messages over two-way SMS, with an AI-assisted helpdesk and referral when a risk is identified."
+    },
+    {
+      "id": "prompts-scale-2024",
+      "text": "Jacaranda's 2024 report states 2.9 million PROMPTS users, more than 900 partner facilities, 22 Kenyan counties and deployment in Kenya, Ghana, Eswatini and Nigeria."
+    },
+    {
+      "id": "prompts-llm-open",
+      "text": "Jacaranda states that it open-sourced the language model behind PROMPTS, published as UlizaLlama."
+    },
+    {
+      "id": "prompts-llm-licence",
+      "text": "UlizaLlama is published on Hugging Face without a declared licence, so reuse terms are unclear."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record and checked the project pages and model metadata",
+      "at": "2026-12-02"
+    }
+  ]
+}

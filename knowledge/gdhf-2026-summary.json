@@ -1,0 +1,85 @@
+{
+  "id": "gdhf-2026-summary",
+  "type": "lesson",
+  "title": "Global Digital Health Forum 2026: what the forum covered",
+  "summary": "The Global Digital Health Forum's first Asia convening, in Bangkok on 2-4 December 2026, organised its programme around governance at scale, interoperability and digital public infrastructure, AI for health, resilience, workforce, financing and climate. The fifteen poster and banner leads photographed there are all self-reported work, several explicitly simulated or early-stage, and the strongest public documentation is at component level rather than for whole services.",
+  "notes": "GDHF 2026 ran from 2 to 4 December 2026 at the Centara Grand and Bangkok Convention Centre at CentralWorld, Bangkok. It was the forum's first convening in Asia after sixteen years, co-hosted with Thailand's Ministry of Public Health and supported by WHO Thailand, with the Global Digital Health Network leading content programming. The forum is hybrid, and poster presentations are in-person only.\n\nThe 2026 tracks were Governance and Digital Health at Scale; Interoperability and Digital Public Infrastructure; AI for Health; Cybersecurity, Resilience and Continuity; Workforce Capacity and Leadership for the Digital Future; Financing for Sustainability; and Climate and Health. The programme page reports 950 or more abstracts submitted for 2026 and, for 2025, more than 1,000 in-person and 2,000 virtual attendees. Those attendance figures are the organisers' own.\n\nThe fifteen poster and banner leads are inventoried in gdhf-2026-poster-leads, with their organisations, countries, reported findings and gaps. They were read from photographs, the agenda is behind registration, and no poster has a public page yet. They are not findings of this node, and the inventory keeps each one's status explicit: simulation, stakeholder interview, retrospective analysis or field report.\n\nEditorial reading, not a source claim: the leads with verifiable public documentation cluster around reusable components and specifications - the Open Health Stack libraries, the Bangladesh Core FHIR implementation guide, the OpenSRP/FHIR Core application - while the claims that a complete service, chatbot or platform is open source remain unverified. That gap between component-level evidence and service-level claims is the most useful thing this forum leaves for OLN to follow up.",
+  "topics": [
+    "health",
+    "interoperability",
+    "ai",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-02",
+  "updated_at": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/",
+      "position": "Forum home page: first Asia convening, Bangkok dates, co-host and WHO support, the 2026 tracks, and session formats including posters.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "url": "https://www.gdhf.digital/programme",
+      "position": "Programme overview: venue, the seven tracks, the shape of each day, and the reported 950+ abstracts and 2025 attendance figures.",
+      "revision": "Checked 2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gdhf-first-asia",
+      "summary": "The event's own site states that GDHF 2026 is its first convening in Asia, in Bangkok on 2-4 December 2026, co-hosted by Thailand's Ministry of Public Health with WHO Thailand's support.",
+      "limitations": "The event's own marketing page; it does not verify attendance or programme quality.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.gdhf.digital/programme",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gdhf-tracks",
+      "summary": "The programme page lists the seven 2026 tracks and describes the conference as hybrid, with poster presentations in person.",
+      "limitations": "The full session agenda is behind registration, so this page supports the track structure only.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-poster-leads",
+    "health-open-health-stack",
+    "health-bangladesh-core-fhir",
+    "health-prompts-ulizallama",
+    "health-community-health-fhir-bangladesh",
+    "health-digital-ehrs",
+    "health-interoperability",
+    "health-community-care",
+    "gov-oss-digital-public-goods",
+    "health-comparison-questions"
+  ],
+  "next_steps": "Add the published poster list or abstract book when it exists, and a session-level account only where a session can be cited. Do not add a personal takeaway without a source.",
+  "verification": "partially-verified",
+  "verification_note": "Event facts - dates, venue, co-hosts, track names and format - were checked on gdhf.digital on 2026-12-02. The poster inventory is not verified in this record and is marked unverified there. Attendance and abstract numbers are the organisers' own and were not independently checked.",
+  "claims": [
+    {
+      "id": "gdhf-first-asia",
+      "text": "GDHF 2026 was the forum's first convening in Asia, held in Bangkok on 2-4 December 2026 and co-hosted by Thailand's Ministry of Public Health with WHO Thailand's support."
+    },
+    {
+      "id": "gdhf-tracks",
+      "text": "The 2026 programme is organised in seven tracks, from governance at scale and interoperability to AI for health, resilience, workforce, financing and climate and health."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the summary and checked the event pages",
+      "at": "2026-12-02"
+    }
+  ]
+}
