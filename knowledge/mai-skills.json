@@ -12,18 +12,27 @@
   "sources": [
     {
       "url": "https://github.com/mikemai2awesome/agent-skills",
-      "position": "Source reference; description requires maintainer review."
+      "position": "Source reference; description requires maintainer review.",
+      "title": "mikemai2awesome/agent-skills",
+      "revision": "5ca6fcf"
     }
   ],
   "evidence": [],
   "next_steps": "Review source and record relevant changes or learning.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-02",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Batch review 2026-11-29: source URL resolves and the summary matches the live source. Licence remains unknown where not recorded."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-02",
+      "by": "Mike Gifford",
+      "note": "Pinned the revision source tracking recorded on 2026-11-29 (agent baseline; no person has read the skill at this commit). The description remains unconfirmed: the position still says maintainer review is needed.",
+      "change": "update"
     }
   ]
 }
