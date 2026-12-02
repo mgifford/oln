@@ -5,8 +5,8 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-02, working tree on `main` at `5884b31` (skill guidance sheets, ADR 0017; three skill revisions pinned) |
-| Knowledge records | 52 public and approved; pending candidates in the working tree are not published |
+| Measured | 2026-12-02, `main` at `117601b` (pull requests 13, 14, 16 and 17: skill sheets, pinned revisions, review scaffold) |
+| Knowledge records | 52 public and approved; 7 pending candidates (GDHF 2026) unpublished |
 | Source references / unique URLs | 262 / 256 |
 | Sources with a readable title | 49 |
 | Evidence items | 35, across 13 records |
@@ -16,8 +16,8 @@ listed at the end; do not estimate.
 | Explicit relationships | 1 (`contextual-difference`) |
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
-| Scopes in use | public 52, team 0, private 0 |
-| Tests | 337, all passing on 3.9.6 locally; the CI matrix has not run since the skill sheets were added |
+| Scopes in use | public 59 (52 approved, 7 pending), team 0, private 0 |
+| Tests | 356, passing on 3.9 and 3.12 (CI, pull request 16) and on 3.9.6 locally |
 | Site | static, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -55,7 +55,8 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` (linked from every page footer; it points AI tools to the MCP server), and a README section on using the node with an AI tool |
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API. Path search is capped (6 hops, 10 paths) and results are compact JSON |
-| Skill guidance sheets | Implemented and tested: build writes `site/skills/index.html`, `index.json` and one `.html`/`.md` per public approved `skill` record, naming the upstream licence and revision; validation warns when a skill source has no pinned revision; the three skill records do not carry one yet; nothing is installed or executed (ADR 0017) |
+| Skill guidance sheets | Implemented and tested: build writes `site/skills/index.html`, `index.json` and one `.html`/`.md` per public approved `skill` record, naming the upstream licence and revision; validation warns when a skill source has no pinned revision; the three skill records pin the revision source tracking recorded (agent baseline, 2026-12-02); nothing is installed or executed (ADR 0017) |
+| Skill reviews open | 3, in `docs/HUMAN-TODO.md`. Each needs a person to read the upstream at its pinned revision; no field records a review that found nothing to change |
 | Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
