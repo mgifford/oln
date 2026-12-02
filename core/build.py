@@ -610,7 +610,7 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
                                             edges=edges)
                              for r in summary))
     if rest:
-        parts.append('<h3>Records from this event</h3>')
+        parts.append('<h3>Records linked to this event</h3>')
         parts.append(''.join(_render_record(r, '../', registry, events, 4, titles,
                                             neighborhood=(neighborhoods or {}).get(r['id']),
                                             edges=edges)

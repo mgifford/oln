@@ -159,7 +159,7 @@ class TestEventSummary(unittest.TestCase):
             page = (root / 'site/events/event-one.html').read_text(encoding='utf-8')
             self.assertIn('<h3>Summary</h3>', page)
             self.assertIn('What I took away', page)
-            self.assertIn('<h3>Records from this event</h3>', page)
+            self.assertIn('<h3>Records linked to this event</h3>', page)
             self.assertEqual(page.count('What I took away'), 1)
             self.assertIn('<h4>A talk</h4>', page)
 
