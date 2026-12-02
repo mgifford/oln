@@ -1,0 +1,28 @@
+{
+  "records": 4,
+  "nodes": 13,
+  "edges": 15,
+  "suggestions": 1,
+  "nodes_by_type": {
+    "claim": 1,
+    "record": 4,
+    "source": 5,
+    "topic": 3
+  },
+  "edges_by_type": {
+    "asserts": 1,
+    "cites": 6,
+    "evidence-supports": 1,
+    "has-topic": 5,
+    "references": 2
+  },
+  "claims": 1,
+  "evidence": 1,
+  "questions": 0,
+  "experiments": 0,
+  "topics": 3,
+  "shared_sources": 1,
+  "records_without_shared_features": 1,
+  "records_without_record_edges": 1,
+  "record_components": 2
+}

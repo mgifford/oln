@@ -1,0 +1,72 @@
+[
+  {
+    "id": "oln:test-node:claim:alpha:alpha-dpg",
+    "type": "claim",
+    "label": "Alpha is listed as a digital public good."
+  },
+  {
+    "id": "oln:test-node:record:alpha",
+    "type": "record",
+    "label": "Alpha: FHIR building blocks"
+  },
+  {
+    "id": "oln:test-node:record:beta",
+    "type": "record",
+    "label": "Beta: openEHR archetypes"
+  },
+  {
+    "id": "oln:test-node:record:delta",
+    "type": "record",
+    "label": "Delta: an isolated record"
+  },
+  {
+    "id": "oln:test-node:record:gamma",
+    "type": "record",
+    "label": "Gamma: a lesson about accessible forms"
+  },
+  {
+    "id": "oln:test-node:source:src-0e0e19f594",
+    "type": "source",
+    "label": "https://example.org/delta",
+    "url": "https://example.org/delta"
+  },
+  {
+    "id": "oln:test-node:source:src-2c218e9b47",
+    "type": "source",
+    "label": "Gamma source",
+    "url": "https://example.org/gamma"
+  },
+  {
+    "id": "oln:test-node:source:src-3686bdd646",
+    "type": "source",
+    "label": "Registry",
+    "url": "https://example.org/registry/"
+  },
+  {
+    "id": "oln:test-node:source:src-5843ba48f7",
+    "type": "source",
+    "label": "Standards",
+    "url": "https://example.org/standards"
+  },
+  {
+    "id": "oln:test-node:source:src-967ecc5f46",
+    "type": "source",
+    "label": "openEHR",
+    "url": "https://example.org/openehr"
+  },
+  {
+    "id": "oln:test-node:topic:accessibility",
+    "type": "topic",
+    "label": "Accessibility"
+  },
+  {
+    "id": "oln:test-node:topic:health",
+    "type": "topic",
+    "label": "Health"
+  },
+  {
+    "id": "oln:test-node:topic:testing",
+    "type": "topic",
+    "label": "Testing"
+  }
+]

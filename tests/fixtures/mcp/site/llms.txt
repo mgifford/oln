@@ -1,0 +1,24 @@
+# Test node
+
+> A node built by the test suite.
+
+A review-gated public knowledge node. Records are JSON; each names its sources and keeps each source's position separate. Approval is not verification.
+
+## Files
+- [Knowledge records](https://example.org/resources.json)
+- [Source catalogue](https://example.org/sources.json)
+- [Federation manifest](https://example.org/federation.json)
+- [Knowledge graph](https://example.org/graph/manifest.json): relationships between records, sources, topics and claims. The manifest describes each edge type; suggestions.json holds candidates, not relationships.
+- [Contribute](https://example.org/contribute.html)
+- [Connections](https://example.org/connections.html)
+- [Knowledge gaps](https://example.org/gaps.html)
+- [Agent guide](https://example.org/node/blob/main/AGENTS.md)
+- [Technical guide](https://example.org/node/blob/main/docs/ENGAGE.md)
+
+## For AI tools
+- Read AGENTS.md before changing anything.
+- The files above need no install: fetch them directly.
+- Read-only MCP server (stdio, no writes) for local tools: clone https://example.org/node, then run `python3 scripts/oln_mcp.py --root .` in the clone. Client configuration: [MCP guide](https://example.org/node/blob/main/docs/MCP.md).
+
+## Counts
+- 4 records, 5 unique sources

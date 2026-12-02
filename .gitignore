@@ -1,5 +1,9 @@
-site/
-preview/
+/site/
+/preview/
 __pycache__/
 .env
 local/
+node_modules/
+.wrangler/
+.dev.vars
+workers/mcp/dist/

@@ -1,0 +1,20 @@
+[
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:record:delta",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.302165,
+    "reasons": [
+      {
+        "id": "oln:test-node:topic:testing",
+        "label": "Testing",
+        "frequency": 2,
+        "weight": 1.5108,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Testing"
+  }
+]

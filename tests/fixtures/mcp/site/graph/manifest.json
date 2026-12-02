@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "node": "test-node",
+  "audience": "public",
+  "record_count": 4,
+  "node_count": 13,
+  "edge_count": 15,
+  "suggestion_count": 1,
+  "fingerprint": "e2a2d163eac77b4aea3ebdddf773f5783073396f8d6fa308f9244a746c2a1755",
+  "files": [
+    "nodes.json",
+    "edges.json",
+    "suggestions.json",
+    "metrics.json"
+  ],
+  "edge_types": {
+    "asserts": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "claim"
+      ],
+      "field": "claims",
+      "description": "The record states this claim."
+    },
+    "has-topic": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "topic"
+      ],
+      "field": "topics",
+      "description": "The record is filed under this topic."
+    },
+    "cites": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "source"
+      ],
+      "field": "sources",
+      "description": "The record cites this source. Each source's own position stays in the record, not in the graph."
+    },
+    "evidence-supports": {
+      "from": [
+        "source"
+      ],
+      "to": [
+        "claim",
+        "record"
+      ],
+      "field": "evidence",
+      "description": "Evidence from this source supports the claim it names, or the record when it names no claim."
+    },
+    "evidence-challenges": {
+      "from": [
+        "source"
+      ],
+      "to": [
+        "claim",
+        "record"
+      ],
+      "field": "evidence",
+      "description": "Evidence from this source challenges the claim it names, or the record when it names no claim."
+    },
+    "evidence-informs": {
+      "from": [
+        "source"
+      ],
+      "to": [
+        "claim",
+        "record"
+      ],
+      "field": "evidence",
+      "description": "Evidence from this source informs the claim it names, or the record when it names no claim, without supporting or challenging it."
+    },
+    "references": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "record"
+      ],
+      "field": "related",
+      "description": "The record lists the other record as related. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "investigates": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "record"
+      ],
+      "field": "question",
+      "description": "The experiment record investigates this question record. The field is meant for experiments; on other record types the validator warns. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "supersedes": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "record"
+      ],
+      "field": "supersedes",
+      "description": "The record replaces this older record, which is not edited. Dropped, with a manifest warning, when that record is not in the public export."
+    }
+  },
+  "warnings": []
+}

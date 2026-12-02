@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "src-0e0e19f594",
+      "url": "https://example.org/delta",
+      "titles": [],
+      "cited_by": [
+        "delta"
+      ]
+    },
+    {
+      "id": "src-2c218e9b47",
+      "url": "https://example.org/gamma",
+      "titles": [
+        "Gamma source"
+      ],
+      "cited_by": [
+        "gamma"
+      ]
+    },
+    {
+      "id": "src-967ecc5f46",
+      "url": "https://example.org/openehr",
+      "titles": [
+        "openEHR"
+      ],
+      "cited_by": [
+        "beta"
+      ]
+    },
+    {
+      "id": "src-3686bdd646",
+      "url": "https://example.org/registry",
+      "titles": [
+        "Registry"
+      ],
+      "cited_by": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "id": "src-5843ba48f7",
+      "url": "https://example.org/standards",
+      "titles": [
+        "Standards"
+      ],
+      "cited_by": [
+        "alpha"
+      ]
+    }
+  ]
+}

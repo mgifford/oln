@@ -458,9 +458,18 @@ def neighbors(graph, record_id, limit=20):
     return found[:max(0, limit)]
 
 
-def find_paths(graph, start, end, max_hops=4, limit=3):
-    """Up to `limit` simple paths, shortest first; directed edges are marked when reversed."""
+def find_paths(graph, start, end, max_hops=4, limit=3, max_work=None, stats=None):
+    """Up to `limit` simple paths, shortest first; directed edges are marked when reversed.
+
+    Path enumeration grows quickly with depth on a graph with busy topic and source nodes.
+    `max_work` caps the number of partial paths queued; once it is reached nothing new is
+    queued, the paths already queued are still checked, and `stats['exhausted']` is set.
+    The remote MCP server (workers/mcp) implements the same algorithm and budget, so both
+    return the same paths for the same graph.
+    """
     nodes = {item['id'] for item in graph['nodes']}
+    if stats is not None:
+        stats['exhausted'] = False
     if start not in nodes or end not in nodes:
         return []
     adjacency = defaultdict(list)
@@ -469,6 +478,7 @@ def find_paths(graph, start, end, max_hops=4, limit=3):
         adjacency[edge['target']].append((edge['source'], edge))
     results = []
     queue = deque([(start, [], {start})])
+    work = 1
     while queue and len(results) < limit:
         current, steps, seen = queue.popleft()
         if current == end:
@@ -476,13 +486,22 @@ def find_paths(graph, start, end, max_hops=4, limit=3):
             continue
         if len(steps) >= max_hops:
             continue
+        if max_work is not None and work >= max_work:
+            if stats is not None:
+                stats['exhausted'] = True
+            continue
         for target, edge in adjacency[current]:
             if target in seen:
                 continue
+            if max_work is not None and work >= max_work:
+                if stats is not None:
+                    stats['exhausted'] = True
+                break
             step = {'from': current, 'to': target, 'edge': edge}
             if edge['source'] != current:
                 step['direction'] = 'reverse'
             queue.append((target, steps + [step], seen | {target}))
+            work += 1
     return results
 
 
