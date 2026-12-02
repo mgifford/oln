@@ -1,0 +1,30 @@
+{
+  "record_id": "gdhf-2026-summary",
+  "status": "pending",
+  "base": "2d2a5f45aa3baa4a52792220e942a4da9d7af049760d26aa62b7909bcff4e69d",
+  "base_status": "approved",
+  "created_at": "2026-12-02",
+  "origin": "link the new GDHF policy dialogue record",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "related": [
+      "gdhf-2026-poster-leads",
+      "gdhf-2026-policy-dialogue",
+      "gdhf-2026-india-nha-abdm",
+      "gdhf-2026-exhibit-leads",
+      "health-open-health-stack",
+      "health-bangladesh-core-fhir",
+      "health-prompts-ulizallama",
+      "health-community-health-fhir-bangladesh",
+      "health-digital-ehrs",
+      "health-interoperability",
+      "health-community-care",
+      "gov-oss-digital-public-goods",
+      "health-comparison-questions",
+      "gdhf-2026-open-source-repositories",
+      "who-smart-guidelines"
+    ]
+  },
+  "updated_at": "2026-12-02"
+}
