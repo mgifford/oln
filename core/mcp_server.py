@@ -3,6 +3,10 @@
 stdio JSON-RPC, no dependencies, no writes, no network. It serves the same public shape the
 site does: approved records only, with their sources, claims and verification. Pending records
 and private drafts are never exposed.
+
+The tool names, descriptions, input schemas and limits live in schemas/mcp-tools.json, which
+the remote server in workers/mcp loads too. Both are checked against the same fixtures in
+tests/fixtures/mcp, so the local and remote servers answer the same way.
 """
 import json
 import sys
@@ -10,13 +14,23 @@ from pathlib import Path
 
 from .build import llms_text, records as public_records, source_catalogue
 from .graph import build_graph, find_paths, neighborhoods, neighbors
-from .model import load, source_id
+from .model import load
 from .version import read_version
 
-PROTOCOL = '2024-11-05'
-SERVER = 'oln'
-MAX_HOPS = 6
-MAX_PATHS = 10
+CONTRACT_PATH = Path(__file__).resolve().parent.parent / 'schemas/mcp-tools.json'
+CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding='utf-8'))
+LIMITS = CONTRACT['limits']
+
+PROTOCOL = CONTRACT['fallback_protocol_version']
+SERVER = CONTRACT['server_name']
+MAX_HOPS = LIMITS['hops_max']
+MAX_PATHS = LIMITS['paths_max']
+TOOLS = CONTRACT['tools']
+TOOL_SCHEMAS = {tool['name']: tool['inputSchema'] for tool in TOOLS}
+RESOURCES = CONTRACT['resources']
+
+INVALID_PARAMS = -32602
+INTERNAL_ERROR = -32603
 
 
 class RpcError(Exception):
@@ -39,55 +53,60 @@ def _url(root, record_id):
     return f'{base}/index.html#{record_id}' if base else f'index.html#{record_id}'
 
 
-def _record_rows(root):
-    rows = []
-    for record in _rows(root):
-        rows.append({
-            'id': record['id'],
-            'title': record.get('title', ''),
-            'summary': record.get('summary', ''),
-            'topics': record.get('topics', []),
-            'type': record.get('type', ''),
-            'verification': record.get('verification', 'unverified'),
-            'url': _url(root, record['id']),
-        })
-    return rows
+def _arguments(name, args):
+    """Check arguments against the shared schema; unknown names are ignored.
+
+    The remote server applies exactly these rules (workers/mcp/src/contract.ts).
+    """
+    schema = TOOL_SCHEMAS[name]
+    if args is None:
+        args = {}
+    if not isinstance(args, dict):
+        raise RpcError(INVALID_PARAMS, 'arguments must be an object')
+    for key in schema.get('required', []):
+        if args.get(key) is None:
+            raise RpcError(INVALID_PARAMS, f'missing required argument {key!r}')
+    checked = {}
+    for key, spec in schema.get('properties', {}).items():
+        value = args.get(key)
+        if value is None:
+            continue
+        if spec['type'] == 'string':
+            if not isinstance(value, str):
+                raise RpcError(INVALID_PARAMS, f'argument {key!r} must be a string')
+            if len(value) > spec.get('maxLength', len(value)):
+                raise RpcError(INVALID_PARAMS,
+                               f"argument {key!r} is longer than {spec['maxLength']} characters")
+        elif spec['type'] == 'integer':
+            if isinstance(value, float) and value.is_integer():
+                value = int(value)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise RpcError(INVALID_PARAMS, f'argument {key!r} must be an integer')
+        checked[key] = value
+    return checked
 
 
-def _tool(name, description, properties=None, required=()):
-    return {'name': name, 'description': description,
-            'inputSchema': {'type': 'object',
-                            'properties': properties or {},
-                            'required': list(required)}}
+def _int(args, key, default, maximum, minimum=1):
+    """Missing or 0 means the default; anything else is clamped into range."""
+    value = args.get(key) or default
+    return min(max(value, minimum), maximum)
 
 
-TOOLS = [
-    _tool('search_records', 'Search approved public records by text and optional topic.',
-          {'query': {'type': 'string', 'description': 'Text to look for.'},
-           'topic': {'type': 'string', 'description': 'Optional topic id.'},
-           'limit': {'type': 'integer', 'description': 'Maximum results (default 10).'}},
-          ['query']),
-    _tool('get_record', 'Get one approved public record by id.',
-          {'id': {'type': 'string'}}, ['id']),
-    _tool('list_topics', 'List topics with the number of approved records in each.'),
-    _tool('list_sources', 'List unique sources, optionally filtered by text (default 20; '
-                          'read oln://sources.json for the whole catalogue).',
-          {'query': {'type': 'string'},
-           'limit': {'type': 'integer', 'description': 'Maximum results (default 20).'}}),
-    _tool('get_source', 'Get one source and the records that cite it.',
-          {'id': {'type': 'string'}}, ['id']),
-    _tool('get_manifest', 'Get the federation manifest for this node.'),
-    _tool('get_neighbors', 'List graph neighbors of a record.',
-          {'id': {'type': 'string'}, 'limit': {'type': 'integer'}}, ['id']),
-    _tool('find_paths', 'Find simple paths between two records (default 3 paths of up to 4 '
-                        'hops; at most 10 paths of 6 hops).',
-          {'start': {'type': 'string'}, 'end': {'type': 'string'},
-           'max_hops': {'type': 'integer'}, 'limit': {'type': 'integer'}},
-          ['start', 'end']),
-    _tool('find_shared_sources', 'List sources a record shares with other records.',
-          {'id': {'type': 'string'}}, ['id']),
-    _tool('get_graph_metrics', 'Get graph counts and the content fingerprint.'),
-]
+def _compact(payload):
+    """JSON without indentation: clients parse it, and whitespace costs model tokens."""
+    return json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
+
+
+def _bounded(text, hint='narrow the request'):
+    if len(text) > LIMITS['result_max_chars']:
+        raise RpcError(INTERNAL_ERROR,
+                       f"result is {len(text)} characters, over the limit of "
+                       f"{LIMITS['result_max_chars']}; {hint}")
+    return text
+
+
+def _text_result(payload):
+    return {'content': [{'type': 'text', 'text': _bounded(_compact(payload))}]}
 
 
 def _graph(root):
@@ -100,21 +119,15 @@ def _resolve(graph, value):
     return f"oln:{graph['manifest']['node']}:record:{value}"
 
 
-def _compact(payload):
-    """JSON without indentation: clients parse it, and whitespace costs model tokens."""
-    return json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
-
-
-def _text_result(payload):
-    return {'content': [{'type': 'text', 'text': _compact(payload)}]}
-
-
 def _call(root, name, args):
-    rows = _rows(root)
+    if name not in TOOL_SCHEMAS:
+        raise RpcError(INVALID_PARAMS, f'unknown tool {name!r}')
+    args = _arguments(name, args)
     if name == 'search_records':
-        query = (args.get('query') or '').strip().lower()
-        topic = (args.get('topic') or '').strip()
-        limit = int(args.get('limit') or 10)
+        rows = _rows(root)
+        query = args.get('query', '').strip().lower()
+        topic = args.get('topic', '').strip()
+        limit = _int(args, 'limit', LIMITS['search_default'], LIMITS['search_max'])
         found = []
         for record in rows:
             if topic and topic not in record.get('topics', []):
@@ -129,79 +142,73 @@ def _call(root, name, args):
                           'topics': record.get('topics', []),
                           'verification': record.get('verification', 'unverified'),
                           'url': _url(root, record['id'])})
-        return _text_result(found[:max(1, limit)])
+            if len(found) >= limit:
+                break
+        return _text_result(found)
     if name == 'get_record':
-        for record in rows:
-            if record['id'] == args.get('id'):
+        for record in _rows(root):
+            if record['id'] == args['id']:
                 return _text_result(record)
-        raise RpcError(-32602, f"no approved public record {args.get('id')!r}")
+        raise RpcError(INVALID_PARAMS, f"no approved public record {args['id']!r}")
     if name == 'list_topics':
         counts = {}
-        for record in rows:
+        for record in _rows(root):
             for topic in record.get('topics', []):
                 counts[topic] = counts.get(topic, 0) + 1
         return _text_result([{'id': topic, 'records': count}
                              for topic, count in sorted(counts.items())])
     if name in ('list_sources', 'get_source'):
-        catalogue = source_catalogue(rows)
+        catalogue = source_catalogue(_rows(root))
         if name == 'list_sources':
-            query = (args.get('query') or '').strip().lower()
+            query = args.get('query', '').strip().lower()
             if query:
                 catalogue = [entry for entry in catalogue
                              if query in entry['url'].lower()
                              or any(query in title.lower() for title in entry['titles'])]
-            return _text_result(catalogue[:max(1, int(args.get('limit') or 20))])
+            limit = _int(args, 'limit', LIMITS['sources_default'], LIMITS['sources_max'])
+            return _text_result(catalogue[:limit])
         for entry in catalogue:
-            if entry['id'] == args.get('id'):
+            if entry['id'] == args['id']:
                 return _text_result(entry)
-        raise RpcError(-32602, f"no source {args.get('id')!r}")
+        raise RpcError(INVALID_PARAMS, f"no source {args['id']!r}")
     if name == 'get_neighbors':
         graph = _graph(root)
-        found = neighbors(graph, _resolve(graph, args.get('id', '')),
-                          int(args.get('limit') or 20))
+        found = neighbors(graph, _resolve(graph, args['id']),
+                          _int(args, 'limit', LIMITS['neighbors_default'],
+                               LIMITS['neighbors_max']))
         if found is None:
-            raise RpcError(-32602, f"no record {args.get('id')!r}")
+            raise RpcError(INVALID_PARAMS, f"no record {args['id']!r}")
         return _text_result(found)
     if name == 'find_paths':
         graph = _graph(root)
+        stats = {}
         # Path enumeration grows quickly with depth, so a client cannot ask for more.
-        paths = find_paths(graph, _resolve(graph, args.get('start', '')),
-                           _resolve(graph, args.get('end', '')),
-                           min(max(int(args.get('max_hops') or 4), 1), MAX_HOPS),
-                           min(max(int(args.get('limit') or 3), 1), MAX_PATHS))
+        paths = find_paths(graph, _resolve(graph, args['start']),
+                           _resolve(graph, args['end']),
+                           _int(args, 'max_hops', LIMITS['hops_default'], MAX_HOPS),
+                           _int(args, 'limit', LIMITS['paths_default'], MAX_PATHS),
+                           max_work=LIMITS['path_work_max'], stats=stats)
+        if not paths and stats.get('exhausted'):
+            raise RpcError(INVALID_PARAMS, 'path search stopped at its work limit before '
+                                           'finding a path; try fewer hops')
         return _text_result(paths)
     if name == 'find_shared_sources':
         graph = _graph(root)
-        record_id = _resolve(graph, args.get('id', ''))
-        short = record_id.rsplit(':', 1)[-1]
+        short = _resolve(graph, args['id']).rsplit(':', 1)[-1]
         data = neighborhoods(graph).get(short, {})
         return _text_result(data.get('shared_sources', []))
     if name == 'get_graph_metrics':
         graph = _graph(root)
         return _text_result({'metrics': graph['metrics'],
                              'fingerprint': graph['manifest']['fingerprint']})
-    if name == 'get_manifest':
-        path = Path(root) / 'site/federation.json'
-        if path.exists():
-            return _text_result(json.loads(path.read_text(encoding='utf-8')))
-        cfg = _cfg(root)
-        return _text_result({'name': cfg.get('name'), 'record_count': len(rows),
-                             'resource_licence': cfg.get('content_licence'),
-                             'software_licence': cfg.get('software_licence')})
-    raise RpcError(-32601, f'unknown tool {name!r}')
-
-
-def _resources(root):
-    return [
-        {'uri': 'oln://llms.txt', 'name': 'llms.txt', 'mimeType': 'text/plain',
-         'description': 'What to read first.'},
-        {'uri': 'oln://resources.json', 'name': 'records',
-         'mimeType': 'application/json', 'description': 'Approved public records.'},
-        {'uri': 'oln://sources.json', 'name': 'sources',
-         'mimeType': 'application/json', 'description': 'Unique sources and citing records.'},
-        {'uri': 'oln://federation.json', 'name': 'manifest',
-         'mimeType': 'application/json', 'description': 'Federation manifest.'},
-    ]
+    # get_manifest
+    path = Path(root) / 'site/federation.json'
+    if path.exists():
+        return _text_result(json.loads(path.read_text(encoding='utf-8')))
+    cfg = _cfg(root)
+    return _text_result({'name': cfg.get('name'), 'record_count': len(_rows(root)),
+                         'resource_licence': cfg.get('content_licence'),
+                         'software_licence': cfg.get('software_licence')})
 
 
 def _read_resource(root, uri):
@@ -217,7 +224,7 @@ def _read_resource(root, uri):
         if path.exists():
             return path.read_text(encoding='utf-8')
         return json.dumps({'record_count': len(rows)}, indent=2)
-    raise RpcError(-32602, f'unknown resource {uri!r}')
+    raise RpcError(INVALID_PARAMS, f'unknown resource {uri!r}')
 
 
 def handle(root, method, params):
@@ -226,25 +233,20 @@ def handle(root, method, params):
         return {'protocolVersion': params.get('protocolVersion') or PROTOCOL,
                 'capabilities': {'tools': {}, 'resources': {}},
                 'serverInfo': {'name': SERVER, 'version': read_version(root)},
-                'instructions': ('Approved public records only. Read AGENTS.md first. '
-                                 'Use search_records and get_record, and the graph tools '
-                                 'get_neighbors, find_paths and find_shared_sources to explore '
-                                 'connections. Cite the record URL, and never propose writes '
-                                 'through this server: changes go through an issue or a pull '
-                                 'request.')}
+                'instructions': CONTRACT['instructions']}
     if method == 'ping':
         return {}
     if method == 'tools/list':
         return {'tools': TOOLS}
     if method == 'tools/call':
-        return _call(root, params.get('name', ''), params.get('arguments') or {})
+        return _call(root, params.get('name', ''), params.get('arguments'))
     if method == 'resources/list':
-        return {'resources': _resources(root)}
+        return {'resources': RESOURCES}
     if method == 'resources/read':
         uri = params.get('uri', '')
         mime = 'text/plain' if uri.endswith('.txt') else 'application/json'
-        return {'contents': [{'uri': uri, 'mimeType': mime,
-                              'text': _read_resource(root, uri)}]}
+        text = _bounded(_read_resource(root, uri), 'fetch the file from the site instead')
+        return {'contents': [{'uri': uri, 'mimeType': mime, 'text': text}]}
     raise RpcError(-32601, f'unknown method {method!r}')
 
 
@@ -268,6 +270,6 @@ def serve(root, stdin=None, stdout=None):
                         'error': {'code': exc.code, 'message': exc.message}}
         except Exception as exc:  # noqa: BLE001 - never take the server down
             response = {'jsonrpc': '2.0', 'id': (message or {}).get('id'),
-                        'error': {'code': -32603, 'message': str(exc)}}
+                        'error': {'code': INTERNAL_ERROR, 'message': str(exc)}}
         stdout.write(json.dumps(response, ensure_ascii=False) + '\n')
         stdout.flush()

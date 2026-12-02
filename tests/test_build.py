@@ -51,6 +51,30 @@ class TestBuild(unittest.TestCase):
             self.assertIn('describes each edge type', text)
             self.assertNotIn('github.com', text)
 
+    def test_remote_mcp_endpoint_is_advertised_only_when_configured(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved')])
+            build(root)
+            self.assertNotIn('Remote read-only MCP server',
+                             (root / 'site/llms.txt').read_text(encoding='utf-8'))
+            self.assertNotIn('mcp', json.loads(
+                (root / 'site/federation.json').read_text(encoding='utf-8')))
+            cfg_path = root / 'config/node.json'
+            cfg = json.loads(cfg_path.read_text(encoding='utf-8'))
+            cfg['mcp_endpoint'] = 'https://mcp.example.org/mcp'
+            cfg_path.write_text(json.dumps(cfg), encoding='utf-8')
+            build(root)
+            self.assertIn('Remote read-only MCP server (Streamable HTTP, no install, no account): '
+                          'https://mcp.example.org/mcp',
+                          (root / 'site/llms.txt').read_text(encoding='utf-8'))
+            manifest = json.loads((root / 'site/federation.json').read_text(encoding='utf-8'))
+            self.assertEqual(manifest['mcp']['endpoint'], 'https://mcp.example.org/mcp')
+            self.assertTrue(manifest['mcp']['read_only'])
+            cfg['mcp_endpoint'] = 'http://insecure.example.org/mcp'
+            cfg_path.write_text(json.dumps(cfg), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                build(root)
+
     def test_footer_links_llms_txt_on_every_page_depth(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', review_status='approved', topics=['testing'])])

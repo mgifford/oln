@@ -856,6 +856,11 @@ def llms_text(cfg, rows):
     lines += ['', '## For AI tools',
               '- Read AGENTS.md before changing anything.',
               '- The files above need no install: fetch them directly.']
+    endpoint = cfg.get('mcp_endpoint')
+    if endpoint:
+        lines += [f'- Remote read-only MCP server (Streamable HTTP, no install, no account): '
+                  f'{endpoint}. It serves the same tools as the local server from the files '
+                  'above.']
     if repo:
         lines += [f'- Read-only MCP server (stdio, no writes) for local tools: clone {repo}, '
                   'then run `python3 scripts/oln_mcp.py --root .` in the clone. Client '
@@ -1173,6 +1178,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             'content_licence': cfg.get('content_licence', 'unknown'),
             'sharing': {'public_only': True, 'pending_excluded': True, 'scopes': ['public']},
         }
+        if cfg.get('mcp_endpoint'):
+            manifest['mcp'] = {'endpoint': cfg['mcp_endpoint'], 'transport': 'streamable-http',
+                               'read_only': True, 'tools': 'schemas/mcp-tools.json'}
         if audience == 'public':
             (out / 'federation.json').write_text(
                 json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

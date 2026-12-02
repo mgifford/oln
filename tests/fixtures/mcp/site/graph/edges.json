@@ -1,0 +1,92 @@
+[
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:claim:alpha:alpha-dpg",
+    "type": "asserts",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:record:beta",
+    "type": "references",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:source:src-3686bdd646",
+    "type": "cites",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:source:src-5843ba48f7",
+    "type": "cites",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:topic:health",
+    "type": "has-topic",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:alpha",
+    "target": "oln:test-node:topic:testing",
+    "type": "has-topic",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:beta",
+    "target": "oln:test-node:source:src-3686bdd646",
+    "type": "cites",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:beta",
+    "target": "oln:test-node:source:src-967ecc5f46",
+    "type": "cites",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:beta",
+    "target": "oln:test-node:topic:health",
+    "type": "has-topic",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:delta",
+    "target": "oln:test-node:source:src-0e0e19f594",
+    "type": "cites",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:delta",
+    "target": "oln:test-node:topic:testing",
+    "type": "has-topic",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:gamma",
+    "target": "oln:test-node:record:alpha",
+    "type": "references",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:gamma",
+    "target": "oln:test-node:source:src-2c218e9b47",
+    "type": "cites",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:record:gamma",
+    "target": "oln:test-node:topic:accessibility",
+    "type": "has-topic",
+    "origin": "record"
+  },
+  {
+    "source": "oln:test-node:source:src-3686bdd646",
+    "target": "oln:test-node:claim:alpha:alpha-dpg",
+    "type": "evidence-supports",
+    "origin": "record"
+  }
+]

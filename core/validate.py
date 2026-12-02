@@ -512,6 +512,12 @@ def validate_node_config(cfg):
         errors.append('config/node.json visibility must be a known value')
     if 'id' in cfg and not ID_RE.fullmatch(str(cfg['id'])):
         errors.append('config/node.json id must match [a-z0-9][a-z0-9-]*')
+    endpoint = cfg.get('mcp_endpoint')
+    if endpoint is not None and not (isinstance(endpoint, str)
+                                     and endpoint.startswith('https://')
+                                     and ' ' not in endpoint):
+        errors.append('config/node.json mcp_endpoint must be an https URL; set it only after '
+                      'the endpoint has been verified')
     return errors
 
 
