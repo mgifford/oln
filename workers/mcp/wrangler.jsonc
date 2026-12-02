@@ -1,0 +1,21 @@
+{
+  // Optional remote MCP server for an OLN node. See README.md.
+  // Free-tier only: no Durable Objects, KV, D1, R2, AI or paid add-ons.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oln-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // The stateless MCP handler uses AsyncLocalStorage (node:async_hooks).
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // The node's published site. Only fixed file paths under it are ever requested.
+    "OLN_BASE_URL": "https://mgifford.github.io/oln/"
+  },
+  // Workers Logs is included in the free plan; it records CPU time per request.
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}
