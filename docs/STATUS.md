@@ -5,8 +5,8 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-01, `main` at `98e04b2` (after pull requests 9 and 10) |
-| Knowledge records | 52, all approved |
+| Measured | 2026-12-02, working tree on `main` at `5884b31` (skill guidance sheets, ADR 0017) |
+| Knowledge records | 52 public and approved; pending candidates in the working tree are not published |
 | Source references / unique URLs | 262 / 256 |
 | Sources with a readable title | 49 |
 | Evidence items | 35, across 13 records |
@@ -17,7 +17,7 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 52, team 0, private 0 |
-| Tests | 322, all passing on 3.9 and 3.12 (CI, pull request 10) and 3.14 (local) |
+| Tests | 337, all passing on 3.9.6 locally; the CI matrix has not run since the skill sheets were added |
 | Site | static, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -55,6 +55,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` (linked from every page footer; it points AI tools to the MCP server), and a README section on using the node with an AI tool |
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API. Path search is capped (6 hops, 10 paths) and results are compact JSON |
+| Skill guidance sheets | Implemented and tested: build writes `site/skills/index.html`, `index.json` and one `.html`/`.md` per public approved `skill` record, naming the upstream licence and revision; validation warns when a skill source has no pinned revision; the three skill records do not carry one yet; nothing is installed or executed (ADR 0017) |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
@@ -83,6 +84,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Source-change detection covers the 17 tracked sources. 38 of the 52 public records cite no
   tracked source, so a change to their sources does not open a review task; `/gaps.html` calls
   this a coverage limit, not a defect.
+- Skill guidance sheets are only as good as the pinned revision. Three skill records carry the
+  validation warning until a revision is pinned, and the axe run recorded below predates the four
+  skill pages.
 - Suggestion quality depends on curated generic topics. A broad topic added with new data can
   still produce noise until it is marked `generic` in `config/topics.json`.
 - `/gaps.html` reads the committed `reports/source-state.json`. A `check-sources` run that is

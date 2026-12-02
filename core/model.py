@@ -205,6 +205,27 @@ def is_public(record, preview=False):
     return record.get('review_status') in allowed
 
 
+def approved_month(record):
+    """YYYY-MM of the latest approval, else the capture month, else 'undated'."""
+    dates = [entry.get('at') for entry in record.get('review_history') or []
+             if isinstance(entry, dict) and entry.get('status') == 'approved'
+             and isinstance(entry.get('at'), str)]
+    if dates:
+        return max(dates)[:7]
+    captured = record.get('captured_at')
+    if isinstance(captured, str) and len(captured) >= 7:
+        return captured[:7]
+    return 'undated'
+
+
+def public_evidence(record):
+    """Evidence safe to render publicly: public, approved and a safe URL."""
+    return [e for e in (record.get('evidence') or [])
+            if isinstance(e, dict) and safe_url(e.get('url'))
+            and e.get('visibility') == 'public' and e.get('review_status') == 'approved']
+
+
+
 def fingerprint(record):
     """Stable content fingerprint of the exported shape of a record."""
     import hashlib
