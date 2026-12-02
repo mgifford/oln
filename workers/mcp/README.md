@@ -13,7 +13,7 @@ decision and its limits are in [ADR 0018](../../docs/adr/0018-remote-mcp-reader.
 | Path | What it serves |
 |---|---|
 | `/` | A short documentation page (HTML, no scripts) |
-| `/health` | JSON: status, version, upstream URL, the knowledge snapshot and cache state |
+| `/health` | JSON: status, version, upstream URL, the knowledge snapshot and cache state. To stay cheap it reads only `federation.json` and `graph/manifest.json`, so `resources_verified` is `null` until that instance has loaded `resources.json` for a tool call, then `true` or `false` |
 | `/mcp` | MCP over Streamable HTTP (stateless: POST only; GET and DELETE answer 405) |
 
 ## Tools
