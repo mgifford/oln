@@ -17,6 +17,9 @@ test('/ is a small, accessible HTML page that names the endpoint and tools', asy
   assert.match(html, /<html lang="en">/);
   assert.match(html, /<title>OLN read-only MCP server<\/title>/);
   assert.match(html, /<h1>/);
+  assert.match(html, /<a class="skip" href="#main">Skip to main content<\/a>/);
+  assert.match(html, /<main id="main">/);
+  assert.match(html, /forced-colors:active/);
   assert.match(html, /http:\/\/localhost:8787\/mcp/);
   assert.match(html, /<th scope="col">Tool<\/th>/);
   assert.match(html, /find_shared_sources/);

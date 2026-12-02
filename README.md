@@ -170,4 +170,8 @@ cd oln
 python3 scripts/oln_mcp.py --root .
 ```
 
-To connect a client such as a desktop AI app or a code editor, give it the script and the clone as absolute paths. [docs/MCP.md](docs/MCP.md) has the configuration JSON and the list of tools. Read [AGENTS.md](AGENTS.md) before proposing a change; nothing is published by a tool call.
+To connect a client such as a desktop AI app or a code editor, give it the script and the clone as absolute paths.
+
+Without a clone, a client that supports Streamable HTTP can use the same tools remotely, with no install or account: `https://oln-mcp.mike-gifford.workers.dev/mcp`. It reads the published site, so it sees only approved public records.
+
+The remote server's own documentation is [workers/mcp/README.md](workers/mcp/README.md). [docs/MCP.md](docs/MCP.md) has the configuration JSON and the list of tools. Read [AGENTS.md](AGENTS.md) before proposing a change; nothing is published by a tool call.

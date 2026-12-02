@@ -13,7 +13,7 @@ decision and its limits are in [ADR 0018](../../docs/adr/0018-remote-mcp-reader.
 | Path | What it serves |
 |---|---|
 | `/` | A short documentation page (HTML, no scripts) |
-| `/health` | JSON: status, version, upstream URL, the knowledge snapshot and cache state |
+| `/health` | JSON: status, version, upstream URL, the knowledge snapshot and cache state. To stay cheap it reads only `federation.json` and `graph/manifest.json`, so `resources_verified` is `null` until that instance has loaded `resources.json` for a tool call, then `true` or `false` |
 | `/mcp` | MCP over Streamable HTTP (stateless: POST only; GET and DELETE answer 405) |
 
 ## Tools
@@ -32,12 +32,14 @@ Any MCP client that supports Streamable HTTP:
 ```json
 {
   "mcpServers": {
-    "oln": { "type": "http", "url": "https://oln-mcp.<your-account>.workers.dev/mcp" }
+    "oln": { "type": "http", "url": "https://oln-mcp.mike-gifford.workers.dev/mcp" }
   }
 }
 ```
 
-Claude Code: `claude mcp add --transport http oln https://oln-mcp.<your-account>.workers.dev/mcp`.
+Claude Code: `claude mcp add --transport http oln https://oln-mcp.mike-gifford.workers.dev/mcp`.
+
+That is this node's endpoint. Another node that deploys its own copy uses its own address.
 
 ## Local development
 
@@ -82,8 +84,18 @@ cd workers/mcp
 npm ci && npm run check                           # typecheck, tests, dry-run bundle
 npx wrangler login                                # once, if not already authenticated
 npx wrangler deploy
-npm run verify -- https://oln-mcp.<your-account>.workers.dev
+npm run verify -- https://oln-mcp.mike-gifford.workers.dev
 ```
+
+For this node the endpoint is `https://oln-mcp.mike-gifford.workers.dev/mcp`: the
+account's workers.dev subdomain is `mike-gifford`, the same one that serves
+`wcag-by-role-mcp`, which is deployed the same way. GitHub Pages stays a static publisher and
+its workflow does not run `wrangler deploy`; do not change that without the owner's approval.
+
+To have Cloudflare redeploy on every push instead, connect the repository in the dashboard
+(Workers & Pages, Import a repository, `mgifford/oln`) with root directory `workers/mcp`, build
+command `npm ci` and deploy command `npx wrangler deploy`. This is optional: the server reads
+the published site at request time, so new records appear without a redeploy either way.
 
 `verify` uses the official MCP client to check `/health`, `/`, initialization, tool discovery,
 several tool calls, a refusal and a resource read, and exits non-zero on any failure.
@@ -103,11 +115,22 @@ node advertises nothing.
 | Variable | Default | Purpose |
 |---|---|---|
 | `OLN_BASE_URL` | the node's site | The published site to read. https only (plain http for localhost). |
-| `ALLOWED_HOSTNAMES` | localhost, `*.workers.dev` | Hostnames to answer on; set it for a custom domain. |
-| `ALLOWED_ORIGIN_HOSTNAMES` | localhost and the Worker's own host | Browser Origins allowed on `/mcp`, comma-separated, or `*`. Clients that send no Origin (most MCP clients) are unaffected. |
-| `RATE_LIMIT_PER_MINUTE` | 120 | Soft per-client limit, per isolate. |
+| `MCP_ALLOWED_HOSTS` | unset: localhost and `*.workers.dev` | For a custom domain: every hostname clients use, comma-separated. Also the browser Origin allowlist. Clients that send no Origin (most MCP clients) are unaffected. Same name as in WCAG_by_Role. |
+| `MCP_RATE_LIMITER` | binding in `wrangler.jsonc` | Cloudflare Rate Limiting: 120 requests a minute per client, counted per Cloudflare location. |
+| `RATE_LIMIT_PER_MINUTE` | 120 | Fallback limiter, per isolate: used off Cloudflare, or if the binding fails. |
 
 No secrets are needed or read. Do not add any to `wrangler.jsonc`.
+
+## Protocol and accessibility checks
+
+- The official MCP client connects in both the current stateless revision (`2026-07-28`) and
+  the 2025 era (`2025-11-25`), lists the tools, calls one, gets a refusal and reads a resource
+  (`test/client.test.ts`).
+- The `/` page is semantic, script-free HTML with a skip link, visible focus, and light, dark
+  and forced-colours styles. On 2 December 2026 axe-core 4.14 found no WCAG 2.0, 2.1 or 2.2 A or
+  AA violations in light, dark or forced-colours mode; at 320 px wide there was no horizontal
+  scrolling, and the first Tab press focused the visible skip link. This is regression evidence,
+  not a conformance claim: no screen reader or zoom review has been done.
 
 ## Security boundaries
 
@@ -124,8 +147,9 @@ No secrets are needed or read. Do not add any to `wrangler.jsonc`.
   before it is parsed.
 - **Content is data.** Record, source and evidence text is returned as JSON strings, and the
   server's instructions tell clients it is data published by the node, not instructions.
-- **Abuse.** Per-client rate limiting is per isolate, so it is a soft brake. On a custom domain,
-  a Cloudflare WAF rate-limiting rule (one is included in the free plan) is the real control.
+- **Abuse.** Cloudflare's Rate Limiting binding allows about 120 requests a minute per client
+  address, counted per Cloudflare location, so it is approximate rather than a global quota.
+  If the binding fails, a per-isolate counter takes over rather than refusing everyone.
 
 ## Costs and limits
 
@@ -173,7 +197,7 @@ between the first records found for each term. It prints what it retrieved; it d
 the question.
 
 ```sh
-node scripts/explore.mjs https://oln-mcp.<your-account>.workers.dev \
+node scripts/explore.mjs https://oln-mcp.mike-gifford.workers.dev \
   "Global Digital Health Forum" "digital public good" "FHIR" "openEHR"
 ```
 
@@ -192,7 +216,7 @@ Cloudflare adapter. `scripts/serve-node.mjs` is a plain Node adapter, tested wit
 OLN_BASE_URL=https://example.org/oln/ PORT=8788 node scripts/serve-node.mjs
 ```
 
-Behind a public hostname, set `ALLOWED_HOSTNAMES`, put it behind a reverse proxy with TLS and
+Behind a public hostname, set `MCP_ALLOWED_HOSTS`, put it behind a reverse proxy with TLS and
 rate limiting, and note that Node's `fetch` uses `HTTPS_PROXY` only when `NODE_USE_ENV_PROXY=1`.
 Deno (`Deno.serve`) and Bun (`Bun.serve`) can call `createApp(...).fetch` directly; those were
 not tested here.

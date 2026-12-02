@@ -13,6 +13,19 @@
     // The node's published site. Only fixed file paths under it are ever requested.
     "OLN_BASE_URL": "https://mgifford.github.io/oln/"
   },
+  // Cloudflare's Rate Limiting binding: about 120 requests a minute per client, counted per
+  // Cloudflare location (not a strict global quota). The same approach as WCAG_by_Role's
+  // server; the namespace id is this Worker's own counter and must differ from that one's.
+  "ratelimits": [
+    {
+      "name": "MCP_RATE_LIMITER",
+      "namespace_id": "4180",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  // For a custom domain, list every hostname clients use (no scheme or port); it is also the
+  // browser Origin allowlist. Not needed on workers.dev.
+  // "vars": { "MCP_ALLOWED_HOSTS": "mcp.example.org" },
   // Workers Logs is included in the free plan; it records CPU time per request.
   "observability": {
     "enabled": true,

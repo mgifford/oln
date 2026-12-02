@@ -58,11 +58,16 @@ consumer), 5 (evidence-informed: approval is not verification), and 4 (selective
 
 ## Limits and open questions for review
 
-- The rate limit is per isolate and per client address: a soft brake, not a quota. Real abuse
-  protection on the free plan is Cloudflare's own platform limits plus an optional WAF rule.
+- Rate limiting follows WCAG_by_Role's server: Cloudflare's Rate Limiting binding, about 120
+  requests a minute per client and per Cloudflare location, so approximate rather than a global
+  quota. Unlike that server, a failing binding falls back to a per-isolate counter instead of
+  refusing every request.
 - `/mcp` accepts browser Origins only from localhost and its own hostname by default.
-  Non-browser MCP clients send no Origin and are unaffected. Opening it to all browser origins is
-  a deliberate setting (`ALLOWED_ORIGIN_HOSTNAMES="*"`), not a default.
+  Non-browser MCP clients send no Origin and are unaffected. A custom domain is added with
+  `MCP_ALLOWED_HOSTS`, the same setting WCAG_by_Role uses.
+- WCAG_by_Role bundles its dataset at deploy time; this server reads the published site at
+  request time so that new approved records appear without a redeploy. The cost is a cache
+  window and a dependency on the site being reachable, which `/health` reports.
 - The bundle is about 720 KiB because the SDK ships schema validation; acceptable on the free
   plan (64 MiB limit) but not small.
 - Whether the remote endpoint should be listed in `federation.json` for peers, or only in
