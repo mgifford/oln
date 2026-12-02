@@ -57,7 +57,8 @@
     "health-community-health-fhir-bangladesh",
     "gov-oss-digital-public-goods",
     "gov-oss-licensing",
-    "health-interoperability"
+    "health-interoperability",
+    "gdhf-2026-open-source-repositories"
   ],
   "next_steps": "Answer one project at a time: record the repository URL, the licence file, the registry entry with date, and a data-sharing statement; mark the answer verified only when the artefact itself was read.",
   "assisted_by": [

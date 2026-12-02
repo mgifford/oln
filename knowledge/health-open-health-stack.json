@@ -158,7 +158,9 @@
     "gov-oss-licensing",
     "gdhf-2026-open-source-status",
     "health-prompts-ulizallama",
-    "gdhf-2026-exhibit-leads"
+    "gdhf-2026-exhibit-leads",
+    "who-smart-guidelines",
+    "gdhf-2026-open-source-repositories"
   ],
   "next_steps": "Find and read the charter and participation agreement, which the site refers to but does not link; check licences for the four OHS Player repositories; look for AI Commons code, eval datasets or a published version of the AI Evals working group's lifecycle; confirm whether the DPGA refresher was reviewed; and re-check the registry entry and the member and supporter lists with a date each time they are cited.",
   "verification": "partially-verified",

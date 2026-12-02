@@ -61,7 +61,9 @@
     "health-interoperability",
     "health-community-care",
     "gov-oss-digital-public-goods",
-    "health-comparison-questions"
+    "health-comparison-questions",
+    "gdhf-2026-open-source-repositories",
+    "who-smart-guidelines"
   ],
   "next_steps": "Add the published poster list or abstract book when it exists, and a session-level account only where a session can be cited. Do not add a personal takeaway without a source.",
   "verification": "partially-verified",
