@@ -130,6 +130,7 @@ Where improvements are identified, contributing them to the original projects is
 | Skill federation | Share approved guidance across communities |
 | Upstream contributions | Improve existing skills rather than duplicate them |
 | Human-readable guidance | Ensure knowledge remains useful without AI |
+| Rendered guidance | Read what a skill record claims, at which upstream revision, without installing anything (`/skills/`) |
 
 ## Relationship with .ai
 
@@ -159,6 +160,7 @@ An agent that can read the web needs nothing installed. The published site has p
 - [`resources.json`](https://mgifford.github.io/oln/resources.json): approved public records
 - [`sources.json`](https://mgifford.github.io/oln/sources.json): the source catalogue
 - [`graph/manifest.json`](https://mgifford.github.io/oln/graph/manifest.json): the knowledge graph files, with a description of each relationship (edge) type
+- [`skills/index.json`](https://mgifford.github.io/oln/skills/index.json): reviewed notes about externally maintained skills, with the upstream revision each was read at. Nothing there is installable
 
 A tool that runs on your own computer can also use the read-only MCP server. It needs a clone of this repository and Python 3.9 or later, has no dependencies, and cannot write:
 

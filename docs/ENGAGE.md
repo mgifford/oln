@@ -42,6 +42,29 @@ person decides.
 A read-only MCP server is available for tools that speak it: `python3 scripts/oln_mcp.py`.
 It exposes approved public records only and has no write tools. See `docs/MCP.md`.
 
+## Reading a skill sheet
+
+An approved record of type `skill` renders a sheet at `/skills/<id>.md`, with an index at
+`/skills/index.json`. A sheet names the upstream project, its licence, the revision the
+guidance was read at, the evidence attached, and any local readings. It is a reviewed note
+*about* a skill, not a skill package: nothing is installed or executed, and an unpinned
+revision is labelled unverified.
+
+To adapt one for your own context, copy the Markdown, change it in your own repository, and
+record the divergence as an annotation pinned to the revision you responded to. Offer the
+improvement upstream rather than publishing a competing copy — that cycle is the point.
+
+Fabric users can try a sheet as a pattern without any integration:
+
+```sh
+mkdir -p ~/my-custom-patterns/oln-<id>
+cp /path/to/oln/site/skills/<id>.md ~/my-custom-patterns/oln-<id>/system.md
+```
+
+Fabric's own custom-pattern precedence (local wins, upstream updates never clobber it) is the
+convention this node's local-adaptation rule adapts; see ADR 0017.
+
+
 ## What to avoid
 
 - Contact details, private notes, or anything from a private repository.

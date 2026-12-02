@@ -4,14 +4,17 @@ Rendering only. Record primitives live in core.model; validation in core.validat
 No node identity, owner or product name is hardcoded here: everything comes from
 config/node.json.
 """
-import hashlib, json, re, shutil
+import hashlib, json, shutil
 from pathlib import Path
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
-                    source_id, AUDIENCE_RANK, visible_to, ID_RE)
+                    source_id, AUDIENCE_RANK, visible_to, ID_RE, approved_month,
+                    public_evidence as _public_evidence)
+from .mdtext import md_escape as _md_escape, md_url as _md_url, md_link as _md_link
+from . import skills as skill_sheets
 from .events import load_events, describe
 from .federation import MANIFEST_VERSION
-from .sources import source_change_gaps
+from .sources import source_change_gaps, load_registry as load_source_registry
 from .validate import export_errors
 
 TYPE_LABELS = {
@@ -78,7 +81,7 @@ def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
     items = [('index.html', 'Knowledge library'), ('topics/index.html', 'Topics'),
              ('sources.html', 'Sources'), ('events/index.html', 'Events'),
-             ('guides/index.html', 'Guides'),
+             ('guides/index.html', 'Guides'), ('skills/index.html', 'Skills'),
              ('disagreements.html', 'Disagreements'), ('connections.html', 'Connections'),
              ('gaps.html', 'Gaps'), ('contribute.html', 'Contribute')]
     if repo:
@@ -842,6 +845,11 @@ def llms_text(cfg, rows):
              f'- [Contribute]({path("contribute.html")})',
              f'- [Connections]({path("connections.html")})',
              f'- [Knowledge gaps]({path("gaps.html")})']
+    if any(row.get('type') == 'skill' for row in rows):
+        lines.append(
+            f'- [Skill guidance]({path("skills/index.json")}): reviewed notes about '
+            'externally maintained skills, each naming the upstream revision it was read at. '
+            'Nothing there is installable.')
     if repo:
         lines += [f'- [Agent guide]({repo}/blob/main/AGENTS.md)',
                   f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)']
@@ -855,6 +863,9 @@ def llms_text(cfg, rows):
     else:
         lines += ['- Read-only MCP server (stdio, no writes) for local tools: run '
                   '`python3 scripts/oln_mcp.py --root .` in a clone of this node.']
+    if any(row.get('type') == 'skill' for row in rows):
+        lines += ['- A skill sheet is a reviewed note, not a package. Read the sheet, then '
+                  'fetch the skill from the upstream revision it names.']
     lines += ['', '## Counts', f'- {len(rows)} records, {sources} unique sources', '']
     return '\n'.join(lines)
 
@@ -882,16 +893,8 @@ def load_guides(root):
 
 
 def _approved_edition(record):
-    """YYYY-MM of the latest approval, else the capture month, else 'undated'."""
-    dates = [entry.get('at') for entry in record.get('review_history') or []
-             if isinstance(entry, dict) and entry.get('status') == 'approved'
-             and isinstance(entry.get('at'), str)]
-    if dates:
-        return max(dates)[:7]
-    captured = record.get('captured_at')
-    if isinstance(captured, str) and len(captured) >= 7:
-        return captured[:7]
-    return 'undated'
+    """YYYY-MM of the latest approval. Kept as an alias for the shared helper."""
+    return approved_month(record)
 
 
 def _series_records(root, series, preview, audience):
@@ -909,6 +912,21 @@ def _series_records(root, series, preview, audience):
     return found
 
 
+def _skill_records(root, preview, audience):
+    """Full skill records. PUBLIC_FIELDS drops review_history and annotations, so read records."""
+    allowed = ('approved', 'pending') if preview else ('approved',)
+    found = []
+    for _path, record, error in iter_records(root):
+        if error or not isinstance(record, dict):
+            continue
+        if record.get('type') != 'skill':
+            continue
+        if record.get('review_status') not in allowed or not visible_to(record, audience):
+            continue
+        found.append(record)
+    return sorted(found, key=lambda record: record.get('title', ''))
+
+
 def _guide_items(records, superseded=None, upto=None):
     """Current items, newest edition first, with superseded records excluded."""
     live = [r for r in records if r['id'] not in (superseded or {})]
@@ -916,13 +934,6 @@ def _guide_items(records, superseded=None, upto=None):
         live = [r for r in live if _approved_edition(r) <= upto]
     return sorted(live, key=lambda r: (_approved_edition(r), r.get('title', '')),
                   reverse=True)
-
-
-def _public_evidence(record):
-    """Evidence a public guide may render: the same filter records() applies on export."""
-    return [e for e in (record.get('evidence') or [])
-            if isinstance(e, dict) and safe_url(e.get('url'))
-            and e.get('visibility') == 'public' and e.get('review_status') == 'approved']
 
 
 def _guide_item(record, prefix):
@@ -1009,23 +1020,6 @@ def _guide_page(cfg, guide, records, edition, preview, prefix, audience,
                  f'its page and its text.</p><ul>{items}</ul>')
     return _page(cfg, f'{guide["title"]} | {cfg["name"]}', body, 'Guides', preview,
                  prefix, audience)
-
-
-def _md_escape(value):
-    """Escape text that is inserted into a generated Markdown document."""
-    text = str(value).replace('\\', '\\\\')
-    for character in '`*_{}[]<>#|!':
-        text = text.replace(character, '\\' + character)
-    return re.sub(r'^(\s*)(#{1,6}\s|[-+*>]\s|\d+\.\s)', r'\1\\\2',
-                  text, flags=re.MULTILINE)
-
-
-def _md_url(url):
-    return str(url).replace(' ', '%20').replace('<', '%3C').replace('>', '%3E')
-
-
-def _md_link(label, url):
-    return f'[{_md_escape(label)}](<{_md_url(url)}>)'
 
 
 def _guide_markdown(cfg, guide, records, edition, editions=None, edges=None):
@@ -1263,6 +1257,31 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             encoding='utf-8')
         (series_dir / 'changelog.md').write_text(
             _guide_changelog(guide, series_records, edges=edges), encoding='utf-8')
+
+    skill_rows = _skill_records(root, preview, audience)
+    licences = {}
+    for entry in load_source_registry(root):
+        url = entry.get('url')
+        if isinstance(url, str) and entry.get('licence'):
+            licences[url.rstrip('/')] = entry['licence']
+    skills_dir = out / 'skills'
+    skills_dir.mkdir()
+    for record in skill_rows:
+        rid = record['id']
+        (skills_dir / f'{rid}.md').write_text(
+            skill_sheets.sheet_markdown(cfg, record, licences=licences), encoding='utf-8')
+        (skills_dir / f'{rid}.html').write_text(
+            _page(cfg, f'{record.get("title", rid)} | {cfg["name"]}',
+                  skill_sheets.sheet_body_html(cfg, record, licences=licences),
+                  'Skills', preview, '../', audience), encoding='utf-8')
+    (skills_dir / 'index.html').write_text(
+        _page(cfg, 'Skill guidance | ' + cfg['name'],
+              skill_sheets.index_body_html(cfg, skill_rows, licences=licences),
+              'Skills', preview, '../', audience), encoding='utf-8')
+    if not preview:
+        (skills_dir / 'index.json').write_text(
+            skill_sheets.index_json_text(cfg, skill_rows, licences=licences),
+            encoding='utf-8')
 
     # Copy only images that an exported record references: a file in media/ belonging to a
     # pending or non-public record must not reach the site by being on disk.

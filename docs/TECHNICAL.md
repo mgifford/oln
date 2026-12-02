@@ -231,6 +231,47 @@ flowchart LR
 - Read-only local MCP over approved public records.
 - File-based exchange of reviewed public knowledge.
 
+### Guidance sheets (implemented)
+
+Each approved public record of type `skill` gets a rendered sheet and an index entry:
+
+```
+site/skills/index.html   human index with the provenance of each sheet
+site/skills/index.json   machine index, kind guidance-sheet-index, installable: false
+site/skills/<id>.html    one page per skill
+site/skills/<id>.md      the same content as Markdown for a tool to read
+```
+
+A sheet names the upstream source, the licence recorded in `config/sources.json`, the revision
+the guidance was read at, that source's own position, public and approved evidence, local
+readings with the revision each responded to, and the record's content licence. An unpinned
+revision is labelled unverified, and an empty evidence list is printed as empty. Validation
+**warns** when a skill record names a source without `sources[].revision`; it does not block
+publication, because an unpinned skill can still be useful and cannot honestly claim to
+describe a version.
+
+Nothing is installed, executed or mirrored, and no skill package format is invented here. Use
+the Agent Skills specification for the skill itself and reference the canonical repository and
+revision from the record (ADR 0017).
+
+**Local adaptation.** Copy the Markdown sheet into your own guidance location and change it
+there. Record the divergence as an annotation pinned to `on_revision`, and offer the
+improvement upstream. A consumer's local copy is never overwritten. This is the same precedence
+rule Fabric applies to custom patterns, adapted to a reviewed node.
+
+**Fabric interop.** Fabric (MIT) reads a pattern from a directory containing `system.md`. To use
+a sheet with it, copy the Markdown into a custom patterns directory:
+
+```sh
+mkdir -p ~/my-custom-patterns/oln-<id>
+cp site/skills/<id>.md ~/my-custom-patterns/oln-<id>/system.md
+fabric --pattern oln-<id> "your input"
+```
+
+Nothing in this node writes to a Fabric configuration, and the sheet is guidance, not a
+prompt crafted for a model. The sheet is attributed to Fabric's render-don't-install
+convention; Fabric has no per-pattern provenance or licence of its own.
+
 ### Proposed skill interoperability
 
 Use the [Agent Skills specification](https://agentskills.io/) rather than inventing a package format. Reference canonical repositories and revisions, preserve licences and attribution, and reuse their installation and evaluation tools. Do not automatically install or execute skills discovered through OLN.
@@ -239,7 +280,7 @@ Relevant upstream projects include [ACCESSIBILITY.md](https://github.com/mgiffor
 
 Reuse the [accessibility-skills operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md) for independent review, synchronization and intentional divergence. Future skill records should link canonical skill identity and revision, task, applicable context, supporting knowledge, evaluation results and limitations. Compare specific claims and behaviors, not just names or model-generated scores.
 
-Evaluation should record model/version, skill revision, prompt or task, fixture, tools, expected and observed behavior, failures, resource use and human review. Avoid answer-key leakage and unsupported generalizations. Prefer upstream contributions over duplicating maintained skills. Dedicated skill discovery, evaluation orchestration and installation are not yet implemented.
+Evaluation should record model/version, skill revision, prompt or task, fixture, tools, expected and observed behavior, failures, resource use and human review. Avoid answer-key leakage and unsupported generalizations. Prefer upstream contributions over duplicating maintained skills. Dedicated skill discovery and evaluation orchestration are not implemented; installation is deliberately absent (ADR 0017).
 
 ### Local MCP
 

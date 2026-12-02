@@ -250,6 +250,12 @@ def validate_record(record, topic_ids=None):
                               f'node does not link to')
 
     warnings.extend(_validate_sources(record.get('sources')))
+    if record.get('type') == 'skill':
+        sources = [s for s in (record.get('sources') or []) if isinstance(s, dict)]
+        if sources and not any(s.get('revision') for s in sources):
+            warnings.append('a skill record should pin the revision one source was reviewed '
+                            'at: add sources[N].revision, so a guidance sheet can say which '
+                            'version of the skill it describes')
     warnings.extend(_validate_evidence(record.get('evidence')))
     warnings.extend(_validate_history(record.get('review_history')))
 
