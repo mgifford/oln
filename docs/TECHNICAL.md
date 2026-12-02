@@ -259,6 +259,12 @@ there. Record the divergence as an annotation pinned to `on_revision`, and offer
 improvement upstream. A consumer's local copy is never overwritten. This is the same precedence
 rule Fabric applies to custom patterns, adapted to a reviewed node.
 
+**Review scaffold.** `python3 scripts/oln.py skill-review [--record ID]` writes a local
+worksheet under `local/reviews/skills/` (gitignored): the record's current claims, the
+upstream linked at the pinned revision, the tracked skill files at their revisions, the
+questions to answer, and the exact staging command. The reading and the decision stay a
+person's; the procedure and its open questions are in `docs/SKILL-REVIEW.md`.
+
 **Fabric interop.** Fabric (MIT) reads a pattern from a directory containing `system.md`. To use
 a sheet with it, copy the Markdown into a custom patterns directory:
 

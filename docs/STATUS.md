@@ -56,6 +56,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API. Path search is capped (6 hops, 10 paths) and results are compact JSON |
 | Skill guidance sheets | Implemented and tested: build writes `site/skills/index.html`, `index.json` and one `.html`/`.md` per public approved `skill` record, naming the upstream licence and revision; validation warns when a skill source has no pinned revision; the three skill records do not carry one yet; nothing is installed or executed (ADR 0017) |
+| Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
@@ -84,6 +85,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Source-change detection covers the 17 tracked sources. 38 of the 52 public records cite no
   tracked source, so a change to their sources does not open a review task; `/gaps.html` calls
   this a coverage limit, not a defect.
+- Three skill reviews are open human tasks (`docs/HUMAN-TODO.md`). Each needs a person to
+  read the upstream at the pinned revision; the tooling prepares the worksheet and
+  nothing else.
 - Skill guidance sheets are only as good as the pinned revision. The three skill records pin the
   revision source tracking recorded, which is an agent baseline rather than a person reading the
   skill at that commit. The axe run recorded below predates the four skill pages.

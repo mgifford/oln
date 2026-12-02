@@ -995,6 +995,24 @@ def cmd_software_update(root, args):
     return 0
 
 
+def cmd_skill_review(root, args):
+    from .skill_review import write_worksheets
+    paths, errors = write_worksheets(root, args.record, args.out or None)
+    for message in errors:
+        print(f'error: {message}', file=sys.stderr)
+    for path in paths:
+        try:
+            shown = path.relative_to(root)
+        except ValueError:
+            shown = path
+        print(f'wrote {shown}')
+    if not paths and not errors:
+        print('No approved public skill records to review.')
+    elif paths:
+        print('Local working notes under local/ (gitignored). Do not publish them.')
+    return 1 if errors else 0
+
+
 def cmd_share(root, args):
     matches = find_record(root, args.id)
     if len(matches) != 1:
@@ -1200,6 +1218,13 @@ def build_parser():
     share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
     share.add_argument('id')
 
+    skill_review = sub.add_parser('skill-review',
+                                  help='write local review worksheets for approved skill records')
+    skill_review.add_argument('--record', action='append', default=[],
+                              help='record id (repeatable); default: every approved public skill')
+    skill_review.add_argument('--out', default='',
+                              help='directory (default local/reviews/skills)')
+
     template = sub.add_parser('export-template',
                               help='write a blank node without this node\'s content')
     template.add_argument('--out', required=True)
@@ -1369,6 +1394,7 @@ def main(argv=None):
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'export-template': cmd_export_template, 'share': cmd_share,
+        'skill-review': cmd_skill_review,
         'graph': cmd_graph,
         'export-bookmarks': cmd_export_bookmarks,
         'import-bookmarks': cmd_import_bookmarks,
