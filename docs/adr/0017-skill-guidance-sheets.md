@@ -78,9 +78,10 @@ and now renders.
   under which licence, without an MCP client.
 - The sheet cannot overstate: an empty evidence list is printed as empty, and an unpinned
   revision is labelled unverified rather than omitted.
-- Three skill records carry the new warning until a revision is pinned. The pins prepared for
-  them cite the revisions source tracking reviewed on 2026-11-29; they are a separate reviewable
-  change.
+- The three skill records pin the revisions source tracking recorded on 2026-11-29, applied
+  2026-12-02 through staged updates. The approval note states the limit: an agent baseline, not a
+  person reading the skill at that commit. A pin says which version was described, not that
+  anyone vouched for it.
 - Sheets are per record. Discovery across skills is the index or `resources.json`; there is no
   semantic search.
 - Fabric interop remains manual and one-way: copy a sheet into a Fabric custom patterns
@@ -91,6 +92,6 @@ and now renders.
 
 `core/skills.py`, `core/mdtext.py` (Markdown escaping shared with guides), the skills block in
 `core/build.py`, the navigation entry, the `llms.txt` entry, the warning in `core/validate.py`,
-`tests/test_skills.py`. Revision pins for the three existing skill records are staged
-separately in `knowledge/updates/` for review. The convention and the Fabric interop steps are
+`tests/test_skills.py`. Revision pins for the three existing skill records were staged in
+`knowledge/updates/` and applied on 2026-12-02. The convention and the Fabric interop steps are
 in `docs/TECHNICAL.md` and `docs/ENGAGE.md`.

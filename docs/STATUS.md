@@ -5,7 +5,7 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-02, working tree on `main` at `5884b31` (skill guidance sheets, ADR 0017) |
+| Measured | 2026-12-02, working tree on `main` at `5884b31` (skill guidance sheets, ADR 0017; three skill revisions pinned) |
 | Knowledge records | 52 public and approved; pending candidates in the working tree are not published |
 | Source references / unique URLs | 262 / 256 |
 | Sources with a readable title | 49 |
@@ -84,9 +84,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Source-change detection covers the 17 tracked sources. 38 of the 52 public records cite no
   tracked source, so a change to their sources does not open a review task; `/gaps.html` calls
   this a coverage limit, not a defect.
-- Skill guidance sheets are only as good as the pinned revision. Three skill records carry the
-  validation warning until a revision is pinned, and the axe run recorded below predates the four
-  skill pages.
+- Skill guidance sheets are only as good as the pinned revision. The three skill records pin the
+  revision source tracking recorded, which is an agent baseline rather than a person reading the
+  skill at that commit. The axe run recorded below predates the four skill pages.
 - Suggestion quality depends on curated generic topics. A broad topic added with new data can
   still produce noise until it is marked `generic` in `config/topics.json`.
 - `/gaps.html` reads the committed `reports/source-state.json`. A `check-sources` run that is
