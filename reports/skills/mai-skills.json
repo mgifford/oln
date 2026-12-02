@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "kind": "skill-inventory",
+  "record": "mai-skills",
+  "collections": [
+    {
+      "url": "https://github.com/mikemai2awesome/agent-skills",
+      "revision": "5ca6fcf",
+      "skill_count": 10,
+      "skills": [
+        {
+          "front_matter": true,
+          "name": "brightcove-player",
+          "description": "Style and fully customize the Brightcove video player UI — control bar, play button, progress bar, volume, captions, playlists, responsive sizing, and skins. Use this skill whenever the user mentions Brightcove, video-js player styling, customizing a Brightcove player, changing player colors/layout/controls, embedding a Brightcove player, making it responsive, player skins or themes, Brightcove Studio styling, or working with Brightcove playlists or captions. Also use it when the user is working with `.video-js`, `vjs-*` CSS classes, or `bc()` / `videojs.getPlayer()` / `videojs()` JavaScript APIs.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/brightcove-player/SKILL.md",
+          "sha256": "d670c82052f71986c95181a3bbb834adfeca972d18dbcdb810fe667964c0deb6"
+        },
+        {
+          "front_matter": true,
+          "name": "format-storybook",
+          "description": "Structure and organize Storybook files for scalability using battle-tested patterns. Based on \"A Storybook format that scales with you\" by Cassondra Roberts. Always use this skill when creating or editing any Storybook story file, writing template files, organizing a component library, setting up visual regression tests with Chromatic, or when the user asks anything about Storybook — even casual questions about file structure, controls, args, or how to document a component.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/format-storybook/SKILL.md",
+          "sha256": "7785a7cf706c6a1282f193e8b134acaf0025c89a90e7df6492bc1a6b6f082dd7"
+        },
+        {
+          "front_matter": true,
+          "name": "frontend-a11y",
+          "description": "Write minimal, accessible web UI without over-engineering, adapting to whatever stack the project uses — React, Vue, Svelte, Angular, web components, or plain HTML. Use this skill on every project and every task that writes or reviews markup or components, builds forms, adds interactive elements like buttons, dialogs, accordions, or tabs, or audits code for accessibility — even when the user never mentions accessibility, and even inside a framework, CMS, or design system. It's non-negotiable regardless of project type, stack, or deadline. About to reach for ARIA attributes, a dialog library, a focus-trap package, or a headless UI component? Use this skill first.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/frontend-a11y/SKILL.md",
+          "sha256": "86cb4dcfed380352d02801d7dc8080c0a1b8c542aca6390586c0f2a64cecd1a4"
+        },
+        {
+          "front_matter": true,
+          "name": "frontend-conventions",
+          "description": "Define and enforce consistent coding standards across HTML, CSS, and JavaScript. Always use this skill when naming a new class, variable, component, or file; setting up a new project's conventions; choosing a class prefix for a new CSS category; deciding on modifier API names (sizes, shades, hierarchy, breakpoints); or reviewing code for formatting and naming consistency. If you're about to invent a prefix, abbreviation, or modifier name without checking the conventions first, use this skill.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/frontend-conventions/SKILL.md",
+          "sha256": "5f5c8359782e7a91f45710d31b63baa571b69e17b29271d36853f84ed9b78dcb"
+        },
+        {
+          "front_matter": true,
+          "name": "frontend-design-2010s",
+          "description": "Create web interfaces with an authentic early-2010s aesthetic (roughly 2010–2014) — the polished corporate and SaaS look with gradient headers, glossy buttons, skeuomorphic icons, horizontal band layouts, and drop shadows. Use this skill whenever the user asks for a 2010s, 2011-era, 2012-era, Web 2.0, retro corporate, or \"old glossy website\" look, or references the time when the first iPhones were new, even if they never name the era exactly. Do not use it for modern flat, minimal, or current-day SaaS design.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/frontend-design-2010s/SKILL.md",
+          "sha256": "44b3eca45688ed34006b9c10ad06310fcf653d77c5803813fc17fdccc5b0ef38"
+        },
+        {
+          "front_matter": true,
+          "name": "grill-my-design",
+          "description": "Review Figma designs by grilling the designer with pointed, open-ended questions that expose unexamined assumptions about users, states, content, accessibility, responsiveness, and design-system usage instead of handing over fixes or verdicts. Built for agents working inside Figma on the selected frames, components, or pages. Use only when the user explicitly invokes it (e.g. \"grill my design\", \"grill me on this component\", \"poke holes in this flow\", \"play devil's advocate on this screen\", \"challenge this before handoff\", \"be a socratic provocateur about this design\").",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/grill-my-design/SKILL.md",
+          "sha256": "8d6a21c965374519afb816cce8f47364a3f3c1fdbf580038e6881d4cb522dce3"
+        },
+        {
+          "front_matter": true,
+          "name": "ios-a11y",
+          "description": "Implement accessibility in iOS apps using Swift, UIKit, and SwiftUI. Use this skill whenever working on any iOS development task that involves: making UI elements accessible to VoiceOver or other assistive technologies, adding or reviewing accessibility labels/hints/traits/actions/values, supporting Dynamic Type or text scaling, respecting Reduce Motion or reduced transparency preferences, adapting to Dark Mode or increased contrast, building accessible forms and inputs, announcing dynamic content changes, managing focus programmatically, customizing accessibility focus order, supporting external keyboard navigation, or auditing iOS code for accessibility issues. Trigger even when the user only says \"SwiftUI\" or \"UIKit\" without mentioning \"accessibility\" explicitly — if they''re building custom controls, modals, forms, lists, or animated views, this skill applies.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/ios-a11y/SKILL.md",
+          "sha256": "f0331ff1ab711ccd761c2a4d64bca5e3a5faf5fbcddb5bccf28251e827420727"
+        },
+        {
+          "front_matter": true,
+          "name": "more-css",
+          "description": "Write scalable, well-architected CSS using design tokens, cascade layers, and modern organization patterns. Use this skill as the default for any real project — if it has more than a handful of CSS files, multiple components, a team, a design system, or any kind of token or theming setup, this is the right skill.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/more-css/SKILL.md",
+          "sha256": "bbdb1e72ffeede6e73f1410f56b7a1521bd7ea5dc33c286b8921e348ae284217"
+        },
+        {
+          "front_matter": true,
+          "name": "socratic-provocateur",
+          "description": "Challenge the user's code, architecture, or debugging reasoning using the Socratic method: pointed, open-ended questions that expose unexamined assumptions instead of handing over fixes or verdicts. Use only when the user explicitly invokes it (e.g. \"be a socratic provocateur about this\", \"poke holes in this\", \"play devil's advocate on this design\", \"challenge my thinking before I merge/ship this\", \"grill me on this approach\").",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/socratic-provocateur/SKILL.md",
+          "sha256": "3d6f009e646a4806a4f2fb6964003786f44b6f4d3e8f4dceddabb6d584625f72"
+        },
+        {
+          "front_matter": true,
+          "name": "tiny-css",
+          "description": "Write minimal, efficient CSS for small or minimalist projects by trusting the browser instead of fighting it. Only use this skill for personal sites, prototypes, simple landing pages, or projects intentionally kept lean — if the project has multiple developers, a component library, a design token system, or more than a handful of CSS files, a more comprehensive CSS approach is needed. If you're about to write a CSS reset, declare a base font-size on :root, set default colors on body, use px for spacing, or reach for physical margin/padding properties, this skill will stop you.",
+          "license": "",
+          "version": "",
+          "author": "",
+          "compatibility": "",
+          "path": "skills/tiny-css/SKILL.md",
+          "sha256": "bfc0f82bf365c3becfb7dc831e65f4d47fca592016c4400d789991be66ef4fe4"
+        }
+      ],
+      "collection_licence": "MIT"
+    }
+  ]
+}

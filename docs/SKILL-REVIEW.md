@@ -26,6 +26,14 @@ python3 scripts/oln.py skill-review --out local/reviews/x    # elsewhere
 It writes `local/reviews/skills/<id>.md`, which is gitignored. The worksheet restates what the
 record claims, lists the evidence on record, and links the upstream at the pinned revision.
 
+## 1b. What the collection publishes
+
+`python3 scripts/oln.py skill-inventory --record <id>` reads the collection at its pinned
+revision and writes `reports/skills/<id>.json`: every `SKILL.md` with the publisher's own
+"use when" description, licence, version and path. Use it to shortlist before reading, and to
+spot a collection that has changed shape (new, removed, renamed or relicensed skills). The
+inventory is a catalogue of what is available; it is not a recommendation and not an adoption.
+
 ## 2. Read at the pinned revision
 
 The worksheet links the repository tree and every file this node tracks for the record, each at

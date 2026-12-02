@@ -995,6 +995,32 @@ def cmd_software_update(root, args):
     return 0
 
 
+def cmd_skill_inventory(root, args):
+    from .skill_inventory import write_inventories
+    paths, errors = write_inventories(root, args.record, args.out or None)
+    for message in errors:
+        print(f'error: {message}', file=sys.stderr)
+    total = 0
+    for path in paths:
+        try:
+            shown = path.relative_to(root)
+        except ValueError:
+            shown = path
+        try:
+            import json as _json
+            report = _json.loads(path.read_text(encoding='utf-8'))
+            counts = ', '.join(f'{c["url"]}@{c["revision"][:7]}: {c["skill_count"]}'
+                               for c in report['collections'])
+        except (ValueError, KeyError):
+            counts = ''
+        print(f'wrote {shown}{" (" + counts + ")" if counts else ""}')
+    if not paths and not errors:
+        print('No approved public skill records with a pinned GitHub collection to inventory.')
+    elif paths:
+        print('Read at the pinned revisions only. The report is a catalogue, not an adoption.')
+    return 1 if errors else 0
+
+
 def cmd_skill_review(root, args):
     from .skill_review import write_worksheets
     paths, errors = write_worksheets(root, args.record, args.out or None)
@@ -1218,6 +1244,12 @@ def build_parser():
     share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
     share.add_argument('id')
 
+    inventory = sub.add_parser('skill-inventory',
+                                 help='inventory the skills a collection publishes (network)')
+    inventory.add_argument('--record', action='append', default=[],
+                           help='record id (repeatable); default: every approved public skill')
+    inventory.add_argument('--out', default='',
+                           help='directory (default reports/skills)')
     skill_review = sub.add_parser('skill-review',
                                   help='write local review worksheets for approved skill records')
     skill_review.add_argument('--record', action='append', default=[],
@@ -1395,6 +1427,7 @@ def main(argv=None):
         'reconcile': cmd_reconcile, 'annotations': cmd_annotations,
         'export-template': cmd_export_template, 'share': cmd_share,
         'skill-review': cmd_skill_review,
+        'skill-inventory': cmd_skill_inventory,
         'graph': cmd_graph,
         'export-bookmarks': cmd_export_bookmarks,
         'import-bookmarks': cmd_import_bookmarks,
