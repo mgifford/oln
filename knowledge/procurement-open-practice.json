@@ -1,0 +1,85 @@
+{
+  "id": "procurement-open-practice",
+  "type": "resource",
+  "series": "procurement",
+  "title": "Open practices and reusable procurement language",
+  "summary": "CivicActions' Open Practice repository collects reusable requirements and open working methods for public-sector digital procurement, including Section 508 language for website maintenance, an open-source procurement checklist and FAQ, a modernised procurement discovery brief, and an OpenACR example. The repository is licensed CC BY-SA 4.0.",
+  "notes": "The Open Requirements Library is the part most directly usable in a solicitation. Its current files include Section 508 compliance for website maintenance and enhancement, an open-source procurement checklist and FAQ, agile migration to Drupal, consolidation of web properties with AI, and a modernised procurement workflow discovery brief. The accessibility document says a contracting officer can copy and paste the requirements into a draft solicitation and then customise them; each library document carries its own CC BY-SA 4.0 notice.\n\nThe wider index also points to OpenATO, impact criteria, OSCAL component definitions, a partner playbook, orals training and an OpenACR example. The framing is the supplier's: it argues for a more equitable marketplace, fewer solicitation questions and faster acquisition cycles. Those are stated goals of the project, not measured results. Read the collection as a source of drafted requirement language and as one supplier's account of open practice, not as independent evidence that the language improves outcomes.",
+  "topics": [
+    "procurement",
+    "open-source",
+    "government",
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "verification": "unverified",
+  "verification_note": "Repository, rendered site, licence and the two library documents named here were fetched on 2026-12-03. The other library documents and the linked Google Docs were not read, and the claimed procurement outcomes were not tested.",
+  "sources": [
+    {
+      "url": "https://github.com/CivicActions/open-practice",
+      "title": "CivicActions Open Practice",
+      "position": "The repository and index of open practices, maintained by a supplier. The repository states CC BY-SA 4.0.",
+      "revision": "main branch; checked 2026-12-03"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CivicActions/open-practice/main/open-requirements-library/accessibility.md",
+      "title": "Open Requirements: Section 508 compliance for website maintenance and enhancement",
+      "position": "A vendor-agnostic accessibility requirements document written to be copied into a solicitation and customised. The document states CC BY-SA 4.0.",
+      "revision": "main branch; checked 2026-12-03"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CivicActions/open-practice/main/open-requirements-library/modernized-procurement.md",
+      "title": "Modernized Procurement Workflow: discovery objectives",
+      "position": "A discovery brief for a user-centred procurement workflow, framed around the seller's experience. The document states CC BY-SA 4.0.",
+      "revision": "main branch; checked 2026-12-03"
+    },
+    {
+      "url": "https://civicactions.github.io/open-practice/",
+      "title": "CivicActions' Open Practice Guides",
+      "position": "Rendered version of the practices. Check the repository for the current text and licence.",
+      "revision": "Checked 2026-12-03"
+    }
+  ],
+  "claims": [
+    {
+      "id": "open-practice-cc-by-sa",
+      "text": "The Open Practice repository and the library documents named here are licensed CC BY-SA 4.0."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/CivicActions/open-practice/main/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "open-practice-cc-by-sa",
+      "summary": "The repository LICENSE is the Creative Commons Attribution-ShareAlike 4.0 International text.",
+      "limitations": "The repository licence and the two document notices were read; the other library documents were not checked individually.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gov-oss-procurement",
+    "gov-oss-evaluation-questions"
+  ],
+  "next_steps": "Read the open-source procurement checklist and FAQ before reusing the accessibility language, and check whether any agency has published the resulting solicitation or an evaluation of it.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the repository, licence and two library documents, and drafted the record; did not verify or approve it",
+      "at": "2026-12-03"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-03",
+      "by": "Mike Gifford",
+      "note": "..."
+    }
+  ]
+}
