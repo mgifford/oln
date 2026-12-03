@@ -1,7 +1,7 @@
 /** HTTP routes: documentation page, health, MCP transport rules and abuse limits. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CTX, app, fakeUpstream, initialize, post, rpc } from './helpers.ts';
+import { CTX, app, fakeUpstream, fixtureText, initialize, post, rpc } from './helpers.ts';
 
 function get(target: ReturnType<typeof app>, path: string, headers: Record<string, string> = {}) {
   return target.fetch(new Request(`http://localhost:8787${path}`, {
@@ -55,6 +55,25 @@ test('/health is 503 with a reason when the upstream is down', async () => {
   const body = await response.json() as any;
   assert.equal(body.status, 'unavailable');
   assert.match(body.error, /could not be fetched/);
+});
+
+test('/health is degraded when resources.json does not match the manifest', async () => {
+  const rows = JSON.parse(fixtureText('site/resources.json'));
+  rows[0].summary = 'changed after the manifest was built';
+  const target = app(fakeUpstream({ 'resources.json': JSON.stringify(rows) }));
+  await rpc(target, 'tools/call', { name: 'get_record', arguments: { id: rows[0].id } });
+  const response = await get(target, '/health');
+  assert.equal(response.status, 200);
+  const body = await response.json() as any;
+  assert.equal(body.status, 'degraded');
+  assert.equal(body.snapshot.resources_verified, false);
+});
+
+test('MCP responses carry the same security headers as the other routes', async () => {
+  const response = await post(app(fakeUpstream()), { jsonrpc: '2.0', id: 1, method: 'ping' });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
 });
 
 test('a misconfigured upstream URL is reported, not used', async () => {

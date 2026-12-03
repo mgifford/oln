@@ -10,6 +10,12 @@ import contract from '../../../schemas/mcp-tools.json' with { type: 'json' };
 export interface ToolDefinition {
   name: string;
   description: string;
+  annotations?: {
+    readOnlyHint?: boolean;
+    destructiveHint?: boolean;
+    idempotentHint?: boolean;
+    openWorldHint?: boolean;
+  };
   inputSchema: {
     type: 'object';
     properties: Record<string, PropertySchema>;

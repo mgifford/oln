@@ -70,6 +70,40 @@ test('records that are not approved are never served, even if an upstream lists 
   assert.ok(!all.result.contents[0].text.includes('leaked'));
 });
 
+test('approved records marked private are never served either', async () => {
+  const rows = JSON.parse(fixtureText('site/resources.json'));
+  rows.push({ id: 'private-approved', title: 'Private but approved', summary: 'must stay hidden',
+              review_status: 'approved', visibility: 'private', topics: ['health'], sources: [] });
+  const target = app(fakeUpstream({ 'resources.json': JSON.stringify(rows) }));
+  const search = await rpc(target, 'tools/call', { name: 'search_records', arguments: { query: 'private-approved' } });
+  assert.deepEqual(JSON.parse(search.result.content[0].text), []);
+  const get = await rpc(target, 'tools/call', { name: 'get_record', arguments: { id: 'private-approved' } });
+  assert.equal(get.error.code, -32602);
+  const all = await rpc(target, 'resources/read', { uri: 'oln://resources.json' });
+  assert.ok(!all.result.contents[0].text.includes('private-approved'));
+});
+
+test('topic filters and topic counts ignore case', async () => {
+  const rows = JSON.parse(fixtureText('site/resources.json'));
+  rows.push({ id: 'topic-upper', title: 'Upper', summary: 'upper', review_status: 'approved',
+              topics: ['HTML'], sources: [] });
+  rows.push({ id: 'topic-lower', title: 'Lower', summary: 'lower', review_status: 'approved',
+              topics: ['html'], sources: [] });
+  const target = app(fakeUpstream({ 'resources.json': JSON.stringify(rows) }));
+  const search = await rpc(target, 'tools/call', { name: 'search_records',
+    arguments: { query: '', topic: 'html', limit: 50 } });
+  const ids = JSON.parse(search.result.content[0].text).map((row: { id: string }) => row.id);
+  assert.ok(ids.includes('topic-upper'), 'uppercase record topic matched');
+  assert.ok(ids.includes('topic-lower'), 'lowercase record topic matched');
+  const topics = JSON.parse((await rpc(target, 'tools/call', { name: 'list_topics', arguments: {} }))
+    .result.content[0].text) as Array<{ id: string; records: number }>;
+  assert.equal(topics.filter((topic) => topic.id === 'html').length, 1);
+  assert.ok(!topics.some((topic) => topic.id === 'HTML'));
+  assert.equal(topics.find((topic) => topic.id === 'html')?.records,
+    rows.filter((row: { topics?: string[] }) =>
+      (row.topics ?? []).some((id: string) => id.toLowerCase() === 'html')).length);
+});
+
 test('record text that looks like an instruction is returned as quoted data only', async () => {
   const target = app(fakeUpstream());
   const reply = await rpc(target, 'tools/call', { name: 'get_record', arguments: { id: 'gamma' } });

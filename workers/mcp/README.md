@@ -16,6 +16,10 @@ decision and its limits are in [ADR 0019](../../docs/adr/0019-remote-mcp-reader.
 | `/health` | JSON: status, version, upstream URL, the knowledge snapshot and cache state. To stay cheap it reads only `federation.json` and `graph/manifest.json`, so `resources_verified` is `null` until that instance has loaded `resources.json` for a tool call, then `true` or `false` |
 | `/mcp` | MCP over Streamable HTTP (stateless: POST only; GET and DELETE answer 405) |
 
+`/health` reports `degraded` when a cached `resources.json` no longer matches the manifest or
+when a cached copy is stale. Each cache entry reports `age_seconds` for the content and
+`checked_seconds` since the last successful fetch or `304` revalidation.
+
 ## Tools
 
 The same ten tools and four resources as the local stdio server, defined once in
@@ -24,6 +28,9 @@ The same ten tools and four resources as the local stdio server, defined once in
 `list_sources`, `get_source`, `get_manifest`, `get_neighbors`, `find_paths`,
 `find_shared_sources`, `get_graph_metrics`; resources `oln://llms.txt`,
 `oln://resources.json`, `oln://sources.json`, `oln://federation.json`.
+
+Every tool carries `readOnlyHint`, `destructiveHint: false`, `idempotentHint` and
+`openWorldHint: false`, so clients can discover that the interface is read-only.
 
 ## Connect a client
 
@@ -138,8 +145,9 @@ No secrets are needed or read. Do not add any to `wrangler.jsonc`.
   URL, are ever fetched; redirects are not followed; files over 5 MB are refused. The base URL
   must be https and may not carry credentials, a query or a fragment.
 - **Public only.** The published files hold only approved public records, and the server drops
-  any record that is not `approved` as a second check. It never reads the repository, `local/`,
-  drafts, environment secrets or the file system.
+  any record that is not `approved`, or that carries an explicit `visibility` other than
+  `public`, as a second check. It never reads the repository, `local/`, drafts, environment
+  secrets or the file system.
 - **Read-only.** There are no write tools and no state beyond a cache.
 - **Bounded.** Arguments are type- and length-checked; search returns at most 50 records,
   lists at most 100, paths at most 10 of 6 hops; path search stops after 10,000 queued partial
@@ -187,7 +195,7 @@ isolate's first graph query adds JSON parsing and indexing (up to about 8 ms mea
 a first request can come close to the 10 ms limit. If a node's graph grows much larger, lower
 `path_work_max` and `hops_max` in `schemas/mcp-tools.json`.
 
-The bundle is about 720 KiB (147 KiB gzipped), mostly the MCP SDK and its schema validation.
+The bundle is about 725 KiB (147 KiB gzipped), mostly the MCP SDK and its schema validation.
 
 ## Acceptance check
 

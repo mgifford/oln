@@ -20,6 +20,12 @@
      {
       "name": "search_records",
       "description": "Search approved public records by text and optional topic.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -48,6 +54,12 @@
      {
       "name": "get_record",
       "description": "Get one approved public record by id.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -64,6 +76,12 @@
      {
       "name": "list_topics",
       "description": "List topics with the number of approved records in each.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {},
@@ -73,6 +91,12 @@
      {
       "name": "list_sources",
       "description": "List unique sources, optionally filtered by text (default 20, at most 100; read oln://sources.json for the whole catalogue).",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -93,6 +117,12 @@
      {
       "name": "get_source",
       "description": "Get one source and the records that cite it.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -109,6 +139,12 @@
      {
       "name": "get_manifest",
       "description": "Get the federation manifest for this node.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {},
@@ -118,6 +154,12 @@
      {
       "name": "get_neighbors",
       "description": "List graph neighbors of a record (default 20, at most 100).",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -139,6 +181,12 @@
      {
       "name": "find_paths",
       "description": "Find simple paths between two records (default 3 paths of up to 4 hops; at most 10 paths of 6 hops). The search stops after a fixed amount of work, so a long or crowded path may not be found.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -170,6 +218,12 @@
      {
       "name": "find_shared_sources",
       "description": "List sources a record shares with other records.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {
@@ -186,6 +240,12 @@
      {
       "name": "get_graph_metrics",
       "description": "Get graph counts and the content fingerprint.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
       "inputSchema": {
        "type": "object",
        "properties": {},

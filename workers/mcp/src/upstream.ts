@@ -121,12 +121,14 @@ export class Upstream {
     return entry.sha256;
   }
 
-  cacheStatus(): Array<{ file: string; etag?: string; age_seconds: number; stale: boolean }> {
+  cacheStatus(): Array<{ file: string; etag?: string; age_seconds: number;
+                        checked_seconds: number; stale: boolean }> {
     const now = this.now();
     return [...this.cache.entries()].map(([key, entry]) => ({
       file: FILES[key],
       ...(entry.etag ? { etag: entry.etag } : {}),
       age_seconds: Math.round((now - entry.fetchedAt) / 1000),
+      checked_seconds: Math.round((now - entry.checkedAt) / 1000),
       stale: entry.stale,
     }));
   }
