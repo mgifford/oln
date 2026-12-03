@@ -1,0 +1,134 @@
+{
+  "id": "gdhf-2026-open-models-panel",
+  "type": "resource",
+  "title": "GDHF 2026: 'From Black Box to Open Weights: Empowering Global Health Innovation with Open Models'",
+  "summary": "A spotlight panel sponsored by Google Health on 3 December 2026 about open models in global health. Richa Tiwari (Google) moderated. The panellists were Sunny Virmani (Google), Dr Paisan Ruamviboonsuk (Rajavithi), Dr Rachel Sibande (Gates Foundation), Neeraja Reddy Karna (Intelehealth) and Benjamin Mulyungi (Jacaranda Health). The session description names Google's MedGemma and calls open models 'the foundation for sovereign AI'. MedGemma's weights are published under Google's Health AI Developer Foundations terms. Those terms restrict use and require the restrictions to pass to anyone who receives the model or a derivative; only the accompanying code is Apache 2.0. Only the title slide was photographed, so what was said is not recorded.",
+  "topics": [
+    "health",
+    "ai",
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "title": "GDHF 2026 agenda data (loaded by the public speakers page)",
+      "revision": "read 2026-12-03",
+      "position": "Session s213, 3 December 2026, 12:25 to 13:25, a sponsored spotlight session, livestreamed. The description: open models 'provide weights and can be adapted, fine-tuned, owned, and hosted locally if desired'. The panel will 'explore how open models, such as Google's MedGemma, have enabled and accelerated innovation in community and public health settings and served as the foundation for sovereign AI', building on 'Google's longstanding efforts in the open source space' (Open Health Stack). The speakers' biographies are summarised in this record's notes."
+    },
+    {
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
+      "title": "MedGemma | Health AI Developer Foundations",
+      "revision": "read 2026-12-03",
+      "position": "Calls MedGemma 'Google's collection of open models for medical text and image comprehension, built on Gemma 3'. It lists MedGemma 1.5 (4B multimodal) and MedGemma 1 (4B multimodal, 27B text-only and 27B multimodal). Developers may pursue any use case 'as long as it adheres to the Health AI Developer Foundations terms of use'. MedGemma 'requires validation for specific use cases'."
+    },
+    {
+      "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+      "title": "Health AI Developer Foundations Terms of Use",
+      "revision": "last modified 2024-11-15; read 2026-12-03",
+      "position": "Covers HAI-DEF's models, trained weights and parameters. The 'recipe source code, model inference code, model training code, utility code, and other source code deliverables' are licensed under Apache 2.0. The models are not. Use is restricted by a Prohibited Use Policy and must not include 'any use that could cause a Health Regulatory Authority to deem Google to be a \"manufacturer\" of a medical device'. Anyone who redistributes the models or derivatives, including as a hosted service, must make those restrictions enforceable on recipients, give them a copy of the terms and, when applicable, seek health regulatory authorisation."
+    },
+    {
+      "url": "https://huggingface.co/google/medgemma-4b-it",
+      "title": "google/medgemma-4b-it on Hugging Face",
+      "revision": "read 2026-12-03",
+      "position": "The model is gated. To download it you must log in and agree to the Health AI Developer Foundations terms, and the licence is tagged 'other'."
+    },
+    {
+      "url": "https://opensource.org/ai/open-source-ai-definition",
+      "title": "The Open Source AI Definition 1.0",
+      "revision": "read 2026-12-03",
+      "position": "The Open Source Initiative's definition. An open source AI system must grant the freedoms to use it 'for any purpose and without having to ask for permission', and to study, modify and share it. The requirements apply equally to 'weights and parameters', which must be available under OSI-approved terms. Detailed information about the training data is also required."
+    }
+  ],
+  "claims": [
+    {
+      "id": "open-models-panel-session",
+      "text": "The GDHF 2026 agenda lists the spotlight session 'From Black Box to Open Weights: Empowering Global Health Innovation with Open Models' on 3 December 2026. The speakers are Richa Tiwari, Sunny Virmani, Paisan Ruamviboonsuk, Rachel Sibande, Neeraja Reddy Karna and Benjamin Mulyungi."
+    },
+    {
+      "id": "medgemma-terms",
+      "text": "MedGemma's models are distributed under the Health AI Developer Foundations terms of use. These restrict uses and require redistributors to pass the restrictions on; only the accompanying source code is licensed under Apache 2.0."
+    },
+    {
+      "id": "osaid-any-purpose",
+      "text": "The Open Source AI Definition 1.0 requires that an AI system, including its weights and parameters, can be used for any purpose without asking permission."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "open-models-panel-session",
+      "summary": "The agenda data lists the session, its time and its six speakers.",
+      "limitations": "The agenda as planned; the maintainer's photograph of the stage slide shows the same six names and affiliations.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "medgemma-terms",
+      "summary": "The terms set out the Apache 2.0 grant for code, the use restrictions and the conditions on redistribution.",
+      "limitations": "Last modified 15 November 2024; the Prohibited Use Policy it incorporates was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "medgemma-terms",
+      "summary": "The MedGemma page ties all use to the Health AI Developer Foundations terms.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://huggingface.co/google/medgemma-4b-it",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "medgemma-terms",
+      "summary": "Hugging Face gates the 4B instruction-tuned model behind agreement to the same terms.",
+      "limitations": "Only one MedGemma variant's page was checked.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://opensource.org/ai/open-source-ai-definition",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "osaid-any-purpose",
+      "summary": "The definition states the four freedoms and applies them to weights and parameters.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-open-health-stack",
+    "health-prompts-ulizallama",
+    "gdhf-2026-exhibit-leads",
+    "gdhf-2026-open-source-repositories",
+    "gdhf-2026-ai-commons-day-two",
+    "people-led-ai-in-health",
+    "gov-oss-licensing"
+  ],
+  "next_steps": "Find a recording or summary of the panel. Read the Health AI Developer Foundations Prohibited Use Policy. Ask Jacaranda Health and Intelehealth which open models they use and under what terms. Ask whether 'sovereign AI' here means national hosting, national control of the weights, or both. Ask whether any of these deployments has been tested with screen reader users or with health workers who have low vision, given the panel's links to eye care.",
+  "verification": "unverified",
+  "verification_note": "The session title, time and speakers come from the GDHF agenda data and from one photograph of the stage slide supplied by the maintainer on 2026-12-03. On the same day the MedGemma page, the Health AI Developer Foundations terms, the Hugging Face model page and the Open Source AI Definition were read. The panel's discussion was not recorded.",
+  "notes": "Recorded on 3 December 2026 from a photograph of the stage slide. It shows the title, '3 Dec 2026, 12:25 (GMT+7)', the Google Health mark and the six speakers, matching the forum's agenda data.\n\nWho was on the panel, from their agenda biographies:\n- Dr Richa Tiwari (moderator) is a Program Manager at Google Research, working on partnerships and the impact of health AI models and digital health solutions across Asia-Pacific and Africa.\n- Sunny Virmani is a Group Product Manager at Google leading the Health AI Product team. His team's research covered machine learning for diabetic retinopathy screening.\n- Dr Paisan Ruamviboonsuk is an ophthalmologist and retina specialist in Bangkok. He is Vice-President of the Asia-Pacific Academy of Ophthalmology and an International Trustee of the American Academy of Ophthalmology.\n- Dr Rachel Sibande is Senior Program Officer for Artificial Intelligence at the Gates Foundation, where she leads the Africa AI Scaling Hubs initiative across health, agriculture, education and financial services.\n- Neeraja Reddy Karna is Vice President of Technology at Intelehealth, working on responsible AI and multilingual clinical intelligence.\n- Benjamin Mulyungi is Head of Technology at Jacaranda Health. He is an HL7 FHIR specialist who has built systems including OpenSRP 2.0 and scaled the PROMPTS and PULSE programmes.\n\nConnections in this node. Jacaranda Health says it open-sourced the model behind PROMPTS as UlizaLlama, published without a declared licence (health-prompts-ulizallama). Intelehealth's apps are MPL-2.0 by GitHub's detection, but no repository was found for its Ayu 2.0 decision support (gdhf-2026-exhibit-leads, gdhf-2026-open-source-repositories). The description builds on Open Health Stack, which Google has transferred to the Linux Foundation (health-open-health-stack). Both Virmani's and Ruamviboonsuk's biographies point to retinal screening; whether the panel discussed a joint deployment is not recorded.\n\nEditorial reading, not a source claim. 'Open weights' and 'open source' are different claims, and this session's title moves from one to the other. MedGemma's weights can be downloaded, adapted and hosted locally, as the description says. But they come under terms that restrict use, and anyone who redistributes them must carry those restrictions forward. The Open Source AI Definition requires freedom to use the weights for any purpose without asking permission, so MedGemma does not meet it. Neither does a model with no declared licence. The code around the models is Apache 2.0, which is open source. For a ministry or procurer, the question to ask is which licence covers the weights and what it forbids, not whether the model is 'open'.\n\nEditorial reading, not a source claim. 'Sovereign AI' in the description means control by whoever hosts the model: a government, a hospital or a company. That differs from the Raxa Foundation's personal data sovereignty, where data stays on the individual's device (people-led-ai-in-health). It also differs from Indigenous data sovereignty, which rests authority with the Nation or community. The terms also try to keep Google from being treated as a medical-device manufacturer, so regulatory responsibility falls on whoever deploys the model. Smaller models hosted locally, such as the 4B variants, may cost less energy and work offline. The description presents local hosting as an option, not as a sustainability choice. It does not mention accessibility.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the agenda data, the MedGemma page, its terms, the Hugging Face model page and the Open Source AI Definition, transcribed the photographed slide, and drafted this record; the maintainer supplied the photograph",
+      "at": "2026-12-03"
+    }
+  ]
+}
