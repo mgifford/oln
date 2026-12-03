@@ -5,19 +5,19 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-02, `main` at `117601b` (pull requests 13, 14, 16 and 17: skill sheets, pinned revisions, review scaffold) |
-| Knowledge records | 52 public and approved; 7 pending candidates (GDHF 2026) unpublished |
-| Source references / unique URLs | 262 / 256 |
-| Sources with a readable title | 49 |
-| Evidence items | 35, across 13 records |
-| Verification | 12 partially verified, 40 unverified, 0 verified |
-| Research questions | 4 (2 open, 1 testing, 1 answered) |
+| Measured | 2026-12-03, working tree on `main` at `037e401` (typed sources and skill inventories; pull requests 24 and 26) |
+| Knowledge records | 59 public and approved; 8 pending candidates unpublished |
+| Source references / unique URLs | 290 / 278 |
+| Sources with a readable title | 58 |
+| Evidence items | 57, across 18 records |
+| Verification | 17 partially verified, 42 unverified, 0 verified |
+| Research questions | 5 (3 open, 1 testing, 1 answered) |
 | Experiments | 1 (supported) |
 | Explicit relationships | 1 (`contextual-difference`) |
 | Tracked sources / reviewed | 17 / 17 |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
-| Scopes in use | public 59 (52 approved, 7 pending), team 0, private 0 |
-| Tests | 356, passing on 3.9 and 3.12 (CI, pull request 16) and on 3.9.6 locally |
+| Scopes in use | public 67 (59 approved, 8 pending), team 0, private 0 |
+| Tests | 403, passing on 3.9.6 locally; CI runs the suite on every pull request |
 | Site | static, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -59,6 +59,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Skill reviews open | 3, in `docs/HUMAN-TODO.md`. Each needs a person to read the upstream at its pinned revision; no field records a review that found nothing to change |
 | Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Skill inventory | Implemented and tested: `skill-inventory` reads each approved collection at its pinned revision and writes `reports/skills/<id>.json` (name, "use when" description, licence, version, path, hash). 64 skill files across three collections; 2 without front matter; 9 duplicated names in zivtech. Catalogue, not adoption; network only on demand; reports committed |
+| Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Seven approved projects and three skill records name no typed surface yet; one project is pending (ADR 0018) |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |

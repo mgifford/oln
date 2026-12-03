@@ -34,6 +34,18 @@ class TestBuild(unittest.TestCase):
             exported = json.loads((root / 'site/resources.json').read_text())
             self.assertEqual([r['id'] for r in exported], ['approved-sentinel'])
 
+    def test_typed_source_role_is_exported_and_rendered(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(
+                id='typed', title='Typed record', review_status='approved',
+                sources=[{'url': 'https://github.com/example/project', 'role': 'repository',
+                          'position': 'The project repository.'}])])
+            build(root)
+            exported = json.loads((root / 'site/resources.json').read_text())
+            self.assertEqual(exported[0]['sources'][0]['role'], 'repository')
+            page = (root / 'site/index.html').read_text()
+            self.assertIn('<span class="meta">repository</span>', page)
+
     def test_llms_txt_lists_the_machine_files(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', title='One', review_status='approved',
