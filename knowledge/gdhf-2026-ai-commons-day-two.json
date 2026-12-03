@@ -1,0 +1,112 @@
+{
+  "id": "gdhf-2026-ai-commons-day-two",
+  "type": "resource",
+  "title": "GDHF 2026 day two: AI Commons for Global Health on clinical decision support, AI evals and evaluating AI before procurement",
+  "summary": "Three talks on 3 December 2026 carrying the AI Commons for Global Health mark. Amarynth Sichel (CHAI) explained why a clinical decision support working group chose shared building blocks over a reference architecture, leaving clinical products to innovators. Shubs Upadhyay and Fred Hersch set out a four-phase AI evaluation lifecycle and a white paper due in January 2027. Aman Dalmia (The Agency Fund) argued that governments should build their own evaluations before issuing a request for proposals, because vendors test on their own data. The record draws on photographed slides; the Open Health Stack Software Foundation's pages confirm AI Commons and evals work, but not these plans.",
+  "topics": [
+    "health",
+    "ai",
+    "open-source",
+    "interoperability",
+    "procurement",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/speakers-2026",
+      "title": "GDHF 2026 speakers",
+      "revision": "read 2026-12-03",
+      "position": "Lists Amarynth Sichel (Clinton Health Access Initiative), Shubs Upadhyay (Global Perspectives on Digital Health), Fred Hersch (Google) and Aman Dalmia (The Agency Fund). It gives no session titles."
+    },
+    {
+      "url": "https://ohs.foundation/projects",
+      "title": "Open Health Stack Software Foundation: Projects",
+      "revision": "read 2026-12-03",
+      "position": "AI Commons is listed as an active pillar developed with WHO, with an active WHO verifiable-AI partnership and active Evals & Benchmarks work. No CDSS working group is listed."
+    },
+    {
+      "url": "https://ohs.foundation/community",
+      "title": "Open Health Stack Software Foundation: Community",
+      "revision": "read 2026-12-03",
+      "position": "Working groups are forming under AI Commons; the page also announced a planned community gathering at GDHF '26."
+    },
+    {
+      "url": "https://ohs.foundation/blog/blog-launch-announcement",
+      "title": "Building blocks for the future of global digital health — introducing the OHS Software Foundation",
+      "position": "The foundation's launch post of 9 July 2026, whose title appears on the closing slide of the evals talk. Not read in full for this record."
+    },
+    {
+      "url": "https://www.gdhf.digital/programme",
+      "title": "GDHF 2026 programme",
+      "position": "Lists a Penda Health session on a pragmatic randomised trial of an LLM clinical decision support system in African primary care; the CDSS and evals talks are not listed on the public page."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ai-commons-day-two-speakers",
+      "text": "Amarynth Sichel of CHAI, Shubs Upadhyay of Global Perspectives on Digital Health, Fred Hersch of Google and Aman Dalmia of The Agency Fund were speakers at GDHF 2026."
+    },
+    {
+      "id": "ai-commons-evals-active",
+      "text": "The Open Health Stack Software Foundation lists AI Commons, including evals and benchmarks work, as active, with working groups forming."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/speakers-2026",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-commons-day-two-speakers",
+      "summary": "The speakers page lists all four names with these affiliations.",
+      "limitations": "The page does not say which session each spoke in; the session details come from photographs.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://ohs.foundation/projects",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-commons-evals-active",
+      "summary": "The projects page marks AI Commons and its Evals & Benchmarks work as active.",
+      "limitations": "The foundation's own description; no repository or published evals tooling was linked from that section when read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://ohs.foundation/community",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-commons-evals-active",
+      "summary": "The community page says working groups are forming under the AI Commons pillar.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-open-health-stack",
+    "gdhf-2026-exhibit-leads",
+    "who-smart-guidelines",
+    "who-dpi-h-reference-architecture",
+    "gdhf-2026-summary",
+    "gdhf-2026-open-source-status",
+    "health-procurement-accessibility-ai",
+    "gov-oss-procurement"
+  ],
+  "next_steps": "Look for the evals white paper in January 2027, any published CDSS working group charter and any procurement evaluation guide from the AI Commons. Check whether the shared building blocks (localisation files, EMR middleware pattern, guardrail pattern, terminology dictionary) are released under an open licence. Ask the groups whether accessibility and the environmental cost of model use are in scope, and whether procurers' test cases could include disabled health workers and patients.",
+  "verification": "unverified",
+  "verification_note": "Slide content was read from fifteen photographs supplied by the maintainer on 2026-12-03. On the same day the GDHF speakers and programme pages and the foundation's projects, community and blog pages were read. The slide decks themselves were not found online.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "transcribed the photographed slides, checked the speakers and foundation pages cited, and drafted this record; the maintainer supplied the photographs",
+      "at": "2026-12-03"
+    }
+  ],
+  "notes": "Recorded on 3 December 2026, the forum's second day, from fifteen photographs of three morning talks supplied by the maintainer. Slide wording is read from the photographs, not quoted from published decks. The first two talks carry the Open Health Stack Software Foundation (OHS-SF) and 'AI Commons for Global Health' marks, and the third carries the AI Commons mark. Speakers' names and affiliations match the forum's public speakers page. The contact email addresses and chat invitation on one closing slide are left out.\n\nClinical decision support working group. Amarynth Sichel of the Clinton Health Access Initiative (CHAI) presented a working group on clinical decision support systems (CDSS). Under 'From blueprint to building blocks', the group started out to build a reference architecture for CDSS: innovators were learning the same lessons in isolation, LLM-enabled CDSS needs different design choices, and a reference would give everyone a starting point. An 'AHTS workshop', an innovators showcase and interviews taught three things: everyone needs something slightly different, bottlenecks shift every six months and faster each time, and demand signals matter. The group landed instead on specific building blocks where 'the Commons' can support innovators, and on space for builders to share practice and 'build shared muscle'.\n\nSix principles define a problem as 'CDSS-working-group-shaped':\n1. Everyone has it and no one competes on it.\n2. It is driven by innovator insights.\n3. Many builders benefit.\n4. No one else already owns it: 'Evals, Data, WHO and OHS aren't already covering it'.\n5. It builds on standards that work, suggesting light 'small s' standards where none exist.\n6. Several teams want it and a partner will lead and help fund it.\n\nThe priorities slide assigns a call to each candidate building block:\n- Input capture: handed off to the Data and Evals groups.\n- Knowledge and grounding: a priority, landing as localisation of guidelines plus local context, coordinated with WHO SMART and 'Assured AI'.\n- Clinical reasoning core: a practice, sharing deterministic-versus-LLM design lessons.\n- Routing and facility context: split, with facility context going to localisation and routing to builders.\n- Safety and guardrails: a priority, as a guardrail and escalation pattern, with privacy going to the Data group.\n- Data and interoperability: a priority, as solutions-to-EMR middleware, coordinated with OHS-SF and OpenMRS.\n- Deployment: a constraint, meaning offline use and cost optimisation.\n\nThe Commons would work on three inputs:\n- Localisation: facility context and machine-readable guidelines. Problems named: each builder writes its own localisation specs, SMART content errors have no owner, and tools cannot see local stock or referrals.\n- Solutions-to-EMR middleware. Problems named: teams build their own EMR bridges, there is no shared FHIR pattern, and many tools are not FHIR-based. Proposed: a reference pattern with OHS and reuse of OpenMRS concept mapping.\n- A guardrail and escalation pattern: when to hard-stop, label or escalate, building on 'guardrail concepts from Fred and others'. Problems named: human review erodes over time and false alarms cost clinician trust.\n\nPractice areas, where groups would 'build muscle together':\n- The split between a deterministic rules floor and LLM design.\n- Keeping pace as models change: regular model-update sessions and shared model comparisons.\n- Cost-lean, offline-first design: 'subsidized tokens won't last', so cost-per-interaction benchmarks and offline deployment patterns.\n- 'Small s' terminology standards: a minimum terminology dictionary and shared AI mapping tools, because mapping to SNOMED, ICD and LOINC is slow and done team by team.\nDifferential diagnosis, triage and treatment planning, care-level routing, and 'the CDS app and its UX' are marked as products that innovators own, not the Commons.\n\nAI evaluation across the lifecycle. Dr Shubs Upadhyay of Global Perspectives on Digital Health and Fred Hersch of Google presented 'AI evals across the lifecycle: the shared tooling and best practice that makes it easier to deploy safe, effective AI for global health', dated GDHF Bangkok, 3 December 2026. The lifecycle has four phases: defining good, model selection, application development and staging, and monitoring and continuous quality improvement. This matches the four-phase draft handed out on day one (see gdhf-2026-exhibit-leads). The plan runs in three stages: consult and map from October to December 2026, with fortnightly calls from a first-phase kick-off on 26 October; publish and propose in January 2027, with a white paper; and build and steward 'from month 5', with a fortnightly technical group, open modules, an eval playbook and ongoing learning. Participants can co-design (stress-test the framework, map personas and journeys), demo an eval harness or rubric in a ten-minute slot, or contribute to the white paper and lead a technical workstream. The closing slide points to the foundation's get-involved and community pages and shows its July 2026 launch post, 'Building blocks for the future of global digital health'.\n\nEvaluating AI before procurement. Aman Dalmia of The Agency Fund presented a procurement talk. Slide 2 is headed 'Governments must select best-fit AI solutions for health systems'. Its points:\n- Many governments lack clear procurement guidelines for AI-for-health solutions.\n- The priority is avoiding harm: wrong medical advice, unsafe responses and political answers.\n- '4 of 4 teams we interviewed said evaluations are a key bottleneck'.\n- Decision cycles take about three years, and 'solutions are sometimes selected based on networks, not evidence'.\nThe common procurement workflow shown has five steps: a vendor intake form, committee review on historical data and voting, a pre-pilot on the buyer's own data, a pilot in selected clinical units, and wide-scale deployment with monitoring. Under 'Vendors test on their own data', three vendors report 95, 97 and 92 per cent. The slide says those scores cannot be compared, because each vendor chose its own data. Buyers cannot see which scenarios, languages or risky cases were tested, '95% accurate' means something different for each vendor, and the tests may not match the buyer's health workers, languages or guidelines.\nBefore the request for proposals, procurers should build their own evaluation, independent of vendors, in three steps: define test cases (the scenarios the deployed AI must handle well), define success criteria for each case, and build 'aligned LLM judges', automated evaluation that agrees with the buyer's experts. A further slide warns that procurers 'can't blindly trust an LLM judge'. Its two examples of bias: judges prefer longer responses even when a shorter one is better, and they prefer their own model family. In the illustration, an OpenAI model judge gives an OpenAI response 9 out of 10 and an equally good Anthropic response 6 out of 10; the slide does not name the models or the test set. The closing ask is for introductions to governments or teams about to buy a health AI solution who are willing to try and co-create an evaluation calibrated to their procurement needs.\n\nWhat the foundation publishes. On 3 December 2026 its projects page lists AI Commons as an active pillar, 'developed with the WHO and ecosystem partners'. That pillar includes an active verifiable-AI partnership with WHO and active 'Evals & Benchmarks' work on 'open tooling and shared datasets'. Its community page says working groups are forming under AI Commons. No page found describes the CDSS working group, the evals timeline or the white paper. The forum programme also lists a Penda Health session on lessons from 'the first pragmatic RCT of an LLM clinical decision support system in African primary care'; it was not attended or checked.\n\nEditorial reading, not a source claim. The CDSS group draws an explicit line: shared inputs and practice in the Commons, clinical products and their interfaces with each innovator. That line decides what will be open. Localisation files, middleware patterns and guardrail patterns could be shared, while the apps clinicians use may not be, and accessibility for clinicians and patients who are disabled then rests with each product. No slide photographed mentions accessibility. 'SMART content errors, no owner' echoes the stewardship gap in WHO's SMART Guidelines tooling (who-smart-guidelines). Solutions-to-EMR middleware and a minimum terminology dictionary sit close to the WHO-ITU DPI-H draft's Computable Decision Support Engine, Terminology Service and Logical Information Model Repository. 'Cost-lean, offline-first' and 'subsidized tokens won't last' treat sustainability as cost; the energy or environmental footprint of model use is not mentioned, although offline and smaller local models bear on both.\n\nEditorial reading, not a source claim. The procurement argument has a direct parallel in accessibility. A vendor's own accessibility conformance report also describes tests the buyer did not choose, on content, assistive technologies and users the buyer cannot see. The remedy proposed for AI works there too: buyer-defined test cases, success criteria and checks run on the buyer's own context before award. None of the three talks' photographed slides mentions accessibility. 'Unsafe responses' and 'wrong medical advice' are the harms named, not exclusion of disabled health workers or patients. Test cases written by procurers could include them."
+}
