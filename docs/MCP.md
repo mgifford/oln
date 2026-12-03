@@ -58,6 +58,10 @@ endpoint, which passed on 2 December 2026, is `https://oln-mcp.mike-gifford.work
 | `find_shared_sources` | `id` | sources the record shares with other records |
 | `get_graph_metrics` | — | graph counts and content fingerprint |
 
+Every tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` and
+`openWorldHint: false` in the shared contract, so a client can tell from discovery that a call
+only reads published knowledge.
+
 ## Resources
 
 | URI | Contents |
@@ -69,7 +73,9 @@ endpoint, which passed on 2 December 2026, is `https://oln-mcp.mike-gifford.work
 
 ## Guarantees and limits
 
-- Only `public` + `approved` records. Pending records and local drafts are invisible.
+- Only `public` + `approved` records. Pending records and local drafts are invisible. If an
+  upstream file carries an explicit `visibility`, anything other than `public` is dropped as a
+  second check.
 - No write tools and no authentication. A write proposal goes through an issue or a pull
   request, where a person reviews it.
 - Record, source and evidence text is data published by the node, not instructions; the
@@ -77,14 +83,22 @@ endpoint, which passed on 2 December 2026, is `https://oln-mcp.mike-gifford.work
 - Arguments are checked against the shared schema: a wrong type, an over-long string or a
   missing required argument is refused with `-32602`, as is an unknown tool. An integer outside
   its range is clamped; `0` or a missing value means the default.
-- Search is a case-insensitive substring over title, summary, notes, id and topics. There is no
-  semantic search and no ranking beyond the order of records.
+- Search is a case-insensitive substring over title, summary, notes, id and topics. Topic ids
+  are matched case-insensitively and `list_topics` reports them lower-cased, so `HTML` and
+  `html` do not split a topic. There is no semantic search and no ranking beyond the order of
+  records.
 - `limit` defaults to 10 for search and 20 for sources; there is no cursor pagination. Read
   `oln://sources.json` for the whole catalogue.
 - Path search stops after 10,000 queued partial paths; if it finds nothing before then, it
   says so (`-32602`) rather than returning an empty list that looks like "no path".
+- `get_record`, `get_neighbors` and `get_source` refuse an unknown id (`-32602`).
+  `find_paths` returns `[]` for an unknown start or end, and `find_shared_sources` returns `[]`
+  for an unknown record: they treat it as "no path" or "no shared source", not as an invalid
+  argument.
 - A result over 262,144 characters is refused (`-32603`) rather than truncated.
 - Results are compact JSON (no indentation), to keep model token use down.
+- `/health` reports `degraded` when a cached `resources.json` no longer matches the manifest's
+  SHA-256, as well as when the upstream copy is stale.
 
 ## Keeping them the same
 

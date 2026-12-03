@@ -164,8 +164,9 @@ export function createApp(options: AppOptions) {
       const expected = federation.resources_sha256 as string | undefined;
       const cache = upstream.cacheStatus();
       const stale = cache.some((entry) => entry.stale);
+      const verified = resourcesSha === undefined ? null : resourcesSha === expected;
       return json({
-        status: stale ? 'degraded' : 'ok',
+        status: verified === false || stale ? 'degraded' : 'ok',
         ...base,
         upstream: upstream.base.toString(),
         snapshot: {
@@ -174,7 +175,7 @@ export function createApp(options: AppOptions) {
           record_count: federation.record_count,
           resources_sha256: expected,
           graph_fingerprint: graph.fingerprint,
-          resources_verified: resourcesSha === undefined ? null : resourcesSha === expected,
+          resources_verified: verified,
         },
         cache: { ttl_seconds: Math.round(upstream.ttlMs / 1000), files: cache,
                  stats: upstream.stats },
@@ -230,7 +231,14 @@ export function createApp(options: AppOptions) {
         }
         request = new Request(request, { body });
       }
-      return mcp(request, {}, ctx);
+      const response = await mcp(request, {}, ctx);
+      const headers = new Headers(response.headers);
+      for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
     },
   };
 }

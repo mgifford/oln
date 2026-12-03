@@ -119,6 +119,23 @@ class TestBounds(unittest.TestCase):
             self.assertEqual(search.call_args.args[3:],
                              (mcp_server.MAX_HOPS, mcp_server.MAX_PATHS))
 
+    def test_topic_ids_are_case_insensitive(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='upper', topics=['HTML'], review_status='approved'),
+                record(id='lower', topics=['html'], review_status='approved'),
+            ])
+            found = mcp_server.handle(root, 'tools/call', {
+                'name': 'search_records',
+                'arguments': {'query': '', 'topic': 'html', 'limit': 50}})
+            ids = [item['id'] for item in
+                   json.loads(found['content'][0]['text'])]
+            self.assertEqual(set(ids), {'upper', 'lower'})
+            listed = mcp_server.handle(root, 'tools/call',
+                                       {'name': 'list_topics', 'arguments': {}})
+            self.assertEqual(json.loads(listed['content'][0]['text']),
+                             [{'id': 'html', 'records': 2}])
+
     def test_source_list_is_short_and_compact_unless_asked(self):
         rows = [record(id=f'r{index}', review_status='approved',
                        sources=[{'url': f'https://example.org/{index}'}])

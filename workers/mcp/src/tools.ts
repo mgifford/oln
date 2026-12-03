@@ -20,6 +20,7 @@ interface PublicRecord {
   topics?: string[];
   verification?: string;
   review_status?: string;
+  visibility?: string;
   [key: string]: unknown;
 }
 
@@ -43,7 +44,8 @@ async function records(upstream: Upstream): Promise<PublicRecord[]> {
   const rows = await upstream.json<PublicRecord[]>('resources');
   if (!Array.isArray(rows)) throw new ToolError(INTERNAL_ERROR, 'upstream resources.json is not a list');
   return rows.filter((row) => row && typeof row.id === 'string'
-    && (row.review_status === undefined || row.review_status === 'approved'));
+    && (row.review_status === undefined || row.review_status === 'approved')
+    && (row.visibility === undefined || row.visibility === 'public'));
 }
 
 async function graph(upstream: Upstream): Promise<Graph> {
@@ -71,12 +73,12 @@ export async function callTool(upstream: Upstream, name: string, rawArgs: unknow
       const [rows, federation] = await Promise.all([records(upstream),
         upstream.json<Federation>('federation')]);
       const query = String(args.query ?? '').trim().toLowerCase();
-      const topic = String(args.topic ?? '').trim();
+      const topic = String(args.topic ?? '').trim().toLowerCase();
       const limit = intArg(args, 'limit', LIMITS.search_default, LIMITS.search_max);
       const found = [];
       for (const record of rows) {
         const topics = record.topics ?? [];
-        if (topic && !topics.includes(topic)) continue;
+        if (topic && !topics.some((id) => String(id).toLowerCase() === topic)) continue;
         const haystack = ['id', 'title', 'summary', 'notes']
           .map((key) => String(record[key] ?? '')).join(' ') + ' ' + topics.join(' ');
         if (query && !haystack.toLowerCase().includes(query)) continue;
@@ -95,7 +97,10 @@ export async function callTool(upstream: Upstream, name: string, rawArgs: unknow
     case 'list_topics': {
       const counts = new Map<string, number>();
       for (const record of await records(upstream)) {
-        for (const topic of record.topics ?? []) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+        for (const topic of record.topics ?? []) {
+          const id = String(topic).trim().toLowerCase();
+          counts.set(id, (counts.get(id) ?? 0) + 1);
+        }
       }
       return text([...counts.keys()].sort().map((id) => ({ id, records: counts.get(id) })));
     }

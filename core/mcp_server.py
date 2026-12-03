@@ -126,11 +126,12 @@ def _call(root, name, args):
     if name == 'search_records':
         rows = _rows(root)
         query = args.get('query', '').strip().lower()
-        topic = args.get('topic', '').strip()
+        topic = args.get('topic', '').strip().lower()
         limit = _int(args, 'limit', LIMITS['search_default'], LIMITS['search_max'])
         found = []
         for record in rows:
-            if topic and topic not in record.get('topics', []):
+            if topic and topic not in (str(value).lower()
+                                       for value in record.get('topics', [])):
                 continue
             haystack = ' '.join(str(record.get(key, '')) for key in
                                 ('id', 'title', 'summary', 'notes'))
@@ -154,7 +155,8 @@ def _call(root, name, args):
         counts = {}
         for record in _rows(root):
             for topic in record.get('topics', []):
-                counts[topic] = counts.get(topic, 0) + 1
+                key = str(topic).strip().lower()
+                counts[key] = counts.get(key, 0) + 1
         return _text_result([{'id': topic, 'records': count}
                              for topic, count in sorted(counts.items())])
     if name in ('list_sources', 'get_source'):
