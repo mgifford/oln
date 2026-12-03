@@ -1,0 +1,81 @@
+{
+  "id": "people-led-ai-in-health",
+  "type": "resource",
+  "title": "People-Led AI in Health: a consortium charter on consent and health data for AI (New Delhi, February 2026)",
+  "summary": "A one-day conference on 7 February 2026 in New Delhi, organised by RAXA Consulting. A consortium of research, policy and advocacy organisations set out to prepare a collaborative charter on the ethical and consensual use of personal and sensitive health data in health AI. The only source read is IT for Change's note on taking part. It says its input argued for moving away from individual rights protections and towards collective uses of health data, centred on public health and the social value of data. No charter, participant list or organiser page was found. Another participant raised the event with the maintainer at GDHF 2026.",
+  "topics": [
+    "health",
+    "ai",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://itforchange.net/people-led-ai-health/",
+      "title": "People-Led AI in Health | IT for Change",
+      "revision": "read 2026-12-03",
+      "position": "IT for Change's event note. The conference 'People-Led AI in Health' was held on 7 February 2026 at the Kamaladevi Complex, New Delhi, organised by RAXA Consulting. Abhineet Nayyar, IT for Change's Senior Associate for research and policy engagement, took part. The session's goal was 'to prepare a collaborative charter on ethical and consensual use of personal and sensitive health data in the development and use of health-AI technologies'. IT for Change's input aimed at 'reframing the conversation away from individual rights protections and towards more collective imaginations of health data utilization'. The page names no other participants and links no charter."
+    },
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "title": "GDHF 2026 agenda data (loaded by the public speakers page)",
+      "revision": "read 2026-12-03",
+      "position": "Session s211, 'Edge AI for Impact: Bringing Intelligence Closer to People', on 3 December 2026, is a sponsored spotlight session with Surajit Nundy (Raxa Health), SV Krishnan (HearSight Audio Vision), Ittichai Phoomsirivilai (GreenIO) and Sharon Alalouf (Qualcomm). Nundy's biography says he founded Raxa and works on 'privacy-centric, on-device AI', 'local-first data systems, and user data sovereignty in healthcare'. It does not mention People-Led AI in Health or RAXA Consulting."
+    }
+  ],
+  "claims": [
+    {
+      "id": "people-led-ai-charter-goal",
+      "text": "People-Led AI in Health, organised by RAXA Consulting in New Delhi on 7 February 2026, aimed to prepare a collaborative charter on the ethical and consensual use of personal and sensitive health data in health AI."
+    },
+    {
+      "id": "people-led-ai-itfc-collective",
+      "text": "IT for Change's input to People-Led AI in Health argued for moving from individual rights protections towards collective uses of health data, centred on public health."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://itforchange.net/people-led-ai-health/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "people-led-ai-charter-goal",
+      "summary": "IT for Change's event note gives the date, venue, organiser and the session's goal.",
+      "limitations": "A participant's account, not the organiser's. It does not say whether a charter was finished or published, or who else took part.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://itforchange.net/people-led-ai-health/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "people-led-ai-itfc-collective",
+      "summary": "The note describes IT for Change's own input in these terms.",
+      "limitations": "IT for Change describing its own position; whether the consortium adopted it is not stated.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-ai-commons-day-two",
+    "gdhf-2026-india-nha-abdm",
+    "health-cross-border-data-sharing",
+    "health-indigenous-data-governance",
+    "who-dpi-h-reference-architecture"
+  ],
+  "next_steps": "Find the charter, if it was published, and the list of consortium members. Find RAXA Consulting's own page for the event, and confirm whether it is the same organisation as Raxa Health. Ask the person who raised it at GDHF where the charter stands. Check whether the charter covers how consent is obtained from people with disabilities, people with low literacy and people who use assistive technology, and who speaks for them in any collective decision about their data.",
+  "verification": "unverified",
+  "verification_note": "Only IT for Change's event note was found for the conference itself; it was read on 2026-12-03. Web searches that day for the event name, the charter and RAXA Consulting found nothing else. Raxa's website, raxa.io, shows only a sign-in application. The GDHF agenda data was read the same day. Who raised the event at GDHF is not recorded.",
+  "notes": "Recorded on 3 December 2026. Another participant at the Global Digital Health Forum mentioned People-Led AI in Health to the maintainer, who did not record who it was.\n\nWhat the source says. IT for Change published a short note on taking part. The conference was held on 7 February 2026 at the Kamaladevi Complex in New Delhi and organised by RAXA Consulting. IT for Change joined a consortium of research, policy and advocacy organisations. The session aimed to prepare a collaborative charter on the ethical and consensual use of personal and sensitive health data in developing and using health-AI technologies. IT for Change says its input centred public health as a core pillar of digital innovation and the social value of data. It argued for 'reframing the conversation away from individual rights protections and towards more collective imaginations of health data utilization'. The note names no other organisation, links no charter and gives no next step.\n\nWhat was not found. No organiser page, charter, participant list or report was found on 3 December 2026. The GDHF 2026 agenda lists Surajit Nundy of Raxa Health in a sponsored spotlight session on edge AI the same day. His biography says he founded Raxa and works on privacy-centric, on-device AI and user data sovereignty in health care. Whether Raxa Health and RAXA Consulting, the organiser IT for Change names, are the same organisation is not confirmed. That edge AI session's description also names accessibility among its themes, and one of its speakers is from HearSight Audio Vision; it was not attended or checked.\n\nEditorial reading, not a source claim. A charter on consent has to say how consent is obtained, not only whether. Nothing on the page mentions people with disabilities, low literacy or limited access to devices. For them, consent screens, spoken explanations and the way a request reaches them through assistive technology decide whether consent is real. IT for Change's shift towards collective governance changes that question rather than removing it. If decisions about health data are made collectively, it matters who represents disabled people in that collective.\n\nEditorial reading, not a source claim. Three positions on health data for AI sit side by side in this node, and they should not be merged. IT for Change frames the data as a collective resource for public health. The AI Commons for Global Health frames data exchange as a marketplace 'grounded in fair value exchange' (see gdhf-2026-ai-commons-day-two). On-device, local-first designs keep data with the individual. Indigenous data governance, recorded separately (see health-indigenous-data-governance), rests collective authority with the Nation or community that owns the data. That is a different basis from a public-health collective, and the two should be read apart.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read IT for Change's note and the GDHF agenda data, searched for the charter and the organiser, and drafted this record; the maintainer supplied the link and the context",
+      "at": "2026-12-03"
+    }
+  ]
+}
