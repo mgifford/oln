@@ -187,6 +187,11 @@
           "title": {
             "type": "string",
             "description": "Human-readable label for the link. Rendered instead of the URL when present."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["repository", "api", "mcp", "data", "documentation", "skills"],
+            "description": "Optional. Marks the source as a surface of the project itself rather than a citation. repository means the project's own code home, not a dependency or a cited file."
           }
         }
       }

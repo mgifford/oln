@@ -29,6 +29,11 @@ EVIDENCE_TYPES = ('standard', 'research', 'primary-documentation', 'professional
                   'automated-test', 'experiment')
 EVIDENCE_STANCES = ('supports', 'challenges', 'informs')
 
+# A source is a citation by default. A role marks it as a surface of the project itself:
+# its own code home, an API, an MCP server, data, documentation, or published skills.
+# `repository` means the project's own repository, never a dependency or a cited file.
+SOURCE_ROLES = ('repository', 'api', 'mcp', 'data', 'documentation', 'skills')
+
 # A question has a life beyond publication: it is open, being tested, or settled.
 QUESTION_STATUSES = ('open', 'testing', 'answered', 'abandoned')
 EXPERIMENT_RESULTS = ('supported', 'refuted', 'inconclusive', 'incomplete')

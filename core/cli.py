@@ -995,6 +995,31 @@ def cmd_software_update(root, args):
     return 0
 
 
+def cmd_surfaces(root, args):
+    from .build import records
+    from .surfaces import coverage, render, summary
+    entries = coverage(records(root))
+    print(render(entries))
+    counts = summary(entries)
+    totals = ', '.join(f'{role} {count}' for role, count in counts['role_totals'].items()
+                       if count)
+    print()
+    print(f'{counts["records"]} record(s); {counts["with_surface"]} name a surface; '
+          f'{counts["gaps"]} have a gap'
+          + (f'; role totals: {totals}' if totals else ''))
+    for entry in entries:
+        if entry['missing']:
+            print(f'gap: {entry["id"]} has no {", ".join(entry["missing"])} source')
+    if args.json:
+        path = Path(args.json)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({'schema_version': 1, 'kind': 'surface-coverage',
+                                    'summary': counts, 'records': entries},
+                                   indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        print(f'wrote {args.json}')
+    return 0
+
+
 def cmd_skill_inventory(root, args):
     from .skill_inventory import write_inventories
     paths, errors = write_inventories(root, args.record, args.out or None)
@@ -1244,6 +1269,9 @@ def build_parser():
     share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
     share.add_argument('id')
 
+    surfaces = sub.add_parser('surfaces',
+                               help='report typed sources: repository, api, mcp, skills')
+    surfaces.add_argument('--json', default='', help='write the coverage as JSON to this path')
     inventory = sub.add_parser('skill-inventory',
                                  help='inventory the skills a collection publishes (network)')
     inventory.add_argument('--record', action='append', default=[],
@@ -1428,6 +1456,7 @@ def main(argv=None):
         'export-template': cmd_export_template, 'share': cmd_share,
         'skill-review': cmd_skill_review,
         'skill-inventory': cmd_skill_inventory,
+        'surfaces': cmd_surfaces,
         'graph': cmd_graph,
         'export-bookmarks': cmd_export_bookmarks,
         'import-bookmarks': cmd_import_bookmarks,
