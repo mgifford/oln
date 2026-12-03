@@ -1,0 +1,202 @@
+{
+  "id": "openimis",
+  "type": "project",
+  "title": "openIMIS",
+  "summary": "Open-source software for running health insurance, cash transfer and other social protection schemes, begun in Tanzania in 2012 and governed by an initiative funded by Germany, Switzerland and the European Union. Its core is licensed AGPL-3.0 with an added Swiss-law clause, it reports use in 14 countries, and its digital public good listing, last evaluated in March 2024, has had a renewal under review since August 2025.",
+  "topics": [
+    "health",
+    "open-source",
+    "digital-public-goods",
+    "licensing",
+    "interoperability",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://openimis.org/",
+      "title": "openIMIS",
+      "position": "The project's home page: open source, a 'certified digital public good', more than 43 million beneficiaries in 14 countries (self-reported), and its solutions."
+    },
+    {
+      "url": "https://openimis.org/what-openimis",
+      "title": "What is openIMIS?",
+      "position": "Modules, HL7 FHIR exchange with DHIS2 and medical record systems, and local companies as part of the sustainability model."
+    },
+    {
+      "url": "https://openimis.org/origins",
+      "title": "Origins",
+      "position": "History from the 2012 Tanzanian system through Cameroon, Nepal, the 2016 initiative, the AGPL-3.0 licence chosen by SDC, publication on GitHub in 2018 and the modular rewrite."
+    },
+    {
+      "url": "https://openimis.org/community",
+      "title": "Community",
+      "position": "The Funders Group (BMZ, SDC, European Union), Coordination Desk, committees, and the AeHIN and KeHIA knowledge hubs."
+    },
+    {
+      "url": "https://openimis.org/health-insurance",
+      "title": "Health Insurance",
+      "position": "Supported health insurance processes, AI-supported claims review, FHIR links to DHIS2 and openMRS, and the countries listed as implementations."
+    },
+    {
+      "url": "https://openimis.org/ai-claims-solution",
+      "title": "AI Claims Solution",
+      "position": "Rule-based and machine-learning methods for sorting, categorising and detecting anomalies in claims."
+    },
+    {
+      "url": "https://openimis.org/blog/investments-digital-self-reliance-openimis-contributes-digital-sovereignty",
+      "title": "Investments in digital self-reliance: How open source solutions like openIMIS contribute to digital sovereignty",
+      "position": "openIMIS's account of Burundi's cash-for-jobs programme moving to an openIMIS-based system by May 2025."
+    },
+    {
+      "url": "https://github.com/openimis",
+      "title": "openIMIS on GitHub",
+      "revision": "searched 2026-12-03",
+      "position": "178 repositories; GitHub's licence detection reports NOASSERTION for most of the core repositories."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openimis/openimis-be_py/develop/LICENSE.md",
+      "title": "openimis-be_py LICENSE.md",
+      "revision": "develop branch, read 2026-12-03",
+      "position": "An AGPL v3 notice with a warranty disclaimer, a limitation of liability and a clause putting disputes under Swiss public law, jurisdiction Berne. The same text was found in three other core repositories."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/openimis",
+      "title": "openIMIS | Digital Public Goods Alliance",
+      "revision": "read 2026-12-03",
+      "position": "Status DPG since 14 September 2021, AGPL-3.0, GIZ with SDC as licence owner, last evaluated 18 March 2024."
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/a/12245",
+      "title": "openIMIS application 12245",
+      "revision": "read 2026-12-03",
+      "position": "The renewal application: submitted 19 August 2025, status Under Review, no review or expiry date."
+    }
+  ],
+  "claims": [
+    {
+      "id": "openimis-licence",
+      "text": "openIMIS's core repositories carry an AGPL v3 licence notice that adds a clause placing disputes under Swiss law, which GitHub's licence detection does not recognise."
+    },
+    {
+      "id": "openimis-dpg",
+      "text": "openIMIS has been listed as a digital public good since September 2021; it was last evaluated in March 2024 and its renewal has been under review since August 2025."
+    },
+    {
+      "id": "openimis-scale",
+      "text": "openIMIS reports more than 43 million beneficiaries in 14 countries."
+    },
+    {
+      "id": "openimis-fhir",
+      "text": "openIMIS says it exchanges data with DHIS2, medical record systems and openMRS using HL7 FHIR."
+    },
+    {
+      "id": "openimis-governance",
+      "text": "openIMIS is steered by a Funders Group of BMZ, SDC and the European Union, with regional hubs at AeHIN for Asia and KeHIA for Africa."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/openimis/openimis-be_py/develop/LICENSE.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-licence",
+      "summary": "The file reads as an AGPL v3 notice plus a disclaimer, a limitation of liability and a Swiss-law and Berne jurisdiction clause.",
+      "limitations": "Read in four core repositories on the develop branch; other repositories and branches were not checked, and no legal reading of the added clause is offered.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/openimis",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-licence",
+      "summary": "GitHub reports NOASSERTION for 60 of the first 100 repositories returned by search, including the core backend, frontend and distribution.",
+      "limitations": "GitHub's detection, not a licence review.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/openimis",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-dpg",
+      "summary": "The registry shows status DPG, DPG since 14 September 2021, last evaluated 18 March 2024.",
+      "limitations": "The registry page as read on one day; statuses change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/a/12245",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-dpg",
+      "summary": "Application 12245 was submitted on 19 August 2025 and shows Under Review, with no review or expiry date; a reviewer submitted a review on 24 March 2026.",
+      "limitations": "The log shows reviewer activity, not the outcome.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://openimis.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-scale",
+      "summary": "The home page states more than 43 million beneficiaries across 14 countries.",
+      "limitations": "Self-reported and undated; how beneficiaries are counted is not stated.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://openimis.org/what-openimis",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-fhir",
+      "summary": "openIMIS says it is built to HL7 FHIR specifications and communicates with DHIS2, electronic medical record systems and beneficiary lists.",
+      "limitations": "A claim on the project's site; no implementation guide or conformance statement was read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://openimis.org/health-insurance",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-fhir",
+      "summary": "The health insurance page says it connects with DHIS2 and openMRS using FHIR standards.",
+      "limitations": "As above.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://openimis.org/community",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openimis-governance",
+      "summary": "The community page names the Funders Group members and the two knowledge hubs.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "who-dpi-h-reference-architecture",
+    "gdhf-2026-open-source-repositories",
+    "gdhf-2026-open-source-status",
+    "health-open-health-stack",
+    "gdhf-2026-exhibit-leads",
+    "health-public-implementations"
+  ],
+  "next_steps": "Ask openIMIS whether the Swiss-law clause is meant as an additional term under AGPL-3.0 and why the full licence text is not in the core repositories; check the outcome of the DPG renewal; read the openIMIS FHIR implementation guide and the Nepal FHIR R4 post; ask whether accessibility for disabled users has been assessed.",
+  "verification": "unverified",
+  "verification_note": "Read on 2026-12-03: seven openimis.org pages, the licence file in four core repositories (develop branch), a GitHub search of the openimis organisation, and the Digital Public Goods registry entry and renewal application. Scale and impact figures are self-reported. The openIMIS wiki, implementation guide and country pages were not read.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the pages, licence files and registry entries cited and drafted this record; the maintainer supplied the two links",
+      "at": "2026-12-03"
+    }
+  ],
+  "notes": "Recorded on 3 December 2026 at the maintainer's request, from openIMIS's own site, its GitHub organisation and the Digital Public Goods registry. Figures about scale and impact are openIMIS's own and were not checked.\n\nWhat it is. openIMIS is open-source software for administering health financing and social protection programmes: health insurance, employment injury insurance, cash transfers, vouchers and social registries. It brings beneficiary, provider and payer data into one system, and its modules cover enrolment, contributions, benefit package design, membership cards, claims submission, review and payment, and analysis. openIMIS says it exchanges data using HL7 FHIR with systems such as DHIS2, electronic medical records and openMRS. Its AI Claims solution combines configurable rules with machine-learning anomaly detection to sort claims and prioritise them for review. openIMIS reports more than 43 million beneficiaries in 14 countries. It lists health insurance implementations in Cameroon, Nepal, mainland Tanzania, Zanzibar, Chad, the Democratic Republic of the Congo, Mauritania and Niger.\n\nOrigins. The software began in 2012 as a management information system for district community health funds in Tanzania. The Swiss Agency for Development and Cooperation (SDC) supported it, with technical expertise from the Swiss Tropical and Public Health Institute, Microinsurance Academy and Exact Software. A mutual health insurance scheme in Cameroon adapted it in 2014. German Development Cooperation supported a version for Nepal's national health insurance from 2015. The openIMIS Initiative was set up in 2016 with German and Swiss support. SDC licensed the software as AGPL-3.0, the source was published on GitHub in early 2018, and a modular rewrite began in 2019. A cash transfer scheme in The Gambia used it in 2020. openIMIS also describes Burundi's flagship cash-for-jobs programme moving to an openIMIS-based system by May 2025, presenting the move as digital sovereignty.\n\nGovernance and funding. A Funders Group of Germany's Federal Ministry for Economic Cooperation and Development (BMZ), SDC and the European Union sets strategy and allocates resources. A Coordination Desk runs operations, and Developers and Implementers Committees maintain the code and gather requirements. Two regional knowledge hubs support countries: the Asia eHealth Information Network (AeHIN) for Asia and KeHIA for Africa. openIMIS describes local companies that implement and support it as part of its sustainability model.\n\nLicences. The licence file read in four core repositories (openimis-be_py, openimis-fe_js, openimis-dist_dkr and openimis-be-core_py, develop branch) is a short notice, not the full licence text. It places the program under the GNU AGPL v3 and adds a warranty disclaimer, a limitation of liability, and a clause putting disputes under the public law of Switzerland, with jurisdiction in Berne. GitHub's licence detection does not recognise this file. A search of the openimis organisation found 178 repositories; of the first 100 returned, GitHub reported 60 as NOASSERTION, 20 as AGPL-3.0, 7 as GPL-3.0, 2 as CC-BY-SA-4.0, 1 each as Apache-2.0 and MIT, and 9 with no licence.\n\nDigital public good status. The registry lists openIMIS as a digital public good since 14 September 2021, under AGPL-3.0. Its verified owner is GIZ, with SDC as licence owner, and it was last evaluated on 18 March 2024. The renewal application, submitted on 19 August 2025, was still marked 'Under Review' on 3 December 2026. A first-level reviewer submitted a review on 24 March 2026, but no review date or expiry date is shown. openIMIS's own pages call it 'certified'. Compare Open Health Stack, whose registration expired in January 2026.\n\nEditorial reading, not a source claim. The WHO-ITU DPI-H draft places claims management, fraud detection and benefit packages under its health financing goal, and lists DHIS2 among its illustrative tools, but it does not name openIMIS. AeHIN, openIMIS's Asia hub, also appears among the Global Digital Health Forum 2026 leads. 'Sustainable' on openIMIS's pages means funding and continued use. None of the pages read mentions accessibility for disabled users or the environmental cost of the software."
+}

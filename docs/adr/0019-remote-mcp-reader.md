@@ -1,4 +1,4 @@
-# 18. An optional remote MCP server reads the published files; it is not part of the node
+# 19. An optional remote MCP server reads the published files; it is not part of the node
 
 Date: 2026-12-02
 Status: proposed (accepted once a deployment has been verified and the owner has reviewed it)

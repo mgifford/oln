@@ -8,7 +8,7 @@ This node's approved public records can be read over the Model Context Protocol 
 | Transport | stdio JSON-RPC | Streamable HTTP at `/mcp` |
 | Reads | the repository's records, as the build does | the files the node publishes |
 | Needs | a clone and Python 3.9+, no dependencies | nothing: a URL |
-| Status | in use | built and tested; deploy and advertise after verification ([ADR 0018](adr/0018-remote-mcp-reader.md)) |
+| Status | in use | deployed; passed `npm run verify` on 2 December 2026 and advertised ([ADR 0019](adr/0019-remote-mcp-reader.md)) |
 
 Both serve the same tools, resources, limits and answers. The interface is defined once in
 [`schemas/mcp-tools.json`](../schemas/mcp-tools.json), and both servers are tested against the

@@ -8,7 +8,7 @@ and needs no account to use.
 
 The node does not depend on it. The site, the build and the review gate work the same with or
 without it, and Cloudflare is only the first host (see [Other hosts](#other-hosts)). The
-decision and its limits are in [ADR 0018](../../docs/adr/0018-remote-mcp-reader.md).
+decision and its limits are in [ADR 0019](../../docs/adr/0019-remote-mcp-reader.md).
 
 | Path | What it serves |
 |---|---|
