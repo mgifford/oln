@@ -6,6 +6,13 @@
       "description": "Monthly, first-person notes on planning, reviewing and testing AI-assisted work, each with the evidence behind it.",
       "intro": "This is a record of what I tried and what happened, not a set of recommendations. Each item names the evidence so you can judge whether it applies to your work. Where an item has been replaced, it is listed as retired rather than quietly rewritten.",
       "citation": "Mike Gifford, Working with AI, Open Learning Network, edition {edition}."
+    },
+    {
+      "series": "procurement",
+      "title": "Procurement",
+      "description": "How public organizations buy, reuse and govern digital services, and the open methods and training that support better buying.",
+      "intro": "Procurement is where many public digital decisions become hard to reverse. The contract fixes the licence, the accessibility obligations, the exit terms and who can maintain the service long after the people who signed it have moved on. This section collects sources on the buying side, not on products: reusable requirement language, training for the people who run acquisitions, and published commercial methods.\n\nTwo cautions run through the material. A supplier's method is not independent evidence, and a curriculum describes what should be taught rather than what an agency achieved. Each record keeps its sources' positions separate; where a source is a supplier's own account, the record says so.\n\nThe Procurement topic lists every record tagged procurement, including the health-sector material, and the knowledge library holds the wider policy and licensing records.",
+      "citation": "Mike Gifford, Procurement, Open Learning Network, edition {edition}."
     }
   ]
 }
