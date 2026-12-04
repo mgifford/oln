@@ -10,7 +10,7 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
   "updated_at": "2026-12-04",
@@ -147,6 +147,16 @@
       "model": "Claude",
       "role": "read the Sparked, AEHRC and CSIRO pages and the glossary at the maintainer's request and drafted the record; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Published at the maintainer's request before a full review, labelled Needs review; the command was run by Claude Code in the session where the record was drafted. Verification stays unverified and evidence entries remain pending review.",
+      "needs_review": true
     }
   ]
 }

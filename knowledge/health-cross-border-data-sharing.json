@@ -12,9 +12,9 @@
     "digital-public-goods"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-02",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-04",
   "sources": [
     {
       "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-global-digital-heatlh-strategy.pdf?sfvrsn=e4e90045_3",
@@ -116,6 +116,16 @@
       "model": "Claude",
       "role": "read the sources the maintainer supplied and drafted the record; did not verify or approve it",
       "at": "2026-12-02"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Published at the maintainer's request before a full review, labelled Needs review; the command was run by Claude Code in the session where the record was drafted. Verification stays unverified and evidence entries remain pending review.",
+      "needs_review": true
     }
   ]
 }
