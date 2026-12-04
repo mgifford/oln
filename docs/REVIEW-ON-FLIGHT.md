@@ -5,7 +5,9 @@ records against their sources, deciding, and reflecting on what you learned. Alm
 works offline. This guide covers what to do before you leave, on board, and after landing.
 
 Every `oln.py` command below was run with the network cut off on 2026-12-04. The ones marked
-**network** belong before departure or after landing.
+**network** belong before departure or after landing. The command blocks carry no comments, so
+they can be pasted into zsh, the macOS default shell, which does not accept comments at the
+prompt unless `interactive_comments` is set.
 
 ## What works offline
 
@@ -29,44 +31,61 @@ approved records, and an assistant needs a network to use it.
 ## Before you leave (about 20 minutes, with a network)
 
 ```sh
-git switch main && git pull                 # the latest records and this guide
-python3 scripts/oln.py preview              # preview/ includes pending records
-python3 scripts/oln.py offline-pack         # copies of their sources, in local/offline/
-export OLN_REVIEWER="Mike Gifford"          # approve and reject refuse to run without a name
+git fetch origin
+git switch -c flight-review origin/main
+python3 scripts/oln.py preview
+python3 scripts/oln.py offline-pack
 ```
 
-`offline-pack` saves one copy of every source and evidence URL cited by pending records and
-staged updates (on 2026-12-04: 17 records and 110 sources; about 30 MB from a network that
-blocked a fifth of them, so expect more on yours). It skips files over 25 MB
-(`--max-mb` changes that), and a rerun fetches only what is missing. Open
-`local/offline/index.html` before you leave. A site that refused the request is listed as
-**Not saved**; open those links in a browser and save the page or PDF yourself if you need
-it. The pack never commits, builds or publishes the copies, and each source keeps its own
-licence: they are for your reading only.
+`flight-review` is a new branch at the latest `main`. Starting from `origin/main` works even
+when your local `main` has commits GitHub does not, and it keeps the flight's decisions off
+`main` until a pull request. If the branch is left from an earlier trip, run
+`git switch flight-review` and `git merge origin/main` instead. `preview` writes `preview/`,
+which includes pending records.
 
-GitHub pages save poorly. Clone the repositories you will read instead, into `local/` so
-nothing is committed (about 75 MB in all):
+`offline-pack` saves one copy of every source and evidence URL cited by pending records and
+staged updates into `local/offline/`. On 2026-12-04 that was 41 pending records, 8 staged
+updates and 209 sources: 164 saved (45 MB) from a network that refused 45, most of them
+github.com pages, so expect more on yours. It skips files over 25 MB (`--max-mb` changes
+that), and a rerun fetches only what is missing. Open `local/offline/index.html` before you
+leave. A site that refused the request is listed as **Not saved**; open those links in a
+browser and save the page or PDF yourself if you need it. The pack never commits, builds or
+publishes the copies, and each source keeps its own licence: they are for your reading only.
+
+`approve` and `reject` refuse to run without a reviewer name. Give it with
+`--reviewer "Your Name"` on each command, or run `export OLN_REVIEWER="Your Name"` in the
+terminal you will use on board (it lasts until that terminal closes).
+
+GitHub pages save poorly. Clone the repositories you will read instead, into `local/upstream/`:
 
 ```sh
-mkdir -p local/upstream && cd local/upstream
-# Skill reviews (docs/HUMAN-TODO.md items 1-3), at the pinned revision, not main
-git clone -q --filter=blob:none https://github.com/mgifford/accessibility-skills
+mkdir -p local/upstream/govstack
+cd local/upstream
+git clone -q https://github.com/mgifford/accessibility-skills
 git -C accessibility-skills checkout -q 3f7adea
-git clone -q --filter=blob:none https://github.com/mikemai2awesome/agent-skills mai-agent-skills
+git clone -q https://github.com/mikemai2awesome/agent-skills mai-agent-skills
 git -C mai-agent-skills checkout -q 5ca6fcf
-git clone -q --filter=blob:none https://github.com/zivtech/accessibility-skills zivtech-accessibility-skills
+git clone -q https://github.com/zivtech/accessibility-skills zivtech-accessibility-skills
 git -C zivtech-accessibility-skills checkout -q f3493f7
-# GovStack records (item 5): the specifications and the GovSpecs 2.0 repositories they cite
-for r in specifications specification-framework govstack-process govstack-registry \
-         transition-specs govstack-skills; do
-  git clone -q --depth 1 "https://github.com/GovStackWorkingGroup/$r" "govstack-$r"
-done
-# The Calibrate deck, to check the AI evaluation record's paraphrases against the slides
+for r in specifications specification-framework govstack-process govstack-registry transition-specs govstack-skills; do git clone -q --depth 1 "https://github.com/GovStackWorkingGroup/$r" "govstack/$r"; done
 git clone -q --depth 1 https://github.com/dalmia/gdhf-aho
 cd ../..
 ```
 
-`govstack-skills` has no licence: read it, but do not copy from it into a record.
+- The three skill repositories (`docs/HUMAN-TODO.md` items 1 to 3) are checked out at the
+  pinned revision, not `main`. They are cloned in full, so `git log` and
+  `git -C accessibility-skills diff --stat 3f7adea origin/HEAD` work offline and show what
+  changed upstream after the pin. On 2026-12-04 each pin was its repository's latest commit.
+- `govstack/` holds the GovStack specifications and the GovSpecs 2.0 repositories the GovStack
+  records cite (item 5). `govstack/govstack-skills` has no licence: read it, but do not copy
+  from it into a record.
+- `gdhf-aho` is the Calibrate deck, to check the AI evaluation record's paraphrases against the
+  slides.
+
+The clones take about 220 MB on disk (measured 2026-12-04): the zivtech skills 97 MB, GovStack's
+specifications 72 MB, the Calibrate deck 42 MB, and the rest under 4 MB each. `local/` and
+`preview/` are in `.gitignore`, so `git status` stays clean with the clones, the copies and the
+preview in place: nothing here is committed.
 
 Also copy your conference photos to the laptop, outside the repository. Several records
 paraphrase slides, and you are the only reviewer who can check a paraphrase against the photo.
@@ -160,30 +179,43 @@ Some questions the week's records raise:
 ## After landing
 
 ```sh
-python3 scripts/oln.py check-links                      # network; or --record ID
+python3 scripts/oln.py check-links
 python3 scripts/oln.py validate
 python3 -m unittest discover -s tests -b
-git switch -c review-after-flight && git add -A knowledge && git commit -m "Review decisions"
-git push -u origin review-after-flight                  # then open a pull request
+git add -A knowledge
+git commit -m "Review decisions from the flight"
+git push -u origin flight-review
 ```
 
-If a link fails, decide whether the record still stands before you push. A blocked response is
-advisory, not necessarily a dead link.
+`check-links` needs the network; `--record ID` checks one record. If a link fails, decide
+whether the record still stands before you push. A blocked response is advisory, not
+necessarily a dead link. Then open a pull request from `flight-review`.
 
-## This trip's queue (written 2026-12-04)
+## This trip's queue (written 2026-12-04, after pull requests 42 to 44)
 
-Run `review` and `updates` for the current list. Suggested order, freshest memory first:
+42 pending records and 8 staged updates. Run `review` and `updates` for the current list.
+Suggested order, freshest memory first:
 
 1. **GDHF 2026 sessions and conversations you were part of:** `gdhf-2026-pacific-clinical-data-workshop`,
    `gdhf-2026-ai-evals-four-levels`, `gdhf-2026-pacific-digital-health-academy`,
-   `gdhf-2026-gender-digital-health`, `alvin-marcelo-capacity-building`. Check them against
-   your photos and memory.
-2. **The staged update to `fhir-openehr-shared-vocabulary`**, alongside the Pacific workshop:
-   both concern AUCDI as a bridge between openEHR and FHIR. Then the updates to
-   `gdhf-2026-open-models-panel` and `health-open-health-stack`.
-3. **The seven GovStack records** (`docs/HUMAN-TODO.md` item 5), with the clones.
-4. `kobotoolbox-qualitative-ai-workflows` and `language-data-clear-global-common-voice`.
-5. **The three skill reviews** (items 1 to 3), if there is time.
+   `gdhf-2026-gender-digital-health`, `alvin-marcelo-capacity-building` and
+   `gdhf-2026-conversations`, the organisations you talked with. Check them against your photos
+   and memory, and add what each conversation covered.
+2. **Staged updates to forum records:** `fhir-openehr-shared-vocabulary` alongside the Pacific
+   workshop (both concern AUCDI as a bridge between openEHR and FHIR), then
+   `gdhf-2026-ai-commons-day-two`, `gdhf-2026-exhibit-leads`, `gdhf-2026-open-models-panel`
+   and `health-open-health-stack`.
+3. **`health-international-patient-summary` and `health-kill-the-clipboard`.** The
+   International Patient Summary is what the Pacific CDI is meant to feed.
+4. **The GovStack cluster:** 31 records and one lesson (`docs/HUMAN-TODO.md` item 5), with the
+   clones. `reports/pr-summary-govstack-2026-12-04.md` and
+   `reports/govstack-integration-2026-12-04.md` describe what was drafted and why. The two
+   disagreements, `govstack-accessibility-requirement-disagreement` and
+   `govstack-compliance-model-disagreement`, are a short way in. Decide the staged updates to
+   `oln-automated-checks-experiment`, `procurement-ditap` and `wsg` afterwards: they only link
+   those records to this cluster.
+5. `kobotoolbox-qualitative-ai-workflows` and `language-data-clear-global-common-voice`.
+6. **The three skill reviews** (items 1 to 3), if there is time.
 
 ## Limits
 
