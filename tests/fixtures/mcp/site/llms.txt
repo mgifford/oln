@@ -14,6 +14,7 @@ A review-gated public knowledge node. Records are JSON; each names its sources a
 - [Knowledge gaps](https://example.org/gaps.html)
 - [Agent guide](https://example.org/node/blob/main/AGENTS.md)
 - [Technical guide](https://example.org/node/blob/main/docs/ENGAGE.md)
+- [Fabric interop](https://example.org/node/blob/main/docs/FABRIC.md): try a reviewed guidance sheet as a Fabric pattern, and what is not tested.
 
 ## For AI tools
 - Read AGENTS.md before changing anything.

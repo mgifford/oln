@@ -63,6 +63,7 @@ cp /path/to/oln/site/skills/<id>.md ~/my-custom-patterns/oln-<id>/system.md
 
 Fabric's own custom-pattern precedence (local wins, upstream updates never clobber it) is the
 convention this node's local-adaptation rule adapts; see ADR 0017.
+The full page for Fabric users, including what is not tested, is `docs/FABRIC.md`.
 
 
 ## What to avoid

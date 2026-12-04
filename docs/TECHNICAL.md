@@ -360,6 +360,8 @@ fabric --pattern oln-<id> "your input"
 Nothing in this node writes to a Fabric configuration, and the sheet is guidance, not a
 prompt crafted for a model. The sheet is attributed to Fabric's render-don't-install
 convention; Fabric has no per-pattern provenance or licence of its own.
+The public version of this page, written for Fabric users and stating what is
+not tested, is `docs/FABRIC.md`.
 
 ### Proposed skill interoperability
 
