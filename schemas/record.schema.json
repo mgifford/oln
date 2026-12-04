@@ -93,7 +93,7 @@
     },
     "relations": {
       "type": "array",
-      "description": "Typed relations to another record or to an upstream identifier (ADR 0020). Reviewed with the record. A documented relation names a claim in this record that has supporting evidence; proposed and hypothesis relations are not findings.",
+      "description": "Typed relations from this record, or from a named upstream subject, to another record or to an upstream identifier (ADR 0020). Reviewed with the record. A documented relation names a claim in this record that has supporting evidence; proposed and hypothesis relations are not findings.",
       "items": {
         "type": "object",
         "required": [
@@ -102,6 +102,15 @@
         ],
         "additionalProperties": false,
         "properties": {
+          "subject_url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Optional. The thing the relation is about when it is not this record: a product version, a specification, a programme. Absent means this record is the subject. Lets a map record state that one upstream thing relates to another without an OLN record for each."
+          },
+          "subject_label": {
+            "type": "string",
+            "description": "Human-readable name for subject_url. Required with it."
+          },
           "type": {
             "type": "string",
             "enum": [

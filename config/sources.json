@@ -216,5 +216,58 @@
     "licence": "GPL-3.0",
     "cadence": "monthly",
     "enabled": true
+  },
+  {
+    "id": "govstack-specifications",
+    "type": "github-repo",
+    "url": "https://github.com/GovStackWorkingGroup/specifications",
+    "topics": [
+      "government",
+      "interoperability",
+      "digital-public-goods"
+    ],
+    "trust": "reference",
+    "licence": "Apache-2.0",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "govstack-process",
+    "type": "github-repo",
+    "url": "https://github.com/GovStackWorkingGroup/govstack-process",
+    "topics": [
+      "government",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "licence": null,
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "govstack-specification-framework",
+    "type": "github-repo",
+    "url": "https://github.com/GovStackWorkingGroup/specification-framework",
+    "topics": [
+      "government",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "licence": null,
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "govstack-skills",
+    "type": "github-repo",
+    "url": "https://github.com/GovStackWorkingGroup/govstack-skills",
+    "topics": [
+      "ai",
+      "government"
+    ],
+    "trust": "reference",
+    "licence": null,
+    "cadence": "monthly",
+    "enabled": true
   }
 ]

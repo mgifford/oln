@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 reviews**, plus the surface typing in item 4. Last written 2026-12-03.
+Open: **3 skill reviews**, the surface typing in item 4, and the GovStack records in item 5. Last written 2026-12-04.
 
 ## How an item closes
 
@@ -150,6 +150,27 @@ records with no `skills` role (an eighth project is pending review). For each on
   the position rather than pointing at something that merely mentions it.
 
 Done when `surfaces` shows no unexplained gap.
+
+## 5. Review the GovStack records (pending, drafted 2026-12-04)
+
+**Records:** `govstack`, `govstack-building-blocks`, `govstack-specification-governance`,
+`govstack-mcp-server-test`, `govstack-ai-skills`, `govstack-health-relationships`,
+`upstream-community-mapping-lesson`. A model drafted all seven and every relation in them.
+
+**Decide:**
+- Whether the documented relations are supported by the claims and evidence they name, and
+  whether any proposed or hypothesis relation should be removed before publication.
+- Whether relation subjects (`subject_url`, ADR 0020) are acceptable, or whether products should
+  have their own records.
+- Whether the health record keeps Open Care Commons' openEHR foundation as a constraint, as
+  intended, and whether citing OCC (your own project) needs any further disclosure.
+- Whether ADR 0020 and ADR 0021 move from proposed to accepted.
+
+**Read first:** `docs/audit/2026-12-04-govstack-lessons.md` and
+`docs/audit/2026-12-04-govstack-backlog.md`; `reports/repositories/govstack.json` and
+`reports/mcp/specs.govstack.global.json` are the committed inventories the records cite.
+
+An agent must not approve these records or tick this item.
 
 ## What is already done, so a reviewer does not redo it
 

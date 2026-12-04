@@ -42,7 +42,7 @@
         "source"
       ],
       "field": "sources",
-      "description": "The record cites this source. Each source's own position stays in the record, not in the graph."
+      "description": "The record cites this source. Each source's own position stays in the record, not in the graph. Also links a record to the subject_url of a relation it holds."
     },
     "evidence-supports": {
       "from": [
@@ -109,124 +109,135 @@
     },
     "implements": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Software that implements the target specification. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Software that implements the target specification. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "partially-implements": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Software that meets some, not all, of the target specification. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Software that meets some, not all, of the target specification. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "tested-against": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Software that was assessed against the target specification. Name the assessment and its result in the claim. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Software that was assessed against the target specification. Name the assessment and its result in the claim. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "deployed-in": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Software used in the target deployment or programme. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Software used in the target deployment or programme. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "depends-on": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "A component or specification that needs the target to work. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "A component or specification that needs the target to work. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "extends": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "A specification or profile that adds to the target without replacing it. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "A specification or profile that adds to the target without replacing it. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "governed-by": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "A resource whose decisions are made by the target body or process. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "A resource whose decisions are made by the target body or process. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "complements": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Covers a different concern from the target, and the two are used together. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Covers a different concern from the target, and the two are used together. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "overlaps": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Covers some of the same concern as the target; the boundary needs a decision. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Covers some of the same concern as the target; the boundary needs a decision. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "conflicts-with": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "Requirements or approaches that cannot both hold. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "Requirements or approaches that cannot both hold. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     },
     "aligns-with": {
       "from": [
-        "record"
+        "record",
+        "source"
       ],
       "to": [
         "record",
         "source"
       ],
       "field": "relations",
-      "description": "May fit with the target. Use with proposed or hypothesis status for a potential alignment that merits investigation. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. Dropped, with a manifest warning, when that record is not in the public export."
+      "description": "May fit with the target. Use with proposed or hypothesis status for a potential alignment that merits investigation. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     }
   },
   "warnings": []

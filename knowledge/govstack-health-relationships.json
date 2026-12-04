@@ -1,0 +1,255 @@
+{
+  "id": "govstack-health-relationships",
+  "type": "question",
+  "title": "Where do GovStack building blocks meet health standards and health software? Preliminary relationships",
+  "summary": "Preliminary, and marked as such: how GovStack's building block specifications relate to the health standards and software OLN already tracks. Four links are documented by a source. GovStack's data requirements recommend domain standards such as HL7 FHIR for health. WHO's draft reference architecture for digital public infrastructure for health cites GovStack's Information Mediator as the exchange layer, and keeps clinical meaning out of it. Open Care Commons keeps openEHR as its clinical foundation, with FHIR at the boundary and GovStack upstream. EHRbase is OCC's openEHR reference implementation. Everything else here is a proposal or a hypothesis for investigation. Nothing here suggests replacing a clinical data foundation with a generic registry or exchange layer.",
+  "topics": [
+    "health",
+    "interoperability",
+    "government",
+    "digital-public-goods"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "related": [
+    "govstack",
+    "govstack-building-blocks",
+    "who-dpi-h-reference-architecture",
+    "health-standards-map",
+    "health-interoperability",
+    "fhir-openehr-shared-vocabulary",
+    "who-smart-guidelines",
+    "snomed-ct",
+    "dpg-registry-health",
+    "openimis",
+    "indigenous-data-governance-standards"
+  ],
+  "relations": [
+    {
+      "subject_url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.6-data",
+      "subject_label": "GovStack data requirement govstack-cfr-data#req-6",
+      "type": "complements",
+      "target_url": "https://hl7.org/fhir/",
+      "target_label": "HL7 FHIR",
+      "status": "documented",
+      "claim": "hr-cfr-standards",
+      "version": "Architecture 2.1.0 and current",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "A RECOMMENDED requirement: adopt a recognised domain standard where one exists, naming DICOM, HL7 and FHIR for health."
+    },
+    {
+      "subject_url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "subject_label": "WHO reference architecture for DPI for health (public-comment draft)",
+      "type": "complements",
+      "target_url": "https://specs.govstack.global/information-mediator",
+      "target_label": "GovStack Information Mediator",
+      "status": "documented",
+      "claim": "hr-who-exchange",
+      "version": "WHO draft for public comment; Information Mediator current",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The health sector reuses foundational exchange where it is mature; its own extension is semantic and clinical, not transport."
+    },
+    {
+      "subject_url": "https://github.com/mgifford/occ",
+      "subject_label": "Open Care Commons",
+      "type": "depends-on",
+      "target_url": "https://openehr.org/what-is-openehr/",
+      "target_label": "openEHR",
+      "status": "documented",
+      "claim": "hr-occ-decisions",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "ADR 0001: the required clinical information foundation. Implementations may be replaced; the standard is not a substitution target."
+    },
+    {
+      "subject_url": "https://github.com/mgifford/occ",
+      "subject_label": "Open Care Commons",
+      "type": "depends-on",
+      "target_url": "https://hl7.org/fhir/",
+      "target_label": "HL7 FHIR",
+      "status": "documented",
+      "claim": "hr-occ-decisions",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "ADR 0002: the exchange and application-integration layer; the authoritative record stays in openEHR."
+    },
+    {
+      "subject_url": "https://github.com/mgifford/occ",
+      "subject_label": "Open Care Commons",
+      "type": "depends-on",
+      "target": "govstack",
+      "status": "documented",
+      "claim": "hr-occ-decisions",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "ADR 0003: GovStack specifications are referenced upstream by identifier and version, not copied, and OCC claims no GovStack endorsement or conformance."
+    },
+    {
+      "subject_url": "https://github.com/ehrbase/ehrbase",
+      "subject_label": "EHRbase 2.39.0",
+      "type": "implements",
+      "target_url": "https://openehr.org/what-is-openehr/",
+      "target_label": "openEHR",
+      "status": "documented",
+      "claim": "hr-ehrbase",
+      "version": "Reference Model 1.1.0, ADL 1.4, REST API",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "From OCC's research note and smoke test; conformance levels were not verified against openEHR's conformance programme."
+    },
+    {
+      "subject_url": "https://specs.govstack.global/consent",
+      "subject_label": "GovStack Consent 1.3",
+      "type": "aligns-with",
+      "target": "indigenous-data-governance-standards",
+      "status": "hypothesis",
+      "version": "1.3",
+      "drafted_by": "model",
+      "note": "Untested: whether the Consent specification can express collective or community consent as well as individual consent."
+    },
+    {
+      "subject_url": "https://specs.govstack.global/workflow",
+      "subject_label": "GovStack Workflow",
+      "type": "complements",
+      "target": "who-smart-guidelines",
+      "status": "hypothesis",
+      "version": "23Q4",
+      "drafted_by": "model",
+      "note": "Untested: whether a Workflow implementation could run the decision logic and workflows that SMART Guidelines encode, or whether the two only describe the same work at different levels."
+    },
+    {
+      "subject_url": "https://specs.govstack.global/registries",
+      "subject_label": "GovStack Digital Registries",
+      "type": "overlaps",
+      "target": "health-interoperability",
+      "status": "proposed",
+      "version": "23Q4",
+      "drafted_by": "model",
+      "note": "To investigate: how a Digital Registries implementation would relate to the client, facility and health worker registries that health architectures already define, and which one is authoritative."
+    },
+    {
+      "subject_url": "https://govstack.global/",
+      "subject_label": "GovStack",
+      "type": "aligns-with",
+      "target": "dpg-registry-health",
+      "status": "proposed",
+      "drafted_by": "model",
+      "note": "GovStack's website asks 'What is the connection between GovStack and the Digital Public Good Alliance?' and its strategy aims for more open-source digital public goods in GovMarket; the answer itself was not read."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.6-data",
+      "title": "6.6 Data (cross-functional requirements)",
+      "revision": "Read 2026-12-04 through the MCP getPage tool and the site",
+      "position": "govstack-cfr-data#req-6, 'Use existing standards for domain data' (RECOMMENDED, EXTENSIBLE, AUDITABLE; previously 5.24): adopt a recognised domain standard such as DICOM, HL7 and FHIR for healthcare, document which standards are used and where the specification deviates, and publish a machine-readable data model where no standard exists."
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "title": "Reference Architecture and Guidance for Digital Public Infrastructure for Health (draft for public comment)",
+      "revision": "PDF last modified 2 September 2026; lines 856-895 and note 29 read 2026-12-04",
+      "position": "The exchange substrate should move and log health data faithfully without interpreting its clinical content, with semantic alignment at the source. Where a country has mature foundational data exchange DPI, health can reuse it rather than build a parallel capability. Note 29 cites the GovStack Information Mediator building block."
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons (OCC)",
+      "revision": "Commit 7d66098 (2026-12-04)",
+      "position": "An independent discussion draft (v0.3) for person-centred, federated digital health infrastructure, maintained by the maintainer of this node. Accepted decision records: 0001 openEHR foundation, 0002 FHIR boundary, 0003 GovStack dependency, 0004 block classification. Reference-implementation notes for EHRbase and DHIS2, and a draft EHRbase and DHIS2 demonstrator proposal. Code AGPL-3.0-only; content CC BY-SA 4.0."
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/docs/upstream/govstack-provenance.md",
+      "title": "OCC: GovStack specification provenance",
+      "revision": "Checked 2026-12-04",
+      "position": "Finds no tags and no version manifest in GovStack's specifications repository, so OCC records version null and maturity unknown for each building block and asks GovStack for a manifest."
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/govstack-process",
+      "title": "govstack-process: Reference Architectures",
+      "revision": "Commit b12ef0e (2026-11-18)",
+      "position": "The draft chapter on Domain Reference Architectures requires a section on domain standards, giving 'HL7 FHIR and ICD in health' as the example."
+    },
+    {
+      "url": "https://api.testing.govstack.global/compliance/list",
+      "title": "GovStack testing: compliance list (JSON)",
+      "revision": "Read 2026-12-04",
+      "position": "Includes provider self-assessments by DHIS2 and openIMIS against Digital Registries 23Q4; see govstack-building-blocks."
+    }
+  ],
+  "claims": [
+    {
+      "id": "hr-cfr-standards",
+      "text": "GovStack's cross-functional data requirement govstack-cfr-data#req-6 (RECOMMENDED) says a building block should adopt a recognised domain data standard where one exists, naming DICOM, HL7 and FHIR for healthcare, and document which it uses and where it deviates."
+    },
+    {
+      "id": "hr-who-exchange",
+      "text": "WHO's public-comment draft reference architecture for DPI for health cites GovStack's Information Mediator building block for foundational data exchange. It says the health sector can reuse mature national exchange DPI instead of building a parallel capability, that exchange should not interpret clinical content, and that health's own extension is semantic and clinical, not a duplicate transport."
+    },
+    {
+      "id": "hr-occ-decisions",
+      "text": "Open Care Commons' accepted decision records make openEHR the required clinical information foundation, FHIR the exchange and application-integration layer around it, and GovStack an upstream reference cited by identifier and version, without any claim of GovStack endorsement or conformance."
+    },
+    {
+      "id": "hr-ehrbase",
+      "text": "Open Care Commons uses EHRbase 2.39.0 (Apache-2.0) as its initial openEHR reference implementation, supporting the openEHR Reference Model 1.1.0, ADL 1.4 and the REST API, and says this is not a conformance assessment."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.6-data",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "hr-cfr-standards",
+      "summary": "The requirement text names DICOM, HL7 and FHIR for healthcare and asks specifications to document standards and deviations.",
+      "limitations": "RECOMMENDED, not REQUIRED. Older copies of the same requirement (5.24) appear in earlier versions.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "hr-who-exchange",
+      "summary": "Lines 856-877 set out the exchange substrate and its limits; note 29 cites the GovStack Information Mediator building block.",
+      "limitations": "A draft for public comment; the final text may differ.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "hr-occ-decisions",
+      "summary": "docs/adr/0001 to 0003 each record status accepted (2026-12-04) and the decisions summarised.",
+      "limitations": "OCC is maintained by the maintainer of this node; this is self-citation, and OCC describes itself as a discussion draft.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "hr-ehrbase",
+      "summary": "docs/reference-implementations/ehrbase.md gives the version, licence, supported specifications and the statement that it is not a conformance assessment.",
+      "limitations": "OCC's own research note and smoke test, not EHRbase's documentation.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "notes": "Status of everything here. This is a question record. Four relations are documented: a named source states them, and each points to a claim with supporting evidence. The rest are proposed (worth investigating) or hypotheses (inferences with no source yet). A model drafted all of them, and none has been reviewed. They are recorded so that people can test them, not so that anyone builds on them.\n\nThe architectural boundary to keep. Two independent sources draw the same line. WHO's draft says the exchange layer should move and log health data without interpreting it, and that semantic alignment belongs at the source. Open Care Commons makes openEHR the required clinical information foundation and keeps FHIR at the boundary. Read together, GovStack's Information Mediator and Digital Registries sit beneath or beside a clinical record, as transport and as master data. They do not replace it. OLN records no proposal to substitute a generic registry or mediator for a clinical data foundation, and would treat one as a conflict with both sources.\n\nResearch questions. 1. For each building block, where does it sit relative to an openEHR foundation: beneath (Information Mediator, transport), beside (Digital Registries, Consent, Identity), around (Workflow, Messaging, Scheduler) or outside (Payments, e-Marketplace)? 2. Can GovStack Consent express collective or community consent, which Indigenous data governance needs, as well as individual consent? 3. Should GovStack's data requirement name clinical terminologies such as SNOMED CT and ICD beside exchange standards? Its draft guidance for domain reference architectures already names FHIR and ICD. 4. What does DHIS2's self-assessment against Digital Registries 23Q4 cover, given that OCC treats DHIS2 as aggregate public-health reporting and not a clinical system? 5. Would a GovStack health domain reference architecture cite WHO's DPI-H architecture, and would the two agree on the boundary above? 6. Can GovStack Workflow run what WHO SMART Guidelines encode, or do they describe the same work at different levels?\n\nA note for Open Care Commons. OCC's provenance check found no version manifest for GovStack specifications. GovStack's transition-specs repository, marked temporary and internal, does hold a metadata.yml per building block with URNs and a latest version, and each published version-history page lists released versions. Neither is a stable, licensed manifest, so OCC's finding stands in substance. But OCC could record the URN and the version-history label now, and the two sources do not always agree (see govstack-building-blocks). The building-block classification in OCC's ADR 0004 could also be compared with question 1.\n\nNames. The owner's brief called the project Open Clinical Commons; its repository calls itself Open Care Commons. This record uses the repository's name.",
+  "next_steps": "Test the hypotheses one at a time, starting with Consent and collective consent, by reading the Consent 1.3 functional requirements. Ask GovStack whether a health domain reference architecture is planned. Read the answer to GovStack's DPGA question. Promote a relation to documented only with a claim and a source that says it.",
+  "verification": "unverified",
+  "verification_note": "Read on 4 December 2026: the GovStack data requirement through the site and the MCP server, lines 856-895 and note 29 of WHO's draft, OCC's decision records and notes at commit 7d66098, and GovStack's draft process. The openEHR and HL7 FHIR addresses are ones already cited in approved OLN records. OCC is the maintainer's own project, so its decisions are cited as that project's position, not as independent evidence.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the sources listed, proposed the relations and research questions, and drafted the record. It did not verify or approve it, and every relation it proposed is marked as drafted by a model",
+      "at": "2026-12-04"
+    }
+  ]
+}

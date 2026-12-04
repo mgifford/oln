@@ -83,6 +83,64 @@ class RelationValidationTests(unittest.TestCase):
             self.assertFalse(any('relation to unknown' in e for e in errors))
 
 
+def mapped(**overrides):
+    item = {'subject_url': 'https://products.example.org/thing/v41', 'subject_label': 'Thing v41',
+            'type': 'tested-against', 'target_url': 'https://specs.example.org/registries/23q4',
+            'target_label': 'Registries 23Q4', 'status': 'documented', 'claim': 'tested'}
+    item.update(overrides)
+    return software(id='map', relations=[item])
+
+
+class RelationSubjectTests(unittest.TestCase):
+    def test_a_named_subject_validates(self):
+        self.assertEqual(relation_errors(mapped()), [])
+        cases = [
+            ({'subject_url': 'ftp://x.org/'}, 'subject_url must be an http(s) URL'),
+            ({'subject_label': None}, 'needs a subject_label'),
+            ({'subject_url': 'https://specs.example.org/registries/23q4'}, 'cannot relate to itself'),
+        ]
+        for overrides, expected in cases:
+            item = mapped(**overrides)
+            if overrides.get('subject_label', '') is None:
+                del item['relations'][0]['subject_label']
+            errors = relation_errors(item)
+            self.assertTrue(any(expected in e for e in errors), (overrides, errors))
+        label_only = software(relations=[{'type': 'extends', 'target': 'spec',
+                                          'status': 'proposed', 'subject_label': 'X'}])
+        self.assertTrue(any('subject_url must be' in e for e in relation_errors(label_only)))
+
+    def test_same_link_from_two_subjects_is_not_a_repeat(self):
+        record = mapped()
+        second = dict(record['relations'][0], subject_url='https://products.example.org/other',
+                      subject_label='Other')
+        record['relations'].append(second)
+        self.assertEqual(relation_errors(record), [])
+        record['relations'].append(dict(second))
+        self.assertTrue(any('repeats' in e for e in relation_errors(record)))
+
+    def test_render_names_the_subject(self):
+        html = render(mapped())
+        self.assertIn('<a href="https://products.example.org/thing/v41">Thing v41</a> tested '
+                      'against <a href="https://specs.example.org/registries/23q4">'
+                      'Registries 23Q4</a>', html)
+
+    def test_graph_edge_starts_at_the_subject(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [mapped(review_status='approved')])
+            graph = build_graph(root)
+            by_label = {n.get('label'): n for n in graph['nodes']}
+            subject = by_label['Thing v41']['id']
+            target = by_label['Registries 23Q4']['id']
+            record = next(n['id'] for n in graph['nodes'] if n['type'] == 'record')
+            edges = {(e['source'], e['target'], e['type'], e['origin']) for e in graph['edges']}
+            self.assertIn((subject, target, 'tested-against', 'documented'), edges)
+            # The holding record cites the subject, so the edge can be traced to its record.
+            self.assertTrue(any(s == record and t == subject and ty == 'cites'
+                                for s, t, ty, _origin in edges))
+            self.assertFalse(any(e['source'] == record and e['type'] == 'tested-against'
+                                 for e in graph['edges']))
+
+
 class RelationOutputTests(unittest.TestCase):
     def test_graph_edges_carry_status_as_origin(self):
         with tempfile.TemporaryDirectory() as d:

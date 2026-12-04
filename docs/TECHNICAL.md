@@ -236,6 +236,9 @@ each pointing at a record (`target`) or an upstream identifier (`target_url`, wi
   the same record that has supporting evidence, or validation fails.
 - `version` and `observed` pin the relation to an upstream version and a date. `drafted_by`
   says whether a person or a model proposed it.
+- By default the record is the subject. A map record can name another subject with
+  `subject_url` and `subject_label` ("DHIS2 v41 tested against Digital Registries 23Q4"); the
+  graph edge then starts at that source node, which the record cites.
 - Relations are reviewed with their record. The card lists documented relations first and
   proposals under a "not a finding" heading. The graph shows each as an edge whose origin is its
   status.

@@ -38,6 +38,7 @@ A record may carry `relations`, a list of typed links from the record to another
 | Field | Meaning |
 |---|---|
 | `type` | One of eleven types, below |
+| `subject_url`, `subject_label` | Optional. What the relation is about, when it is not the record itself: a product version, a specification, a programme |
 | `target` or `target_url` | Exactly one. Prefer the publisher's own versioned URL to an invented id |
 | `status` | `documented`, `proposed` or `hypothesis` |
 | `claim` | A claim in the same record. Required when `documented`, and the claim must have evidence with stance `supports` |
@@ -74,6 +75,12 @@ Rules:
 - **The graph shows relations as edges** whose type is the relation type and whose `origin` is
   the status. A `target_url` becomes a source node. A pair joined by a relation is not offered
   again as a suggestion. `graph/manifest.json` describes every relation type.
+- **A map record can name its subjects.** By default the record is the subject. A record that maps
+  many upstream things, such as the GovStack building block map, gives each relation a
+  `subject_url` and `subject_label` ("DHIS2 v41 tested against Digital Registries 23Q4"), so
+  products and specifications stay distinct upstream identifiers without an OLN record for each.
+  In the graph the edge starts at the subject's source node, and the holding record cites that
+  node, so every edge can be traced to the record that asserts it.
 - **Unknown types are errors**, unlike source roles, because every type becomes a graph edge
   type that readers of `edges.json` rely on. A node that needs another type adds it to the table
   in a reviewed change.
@@ -91,6 +98,8 @@ Rules:
 
 ## Limits
 
+- A subject is an address, not an entity: two records that name the same product at different
+  addresses make two subjects. Prefer the address another OLN record already uses.
 - No organisation records, so "maintained by" and "governed by a named committee" can only point
   at an upstream URL, not at an OLN entity.
 - No per-relation review history. If relations become numerous on one record, that may be

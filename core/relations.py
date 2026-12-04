@@ -24,6 +24,10 @@ A relation's status says what kind of statement it is:
 
 A relation is reviewed with the record that holds it: it is public only when the record is
 approved, and it changes only through a staged update, like every other field.
+
+By default the record is the subject. A map record can name another subject with `subject_url`
+and `subject_label` ("DHIS2 v41 was tested against Digital Registries 23Q4"), so products and
+specifications stay distinct upstream identifiers without an OLN record for each.
 """
 from .model import DATE_RE, ID_RE, safe_url
 
@@ -82,6 +86,15 @@ def relation_errors(record):
             errors.append(f'{where}: target_url must be an http(s) URL')
         if url and not isinstance(item.get('target_label'), str):
             errors.append(f'{where}: target_url needs a target_label')
+        subject = item.get('subject_url')
+        if subject is not None or 'subject_label' in item:
+            if not isinstance(subject, str) or not subject.startswith(('https://', 'http://')) \
+                    or not safe_url(subject):
+                errors.append(f'{where}: subject_url must be an http(s) URL')
+            elif subject == url:
+                errors.append(f'{where}: a subject cannot relate to itself')
+            if not isinstance(item.get('subject_label'), str):
+                errors.append(f'{where}: subject_url needs a subject_label')
         status = item.get('status')
         if status not in STATUSES:
             errors.append(f'{where}: status must be one of {", ".join(STATUSES)}')
@@ -99,12 +112,12 @@ def relation_errors(record):
         if observed is not None and (not isinstance(observed, str)
                                      or not DATE_RE.fullmatch(observed)):
             errors.append(f'{where}: observed must be an ISO date (YYYY-MM-DD)')
-        for key in ('version', 'note', 'target_label'):
+        for key in ('version', 'note', 'target_label', 'subject_label'):
             if key in item and not isinstance(item[key], str):
                 errors.append(f'{where}: {key} must be a string')
         if 'drafted_by' in item and item['drafted_by'] not in DRAFTED_BY:
             errors.append(f'{where}: drafted_by must be one of {", ".join(DRAFTED_BY)}')
-        key = (kind, target or url)
+        key = (subject, kind, target or url)
         if key in seen:
             errors.append(f'{where}: repeats {label(kind or "")} {target or url}')
         seen.add(key)
@@ -136,7 +149,13 @@ def render(record, prefix='', esc=str, titles=None):
                 extra.append('drafted by a model')
             meta = f' <span class="meta">({"; ".join(extra)})</span>' if extra else ''
             note = f' {esc(item["note"])}' if item.get('note') else ''
-            items.append(f'<li>{esc(label(item["type"]).capitalize())} {link}{meta}.{note}</li>')
+            if item.get('subject_url'):
+                subject = (f'<a href="{esc(item["subject_url"])}">'
+                           f'{esc(item.get("subject_label") or item["subject_url"])}</a>')
+                phrase = f'{subject} {esc(label(item["type"]))}'
+            else:
+                phrase = esc(label(item['type']).capitalize())
+            items.append(f'<li>{phrase} {link}{meta}.{note}</li>')
         if items:
             groups.append(f'<p class="meta">Relations: {STATUS_LABELS[status]}</p>'
                           f'<ul>{"".join(items)}</ul>')

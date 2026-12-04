@@ -1,0 +1,205 @@
+{
+  "id": "govstack-building-blocks",
+  "type": "resource",
+  "title": "GovStack building blocks: specifications, versions and self-assessed software (December 2026)",
+  "summary": "A map of GovStack's fourteen building block specifications on 4 December 2026: each one's upstream identifier, owning working group, current version and repository, and the software providers have self-assessed against it. Specifications and software are kept apart, and a product listed against a specification was assessed by its own provider, which is not certification. Most assessments are against 2023 versions. The current version of a specification is not always clear: for seven building blocks GovStack's own metadata and its published version-history pages label the latest version differently.",
+  "topics": [
+    "government",
+    "digital-public-goods",
+    "interoperability",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "related": [
+    "govstack",
+    "govstack-specification-governance",
+    "govstack-health-relationships",
+    "openimis"
+  ],
+  "relations": [
+    {
+      "subject_url": "https://dhis2.org/",
+      "subject_label": "DHIS2 v41",
+      "type": "tested-against",
+      "target_url": "https://specs.govstack.global/registries/registries-23q4",
+      "target_label": "GovStack Digital Registries 23Q4",
+      "status": "documented",
+      "claim": "bb-self-assessed",
+      "version": "23Q4",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Provider self-assessment submitted 11 March 2025: requirement specification level 2, API compliance not assessed. Not certification."
+    },
+    {
+      "subject_url": "https://openimis.org/",
+      "subject_label": "openIMIS v2410",
+      "type": "tested-against",
+      "target_url": "https://specs.govstack.global/registries/registries-23q4",
+      "target_label": "GovStack Digital Registries 23Q4",
+      "status": "documented",
+      "claim": "bb-self-assessed",
+      "version": "23Q4",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Provider self-assessment submitted 27 October 2024: requirement specification level 1 and API level 1. A second entry, for 24.10, reports API level 1 only."
+    },
+    {
+      "subject_url": "https://www.openfn.org/",
+      "subject_label": "OpenFn v2",
+      "type": "tested-against",
+      "target_url": "https://specs.govstack.global/workflow",
+      "target_label": "GovStack Workflow 23Q4",
+      "status": "documented",
+      "claim": "bb-self-assessed",
+      "version": "23Q4",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Provider self-assessment submitted 16 April 2024: requirement specification level 1. The versioned 23Q4 address redirects to the current Workflow page, which the metadata gives as 23Q4."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/GovStackWorkingGroup/transition-specs",
+      "title": "transition-specs",
+      "revision": "Commit 4e34c78 (2026-10-06)",
+      "position": "A temporary repository, 'meant for internal use', that holds a metadata.yml for each building block: name, URN, owning working group, repository and the list of versions with the latest marked. No licence file. The only machine-readable version list found."
+    },
+    {
+      "url": "https://specs.govstack.global/overview/development/technical-specifications/building-blocks",
+      "title": "Building Blocks",
+      "revision": "Read 2026-12-04",
+      "position": "The fourteen building blocks in the current release."
+    },
+    {
+      "url": "https://specs.govstack.global/identity/1-version-history",
+      "title": "Identity: 1 Version History",
+      "revision": "Read 2026-12-04",
+      "position": "Versions 1.0.1 (February 2024), 1.1.0 or 23Q4 (October 2024), 1.1.1 or 23Q4.1 (November 2024) and 2.0 (December 2025). Each building block has a page like this; all fourteen were read the same day."
+    },
+    {
+      "url": "https://specs.govstack.global/information-mediator/1-version-history",
+      "title": "Information Mediator: 1 Version History",
+      "revision": "Read 2026-12-04",
+      "position": "Lists 1.0.0 RC1, 1.0.0 (previously 23Q4), 1.1.0 and 1.1.1."
+    },
+    {
+      "url": "https://specs.govstack.global/registries/1-version-history",
+      "title": "Digital Registries: 1 Version History",
+      "revision": "Read 2026-12-04",
+      "position": "Lists 1.0 (May 2023), 2.0 (previously 23Q4, November 2023) and 3.0.0-alpha (June 2026)."
+    },
+    {
+      "url": "https://api.testing.govstack.global/compliance/list",
+      "title": "GovStack testing: compliance list (JSON)",
+      "revision": "54 entries, read 2026-12-04",
+      "position": "Each entry gives the software and version, the building block and version it was assessed against, a status code, the submission date, and levels for deployment, requirement specification and API compliance, with -1 where a level was not assessed."
+    },
+    {
+      "url": "https://testing.govstack.global/en/requirements",
+      "title": "GovStack testing: Software Requirements Compliance",
+      "revision": "Read 2026-12-04",
+      "position": "Describes the assessments as self-assessments by software providers."
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup",
+      "title": "GovStackWorkingGroup on GitHub",
+      "revision": "81 public repositories, listed 2026-12-04",
+      "position": "Repositories for candidate building blocks not yet in a release, such as bb-adapter, bb-analytics, bb-file-management and bb-cms, sit beside the published ones. Their status is not stated in the listing."
+    }
+  ],
+  "claims": [
+    {
+      "id": "bb-identifiers",
+      "text": "GovStack's transition metadata gives each building block specification a URN (for example govstack:spec:bb:identity), an owning working group (for example govstack:wg:cfid) and a list of versions with the latest marked."
+    },
+    {
+      "id": "bb-version-labels",
+      "text": "For seven building blocks (Digital Registries, e-Marketplace, GIS, Messaging, Registration, Scheduler and Workflow) GovStack's transition metadata gives the latest version as a 2023 or 2024 quarterly label, while the published version-history pages list numbered versions. For Information Mediator the metadata's latest is 1.1.0 and the version-history page's is 1.1.1."
+    },
+    {
+      "id": "bb-self-assessed",
+      "text": "On 4 December 2026 the testing service listed 54 self-assessments of 32 products. Among them: DHIS2 v41 against Digital Registries 23Q4 (requirement specification level 2), openIMIS v2410 against Digital Registries 23Q4 (level 1, API level 1), OpenFn v2 against Workflow 23Q4 (level 1), OpenCRVS against Registration 23Q4 (level 1), OpenSPP against Digital Registries and GIS 23Q4 (level 2), MOSIP 1.2.0.1 against Identity 23Q4.1 (level 1), X-Road 7.7.0 against Information Mediator 1.1 (level 2) and RapidPro 8.0.1 against Messaging 23Q4.1 (level 2)."
+    },
+    {
+      "id": "bb-old-versions",
+      "text": "46 of the 54 self-assessments were against the 23Q4 or 23Q4.1 version of a specification. Two API compliance results were reported, both for openIMIS. Two entries were named 'Test Entry' and 'Test Software'."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/GovStackWorkingGroup/transition-specs",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "bb-identifiers",
+      "summary": "Each of the fourteen metadata.yml files carries urn, owner_group, repository and versions, with latest: true on one version.",
+      "limitations": "A temporary repository for internal use, without a licence; the identifiers may change when the transition ends.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/transition-specs",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "bb-version-labels",
+      "summary": "The metadata files mark 23Q4 or 23Q4.1 as latest for the seven building blocks named, and 1.1.0 for Information Mediator.",
+      "limitations": "The two sources may follow different conventions on purpose; GovStack has not been asked.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/information-mediator/1-version-history",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "bb-version-labels",
+      "summary": "The page lists 1.1.1 after 1.1.0.",
+      "limitations": "The page does not give a date for 1.1.1 in the text read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://api.testing.govstack.global/compliance/list",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "bb-self-assessed",
+      "summary": "The entries named are in the list with those versions and levels.",
+      "limitations": "The list does not explain its status codes (1 and 2), so this record does not say which entries were accepted.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://testing.govstack.global/en/requirements",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "bb-self-assessed",
+      "summary": "The testing service describes the assessments as provider self-assessments.",
+      "limitations": "Does not describe any review of submissions.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://api.testing.govstack.global/compliance/list",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "bb-old-versions",
+      "summary": "Counted from the 54 entries: 35 against 23Q4 and 11 against 23Q4.1; interface compliance is 1 for two openIMIS entries and -1 for the rest.",
+      "limitations": "A snapshot; the list changes as providers submit.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "notes": "How to read this map. A building block specification is a document; software is a product that may meet it. This record keeps them apart. The specification side comes from GovStack's transition metadata, which gives identifiers, owners and versions, and from the published version-history pages, which say what has been released. The software side comes from the testing service's compliance list, where providers assess their own products. A relation below, such as 'DHIS2 v41 tested against Digital Registries 23Q4', records that a self-assessment exists. It does not say the software complies.\n\nThe fourteen building block specifications, as GovStack's transition metadata records them, with what each published version-history page says: Cloud Infrastructure (govstack:spec:bb:cloud-infrastructure; Cloud Infrastructure working group; 1.0.1, February 2026; version-history page: the same; repository bb-cloud-infrastructure-hosting); Consent (govstack:spec:bb:consent; Cross-Functional Identity working group; 1.3, December 2025; version-history page: the same; repository bb-consent); Digital Registries (govstack:spec:bb:registries; Digital Registries and Registration working group; 23Q4, November 2023; version-history page: calls 23Q4 version 2.0 and also lists 3.0.0-alpha from June 2026; repository bb-digital-registries); e-Marketplace (govstack:spec:bb:emarketplace; eMarketplace working group; 23Q4, November 2023; version-history page: lists only 0.1; repository bb-emarketplace); e-Signature (govstack:spec:bb:esignature; Cross-Functional Identity working group; 1.1, December 2025; version-history page: the same; repository bb-esignature); GIS (govstack:spec:bb:gis; GIS working group; 23Q4, June 2024; version-history page: lists 0.1 to 0.4; repository bb-gis); Identity (govstack:spec:bb:identity; Cross-Functional Identity working group; 2.0, December 2025; version-history page: the same; repository bb-identity); Information Mediator (govstack:spec:bb:information-mediator; Information Mediator working group; 1.1.0, February 2026; version-history page: lists 1.1.1 as the latest; repository bb-information-mediator); Messaging (govstack:spec:bb:messaging; Messaging working group; 23Q4.1, March 2024; version-history page: lists 0.9 and 1.0; repository bb-messaging); Payments (govstack:spec:bb:payments; Payments working group; 3.0, December 2025; version-history page: the same; repository bb-payments); Registration (govstack:spec:bb:registration; Digital Registries and Registration working group; 23Q4, October 2024; version-history page: lists 0.7 to 1.0; repository bb-registration); Scheduler (govstack:spec:bb:scheduler; Scheduler working group; 23Q4, November 2023; version-history page: lists 0.9 to 1.1; repository bb-scheduler); Wallet (govstack:spec:bb:wallet; Cross-Functional Identity working group; 1.2.0, May 2026; version-history page: the same; repository bb-wallet); Workflow (govstack:spec:bb:workflow; Workflow working group; 23Q4, November 2023; version-history page: lists 0.9.2 to 1.0; repository bb-workflow).\n\nOther specifications. The current release also has Architecture and Cross-Functional Requirements (version history 1.0.0, previously 23Q4, then 2.0.0 and 2.1.0), and the 26Q1 release notes name CFR Architecture as a new release. Security Requirements and the AI Readiness Guide are each at 1.0.0 RC. Repositories such as bb-adapter, bb-analytics and bb-file-management hold building blocks that are not in a release; recent activity in them says nothing about their maturity.\n\nSelf-assessed software. The compliance list had 54 entries for 32 products on 4 December 2026. Levels are reported separately for deployment, requirement specification and API compliance; every entry reported deployment level 1, 29 reported a requirement specification level, and 2 reported an API level. Several specifications have newer versions than the one assessed, so an entry may describe an older version of both the software and the specification. The list included two placeholder entries, 'Test Entry' and 'Test Software', which suggests it is not curated for publication.\n\nEditorial reading, not a source claim. 'Current version' is not one fact here. The metadata and the version-history pages use different labels for the same release (23Q4 against 2.0, for example) and sometimes disagree. OLN should record both the label and the versioned address when it cites a specification. OLN should also ask GovStack for a published, machine-readable version manifest, which Open Care Commons has also found missing.",
+  "next_steps": "Ask GovStack what the compliance list's status codes mean, and whether 23Q4 and 2.0 are the same Digital Registries release. Check the version-history pages again once the transition metadata moves to the specification repositories. Add relations for MOSIP, OpenCRVS, OpenSPP, X-Road and RapidPro once their own addresses have been verified from the drafting environment. Consider a staged update to the approved openIMIS record adding its self-assessment.",
+  "verification": "unverified",
+  "verification_note": "Read on 4 December 2026: the fourteen version-history pages as Markdown, the transition metadata from an anonymous clone, and the compliance list JSON. The versioned addresses used as relation targets were checked: registries-23q4 returned HTTP 200; workflow-23q4 redirected, so the current Workflow page is used. Product addresses are ones already verified in other OLN records. No GovStack participant or product owner has reviewed this record.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "parsed the metadata, version histories and compliance list, compared them, and drafted the record and its relations. It did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}
