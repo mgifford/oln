@@ -30,6 +30,7 @@ CSS = (
     ':focus-visible{outline:3px solid;outline-offset:3px}'
     'article{border-block-start:1px solid;padding-block:1rem}'
     '.meta{font-size:1rem}'
+    '.needs-review{border:2px solid;padding:.5rem .75rem}'
     'nav ul{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0}'
     'input,select,textarea,button{font:inherit;max-width:100%}'
     '[hidden]{display:none}'
@@ -154,6 +155,16 @@ def _neighborhood_html(data, prefix, sub):
             'A suggestion is not a finding.</p>'
             f'<ul>{items}</ul>')
     return ''.join(parts)
+
+
+NEEDS_REVIEW_NOTE = ('Published at the maintainer\'s request before a full review of its '
+                     'sources, summary and sharing. Treat it as a draft.')
+
+
+def _needs_review_html(r):
+    if r.get('needs_review') is not True or r.get('review_status') != 'approved':
+        return ''
+    return f'<p class="meta needs-review"><strong>Needs review.</strong> {NEEDS_REVIEW_NOTE}</p>'
 
 
 def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None,
@@ -350,7 +361,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             supersedes_html = f'<{sub}>Supersedes</{sub}><ul>{items}</ul>'
     return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
             f'<{head}>{esc(r["title"])}</{head}>'
-            f'<p class="meta">{". ".join(meta)}.</p>{superseded}'
+            f'<p class="meta">{". ".join(meta)}.</p>{superseded}{_needs_review_html(r)}'
             f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}{supersedes_html}'
             f'{_neighborhood_html(neighborhood, prefix, sub)}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
@@ -950,7 +961,8 @@ def _guide_item(record, prefix):
         '<p class="meta">'
         + esc(str(record.get('type', 'practice')).capitalize())
         + f' | approved {esc(_approved_edition(record))}'
-        + f' | verification: {esc(record.get("verification", "unverified"))}</p>',
+        + f' | verification: {esc(record.get("verification", "unverified"))}'
+        + (' | needs review' if record.get('needs_review') is True else '') + '</p>',
     ]
     if record.get('summary'):
         parts.append(f'<p>{esc(record["summary"])}</p>')

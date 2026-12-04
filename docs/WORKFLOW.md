@@ -37,6 +37,10 @@ python3 scripts/oln.py approve <record-id> --reviewer "Mike Gifford" \
 
 Steps 1 and 3 are the only ones that touch data; step 4 is the same gate as everything else.
 
+To publish a record before the full review, add `--needs-review` to `approve`. The page then
+says "Needs review" until you approve the record again without the flag. See
+`governance/GOVERNANCE.md`.
+
 ## The draft format
 
 Plain text, no YAML parser, fast to type on a phone-sized editor:

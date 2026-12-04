@@ -185,19 +185,26 @@ def cmd_approve(root, args):
     if not reviewer:
         return 2
     if not args.yes:
-        answer = input('Confirm source, accuracy, licensing and public sharing review [yes/no]: ')
+        prompt = ('Publish before the full review, labelled "Needs review" [yes/no]: '
+                  if getattr(args, 'needs_review', False) else
+                  'Confirm source, accuracy, licensing and public sharing review [yes/no]: ')
+        answer = input(prompt)
         if answer.strip().lower() != 'yes':
             return 1
     record['review_status'] = 'approved'
     record['updated_at'] = today()
-    record.setdefault('review_history', []).append({
-        'status': 'approved', 'at': today(), 'by': reviewer,
-        'note': args.note or '',
-    })
+    entry = {'status': 'approved', 'at': today(), 'by': reviewer, 'note': args.note or ''}
+    if getattr(args, 'needs_review', False):
+        record['needs_review'] = True
+        entry['needs_review'] = True
+    elif record.pop('needs_review', None):
+        entry['needs_review'] = False
+    record.setdefault('review_history', []).append(entry)
     write_record(path, record)
     for message in warnings:
         print(f'warning: {message}', file=sys.stderr)
-    print(f'Approved {args.id}.')
+    label = ' (published as needing review)' if record.get('needs_review') else ''
+    print(f'Approved {args.id}{label}.')
     return 0
 
 
@@ -1310,6 +1317,9 @@ def build_parser():
     approve.add_argument('--yes', action='store_true', help='skip the interactive confirmation')
     approve.add_argument('--note', default='', help='review note recorded in history')
     approve.add_argument('--reviewer', default='', help='reviewer name (default: $OLN_REVIEWER)')
+    approve.add_argument('--needs-review', action='store_true',
+                         help='publish before the full review; the page says so until the '
+                              'record is approved again without this flag')
     approve.add_argument('--update', action='store_true',
                          help='apply the staged update instead of approving a record')
 
