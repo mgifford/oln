@@ -9,10 +9,10 @@
     "data-governance"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-03",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "sources": [
     {
       "url": "https://itforchange.net/people-led-ai-health/",
@@ -107,6 +107,14 @@
       "model": "Claude",
       "role": "read IT for Change's note, the Raxa Foundation's site and the GDHF agenda data, searched for the charter, and drafted this record; the maintainer supplied the links and the context",
       "at": "2026-12-03"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified. Raised with the maintainer at GDHF 2026; no published charter was found."
     }
   ]
 }

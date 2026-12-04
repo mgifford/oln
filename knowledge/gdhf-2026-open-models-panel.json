@@ -10,10 +10,10 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-03",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "sources": [
     {
       "url": "https://www.gdhf.digital/js/agenda-2026.js",
@@ -129,6 +129,14 @@
       "model": "Claude",
       "role": "read the agenda data, the MedGemma page, its terms, the Hugging Face model page and the Open Source AI Definition, transcribed the photographed slide, and drafted this record; the maintainer supplied the photograph",
       "at": "2026-12-03"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified. Only the title slide was captured; what was said in the session is not recorded."
     }
   ]
 }
