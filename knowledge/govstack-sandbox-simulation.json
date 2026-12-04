@@ -1,0 +1,148 @@
+{
+  "id": "govstack-sandbox-simulation",
+  "type": "resource",
+  "title": "GovStack's sandbox and simulation: demonstration environments, not conformance evidence",
+  "summary": "GovStack's use-case simulation is an interactive prototype built around a fictional government and an unconditional social cash transfer scenario; the page says the building blocks it shows are exemplary and contain no logic. The sandbox and simulation sites are client-side applications, and their content could not be read or verified from static pages. GovStack's specification template separately recommends a mock or example implementation so third parties can test clients, and requires a testing section that maps every REQUIRED requirement to a verification item, but the public pages read do not publish reproducible scenarios, fixtures or test results.",
+  "notes": "What the simulation page says. The use-case simulation is described as a holistic learning experience about the GovStack approach and its building blocks through an exemplary use case. It offers interactive elements and feedback for each step and can be shared with colleagues to support decision-making. The page says the building blocks shown are only exemplary and contain no logic, and that detailed building-block information is available through the Digital Impact Exchange inside the simulation. The example is an unconditional social cash transfer based on a real use case but with a fictional government, and the page walks through steps beginning with eligibility.\n\nWhat the sandbox and simulation sites are. Both are single-page applications. The sandbox returns an HTML shell titled 'GovStack Sandbox' with a script bundle and no static content. The simulation returns a shell titled 'Govstack Simulation - USCT' with a script bundle and no static content. This record therefore makes no claim about their internal behaviour, the scenarios they contain or whether the simulation logic matches any specification. The pages were reachable on 2026-12-04, but a static fetch cannot exercise them.\n\nWhat the specification expects. The template's testing section asks for a conformance definition, a mapping from every REQUIRED requirement to at least one verification item, and coverage of RECOMMENDED requirements where possible. It asks for contract tests, negative tests, security checks, performance checks and observability checks, with fixtures, sample data and environment assumptions, and warns against non-deterministic tests and dependence on a single vendor toolchain. A quality requirement, marked RECOMMENDED, asks for a working mock or example implementation that demonstrates API endpoints with realistic payloads so evaluators can test client code without a full deployment.\n\nSimulation is not conformance. A simulation can help a government understand how building blocks might interact, align stakeholders on a service journey, or prototype a user experience. It does not establish that independently developed components interoperate, that a software product satisfies a specification, or that a production deployment will behave the same way. Those are different objects of evaluation, as set out in govstack-evaluation-framework.\n\nWhat reproducible demonstration would need. A demonstration that could serve as evidence would need a named scenario and version, seeded or synthetic data with a stated provenance, the specification version and building-block versions exercised, the expected outputs or pass conditions, the environment and configuration, the logs or traces produced, and a way to re-run the same steps. The pages read do not publish this package. That is a gap in public evidence, not proof that no internal test environment exists.\n\nOLN's reading. The simulation is best treated as a learning and communication tool. The sandbox is best treated as a place to explore, not a place to certify. A government that wants evidence of interoperability should ask for a versioned test scenario, the environment, the results and the logs, and should repeat the test in its own environment before relying on it in a contract.",
+  "topics": [
+    "evaluation",
+    "testing",
+    "interoperability",
+    "digital-public-infrastructure"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The simulation description page and the two application shells were fetched on 2026-12-04. The applications were not executed and their internal content was not inspected. The specification template and quality requirement were read. No test fixtures or published results were found or read.",
+  "sources": [
+    {
+      "url": "https://govstack.global/our-offerings/govspecs/simulation/",
+      "title": "Experience a Use Case Simulation",
+      "position": "Describes the simulation as a learning experience with interactive steps, an unconditional social cash transfer scenario and a fictional government, and says the building blocks shown are exemplary and contain no logic.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://sandbox.govstack.global/",
+      "title": "GovStack Sandbox",
+      "position": "A client-side application shell with the title GovStack Sandbox and no static page content.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://simulation.govstack.global/",
+      "title": "Govstack Simulation - USCT",
+      "position": "A client-side application shell with the title Govstack Simulation - USCT and no static page content.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/5-specification-framework/5.4-specification-template",
+      "title": "5.4 Specification Template: Testing",
+      "position": "Requires a conformance definition, a mapping from every REQUIRED requirement to at least one verification item, and deterministic tests with fixtures and environment assumptions.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+      "title": "6.4 Quality",
+      "position": "Includes a RECOMMENDED requirement for a compliance-test mock or example implementation that demonstrates API endpoints with realistic payloads.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/offerings/",
+      "title": "Our Offerings",
+      "position": "Lists the Demonstration Environment with a Sandbox and a Use Case Simulation under GovTest.",
+      "revision": "Checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "simulation-fictional",
+      "text": "GovStack's simulation uses an unconditional social cash transfer scenario based on a real use case but set in a fictional government."
+    },
+    {
+      "id": "no-logic",
+      "text": "The simulation page says the building blocks it shows are exemplary and contain no logic."
+    },
+    {
+      "id": "spa-only",
+      "text": "The sandbox and simulation sites served client-side application shells with no static page content when read on 2026-12-04."
+    },
+    {
+      "id": "mock-recommended",
+      "text": "GovStack recommends, but does not require, a mock or example implementation for third-party compliance testing."
+    },
+    {
+      "id": "testing-template",
+      "text": "The specification template requires every REQUIRED requirement to map to at least one verification item."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://govstack.global/our-offerings/govspecs/simulation/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "simulation-fictional",
+      "summary": "The page names the 'Social Welfare Use Case: Unconditional Social Cash Transfer' and says it is based on a real use case but with a fictional government.",
+      "limitations": "The page is a description; the scenario itself was not executed or inspected.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/our-offerings/govspecs/simulation/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "no-logic",
+      "summary": "The page says the building blocks shown are only exemplary and do not contain any logic.",
+      "limitations": "The statement describes the public simulation; a separate sandbox may behave differently.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://sandbox.govstack.global/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "spa-only",
+      "summary": "The fetched HTML is a shell with a script module and an empty app div; the simulation site is the same pattern with an empty root div.",
+      "limitations": "A shell does not mean the application is empty; it means the content is rendered client-side and was not exercised.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "mock-recommended",
+      "summary": "Requirement #7 is labelled RECOMMENDED, REPLACEABLE and OBSERVABLE and asks for a working mock or example implementation with realistic request and response payloads.",
+      "limitations": "Because it is RECOMMENDED, a compliant solution need not provide the mock.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/5-specification-framework/5.4-specification-template",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "testing-template",
+      "summary": "The testing section says every REQUIRED requirement must be mapped to at least one verification item and gives the test types and artefacts expected.",
+      "limitations": "A template requirement on specification authors; it does not show that a given specification or product has done it.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "govstack-compliance-evaluation",
+    "govstack-marketplace",
+    "govstack-evaluation-framework",
+    "govstack-shared-testing-infrastructure-question",
+    "govstack-interchangeability-question",
+    "govstack-compliance-evidence-question"
+  ],
+  "next_steps": "Run the simulation and sandbox, record the version and date, and ask GovStack for the scenario source, fixtures and expected outputs. Compare the simulation's building-block interactions with the published API contracts.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the simulation description, fetched the application shells and the specification testing requirements, and drafted the record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}

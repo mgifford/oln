@@ -1,0 +1,63 @@
+{
+  "id": "govstack-upstream-contribution-question",
+  "type": "question",
+  "title": "How should a government evaluate a supplier's ongoing contribution to the upstream software it depends on?",
+  "summary": "GovStack's service-company ladder measures GovStack-specific contribution and implementation time, and the DPG maturity self-assessment measures a product and its community. Neither tells a government whether a particular supplier will maintain the upstream project, contribute fixes and plan for succession. This question asks how to evaluate ongoing upstream contribution during contract performance without reducing it to commit counts or stars.",
+  "notes": "What exists. The service-company assessment uses working-day thresholds from Novice to Ambassador, a proof document and, for contribution-based experience, a personal reference. The DPG self-assessment covers seven product and community pillars. GovStack's procurement criteria ask about licensing, roadmaps, collaboration, training and knowledge transfer.\n\nWhat is missing. A qualitative method for judging the quality and direction of a supplier's upstream work; a contract mechanism for continuing evidence; a way to weigh non-code contributions; and a way to detect performative activity.\n\nWhy it matters. A supplier that only patches downstream creates a maintenance burden for everyone else. A supplier that contributes fixes, tests, documentation and security work strengthens the shared project. Procurement can reward the second and stop rewarding the first, but only if it can tell them apart.\n\nWhat evidence would answer it. A trial with a public project: collect the proposed evidence for two suppliers over a year, compare it with maintainer assessments, and see whether the evidence predicted project health. Until then, use a structured qualitative review and record its limits.",
+  "topics": [
+    "open-source",
+    "procurement",
+    "evaluation",
+    "sustainability"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The cited public sources were read on 2026-12-04. The question is framed by OLN; no interview or experiment was conducted, and no answer is claimed.",
+  "sources": [
+    {
+      "url": "https://govstack.global/companies/companies-how-is-experience-assessed/",
+      "title": "How Is Experience Assessed?",
+      "position": "Defines the Novice-to-Ambassador ladder by working days, proof document and personal reference.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://maturity.digitalpublicgoods.net/",
+      "title": "DPGA DPG Self-Assessment Tool",
+      "position": "A product-owner self-assessment across seven product and community pillars.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/standard",
+      "title": "Digital Public Goods Standard",
+      "position": "Assesses the design of a core solution against nine indicators, not supplier conduct.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+      "title": "3. Evaluate Software and Service Providers",
+      "position": "Asks for licensing and update policies, roadmaps, collaboration, training and capacity building.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    }
+  ],
+  "related": [
+    "govstack-open-source-stewardship",
+    "govstack-marketplace",
+    "govstack-procurement",
+    "gov-oss-governance-funding",
+    "gov-oss-usability-sustainability-sovereignty",
+    "govstack-total-cost-question"
+  ],
+  "next_steps": "Test the proposed evidence set on one public project with maintainer review. Draft contract wording that ties part of the payment to reviewed upstream evidence. Ask whether any government has done this.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}

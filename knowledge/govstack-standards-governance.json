@@ -1,0 +1,158 @@
+{
+  "id": "govstack-standards-governance",
+  "type": "resource",
+  "title": "How GovStack specifications are governed: working groups, a draft framework and public decision records",
+  "summary": "GovStack specifications are developed in public working groups and published through GitBook, with a specification-framework repository that defines requirement identifiers, statuses and versioning. That framework is itself at metadata version 1.0-draft, its requirements chapter is marked draft, and its separation of a requirement's obligation from its lifecycle status is a proposed decision record the Architecture Committee has not settled. Working-group membership and decision records are public, but quorum, appeals and the route from implementation evidence to a specification change are not documented on the pages read.",
+  "notes": "Working groups. The Technical Community page lists the groups that own specifications: Architecture; Cross-Functional ID Infrastructure (Identity, Wallet, E-Signature, Consent); File Management; Implementation Playbook; Information Mediator and Workflow; Payments; Registries and Registration; and UX/UI. At the time of reading, Analytics, Implementation Playbook and UX/UI were marked inactive, while the others were active with stated meeting rhythms from weekly to monthly. The page defines four roles: Observer (no requirements, always open), Contributor (suggests edits and joins discussions after a form or onboarding call), Working Member (active in calls and votes on decisions, approved or nominated), and Facilitator or Chair (appointed by the community). It says meeting links are shared only with approved contributors and that working groups may open or close participation as deliverables change.\n\nWhere the normative text lives. The public documentation at specs.govstack.global is the reading surface. The `GovStackWorkingGroup/specifications` repository is a GitBook source repository with 314 files, most of them images, licensed Apache-2.0; its last push was 2026-10-19. The newer `GovStackWorkingGroup/specification-framework` repository was created 2026-09-08, defaults to the `development` branch, has six open issues, and GitHub detects no licence. Its `metadata.yml` declares version `1.0-draft`, marks it latest, and leaves the release date blank. Its README describes the repository as containing what a GovStack specification and requirement are and a model to build and use them.\n\nWhat is settled and what is proposed. The requirements chapter is explicitly a draft: it says the requirement status model it describes is proposed in ARCH-ADR-5 and 'has not yet been decided by the Architecture Committee', and that its interaction classifier is new and undiscussed. ARCH-ADR-5, dated 2026-10-12, is marked `proposed`. ARCH-ADR-7, on organising a specification into a core and extensions, is marked `closed`; its decision outcome records a choice of core-plus-extension modules, amended by the Architecture Working Group on its call of 2026-11-25. ARCH-TDR-1, on declaring capabilities and linking functionalities to them, is marked `proposed`. So the repository contains a mix of settled decisions, proposals and drafts, and the public docs do not always say which is which.\n\nVersion history. The architecture version-history page lists 1.0.0 (previously 23Q4) on 2023-11-15, 2.0.0 on 2026-02-27 and 2.1.0 on 2026-03-13. The architecture page itself displays 2.2.0. The 2.2.0 release date and changes are not on the version-history page read; this is documentation lag, not evidence that 2.2.0 does not exist.\n\nWhat the process looks like, from the documents. A requirement begins as a draft, becomes a candidate when authors submit it for review, is accepted by the working group and receives the next free number, and becomes published in a released specification. A published requirement is never withdrawn, only deprecated, and its number is never reused. Releases use semantic versioning on the whole specification, with a major release required for a breaking change and a migration note expected. A separate proposal would guarantee that the set of REQUIRED obligations does not change within a major version, and would require a change that breaks either implementers or dependents to trigger a major release. None of these rules is presented as final: the versioning chapter is a proposal with eight open questions for the Architecture Working Group.\n\nWhat is not documented. The pages read do not state voting quorum, how a working-group decision is appealed, how a national profile or extension is recognised by GovStack, how a retired specification is archived, or how implementation evidence is weighed against a proposed change. They also do not show a public register of specification changes with the implementation evidence behind them. Those gaps matter for procurement: a buyer needs to know which document version is authoritative and what a change will mean for a contract.\n\nOLN's assessment. Governance is unusually open in its artifacts: requirements, decision records, meeting rhythms and membership roles are public. It is less open in its decision rights: the framework that would make requirement status and versioning predictable is still a draft, and the group that owns the playbook is marked inactive while the playbook remains a primary procurement guide. The practical consequence is that a government should pin the specification version it relies on and ask GovStack to confirm the status of the framework rules, rather than treating the published docs as a settled standard.",
+  "topics": [
+    "government",
+    "interoperability",
+    "digital-public-infrastructure"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The Technical Community page, specification-framework repository metadata and chapters, three decision records, architecture version history and specifications repository metadata were fetched on 2026-12-04. GitHub metadata came from the public API. The substance of every working-group charter and the outcome of ARCH-ADR-5 were not obtained. No GovStack official was interviewed.",
+  "sources": [
+    {
+      "url": "https://govstack.global/govstack-technical-community/",
+      "title": "GovStack Technical Community",
+      "position": "Lists the working groups, their status and meeting rhythm, the four participation roles, and the rules for joining; marks Analytics, Implementation Playbook and UX/UI as inactive.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/specification-framework",
+      "title": "GovStack Specification Framework repository",
+      "position": "Repository for the specification and requirement model; default branch development, six open issues, no licence detected by GitHub, created 2026-09-08.",
+      "revision": "development branch; GitHub API metadata read 2026-12-04"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/metadata.yml",
+      "title": "Specification Framework metadata",
+      "position": "Declares name, abstract, repository, owner group and version 1.0-draft, marks that version latest, and leaves release_date empty.",
+      "revision": "development branch; checked 2026-12-04"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/chapters/requirements.md",
+      "title": "Specification Framework: Requirements chapter",
+      "position": "Marked status draft; says the requirement status model is proposed in ARCH-ADR-5 and not yet decided by the Architecture Committee, and that the interaction classifier is undiscussed.",
+      "revision": "development branch; checked 2026-12-04"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/ADR/ARCH-ADR-5.md",
+      "title": "ARCH-ADR-5: Separate a requirement's obligation level from its lifecycle status",
+      "position": "Status proposed, dated 2026-10-12; argues that REQUIRED/RECOMMENDED and DRAFT/DEPRECATED mix two dimensions and should be separate fields.",
+      "revision": "development branch; checked 2026-12-04"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/ADR/ARCH-ADR-7.md",
+      "title": "ARCH-ADR-7: Organise a specification's functionalities into a core and extensions",
+      "position": "Status closed; decision outcome chooses core and extension modules and records amendments agreed by the Architecture Working Group on 2026-11-25.",
+      "revision": "development branch; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/1-version-history",
+      "title": "Architecture: version history",
+      "position": "Lists 1.0.0 (2023-11-15), 2.0.0 (2026-02-27) and 2.1.0 (2026-03-13) as the notable architecture versions.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/specifications",
+      "title": "GovStack specifications repository",
+      "position": "Working repository for the specifications; Apache-2.0 licence, created 2022-03-09, last push 2026-10-19, mostly GitBook content and images.",
+      "revision": "main branch; GitHub API metadata read 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wg-participation",
+      "text": "GovStack publishes working-group membership roles (Observer, Contributor, Working Member, Facilitator or Chair) and marks some working groups inactive."
+    },
+    {
+      "id": "framework-draft-status",
+      "text": "The specification-framework repository is at metadata version 1.0-draft with no release date, its requirements chapter is marked draft, and its status model is a proposed decision record."
+    },
+    {
+      "id": "adr7-decision",
+      "text": "ARCH-ADR-7 records a decision to organise specifications into a core and extensions, amended by the Architecture Working Group on 2026-11-25."
+    },
+    {
+      "id": "version-history-lag",
+      "text": "The architecture page displays 2.2.0 while the architecture version-history page lists 2.1.0 as the latest entry."
+    },
+    {
+      "id": "licensing-split",
+      "text": "The specifications repository is Apache-2.0; GitHub detects no licence in the specification-framework repository."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://govstack.global/govstack-technical-community/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "wg-participation",
+      "summary": "The page defines the four roles and their requirements, lists each working group's status, and marks Analytics, Implementation Playbook and UX/UI inactive.",
+      "limitations": "The page describes the public participation surface; it does not give quorum, voting procedure or appeal routes.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/metadata.yml",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "framework-draft-status",
+      "summary": "The metadata names version 1.0-draft, marks it latest and leaves release_date blank; the requirements chapter's front matter says status draft and its text says the status model is not yet decided.",
+      "limitations": "The repository is a working repository; draft status may change without a release note.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/ADR/ARCH-ADR-7.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "adr7-decision",
+      "summary": "The decision outcome chooses core and extension module folders and lists four amendments agreed on the 2026-11-25 working-group call.",
+      "limitations": "The ADR is marked closed but no public minute of the call was read; the implementation status in published specifications is not shown.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/1-version-history",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "version-history-lag",
+      "summary": "The table's last row is 2.1.0 (2026-03-13), while the architecture page navigation and content display 2.2.0.",
+      "limitations": "This records what the two pages display on the same date; it does not establish which version is authoritative.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/specification-framework",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-split",
+      "summary": "The specifications repository page reports an Apache-2.0 licence; the framework repository page reports no licence.",
+      "limitations": "GitHub's licence detection is not a legal reading, and the framework repository may carry licence terms elsewhere.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "govstack-specification-framework",
+    "govstack-overview",
+    "govstack-marketplace",
+    "govstack-compliance-evaluation",
+    "govstack-standards-feedback-question"
+  ],
+  "next_steps": "Ask GovStack for the working-group charters, voting and quorum rules, the status of ARCH-ADR-5, and the 2.2.0 release note. Ask whether a national profile or extension has yet been recognised, and how implementation evidence is recorded against a specification change. On merge, reconcile with the upstream `govstack-specification-governance` record (GovSpecs 2.0 process, registry and authority) and keep only the working-group and decision-rights material that adds to it.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited public pages and repository files, drafted the record and distinguished settled from proposed rules; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}

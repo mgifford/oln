@@ -21,8 +21,18 @@
       "label": "Digital public goods"
     },
     {
+      "id": "digital-public-infrastructure",
+      "label": "Digital public infrastructure",
+      "generic": true
+    },
+    {
       "id": "drupal",
       "label": "Drupal"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation",
+      "generic": true
     },
     {
       "id": "gender",
