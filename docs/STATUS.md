@@ -74,7 +74,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
 | AI-assisted drafting | Disclosed per record in `assisted_by`; human review required; no runtime AI provider |
-| AI governance | `docs/AI-GOVERNANCE.md`: local-context precedence, ModelCheck, handoff, provenance, disagreement |
+| AI governance | `docs/AI-GOVERNANCE.md`: local-context precedence, ModelCheck, handoff, provenance, disagreement, the discretionary margin |
 | Team collaboration, mobile, Mastodon, Slack | Not implemented, deferred |
 | Private/team hosting (second repository, encryption) | Not implemented; the build supports it, the home does not exist |
 | Separate template repository | Not implemented; export exists, the repo split is deferred |

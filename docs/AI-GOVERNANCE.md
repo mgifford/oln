@@ -60,6 +60,32 @@ For a non-trivial task:
   supplies evidence or claims verification.
 - Neither replaces the review gate.
 
+## The discretionary margin
+
+The rules govern what is known: schema, sources, the gate, publication. They cannot enumerate
+the faults an agent notices in passing and nobody assigned — a dead link, a missing `position`,
+a typo in a summary. That space is covered by one conduct rule in `AGENTS.md` ("Small, correct,
+adjacent: do it"). The rule itself is not restated here; the reasoning behind its wording is.
+
+- **The gate governs publication, not attention.** Review decides what may be published. Read
+  carelessly, it becomes a reason to leave adjacent faults alone. The rule says to act at the
+  lowest level that is correct: fix it if the rules already cover it, file an issue if it needs
+  an owner, otherwise say so in one line.
+- **A ladder, not an exhortation.** An appeal to care can be neither followed nor reviewed. An
+  escalation ladder can: every small act has a lowest correct level, a bounded footprint and a
+  visible trace, so invisible work does not stay invisible.
+- **Insignificant is not unauthorised.** "Whatever you do will be insignificant, but it is very
+  important that you do it" is often attributed to Gandhi, but is [disputed](https://en.wikiquote.org/wiki/Significance)
+  and first located in a 1983 *Mother Jones* T-shirt advertisement. It is the sentiment, not the
+  rule, and it does not appear in `AGENTS.md`: a public rule file should not rest on an
+  unverifiable attribution. The permission it carries runs only inside the small, unowned
+  margin; it never justifies a speculative change and never overrides the gate.
+- **`Keep changes small` bounds the diff, not the scope of attention.** The two were previously
+  read as one instruction, which argued against fixing the adjacent fault. They are separate: a
+  one-line correction to a nearby record is a small change.
+- **Prose only where a check is impossible.** If a small act becomes mechanically checkable, it
+  belongs in `validate` or the tests, and the prose should shrink to match.
+
 ## Boundaries
 
 - No sync between the repositories. A handoff is passed by explicit path

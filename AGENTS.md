@@ -69,6 +69,11 @@ when the record asserts something checkable. `python3 scripts/oln.py validate` m
   and decide; do not tick them, and do not stage their updates on the owner's behalf.
 - Work from this directory; `scripts/oln.py --root DIR` targets another node.
 - Run the tests before proposing a change. Keep changes small and explain the diff.
+- **Small, correct, adjacent: do it.** If you notice a fault near your task that is small and
+  verifiable — a broken link, a missing `position`, a typo in a summary — act at the lowest
+  level that is correct: fix it if the rules already cover it, file an issue if it needs an
+  owner, otherwise say so in one line. "Keep changes small" bounds the diff, not your
+  attention, and this never widens the change beyond the task and the fix.
 - If a source is paywalled or blocked, say so in `verification_note` and `limitations`; do not
   fill the gap from memory.
 - Prefer a draft or an issue over a record you cannot support.
