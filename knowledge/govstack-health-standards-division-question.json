@@ -65,5 +65,31 @@
       "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
       "at": "2026-12-04"
     }
+  ],
+  "relations": [
+    {
+      "type": "overlaps",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-health-relationships",
+      "note": "Two health-standards inquiries; merge or cross-link."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "health-standards-map",
+      "note": "The map already groups the standards by starting point."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "fhir-openehr-shared-vocabulary",
+      "note": "The shared-vocabulary question is part of this division."
+    }
   ]
 }

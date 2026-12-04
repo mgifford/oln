@@ -191,5 +191,15 @@
       "role": "Read the cited standards and frameworks, drafted the eight-dimension synthesis and the minimum gates; did not verify or approve it",
       "at": "2026-12-04"
     }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "dpg-maturity-assessment",
+      "note": "Product maturity is one evaluation dimension."
+    }
   ]
 }

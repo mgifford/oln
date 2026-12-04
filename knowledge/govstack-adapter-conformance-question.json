@@ -41,7 +41,7 @@
     "govstack-compliance-evaluation",
     "govstack-interchangeability-question",
     "govstack-marketplace",
-    "govstack-standards-governance",
+    "govstack-working-groups",
     "govstack-procurement"
   ],
   "next_steps": "Ask GovStack whether any listing is adapter-based and whether the report discloses it. Draft a disclosure question for a procurement SRS. Test the adapter's failure behaviour when the underlying API changes.",

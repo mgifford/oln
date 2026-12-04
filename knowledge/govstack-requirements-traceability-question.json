@@ -47,7 +47,7 @@
     "govstack-specification-framework",
     "govstack-procurement",
     "govstack-compliance-evaluation",
-    "govstack-standards-governance",
+    "govstack-working-groups",
     "procurement-ditap"
   ],
   "next_steps": "Look for a published SRS or tender using GovStack requirements. Ask GovStack whether a requirement registry or resolver exists, and which identifier form is canonical. Test a trace from one national requirement to a numbered GovStack requirement and back.",

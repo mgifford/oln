@@ -147,7 +147,7 @@
     "govstack-compliance-evaluation",
     "govstack-procurement",
     "govstack-open-source-stewardship",
-    "govstack-overview",
+    "govstack-lifecycle",
     "govstack-upstream-contribution-question",
     "govstack-dpg-readiness-transfer-question",
     "gov-oss-digital-public-goods"
@@ -159,6 +159,16 @@
       "model": "deepseek-flash",
       "role": "Read the cited catalogue, submission and service-assessment pages, drafted the record and the interpretation of the service ladder; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-building-blocks",
+      "note": "Listing and service-ladder detail alongside the catalogue map."
     }
   ]
 }

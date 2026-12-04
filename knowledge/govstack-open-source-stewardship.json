@@ -169,5 +169,23 @@
       "role": "Read the cited GovStack, DPG and procurement sources, drafted the record and the proposed supplier evidence set; did not verify or approve it",
       "at": "2026-12-04"
     }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-ai-skills",
+      "note": "Both assess unlicensed upstream material."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "dpg-maturity-assessment",
+      "note": "Community maturity is distinct from DPG recognition."
+    }
   ]
 }

@@ -199,7 +199,7 @@
     }
   ],
   "related": [
-    "govstack-standards-governance",
+    "govstack-working-groups",
     "govstack-compliance-evaluation",
     "govstack-procurement",
     "govstack-requirements-traceability-question",
@@ -215,6 +215,24 @@
       "model": "deepseek-flash",
       "role": "Read the cited specification and standards pages, drafted the record and built the comparison; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-specification-governance",
+      "note": "Adds the requirement model to the governance record."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-building-blocks",
+      "note": "The model applies to the blocks mapped upstream."
     }
   ]
 }

@@ -174,5 +174,15 @@
       "role": "Read the cited compliance, submission, testing and specification pages, drafted the record and the procurement questions; did not verify or approve it",
       "at": "2026-12-04"
     }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-building-blocks",
+      "note": "The two-model conflict alongside the self-assessment map."
+    }
   ]
 }

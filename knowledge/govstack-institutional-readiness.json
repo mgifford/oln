@@ -128,7 +128,7 @@
     }
   ],
   "related": [
-    "govstack-overview",
+    "govstack-lifecycle",
     "govstack-marketplace",
     "govstack-procurement",
     "govstack-evaluation-framework",
@@ -145,6 +145,24 @@
       "model": "deepseek-flash",
       "role": "Read the cited learning, enablement and maturity pages, drafted the record and the proposed capability set; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "alvin-marcelo-capacity-building",
+      "note": "Capacity as a sustained institutional practice."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "gdhf-2026-pacific-digital-health-academy",
+      "note": "Regional capacity-building example; pending upstream."
     }
   ]
 }

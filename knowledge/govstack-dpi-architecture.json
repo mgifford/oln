@@ -129,7 +129,7 @@
     }
   ],
   "related": [
-    "govstack-overview",
+    "govstack-lifecycle",
     "govstack-specification-framework",
     "govstack-procurement",
     "govstack-health-infrastructure",
@@ -144,6 +144,16 @@
       "model": "deepseek-flash",
       "role": "Read the cited architecture, building-block, principle and DPI pages, drafted the record and the horizontal-versus-clinical distinction; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-building-blocks",
+      "note": "Architecture and scope limits alongside the block map."
     }
   ]
 }

@@ -70,5 +70,23 @@
       "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
       "at": "2026-12-04"
     }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "dpg-maturity-assessment",
+      "note": "Indicator transfer."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "dpg-registry-health",
+      "note": "Registry as an evidence source."
+    }
   ]
 }

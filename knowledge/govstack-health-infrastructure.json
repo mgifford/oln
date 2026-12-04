@@ -165,5 +165,45 @@
       "role": "Read the WHO/ITU DPI-H draft, searched it for GovStack and standards references, read the FHIR, openEHR, OpenHIE and SMART pages, and drafted the record; did not verify or approve it",
       "at": "2026-12-04"
     }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-health-relationships",
+      "note": "DPI-H detail alongside the preliminary health links."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "who-dpi-h-reference-architecture",
+      "note": "The existing DPI-H record holds the provenance; this record adds the component and goal detail."
+    },
+    {
+      "type": "complements",
+      "status": "documented",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target_url": "https://hl7.org/fhir/R4/",
+      "target_label": "HL7 FHIR R4",
+      "claim": "fhir-recommended",
+      "version": "FHIR 4.0.1",
+      "note": "FHIR covers exchange; GovStack covers the horizontal services."
+    },
+    {
+      "type": "complements",
+      "status": "documented",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target_url": "https://specifications.openehr.org/",
+      "target_label": "openEHR specifications",
+      "claim": "clinical-standards",
+      "version": "AM 2.3.0 and current",
+      "note": "openEHR covers clinical content; GovStack does not."
+    }
   ]
 }
