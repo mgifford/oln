@@ -269,5 +269,200 @@
     "licence": null,
     "cadence": "monthly",
     "enabled": true
+  },
+  {
+    "id": "cms-kill-the-clipboard",
+    "type": "web",
+    "url": "https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard",
+    "topics": [
+      "health",
+      "government",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "monthly",
+    "enabled": true,
+    "note": "Pledge page; new pledgees and wording are the reviewable changes."
+  },
+  {
+    "id": "cms-kill-the-clipboard-guide",
+    "type": "web",
+    "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/health-tech-ecosystem-categories/provider-kill-clipboard-guide",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "cms-interoperability-framework",
+    "type": "web",
+    "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/interoperability-framework",
+    "topics": [
+      "health",
+      "government"
+    ],
+    "trust": "reference",
+    "cadence": "quarterly",
+    "enabled": true
+  },
+  {
+    "id": "cms-kill-the-clipboard-reader",
+    "type": "github-repo",
+    "url": "https://github.com/CMSgov/kill-the-clipboard-qr-code-reader",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "MIT",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "ips-hl7-ig",
+    "type": "web",
+    "url": "https://build.fhir.org/ig/HL7/fhir-ips/en/",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "standards",
+    "cadence": "monthly",
+    "enabled": true,
+    "note": "Continuous build; pin the published release when citing."
+  },
+  {
+    "id": "ips-coordination",
+    "type": "web",
+    "url": "https://international-patient-summary.net/",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "quarterly",
+    "enabled": true
+  },
+  {
+    "id": "ips-fpren-17269",
+    "type": "web",
+    "url": "https://health.ec.europa.eu/system/files/2019-07/ev_20190611_co123_en_0.pdf",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "standards",
+    "cadence": "yearly",
+    "enabled": true,
+    "note": "Final draft PDF; the tracked hash covers the first 256 KiB only."
+  },
+  {
+    "id": "ips-canada-value",
+    "type": "web",
+    "url": "https://digitalhealthcanada.com/wp-content/uploads/2022/06/Value-of-the-IPS-in-Canada-v11-03-2021.pdf",
+    "topics": [
+      "health",
+      "government"
+    ],
+    "trust": "reference",
+    "cadence": "yearly",
+    "enabled": true,
+    "note": "White paper PDF; the tracked hash covers the first 256 KiB only."
+  },
+  {
+    "id": "who-ewars",
+    "type": "web",
+    "url": "https://www.who.int/emergencies/surveillance/early-warning-alert-and-response-system-ewars",
+    "topics": [
+      "health",
+      "interoperability",
+      "government"
+    ],
+    "trust": "reference",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "who-ewars-bangladesh",
+    "type": "web",
+    "url": "https://www.who.int/bangladesh/news/detail/17-10-2022-cox-s-bazar-ewars-system-goes-national",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "yearly",
+    "enabled": true
+  },
+  {
+    "id": "ewars-csd",
+    "type": "github-repo",
+    "url": "https://github.com/Laith-hk/AUTO-EWARS-csd",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "GPL-3.0",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "ewars-dhis2-connector",
+    "type": "github-repo",
+    "url": "https://github.com/dhis2/ewarsconnector",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "CC0-1.0",
+    "cadence": "yearly",
+    "enabled": true
+  },
+  {
+    "id": "ewars-chap-model",
+    "type": "github-repo",
+    "url": "https://github.com/chap-models/chapkit_ewars_model",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "GPL-3.0",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "ewars-unhcr-guide",
+    "type": "web",
+    "url": "https://emergency.unhcr.org/sites/default/files/2024-01/EWAR%20in%20emergency.pdf",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "standards",
+    "cadence": "yearly",
+    "enabled": true,
+    "note": "Operational guide PDF; the tracked hash covers the first 256 KiB only."
+  },
+  {
+    "id": "ewars-rohingya-review",
+    "type": "web",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6199978/",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "yearly",
+    "enabled": true
   }
 ]
