@@ -1,0 +1,117 @@
+{
+  "id": "snomed-snowstorm",
+  "type": "project",
+  "title": "Snowstorm: an Apache-2.0 SNOMED CT terminology server with FHIR R4 and ECL",
+  "summary": "Snowstorm is SNOMED International's open-source terminology server, built on Elasticsearch. It exposes an HL7 FHIR R4 terminology API and a specialist SNOMED CT API, supports ECL v2.0, multiple extensions and languages, and powers the SNOMED Browser and Authoring Platform. It is Apache-2.0 and has no commercial support from SNOMED International; support is community-based. A separate Apache-2.0 MCP server exposes lookup, validation, expansion and subsumption tools.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "title": "IHTSDO/snowstorm",
+      "revision": "read 2026-12-04",
+      "position": "Snowstorm is \"an open source terminology server with special support for SNOMED CT\", built on Elasticsearch. It has a FHIR API implementing the Terminology Module and a specialist SNOMED CT API. It powers the SNOMED Browser (International Edition and around 14 national editions) and the Authoring Platform. Apache-2.0; no commercial support."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/LICENSE.md",
+      "title": "Snowstorm LICENSE.md",
+      "revision": "read 2026-12-04",
+      "position": "The repository licence is the Apache License 2.0."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md",
+      "title": "Using the Snowstorm FHIR API",
+      "revision": "read 2026-12-04",
+      "position": "The FHIR API implements the terminology module, R4. It supports CodeSystem lookup, validate-code, subsumes, ValueSet expand/validate-code and ConceptMap translate, and can import LOINC, ICD-10 and ICD-10-CM."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm-mcp-server",
+      "title": "IHTSDO/snowstorm-mcp-server",
+      "revision": "read 2026-12-04",
+      "position": "An Apache-2.0 MCP server for querying SNOMED CT through Snowstorm or Snowstorm Lite. Tools include snomed_expand, snomed_lookup, snomed_validate_code and snomed_subsumes."
+    }
+  ],
+  "claims": [
+    {
+      "id": "snowstorm-licence",
+      "text": "Snowstorm is Apache-2.0; SNOMED International does not offer commercial support for it and directs users to community support."
+    },
+    {
+      "id": "snowstorm-fhir",
+      "text": "Snowstorm implements the HL7 FHIR R4 terminology module and a specialist SNOMED CT API, supports ECL v2.0, multiple extensions and national editions, and can import LOINC, ICD-10 and ICD-10-CM."
+    },
+    {
+      "id": "snowstorm-mcp",
+      "text": "The separate Snowstorm MCP server is Apache-2.0 and exposes lookup, validate-code, expand and subsumes tools; no translate tool is listed."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "snowstorm-licence",
+      "summary": "The README and LICENSE.md state Apache-2.0 and say SNOMED International cannot offer commercial support.",
+      "limitations": "Community support only; no service-level agreement.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "snowstorm-fhir",
+      "summary": "The FHIR API documentation lists the operations and supported code systems, and says it implements the R4 terminology module.",
+      "limitations": "The docs are broad; a CapabilityStatement was not retrieved or exercised.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm-mcp-server",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "snowstorm-mcp",
+      "summary": "The README lists the MCP tools; translate is not among them.",
+      "limitations": "The MCP server is separate from the Snowstorm FHIR API, which does document ConceptMap translate.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "snomed-ct",
+    "snomed-international",
+    "snomed-global-patient-set",
+    "terminology-server-comparison",
+    "occ-terminology-architecture",
+    "health-terminology-ecosystem"
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "status": "documented",
+      "target_url": "https://hl7.org/fhir/R4/terminology-service.html",
+      "target_label": "HL7 FHIR R4 Terminology Service",
+      "claim": "snowstorm-fhir",
+      "note": "FHIR R4 terminology module; a CapabilityStatement was not fetched."
+    }
+  ],
+  "notes": "Snowstorm is not a general dictionary manager. Its centre is SNOMED CT: branches, RF2 imports, ECL, extensions and authoring. It can host LOINC and ICD-10/CM, but it is not a collaborative mapping workbench in the way OCL is.\n\nFHIR and MCP. The FHIR API is the recommended integration path and implements R4 terminology. The MCP server is a separate project, Apache-2.0, and exposes a subset of tools; its tool list includes $subsumes but not $translate. That is a server-level difference, not proof that the FHIR API lacks translate: the FHIR docs include ConceptMap translate.\n\nDeployment. Snowstorm needs Elasticsearch and Java; it is a heavier operational component than a simple REST service. The README points to Docker and configuration guides. No performance or cost test was run.",
+  "next_steps": "Fetch a Snowstorm CapabilityStatement from a public instance and compare the exact operations. Test ECL and $subsumes against a small SNOMED edition. Check the licence and content terms needed to load a national extension.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read the Snowstorm README, LICENSE.md, FHIR API docs and MCP README on 2026-12-04. No server was run and no CapabilityStatement was fetched."
+}
