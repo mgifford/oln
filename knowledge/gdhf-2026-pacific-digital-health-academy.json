@@ -1,0 +1,147 @@
+{
+  "id": "gdhf-2026-pacific-digital-health-academy",
+  "type": "resource",
+  "title": "Pacific Digital Health Academy and the PHIT project (GDHF 2026)",
+  "summary": "A GDHF 2026 panel proposed a Pacific Digital Health Academy, a regional platform to give health workers the digital skills that large investments in infrastructure, telehealth and e-learning have lacked. It was presented alongside the World Bank's Pacific Healthy Islands Transformation (PHIT) project for Fiji, Kiribati, Tonga and Tuvalu, which aims to improve access to quality health services with a focus on noncommunicable diseases. The World Bank's concept document reports average treatment rates of only 4% for diabetes and 9% for hypertension. The presentation's slides were marked 'Official Use Only', so this record uses public sources instead.",
+  "topics": [
+    "health",
+    "government",
+    "interoperability",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "title": "Global Digital Health Forum 2026: agenda data",
+      "position": "Session s117, 4 December 2026, 11:25 to 12:25, on the proposed Pacific Digital Health Academy and its listed panel. Also s110, which describes PHIT, and s217, whose speaker biography credits Sean Blaschke with coining 'pilotitis'.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099032625074023746/txt/P508550-f8632589-11d6-4e80-8c3c-7c040e1dfcca.txt",
+      "title": "Pacific Healthy Islands Transformation project (P508550): Project Information Document, concept stage",
+      "role": "documentation",
+      "position": "The World Bank's concept-stage description of PHIT: beneficiaries, development objective, indicators, approach, the NCD diagnosis and treatment cascade, and indicative financing.",
+      "revision": "Dated 26 March 2025, report PIDDC01222; checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "pacific-academy-proposal",
+      "text": "At GDHF 2026, a panel presented the Pacific Digital Health Academy as a proposed regional platform, built on a Learn, Build, Connect and Implement framework, offering competency pathways, certification and communities of practice across Pacific Island Countries."
+    },
+    {
+      "id": "pacific-academy-rationale",
+      "text": "The session's description says large investments in digital health infrastructure, telehealth and e-learning across Pacific Island Countries have produced only partial gains, mainly because health workers lack digital health skills."
+    },
+    {
+      "id": "phit-scope-objective",
+      "text": "PHIT (World Bank project P508550) names Fiji, Kiribati, Tonga and Tuvalu as beneficiaries, with the Pacific Community among its implementing agencies. Its objective is to improve access to quality health services in Pacific small island developing states, with a focus on NCD prevention and control."
+    },
+    {
+      "id": "phit-ncd-treatment-gap",
+      "text": "The World Bank's concept document reports average treatment rates, as a share of prevalence, of 4% for diabetes and 9% for hypertension across eight Pacific countries surveyed."
+    },
+    {
+      "id": "phit-digital-indicators",
+      "text": "PHIT's proposed indicators include consultations delivered through Centres of Excellence for telemedicine and the number of students completing online learning for continued medical education."
+    },
+    {
+      "id": "phit-financing",
+      "text": "At concept stage in March 2025, the World Bank put PHIT's indicative financing at US$290 million, including US$200 million from IDA. The GDHF 2026 agenda describes it as a US$239.5 million programme."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "pacific-academy-proposal",
+      "summary": "Session s117's description, time, format and listed speakers.",
+      "limitations": "The published description of a proposal. Whether and when the academy has been established was not checked.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "pacific-academy-rationale",
+      "summary": "The s117 description attributes the partial gains mainly to gaps in health workers' digital health skills.",
+      "limitations": "This is the session's framing, not an evaluation.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099032625074023746/txt/P508550-f8632589-11d6-4e80-8c3c-7c040e1dfcca.txt",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "phit-scope-objective",
+      "summary": "The basic project data and development objective name the beneficiaries, the implementing agencies and the objective.",
+      "limitations": "A concept-stage document. Beneficiaries and agencies may have changed at appraisal.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099032625074023746/txt/P508550-f8632589-11d6-4e80-8c3c-7c040e1dfcca.txt",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "phit-ncd-treatment-gap",
+      "summary": "Figure 1 and paragraph 5 give the diagnosis and treatment cascade for diabetes and hypertension, sourced to STEPS surveys in Fiji, Tuvalu, Kiribati, Samoa, Solomon Islands, Tonga, Vanuatu and Nauru.",
+      "limitations": "These are averages across surveys of different years. The underlying surveys were not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099032625074023746/txt/P508550-f8632589-11d6-4e80-8c3c-7c040e1dfcca.txt",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "phit-digital-indicators",
+      "summary": "Paragraph 7 lists the regional-level indicators, including telemedicine consultations and online learning for continued medical education.",
+      "limitations": "Proposed at concept stage. The final results framework was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099032625074023746/txt/P508550-f8632589-11d6-4e80-8c3c-7c040e1dfcca.txt",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "phit-financing",
+      "summary": "The project financing data give a US$290 million total, broken down by source, and the text says financing is indicative at concept stage.",
+      "limitations": "Superseded by later figures, which were not read in a World Bank document.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "phit-financing",
+      "summary": "Session s110's description calls PHIT a US$239.5 million programme in Fiji, Kiribati, Tonga and Tuvalu.",
+      "limitations": "An agenda description, not a financing document.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-summary",
+    "sparked-csiro",
+    "health-cross-border-data-sharing"
+  ],
+  "next_steps": "Maintainer: add your own notes on the panel discussion. Decide whether anything from the World Bank slides may be recorded; ask the presenters whether a public version exists. Find PHIT's project appraisal document to confirm the approved financing, the components and whether the Digital Health Academy is funded through PHIT. When the academy publishes a concept note or site, check whether its courses meet WCAG, work on low bandwidth and are openly licensed.",
+  "verification": "unverified",
+  "verification_note": "Read on 4 December 2026: the GDHF agenda data for sessions s117, s110 and s217, and the World Bank's concept-stage project information document for P508550, read in full once documents1.worldbank.org was allowed in the drafting environment.\n\nThe speaker names come from the forum's session slide, read from the maintainer's photograph. At least two of the World Bank slides were marked 'Official Use Only', and their text is not used. Not read: PHIT's appraisal documents, any approval-stage financing figure, and news reports of the project's launch, whose sites were blocked. Contact details in the concept document were left out.",
+  "notes": "Why this record. The maintainer attended session s117 on the forum's last day and supplied photographs: the forum's speaker slide, the opening slides of a World Bank presentation on the Pacific Healthy Islands Transformation (PHIT) project, and a group photograph. This record draws on the published agenda and the World Bank's public concept document for PHIT. It does not report what was said, and the group photograph is not attached because it shows identifiable people.\n\nThe session. Session s117, 'Pacific Digital Health Academy: A Regional Model for Workforce Development and Sustainable Digital Transformation', ran on 4 December 2026 from 11:25 to 12:25 as a hybrid pre-formed panel in the track 'Workforce Capacity and Leadership for the Digital Future'. Its description says large investments in digital health infrastructure, telehealth and e-learning across Pacific Island Countries have produced only partial gains, mainly because health workers lack digital health skills. It presents the Pacific Digital Health Academy as a proposed regional platform built on a Learn, Build, Connect and Implement framework, offering structured competency pathways, certification and communities of practice. The panel was to discuss how the academy would work, how it would be governed and how it differs from one-off project training.\n\nWho spoke. The forum's speaker slide named Rumanusina Maua (The Pacific Community, SPC), Umer Nisar (CSIRO), Shaneel Prakash (Ministry of Health and Medical Services, Fiji), Shivnay Naidu (World Bank Group), Lenara Tupai-Fui (World Bank Group), Nowel Delis (Marshall Islands MOHHS) and Dr Shrish Naresh Acharya (Colonial War Memorial Hospital, Fiji). The agenda lists a partly different panel: Maua, Nisar and Prakash, with Rajeshwar Prasad (UNICEF), Rochelle Eng (The World Bank) and Tifa Halafihi (Ministry of Health, Tonga). This record does not say who appeared in the group photograph.\n\nWhat PHIT is, from the World Bank. The project information document for P508550, prepared at concept stage and dated 26 March 2025, names Fiji, Kiribati, Tonga and Tuvalu as beneficiaries and says other Pacific small island developing states were being confirmed. The Pacific Community is among the implementing agencies. The development objective is to 'Improve access to quality health services within Pacific Small Island Developing States, with a focus on NCD prevention and control.' Over six years, the project aims to reform medical services with primary health care as the foundation, build workforce capabilities, strengthen health promotion, revamp overseas referral schemes and use digital health solutions. Its proposed indicators include consultations delivered through Centres of Excellence for telemedicine and the number of students completing online learning for continued medical education. It also sets up a co-financing platform to reduce fragmented partner financing, with the Asian Development Bank and the World Bank exploring a single set of operational policies.\n\nThe NCD gap. The concept document's Figure 1, drawn from WHO STEPS surveys in eight countries, shows that on average fewer than 49% of people with diabetes are diagnosed and only 19% of those diagnosed are on treatment, a treatment rate of 4% of prevalence. For hypertension, fewer than 39% are diagnosed and 22% of those are on treatment, or 9% of prevalence. It also says many primary care facilities lack essential equipment, trained staff and even basic internet connectivity.\n\nFinancing. At concept stage the World Bank put total financing at US$290 million: US$200 million from IDA (US$170 million in grants and US$30 million in credit), US$50 million from the Asian Development Bank, US$30 million from the OPEC Fund and US$10 million from the Pandemic Fund. It notes that financing is indicative at that stage. The forum's agenda, in session s110, describes PHIT as a US$239.5 million programme in the same four countries, financed by international financial institutions and owned by governments, that builds learning systems, workforce registries, telehealth, AI-enabled clinical tools and interoperability into primary health care reform. The two figures were not reconciled; the later appraisal documents were not read.\n\nWhat is left out. At least two of the World Bank slides carried an 'Official Use Only' footer, and the others came from the same deck. Because this repository is public, the record does not draw on the deck's text. The NCD figures shown on one slide match the public concept document, which is cited instead. The concept document's list of named officials and their email addresses is also left out.\n\nEditorial reading, not a source claim. The session names the bottleneck as people rather than tools: digital investment has delivered partial gains because health workers lack the skills to use it. A shared regional academy fits PHIT's stated aim of overcoming the diseconomies of scale that small island states face. Its test will be whether it outlasts project funding, which is the question the session description raises about one-off project training.\n\nEditorial reading, not a source claim. A competency framework is the right place to build in digital accessibility and inclusive design from the start. That applies to health workers who build, buy or run digital tools, and to health workers with disabilities as learners. Three questions follow. Will the academy's courses meet WCAG? Will they work on low bandwidth, given that the World Bank says many primary care facilities lack basic internet connectivity? Will course materials be openly licensed so that other regions can reuse and translate them?\n\nEditorial reading, not a source claim. The forum's agenda credits Sean Blaschke of UNICEF with coining 'pilotitis' for digital health pilots that never reach national scale. Training has the same failure: courses tied to one project end when it does. A regional academy with certification is an attempt to treat skills as shared infrastructure rather than as a project cost.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the agenda data, the World Bank concept document and the maintainer's photographs, and drafted the record. It did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}
