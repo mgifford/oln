@@ -291,7 +291,8 @@
     "health-prompts-ulizallama",
     "gdhf-2026-ai-commons-day-two",
     "people-led-ai-in-health",
-    "health-standards-map"
+    "health-standards-map",
+    "gdhf-2026-ohs-foundation-session"
   ],
   "next_steps": "Find where at GDHF MedGemma was described as open source, and by whom. Read the Gemma 4 licence and any Gemma use policy directly, not only the Hugging Face metadata. Check each permissive alternative's card against the Open Source AI Definition: data information, training code, weights. Look for published evaluations of these models in Asian and African languages. Ask the AI Commons evaluation working group whether it will test open models, including these.",
   "verification": "unverified",

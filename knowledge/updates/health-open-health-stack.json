@@ -42,7 +42,8 @@
       "who-smart-guidelines",
       "gdhf-2026-open-source-repositories",
       "gdhf-2026-ai-commons-day-two",
-      "who-dpi-h-reference-architecture"
+      "who-dpi-h-reference-architecture",
+      "gdhf-2026-ohs-foundation-session"
     ],
     "next_steps": "Find and read the charter and participation agreement, which the site refers to but does not link; check licences for the four OHS Player repositories; look for AI Commons code, eval datasets or a published version of the AI Evals working group's lifecycle; confirm whether the DPGA refresher was reviewed; and re-check the registry entry and the member and supporter lists with a date each time they are cited; ask whether the Digital Public Goods registration will move to the foundation now that Google has transferred the code; and look for the Implementer Program's terms.",
     "assisted_by": [
@@ -66,5 +67,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-03"
+  "updated_at": "2026-12-04"
 }

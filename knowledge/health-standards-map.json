@@ -210,7 +210,8 @@
     "who-dpi-h-reference-architecture",
     "health-interoperability",
     "health-cross-border-data-sharing",
-    "openehr-indigenous-data-sovereignty-question"
+    "openehr-indigenous-data-sovereignty-question",
+    "gdhf-2026-ohs-foundation-session"
   ],
   "next_steps": "Add the standards listed as not yet on the map, each with its own description. Test the person-versus-programme split against a real case: trace one vaccination from a clinic record to a national coverage report in a DHIS2 country. Ask HL7, openEHR and WHO SMART people to correct the editorial readings. Read Scott's book rather than relying on the Wikipedia summary. Consider a visual version of the map that stays accessible as a table.",
   "verification": "unverified",
