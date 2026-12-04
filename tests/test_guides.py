@@ -1,6 +1,7 @@
 import json, re, tempfile, unittest
 
 from core.build import build
+from core.mdtext import md_escape
 from core.validate import validate_tree
 from tests.support import node, record
 
@@ -244,6 +245,25 @@ class TestGuides(unittest.TestCase):
             # A backslash before a digit is not an escape: Markdown would show it.
             self.assertIn('\n1\\. one\n  12\\. twelve\n3\\) three', md)
             self.assertNotRegex(md, r'\\\d')
+
+    def test_markdown_escapes_a_numbered_line_at_its_bracket(self):
+        # CommonMark list numbers end in "." or ")"; both get the backslash.
+        self.assertEqual(md_escape('1) x\n  12) y'), '1\\) x\n  12\\) y')
+
+    def test_markdown_escapes_a_heading_underline_and_a_rule(self):
+        # Under a text line, a line of only "-" or "=" makes a heading; "---" and
+        # "-- -" make a rule even alone. The backslash goes before the punctuation.
+        lines = {'---': '\\---', '===': '\\===', '-': '\\-', '=': '\\=',
+                 '   ---': '   \\---', '---  ': '\\---  ', '=== \t': '\\=== \t',
+                 '-- -': '\\-- -'}
+        for line, escaped in lines.items():
+            with self.subTest(line=line):
+                self.assertEqual(md_escape('Title line\n' + line), 'Title line\n' + escaped)
+                self.assertEqual(md_escape(line), escaped)
+        self.assertEqual(md_escape('Title\r\n---\r\nmore'), 'Title\r\n\\---\r\nmore')
+        for text in ('= =', 'Title\n= =\nx', '--- x', 'a-b', 'x ==='):
+            with self.subTest(text=text):
+                self.assertEqual(md_escape(text), text)
 
     def test_imported_dangling_supersession_is_a_warning(self):
         with tempfile.TemporaryDirectory() as d:
