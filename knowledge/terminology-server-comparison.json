@@ -55,12 +55,18 @@
       "title": "OCC software catalogue",
       "revision": "read 2026-12-04",
       "position": "OCC lists OCL and Snowstorm separately as candidate terminology services, with OCL MPL-2.0 and Snowstorm Apache-2.0."
+    },
+    {
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "title": "OCL FHIR CapabilityStatement (QA)",
+      "revision": "read 2026-12-04",
+      "position": "The QA CapabilityStatement declares FHIR 4.0.1 and CodeSystem lookup/validate-code, ValueSet validate-code/expand and ConceptMap translate; no subsumes. Metadata is public; content requests returned 403 anonymously."
     }
   ],
   "claims": [
     {
       "id": "comparison-ops",
-      "text": "OCL and Snowstorm do not have feature parity: OCL supports $lookup, $validate-code, $expand and $translate but not $subsumes or ECL; Snowstorm supports $lookup, $validate-code, $expand, $subsumes and ConceptMap translate, and implements ECL v2.0."
+      "text": "OCL and Snowstorm do not have feature parity: the OCL QA CapabilityStatement declares FHIR 4.0.1 and $lookup, $validate-code, $expand and $translate but not $subsumes or ECL; Snowstorm documents FHIR R4, $lookup, $validate-code, $expand, $subsumes and ConceptMap translate, and implements ECL v2.0."
     },
     {
       "id": "comparison-integration",
@@ -111,6 +117,16 @@
       "limitations": "OCC is a discussion draft, not an independent benchmark.",
       "visibility": "public",
       "review_status": "pending"
+    },
+    {
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "comparison-ops",
+      "summary": "The OCL CapabilityStatement lists the four operation groups and FHIR 4.0.1; subsumes is absent.",
+      "limitations": "QA instance; Snowstorm public endpoints returned HTTP 423, so its CapabilityStatement was not fetched.",
+      "visibility": "public",
+      "review_status": "pending"
     }
   ],
   "related": [
@@ -148,5 +164,5 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read OCL, Snowstorm and community sources on 2026-12-04. No live server test was run; the integration claim is explicitly limited to a community report."
+  "verification_note": "Read OCL, Snowstorm and community sources on 2026-12-04. The OCL QA CapabilityStatement was fetched; Snowstorm public endpoints returned HTTP 423, so its operation list comes from its documentation. No live operation was executed."
 }

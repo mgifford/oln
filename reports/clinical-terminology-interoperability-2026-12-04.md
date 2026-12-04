@@ -80,7 +80,7 @@ integration was found.
 |---|---|---|
 | Primary job | Collaborative dictionary management, mapping and publishing | SNOMED CT terminology server and authoring support |
 | Software licence | MPL-2.0 with the OCL Healthcare Disclaimer | Apache-2.0 |
-| FHIR version | R4B in the current IG; the 2023 post said R4 | R4 terminology module |
+| FHIR version | IG says R4B; the QA CapabilityStatement declares FHIR 4.0.1 | R4 terminology module |
 | `$lookup` | Yes | Yes |
 | `$validate-code` | Yes | Yes |
 | `$expand` | Yes | Yes |
@@ -241,7 +241,7 @@ Prioritise contributing to existing communities rather than creating a new OCC c
 
 ## Gaps and next steps
 
-1. Fetch a CapabilityStatement from OCL and Snowstorm and run the same five FHIR operations.
+1. Run the same five FHIR operations against OCL and Snowstorm; the OCL QA CapabilityStatement is fetched, but Snowstorm public endpoints returned 423 and no operation was executed.
 2. Confirm OCL's FHIR version and the MCP server's licence/plan.
 3. Confirm CIEL's current licence and third-party-code carve-out.
 4. Download a GPS release and test a FHIR ValueSet without relationships.
@@ -261,7 +261,7 @@ the OCL CIEL posts; LOINC, ICD-11 and UCUM licence pages; OpenHIE's terminology 
 pages; OpenMRS, DHIS2 and OpenSRP sites and repositories; openEHR specifications and EHRbase; and
 OCC's public README and data files.
 
-No server was deployed. No FHIR operation was executed. No terminology release was downloaded.
+No server was deployed. No FHIR operation was executed. The OCL QA CapabilityStatement was fetched; Snowstorm public endpoints returned HTTP 423. No terminology release was downloaded.
 The CIEL licence conflict, OCL MCP terms, OCL FHIR version, Snowstorm CapabilityStatement and
 OCC's "both servers" assumption remain open.
 

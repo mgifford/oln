@@ -2,7 +2,7 @@
   "id": "ocl-terminology-toolkit",
   "type": "project",
   "title": "OCL's open-source toolkit: API, TermBrowser and Mapper under MPL-2.0",
-  "summary": "The OCL toolkit is the oclapi2 REST and FHIR terminology service, the oclweb2 and oclweb3 TermBrowser, the oclmap Mapper, CLI and documentation. The DPG repositories are MPL-2.0 with the OCL Healthcare Disclaimer, and the documentation is CC BY 4.0. The current FHIR IG is R4B; FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD plus $lookup, $validate-code, $expand and $translate, but not $subsumes. The 2023 launch post called it R4 and beta.",
+  "summary": "The OCL toolkit is the oclapi2 REST and FHIR terminology service, the oclweb2 and oclweb3 TermBrowser, the oclmap Mapper, CLI and documentation. The DPG repositories are MPL-2.0 with the OCL Healthcare Disclaimer, and the documentation is CC BY 4.0. The current FHIR IG is R4B, while the QA CapabilityStatement declares FHIR 4.0.1. FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD plus $lookup, $validate-code, $expand and $translate, but not $subsumes.",
   "topics": [
     "health",
     "interoperability",
@@ -55,6 +55,12 @@
       "title": "OpenConceptLab/ocl-mcp-client",
       "revision": "read 2026-12-04",
       "position": "A bundle of the OCL MCP server and a client UI. GitHub reports no detected licence; the README describes an installable ocl_mcp package, OCL API token support and Docker deployment."
+    },
+    {
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "title": "OCL FHIR CapabilityStatement (QA)",
+      "revision": "read 2026-12-04",
+      "position": "The QA CapabilityStatement, dated 2026-12-04 and reporting OCL API 2.3.281, declares FHIR 4.0.1 and the operations CodeSystem lookup/validate-code, ValueSet validate-code/expand and ConceptMap translate. It does not declare subsumes. The metadata is public; CodeSystem and ValueSet requests returned HTTP 403 anonymously."
     }
   ],
   "claims": [
@@ -64,7 +70,7 @@
     },
     {
       "id": "ocl-fhir-ops",
-      "text": "OCL FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD and the $lookup, $validate-code, $expand and $translate operations; the current IG is R4B, the 2023 post said R4, and $subsumes was not supported."
+      "text": "OCL FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD and the $lookup, $validate-code, $expand and $translate operations; the QA CapabilityStatement declares FHIR 4.0.1 while the current IG is R4B, and $subsumes is not declared."
     },
     {
       "id": "ocl-mcp-licence",
@@ -101,6 +107,16 @@
       "limitations": "GitHub can miss a licence file; the repository was not cloned or searched exhaustively.",
       "visibility": "public",
       "review_status": "pending"
+    },
+    {
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ocl-fhir-ops",
+      "summary": "The CapabilityStatement lists FHIR 4.0.1 and the four operation groups; subsumes is absent.",
+      "limitations": "A QA instance, not production; the metadata is public but CodeSystem and ValueSet requests returned 403 anonymously.",
+      "visibility": "public",
+      "review_status": "pending"
     }
   ],
   "related": [
@@ -129,5 +145,5 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read repository metadata and OCL pages on 2026-12-04. The repository was not cloned; licence and activity come from GitHub metadata and the DPG rule."
+  "verification_note": "Read repository metadata and OCL pages on 2026-12-04. The OCL QA CapabilityStatement was fetched; the repository was not cloned. The IG says R4B, while the QA server declares FHIR 4.0.1."
 }

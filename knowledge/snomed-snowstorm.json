@@ -113,5 +113,5 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read the Snowstorm README, LICENSE.md, FHIR API docs and MCP README on 2026-12-04. No server was run and no CapabilityStatement was fetched."
+  "verification_note": "Read the Snowstorm README, LICENSE.md, FHIR API docs and MCP README on 2026-12-04. Public Snowstorm instances returned HTTP 423, so no CapabilityStatement was fetched and no server was run."
 }
