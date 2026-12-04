@@ -11,9 +11,9 @@
     "sustainability"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-03",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "sources": [
     {
       "url": "https://www.digitalpublicgoods.net/standard",
@@ -156,6 +156,14 @@
       "model": "Claude",
       "role": "read the DPG Standard page, the two DPGAlliance repositories, the 2025 ecosystem report and the Databricks post, and drafted this record; the maintainer supplied the links; did not verify or approve it",
       "at": "2026-12-03"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified. maturity.digitalpublicgoods.net could not be read and is cited as not read."
     }
   ]
 }
