@@ -193,13 +193,14 @@ necessarily a dead link. Then open a pull request from `flight-review`.
 
 ## This trip's queue (written 2026-12-04, after pull requests 42 to 44)
 
-41 pending records and 8 staged updates. Run `review` and `updates` for the current list.
+42 pending records and 8 staged updates. Run `review` and `updates` for the current list.
 Suggested order, freshest memory first:
 
 1. **GDHF 2026 sessions and conversations you were part of:** `gdhf-2026-pacific-clinical-data-workshop`,
    `gdhf-2026-ai-evals-four-levels`, `gdhf-2026-pacific-digital-health-academy`,
-   `gdhf-2026-gender-digital-health`, `alvin-marcelo-capacity-building`. Check them against
-   your photos and memory.
+   `gdhf-2026-gender-digital-health`, `alvin-marcelo-capacity-building` and
+   `gdhf-2026-conversations`, the organisations you talked with. Check them against your photos
+   and memory, and add what each conversation covered.
 2. **Staged updates to forum records:** `fhir-openehr-shared-vocabulary` alongside the Pacific
    workshop (both concern AUCDI as a bridge between openEHR and FHIR), then
    `gdhf-2026-ai-commons-day-two`, `gdhf-2026-exhibit-leads`, `gdhf-2026-open-models-panel`

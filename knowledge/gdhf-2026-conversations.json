@@ -1,0 +1,97 @@
+{
+  "id": "gdhf-2026-conversations",
+  "type": "resource",
+  "title": "GDHF 2026: organisations the maintainer talked with",
+  "summary": "The organisations the maintainer reported talking with at the Global Digital Health Forum 2026 in Bangkok: Open Concept Lab, FHI 360, the World Diabetes Foundation and OpenFn, with what OLN's other records already say about each. Only the fact of each conversation is recorded, not what was said. Open Concept Lab's terminology software is MPL-2.0 on GitHub. FHI 360's and the World Diabetes Foundation's sites could not be read when the record was drafted.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://openconceptlab.org/",
+      "title": "Open Concept Lab",
+      "position": "Supplied by the maintainer. Not read on 2026-12-04: the drafting environment could not reach it. OLN's health-interoperability record describes it as a clinical terminology and a platform for managing, mapping and publishing terminologies."
+    },
+    {
+      "url": "https://github.com/OpenConceptLab",
+      "title": "Open Concept Lab on GitHub",
+      "role": "repository",
+      "position": "Listed through GitHub's search API: the terminology service, TermBrowser, a beta AI-supported terminology mapper, a command-line interface, a Python library, OpenMRS dictionaries and an MCP client. GitHub detects MPL-2.0 for the software and CC-BY-4.0 for documentation; some repositories show no licence.",
+      "revision": "Listed 2026-12-04"
+    },
+    {
+      "url": "https://www.fhi360.org/",
+      "title": "FHI 360",
+      "position": "Supplied by the maintainer as FHI 360's site. Not read on 2026-12-04: the drafting environment could not reach it."
+    },
+    {
+      "url": "https://www.worlddiabetesfoundation.org/",
+      "title": "World Diabetes Foundation",
+      "position": "Supplied by the maintainer as the World Diabetes Foundation's site. Not read on 2026-12-04: the drafting environment could not reach it."
+    },
+    {
+      "url": "https://www.openfn.org/",
+      "title": "OpenFn",
+      "position": "Describes OpenFn as a DPI building block for workflow automation, data exchange and AI orchestration: open source, hostable anywhere, 100+ adaptors, AI-assisted workflow building, audit trail, partners in 60+ countries.",
+      "revision": "Checked 2026-12-02"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ocl-software-licences",
+      "text": "Open Concept Lab's terminology service (oclapi2) and its AI-supported terminology mapper (oclmap) are public GitHub repositories for which GitHub detects the Mozilla Public License 2.0."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/OpenConceptLab/oclapi2",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ocl-software-licences",
+      "summary": "GitHub's search API lists oclapi2, 'OCL Terminology Service v2 in python/django', with licence MPL-2.0, last pushed 2026-12-04.",
+      "limitations": "GitHub's licence detection, read through the API; the LICENSE file itself was not read, and the licences of terminologies hosted on OCL are separate.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/OpenConceptLab/oclmap",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ocl-software-licences",
+      "summary": "GitHub's search API lists oclmap, described as an open-source, AI-supported terminology mapping solution in beta, with licence MPL-2.0.",
+      "limitations": "GitHub's licence detection, read through the API; the LICENSE file itself was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-exhibit-leads",
+    "gdhf-2026-summary",
+    "health-interoperability",
+    "dpg-registry-health",
+    "gdhf-2026-open-source-repositories",
+    "fhir-openehr-shared-vocabulary",
+    "gdhf-2026-pacific-clinical-data-workshop",
+    "alvin-marcelo-capacity-building",
+    "people-led-ai-in-health"
+  ],
+  "notes": "Why this record. On 4 December 2026, the forum's last day, the maintainer asked to add three organisations to the list of those they talked with at GDHF 2026 in Bangkok: Open Concept Lab, FHI 360 and the World Diabetes Foundation. OpenFn, whose conversation was recorded on the first day in gdhf-2026-exhibit-leads, is included so the list is in one place. The maintainer gave no dates or content for the three new conversations, so none is recorded, and no personal names or contact details are. Conversations with individuals have their own records: alvin-marcelo-capacity-building, and the conversation behind people-led-ai-in-health.\n\nOpen Concept Lab. OLN's health-interoperability record cites openconceptlab.org as a clinical terminology and a platform for managing, mapping and publishing terminologies, and dpg-registry-health lists Open Concept Lab among the registry's health digital public goods, as one added since January 2025. Its public GitHub organisation, listed through GitHub's search API on 4 December 2026, holds the OCL terminology service (oclapi2), the TermBrowser (oclweb2, and oclweb3, marked not released), OCL Mapper (oclmap, an open-source, AI-supported terminology mapping tool in beta), a command-line interface, a Python development library, OpenMRS dictionaries as OCL collections, and a client for an OCL Model Context Protocol server. GitHub detects MPL-2.0 for the software repositories and CC-BY-4.0 for the documentation and design-system repositories; several smaller repositories, the MCP client among them, show no licence. The software's licence says nothing about the licences of the terminologies OCL manages, which are set by their owners.\n\nFHI 360. OLN already records FHI 360's handout from the first day (gdhf-2026-exhibit-leads, item 17): a global nonprofit working in more than 60 countries with its Asia-Pacific hub in Bangkok, with examples from Papua New Guinea, Nepal, the Philippines, Viet Nam and Ukraine and DHIS2 Tracker for HIV case management in more than 19 countries. gdhf-2026-open-source-repositories found no public code for its Nia and HarmonyParentBot tools. FHI 360's site, supplied by the maintainer, could not be read when this record was drafted.\n\nWorld Diabetes Foundation. OLN's forum summary records, from the agenda, that the World Diabetes Foundation co-hosted with the World Bank a plenary on FHIR adoption in low- and middle-income countries, with country experiences from Sri Lanka, Argentina and Ethiopia. The foundation's site, supplied by the maintainer, could not be read when this record was drafted, so this record says nothing more about what the foundation is or funds.\n\nOpenFn. Recorded on the first day in gdhf-2026-exhibit-leads (item 19): a conversation about sustainability and open source, whose content is not recorded. OpenFn's site describes a workflow automation and data exchange platform; its Lightning platform is LGPL-3.0 and its adaptors GPL-3.0.\n\nEditorial reading, not a source claim. Three of the four meet threads OLN already follows. Open Concept Lab works on terminology, where the FHIR and openEHR vocabulary question (fhir-openehr-shared-vocabulary) and the Pacific CDI's agreed value sets (gdhf-2026-pacific-clinical-data-workshop) would need a shared, published place to live. The World Diabetes Foundation's plenary was about FHIR adoption in low- and middle-income countries, the subject of OLN's health standards records. OpenFn moves data between the systems those standards describe. FHI 360's handout put the problem before the technology, the same order the Pacific workshop argued for. Whether any of this came up in the conversations is for the maintainer to say.",
+  "next_steps": "Maintainer: add when each conversation took place, what it covered and what you want to follow up, and check each organisation is comfortable being named as a conversation partner. Read FHI 360's and the World Diabetes Foundation's sites from the offline pack and replace their 'not read' positions with what the sites say. For Open Concept Lab, read the LICENSE files of oclapi2 and oclmap, ask about the licence of the MCP client, and check which terminologies OCL publishes and under which licences.",
+  "verification": "unverified",
+  "verification_note": "Drafted on 4 December 2026. The three sites the maintainer supplied could not be read: the drafting environment's network refused them, and after they were allowed the page fetcher still could not resolve them. Open Concept Lab's repositories and licences were listed with GitHub's search API. Everything else comes from OLN records (health-interoperability, dpg-registry-health, gdhf-2026-exhibit-leads, gdhf-2026-open-source-repositories, gdhf-2026-summary). The conversations are the maintainer's report.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "listed Open Concept Lab's repositories through GitHub's search API, gathered what OLN's records already say about the four organisations, and drafted the record, including the editorial reading, around the maintainer's report of the conversations. It did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}
