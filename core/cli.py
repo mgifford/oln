@@ -1050,6 +1050,23 @@ def cmd_repo_inventory(root, args):
     return 0
 
 
+def cmd_offline_pack(root, args):
+    from .offline import pack
+    out, items, missing, counts = pack(root, args.ids, args.out or None, max_mb=args.max_mb,
+                                       refresh=args.refresh)
+    for record_id in missing:
+        print(f'error: no record {record_id!r}', file=sys.stderr)
+    try:
+        shown = out.relative_to(root)
+    except ValueError:
+        shown = out
+    total = counts['saved'] + counts['not saved']
+    print(f'{len(items)} record(s), {total} source(s): {counts["saved"]} saved '
+          f'({counts["bytes"] / 2 ** 20:.1f} MB), {counts["not saved"]} not saved.')
+    print(f'Open {shown}/index.html. Copies are for your own reading; {shown} is not committed.')
+    return 1 if missing else 0
+
+
 def cmd_mcp_probe(root, args):
     from .mcp_probe import summary, write_probe
     path, report, changed = write_probe(root, args.url, args.out or None)
@@ -1324,6 +1341,16 @@ def build_parser():
     repo_inventory.add_argument('--as-of', default='', help='retrieval date, YYYY-MM-DD')
     repo_inventory.add_argument('--out', default='', help='directory (default reports/repositories)')
     repo_inventory.add_argument('--dry-run', action='store_true', help='report without writing')
+    offline = sub.add_parser('offline-pack',
+                             help='save copies of the sources of records awaiting review, '
+                                  'for reading offline (network)')
+    offline.add_argument('ids', nargs='*',
+                         help='record ids (default: every pending record and staged update)')
+    offline.add_argument('--out', default='', help='directory (default local/offline)')
+    offline.add_argument('--max-mb', type=float, default=25,
+                         help='skip any file larger than this many MB (default 25)')
+    offline.add_argument('--refresh', action='store_true',
+                         help='fetch again even where a copy is already saved')
     mcp_probe = sub.add_parser('mcp-probe',
                                help="record a remote MCP server's advertised tools (network; calls no tool)")
     mcp_probe.add_argument('url', help='Streamable HTTP endpoint')
@@ -1517,6 +1544,7 @@ def main(argv=None):
         'skill-inventory': cmd_skill_inventory,
         'repo-inventory': cmd_repo_inventory,
         'mcp-probe': cmd_mcp_probe,
+        'offline-pack': cmd_offline_pack,
         'surfaces': cmd_surfaces,
         'graph': cmd_graph,
         'export-bookmarks': cmd_export_bookmarks,

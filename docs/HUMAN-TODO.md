@@ -6,6 +6,8 @@ in `docs/SKILL-REVIEW.md`.
 
 Open: **3 skill reviews**, the surface typing in item 4, and the GovStack records in item 5. Last written 2026-12-04.
 
+Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
+
 ## How an item closes
 
 1. Run `python3 scripts/oln.py skill-review --record <id>`.

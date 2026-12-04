@@ -264,6 +264,20 @@ python3 scripts/oln.py mcp-probe https://specs.govstack.global/~gitbook/mcp
   resources and prompts listed. It never calls a tool. Descriptions are hashed, not copied, and
   tools not marked read-only are flagged.
 
+## Offline review
+
+`offline-pack` saves a copy of every source and evidence URL cited by pending records and
+staged updates into `local/offline/` (gitignored), with an index page that links each record to
+its copies. It is on demand and the only step that needs a network; nothing in the build reads
+it. A refused request is recorded as not saved, with the reason, and is not retried under
+another identity. Files over `--max-mb` (default 25) are skipped, and a rerun fetches only what
+is missing. Everything else a reviewer needs runs offline. See [Reviewing on a flight](REVIEW-ON-FLIGHT.md).
+
+```sh
+python3 scripts/oln.py preview
+python3 scripts/oln.py offline-pack            # or: offline-pack ID [ID ...]
+```
+
 ## AI skills and collaborative learning
 
 OLN is adjacent to `.ai`, not a replacement for local or organizational agent instructions. Jane and Bob may use different models and skills; Alex can contribute without AI. Shared knowledge must remain understandable to all three.
