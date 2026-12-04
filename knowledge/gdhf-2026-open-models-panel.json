@@ -69,7 +69,7 @@
       "summary": "The agenda data lists the session, its time and its six speakers.",
       "limitations": "The agenda as planned; the maintainer's photograph of the stage slide shows the same six names and affiliations.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://developers.google.com/health-ai-developer-foundations/terms",
@@ -79,7 +79,7 @@
       "summary": "The terms set out the Apache 2.0 grant for code, the use restrictions and the conditions on redistribution.",
       "limitations": "Last modified 15 November 2024; the Prohibited Use Policy it incorporates was not read.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
@@ -88,7 +88,7 @@
       "claim": "medgemma-terms",
       "summary": "The MedGemma page ties all use to the Health AI Developer Foundations terms.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://huggingface.co/google/medgemma-4b-it",
@@ -98,7 +98,7 @@
       "summary": "Hugging Face gates the 4B instruction-tuned model behind agreement to the same terms.",
       "limitations": "Only one MedGemma variant's page was checked.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://opensource.org/ai/open-source-ai-definition",
@@ -107,7 +107,7 @@
       "claim": "osaid-any-purpose",
       "summary": "The definition states the four freedoms and applies them to weights and parameters.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -137,6 +137,13 @@
       "at": "2026-12-04",
       "by": "Mike Gifford",
       "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified. Only the title slide was captured; what was said in the session is not recorded."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Evidence approved at the maintainer's request; Claude Code staged and applied the update. Each entry summarises a source that was read; approval is not verification, and the record stays unverified.",
+      "change": "update"
     }
   ]
 }

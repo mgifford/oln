@@ -83,7 +83,7 @@
       "summary": "The standard page lists the nine indicators, names the DPGA Secretariat as maintainer and states the CC BY-SA 4.0 licence.",
       "limitations": "The page shows no version or date, so the revision in force on a given day cannot be cited from it. Read through the fetch tool; direct requests got a security checkpoint.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
@@ -93,7 +93,7 @@
       "summary": "The report's page 20 says the tool was launched in 2025 with these partners, for use 'in addition to basic standard compliance'.",
       "limitations": "The DPGA reporting on its own work. It does not name the tool's pillars or indicators.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://github.com/DPGAlliance/CoP-Maturity-Indicators",
@@ -103,7 +103,7 @@
       "summary": "The README names the same lead organisations and the goal of a shared maturity assessment framework.",
       "limitations": "The README describes plans and structure; the indicators were not read.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://github.com/DPGAlliance/maturity-tool",
@@ -113,7 +113,7 @@
       "summary": "The README says only GitHub is scan-supported, that the self-assessment website calls the maturity API, and that summaries need an OpenAI API key.",
       "limitations": "This is the published code, read on its main branch. Whether the hosted self-assessment works the same way was not checked, because the site could not be read.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
@@ -123,7 +123,7 @@
       "summary": "PATH's entry on page 56 names the six core areas and the alignment with the DJENGA model and the DPGA Standard.",
       "limitations": "PATH reporting on its own work in the DPGA report. The MMCH itself was not read.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://www.databricks.com/blog/data-governance-architecture",
@@ -133,7 +133,7 @@
       "summary": "The post sets out the council, owner and steward roles and the maturity progression.",
       "limitations": "Vendor content credited to staff, with no named author and no cited evidence for its outcome claims.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -164,6 +164,13 @@
       "at": "2026-12-04",
       "by": "Mike Gifford",
       "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified. maturity.digitalpublicgoods.net could not be read and is cited as not read."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Evidence approved at the maintainer's request; Claude Code staged and applied the update. Each entry summarises a source that was read; approval is not verification, and the record stays unverified.",
+      "change": "update"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "summary": "The page gives the eight-week window from 9 July to 6 September 2026 and says publication is expected by end of 2026.",
       "limitations": "An expected date, not a commitment.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
@@ -128,7 +128,7 @@
       "summary": "Section 4.3.3, 'Services and Transactions: FHIR as the Recommended Framework', recommends HL7 FHIR for exchange services and transactions.",
       "limitations": "A draft; the published text may differ.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
@@ -138,7 +138,7 @@
       "summary": "No author list or acknowledgements section was found in the extracted text; the introduction credits WHO, ITU and a technical working group.",
       "limitations": "Based on text extracted from the PDF; images and the cover were not inspected separately.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review",
@@ -147,7 +147,7 @@
       "claim": "dpih-no-authors",
       "summary": "WHO says contributors whose feedback shapes the final guidance may be recognised in the acknowledgements, with their agreement.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://openehr.org/news-our-new-ceo-dr-jordi-piera-jimenez/",
@@ -157,7 +157,7 @@
       "summary": "openEHR International's CEO announcement says he is a core architect of the WHO's Digital Public Infrastructure for Health initiative.",
       "limitations": "openEHR's statement, not WHO's; no WHO source naming the core architects was found.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://dphconf.org/speaker/jordi-piera-jimenez/",
@@ -167,7 +167,7 @@
       "summary": "The speaker biography says he currently serves as core architect for WHO's Digital Public Infrastructure for Health.",
       "limitations": "A conference biography, likely supplied by the speaker; no date was recorded from the page.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://ehebel.github.io/",
@@ -177,7 +177,7 @@
       "summary": "His profile lists 'Core Architect, TWG on Reference Architecture for DPI-H', WHO-ITU, 2025 to present.",
       "limitations": "Self-reported; not confirmed by WHO.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
@@ -187,7 +187,7 @@
       "summary": "Appendix D lists open-source tools such as OpenCR, HAPI FHIR, EHRbase, OpenCDS, DHIS2, OpenELIS and Snowstorm as illustrations and says the architecture is not limited to open-source realisations.",
       "limitations": "A text search; the Digital Public Goods Alliance is not mentioned, which is an absence, not a stated position.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
@@ -197,7 +197,7 @@
       "summary": "WCAG does not appear; 'persons with disabilities' appears once, in a note on biometric data; the Lifelong Health Record requires individuals to view their record 'through an accessible interface' without defining accessible.",
       "limitations": "A search of extracted text for accessibility, disability and WCAG; not a full reading of every table.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://smart.who.int/ra/package-list.json",
@@ -207,7 +207,7 @@
       "summary": "The companion FHIR guide's version list shows 0.1.0, a draft dated 1 July 2025, as its current published version.",
       "limitations": "This is the FHIR guide, not the PDF guidance; WHO IRIS and the continuous-integration build were not checked.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     },
     {
       "url": "https://smart.who.int/ra/architects_guide.html",
@@ -217,7 +217,7 @@
       "summary": "WHO's own Architect's Guide names the eight contributors to the core architecture, with their affiliations.",
       "limitations": "A working list in a draft implementation guide of July 2025, marked 'add your name'. It predates the July 2026 PDF and does not assign authorship of it.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "approved"
     }
   ],
   "related": [
@@ -254,6 +254,13 @@
       "at": "2026-12-04",
       "by": "Mike Gifford",
       "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified. Umer Nisar's co-authorship of the PDF is the maintainer's own identification; no source assigns it."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Evidence approved at the maintainer's request; Claude Code staged and applied the update. Each entry summarises a source that was read; approval is not verification, and the record stays unverified.",
+      "change": "update"
     }
   ]
 }

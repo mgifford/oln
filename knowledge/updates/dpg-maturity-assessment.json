@@ -1,0 +1,77 @@
+{
+  "record_id": "dpg-maturity-assessment",
+  "status": "applied",
+  "base": "52a71c5d61a96f59e07fd9a08634405062295d97f7053b125ab7aea08fae8d4b",
+  "base_status": "approved",
+  "created_at": "2026-12-04",
+  "origin": "approve the record's evidence at the maintainer's request",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "evidence": [
+      {
+        "url": "https://www.digitalpublicgoods.net/standard",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "dpg-standard-nine-indicators",
+        "summary": "The standard page lists the nine indicators, names the DPGA Secretariat as maintainer and states the CC BY-SA 4.0 licence.",
+        "limitations": "The page shows no version or date, so the revision in force on a given day cannot be cited from it. Read through the fetch tool; direct requests got a security checkpoint.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "dpg-maturity-self-assessment-2025",
+        "summary": "The report's page 20 says the tool was launched in 2025 with these partners, for use 'in addition to basic standard compliance'.",
+        "limitations": "The DPGA reporting on its own work. It does not name the tool's pillars or indicators.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://github.com/DPGAlliance/CoP-Maturity-Indicators",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "dpg-maturity-self-assessment-2025",
+        "summary": "The README names the same lead organisations and the goal of a shared maturity assessment framework.",
+        "limitations": "The README describes plans and structure; the indicators were not read.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://github.com/DPGAlliance/maturity-tool",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "dpg-maturity-tool-github-scans",
+        "summary": "The README says only GitHub is scan-supported, that the self-assessment website calls the maturity API, and that summaries need an OpenAI API key.",
+        "limitations": "This is the published code, read on its main branch. Whether the hosted self-assessment works the same way was not checked, because the site could not be read.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "mmch-six-areas",
+        "summary": "PATH's entry on page 56 names the six core areas and the alignment with the DJENGA model and the DPGA Standard.",
+        "limitations": "PATH reporting on its own work in the DPGA report. The MMCH itself was not read.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.databricks.com/blog/data-governance-architecture",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "databricks-governance-maturity",
+        "summary": "The post sets out the council, owner and steward roles and the maturity progression.",
+        "limitations": "Vendor content credited to staff, with no named author and no cited evidence for its outcome claims.",
+        "visibility": "public",
+        "review_status": "approved"
+      }
+    ]
+  },
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-04",
+  "applied_by": "Mike Gifford"
+}

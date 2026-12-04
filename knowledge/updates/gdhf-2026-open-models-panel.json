@@ -1,0 +1,65 @@
+{
+  "record_id": "gdhf-2026-open-models-panel",
+  "status": "applied",
+  "base": "25cc7252931cda20d6b9d5398ba38f540724b55ea6f0b989594091b6c1447fa7",
+  "base_status": "approved",
+  "created_at": "2026-12-04",
+  "origin": "approve the record's evidence at the maintainer's request",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "evidence": [
+      {
+        "url": "https://www.gdhf.digital/js/agenda-2026.js",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "open-models-panel-session",
+        "summary": "The agenda data lists the session, its time and its six speakers.",
+        "limitations": "The agenda as planned; the maintainer's photograph of the stage slide shows the same six names and affiliations.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "medgemma-terms",
+        "summary": "The terms set out the Apache 2.0 grant for code, the use restrictions and the conditions on redistribution.",
+        "limitations": "Last modified 15 November 2024; the Prohibited Use Policy it incorporates was not read.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "medgemma-terms",
+        "summary": "The MedGemma page ties all use to the Health AI Developer Foundations terms.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://huggingface.co/google/medgemma-4b-it",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "medgemma-terms",
+        "summary": "Hugging Face gates the 4B instruction-tuned model behind agreement to the same terms.",
+        "limitations": "Only one MedGemma variant's page was checked.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://opensource.org/ai/open-source-ai-definition",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "osaid-any-purpose",
+        "summary": "The definition states the four freedoms and applies them to weights and parameters.",
+        "visibility": "public",
+        "review_status": "approved"
+      }
+    ]
+  },
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-04",
+  "applied_by": "Mike Gifford"
+}
