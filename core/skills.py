@@ -118,7 +118,7 @@ def sheet_markdown(cfg, record, base='', licences=None):
                 line += f' (limits: {md_escape(item["limitations"])})'
             lines.append(line)
     else:
-        lines.append('- No evidence is attached to this record.')
+        lines.append('- No reviewed evidence is attached to this record yet.')
     lines.append('')
 
     annotations = [a for a in (record.get('annotations') or []) if isinstance(a, dict)]
@@ -205,7 +205,7 @@ def sheet_body_html(cfg, record, prefix='../', licences=None):
             for item in evidence)
         parts.append(f'<h3>Evidence</h3><ul>{items}</ul>')
     else:
-        parts.append('<h3>Evidence</h3><p>No evidence is attached to this record.</p>')
+        parts.append('<h3>Evidence</h3><p>No reviewed evidence is attached to this record yet.</p>')
 
     annotations = [a for a in (record.get('annotations') or []) if isinstance(a, dict)]
     if annotations:

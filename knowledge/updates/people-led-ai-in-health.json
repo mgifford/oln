@@ -1,0 +1,57 @@
+{
+  "record_id": "people-led-ai-in-health",
+  "status": "applied",
+  "base": "130615d84f08969e82c5c293a9459516d9e4bcc88bc14de6160ab0a5462f7468",
+  "base_status": "approved",
+  "created_at": "2026-12-04",
+  "origin": "approve the record's evidence at the maintainer's request",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "evidence": [
+      {
+        "url": "https://itforchange.net/people-led-ai-health/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "people-led-ai-charter-goal",
+        "summary": "IT for Change's note gives the date and venue, and the goal of a collaborative charter on the ethical and consensual use of personal and sensitive health data in health AI.",
+        "limitations": "A participant's account. It names the organiser as RAXA Consulting, and does not say whether a charter was finished.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://raxa.org/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "people-led-ai-charter-goal",
+        "summary": "The foundation's site says the conference was to launch the 'Digital Health Rights Charter 2026'.",
+        "limitations": "Written before the event and not updated with an outcome; no charter text is linked.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://raxa.org/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "people-led-ai-raxa-edge",
+        "summary": "The site names the directors, presents PLAIH as the foundation's flagship initiative and sets out its case for on-device edge AI.",
+        "limitations": "The foundation's own advocacy.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://itforchange.net/people-led-ai-health/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "people-led-ai-itfc-collective",
+        "summary": "The note describes IT for Change's own input in these terms.",
+        "limitations": "IT for Change describing its own position; whether the conference adopted it is not stated.",
+        "visibility": "public",
+        "review_status": "approved"
+      }
+    ]
+  },
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-04",
+  "applied_by": "Mike Gifford"
+}

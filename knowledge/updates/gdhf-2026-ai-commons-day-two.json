@@ -1,0 +1,94 @@
+{
+  "record_id": "gdhf-2026-ai-commons-day-two",
+  "status": "applied",
+  "base": "132863b4d5018d2977a1b17933dd3cc70cbd3f13fc1c65fa4853a6269d408bfb",
+  "base_status": "approved",
+  "created_at": "2026-12-04",
+  "origin": "approve the record's evidence at the maintainer's request",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "evidence": [
+      {
+        "url": "https://www.gdhf.digital/speakers-2026",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-day-two-speakers",
+        "summary": "The speakers page lists all four names with these affiliations.",
+        "limitations": "The page does not say which session each spoke in; the session details come from photographs.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://ohs.foundation/projects",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-evals-active",
+        "summary": "The projects page marks AI Commons and its Evals & Benchmarks work as active.",
+        "limitations": "The foundation's own description; no repository or published evals tooling was linked from that section when read.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://ohs.foundation/community",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-evals-active",
+        "summary": "The community page says working groups are forming under the AI Commons pillar.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.gdhf.digital/js/agenda-2026.js",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-plenary",
+        "summary": "The forum's agenda data lists the session, its time and its six speakers, and names Temina Madon as the panel's moderator.",
+        "limitations": "This is the agenda as planned. Fred Hersch, who co-presented the evals talk on the photographed slides, is not listed for this session. The maintainer does not recall Endless (Rubayat Khan) on the panel.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.clintonhealthaccess.org/blog/ai-commons-for-global-health/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-four-groups",
+        "summary": "CHAI's launch post names the three founding organisations and the four working groups.",
+        "limitations": "An organiser's own announcement. It does not say who leads each group or what licence outputs will carry.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://docs.google.com/presentation/d/1JzYIEVW2tTf4cj69xwoK6tDIHOYF76Ve/htmlpresent",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-four-groups",
+        "summary": "The workshop deck lists the same four groups (data, CDSS, AI evals, procurement) and their leads.",
+        "limitations": "Undated apart from upcoming dates in October; slides, not a published plan.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.gdhf.digital/js/agenda-2026.js",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-day-two-speakers",
+        "summary": "The agenda data lists Sichel, Upadhyay and Dalmia as speakers in the AI Commons plenary.",
+        "visibility": "public",
+        "review_status": "approved"
+      },
+      {
+        "url": "https://www.agency.fund/team",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ai-commons-day-two-speakers",
+        "summary": "The Agency Fund's team page lists Aman Dalmia.",
+        "visibility": "public",
+        "review_status": "approved"
+      }
+    ]
+  },
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-04",
+  "applied_by": "Mike Gifford"
+}

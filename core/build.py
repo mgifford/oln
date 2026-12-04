@@ -253,7 +253,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             attached = [item for item in r['evidence']
                         if item.get('claim') == claim.get('id')]
             body = (f'<ul>{"".join(evidence_item(item) for item in attached)}</ul>'
-                    if attached else '<p class="meta">No evidence attached.</p>')
+                    if attached else '<p class="meta">No reviewed evidence yet.</p>')
             claim_note = ''
             state = claim.get('reconciliation')
             if state:
@@ -321,7 +321,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 if r.get('verification_note') else '')
         evidence_html = f'{note}<ul>{evidence_items}</ul>'
     else:
-        evidence_html = ('<p>No evidence recorded. Approval means a person published this '
+        evidence_html = ('<p>No reviewed evidence yet. Approval means a person published this '
                          'text; it does not mean the claim was tested or verified.</p>')
     steps = (f'<{sub}>Next steps</{sub}><p>{esc(r["next_steps"])}</p>'
              if r.get('next_steps') else '')
