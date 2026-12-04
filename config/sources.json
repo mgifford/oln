@@ -464,5 +464,174 @@
     "trust": "reference",
     "cadence": "yearly",
     "enabled": true
+  },
+  {
+    "id": "ocl-home",
+    "type": "web",
+    "url": "https://openconceptlab.org/",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "ocl-docs",
+    "type": "web",
+    "url": "https://docs.openconceptlab.org/",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "ocl-api",
+    "type": "github-repo",
+    "url": "https://github.com/OpenConceptLab/oclapi2",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "MPL-2.0",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "snomed-home",
+    "type": "web",
+    "url": "https://www.snomed.org/",
+    "topics": [
+      "health",
+      "interoperability",
+      "licensing"
+    ],
+    "trust": "standards",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "snomed-licensing",
+    "type": "web",
+    "url": "https://www.snomed.org/licensing",
+    "topics": [
+      "health",
+      "licensing"
+    ],
+    "trust": "standards",
+    "cadence": "quarterly",
+    "enabled": true
+  },
+  {
+    "id": "snomed-gps",
+    "type": "web",
+    "url": "https://www.snomed.org/gps",
+    "topics": [
+      "health",
+      "interoperability",
+      "licensing"
+    ],
+    "trust": "standards",
+    "cadence": "quarterly",
+    "enabled": true
+  },
+  {
+    "id": "snowstorm",
+    "type": "github-repo",
+    "url": "https://github.com/IHTSDO/snowstorm",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "Apache-2.0",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "ciel-ocl",
+    "type": "web",
+    "url": "https://app.openconceptlab.org/#/orgs/CIEL/",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "reference",
+    "cadence": "monthly",
+    "enabled": true
+  },
+  {
+    "id": "loinc",
+    "type": "web",
+    "url": "https://loinc.org/",
+    "topics": [
+      "health",
+      "interoperability",
+      "licensing"
+    ],
+    "trust": "standards",
+    "cadence": "quarterly",
+    "enabled": false,
+    "note": "Cloudflare returns HTTP 403 to the source checker (2026-12-04); re-enable when a stable public endpoint is available."
+  },
+  {
+    "id": "icd11",
+    "type": "web",
+    "url": "https://icd.who.int/en",
+    "topics": [
+      "health",
+      "interoperability",
+      "licensing"
+    ],
+    "trust": "standards",
+    "cadence": "yearly",
+    "enabled": true
+  },
+  {
+    "id": "ucum",
+    "type": "web",
+    "url": "https://ucum.org/",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "standards",
+    "cadence": "yearly",
+    "enabled": true
+  },
+  {
+    "id": "ohie-terminology",
+    "type": "web",
+    "url": "https://ohie.org/practice-area/clinical-terminology/",
+    "topics": [
+      "health",
+      "interoperability",
+      "government"
+    ],
+    "trust": "reference",
+    "cadence": "quarterly",
+    "enabled": true
+  },
+  {
+    "id": "ehrbase",
+    "type": "github-repo",
+    "url": "https://github.com/ehrbase/ehrbase",
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source"
+    ],
+    "trust": "reference",
+    "licence": "Apache-2.0",
+    "cadence": "monthly",
+    "enabled": true
   }
 ]
