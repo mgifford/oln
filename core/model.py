@@ -114,37 +114,54 @@ def _prose(lines):
     return f'<p>{esc(text)}</p>' if text.strip() else ''
 
 
+def _list_html(kind, lines, start):
+    if kind == 'ul':
+        return '<ul>' + ''.join(f'<li>{esc(line[2:])}</li>' for line in lines) + '</ul>'
+    items = ''.join(f'<li>{esc(line[NUMBERED_RE.match(line).end():])}</li>' for line in lines)
+    return (f'<ol start="{start}">' if start != 1 else '<ol>') + items + '</ol>'
+
+
+def _block_html(block):
+    from itertools import groupby
+    html, prose = [], []
+    for kind, run in groupby(block.split('\n'), key=_line_kind):
+        run = list(run)
+        start = _ordered_start(run) if kind == 'ol' else None
+        if kind == 'p' or (kind == 'ol' and start is None):
+            prose += run
+            continue
+        html += [_prose(prose), _list_html(kind, run, start)]
+        prose = []
+    html.append(_prose(prose))
+    return ''.join(html)
+
+
+def _block_kind(block):
+    """'ul' or 'ol' for a block that is a single list line, which can join its neighbours."""
+    line = block.strip('\n')
+    return 'p' if '\n' in line else _line_kind(line)
+
+
 def paragraphs(text):
     """Notes text as escaped HTML. A blank line separates blocks.
 
     Inside a block, a run of lines that start with "- " is one <ul>, and a run of two or
     more lines numbered in sequence ("1. ", "2. " ...) is one <ol> (WCAG 1.3.1: a list
-    must be announced as a list). An <ol> that does not start at 1 keeps its first number
-    with start. Any other run of lines is one <p>. Nothing else is read as Markdown.
+    must be announced as a list). Blocks that are each a single such line, one entry per
+    block, form one list in the same way. An <ol> that does not start at 1 keeps its first
+    number with start. Any other run of lines is one <p>. Nothing else is read as Markdown.
     """
     from itertools import groupby
+    blocks = [block for block in str(text).split('\n\n') if block.strip()]
     html = []
-    for block in str(text).split('\n\n'):
-        if not block.strip():
-            continue
-        prose = []
-        for kind, run in groupby(block.split('\n'), key=_line_kind):
-            run = list(run)
-            start = _ordered_start(run) if kind == 'ol' else None
-            if kind == 'p' or (kind == 'ol' and start is None):
-                prose += run
-                continue
-            html.append(_prose(prose))
-            prose = []
-            if kind == 'ul':
-                html.append('<ul>' + ''.join(f'<li>{esc(line[2:])}</li>' for line in run)
-                            + '</ul>')
-            else:
-                items = ''.join(f'<li>{esc(line[NUMBERED_RE.match(line).end():])}</li>'
-                                for line in run)
-                html.append((f'<ol start="{start}">' if start != 1 else '<ol>')
-                            + items + '</ol>')
-        html.append(_prose(prose))
+    for kind, run in groupby(blocks, key=_block_kind):
+        run = list(run)
+        lines = [block.strip('\n') for block in run]
+        start = _ordered_start(lines) if kind == 'ol' else None
+        if (kind == 'ul' and len(run) > 1) or start is not None:
+            html.append(_list_html(kind, lines, start))
+        else:
+            html.extend(_block_html(block) for block in run)
     return ''.join(html)
 
 

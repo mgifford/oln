@@ -297,6 +297,17 @@ class TestParagraphs(unittest.TestCase):
                          '<ol><li>a</li><li>b</li></ol><p>Aside.</p>'
                          '<ol start="3"><li>c</li><li>d</li></ol>')
 
+    def test_one_entry_per_block_is_one_list(self):
+        # As the exhibit and poster leads are written: a lead block, then an entry per block.
+        self.assertEqual(self.render('Leads:\n\n1. SDSC.\n\n2. Transform <Health> & co.\n\nGaps.'),
+                         '<p>Leads:</p><ol><li>SDSC.</li>'
+                         '<li>Transform &lt;Health&gt; &amp; co.</li></ol><p>Gaps.</p>')
+        # A trailing newline or an extra blank line does not break the list.
+        self.assertEqual(self.render('3. c\n\n4. d\n'), '<ol start="3"><li>c</li><li>d</li></ol>')
+        self.assertEqual(self.render('- a\n\n\n- b'), '<ul><li>a</li><li>b</li></ul>')
+        # A block of more than one line does not join: its own lines decide.
+        self.assertEqual(self.render('1. a\nmore\n\n2. b'), '<p>1. a\nmore</p><p>2. b</p>')
+
     def test_numbered_looking_prose_stays_a_paragraph(self):
         # One numbered line is not a list: a sentence can open with a year.
         self.assertEqual(self.render('2026. The forum met in Bangkok.'),
@@ -304,9 +315,10 @@ class TestParagraphs(unittest.TestCase):
         # Amid prose it stays inside the same paragraph.
         self.assertEqual(self.render('We met in\n2026. Then again.\nLater.'),
                          '<p>We met in\n2026. Then again.\nLater.</p>')
-        # One numbered paragraph per block is several paragraphs, not one-item lists.
-        self.assertEqual(self.render('1. First question?\n\n2. Second question?'),
-                         '<p>1. First question?</p><p>2. Second question?</p>')
+        # So does a numbered block on its own, and blocks whose numbers skip.
+        self.assertEqual(self.render('Intro.\n\n1. Only one.\n\nOutro.'),
+                         '<p>Intro.</p><p>1. Only one.</p><p>Outro.</p>')
+        self.assertEqual(self.render('1. a\n\n3. b'), '<p>1. a</p><p>3. b</p>')
         # Numbers that skip or repeat would be renumbered by <ol>, so they stay text,
         # as do markers without a space, a ")" or non-ASCII digits.
         for text in ('1. a\n3. b', '1. a\n1. b', '1.a\n2.b', '1) a\n2) b', '๑. a\n๒. b'):
