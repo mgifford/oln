@@ -226,6 +226,41 @@ At 2026-12-03 seven approved projects name no `repository` and three skill recor
 `skills` (one more project is pending review); `surfaces` lists them. Assigning a role is a
 reviewer decision, staged like any record change.
 
+## Typed relations
+
+`related` says two records belong together. `relations` says how (ADR 0020): eleven types
+such as `implements`, `tested-against`, `extends`, `complements`, `overlaps` and `aligns-with`,
+each pointing at a record (`target`) or an upstream identifier (`target_url`, with a label).
+
+- `status` is `documented`, `proposed` or `hypothesis`. A documented relation names a claim in
+  the same record that has supporting evidence, or validation fails.
+- `version` and `observed` pin the relation to an upstream version and a date. `drafted_by`
+  says whether a person or a model proposed it.
+- Relations are reviewed with their record. The card lists documented relations first and
+  proposals under a "not a finding" heading. The graph shows each as an edge whose origin is its
+  status.
+- Other requested relationships already have homes: `related`, `supersedes`, claims, and source
+  roles (`api`, `mcp`, `skills`, `repository`).
+
+## Upstream inventories
+
+Two on-demand commands record what an upstream community publishes (ADR 0021). Neither runs
+in the build or on a schedule.
+
+```sh
+python3 scripts/oln.py repo-inventory --id govstack            # organisation endpoint, ETag
+python3 scripts/oln.py repo-inventory --id govstack --method search
+python3 scripts/oln.py mcp-probe https://specs.govstack.global/~gitbook/mcp
+```
+
+- `repo-inventory` reads `config/inventories.json` and writes `reports/repositories/<id>.json`:
+  GitHub's own metadata with SPDX licences, a filing `kind` from local naming rules, an
+  `activity` band from the last push, and what changed since the previous report. An unchanged
+  listing leaves the file alone. Activity is not maturity; kind is not an upstream label.
+- `mcp-probe` writes `reports/mcp/<host>.json`: protocol versions accepted, and the tools,
+  resources and prompts listed. It never calls a tool. Descriptions are hashed, not copied, and
+  tools not marked read-only are flagged.
+
 ## AI skills and collaborative learning
 
 OLN is adjacent to `.ai`, not a replacement for local or organizational agent instructions. Jane and Bob may use different models and skills; Alex can contribute without AI. Shared knowledge must remain understandable to all three.

@@ -97,6 +97,9 @@ def validate_record(record, topic_ids=None):
             errors.append('series must match [a-z0-9][a-z0-9-]*')
     if 'supersedes' in record:
         errors.extend(_supersedes_errors(record))
+    if 'relations' in record:
+        from .relations import relation_errors
+        errors.extend(relation_errors(record))
 
     verification = record.get('verification', 'unverified')
     if verification not in VERIFICATIONS:
@@ -428,6 +431,11 @@ def validate_tree(root):
         for target in linked:
             if target not in seen:
                 errors.append(f'{rel}: references unknown record {target!r}')
+        for item in record.get('relations') or []:
+            target = item.get('target') if isinstance(item, dict) else None
+            if isinstance(target, str) and target not in seen:
+                message = f'{rel}: relation to unknown record {target!r}'
+                (warnings if record.get('origin') else errors).append(message)
         for edge in record.get('supersedes') or []:
             if not isinstance(edge, dict):
                 continue

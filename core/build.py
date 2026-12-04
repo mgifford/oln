@@ -232,6 +232,9 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         links = ', '.join(f'<a href="{prefix}index.html#{esc(x)}">{esc(x)}</a>'
                           for x in r['related'])
         related = f'<p>Related: {links}</p>'
+    if r.get('relations'):
+        from .relations import render as render_relations
+        related += render_relations(r, prefix, esc, titles)
 
     links = ''.join(
         '<li>{role}<a href="{url}">{label}</a>{position}</li>'.format(
