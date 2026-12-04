@@ -1,0 +1,19 @@
+[
+  {
+    "id": "govstack",
+    "org": "GovStackWorkingGroup",
+    "label": "GovStack Working Group",
+    "note": "Upstream authority is set by GovStack's own records and metadata.yml files, not by this list. See the govstack records for which repositories are authoritative, proposed or superseded.",
+    "kinds": [
+      {"match": "^bb-", "kind": "building-block"},
+      {"match": "^ra-", "kind": "reference-architecture"},
+      {"match": "^(PAERA|cfr-architecture|specification-framework|specifications|transition-specs|BuildingBlockAPI|machine-readable-specs)$", "kind": "specification"},
+      {"match": "(-itb-test$|^itb-|^test-utils$|^testing-webapp$)", "kind": "conformance-testing"},
+      {"match": "^sandbox|^pilot-demo$|^IM_Demo", "kind": "sandbox"},
+      {"match": "^(govstack-registry|govstack-process|technical-committee|wg-|\\.github$)", "kind": "governance"},
+      {"match": "^(govstack-skills|guide-context-profile)$", "kind": "agent-skills"},
+      {"match": "^(publications-compiler|govstack-specification-site|site)$", "kind": "publishing"},
+      {"match": "playbook$|^lesotho-reference$|^product-use-cases$", "kind": "guidance"}
+    ]
+  }
+]

@@ -1,0 +1,242 @@
+{
+  "id": "govstack",
+  "type": "project",
+  "title": "GovStack: open specifications for the building blocks of digital government",
+  "summary": "GovStack publishes open, vendor-neutral specifications for reusable components of digital government: fourteen building block specifications, plus architecture and cross-functional requirements. Software from any provider can be listed in its catalogue, which rests on the provider's own assessment against those specifications. This record maps GovStack's public surfaces on 4 December 2026, says which are authoritative, and separates what each advertises from what was tested: the published specifications, an llms.txt index, a GitBook MCP server, a testing service and its compliance data, a sandbox, agent skills and 81 public repositories. Most of the repositories behind the GovSpecs 2.0 drafts had no licence GitHub could detect.",
+  "topics": [
+    "government",
+    "digital-public-goods",
+    "interoperability",
+    "open-source",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "related": [
+    "govstack-building-blocks",
+    "govstack-specification-governance",
+    "govstack-mcp-server-test",
+    "govstack-ai-skills",
+    "govstack-health-relationships",
+    "who-dpi-h-reference-architecture",
+    "gov-oss-digital-public-goods",
+    "dpg-registry-health",
+    "health-interoperability"
+  ],
+  "sources": [
+    {
+      "url": "https://govstack.global/",
+      "title": "GovStack",
+      "revision": "Read 2026-12-04",
+      "position": "The initiative's website. It describes GovStack as 'an open technical blueprint for a sovereign digital state', links country adoption stories (Jordan, Mauritania, Ireland, Ukraine, Indonesia among them), the AI readiness guide and routes for governments and for software and service providers. WordPress HTML; the footer reads 'All rights reserved'. No ETag or Last-Modified header, so detecting change needs a content hash."
+    },
+    {
+      "url": "https://specs.govstack.global/",
+      "title": "GovStack Specifications",
+      "role": "documentation",
+      "revision": "Read 2026-12-04",
+      "position": "The published specifications, hosted on GitBook: the authoritative text of each released version. Every page is also served as Markdown by appending .md. Current, versioned and development copies of each specification sit side by side under one host. No sign-in. HTML pages carry weak ETags and 'must-revalidate' caching. The site states no content licence that was found; its source repository is Apache-2.0."
+    },
+    {
+      "url": "https://specs.govstack.global/llms.txt",
+      "title": "GovStack Specification llms.txt",
+      "role": "data",
+      "revision": "1,947 lines, read 2026-12-04",
+      "position": "An index of Markdown links for every published space and version, including older ones (overview 1.0, 1.0.1 and 25q3) and development spaces, with a pointer to the MCP server. The release-notes entry labelled 26Q1 links to a path named 23q4. Served without ETag or Last-Modified."
+    },
+    {
+      "url": "https://specs.govstack.global/~gitbook/mcp",
+      "title": "GovStack Specification Docs MCP Server",
+      "role": "mcp",
+      "revision": "Server version 0.29.0, probed 2026-12-04",
+      "position": "GitBook's hosted MCP server for the specifications, advertised in llms.txt and on every Markdown page. Tested separately: four tools, no resources or prompts, no authentication, and one tool that writes feedback upstream. See govstack-mcp-server-test."
+    },
+    {
+      "url": "https://specs.govstack.global/overview/development/technical-specifications/building-blocks",
+      "title": "Building Blocks",
+      "revision": "Read 2026-12-04",
+      "position": "Lists the specifications in the current release: Architecture and Cross-Functional Requirements, and fourteen building blocks. Describes building blocks as 'software modules that can be deployed and combined in a standardized manner', each exposing REST APIs."
+    },
+    {
+      "url": "https://specs.govstack.global/ai-readiness/ai-readiness-guide",
+      "title": "AI Readiness Guide",
+      "role": "documentation",
+      "revision": "Version 1.0.0 RC on its version-history page; read 2026-12-04",
+      "position": "Guidance for preparing government platforms for agent-based services: principles, determinism and trust, policy as code, and an implementation guide. It says it is designed to evolve and is open for feedback."
+    },
+    {
+      "url": "https://govstack.global/software/",
+      "title": "GovStack software catalogue",
+      "revision": "Read 2026-12-04",
+      "position": "Lists software with compliance levels 1 and 2, measured across deployment, API standards and requirement specifications, and says organisations 'can self-assess and submit their software for inclusion in the GovStack catalog'."
+    },
+    {
+      "url": "https://testing.govstack.global/en/requirements",
+      "title": "GovStack testing: Software Requirements Compliance",
+      "revision": "Read 2026-12-04",
+      "position": "A form that 'allows software providers to self-assess their products against the functional requirements' of the building blocks, with a table of reports. The page renders its table with JavaScript."
+    },
+    {
+      "url": "https://api.testing.govstack.global/compliance/list",
+      "title": "GovStack testing: compliance list (JSON)",
+      "role": "api",
+      "revision": "32 products and 54 entries, read 2026-12-04",
+      "position": "The JSON behind the testing service's report table, found in the application's code rather than in documentation. It needs no sign-in. The status codes it returns are not explained in the response. A report endpoint at the same host returned HTTP 500. Treated as an observed interface, not an advertised one."
+    },
+    {
+      "url": "https://sandbox.govstack.global/",
+      "title": "GovStack Sandbox",
+      "revision": "Read 2026-12-04",
+      "position": "Interactive demonstrations of government services built from building blocks. The landing page renders its content with JavaScript and had no readable text without it; the demonstrations were not explored."
+    },
+    {
+      "url": "https://govstack.global/govstack-technical-community/",
+      "title": "Technical Community",
+      "revision": "Read 2026-12-04",
+      "position": "The working groups and how to join them, with levels of participation from following to voting. It says some meeting details are hidden to protect privacy and are shared only with approved contributors. Working group leads are listed by name; this record names none."
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup",
+      "title": "GovStackWorkingGroup on GitHub",
+      "role": "repository",
+      "revision": "81 public repositories, listed 2026-12-04",
+      "position": "Where specifications, drafts, sandbox code, testing tools and governance files are kept. The listing is committed in OLN as reports/repositories/govstack.json, with licence, activity band and changes since the previous listing."
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/specifications",
+      "title": "specifications",
+      "role": "repository",
+      "revision": "Commit ab9414e (2026-10-19)",
+      "position": "The GitBook source for the published specifications. Apache-2.0. It has no tags and no version manifest."
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/govstack-skills",
+      "title": "govstack-skills",
+      "role": "skills",
+      "revision": "Commit b20e934 (2026-10-28)",
+      "position": "Agent skills for working on GovStack specifications, packaged as a Claude Code plugin. No licence file. Assessed in govstack-ai-skills; cited, not copied."
+    }
+  ],
+  "claims": [
+    {
+      "id": "gs-fourteen",
+      "text": "GovStack's current release lists fourteen building block specifications (Cloud Infrastructure, Consent, Digital Registries, e-Marketplace, e-Signature, GIS, Identity, Information Mediator, Messaging, Payments, Registration, Scheduler, Wallet and Workflow) and an overarching Architecture and Cross-Functional Requirements specification."
+    },
+    {
+      "id": "gs-term",
+      "text": "GovStack uses 'building block' both for a specification and for software that meets it: its published overview calls building blocks software modules, while its own agent skills teach the difference between specifications and software."
+    },
+    {
+      "id": "gs-self-assessed",
+      "text": "Software enters GovStack's catalogue through the provider's own assessment against a building block specification."
+    },
+    {
+      "id": "gs-repositories",
+      "text": "On 4 December 2026 the GovStackWorkingGroup organisation had 81 public repositories: 4 archived and 1 fork. GitHub detected Apache-2.0 for 51, no licence for 24, and AGPL-3.0 (2), MIT (2), GPL-3.0 (1) and MPL-2.0 (1) for the rest. 21 had been pushed to in the previous 180 days."
+    },
+    {
+      "id": "gs-unlicensed-drafts",
+      "text": "None of the repositories carrying the GovSpecs 2.0 drafts and governance had a licence GitHub could detect on 4 December 2026: govstack-process, specification-framework, transition-specs, govstack-registry, cfr-architecture, publications-compiler, ra-trust-framework and govstack-skills."
+    },
+    {
+      "id": "gs-agent-surfaces",
+      "text": "The published specifications offer people and agents an llms.txt index, a Markdown copy of every page and a hosted MCP server. Every Markdown page ends with platform-generated 'Agent Instructions' telling an agent to send questions to an ask endpoint on the same page."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://specs.govstack.global/overview/development/technical-specifications/building-blocks",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-fourteen",
+      "summary": "The page lists Architecture and Cross-Functional Requirements and the fourteen building block specifications in the current release.",
+      "limitations": "The list changes with each release. Draft building blocks in the repositories are not on it.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/overview/development/technical-specifications/building-blocks",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-term",
+      "summary": "The page defines building blocks as 'software modules that can be deployed and combined in a standardized manner', each exposing REST APIs.",
+      "limitations": "One page. Other GovStack pages use the term for the specification.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/govstack-skills",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-term",
+      "summary": "The govstack-concepts skill describes its scope as including 'specifications vs. software' and says GovStack's output is documents.",
+      "limitations": "An agent skill, not a GovStack publication, and unlicensed; cited for this point only.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://testing.govstack.global/en/requirements",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-self-assessed",
+      "summary": "The form lets software providers self-assess their products against the building block functional requirements.",
+      "limitations": "Says nothing about any later review of a submission.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/software/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-self-assessed",
+      "summary": "The catalogue says organisations can self-assess and submit their software for inclusion, and shows compliance levels 1 and 2.",
+      "limitations": "The website also speaks of 'verified building blocks'; no independent verification step was found.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-repositories",
+      "summary": "GitHub's repository search for the organisation, with forks included, returned 81 repositories with their licence, archived and last-push fields.",
+      "limitations": "Search can omit unindexed repositories; the organisation endpoint was refused in the drafting session. Activity is not maturity.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-unlicensed-drafts",
+      "summary": "The same listing reports no detected licence for those eight repositories. A clone of each found no licence file at its root.",
+      "limitations": "A licence may be stated elsewhere, for example in a contributor agreement; none was found.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/llms.txt",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "gs-agent-surfaces",
+      "summary": "The index links a Markdown copy of each page and the MCP server. Each Markdown page read ends with GitBook-generated agent instructions describing a GET request with ask and goal parameters.",
+      "limitations": "The ask endpoint was not tested. The instructions are generated by the hosting platform, not written by GovStack.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "notes": "Why this record. The maintainer asked OLN to add GovStack knowledge by extending what OLN already has, not by building a parallel system. This record is the entry point. Five companion records hold the detail: the building block map (govstack-building-blocks), how GovStack decides what is authoritative (govstack-specification-governance), the MCP server test (govstack-mcp-server-test), the agent skills (govstack-ai-skills) and the links to health standards and software (govstack-health-relationships). All were drafted on 4 December 2026 from public sources. Personal data stayed out: GovStack's pages, version histories and registry name individual authors, working group leads and contributors, and those names are not copied here. Meeting links and calendars were not read.\n\nWhich surface is authoritative for what. The published specification pages are authoritative for the text of a released version. GovStack's GitHub repositories hold the files those pages are built from, plus drafts that are not yet published. Each specification's version-history page says what has been released. GovStack's own governance files (govstack-process and govstack-registry) say who decides, but both are drafts in transition, and the registry's record folders were empty. The catalogue and the testing service say what providers have claimed about their software; they are not certification. The governance record describes the gaps between these surfaces.\n\nAdvertised and tested. Tested on 4 December 2026: the website, the specification pages and their Markdown copies, llms.txt, the MCP server (listing only, plus read-only searches; see the experiment record), the testing service's compliance list, and anonymous clones of 17 repositories. Advertised but not tested: the ask endpoint described at the end of every Markdown page, the sandbox demonstrations, and the GitBook-hosted copies at govstack.gitbook.io, which the drafting environment could not reach. Found but not advertised: the compliance list at api.testing.govstack.global, whose report endpoint returned HTTP 500.\n\nDetecting change before reading. Specification pages send weak ETags. llms.txt and the website send neither ETag nor Last-Modified, so the cheap test is a content hash. Repositories are covered by OLN's repo-inventory command, which records a fingerprint and the changes since the last listing, and the MCP server by mcp-probe. Four GovStack sources are added to OLN's tracked sources, so check-sources reports a change before anyone rereads them: the specifications repository, govstack-process, specification-framework and govstack-skills. Nothing is summarised again unless its fingerprint changes.\n\nLicences. The published specifications repository and most building block repositories are Apache-2.0. The repositories for the GovSpecs 2.0 drafts, the registry, the process, the transition metadata and the agent skills had no licence GitHub could detect. OLN therefore cites those repositories and paraphrases them; it does not copy their text, tables or skills.\n\nEditorial reading, not a source claim. GovStack is unusually ready for agents: an llms.txt index, Markdown for every page, a hosted MCP server, agent skills and an AI readiness guide. But these surfaces mix current, older and development versions without saying which is which, so an agent that reads them naively may cite a superseded or unreleased requirement. Anyone citing GovStack, OLN included, should cite the versioned page and record the version label, and should treat a requirement in a development space as a draft.",
+  "next_steps": "Ask GovStack whether the compliance list is meant to be a public interface and what its status codes mean. Ask about licences for the GovSpecs 2.0 repositories. Read the GovSpecs 2.0 strategy PDF. Try the sandbox with JavaScript and record what works without it. Rerun repo-inventory and mcp-probe monthly, or when check-sources reports a change, and update these records only through staged updates once approved.",
+  "verification": "unverified",
+  "verification_note": "Read on 4 December 2026 from the drafting environment, which was allowed to reach govstack.global, specs.govstack.global, sandbox.govstack.global, testing.govstack.global and api.testing.govstack.global for this purpose. GitHub was read through repository search and anonymous clones. Not reachable: govstack.gitbook.io. Counts come from the committed reports in reports/repositories/govstack.json and reports/mcp/specs.govstack.global.json. No GovStack participant has reviewed this record.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the public sources listed, ran the repository inventory and MCP probe, and drafted the record. It did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}

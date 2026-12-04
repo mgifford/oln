@@ -4,6 +4,7 @@ from core.build import build
 from core.cli import main
 from core.graph import build_graph, shortest_path
 from core.model import source_id
+from core.relations import RELATION_TYPES
 from tests.support import node, record
 
 
@@ -80,7 +81,9 @@ class TestStructure(unittest.TestCase):
                        supersedes=[{'id': 'old', 'note': 'Replaced.'}],
                        claims=[{'id': 'c1', 'text': 'A claim.'}],
                        evidence=[evidence('supports'), evidence('challenges'),
-                                 evidence('informs')]),
+                                 evidence('informs')],
+                       relations=[{'type': kind, 'target': 'old', 'status': 'proposed'}
+                                  for kind in RELATION_TYPES]),
             ])
             graph = build_graph(root)
             emitted = {item['type'] for item in graph['edges']}

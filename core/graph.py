@@ -35,7 +35,8 @@ EDGE_TYPES = {
     'cites': {
         'from': ['record'], 'to': ['source'], 'field': 'sources',
         'description': "The record cites this source. Each source's own position stays in the "
-                       'record, not in the graph.'},
+                       'record, not in the graph. Also links a record to the subject_url of a '
+                       'relation it holds.'},
     'evidence-supports': {
         'from': ['source'], 'to': ['claim', 'record'], 'field': 'evidence',
         'description': 'Evidence from this source supports the claim it names, or the record '
@@ -61,6 +62,18 @@ EDGE_TYPES = {
         'description': 'The record replaces this older record, which is not edited.'
                        + _PUBLIC_ONLY},
 }
+
+
+from .relations import RELATION_TYPES as _RELATION_TYPES
+for _kind, _meaning in _RELATION_TYPES.items():
+    EDGE_TYPES[_kind] = {
+        'from': ['record', 'source'], 'to': ['record', 'source'], 'field': 'relations',
+        'description': _meaning + ' A typed relation (ADR 0020); the edge origin is its status: '
+                       'documented, proposed or hypothesis. Only documented relations rest on '
+                       'evidence. A target_url becomes a source node. With a subject_url the edge '
+                       'starts at that source node, which the holding record also cites.'
+                       + _PUBLIC_ONLY}
+RECORD_LINK_TYPES = ('references', 'investigates', 'supersedes') + tuple(_RELATION_TYPES)
 
 
 def _node(node, kind, *parts):
@@ -202,6 +215,37 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
             elif isinstance(target, str):
                 warnings.append(f'{rid}: supersedes target {target!r} is not in the public export')
 
+        for item in record.get('relations') or []:
+            if not isinstance(item, dict) or item.get('type') not in _RELATION_TYPES:
+                continue
+            status = item.get('status') or 'proposed'
+            target, url = item.get('target'), item.get('target_url')
+            origin = rnode
+            subject = item.get('subject_url')
+            if isinstance(subject, str) and safe_url(subject) and source_id(subject):
+                sub_id = source_id(subject)
+                source_urls[sub_id] = subject
+                if item.get('subject_label'):
+                    source_titles[sub_id].add(item['subject_label'].strip())
+                origin = add(_node(node, 'source', sub_id), 'source',
+                             _source_label(source_titles[sub_id], subject))
+                nodes[origin]['url'] = subject
+                edge(rnode, origin, 'cites')
+            if isinstance(target, str) and target in record_ids:
+                edge(origin, record_ids[target], item['type'], status)
+            elif isinstance(target, str):
+                warnings.append(f'{rid}: relation target {target!r} is not in the public export')
+            elif isinstance(url, str) and safe_url(url):
+                sid = source_id(url)
+                if sid:
+                    source_urls[sid] = url
+                    if item.get('target_label'):
+                        source_titles[sid].add(item['target_label'].strip())
+                    snode = add(_node(node, 'source', sid), 'source',
+                                _source_label(source_titles[sid], url))
+                    nodes[snode]['url'] = url
+                    edge(origin, snode, item['type'], status)
+
     for sid, titles in source_titles.items():
         nid = _node(node, 'source', sid)
         if nid in nodes:
@@ -227,7 +271,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
     rare_cutoff = max(2, total // 10)
     generic_topics = {_node(node, 'topic', key) for key in _generic_topics(root)}
     record_edges = {(item['source'], item['target']) for item in edges
-                    if item['type'] in ('references', 'investigates', 'supersedes')}
+                    if item['type'] in RECORD_LINK_TYPES}
     record_pairs = {frozenset(pair) for pair in record_edges}
 
     suggestions = []
@@ -520,7 +564,7 @@ def knowledge_gaps(graph, rows):
     record_ids = {node_id for node_id, item in nodes.items() if item['type'] == 'record'}
     record_edges = set()
     for edge in graph['edges']:
-        if (edge['type'] in ('references', 'investigates', 'supersedes')
+        if (edge['type'] in RECORD_LINK_TYPES
                 and edge['source'] in record_ids and edge['target'] in record_ids):
             record_edges.add(edge['source'])
             record_edges.add(edge['target'])

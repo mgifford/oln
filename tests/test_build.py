@@ -121,6 +121,14 @@ class TestBuild(unittest.TestCase):
             self.assertIn('Targets WCAG 2.2 AA. No conformance claim is made.', html)
             self.assertNotIn('checks pass', html)
 
+    def test_long_unbroken_text_wraps_at_320px(self):
+        # WCAG 1.4.10 Reflow: paths, URNs and bare URLs in record text must wrap, not
+        # force horizontal scrolling. Links already break anywhere; body text breaks words.
+        from core.build import CSS
+        body = CSS[CSS.index('body{'):CSS.index('}', CSS.index('body{'))]
+        self.assertIn('overflow-wrap:break-word', body)
+        self.assertIn('a{overflow-wrap:anywhere', CSS)
+
     def test_single_record_is_not_pluralised(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='only', review_status='approved')])

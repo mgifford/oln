@@ -25,7 +25,7 @@ TYPE_LABELS = {
 
 CSS = (
     'body{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;'
-    'color-scheme:light dark;background:Canvas;color:CanvasText}'
+    'color-scheme:light dark;background:Canvas;color:CanvasText;overflow-wrap:break-word}'
     'a{overflow-wrap:anywhere;color:LinkText}'
     ':focus-visible{outline:3px solid;outline-offset:3px}'
     'article{border-block-start:1px solid;padding-block:1rem}'
@@ -232,6 +232,9 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         links = ', '.join(f'<a href="{prefix}index.html#{esc(x)}">{esc(x)}</a>'
                           for x in r['related'])
         related = f'<p>Related: {links}</p>'
+    if r.get('relations'):
+        from .relations import render as render_relations
+        related += render_relations(r, prefix, esc, titles)
 
     links = ''.join(
         '<li>{role}<a href="{url}">{label}</a>{position}</li>'.format(

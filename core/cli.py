@@ -1027,6 +1027,40 @@ def cmd_surfaces(root, args):
     return 0
 
 
+def cmd_repo_inventory(root, args):
+    from .repo_inventory import write_inventory
+    try:
+        results = write_inventory(root, args.id, args.method, args.input, args.as_of,
+                                  args.out or None, dry_run=args.dry_run)
+    except ValueError as error:
+        print(f'error: {error}', file=sys.stderr)
+        return 1
+    if not results:
+        print('No organisations configured in config/inventories.json.')
+    for inventory_id, path, status in results:
+        try:
+            shown = path.relative_to(root)
+        except ValueError:
+            shown = path
+        verb = 'would write' if args.dry_run and not status.startswith('unchanged') else 'wrote'
+        if status.startswith('unchanged'):
+            print(f'{inventory_id}: {status}; {shown} left as it was')
+        else:
+            print(f'{verb} {shown}: {status}')
+    return 0
+
+
+def cmd_mcp_probe(root, args):
+    from .mcp_probe import summary, write_probe
+    path, report, changed = write_probe(root, args.url, args.out or None)
+    try:
+        shown = path.relative_to(root)
+    except ValueError:
+        shown = path
+    print(f'{"wrote" if changed else "unchanged:"} {shown}: {summary(report)}')
+    return 1 if report.get('errors') and not report['initialize'].get('protocol_version') else 0
+
+
 def cmd_skill_inventory(root, args):
     from .skill_inventory import write_inventories
     paths, errors = write_inventories(root, args.record, args.out or None)
@@ -1279,6 +1313,21 @@ def build_parser():
     surfaces = sub.add_parser('surfaces',
                                help='report typed sources: repository, api, mcp, skills')
     surfaces.add_argument('--json', default='', help='write the coverage as JSON to this path')
+    repo_inventory = sub.add_parser('repo-inventory',
+                                    help='inventory the public repositories of a GitHub org (network)')
+    repo_inventory.add_argument('--id', default='',
+                                help='inventory id from config/inventories.json; default: all')
+    repo_inventory.add_argument('--method', choices=('org', 'search'), default='org',
+                                help='org listing (complete, default) or repository search')
+    repo_inventory.add_argument('--input', default='',
+                                help='read a saved API response instead of fetching (needs --id)')
+    repo_inventory.add_argument('--as-of', default='', help='retrieval date, YYYY-MM-DD')
+    repo_inventory.add_argument('--out', default='', help='directory (default reports/repositories)')
+    repo_inventory.add_argument('--dry-run', action='store_true', help='report without writing')
+    mcp_probe = sub.add_parser('mcp-probe',
+                               help="record a remote MCP server's advertised tools (network; calls no tool)")
+    mcp_probe.add_argument('url', help='Streamable HTTP endpoint')
+    mcp_probe.add_argument('--out', default='', help='directory (default reports/mcp)')
     inventory = sub.add_parser('skill-inventory',
                                  help='inventory the skills a collection publishes (network)')
     inventory.add_argument('--record', action='append', default=[],
@@ -1466,6 +1515,8 @@ def main(argv=None):
         'export-template': cmd_export_template, 'share': cmd_share,
         'skill-review': cmd_skill_review,
         'skill-inventory': cmd_skill_inventory,
+        'repo-inventory': cmd_repo_inventory,
+        'mcp-probe': cmd_mcp_probe,
         'surfaces': cmd_surfaces,
         'graph': cmd_graph,
         'export-bookmarks': cmd_export_bookmarks,

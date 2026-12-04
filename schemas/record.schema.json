@@ -24,7 +24,9 @@
       "description": "Practices this record replaces (ADR 0015). The old record is not edited; the build shows the reverse edge and a Superseded label.",
       "items": {
         "type": "object",
-        "required": ["id"],
+        "required": [
+          "id"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -87,6 +89,92 @@
       "items": {
         "type": "string",
         "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "description": "Typed relations from this record, or from a named upstream subject, to another record or to an upstream identifier (ADR 0020). Reviewed with the record. A documented relation names a claim in this record that has supporting evidence; proposed and hypothesis relations are not findings.",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "subject_url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Optional. The thing the relation is about when it is not this record: a product version, a specification, a programme. Absent means this record is the subject. Lets a map record state that one upstream thing relates to another without an OLN record for each."
+          },
+          "subject_label": {
+            "type": "string",
+            "description": "Human-readable name for subject_url. Required with it."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "implements",
+              "partially-implements",
+              "tested-against",
+              "deployed-in",
+              "depends-on",
+              "extends",
+              "governed-by",
+              "complements",
+              "overlaps",
+              "conflicts-with",
+              "aligns-with"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Id of an OLN record. Give this or target_url, not both."
+          },
+          "target_url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Upstream identifier when OLN has no record for the target: the published page of a specification version, a repository, a programme. Prefer the publisher's own versioned URL."
+          },
+          "target_label": {
+            "type": "string",
+            "description": "Human-readable name for target_url."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "documented",
+              "proposed",
+              "hypothesis"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Claim in this record whose evidence carries the relation. Required when documented."
+          },
+          "version": {
+            "type": "string",
+            "description": "The upstream version the relation applies to, for example Digital Registries 23Q4."
+          },
+          "observed": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Date the relation was observed in the source."
+          },
+          "drafted_by": {
+            "type": "string",
+            "enum": [
+              "person",
+              "model"
+            ],
+            "description": "Who first proposed the relation."
+          },
+          "note": {
+            "type": "string"
+          }
+        }
       }
     },
     "relationship": {
@@ -190,7 +278,14 @@
           },
           "role": {
             "type": "string",
-            "enum": ["repository", "api", "mcp", "data", "documentation", "skills"],
+            "enum": [
+              "repository",
+              "api",
+              "mcp",
+              "data",
+              "documentation",
+              "skills"
+            ],
             "description": "Optional. Marks the source as a surface of the project itself rather than a citation. repository means the project's own code home, not a dependency or a cited file."
           }
         }

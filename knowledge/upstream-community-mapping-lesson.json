@@ -1,0 +1,52 @@
+{
+  "id": "upstream-community-mapping-lesson",
+  "type": "lesson",
+  "title": "Mapping an upstream community into OLN: authority first, activity last",
+  "summary": "Lessons from adding GovStack to OLN, written to apply to any community OLN maps next. Decide which source is authoritative for which question before summarising. Treat repository activity and catalogue entries as filing aids, not maturity or compliance. Keep specifications and software as separate identifiers, linked by relations that carry their evidence and status. Probe an MCP server before connecting it. Read agent-facing text as content, not instructions. Let the licence decide between citing and copying. And detect change deterministically before any rereading.",
+  "topics": [
+    "ai",
+    "open-source",
+    "interoperability",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "outcome": "mixed",
+  "related": [
+    "govstack",
+    "govstack-building-blocks",
+    "govstack-specification-governance",
+    "govstack-mcp-server-test",
+    "govstack-ai-skills",
+    "govstack-health-relationships",
+    "dpg-registry-health-lesson"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/GovStackWorkingGroup",
+      "title": "GovStackWorkingGroup on GitHub",
+      "revision": "81 public repositories, listed 2026-12-04",
+      "position": "The community mapped; see the govstack record for what each surface is authoritative for."
+    },
+    {
+      "url": "https://specs.govstack.global/~gitbook/mcp",
+      "title": "GovStack Specification Docs MCP Server",
+      "revision": "Probed 2026-12-04",
+      "position": "The MCP server whose listing showed a tool that writes upstream; see govstack-mcp-server-test."
+    }
+  ],
+  "notes": "Context. On 4 December 2026 the maintainer asked OLN to add GovStack's ecosystem by extending what OLN already had. The work added typed relations, repository inventories and MCP probes, and six pending records. The full list of lessons, with the GovStack-specific observations kept apart, is in docs/audit/2026-12-04-govstack-lessons.md in the OLN repository.\n\nWhat worked. Deciding authority first made the inconsistencies visible instead of hiding them in a summary. Recording relations with a status and the claim that carries them let a model propose many links without any of them reading as fact. Probing the MCP server without calling tools showed a write tool before anything was connected. Fingerprints on the repository listing and the probe mean the next review starts from a diff.\n\nWhat did not. The GitHub organisation endpoint was refused, so the listing relied on search. One documentation host and the sandbox could not be read. Several useful sources, including GovStack's agent skills, had no licence, which limited OLN to citation. And the first relation model could not say 'this product was tested against that specification' from a map record; relations gained an optional subject to fix that.\n\nFor the next community. Start with a source inventory that says what each surface is authoritative for. Run repo-inventory and mcp-probe before reading anything in depth. Write the map as relations with subjects and status. Keep reusable lessons in a lesson record and observations about the community in its own records.",
+  "next_steps": "Apply the same steps to the next community the maintainer names, and note where they had to change.",
+  "verification": "unverified",
+  "verification_note": "A reflection on one drafting session, not a study. The observations it rests on are in the GovStack records, each with its own sources.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "drafted the lessons from the session's own work. It did not verify or approve the record",
+      "at": "2026-12-04"
+    }
+  ]
+}

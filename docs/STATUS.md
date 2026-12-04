@@ -60,6 +60,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Skill inventory | Implemented and tested: `skill-inventory` reads each approved collection at its pinned revision and writes `reports/skills/<id>.json` (name, "use when" description, licence, version, path, hash). 64 skill files across three collections; 2 without front matter; 9 duplicated names in zivtech. Catalogue, not adoption; network only on demand; reports committed |
 | Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Seven approved projects and three skill records name no typed surface yet; one project is pending (ADR 0018) |
+| Typed relations | Implemented and tested (ADR 0020, proposed): eleven relation types with `documented`, `proposed` or `hypothesis` status, version, date and `drafted_by`; documented relations must name a claim with supporting evidence; an optional subject lets a map record link one upstream identifier to another. Rendered on cards under "not a finding" headings for proposals, exported, and drawn as graph edges. Used only by pending records (2026-12-04): 3 product self-assessments in the GovStack map and 10 health relations, 6 of them documented |
+| Upstream inventories | Implemented and tested (ADR 0021, proposed): `repo-inventory` lists an organisation's public repositories with SPDX licences, an activity band and changes since the last listing; `mcp-probe` lists an MCP server's tools, resources and prompts without calling any. Run once each, for GovStack (81 repositories; one server with four tools, one of which writes upstream). On demand only; reports committed |
+| GovStack knowledge | 7 pending records (2026-12-04): project and source inventory, building block map, specification governance, MCP server test, agent skills assessment, health relationships (preliminary), and a reusable lesson. 4 GovStack repositories added to tracked sources. Backlog in `docs/audit/2026-12-04-govstack-backlog.md` |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
@@ -77,8 +80,13 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 ## Known limits
 
 - Automated accessibility only: axe-core 4.14.1 (WCAG 2.0-2.2 A/AA and best-practice rules)
-  found 0 violations on all 32 built pages on 2026-12-01. No keyboard walk, screen reader,
-  forced colours or participant testing. No conformance claim is made.
+  found 0 violations on all 32 built pages on 2026-12-01. On 2026-12-04, a scratch build with
+  the pending GovStack, Calibrate and Pacific workshop records set to approved found 0
+  violations on the home, government and health pages in light, dark and emulated forced
+  colours, and all 40 pages fit a 320px viewport. Before body text was set to break long
+  words, paths, URNs and bare URLs in record text overflowed by up to 78px, in approved
+  records as well as new ones. No keyboard walk, screen reader or participant testing. No
+  conformance claim is made.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
 - Review is one record at a time.
@@ -98,6 +106,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   still produce noise until it is marked `generic` in `config/topics.json`.
 - `/gaps.html` reads the committed `reports/source-state.json`. A `check-sources` run that is
   not committed is not reflected on the page.
+- The GovStack records are pending and unreviewed, so the site, the graph and both MCP servers
+  do not show them yet. Their relations were drafted by a model; documented ones rest on cited
+  sources, the rest are proposals. GovStack has not reviewed them.
 - Supersession is a reviewer judgement, not proof that the new practice is better. ADR 0015
   Phase B (roles, notification and the objection window) is not implemented, so structural
   changes still need maintainer approval.

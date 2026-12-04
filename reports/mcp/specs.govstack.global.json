@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "mcp-probe",
+  "probed_at": "2026-12-04",
+  "note": "Lists what the server advertised when probed. No tool was called.",
+  "url": "https://specs.govstack.global/~gitbook/mcp",
+  "transport": "streamable-http",
+  "initialize": {
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "authentication_challenge": false,
+    "protocol_version": "2025-06-18",
+    "server_name": "specs.govstack.global/~gitbook/mcp",
+    "server_title": "GovStack Specification Docs MCP Server",
+    "server_version": "0.29.0",
+    "capabilities": [
+      "tools"
+    ],
+    "instructions_sha256": ""
+  },
+  "protocol_versions": {
+    "2025-11-25": "2025-11-25",
+    "2025-06-18": "2025-06-18",
+    "2025-03-26": "2025-03-26",
+    "2024-11-05": "2024-11-05",
+    "1900-01-01": "2025-11-25"
+  },
+  "lists": {
+    "tools": "4 listed",
+    "resources": "error -32601: Method not found",
+    "prompts": "error -32601: Method not found"
+  },
+  "tools": [
+    {
+      "name": "askQuestion",
+      "title": "Ask a question",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": true,
+      "arguments": [
+        "goal",
+        "question"
+      ],
+      "required": [
+        "question"
+      ],
+      "description_length": 332,
+      "description_sha256": "sha256:8ba08726489e287c55e618fd79e72b8db9e3d64402034aab04b2e1a46267d2e0",
+      "writes": false
+    },
+    {
+      "name": "getPage",
+      "title": "Get page content",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": true,
+      "arguments": [
+        "url"
+      ],
+      "required": [
+        "url"
+      ],
+      "description_length": 611,
+      "description_sha256": "sha256:08a2027969a116f1232d707f3917eebcb65d6a7b1bae22604cc49bf0918ba276",
+      "writes": false
+    },
+    {
+      "name": "searchDocumentation",
+      "title": "Search documentation",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": true,
+      "arguments": [
+        "query"
+      ],
+      "required": [
+        "query"
+      ],
+      "description_length": 615,
+      "description_sha256": "sha256:ad00d95ba01c5c8aa46c972dcd5e062612dafa4c8f1535e22146269959cf4a33",
+      "writes": false
+    },
+    {
+      "name": "sendFeedback",
+      "title": "Send feedback",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "open_world_hint": true,
+      "arguments": [
+        "content",
+        "goal",
+        "pageUrl"
+      ],
+      "required": [
+        "content",
+        "pageUrl"
+      ],
+      "description_length": 660,
+      "description_sha256": "sha256:0a9b55cb508f15f8aee143407d07eb9c7601b986ac247abe2e3ad377ccafa0a2",
+      "writes": true
+    }
+  ],
+  "resources": [],
+  "prompts": [],
+  "errors": [],
+  "fingerprint": "sha256:25e9fc10f5c86a595011fb6218669edeb08e943c1f4ce44bb1247cb4b4616ca6"
+}

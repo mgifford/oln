@@ -1,0 +1,85 @@
+{
+  "id": "gdhf-2026-pacific-clinical-data-workshop",
+  "type": "resource",
+  "title": "Pacific common clinical data for interoperability: a GDHF 2026 workshop",
+  "summary": "A GDHF 2026 hands-on workshop, facilitated by CSIRO and the Pacific Community (SPC), drew on the Pacific Common Clinical Data for Interoperability initiative, described as a regionally owned effort to agree a shared clinical dataset across Pacific Island countries and territories. Its premise is that interoperability depends on agreeing which clinical information to exchange, not only on adopting technical standards. Its opening slide set three objectives: explain why governance and community come before technical implementation, scope and prioritise clinical data groups for a regional or national initiative, and take home lessons that transfer to other countries. No public description of the initiative itself was found.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "title": "Global Digital Health Forum 2026: agenda data",
+      "position": "Session s128, 4 December 2026, 14:00 to 15:00, 'Pacific Common Data Set for Interoperability: A Hands-On Workshop for Clinical Data Modeling', its description and its listed speakers' organisations.",
+      "revision": "Checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "pacific-cdi-workshop",
+      "text": "At GDHF 2026, an interactive workshop facilitated by CSIRO and the Pacific Community took participants through the decisions Pacific clinicians, informaticians and policymakers faced in identifying, prioritising and agreeing core clinical data across countries with different systems and levels of digital maturity."
+    },
+    {
+      "id": "pacific-cdi-premise",
+      "text": "The workshop's description says interoperability depends on agreeing which clinical information should be exchanged, not just on adopting technical standards, and describes the Pacific Common Clinical Data for Interoperability initiative as a regionally owned effort to agree a shared clinical dataset across Pacific Island countries and territories."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "pacific-cdi-workshop",
+      "summary": "Session s128's description, time, format and listed speakers' organisations.",
+      "limitations": "The forum's description of a session. The initiative's own documents were not found or read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "pacific-cdi-premise",
+      "summary": "The s128 description states the premise and names the initiative.",
+      "limitations": "How far the dataset has been agreed, by which countries and territories, and whether it is published were not checked.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "relations": [
+    {
+      "type": "aligns-with",
+      "target": "sparked-csiro",
+      "status": "hypothesis",
+      "drafted_by": "model",
+      "note": "Both work in clinical data groups, and CSIRO co-facilitated the workshop. Whether the Pacific dataset reuses AUCDI's data groups or openEHR archetypes was not stated in the agenda or on the slide."
+    }
+  ],
+  "notes": "Why this record. The maintainer attended session s128 on the forum's last day and photographed its objectives slide twice. One photograph shows the presenter and neither is attached. The slide's footer reads 'Pacific CDI workshop'. This record draws on the published agenda and, paraphrased, that one slide. It does not report what was said. Further slides or the maintainer's notes can extend it while it is pending.\n\nThe session. Session s128, 'Pacific Common Data Set for Interoperability: A Hands-On Workshop for Clinical Data Modeling', was an in-person interactive workshop on 4 December 2026 from 14:00 to 15:00, tagged Interoperability and Digital Public Infrastructure. Its description says interoperability depends on agreeing which clinical information should be exchanged, not just on adopting technical standards. It draws on the Pacific Common Clinical Data for Interoperability initiative, a regionally owned effort to agree a shared clinical dataset across Pacific Island countries and territories. Facilitated by CSIRO and SPC, it puts participants through the decisions Pacific clinicians, informaticians and policymakers faced in identifying, prioritising and agreeing core clinical data across countries with different systems and levels of digital maturity. The listed speakers come from CSIRO, SPC, Atomica Informatics and Fiji's Ministry of Health and Medical Services.\n\nWhat the opening slide showed. This is the presenters' account, read from photographs and paraphrased. By the end of the session participants should be able to describe enablers and barriers, explaining why governance and community come before technical implementation; apply a structured approach to scoping and prioritising clinical data groups for a regional or national interoperability initiative; and identify at least two lessons from the Pacific experience that transfer to their own country or region.\n\nNames. The agenda's title says 'Common Data Set for Interoperability', its description says 'Common Clinical Data for Interoperability', and the slide says 'CDI'. This record uses the description's name. 'CDI' fits 'Clinical Data for Interoperability', the same phrase as in Australia's AUCDI, but the slide does not expand it.\n\nNot found. A web search on 4 December 2026 found no public page for the initiative under that name from SPC or CSIRO. It found CSIRO's Australian data set, AUCDI, already recorded in sparked-csiro, and an SPC report on data sharing between civil registration, health information and statistics systems, which was not read. The initiative's dataset, governance arrangements, licence and any mapping to FHIR or openEHR are therefore not recorded here.\n\nEditorial reading, not a source claim. The workshop's order, governance and community before technical implementation, is the distinction OLN's health records keep between a standard and an agreement to use it. Choosing FHIR or openEHR says how clinical data can be represented and exchanged. It does not say which data a group of countries has agreed to collect and share, or who decides when that changes. The second objective works in clinical data groups, the unit CSIRO's Sparked programme uses for AUCDI, where most groups start from openEHR archetypes and AU Core represents them in FHIR. If the Pacific dataset follows the same pattern, it would use both standards rather than choose between them. That is a hypothesis to check, and the relation to sparked-csiro is marked as one.",
+  "related": [
+    "gdhf-2026-pacific-digital-health-academy",
+    "sparked-csiro",
+    "health-standards-map",
+    "fhir-openehr-shared-vocabulary",
+    "health-cross-border-data-sharing"
+  ],
+  "next_steps": "Maintainer: add your notes from the workshop, and further slides if you took them. Ask SPC or CSIRO whether the agreed dataset, its governance arrangements and its licence are published, which countries and territories have endorsed it, and how it maps to FHIR, openEHR or AUCDI. Ask whether it includes data groups on disability and functioning, and records sex and gender separately, so programmes can report by both. If the dataset is published, read it before changing the hypothesis relation to documented.",
+  "verification": "unverified",
+  "verification_note": "Read on 4 December 2026: the GDHF agenda data for session s128, and one slide from two photographs supplied by the maintainer, paraphrased. One photograph shows an identifiable person, and neither is attached. A web search for the initiative's name found no page from SPC or CSIRO; the initiative's own documents were not read.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the agenda data and the maintainer's photographs, searched for the initiative, and drafted the record, including the hypothesis relation and the editorial reading. It did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}
