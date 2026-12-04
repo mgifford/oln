@@ -88,6 +88,30 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def paragraphs(text):
+    """Notes text as escaped HTML. A blank line separates blocks.
+
+    Inside a block, a run of lines that start with "- " is one <ul> (WCAG 1.3.1: a list
+    must be announced as a list) and any other run of lines is one <p>. Nothing else is
+    read as Markdown.
+    """
+    from itertools import groupby
+    html = []
+    for block in str(text).split('\n\n'):
+        if not block.strip():
+            continue
+        for is_item, run in groupby(block.split('\n'), key=lambda line: line.startswith('- ')):
+            run = list(run)
+            if is_item:
+                html.append('<ul>' + ''.join(f'<li>{esc(line[2:])}</li>' for line in run)
+                            + '</ul>')
+            else:
+                prose = '\n'.join(run)
+                if prose.strip():
+                    html.append(f'<p>{esc(prose)}</p>')
+    return ''.join(html)
+
+
 # Domains this node never links to, whatever the record says. Enforced as a validation
 # error and by the importer, so a policy decision does not depend on someone remembering it.
 BANNED_HOSTS = ('x.com', 'twitter.com', 't.co', 'grok.com', 'grokipedia.com')

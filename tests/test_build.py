@@ -234,6 +234,50 @@ class TestBuild(unittest.TestCase):
             html = (root / 'site/index.html').read_text(encoding='utf-8')
             self.assertLess(html.index('Newer'), html.index('Older'))
 
+    def test_notes_lists_are_rendered_as_lists(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='listed', review_status='approved',
+                                   notes='Lead line:\n- first\n- second')])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('<p>Lead line:</p><ul><li>first</li><li>second</li></ul>', html)
+
+
+class TestParagraphs(unittest.TestCase):
+    """WCAG 1.3.1: a list written in notes must reach the page as a list."""
+
+    def render(self, text):
+        from core.model import paragraphs
+        return paragraphs(text)
+
+    def test_lead_line_then_items(self):
+        self.assertEqual(self.render('Three groups:\n- Data\n- Evals'),
+                         '<p>Three groups:</p><ul><li>Data</li><li>Evals</li></ul>')
+
+    def test_items_only(self):
+        self.assertEqual(self.render('- Data\n- Evals'),
+                         '<ul><li>Data</li><li>Evals</li></ul>')
+
+    def test_plain_paragraphs_are_unchanged(self):
+        text = 'One line\nwith a soft break.\n\nA second block - with a dash.'
+        self.assertEqual(self.render(text),
+                         '<p>One line\nwith a soft break.</p>'
+                         '<p>A second block - with a dash.</p>')
+
+    def test_text_after_a_list_is_its_own_paragraph(self):
+        self.assertEqual(self.render('Lead:\n- a\n- b\nAfter.\nMore.\n- c'),
+                         '<p>Lead:</p><ul><li>a</li><li>b</li></ul>'
+                         '<p>After.\nMore.</p><ul><li>c</li></ul>')
+
+    def test_items_are_escaped_and_nothing_else_is_markdown(self):
+        self.assertEqual(self.render('- <b>x</b> & "y"\n-not an item\n  - indented\n1. numbered'),
+                         '<ul><li>&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;</li></ul>'
+                         '<p>-not an item\n  - indented\n1. numbered</p>')
+
+    def test_blank_blocks_are_dropped(self):
+        self.assertEqual(self.render('\n\n- a\n\n   \n\n'), '<ul><li>a</li></ul>')
+        self.assertEqual(self.render(''), '')
+
 
 if __name__ == '__main__':
     unittest.main()
