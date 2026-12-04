@@ -1,0 +1,117 @@
+{
+  "id": "openehr",
+  "type": "resource",
+  "title": "openEHR: an open clinical information model, separate from exchange and terminology",
+  "summary": "openEHR is an open specification for a lifelong, person-centred clinical information model, built from archetypes and templates and implemented by repositories such as EHRbase. It is a model, not an exchange format or a terminology: FHIR handles exchange and SNOMED CT/LOINC/ICD supply meanings. openEHR specifications are CC BY-ND 3.0 and archetypes CC BY-SA, so the model is open to use but not to modified redistribution as an openEHR specification.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://openehr.org/",
+      "title": "openEHR International",
+      "revision": "read 2026-12-04",
+      "position": "openEHR describes itself as an open specification for health information models, with a focus on a lifelong, person-centred record and separate clinical models."
+    },
+    {
+      "url": "https://specifications.openehr.org/",
+      "title": "openEHR specifications",
+      "revision": "read 2026-12-04",
+      "position": "The specifications are published by openEHR International; the site carries an IP and licensing section."
+    },
+    {
+      "url": "https://specifications.openehr.org/releases/PROC/Release-1.7.0/process_examples.html",
+      "title": "openEHR CDS, Guidelines and Planning Examples",
+      "revision": "read 2026-12-04",
+      "position": "The specification page states a Creative Commons Attribution-NoDerivs 3.0 Unported licence for the document."
+    },
+    {
+      "url": "https://github.com/ehrbase/ehrbase",
+      "title": "ehrbase/ehrbase",
+      "revision": "read 2026-12-04",
+      "position": "EHRbase is an Apache-2.0 open-source openEHR server, a reference implementation of the model."
+    },
+    {
+      "url": "https://discourse.openehr.org/t/community-consultation-openehr-licensing-changes-policy/11688/5",
+      "title": "openEHR licensing changes policy (community consultation)",
+      "revision": "read 2026-12-04",
+      "position": "The openEHR Foundation says it uses Creative Commons licences: CC BY-SA for archetypes and CC BY-ND for specifications and other technical documentation."
+    }
+  ],
+  "claims": [
+    {
+      "id": "openehr-model",
+      "text": "openEHR is a clinical information model and specification, not an exchange format or a terminology; FHIR, SNOMED CT, LOINC and ICD serve different layers."
+    },
+    {
+      "id": "openehr-licence",
+      "text": "openEHR specifications are published under CC BY-ND 3.0, while archetypes use CC BY-SA; the model can be implemented freely but modified specifications cannot be redistributed as openEHR specifications."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://openehr.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openehr-model",
+      "summary": "openEHR describes its scope as open specifications and clinical models for a lifelong record.",
+      "limitations": "The home page is promotional; the specifications were not read in full.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specifications.openehr.org/releases/PROC/Release-1.7.0/process_examples.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openehr-licence",
+      "summary": "The specification page states CC BY-ND 3.0 Unported.",
+      "limitations": "One specification page; the licensing policy says archetypes use CC BY-SA, which was not separately fetched.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://discourse.openehr.org/t/community-consultation-openehr-licensing-changes-policy/11688/5",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openehr-licence",
+      "summary": "The policy discussion states CC BY-SA for archetypes and CC BY-ND for specifications.",
+      "limitations": "A community consultation thread, not the final policy page; the specification page itself states CC BY-ND 3.0 for one document.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "ehrbase",
+    "fhir-openehr-shared-vocabulary",
+    "openehr-data-sovereignty-fit",
+    "health-standards-map",
+    "occ-terminology-architecture",
+    "health-terminology-ecosystem"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "fhir-openehr-shared-vocabulary",
+      "note": "openEHR models clinical content; FHIR exchanges it. The shared-vocabulary question records the mapping gap."
+    }
+  ],
+  "notes": "openEHR is often described as a \"standard\" and then compared with FHIR as if they were alternatives. They are not the same layer: openEHR defines a persistent clinical information model; FHIR defines resources and exchange. A system can use both, as Sparked does with AUCDI archetypes and AU Core FHIR profiles.\n\nThe licence is open but not unrestricted. Specifications are CC BY-ND 3.0; archetypes are CC BY-SA. A vendor can implement the specification, but cannot republish a modified specification as openEHR. That is similar to the W3C document model.\n\nOCC makes openEHR the required foundation. That is a defensible architectural choice, but it is a choice: other systems start from FHIR resources or from a relational EMR. The OLN record should document the trade-off, not present openEHR as the only possible foundation.",
+  "next_steps": "Read the openEHR licensing policy and the current specification release. Compare the openEHR archetype/terminology binding mechanism with FHIR TerminologyBinding. Test EHRbase with a small template and external terminology server.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read the openEHR home, specifications index and one specification licence page on 2026-12-04. The full IP policy and archetype licence were not downloaded."
+}
