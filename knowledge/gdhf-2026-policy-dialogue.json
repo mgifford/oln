@@ -14,7 +14,7 @@
   "review_status": "pending",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-04",
   "sources": [
     {
       "url": "https://www.gdhf.digital/news/moph-co-host",
@@ -68,9 +68,10 @@
     "who-smart-guidelines",
     "health-interoperability",
     "health-open-health-stack",
-    "health-cross-border-data-sharing"
+    "health-cross-border-data-sharing",
+    "sparked-csiro"
   ],
-  "next_steps": "Find the text of the Bangkok Statement 2026 and of the proposed EB160/WHA80 resolution when published, and add them as sources; look for the WHA79 statement and the Digital Health Wallet project on WHO's site; add what the panel said only from the maintainer's own notes or a recording; find which CSIRO content is under Creative Commons and under which licence.",
+  "next_steps": "Find the text of the Bangkok Statement 2026 and of the proposed EB160/WHA80 resolution when published, and add them as sources; look for the WHA79 statement and the Digital Health Wallet project on WHO's site; add what the panel said only from the maintainer's own notes or a recording; ask which CSIRO content Kate Ebrill meant as Creative Commons: CSIRO's site is not openly licensed by default, and its Science Image collection is under a Creative Commons Attribution licence (see sparked-csiro).",
   "verification": "unverified",
   "verification_note": "Read on 2026-12-02: the forum's co-host announcement and public speakers page. The session slide and the minister's slide were read from photographs. Web searches found no public text for the Bangkok Statement 2026, the proposed WHA80 resolution or the Digital Health Wallet project; WHO's site was not reachable from this environment. Who was on stage is the maintainer's report from the room. Kate Ebrill's remarks are the maintainer's report; CSIRO's repositories were checked by GitHub licence detection only.",
   "assisted_by": [

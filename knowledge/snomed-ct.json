@@ -9,7 +9,7 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
   "updated_at": "2026-12-04",
   "sources": [
@@ -134,6 +134,14 @@
       "model": "Claude",
       "role": "read SNOMED International's pages and drafted this record; the maintainer supplied the link; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Approved at the maintainer's request; the command was run by Claude Code in the session where the record was drafted. Publication approval only: verification stays unverified, and the evidence entries remain pending review."
     }
   ]
 }
