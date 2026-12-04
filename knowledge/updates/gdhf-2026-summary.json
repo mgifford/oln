@@ -1,6 +1,6 @@
 {
   "record_id": "gdhf-2026-summary",
-  "status": "pending",
+  "status": "applied",
   "base": "2d2a5f45aa3baa4a52792220e942a4da9d7af049760d26aa62b7909bcff4e69d",
   "base_status": "approved",
   "created_at": "2026-12-02",
@@ -102,5 +102,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-04"
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-04",
+  "applied_by": "Mike Gifford"
 }
