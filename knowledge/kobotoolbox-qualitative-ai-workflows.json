@@ -1,0 +1,334 @@
+{
+  "id": "kobotoolbox-qualitative-ai-workflows",
+  "type": "resource",
+  "title": "KoboToolbox for qualitative health data: AI-assisted transcription, translation and analysis",
+  "summary": "KoboToolbox, the open-source data collection tool run by the nonprofit Kobo, can transcribe, translate and code open-ended audio and text responses. Kobo demonstrated this at a GDHF 2026 workshop, using Ebola rapid assessments in the Democratic Republic of the Congo as its example. Google Cloud does the transcription and translation. Kobo's help page says the AI analysis runs an open model, gpt-oss-120b, on Kobo's own servers, and that data is never shared with an outside AI company. The released code instead calls that model through Amazon Bedrock and falls back to Anthropic's Claude Sonnet 4.5 if it fails. Results produced by AI are labelled, and a person can mark each one as checked. Kobo says its public servers are not designed for health data covered by HIPAA.",
+  "topics": [
+    "health",
+    "ai",
+    "data-governance",
+    "open-source",
+    "accessibility",
+    "digital-public-goods"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "title": "Global Digital Health Forum 2026: agenda data",
+      "position": "Session s114, 4 December 2026, 9:40 to 10:40, an in-person interactive workshop run by Kobo's health data and responsible AI team. Also s113 (a data governance workshop in the same slot), s22 (the 2 December demonstrations, including the Kobo AI Interviewer) and s16 (CHAI Indonesia's microplanning talk).",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/about_kobotoolbox.html",
+      "title": "About KoboToolbox",
+      "role": "documentation",
+      "position": "Kobo's description of itself: a nonprofit that hosts and maintains KoboToolbox, free for nonprofits under the Community Plan, with paid plans for large organisations.",
+      "revision": "Last updated 8 September 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/data_collection_kobocollect.html",
+      "title": "Collecting data using KoboCollect",
+      "role": "documentation",
+      "position": "Kobo's description of the KoboCollect app: free, open source, and best suited to enumerators using Android phones or tablets, especially offline.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/qualitative_data.html",
+      "title": "Collecting qualitative data with KoboToolbox",
+      "role": "documentation",
+      "position": "Kobo's guidance on question types, background audio recording, informed consent for audio, and storage limits.",
+      "revision": "Last updated 24 November 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/transcription.html",
+      "title": "Transcribing audio responses",
+      "role": "documentation",
+      "position": "Kobo's account of automatic and manual transcription, including the provider, language coverage, retention, review and free-plan limits.",
+      "revision": "Last updated 24 November 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/translation.html",
+      "title": "Translating open-ended responses",
+      "role": "documentation",
+      "position": "Kobo's account of automatic and manual translation, including the provider, language coverage, retention, review and free-plan limits.",
+      "revision": "Last updated 24 November 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/qualitative_analysis.html",
+      "title": "Analyzing qualitative data",
+      "role": "documentation",
+      "position": "Kobo's account of manual and AI-generated analysis, including verification, export columns, plan limits, and its statement on which model is used and where it runs.",
+      "revision": "Last updated 24 November 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/is_my_data_safe.html",
+      "title": "Data security and protection in KoboToolbox",
+      "role": "documentation",
+      "position": "Kobo's description of its security measures, including AWS hosting, encryption, staff access, backups and form encryption.",
+      "revision": "Last updated 6 November 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/hipaa_compliance.html",
+      "title": "Compliance with HIPAA",
+      "role": "documentation",
+      "position": "Kobo's statement that its public servers are not designed for HIPAA, and its guidance on private deployments.",
+      "revision": "Last updated 28 July 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/data_storage.html",
+      "title": "Data storage",
+      "role": "documentation",
+      "position": "Kobo's description of where data is stored, how long deleted data is kept, storage limits and private servers.",
+      "revision": "Last updated 6 November 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/gdpr.html",
+      "title": "Compliance with GDPR",
+      "role": "documentation",
+      "position": "Kobo's description of the EU server, data processing agreements, the responsibilities of organisations that collect data, and self-hosting.",
+      "revision": "Last updated 28 August 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/encrypting_forms.html",
+      "title": "Encrypting forms",
+      "role": "documentation",
+      "position": "Kobo's explanation of form encryption and of which features stop working when it is on.",
+      "revision": "Last updated 22 July 2026; Checked 2026-12-04"
+    },
+    {
+      "url": "https://github.com/kobotoolbox/kpi",
+      "title": "kobotoolbox/kpi",
+      "role": "repository",
+      "position": "KoboToolbox's server application, including the transcription, translation and AI-analysis code. It was read at release tag 2.026.43b and on the main branch.",
+      "revision": "main at 65f6677, tag 2.026.43b at 7376639; Checked 2026-12-04"
+    },
+    {
+      "url": "https://huggingface.co/openai/gpt-oss-120b",
+      "title": "openai/gpt-oss-120b on Hugging Face",
+      "position": "The model card for the primary analysis model. Only its licence tag was read.",
+      "revision": "Checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "kobo-gdhf-workshop",
+      "text": "At GDHF 2026 on 4 December, Kobo's health data and responsible AI team ran a hands-on workshop in which participants built a short form with audio questions, collected responses on mobile devices and worked through AI-assisted analysis."
+    },
+    {
+      "id": "kobo-google-asr-mt",
+      "text": "KoboToolbox's automatic transcription (112 languages, 142 regional variants) and automatic translation (129 languages) are provided by Google Cloud. Kobo says audio and text are not stored by the service after processing or used to improve it."
+    },
+    {
+      "id": "kobo-analysis-statement",
+      "text": "Kobo's help page says AI-generated analysis uses gpt-oss-120b hosted within Kobo's own server environment, that data is never shared with an external third-party AI company, and that transcripts are not used to train the model."
+    },
+    {
+      "id": "kobo-analysis-code",
+      "text": "In kpi release 2.026.43b, AI-generated analysis calls gpt-oss-120b through Amazon Bedrock as the primary model. Anthropic's Claude Sonnet 4.5, also through Bedrock, is the backup when the primary returns an invalid response or times out."
+    },
+    {
+      "id": "kobo-human-review",
+      "text": "AI-generated analysis results are labelled as AI-generated and can be marked Verified. Exports include a Verified column and a column showing whether each result was manual or AI-generated."
+    },
+    {
+      "id": "kobo-community-limits",
+      "text": "On the free Community Plan, automatic transcription is limited to 10 minutes a month, automatic translation to 6,000 characters a month, AI-generated analysis to 25 requests, and file storage to 1 GB. Manual transcription, translation and analysis have no usage limit."
+    },
+    {
+      "id": "kobo-hipaa-hosting",
+      "text": "Kobo says its public servers are not designed to meet HIPAA and should not hold protected health information when HIPAA applies. The Global server stores data in the United States and the EU server in Ireland and Germany, both on AWS."
+    },
+    {
+      "id": "kobo-kpi-licence",
+      "text": "kpi, KoboToolbox's server application, is licensed under the GNU Affero General Public License version 3."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-gdhf-workshop",
+      "summary": "Session s114's description, time, format and speakers.",
+      "limitations": "The published description. The slides, read from the maintainer's photographs, match it; see the notes.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/transcription.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-google-asr-mt",
+      "summary": "Names Google Cloud ('Google Cloud Compute') as the ASR provider, with 112 languages and 142 variants, and states that audio is not stored after processing or used to improve the service.",
+      "limitations": "Kobo's own statement. Google's terms were not read. Language counts change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/translation.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-google-asr-mt",
+      "summary": "Names Google Cloud as the machine translation provider for 129 languages, and states that text is not stored after processing or used to improve the service.",
+      "limitations": "Kobo's own statement. Google's terms were not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kobotoolbox/kpi/main/kobo/settings/base.py",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-google-asr-mt",
+      "summary": "kpi's settings define a Google Cloud project, credentials, a temporary storage bucket prefix and a region for ASR and MT. The region defaults to 'global'.",
+      "limitations": "These are defaults in the main branch. The hosted servers' configuration is not public.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/qualitative_analysis.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-analysis-statement",
+      "summary": "The 'Data privacy and model training' section gives the model name, says where it is hosted, and covers sharing and training.",
+      "limitations": "Kobo's own statement. It does not mention Amazon Bedrock or a backup model.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kobotoolbox/kpi/2.026.43b/kobo/apps/subsequences/actions/automatic_bedrock_qual.py",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "kobo-analysis-statement",
+      "summary": "The released code sends analysis requests to Amazon Bedrock and names Claude Sonnet 4.5 as a backup model.",
+      "limitations": "Whether running a model through Bedrock, inside the AWS environment that already hosts KoboToolbox, counts as Kobo's 'own server environment' is a matter of definition for Kobo to explain. The code does not show how often the backup is used.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kobotoolbox/kpi/2.026.43b/kobo/apps/subsequences/actions/automatic_bedrock_qual.py",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-analysis-code",
+      "summary": "Defines models with the identifiers openai.gpt-oss-120b-1:0 and us.anthropic.claude-sonnet-4-5-20250929-v1:0, creates a bedrock-runtime client, and loops over [OSS120, ClaudeSonnet] under the comment 'hardcode OSS to be primary and Claude to be backup'.",
+      "limitations": "Source code at a release tag. Whether the hosted servers run this release, and with which model identifiers, was not checked. Settings can override the model identifiers.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kobotoolbox/kpi/main/kobo/apps/subsequences/actions/automatic_bedrock_qual_utils.py",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "kobo-analysis-code",
+      "summary": "On the main branch, the same order applies to text and audio questions. Image questions use google.gemma-4-31b through Bedrock.",
+      "limitations": "Unreleased code, which may change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/qualitative_analysis.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-human-review",
+      "summary": "Describes the AI-generated label, the Verified checkbox, and the Verified and analysis-source columns in exports.",
+      "limitations": "Read from the documentation. The interface was not tried.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/transcription.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-community-limits",
+      "summary": "Gives the limit of 10 minutes of automatic transcription a month on the Community Plan, with no limit on manual transcription.",
+      "limitations": "Plan limits change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/translation.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-community-limits",
+      "summary": "Gives the limit of 6,000 characters of automatic translation a month on the Community Plan.",
+      "limitations": "Plan limits change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/qualitative_analysis.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-community-limits",
+      "summary": "Gives the 25 free analysis requests and the paid-plan limits, and says add-ons start at $15 for 2,000 requests.",
+      "limitations": "The page does not say whether the 25 requests reset each month. Plan limits change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/data_storage.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-community-limits",
+      "summary": "Gives 1 GB of file storage on the Community Plan, and says media is deleted, oldest first, if an account is over its limit for more than 90 days.",
+      "limitations": "Plan limits change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/hipaa_compliance.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-hipaa-hosting",
+      "summary": "States that the public servers are not designed for HIPAA and should not hold protected health information when HIPAA applies.",
+      "limitations": "This is about United States law. Other countries' health data rules were not checked.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://support.kobotoolbox.org/data_storage.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-hipaa-hosting",
+      "summary": "Gives the storage locations of the Global server (United States) and the EU server (Ireland and Germany), both on AWS.",
+      "limitations": "This covers storage. Where transcription and analysis are processed is a separate question.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kobotoolbox/kpi/main/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "kobo-kpi-licence",
+      "summary": "The licence file is the GNU Affero General Public License, version 3.",
+      "limitations": "Read on the main branch. The KoboCollect app and the other repositories were not checked here.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "language-data-clear-global-common-voice",
+    "dpg-registry-health",
+    "gdhf-2026-open-source-repositories",
+    "gdhf-2026-exhibit-leads",
+    "open-health-models",
+    "gdhf-2026-ai-commons-day-two",
+    "gdhf-2026-summary"
+  ],
+  "next_steps": "Maintainer: add anything said in the workshop that the slides do not show, from your own notes. Find a public account of Kobo's Ebola rapid assessments in the DRC, with date, partners and scale, before relying on the example. Ask Kobo which Bedrock and Google Cloud regions serve Global-server and EU-server accounts, and how often the Claude backup is used and whether a project can turn it off. Ask whether transcription and analysis work with encrypted forms, and whether the help page's account of where analysis runs is meant to include Bedrock and the backup. Read Kobo's Trust Center, data processing agreement and privacy policy. Test KoboCollect and the web forms with a screen reader and with keyboard only. Find Kobo's material on the Kobo AI Interviewer (demonstration 7440).",
+  "verification": "unverified",
+  "verification_note": "Read on 4 December 2026: the GDHF agenda data for s114, s113, s22 and s16; eleven pages of Kobo's help centre at support.kobotoolbox.org; kpi's analysis code at release 2.026.43b and on main, its settings and its licence file, read as raw files because GitHub's web pages could not be reached from the drafting environment; and the licence tag on the gpt-oss-120b model card.\n\nThe main site, www.kobotoolbox.org, refused automated requests with a 'Request blocked' error. Its pages were not read, and no attempt was made to get round the block. Also not read: Kobo's Trust Center, Terms of Service, privacy policy and data processing agreement; Google's or Amazon's terms; the spreadsheet of supported languages; and the Kobo AI Interviewer demonstration. Whether Kobo's hosted servers run the released code with the defaults read here was not checked. Slide content was read from six photographs the maintainer took in the workshop. It is Kobo's account and was not checked. The photographs are not attached because they show identifiable people. The help centre is licensed CC BY-NC 4.0, so this record paraphrases it and quotes only short phrases.",
+  "notes": "Why this record. The maintainer attended this workshop on the forum's last day, where Kobo demonstrated collecting qualitative health data with KoboToolbox. This record describes the workshop from its published description and the tool from Kobo's documentation and source code. Six photographs the maintainer took of the slides add what was shown. The record does not report what was said, and the photographs are not attached because they show identifiable people.\n\nThe workshop. Session s114, 'Designing inclusive AI-assisted qualitative data workflows with KoboToolbox', ran on 4 December 2026 from 9:40 to 10:40, in person, in the track 'Workforce Capacity and Leadership for the Digital Future'. The agenda lists Salomé Garnier (Research & Data Specialist) and Joshua Beretta (Humanitarian Project Coordinator), both of Kobo. Its description says open-ended responses capture experiences that numbers miss, but are slow to collect and analyse at scale, especially in multilingual settings and emergencies. Participants built a short form with audio questions, collected responses on mobile devices and worked through AI-assisted analysis.\n\nWhat the slides showed. This is Kobo's account, read from the maintainer's photographs and not checked. Kobo introduced KoboToolbox as 'Making data collection accessible to everyone, everywhere'. It gave these figures: more than 1.8 billion form submissions so far, more than 30 million surveys collected a month, more than 35,000 nonprofit organisations using KoboToolbox, 220+ countries and territories, and 95% of users accessing KoboToolbox for free. It described its team as developers, researchers and data experts who support form design, dashboards and training. A slide headed 'The opportunity' said that NLP and LLMs can help process and analyse qualitative data more efficiently. The worked example was Ebola rapid assessments in the Democratic Republic of the Congo. Qualitative audio responses were collected in low-connectivity areas, and open-ended responses captured community experiences, perceptions and concerns. AI-assisted transcription, translation and analysis helped teams process incoming data quickly, 'with expert human review'. The findings helped response teams understand community priorities, identify barriers and adapt interventions. The slides gave no date, partner or scale for the assessments. The exercise, 'Today's challenge: Build your own qualitative workflow', had five steps: build a data collection form, collect audio responses, transcribe them, translate them and summarise them. The third step's label is partly outside the photograph and begins 'Transcri'.\n\nElsewhere at the forum. In the same time slot, session s113 ran a data governance workshop for sensitive reproductive health programmes, drawing on Centre ODAS / Ipas Francophone Africa, for teams that collect data through KoboToolbox, spreadsheets and partner forms. The 2 December demonstrations (s22) included '7440 - Kobo AI Interviewer: Chat-based data collection for outbreak response'. A lightning talk the same day (s16) described immunisation microplanning by CHAI Indonesia in 12 districts across Java: field teams used KoBoToolbox on standard smartphones to map facilities, and QGIS to find communities far from services.\n\nWhat KoboToolbox is. Kobo, an international nonprofit, hosts and maintains KoboToolbox and offers it free to nonprofits under its Community Plan, with paid plans for large organisations. Its server application, kpi, is AGPL-3.0. Forms are filled in web forms or in KoboCollect, a free, open-source app that Kobo says is best suited to enumerators using Android phones or tablets, especially offline.\n\nCollecting qualitative data. Forms can collect text, images, video and audio, and can record background audio for a whole interview while the form is open. Kobo says audio questions suit open-ended interviews where tone and exact wording matter, and reduce the need for enumerators to summarise on the spot. Its guidance asks for informed consent before recording: what is recorded, why, how it will be used, who can access it and how long it is kept. It also asks teams to consider whether full recordings are needed at all. Web forms show respondents a notice when background audio is recording. Automatic transcription may fail on recordings over 50 minutes in some languages, so Kobo suggests several shorter audio questions.\n\nTranscription and translation. Automatic speech recognition and machine translation are provided by Google Cloud, which Kobo's pages call 'Google Cloud Compute'. Transcription covers 112 languages with 142 regional variants, and translation covers 129. Manual transcription and translation can be labelled with any of about 7,000 living languages from the ISO 639-3 list. Kobo says audio and text go to the external service only while being processed, are not stored there afterwards, and are not used to improve the service. Kobo asks users to review automatic transcripts and translations before using them, and transcripts can be approved one at a time or in bulk. In kpi's settings, transcription and translation use a Google Cloud project and credentials, and a region setting for data residency defaults to 'global'.\n\nAI-assisted analysis. Teams write analysis questions such as a summary, a theme or a count. Each question becomes a column in the dataset. Hints can carry a codebook or instructions for coders, and also act as prompts for the AI. 'Generate with AI' fills an answer, which is marked AI-generated. A person can tick Verified. Exports include a Verified column and a column showing whether each answer was manual or AI-generated. Tags must be added by hand. Audio must be transcribed before AI analysis.\n\nWhich model analyses the data. Kobo's help page says it hosts an open-source model, gpt-oss-120b, 'within our own server environment rather than sending data to a commercial AI provider'. It says data is 'never shared with an external third-party AI company', and that transcripts are not used to train the model. It says the feature was tested against human coders and more than 40 commercial and open-weight models. In kpi release 2.026.43b, the analysis code calls gpt-oss-120b through Amazon Bedrock. A comment in the code says it hardcodes 'OSS to be primary and Claude to be backup'. The backup is Anthropic's Claude Sonnet 4.5, also through Bedrock, and it is used when the primary returns an invalid response or times out. The backup's model identifier begins 'us.'. On the main branch, image questions are analysed with Google's Gemma 4 31B through Bedrock, and the release does not yet include this. Hugging Face lists gpt-oss-120b under an apache-2.0 licence tag.\n\nLimits on the free plan. On the free Community Plan, automatic transcription is limited to 10 minutes a month and automatic translation to 6,000 characters a month. AI analysis is limited to 25 requests. Paid plans allow 1,000 to 30,000 analysis requests, and add-ons start at $15 for 2,000 more. File storage is 1 GB, and if an account stays over its limit for 90 days, Kobo deletes media starting with the oldest. Manual transcription, translation and analysis have no limit.\n\nHosting, health data and protection. Kobo says its public servers are not designed to meet HIPAA, and organisations should not put protected health information on them when HIPAA applies. A private deployment can be considered, but it is not automatically compliant. The Global server stores data in the United States and the EU server in Ireland and Germany, both on AWS. Accounts cannot move between them. Private servers can be hosted in 28 supported countries or on an organisation's own infrastructure. Organisations in the EU can sign a data processing agreement. Kobo says staff do not access project data unless authorised, for example for support. Data is encrypted in transit and at rest, and two-factor authentication is available. Projects can use form encryption, which makes submissions unreadable to KoboToolbox. Kobo says that with encryption, 'anything that requires access to the data like the map view or data export won’t work within KoboToolbox'. Deleted submissions are removed at once, and deleted projects and attachments within 30 days.\n\nEditorial reading, not a source claim. A recorded health interview that is transcribed and analysed automatically passes through three processors: Kobo's storage on AWS, Google Cloud for transcription, and Amazon Bedrock for analysis. Kobo describes each step as transient and not used for training. A programme's data protection review should list all three, not only Kobo. Kobo's help page reads as if analysis stays on Kobo's own servers, but the released code uses a managed AWS service and names a backup model from a commercial AI company. The two may fit together: Bedrock is part of AWS, which already hosts KoboToolbox. This is a question for Kobo, not a finding of error. It matters most for EU-server accounts, given that the backup's identifier begins 'us.'.\n\nEditorial reading, not a source claim. Form encryption and the AI features appear not to work together. Kobo says encrypted submissions are readable only with the private key, and that features needing the data do not work. The help pages do not say this about transcription and analysis, but those features read the audio on the server. Sensitive health interviews may therefore face a choice between the strongest protection and machine help. Confirm with Kobo before relying on this reading.\n\nEditorial reading, not a source claim. On inclusion, audio questions let people answer by speaking. That helps respondents who cannot read or type, and keeps their own words rather than an enumerator's summary. Automatic transcription, however, covers 112 languages, against about 7,000 that can be labelled by hand. language-data-clear-global-common-voice shows open speech data concentrated in a few languages, so the languages that most need this work are the least likely to be transcribed automatically. Deaf respondents who sign are not served by an audio pipeline. Video questions can capture signing, but the help pages describe transcription, translation and AI analysis only for audio and text. CLEAR Global's survey questions ask about sign language and Braille. A programme could ask them first and offer each respondent a mode that works for them. The accessibility of KoboCollect and the web forms for respondents and enumerators who use assistive technology was not checked.\n\nEditorial reading, not a source claim. The Verified flag and the manual-or-AI column record which codes a person checked and which a model produced. This is the same kind of provenance OLN asks for through assisted_by. It would let a health programme report how much of its qualitative evidence was machine-coded and checked. Kobo's Ebola example described AI-assisted processing 'with expert human review', which is the step these fields record. If 95% of users have free access, as a slide said, most of them get 10 minutes of automatic transcription a month. At programme scale, the AI workflow is therefore either a paid feature or manual work.\n\nEditorial reading, not a source claim. kpi is AGPL-3.0, and Kobo says organisations can run their own instance. In the code, though, automatic transcription and translation need a Google Cloud project, and AI analysis needs an Amazon Bedrock region. A self-hosted or sovereign deployment that wants these features therefore still depends on those providers unless it replaces them. This matters where data must stay in-country, and it connects to open-health-models on running models locally.\n\nDisclosure. Anthropic makes the model that drafted this record. It also makes Claude Sonnet 4.5, the backup model named in Kobo's code. This record reports what the code says without comparing the models.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read Kobo's help pages, the kpi source, the GDHF agenda and the maintainer's photographs of the slides, and drafted the record. The drafting model is made by Anthropic, which also makes Claude Sonnet 4.5, the backup model named in Kobo's code. It did not verify or approve the record",
+      "at": "2026-12-04"
+    }
+  ]
+}
