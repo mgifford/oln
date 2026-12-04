@@ -1,9 +1,12 @@
 # GovStack integration: implementation report
 
-Date: 2026-12-04. Branch: `govstack-integration`, one commit on top of `origin/main`
-(`cd3104f`). Status: **rebased; nothing pushed, approved or published.** The 25 new records
-remain pending; three staged updates are from this change and three are upstream; 22 typed
-relations have been added.
+Date: 2026-12-04. Branch: `govstack-integration`. **PR #43 merged into `main` at `e4700e4`**
+(head `4615316`); **PR #44 is open** for the follow-ups (source tracking, the Indian
+clarification, the PR summary and the EWARS todo).
+
+Status: **27 new records (25 GovStack, 2 health) are in `main` but remain `pending`; the Pax
+update is staged in `main` but not applied; nothing is approved or published.** PR #44 carries
+the follow-up source tracking and the Indian clarification.
 
 ## 1. What was done
 
@@ -13,39 +16,29 @@ relations have been added.
   decision records, testing and marketplace pages, implementation playbook, WHO/ITU DPI-H
   draft, DPG Standard and maturity material, and the W3C accessibility and sustainability
   standards.
-- Created 25 records: 12 substantive resources, 11 research questions, 2 disagreements.
-- Staged three updates to approved records and added two topics.
+- Created 27 records: 25 GovStack (12 resources, 11 questions, 2 disagreements) and 2 health
+  resources.
+- Staged five updates from this work and added two topics.
 - Rebased onto `origin/main`, resolved the `config/topics.json` conflict in favour of the
   upstream `gender` topic plus the two new topics, and reconciled the overlapping records.
 
-### 1.1 Rebase and upstream reconciliation
+### 1.1 Current state
 
 | Item | State |
 |---|---|
-| Branch | `govstack-integration`, one commit on `origin/main` (`cd3104f`); upstream is an ancestor |
-| Records | 124 (85 approved, 39 pending); the 25 new records are pending |
-| Tests | 438 pass |
+| Branch | `govstack-integration`; PR #43 merged; PR #44 open for follow-ups |
+| Records | 126 (85 approved, 41 pending); the 27 new records are pending |
+| Tests | 442 pass on `main` |
 | Validation | 0 errors, 1 pre-existing terminology warning in `gdhf-2026-ai-commons-day-two` |
-| Staged updates | 6 total: 3 from this change, 3 upstream |
+| Staged updates | 7 in `main`; 8 on the branch after PR #44 |
 | Topics | `digital-public-infrastructure` and `evaluation` added; upstream `gender` preserved |
-| Typed relations | 22 added: 2 documented (FHIR and openEHR complements), 20 proposed |
+| Typed relations | 36 across the 27 records: 4 documented, 32 proposed |
 | Upstream records | Not edited, not deleted |
-| Push / approval | None |
+| Push / approval | PR #43 merged; PR #44 open; no approval or publication |
 
-The `config/topics.json` conflict was the only rebase conflict. It happened because the
-upstream branch added a `gender` topic after this cluster was drafted. The resolution keeps
-`gender` and adds the two new topics; no upstream topic was removed.
-
-The two records that duplicated upstream were narrowed rather than deleted:
-
-- `govstack-overview` became **`govstack-lifecycle`**, limited to the eleven-stage lifecycle and
-  the feedback analysis. The upstream `govstack` record remains the entry point.
-- `govstack-standards-governance` became **`govstack-working-groups`**, limited to the working
-  groups, participation roles and decision records. The upstream
-  `govstack-specification-governance` remains the authority record.
-
-No upstream record was edited or deleted, and no upstream commit was rewritten. The rebase
-replayed one local commit on top of `origin/main`; every pushed commit remains in history.
+The rest of this report was drafted before PR #43 merged. It describes the 25-record GovStack
+cluster and the two health records added at the end; where it gives review-state counts, the
+table above and section 10 are the current state.
 
 ### 1.2 What the upstream code added
 
@@ -63,7 +56,7 @@ The upstream branch moved from `08c7682` to `cd3104f` while this cluster was bei
   upstream lesson, the backlog and lessons audit notes, four tracked GovStack repositories, and
   `docs/data/health-dpgs-2026-12-03.csv`.
 - **`needs_review`.** `approve --needs-review` publishes before full review and labels the
-  record; approving again clears it. None of the 25 new records uses it.
+  record; approving again clears it. None of the 27 new records uses it.
 
 ## 2. Records created
 
@@ -136,7 +129,7 @@ No approved record was edited. No staged update was applied.
 
 ## 4. Sources
 
-- 25 new records cite **65 unique URLs** in **149 source references**.
+- The 25-record GovStack cluster cites **65 unique URLs** in **149 source references**.
 - **61 URLs** were not previously cited in this checkout.
 - **4 URLs** were already in the OLN source catalogue and were reused rather than duplicated:
   `https://specifications.openehr.org/`, `https://www.digitalpublicgoods.net/standard`,
@@ -187,8 +180,8 @@ are approved. No overlapping new category was created.
 
 ## 6. Relationships established
 
-The 25 records add **174 `related` entries to 48 unique targets** and **22 typed `relations`**
-to upstream records: 23 existing OLN records and all 25 new records are connected. The main
+The 25-record GovStack cluster adds **174 `related` entries to 48 unique targets** and **22
+typed `relations`**: 23 existing OLN records and all 25 GovStack records are connected. The main
 substantive links:
 
 - **Procurement:** `procurement-ditap` ↔ `govstack-procurement` (training versus technical
@@ -341,14 +334,14 @@ conflict was silently resolved.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s tests -b` | **438 tests, OK** |
-| `python3 scripts/oln.py validate` | **0 errors, 1 warning** across 124 records. The warning is a pre-existing terminology warning in `gdhf-2026-ai-commons-day-two` (`indian`), unrelated to this change. |
-| Scoped validation of the 25 new records | **0 errors, 0 warnings**; 78 claims, 78 evidence items, 149 source references, 22 typed relations (2 documented). |
-| `python3 scripts/oln.py build` | Wrote `site/`; 85 public records; no GovStack record is approved yet. |
-| `python3 scripts/oln.py preview` | Wrote `preview/`; 124 records, including all 25 new records; 15 records in `digital-public-infrastructure`, 19 in `evaluation`, 3 in `gender`. |
-| `python3 scripts/oln.py doctor` | 124 records (85 approved, 39 pending); 6 staged updates (3 from this change, 3 upstream); 0 errors. |
+| `python3 -m unittest discover -s tests -b` | **442 tests, OK** on `main` after PR #43 |
+| `python3 scripts/oln.py validate` | **0 errors, 1 warning** across 126 records. The warning is the pre-existing terminology warning in `gdhf-2026-ai-commons-day-two` (`indian`). |
+| Scoped validation of the 27 new records | **0 errors, 0 warnings**; 93 claims, 93 evidence items, 163 source references, 36 typed relations (4 documented). |
+| `python3 scripts/oln.py build` | Wrote `site/`; 85 public records; none of the new records is approved. |
+| `python3 scripts/oln.py preview` | Wrote `preview/`; 126 records, including all 27 new records; 15 in `digital-public-infrastructure`, 19 in `evaluation`, 3 in `gender`. |
+| `python3 scripts/oln.py doctor` | 126 records (85 approved, 41 pending); 7 staged updates in `main`; 8 on the branch with PR #44. |
 | Public MCP `search_records("GovStack")` | `[]`; `get_record("govstack-lifecycle")` returns "no approved public record"; `list_topics` has 18 topics, without the two new ones. Pending records stay invisible. |
-| Git | One local commit on `origin/main` (`cd3104f`); upstream is an ancestor; **not pushed**. |
+| Git | PR #43 merged into `main` at `e4700e4` (head `4615316`); PR #44 open for the follow-ups; nothing approved or published. |
 
 The earlier branch-gap error (`dpg-registry-health-lesson` referencing a missing record) is gone
 because the rebase brought `dpg-registry-health` into the tree.
@@ -377,25 +370,26 @@ The two new topics improve navigation for broad queries; the `related` graph imp
 for specific ones. Neither is a substitute for reading the record's `verification_note` and
 `limitations`.
 
-## 12. Plan after the rebase
+## 12. Plan after the merge
 
 ### 12.1 Status
 
 | Workstream | State |
 |---|---|
-| Rebase onto `origin/main` | **Done.** One local commit on top of `cd3104f`; upstream is an ancestor; no pushed commit rewritten. |
+| Rebase and merge | **Done.** PR #43 merged into `main` at `e4700e4`; PR #44 open for the follow-ups. |
 | Resolve the topics conflict | **Done.** Kept upstream `gender`; added `digital-public-infrastructure` and `evaluation`. |
 | Reconcile overlapping records | **Done.** `govstack-overview` → `govstack-lifecycle`; `govstack-standards-governance` → `govstack-working-groups`; both narrowed. No upstream record edited or deleted. |
-| Add typed relations | **Done.** 22 relations: 2 documented (FHIR, openEHR), 20 proposed. |
-| Human review of the 25 records | **Pending.** None approved; all `verification: unverified`. |
+| Add typed relations | **Done.** 36 relations: 4 documented, 32 proposed. |
+| Human review of the 27 records | **Pending.** None approved; all `verification: unverified`. |
 | Compliance-model conflict | **Open.** Recorded in `govstack-compliance-model-disagreement`. |
 | Accessibility conflict | **Open.** Recorded in `govstack-accessibility-requirement-disagreement`. |
 | Primary implementation evidence | **Pending.** No full report, SRS, switch or DPI-H implementation obtained. |
-| Push / publication | **Not done.** The branch is local; nothing was pushed or deployed. |
+| Source tracking | **In PR #44.** 15 CMS/IPS/EWARS sources added; not checked yet. |
+| Publication | **Not done.** Nothing approved or deployed. |
 
 ### 12.2 Remaining plan
 
-**Phase 1 — Human review.** Read the 25 new records and the six upstream GovStack records
+**Phase 1 — Human review.** Read the 27 new records and the six upstream GovStack records
 together. Decide which pending records to approve, whether the two narrowed companions should
 stay separate or be folded into the upstream records, and whether the health question should
 merge with `govstack-health-relationships`. Check sources, licences and sharing; set
@@ -411,18 +405,19 @@ divergence with the evidence.
 government switch between implementations, one DPI-H implementation and one Enable Package
 follow-up. These test the claims that desk research cannot.
 
-**Phase 4 — Publication and maintenance.** Approve the records that pass review, rebuild the
-site, refresh `docs/STATUS.md`, add the remaining GovStack/WHO/DPG URLs to source tracking and
-run `check-links`. Four GovStack repositories are already tracked upstream.
+**Phase 4 — Publication and maintenance.** Approve the records that pass review, apply the
+relevant staged updates (including Pax), rebuild the site, run `check-sources` for the 15 new
+sources, refresh `docs/STATUS.md` and run `check-links`.
 
 ### 12.3 Decisions needed
 
-1. **Which pending records to approve.** The 25 new records and the six upstream GovStack
+1. **Which pending records to approve.** The 27 new records and the six upstream GovStack
    records overlap in places; approve a coherent set, not both versions of the same idea.
 2. **Companion records.** Keep `govstack-lifecycle` and `govstack-working-groups` as narrowed
    companions, or fold them into `govstack` and `govstack-specification-governance`.
-3. **Documented relations.** Review the two documented FHIR/openEHR relations; the other 20 are
-   proposals and should be labelled as such.
+3. **Documented relations.** Review the four documented relations: FHIR and openEHR in
+   `govstack-health-infrastructure`; FHIR and SHL in `health-kill-the-clipboard`. The other 32
+   are proposals.
 4. **Health question.** Merge `govstack-health-standards-division-question` with
    `govstack-health-relationships`, or keep both with an `overlaps` relation.
 5. **Disagreement handling.** Keep both disagreements open until GovStack answers, or record an
@@ -430,8 +425,8 @@ run `check-links`. Four GovStack repositories are already tracked upstream.
 
 ### 12.4 Critical path
 
-`human review` → `resolve conflicts` → `publish`. Primary evidence can run in parallel; it
-should block any claim that the framework has been validated in practice.
+`human review` → `resolve conflicts` → `apply updates` → `publish`. Primary evidence can run in
+parallel; it should block any claim that the framework has been validated in practice.
 
 Do not treat the eleven-stage lifecycle or the eight-dimension framework as findings. They are
 OLN interpretations, labelled as such, and need testing against real cases.
