@@ -1,0 +1,277 @@
+{
+  "id": "health-kill-the-clipboard",
+  "type": "resource",
+  "title": "Kill the Clipboard: patient-controlled QR sharing of health summaries in the US",
+  "summary": "Kill the Clipboard is a voluntary CMS-led initiative, announced on 30 July 2025, that asks patients to retrieve their health records from CMS Aligned Networks or personal health record apps and share them with providers through a QR code or a Smart Health Card/Link carrying FHIR data. The QR code is a SMART Health Link: an encrypted pointer to a manifest and a decryption key, not the medical record itself, with optional expiry, passcode and revocation. A peer-reviewed case report describes four implementations (Washington State, New Brunswick and Nova Scotia, the Hajj pilgrimage through WHO's GDHCN, and the CommonHealth app) and reports preliminary benefits alongside unresolved problems of reconciliation, terminology, provenance, security and smartphone access.",
+  "notes": "What the campaign is. CMS announced the Health Tech Ecosystem and its Interoperability Framework at a White House event on 30 July 2025. The press release says more than 60 companies pledged, including 21 networks, 11 health systems or providers and seven EHRs; the framework reached general availability in July 2026. Kill the Clipboard is one of the early pledge categories. The pledge asks participants to let patients retrieve their records from CMS Aligned Networks or personal health record apps and share them with providers through QR codes or Smart Health Cards/Links using FHIR bundles, and, where possible, to return the visit record to the patient in the same format. The goal is to replace repeated paper intake forms and the information gaps they create.\n\nWhat the QR code actually is. CMS's provider guide is explicit that the QR code is not an ordinary barcode and does not contain the medical record. It is a SMART Health Link (SHL), an encrypted pointer to a manifest of files on the patient's app server, with the decryption key carried in the link. The SHL protocol specifies a manifest URL with at least 256 bits of entropy, a 43-character base64url key, optional expiry, a passcode flag and other flags; the payload is base64url-encoded JSON prefixed with `shlink:/`. A photograph of the code therefore does not by itself contain the chart, though the code can still be used by anyone who obtains it unless a passcode or expiry is set. The CMS guide describes the patient as proving identity with a high-assurance credential (IAL2/AAL2) when setting up the app, and as sharing their own records under the HIPAA right of access (45 CFR 164.524).\n\nWhat data moves. The CMS guide says the reader receives structured FHIR R4 (US Core) covering USCDI v3: demographics, medications, allergies, conditions, immunizations, vital signs, lab results, care team and insurance card, with unstructured documents as FHIR DocumentReference attachments. The peer-reviewed case report describes the International Patient Summary (IPS) as the summary container: a 16-section document whose mandatory sections are allergies, medications and problems. SNOMED CT is recommended for encoding but not required, and national vocabularies such as CVX for immunizations are mapped only partially. The visit record is meant to return to the patient in FHIR through the same channel.\n\nHow a provider reads it. CMS describes two paths: an EHR with built-in SHL reading, or an independent reader. The independent reader can be a hosted service or the CMS open-source reader, published under the MIT licence on the CMSgov GitHub organisation; it runs as a static browser scanner, with an optional CORS proxy and a sidecar for routing. The reader outputs FHIR R4 (US Core), which CMS presents as reducing dependence on a particular EHR vendor.\n\nThe evidence from four implementations. The case report, published in Applied Clinical Informatics in July 2026, describes Washington State's WA Verify and Washington Health Summary (WA Verify since 2021, 52 languages, nearly two million uses; WAHS from 2023 using FHIR IPS and SHLs), Canada's Pan-Canadian Patient Summary and New Brunswick's MyHealthNB (2024) followed by Nova Scotia (2025), the Hajj pilgrimage through WHO's Global Digital Health Certification Network (GDHCN) from 2024 (more than 200,000 pilgrims, 80-plus member states, a more constrained Verified Health Link accessible only to trusted providers), and the CommonHealth app, which gathers FHIR data from many US sources and packages it as an IPS and SHL on the phone. The report says the same technical pattern can start as a viewable summary for manual intake and later become a programmatic import.\n\nWhat the evidence does not show. The authors are careful: evidence of clinical benefit is preliminary and partly anecdotal. The New Brunswick survey compared 107 users with 778 non-users and reports better emergency preparedness, less care duplication, lower emergency-department use and higher engagement, but it is a small cross-sectional sample subject to response and selection bias. The report also lists unresolved problems: clinicians still have to reconfirm and reconcile the data; organisations generate summaries with different terminologies and content; some IPS sections go beyond intake; SHL passcodes, expiry and revocation are optional and not required of an SHL server, so access can be anonymous; provenance of patient- versus provider-authored content is available in FHIR but not commonly adopted; and QR sharing assumes a smartphone and QR literacy, which excludes some people, so printed codes and link sharing matter.\n\nA tension to keep visible. CMS's guide describes the arriving history as 'verified' and says the QR is the proof of identity. The case report says the data still require reconfirmation and reconciliation with verified institutional records, and that provenance is not commonly adopted. Those are not the same claim. A procurement or clinical team should ask what exactly was verified, by whom, at what assurance level, and what the receiving clinician is expected to re-check.\n\nAccessibility and equity. A QR code is a visual, camera-mediated interface. The CMS guide and the case report both point to alternatives: printed QR codes, a copied link, image sharing, and staff assistance. Washington's 52-language access is a positive example, not a general guarantee. A QR workflow should be tested with disabled people, older people, people without smartphones and people on low bandwidth, and it should not be the only way to complete intake. This is an OLN reading, not a CMS claim.\n\nRelationship to OLN's health records. This is a US policy and implementation story about patient-mediated exchange, not a new clinical standard. It depends on FHIR R4, the IPS and the SHL specification. It complements OLN's records on health interoperability, the health standards map, Open Health Stack, cross-border data sharing and the WHO/ITU DPI-H architecture. It does not establish that any particular product is conformant, accessible or secure, and it is not an endorsement of the pledgees.\n\nCautions. No vendor is named here and no product is evaluated. The CMS pages are US government pages; the case report is CC BY; the SMART Health Cards and Links specifications are CC BY 4.0; the CMS reader is MIT. The record describes the model and the published evidence, not a procurement recommendation.",
+  "topics": [
+    "health",
+    "interoperability",
+    "government",
+    "data-governance",
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The CMS launch release, campaign page, provider guide and Interoperability Framework page, the CMS open-source reader repository, the SHL protocol specification, the SMART Health Cards framework, and the peer-reviewed case report were read on 2026-12-04. The case report's four implementations were not independently verified, no product was tested, and no clinician or patient was interviewed. The accessibility and equity reading is OLN's, not a CMS claim.",
+  "sources": [
+    {
+      "url": "https://www.cms.gov/newsroom/press-releases/white-house-tech-leaders-commit-create-patient-centric-healthcare-ecosystem",
+      "title": "White House, Tech Leaders Commit to Create Patient-Centric Healthcare Ecosystem",
+      "position": "CMS press release dated 30 July 2025: more than 60 companies pledged, including 21 networks, 11 health systems or providers and seven EHRs; describes Kill the Clipboard as an early use case and the Interoperability Framework as voluntary criteria.",
+      "revision": "Published 2025-07-30; checked 2026-12-04"
+    },
+    {
+      "url": "https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard",
+      "title": "Kill the Clipboard",
+      "position": "The pledge: patients retrieve records from CMS Aligned Networks or personal health record apps and share them with providers via QR codes or Smart Health Cards/Links using FHIR bundles, with visit records returned in the same format where possible.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/health-tech-ecosystem-categories/provider-kill-clipboard-guide",
+      "title": "Provider Kill the Clipboard Guide",
+      "position": "The QR code is a SMART Health Link, not the data; describes the IAL2/AAL2 identity, HIPAA right of access, FHIR R4 US Core/USCDI v3 payload, EHR and independent reader paths, and the MIT-licensed open-source reader.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/interoperability-framework",
+      "title": "Interoperability Framework",
+      "position": "Describes the voluntary CMS Interoperability Framework and CMS Aligned Networks, the first cohort of early adopters and general availability in July 2026.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://github.com/CMSgov/kill-the-clipboard-qr-code-reader",
+      "title": "Kill the Clipboard QR code reader",
+      "position": "CMS's open-source SHL reader: MIT licence, created 2026-03-06, last push 2026-10-04; browser scanner, optional CORS proxy and sidecar.",
+      "revision": "main branch; checked 2026-12-04"
+    },
+    {
+      "url": "https://docs.smarthealthit.org/smart-health-links/spec",
+      "title": "SHL Protocol Specification",
+      "position": "Defines the SMART Health Link: manifest URL with at least 256 bits of entropy, 43-character key, optional expiry and passcode flags, an encrypted manifest and a `shlink:/` payload.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://spec.smarthealth.cards/",
+      "title": "SMART Health Cards Framework",
+      "position": "Version 1.4.0, stable; describes signed health cards, QR encoding and the relationship to SMART Health Links; licensed CC BY 4.0.",
+      "revision": "Framework 1.4.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354518/",
+      "title": "From Pandemic Response to Kill the Clipboard: Patient-Controlled Sharing of Health Data Using International Patient Summary (IPS) and QR codes",
+      "position": "Peer-reviewed case report in Applied Clinical Informatics 2026;17(3):559-567, CC BY; describes four implementations and reports preliminary benefits, the New Brunswick survey and the workflow, content, security and access limitations.",
+      "revision": "Published 2026-07-10; DOI 10.1055/a-2902-8515; checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cms-launch",
+      "text": "CMS announced the Health Tech Ecosystem and its Interoperability Framework on 30 July 2025, with Kill the Clipboard as an early pledge category."
+    },
+    {
+      "id": "pledge-scope",
+      "text": "The pledge asks patients to retrieve records from CMS Aligned Networks or personal health record apps and share them via QR codes or Smart Health Cards/Links using FHIR bundles, with visit records returned in the same format where possible."
+    },
+    {
+      "id": "shl-pointer",
+      "text": "The QR code is a SMART Health Link, an encrypted pointer to a manifest with a decryption key, not the medical record itself; expiry, passcode and revocation are optional."
+    },
+    {
+      "id": "payload",
+      "text": "The CMS guide describes a FHIR R4 US Core payload covering USCDI v3, while the case report describes the International Patient Summary as a 16-section container with mandatory allergies, medications and problems."
+    },
+    {
+      "id": "reader-paths",
+      "text": "Providers can read the code through an EHR with built-in SHL support or an independent reader, including CMS's MIT-licensed open-source reader."
+    },
+    {
+      "id": "four-cases",
+      "text": "The case report describes implementations in Washington State, New Brunswick and Nova Scotia, the Hajj pilgrimage through WHO's GDHCN, and the CommonHealth app."
+    },
+    {
+      "id": "preliminary-evidence",
+      "text": "The case report calls clinical benefit preliminary and partly anecdotal; the New Brunswick survey compared 107 users with 778 non-users and is subject to response and selection bias."
+    },
+    {
+      "id": "open-security",
+      "text": "SHL passcodes, expiry and revocation are optional and not required of an SHL server, so access can be anonymous; provenance of patient- versus provider-authored content is available in FHIR but not commonly adopted."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.cms.gov/newsroom/press-releases/white-house-tech-leaders-commit-create-patient-centric-healthcare-ecosystem",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "cms-launch",
+      "summary": "The press release is dated 30 July 2025 and announces the Health Tech Ecosystem and the voluntary Interoperability Framework, with pledges from more than 60 companies and Kill the Clipboard among the use cases.",
+      "limitations": "A government announcement; it reports commitments at launch, not delivered results.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "pledge-scope",
+      "summary": "The page states the company pledge in the quoted terms: retrieve from CMS Aligned Networks or personal health record apps, share via QR codes or Smart Health Cards/Links using FHIR bundles, and return visit records where possible.",
+      "limitations": "A voluntary pledge; it does not specify a test or an enforcement mechanism.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://docs.smarthealthit.org/smart-health-links/spec",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "shl-pointer",
+      "summary": "The protocol specifies an encrypted manifest, a 43-character key, optional expiry and passcode flags, and a `shlink:/` payload; the manifest server can be a blind intermediary.",
+      "limitations": "The specification defines optional features; a deployment may not use passcodes, expiry or revocation.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/health-tech-ecosystem-categories/provider-kill-clipboard-guide",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "payload",
+      "summary": "The guide lists the FHIR R4 US Core/USCDI v3 data classes and says unstructured documents arrive as DocumentReference; it also describes the SHL as an encrypted pointer.",
+      "limitations": "CMS guidance, not a conformance test; it describes the intended payload, not what every participant sends.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/CMSgov/kill-the-clipboard-qr-code-reader",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "reader-paths",
+      "summary": "The repository README describes the browser scanner, proxy and sidecar; GitHub reports an MIT licence, creation on 2026-03-06 and a last push on 2026-10-04.",
+      "limitations": "A code repository; it does not show that a provider has deployed it or that it has been independently security-reviewed.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354518/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "four-cases",
+      "summary": "The case report describes the Washington, Canadian, Hajj/GDHCN and CommonHealth implementations with their different access models.",
+      "limitations": "A purposive case report by participants in the IPS ecosystem; it is not an exhaustive survey or an independent evaluation.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354518/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "preliminary-evidence",
+      "summary": "The report says clinical benefit is preliminary and partly anecdotal and describes the 107-user/778-non-user New Brunswick survey with its biases.",
+      "limitations": "The survey is cross-sectional and small; the article reports association, not causation.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354518/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "open-security",
+      "summary": "The report says SHL security features are optional, access can be anonymous, provenance is not commonly adopted, and smartphone/QR literacy can exclude people.",
+      "limitations": "The authors' assessment of current implementations; it is not a security audit.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "relations": [
+    {
+      "type": "depends-on",
+      "target_url": "https://hl7.org/fhir/R4/",
+      "target_label": "HL7 FHIR R4",
+      "status": "documented",
+      "claim": "payload",
+      "version": "FHIR 4.0.1 / US Core",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The payload is FHIR R4 US Core; the campaign's exchange model depends on it."
+    },
+    {
+      "type": "depends-on",
+      "target_url": "https://docs.smarthealthit.org/smart-health-links/spec",
+      "target_label": "SMART Health Links protocol",
+      "status": "documented",
+      "claim": "shl-pointer",
+      "version": "SHL protocol v1 payload",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The QR code is an SHL; the campaign's privacy model depends on the link design."
+    },
+    {
+      "type": "complements",
+      "target": "health-interoperability",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Adds a patient-mediated exchange model to the standards and terminology record."
+    },
+    {
+      "type": "complements",
+      "target": "health-standards-map",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The IPS and FHIR starting points are already mapped there."
+    },
+    {
+      "type": "complements",
+      "target": "health-open-health-stack",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "A patient-facing use of FHIR data and QR sharing alongside the FHIR tooling."
+    },
+    {
+      "type": "complements",
+      "target": "health-cross-border-data-sharing",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The Hajj/GDHCN case is a cross-border patient-mediated exchange."
+    },
+    {
+      "type": "complements",
+      "target": "who-dpi-h-reference-architecture",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Adds a patient-controlled summary exchange to the DPI-H architecture."
+    },
+    {
+      "type": "complements",
+      "target": "health-procurement-accessibility-ai",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The accessibility and equity questions are procurement questions."
+    }
+  ],
+  "related": [
+    "health-interoperability",
+    "health-standards-map",
+    "health-open-health-stack",
+    "health-cross-border-data-sharing",
+    "who-dpi-h-reference-architecture",
+    "health-procurement-accessibility-ai",
+    "fhir-openehr-shared-vocabulary",
+    "health-clinical-systems"
+  ],
+  "next_steps": "Test one real QR intake flow with disabled and older users, a printed code, a copied link and a phone with a small screen. Ask CMS or a pledgee what 'verified' means in practice: which identity assurance level, which data provenance, and what the receiving clinician must re-check. Obtain a security review of a deployed SHL reader and a sample of real FHIR payloads. Compare the IPS content with what a typical intake form actually asks.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the CMS pages, the SHL and SHC specifications, the CMS reader repository and the peer-reviewed case report, and drafted the record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}
