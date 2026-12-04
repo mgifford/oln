@@ -59,6 +59,7 @@ class TestBuild(unittest.TestCase):
             self.assertIn('clone https://example.org/node, then run '
                           '`python3 scripts/oln_mcp.py --root .`', text)
             self.assertIn('(https://example.org/node/blob/main/docs/MCP.md)', text)
+            self.assertIn('(https://example.org/node/blob/main/docs/FABRIC.md)', text)
             self.assertIn('relationships between records, sources, topics and claims', text)
             self.assertIn('describes each edge type', text)
             self.assertNotIn('github.com', text)

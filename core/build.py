@@ -868,7 +868,9 @@ def llms_text(cfg, rows):
             'Nothing there is installable.')
     if repo:
         lines += [f'- [Agent guide]({repo}/blob/main/AGENTS.md)',
-                  f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)']
+                  f'- [Technical guide]({repo}/blob/main/docs/ENGAGE.md)',
+                  f'- [Fabric interop]({repo}/blob/main/docs/FABRIC.md): try a reviewed '
+                  'guidance sheet as a Fabric pattern, and what is not tested.']
     lines += ['', '## For AI tools',
               '- Read AGENTS.md before changing anything.',
               '- The files above need no install: fetch them directly.']
