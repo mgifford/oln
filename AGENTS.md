@@ -19,6 +19,7 @@ not by default.
 |---|---|
 | Changing scope, adding a capability, a service or a scheduled job | `docs/CHARTER.md`, `docs/PRINCIPLES.md` |
 | Capturing, drafting or promoting | `docs/WORKFLOW.md` |
+| Preparing for review without a network | `docs/REVIEW-ON-FLIGHT.md` |
 | Writing or editing a record | `schemas/record.schema.json` |
 | Reviewing, approving, or handling privacy, images, licences or AI assistance | `governance/GOVERNANCE.md` |
 | Writing about Indigenous peoples | `docs/TERMINOLOGY.md` (required) |
