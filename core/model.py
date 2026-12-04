@@ -88,6 +88,66 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+NUMBERED_RE = re.compile(r'([0-9]+)\. ')
+
+
+def _line_kind(line):
+    if line.startswith('- '):
+        return 'ul'
+    return 'ol' if NUMBERED_RE.match(line) else 'p'
+
+
+def _ordered_start(run):
+    """The first number of two or more numbered lines that count up by one, else None.
+
+    One numbered line stays prose (a sentence can open with a year), and so do numbers
+    that skip or repeat: an <ol> must never show a number the author did not write.
+    """
+    numbers = [int(NUMBERED_RE.match(line).group(1)) for line in run]
+    if len(numbers) > 1 and numbers == list(range(numbers[0], numbers[0] + len(numbers))):
+        return numbers[0]
+    return None
+
+
+def _prose(lines):
+    text = '\n'.join(lines)
+    return f'<p>{esc(text)}</p>' if text.strip() else ''
+
+
+def paragraphs(text):
+    """Notes text as escaped HTML. A blank line separates blocks.
+
+    Inside a block, a run of lines that start with "- " is one <ul>, and a run of two or
+    more lines numbered in sequence ("1. ", "2. " ...) is one <ol> (WCAG 1.3.1: a list
+    must be announced as a list). An <ol> that does not start at 1 keeps its first number
+    with start. Any other run of lines is one <p>. Nothing else is read as Markdown.
+    """
+    from itertools import groupby
+    html = []
+    for block in str(text).split('\n\n'):
+        if not block.strip():
+            continue
+        prose = []
+        for kind, run in groupby(block.split('\n'), key=_line_kind):
+            run = list(run)
+            start = _ordered_start(run) if kind == 'ol' else None
+            if kind == 'p' or (kind == 'ol' and start is None):
+                prose += run
+                continue
+            html.append(_prose(prose))
+            prose = []
+            if kind == 'ul':
+                html.append('<ul>' + ''.join(f'<li>{esc(line[2:])}</li>' for line in run)
+                            + '</ul>')
+            else:
+                items = ''.join(f'<li>{esc(line[NUMBERED_RE.match(line).end():])}</li>'
+                                for line in run)
+                html.append((f'<ol start="{start}">' if start != 1 else '<ol>')
+                            + items + '</ol>')
+        html.append(_prose(prose))
+    return ''.join(html)
+
+
 # Domains this node never links to, whatever the record says. Enforced as a validation
 # error and by the importer, so a policy decision does not depend on someone remembering it.
 BANNED_HOSTS = ('x.com', 'twitter.com', 't.co', 'grok.com', 'grokipedia.com')

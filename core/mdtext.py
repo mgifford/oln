@@ -12,8 +12,10 @@ def md_escape(value):
     text = str(value).replace('\\', '\\\\')
     for character in '`*_{}[]<>#|!':
         text = text.replace(character, '\\' + character)
-    return re.sub(r'^(\s*)(#{1,6}\s|[-+*>]\s|\d+\.\s)', r'\1\\\2',
-                  text, flags=re.MULTILINE)
+    text = re.sub(r'^(\s*)(#{1,6}\s|[-+*>]\s)', r'\1\\\2', text, flags=re.MULTILINE)
+    # Only punctuation can be escaped, so the backslash goes before "." or ")":
+    # "\1. " would show its backslash, "1\. " shows "1. ".
+    return re.sub(r'^(\s*\d+)([.)]\s)', r'\1\\\2', text, flags=re.MULTILINE)
 
 
 def md_url(url):

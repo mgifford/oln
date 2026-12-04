@@ -13,7 +13,7 @@ own; Fabric patterns have neither.
 import json
 
 from .mdtext import md_escape, md_link
-from .model import approved_month, esc, public_evidence
+from .model import approved_month, esc, public_evidence, paragraphs as _paragraphs
 
 SHEET_NOTICE = ('A reviewed note about a skill. It is not a skill package, nothing here is '
                 'installable, and approval is not verification.')
@@ -29,10 +29,6 @@ def _before_use(pinned):
         'the upstream skill.',
         'Prefer sending an improvement upstream over publishing another copy.',
     )
-
-
-def _paragraphs(text):
-    return ''.join(f'<p>{esc(block)}</p>' for block in str(text).split('\n\n') if block.strip())
 
 
 def _base(cfg, base=''):

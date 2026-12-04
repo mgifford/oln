@@ -9,7 +9,7 @@ from pathlib import Path
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
                     source_id, AUDIENCE_RANK, visible_to, ID_RE, approved_month,
-                    public_evidence as _public_evidence)
+                    public_evidence as _public_evidence, paragraphs as _paragraphs)
 from .mdtext import md_escape as _md_escape, md_url as _md_url, md_link as _md_link
 from . import skills as skill_sheets
 from .events import load_events, describe
@@ -73,10 +73,6 @@ def records(root, preview=False, audience='public'):
         ]
         result.append(item)
     return result
-
-
-def _paragraphs(text):
-    return ''.join(f'<p>{esc(block)}</p>' for block in str(text).split('\n\n') if block.strip())
 
 
 def _nav(cfg, current, preview, prefix=''):

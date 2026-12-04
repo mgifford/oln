@@ -234,13 +234,16 @@ class TestGuides(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [practice(
                 id='p', title='# [A] *B*', summary='A [link] and *stars*',
-                notes='- dash')])
+                notes='- dash\n1. one\n  12. twelve\n3) three')])
             series_guide(root)
             site = build(root)
             md = (site / 'guides/working-with-ai/2026-11.md').read_text(encoding='utf-8')
             self.assertIn('## \\# \\[A\\] \\*B\\*', md)
             self.assertIn('A \\[link\\] and \\*stars\\*', md)
             self.assertIn('\\- dash', md)
+            # A backslash before a digit is not an escape: Markdown would show it.
+            self.assertIn('\n1\\. one\n  12\\. twelve\n3\\) three', md)
+            self.assertNotRegex(md, r'\\\d')
 
     def test_imported_dangling_supersession_is_a_warning(self):
         with tempfile.TemporaryDirectory() as d:

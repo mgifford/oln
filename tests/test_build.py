@@ -234,6 +234,84 @@ class TestBuild(unittest.TestCase):
             html = (root / 'site/index.html').read_text(encoding='utf-8')
             self.assertLess(html.index('Newer'), html.index('Older'))
 
+    def test_notes_lists_are_rendered_as_lists(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='listed', review_status='approved',
+                                   notes='Lead line:\n- first\n- second')])
+            build(root)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('<p>Lead line:</p><ul><li>first</li><li>second</li></ul>', html)
+
+
+class TestParagraphs(unittest.TestCase):
+    """WCAG 1.3.1: a list written in notes must reach the page as a list."""
+
+    def render(self, text):
+        from core.model import paragraphs
+        return paragraphs(text)
+
+    def test_lead_line_then_items(self):
+        self.assertEqual(self.render('Three groups:\n- Data\n- Evals'),
+                         '<p>Three groups:</p><ul><li>Data</li><li>Evals</li></ul>')
+
+    def test_items_only(self):
+        self.assertEqual(self.render('- Data\n- Evals'),
+                         '<ul><li>Data</li><li>Evals</li></ul>')
+
+    def test_plain_paragraphs_are_unchanged(self):
+        text = 'One line\nwith a soft break.\n\nA second block - with a dash.'
+        self.assertEqual(self.render(text),
+                         '<p>One line\nwith a soft break.</p>'
+                         '<p>A second block - with a dash.</p>')
+
+    def test_text_after_a_list_is_its_own_paragraph(self):
+        self.assertEqual(self.render('Lead:\n- a\n- b\nAfter.\nMore.\n- c'),
+                         '<p>Lead:</p><ul><li>a</li><li>b</li></ul>'
+                         '<p>After.\nMore.</p><ul><li>c</li></ul>')
+
+    def test_items_are_escaped_and_nothing_else_is_markdown(self):
+        self.assertEqual(self.render('- <b>x</b> & "y"\n-not an item\n  - indented\n1. numbered'),
+                         '<ul><li>&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;</li></ul>'
+                         '<p>-not an item\n  - indented\n1. numbered</p>')
+
+    def test_blank_blocks_are_dropped(self):
+        self.assertEqual(self.render('\n\n- a\n\n   \n\n'), '<ul><li>a</li></ul>')
+        self.assertEqual(self.render(''), '')
+
+    def test_ordered_list_with_lead_line(self):
+        self.assertEqual(self.render('Six principles:\n1. Everyone has it.\n2. Many benefit.'),
+                         '<p>Six principles:</p>'
+                         '<ol><li>Everyone has it.</li><li>Many benefit.</li></ol>')
+
+    def test_ordered_list_only(self):
+        self.assertEqual(self.render('1. Server\n2. Hosted\n3. Content'),
+                         '<ol><li>Server</li><li>Hosted</li><li>Content</li></ol>')
+
+    def test_ordered_items_are_escaped_and_lose_only_their_marker(self):
+        self.assertEqual(self.render('1. <b>x</b> & "y"\n2. 10. stays text'),
+                         '<ol><li>&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;</li>'
+                         '<li>10. stays text</li></ol>')
+
+    def test_a_list_resumed_after_prose_keeps_its_numbers(self):
+        self.assertEqual(self.render('1. a\n2. b\nAside.\n3. c\n4. d'),
+                         '<ol><li>a</li><li>b</li></ol><p>Aside.</p>'
+                         '<ol start="3"><li>c</li><li>d</li></ol>')
+
+    def test_numbered_looking_prose_stays_a_paragraph(self):
+        # One numbered line is not a list: a sentence can open with a year.
+        self.assertEqual(self.render('2026. The forum met in Bangkok.'),
+                         '<p>2026. The forum met in Bangkok.</p>')
+        # Amid prose it stays inside the same paragraph.
+        self.assertEqual(self.render('We met in\n2026. Then again.\nLater.'),
+                         '<p>We met in\n2026. Then again.\nLater.</p>')
+        # One numbered paragraph per block is several paragraphs, not one-item lists.
+        self.assertEqual(self.render('1. First question?\n\n2. Second question?'),
+                         '<p>1. First question?</p><p>2. Second question?</p>')
+        # Numbers that skip or repeat would be renumbered by <ol>, so they stay text,
+        # as do markers without a space, a ")" or non-ASCII digits.
+        for text in ('1. a\n3. b', '1. a\n1. b', '1.a\n2.b', '1) a\n2) b', '๑. a\n๒. b'):
+            self.assertEqual(self.render(text), f'<p>{text}</p>')
+
 
 if __name__ == '__main__':
     unittest.main()
