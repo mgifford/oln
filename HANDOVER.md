@@ -6,16 +6,15 @@ has not yet been refreshed for the pending terminology records).
 
 ## Most important
 
-1. **Two PRs are open and waiting for a person:** [PR #46](https://github.com/mgifford/oln/pull/46)
-   (compliance-list evidence, 1 commit) and [PR #48](https://github.com/mgifford/oln/pull/48)
-   (clinical terminology, 5 commits, 17 files). Both are clean, CI-green and labelled
-   `needs human review`.
+1. **PR #46 is open and waiting for a person;** [PR #48](https://github.com/mgifford/oln/pull/48)
+   (clinical terminology) is **merged with this handover**. Both are labelled
+   `needs human review`; merging is not approval.
 2. **Nothing is approved or published.** 27 GovStack/health records and 13 terminology records
    are `pending`; the public site and MCP cannot see them.
 3. **Eight staged updates are waiting.** Do not apply them until a person has reviewed the
    sources. They are listed in [issue #45](https://github.com/mgifford/oln/issues/45).
-4. **PR #48 is based on an older `main`.** It is 4 commits ahead and 3 behind `main`; GitHub says
-   it is mergeable, but rebase before merge if a linear history is wanted.
+4. **PR #48 is merged; the terminology branch can be deleted.** The 13 records are in `main`
+   but remain pending, so the public site and MCP still do not show them.
 5. **The next session should start with review, not new research.** The research is at the
    evidence limit: OCL content needs authentication, Snowstorm public endpoints return 423, and
    no terminology release was downloaded.
@@ -24,26 +23,24 @@ has not yet been refreshed for the pending terminology records).
 
 ```sh
 cd /Users/mgifford/oln
-git status
-git switch terminology-interop
-git fetch origin
-git log --oneline origin/main..HEAD
+git switch main
+git pull --ff-only
+git log --oneline -5
 python3 scripts/oln.py validate
 python3 -m unittest discover -s tests -b
 python3 scripts/oln.py doctor
 ```
 
-If the working tree is on `main`, do not assume the terminology work is lost: it is on
-`terminology-interop` and in PR #48.
+The terminology work is in `main` through PR #48. It is not published; approval is still a
+separate human decision.
 
 ## Current state
 
 | Item | State |
 |---|---|
-| `origin/main` | `c995156` (PR #47 merged; the flight guide and a GDHF organisations record) |
-| Working branch | `terminology-interop` |
-| Branch position | 5 ahead, 3 behind `main` |
-| Open PRs | #46 (1 commit, 1 file), #48 (5 commits, 17 files) |
+| `origin/main` | Includes PR #48; run `git log -1` for the merge commit |
+| Working branch | `main`; `terminology-interop` can be deleted after confirming the merge |
+| Open PRs | #46 (1 commit, 1 file); #48 merged with this handover |
 | Open issue | #45 — 27 GovStack/health records and 8 staged updates |
 | Records | 139 (85 approved, 54 pending) |
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
@@ -54,13 +51,14 @@ If the working tree is on `main`, do not assume the terminology work is lost: it
 
 PR #43 (GovStack/health records) and PR #44 (source tracking, Indian clarification, implementation
 report, PR summary, EWARS todo) are already merged. PR #46 carries the compliance-list evidence
-that landed after PR #44 merged. PR #48 carries the terminology work.
+that landed after PR #44 merged. PR #48 merged the terminology work with this handover.
 
 ## Todo
 
 ### P0 — Review and decide
 
-- [ ] **Review PR #48.** Read the synthesis report first, then the 13 records. The key questions:
+- [ ] **Review the 13 terminology records now in `main` (PR #48 merged).** Read the synthesis
+  report first, then the records. The key questions:
   - Is OCL correctly split into initiative, toolkit and hosted service?
   - Is the CIEL licence conflict (CC BY 4.0 vs older OCL wiki non-commercial wording) recorded
     clearly enough?
@@ -68,8 +66,8 @@ that landed after PR #44 merged. PR #48 carries the terminology work.
     says **R4B**, and the 2023 post says **R4**.
   - Is the OCC conclusion fair: complementary servers, not a demonstrated pair?
   - Does the report avoid claiming OCL/CIEL/Snowstorm/SNOMED International attended GDHF?
-- [ ] **Decide PR #48:** leave it open for later review, or merge it. Do not approve the records
-  in the same step.
+- [ ] **Do not approve the terminology records in the same step as the merge.** PR #48 is merged;
+  the records are still pending.
 - [ ] **Review PR #46.** It adds the public compliance list (54 rows, 32 products) as evidence in
   `govstack-compliance-evaluation`. Check the counts and the limitations, then decide merge.
 - [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 8 staged updates and the
@@ -111,10 +109,8 @@ that landed after PR #44 merged. PR #48 carries the terminology work.
 
 - [ ] Run `check-sources` with `GITHUB_TOKEN`; the unauthenticated dry run hit GitHub rate limits.
   LOINC is disabled because Cloudflare returns 403.
-- [ ] Rebase `terminology-interop` onto `main` before merge if linear history is wanted; no
-  force-push without checking the PR.
-- [ ] After PR #46 and #48 merge, delete the local/remote branches and remove the pre-rebase
-  backup tags/stash only after confirming the work is in `main`.
+- [ ] After PR #46 merges, delete the merged branches and remove the pre-rebase backup tags/stash
+  only after confirming the work is in `main`.
 - [ ] Do not update `docs/STATUS.md` or run `check-links` before approval; that was the owner's
   explicit instruction.
 
@@ -191,7 +187,7 @@ The short version:
 
 ## Definition of done for the next session
 
-- A person has reviewed PR #46 and PR #48, or explicitly deferred them.
+- A person has reviewed PR #46 and the 13 terminology records, or explicitly deferred them.
 - Issue #45 has decisions for the 27 records and the 8 staged updates.
 - Any approved updates are applied; `STATUS.md` and `check-links` are refreshed after approval.
 - The terminology research questions above are either answered with sources or left open with a
