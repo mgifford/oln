@@ -1,65 +1,44 @@
 {
   "record_id": "gdhf-2026-open-models-panel",
-  "status": "applied",
+  "status": "pending",
   "base": "25cc7252931cda20d6b9d5398ba38f540724b55ea6f0b989594091b6c1447fa7",
   "base_status": "approved",
   "created_at": "2026-12-04",
-  "origin": "approve the record's evidence at the maintainer's request",
+  "origin": "note MedGemma 2 on Google's page and link the open health models comparison",
   "add_sources": [],
-  "set_sources": [],
+  "set_sources": [
+    {
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
+      "position": "On 2026-12-04 the page leads with MedGemma 2, 'our most capable open model for health AI developers', built on Gemma 4 in 26B and E4B sizes; MedGemma 1 and 1.5 are named as earlier versions. Use remains under the Health AI Developer Foundations terms. (Earlier reading: Calls MedGemma 'Google's collection of open models for medical text and image comprehension, built on Gemma 3'. It lists MedGemma 1.5 (4B multimodal) and MedGemma 1 (4B multimodal, 27B text-only and 27B multimodal). Developers may pursue any use case 'as long as it adheres to the Health AI Developer Foundations terms of use'. MedGemma 'requires validation for specific use cases'.)",
+      "revision": "Re-checked 2026-12-04"
+    }
+  ],
   "set_fields": {
-    "evidence": [
+    "related": [
+      "health-open-health-stack",
+      "health-prompts-ulizallama",
+      "gdhf-2026-exhibit-leads",
+      "gdhf-2026-open-source-repositories",
+      "gdhf-2026-ai-commons-day-two",
+      "people-led-ai-in-health",
+      "gov-oss-licensing",
+      "open-health-models"
+    ],
+    "next_steps": "Find a recording or summary of the panel. Read the Health AI Developer Foundations Prohibited Use Policy. Ask Jacaranda Health and Intelehealth which open models they use and under what terms. Ask whether 'sovereign AI' here means national hosting, national control of the weights, or both. Ask whether any of these deployments has been tested with screen reader users or with health workers who have low vision, given the panel's links to eye care. MedGemma 2 and non-Google alternatives are compared in open-health-models.",
+    "assisted_by": [
       {
-        "url": "https://www.gdhf.digital/js/agenda-2026.js",
-        "type": "primary-documentation",
-        "stance": "supports",
-        "claim": "open-models-panel-session",
-        "summary": "The agenda data lists the session, its time and its six speakers.",
-        "limitations": "The agenda as planned; the maintainer's photograph of the stage slide shows the same six names and affiliations.",
-        "visibility": "public",
-        "review_status": "approved"
+        "tool": "Claude Code",
+        "model": "Claude",
+        "role": "read the agenda data, the MedGemma page, its terms, the Hugging Face model page and the Open Source AI Definition, transcribed the photographed slide, and drafted this record; the maintainer supplied the photograph",
+        "at": "2026-12-03"
       },
       {
-        "url": "https://developers.google.com/health-ai-developer-foundations/terms",
-        "type": "primary-documentation",
-        "stance": "supports",
-        "claim": "medgemma-terms",
-        "summary": "The terms set out the Apache 2.0 grant for code, the use restrictions and the conditions on redistribution.",
-        "limitations": "Last modified 15 November 2024; the Prohibited Use Policy it incorporates was not read.",
-        "visibility": "public",
-        "review_status": "approved"
-      },
-      {
-        "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
-        "type": "primary-documentation",
-        "stance": "supports",
-        "claim": "medgemma-terms",
-        "summary": "The MedGemma page ties all use to the Health AI Developer Foundations terms.",
-        "visibility": "public",
-        "review_status": "approved"
-      },
-      {
-        "url": "https://huggingface.co/google/medgemma-4b-it",
-        "type": "primary-documentation",
-        "stance": "supports",
-        "claim": "medgemma-terms",
-        "summary": "Hugging Face gates the 4B instruction-tuned model behind agreement to the same terms.",
-        "limitations": "Only one MedGemma variant's page was checked.",
-        "visibility": "public",
-        "review_status": "approved"
-      },
-      {
-        "url": "https://opensource.org/ai/open-source-ai-definition",
-        "type": "primary-documentation",
-        "stance": "supports",
-        "claim": "osaid-any-purpose",
-        "summary": "The definition states the four freedoms and applies them to weights and parameters.",
-        "visibility": "public",
-        "review_status": "approved"
+        "tool": "Claude Code",
+        "model": "Claude",
+        "role": "re-read Google's MedGemma page after MedGemma 2 appeared and staged this revision; did not verify or approve it",
+        "at": "2026-12-04"
       }
     ]
   },
-  "updated_at": "2026-12-04",
-  "applied_at": "2026-12-04",
-  "applied_by": "Mike Gifford"
+  "updated_at": "2026-12-04"
 }
