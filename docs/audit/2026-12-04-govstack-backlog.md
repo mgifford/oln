@@ -12,9 +12,11 @@ each item is a reviewable change.
 
 ## Ask GovStack (through its own channels)
 
+Items 3 to 8 are drafted as issue text, not filed, in `docs/audit/2026-12-04-govstack-questions.md`.
+
 3. What the compliance list's status codes mean, and whether it is meant to be public.
 4. Whether 23Q4 and 2.0 are the same Digital Registries release, and which "latest" is right
-   for the seven building blocks where the sources differ.
+   for the eight building blocks where the sources differ (`govstack-building-blocks` lists them).
 5. Licences for govstack-process, specification-framework, govstack-registry, transition-specs,
    cfr-architecture and govstack-skills.
 6. Whether ARCH-ADR-7's "closed" means accepted, and where the meta-specification lives.
