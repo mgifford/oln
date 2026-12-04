@@ -1,0 +1,96 @@
+{
+  "id": "ehrbase",
+  "type": "project",
+  "title": "EHRbase: an Apache-2.0 openEHR clinical data repository",
+  "summary": "EHRbase is an Apache-2.0 open-source openEHR clinical data repository with REST and AQL interfaces. OCC lists it as the reference implementation for its required lifelong health record and reports a live smoke test on version 2.39.0, but no formal conformance assessment. It is a data repository, not a terminology server.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://ehrbase.org/",
+      "title": "EHRbase",
+      "revision": "read 2026-12-04",
+      "position": "EHRbase describes itself as an open-source electronic health record backend and an openEHR server under the Apache 2 licence."
+    },
+    {
+      "url": "https://github.com/ehrbase/ehrbase",
+      "title": "ehrbase/ehrbase",
+      "revision": "read 2026-12-04",
+      "position": "GitHub reports Apache-2.0, recent activity in December 2026, and describes the project as an open-source openEHR server."
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "read 2026-12-04",
+      "position": "OCC lists EHRbase as a reference implementation for the lifelong health record, with a live smoke test on 2026-12-04 and no formal conformance assessment."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ehrbase-licence",
+      "text": "EHRbase is Apache-2.0 and implements an openEHR server with REST and AQL interfaces."
+    },
+    {
+      "id": "ehrbase-occ",
+      "text": "OCC uses EHRbase as its reference lifelong-health-record implementation and reports only a live smoke test, not a formal conformance assessment."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://ehrbase.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ehrbase-licence",
+      "summary": "The site says EHRbase is an openEHR server under the Apache 2 licence.",
+      "limitations": "The site is promotional; the full feature set was not tested.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "ehrbase-occ",
+      "summary": "OCC records a smoke test on EHRbase 2.39.0 and says OCC conformance has not been evaluated.",
+      "limitations": "OCC is a discussion draft; the smoke test is not a conformance test.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "openehr",
+    "fhir-openehr-shared-vocabulary",
+    "openehr-data-sovereignty-fit",
+    "occ-terminology-architecture",
+    "health-terminology-ecosystem"
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "status": "documented",
+      "target_url": "https://specifications.openehr.org/",
+      "target_label": "openEHR specifications",
+      "claim": "ehrbase-licence",
+      "note": "EHRbase is an openEHR server; the exact specification release was not pinned."
+    }
+  ],
+  "notes": "EHRbase is the concrete repository behind OCC's openEHR foundation. It is not a terminology server: terminology bindings in templates point to external code systems, and the repository stores the chosen codes. That separation is healthy, but it means OCC still needs a terminology service or a local code system for validation and expansion.\n\nThe OCC smoke test is a useful signal but not evidence of production readiness. It ran version 2.39.0 on 2026-12-04, with no formal conformance assessment. A country would need load, backup, upgrade, security and template-governance testing.\n\nLicence. Apache-2.0 is permissive for the software. The openEHR specifications and archetypes have their own terms; implementing EHRbase does not grant rights to redistribute modified openEHR specifications.",
+  "next_steps": "Run a small openEHR template with a terminology binding and an external FHIR terminology service. Check EHRbase's supported openEHR specification release and upgrade path. Record the operational requirements for a low-resource deployment.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read the EHRbase site, GitHub metadata and OCC catalogue on 2026-12-04. No EHRbase instance was run."
+}

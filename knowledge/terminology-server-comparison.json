@@ -1,0 +1,168 @@
+{
+  "id": "terminology-server-comparison",
+  "type": "resource",
+  "title": "OCL and Snowstorm: complementary terminology servers, not interchangeable",
+  "summary": "OCL and Snowstorm are complementary, not interchangeable. OCL is a general collaborative dictionary and mapping platform with FHIR R4B operations ($lookup, $validate-code, $expand, $translate) but no SNOMED ECL or $subsumes. Snowstorm is SNOMED-native, with FHIR R4 terminology, ECL v2.0, $subsumes and ConceptMap translate, multiple editions and authoring support. Both are open source. No evidence was found of a direct OCL-Snowstorm production integration, though a community report says Bahmni has used both separately.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://openconceptlab.org/blog/ocl-fhir-core-beta",
+      "title": "Announcing the OCL FHIR Core (beta)",
+      "revision": "read 2026-12-04",
+      "position": "OCL FHIR Core supports CRUD for CodeSystem, ValueSet and ConceptMap and the $lookup, $validate-code, $expand and $translate operations. It does not claim $subsumes."
+    },
+    {
+      "url": "https://openconceptlab.github.io/ocl-fhir-ig/",
+      "title": "OCL FHIR implementation guide",
+      "revision": "read 2026-12-04",
+      "position": "The current OCL FHIR IG is R4B."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "title": "IHTSDO/snowstorm",
+      "revision": "read 2026-12-04",
+      "position": "Snowstorm has a FHIR R4 terminology API and a specialist SNOMED CT API, supports ECL v2.0, multiple extensions and national editions, and powers the SNOMED Browser and Authoring Platform."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md",
+      "title": "Using the Snowstorm FHIR API",
+      "revision": "read 2026-12-04",
+      "position": "Documents lookup, validate-code, subsumes, expand and ConceptMap translate, plus LOINC and ICD-10/CM imports."
+    },
+    {
+      "url": "https://answers.openmrs.org/t/can-i-set-up-my-own-free-public-terminology-server-for-testing-fhir-compatible-cdss-integration/45537/2",
+      "title": "OpenMRS Talk: free public terminology server for FHIR CDSS testing",
+      "revision": "read 2026-12-04",
+      "position": "A community answer says OCL supports much of the FHIR R4B terminology services spec but not SNOMED-specific features such as ECL, while Snowstorm is the SNOMED-focused option."
+    },
+    {
+      "url": "https://talk.openmrs.org/t/snomed-ct-as-a-source/37489/8",
+      "title": "OpenMRS Talk: SNOMED-CT as a source",
+      "revision": "read 2026-12-04",
+      "position": "A community post says Bahmni has integrated both OCL (through the OCL Subscription module) and a SNOMED terminology service over FHIR, and can point at a Snowstorm server."
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "read 2026-12-04",
+      "position": "OCC lists OCL and Snowstorm separately as candidate terminology services, with OCL MPL-2.0 and Snowstorm Apache-2.0."
+    },
+    {
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "title": "OCL FHIR CapabilityStatement (QA)",
+      "revision": "read 2026-12-04",
+      "position": "The QA CapabilityStatement declares FHIR 4.0.1 and CodeSystem lookup/validate-code, ValueSet validate-code/expand and ConceptMap translate; no subsumes. Metadata is public; content requests returned 403 anonymously."
+    }
+  ],
+  "claims": [
+    {
+      "id": "comparison-ops",
+      "text": "OCL and Snowstorm do not have feature parity: the OCL QA CapabilityStatement declares FHIR 4.0.1 and $lookup, $validate-code, $expand and $translate but not $subsumes or ECL; Snowstorm documents FHIR R4, $lookup, $validate-code, $expand, $subsumes and ConceptMap translate, and implements ECL v2.0."
+    },
+    {
+      "id": "comparison-integration",
+      "text": "No evidence was found of a direct OCL-Snowstorm production integration; a community report says Bahmni used both separately, not that the two servers were integrated with each other."
+    },
+    {
+      "id": "comparison-fit",
+      "text": "OCL is stronger for collaborative dictionary management, mapping and governance; Snowstorm is stronger for SNOMED CT semantics, ECL and authoring. Requiring both is an architectural choice, not a demonstrated necessity."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://openconceptlab.org/blog/ocl-fhir-core-beta",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "comparison-ops",
+      "summary": "The 2023 OCL post lists four operations and says the FHIR Core is beta and not fully compliant.",
+      "limitations": "The post is old; the current IG is R4B and the pricing page still calls the FHIR service a preview.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "comparison-ops",
+      "summary": "The Snowstorm FHIR docs list lookup, validate-code, subsumes, expand and ConceptMap translate, and the README claims ECL v2.0.",
+      "limitations": "A CapabilityStatement was not fetched; docs can lag.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://talk.openmrs.org/t/snomed-ct-as-a-source/37489/8",
+      "type": "research",
+      "stance": "informs",
+      "claim": "comparison-integration",
+      "summary": "The post describes Bahmni using OCL and a SNOMED terminology service separately.",
+      "limitations": "A community forum post, not a formal implementation report; the deployment was not verified.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "comparison-fit",
+      "summary": "OCC lists both tools as candidate terminology services, with no conformance evaluation.",
+      "limitations": "OCC is a discussion draft, not an independent benchmark.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "comparison-ops",
+      "summary": "The OCL CapabilityStatement lists the four operation groups and FHIR 4.0.1; subsumes is absent.",
+      "limitations": "QA instance; Snowstorm public endpoints returned HTTP 423, so its CapabilityStatement was not fetched.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "ocl-open-concept-lab",
+    "ocl-terminology-toolkit",
+    "ocl-online-services",
+    "snomed-snowstorm",
+    "snomed-ct",
+    "ciel",
+    "occ-terminology-architecture",
+    "terminology-content-licensing",
+    "health-terminology-ecosystem"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "snomed-snowstorm",
+      "note": "OCL handles dictionary management and mapping; Snowstorm handles SNOMED semantics and ECL."
+    },
+    {
+      "type": "overlaps",
+      "status": "proposed",
+      "target": "snomed-snowstorm",
+      "note": "Both expose FHIR terminology operations and can serve value sets; the overlap is real and should be evaluated operation by operation."
+    }
+  ],
+  "notes": "The comparison should start with the job, not the feature list. If the job is \"manage a national dictionary, map local terms, publish releases\", OCL is the closer fit. If the job is \"serve SNOMED CT with ECL, subsumption and multiple editions\", Snowstorm is the closer fit. If the job is \"provide FHIR terminology operations for a clinical application\", both can do part of it, and the exact operations decide.\n\nWhat is not established. There is no evidence that OCL and Snowstorm are integrated with each other in production. A community report says Bahmni used both separately. That is integration into one application, not server-to-server integration. OCC should not assume that deploying both creates a combined service without an adapter.\n\nOperational cost. OCL needs PostgreSQL and Elasticsearch; Snowstorm needs Java and Elasticsearch. Two servers mean two upgrade cycles, two backup policies and two content-licence reviews. A two-server architecture needs a measured benefit, not a capability checklist.",
+  "next_steps": "Run the same five FHIR operations against a public OCL instance and a public Snowstorm instance and record the results. Ask Bahmni how it selects between OCL and Snowstorm. Build a small decision table for OCC with the actual operations each clinical workflow needs.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read OCL, Snowstorm and community sources on 2026-12-04. The OCL QA CapabilityStatement was fetched; Snowstorm public endpoints returned HTTP 423, so its operation list comes from its documentation. No live operation was executed."
+}
