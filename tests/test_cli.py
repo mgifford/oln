@@ -151,6 +151,36 @@ class TestReviewWorkflow(unittest.TestCase):
             self.assertEqual(saved['review_history'][0]['by'], 'Test Maintainer')
             self.assertEqual(saved['review_history'][0]['note'], 'Checked source')
 
+    def test_approve_needs_review_labels_the_page_until_reviewed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='early', summary='A claim.')])
+            self.assertEqual(main(['--root', str(root), 'approve', 'early', '--yes',
+                                   '--needs-review', '--reviewer', 'Test Maintainer']), 0)
+            saved = knowledge(root)['early']
+            self.assertEqual(saved['review_status'], 'approved')
+            self.assertIs(saved['needs_review'], True)
+            self.assertIs(saved['review_history'][-1]['needs_review'], True)
+            self.assertEqual(main(['--root', str(root), 'build']), 0)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertIn('Needs review.', html)
+            exported = json.loads((root / 'site/resources.json').read_text(encoding='utf-8'))
+            items = exported if isinstance(exported, list) else exported.get('records', exported.get('resources', []))
+            self.assertTrue(any(r.get('id') == 'early' and r.get('needs_review') is True
+                                for r in items))
+            self.assertEqual(main(['--root', str(root), 'approve', 'early', '--yes',
+                                   '--reviewer', 'Test Maintainer', '--note', 'Full review']), 0)
+            saved = knowledge(root)['early']
+            self.assertNotIn('needs_review', saved)
+            self.assertIs(saved['review_history'][-1]['needs_review'], False)
+            self.assertEqual(main(['--root', str(root), 'build']), 0)
+            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            self.assertNotIn('Needs review.', html)
+
+    def test_needs_review_must_be_boolean(self):
+        from core.validate import validate_record
+        errors, _ = validate_record(record(id='odd', summary='A claim.', needs_review='yes'))
+        self.assertIn('needs_review must be true or false', errors)
+
     def test_review_decisions_need_a_named_reviewer(self):
         environment = {k: v for k, v in os.environ.items() if k != 'OLN_REVIEWER'}
         with tempfile.TemporaryDirectory() as d, \

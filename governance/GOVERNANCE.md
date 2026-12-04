@@ -18,6 +18,12 @@ node. Shared software must not contain this node's identity, domain or opinions.
 - Before approving, the reviewer checks the source is real and reachable, the summary
   matches what the source says, the licence and redistribution position are known, the AI
   processing permission is known, and nothing private is included.
+- A maintainer may publish a record before that review with `approve <id> --needs-review`.
+  The page then says "Needs review" and the exported record carries `needs_review: true`, so
+  readers and agents can see the checks above are not done. This is a statement to readers
+  about review, like `verification`, not a workflow instruction. After the full review,
+  approving the record again without the flag clears the label and appends a decision to
+  `review_history`; the content does not change.
 - `python3 scripts/oln.py approve` refuses records that fail validation, are not public, or
   have no summary. `approve`, `reject` and `review-source` also refuse to run until
   `--reviewer` or `$OLN_REVIEWER` names the person deciding.

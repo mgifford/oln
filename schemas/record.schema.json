@@ -297,6 +297,10 @@
           },
           "note": {
             "type": "string"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "description": "True when this decision published the record before the full review; false when a later approval cleared the label."
           }
         }
       }
@@ -342,6 +346,10 @@
           }
         }
       }
+    },
+    "needs_review": {
+      "type": "boolean",
+      "description": "True when the maintainer published the record before the full review in GOVERNANCE (source, summary, licence and sharing checks). Set by approve --needs-review and cleared by approving again without it. Exported and shown on the page; it says nothing about verification."
     },
     "summary_status": {
       "type": "string",

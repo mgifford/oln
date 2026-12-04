@@ -110,6 +110,9 @@ def validate_record(record, topic_ids=None):
             errors.append('a record that is not unverified needs a verification_note saying '
                           'what was and was not checked')
 
+    if 'needs_review' in record and not isinstance(record['needs_review'], bool):
+        errors.append('needs_review must be true or false')
+
     if 'question_status' in record:
         if record['question_status'] not in QUESTION_STATUSES:
             errors.append(f'question_status must be one of {", ".join(QUESTION_STATUSES)}')

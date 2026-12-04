@@ -11,7 +11,7 @@
     "accessibility"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
   "updated_at": "2026-12-04",
   "sources": [
@@ -288,6 +288,16 @@
       "model": "Claude",
       "role": "listed and read the repositories, feeds and endpoints and drafted the record; the drafting model is made by Anthropic, a named backer of the foundation whose models the cited experiment measures; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-04",
+      "by": "Mike Gifford",
+      "note": "Published at the maintainer's request before a full review, labelled Needs review; the command was run by Claude Code in the session where the record was drafted. Verification stays unverified and evidence entries remain pending review.",
+      "needs_review": true
     }
   ]
 }

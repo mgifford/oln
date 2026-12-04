@@ -53,7 +53,7 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'readings', 'reconciliation', 'claims', 'assisted_by',
                  'question_status',
                  'hypothesis', 'method', 'expected', 'observed', 'limitations',
-                 'result', 'question', 'series', 'supersedes')
+                 'result', 'question', 'series', 'supersedes', 'needs_review')
 
 # All fields the validator understands. Unknown keys are warnings, not errors.
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {
