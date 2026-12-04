@@ -25,7 +25,7 @@ TYPE_LABELS = {
 
 CSS = (
     'body{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;'
-    'color-scheme:light dark;background:Canvas;color:CanvasText}'
+    'color-scheme:light dark;background:Canvas;color:CanvasText;overflow-wrap:break-word}'
     'a{overflow-wrap:anywhere;color:LinkText}'
     ':focus-visible{outline:3px solid;outline-offset:3px}'
     'article{border-block-start:1px solid;padding-block:1rem}'
