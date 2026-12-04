@@ -1,0 +1,191 @@
+{
+  "id": "govstack-open-source-stewardship",
+  "type": "resource",
+  "title": "Conformance, licensing, DPG status and community health are four different tests",
+  "summary": "GovStack compliance does not require open source: the architecture principles recommend it to avoid lock-in, and the development cross-functional requirement for an OSI-approved licence is RECOMMENDED rather than REQUIRED. Digital Public Good recognition is a separate assessment of a solution's design against nine indicators, and the DPG maturity self-assessment is a product-owner exercise across seven pillars. None of these establishes that a supplier maintains the upstream project, contributes fixes, or can sustain the software after the contract ends.",
+  "notes": "Six things that are often conflated. First, compliance with open standards: a software implementation satisfies a named version of a GovStack specification. Second, availability under an open-source licence: the repository carries an OSI-approved licence and the dependencies are compatible. Third, recognition as a Digital Public Good: the DPGA assesses the solution against its standard and lists it in the registry. Fourth, sustainability of the underlying software community: maintainers, funding, release cadence, security response and succession. Fifth, capability and conduct of a supplier: whether a particular company can deliver, maintain and contribute responsibly. Sixth, institutional ability to operate and govern the implementation: whether the government has the skills, mandate and funding to run it. A pass on one does not imply a pass on another.\n\nWhat GovStack actually requires. The architecture's openness principle says specifications, guides and documentation are open under Apache 2.0 and recommends the Standard for Public Code, but says open source is not required for compliant software. The development cross-functional requirement `govstack-cfr-development#req-3` is classed RECOMMENDED, EXTENSIBLE and AUDITABLE: every repository should include an OSI-approved licence at the root, third-party dependency licences should be compatible, and Apache 2.0 is the default for GovStack. Requirement #9, also RECOMMENDED, recommends following the Standard for Public Code. A software product can therefore be GovStack compliant without being open source, and an open-source product can fail GovStack compliance.\n\nWhat the DPG Standard assesses. The DPGA says the standard decides whether a digital solution conforms to the definition of a digital public good, using nine indicators: SDG relevance, open licensing, clear ownership, platform independence, documentation, mechanism for extracting data, privacy and applicable laws, standards and best practices, and the 9A/9B/9C indicators for data privacy and security, inappropriate and illegal content, and protection from harassment. The standard states that it focuses exclusively on the design of the core solution and does not evaluate local implementations. It is licensed CC BY-SA 4.0.\n\nWhat the DPG maturity self-assessment assesses. The DPGA self-assessment tool covers seven pillars: governance, security and privacy, open standards, product roadmap, source code, total cost and composability. It maps nine indicators to those pillars, runs a three-step wizard, and reports maturity bands with confidence levels on a radar chart. Product owners must log in through the DPG nomination portal to submit an assessment. It is a product-owner self-assessment about a product and its community, not an assessment of a government institution or of a supplier's conduct.\n\nWhat GovStack says about the relationship. GovStack's FAQ says GovStack is part of the Digital Public Goods Alliance Roadmap and supports governments to deploy, maintain and evolve DPGs for digital public infrastructure. The GovSpecs 2.0 strategy says it will increase the availability of compliant software options in GovMarket, including open-source digital public goods. The organizational link is real; it does not make a GovStack listing and a DPG listing the same assessment.\n\nWhat the procurement guidance asks for. The playbook's sixth criterion asks software providers to show transparent development practices and clear licensing and update policies; the eighth asks for ongoing product innovation, published roadmaps, regular updates, openness to co-creation, training, collaboration and capacity building. These are sensible questions. The pages read do not provide a method for verifying the answers or for continuing to verify them during contract performance.\n\nA proposed evidence set for supplier contribution. This list is an OLN proposal, not a GovStack rubric. It is deliberately qualitative and link-based rather than count-based. Accepted upstream contributions, with links to the pull requests and the maintainers' review. Meaningful issue reporting and triage, including reproduction steps and follow-up. Code review on others' changes, not only on the supplier's own. Documentation improvements. Automated and manual test contributions, including regression tests for fixed defects. Accessibility remediation, including manual and assistive-technology testing evidence. Security maintenance, including response times and advisories. Participation in community governance, such as working groups, technical committees or release management. Financial support for maintainers or sponsorship of shared infrastructure. Contributions to interoperability standards or profiles. Reduction of unnecessary downstream patches. Responsible management of forks, including an upstreaming plan. Community training and knowledge sharing. Succession planning and continuity of support. Translations, community support and other non-code contributions.\n\nWhat not to use as a proxy. Raw commit counts, GitHub stars and contributor counts measure attention or volume, not competence, quality or sustainability. A supplier can have a high commit count while making review harder, or a low count while funding the maintainers who do the work. These numbers can be a starting point for a conversation, never a score.\n\nMechanisms for continuing evidence. Procurement can ask for evidence at award and then again during performance: an annual contribution report with links to reviewed artefacts, maintainer references, a public roadmap commitment, security-response evidence, funding transparency, and a named continuity plan. The contract can make part of the payment conditional on evidence that the upstream project was left healthier, not on the number of commits. These are OLN proposals; they need legal review and a way to avoid rewarding performative activity.\n\nThe commons question. A government that buys an implementation and never funds the upstream project is relying on someone else's maintenance. A government that funds maintainers, shared tests, documentation or standards work is investing in the digital commons. The first can be cheaper in year one and more expensive in year five; the second is harder to procure and easier to sustain. See govstack-total-cost-question.",
+  "topics": [
+    "open-source",
+    "procurement",
+    "digital-public-goods",
+    "sustainability",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The GovStack principles, development cross-functional requirements, FAQ, GovSpecs strategy, procurement evaluation criteria, DPG Standard and DPG self-assessment landing page were read on 2026-12-04. The DPG assessment questions were not read because they are behind a login. The supplier evidence set and the continuing-evidence mechanisms are OLN proposals.",
+  "sources": [
+    {
+      "url": "https://specs.govstack.global/architecture/3-principles",
+      "title": "3 Principles",
+      "position": "Says GovStack materials are open under Apache 2.0, recommends the Standard for Public Code, and says open source is not required for compliant software but highly recommended.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.1-development",
+      "title": "6.1 Development",
+      "position": "Requirement #3 on an OSI-approved licence and requirement #9 on the Standard for Public Code are both RECOMMENDED, EXTENSIBLE and AUDITABLE.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/standard",
+      "title": "Digital Public Goods Standard",
+      "position": "Lists the nine indicators, says the standard focuses on the core solution and not local implementations, and records CC BY-SA 4.0 as its licence.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://maturity.digitalpublicgoods.net/",
+      "title": "DPGA DPG Self-Assessment Tool",
+      "position": "A product-owner self-assessment across seven pillars, nine indicators and a three-step wizard, with maturity bands and confidence levels.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/about/faq/",
+      "title": "Frequently Asked Questions",
+      "position": "Says GovStack is part of the Digital Public Goods Alliance Roadmap and supports governments to deploy, maintain and evolve DPGs.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/news/govspecs-2-0-strategy-2025-2027-a-blueprint-for-future-ready-digital-public-services/",
+      "title": "GovSpecs 2.0 Strategy (2025-2027)",
+      "position": "Says the strategy will increase compliant software in GovMarket, including open-source digital public goods.",
+      "revision": "Published 2025-08-19; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+      "title": "3. Evaluate Software and Service Providers",
+      "position": "Criterion 6 asks for transparent development and clear licensing and update policies; criterion 8 asks for roadmaps, collaboration, training and capacity building.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "licence-recommended",
+      "text": "GovStack's development cross-functional requirement for an OSI-approved open-source licence is RECOMMENDED, not REQUIRED."
+    },
+    {
+      "id": "govstack-own-licence",
+      "text": "GovStack's architecture principles say its specifications, guides and documentation are open under Apache 2.0."
+    },
+    {
+      "id": "dpg-scope",
+      "text": "The DPG Standard assesses the design of the core solution against nine indicators and does not evaluate local implementations."
+    },
+    {
+      "id": "dpg-maturity",
+      "text": "The DPG maturity self-assessment covers seven product and community pillars and is completed by the product owner."
+    },
+    {
+      "id": "dpga-link",
+      "text": "GovStack says it is part of the Digital Public Goods Alliance Roadmap, which is an organizational link, not an equivalence of assessments."
+    },
+    {
+      "id": "no-upstream-method",
+      "text": "The GovStack procurement pages read ask about licensing, roadmaps and capacity building but provide no method for verifying ongoing upstream contribution."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.1-development",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "licence-recommended",
+      "summary": "Requirement #3 is headed 'All software is published with a clear open-source license (RECOMMENDED EXTENSIBLE AUDITABLE)' and says every repository includes an OSI-approved licence.",
+      "limitations": "A RECOMMENDED requirement is optional; a compliant product may have no open-source licence.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/3-principles",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "govstack-own-licence",
+      "summary": "The openness principle says GovStack specifications, guides and documentation are intended to be open source and published under Apache 2.0.",
+      "limitations": "This covers GovStack's own materials, not the software assessed against them.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/standard",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "dpg-scope",
+      "summary": "The page lists the nine indicators and says the standard exclusively focuses on the design of the core solution and does not evaluate local implementations.",
+      "limitations": "The page summarises the indicators; the full review policy and evidence requirements were not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://maturity.digitalpublicgoods.net/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dpg-maturity",
+      "summary": "The landing page lists the seven pillars and says product owners log in through the DPG nomination portal to submit assessments.",
+      "limitations": "The questions and scoring are behind a login and were not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/about/faq/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dpga-link",
+      "summary": "The FAQ says GovStack is part of the DPGA Roadmap and supports governments to deploy, maintain and evolve DPGs.",
+      "limitations": "The FAQ does not say what the roadmap commitment requires or how the two assessments relate.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+      "type": "practice-guidance",
+      "stance": "informs",
+      "claim": "no-upstream-method",
+      "summary": "The criteria ask for licensing and update policies, roadmaps, collaboration and training, but give no verification method or ongoing evidence requirement.",
+      "limitations": "An absence on the evaluation page does not prove that no contract template or monitoring guidance exists elsewhere.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gov-oss-licensing",
+    "gov-oss-digital-public-goods",
+    "gov-oss-governance-funding",
+    "gov-oss-usability-sustainability-sovereignty",
+    "govstack-upstream-contribution-question",
+    "govstack-dpg-readiness-transfer-question",
+    "govstack-procurement",
+    "govstack-marketplace",
+    "govstack-total-cost-question",
+    "health-open-health-stack"
+  ],
+  "next_steps": "Test the proposed evidence set on a sample of listed projects, using public artefacts only and no vendor names. Ask GovStack whether any procurement has required upstream contribution evidence during performance. Read the DPGA review policy for what a DPG review actually verifies. On merge, cross-link the upstream `govstack-ai-skills` assessment and the repository inventory, which record unlicensed GovStack repositories and the limits of activity data.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited GovStack, DPG and procurement sources, drafted the record and the proposed supplier evidence set; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-ai-skills",
+      "note": "Both assess unlicensed upstream material."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "dpg-maturity-assessment",
+      "note": "Community maturity is distinct from DPG recognition."
+    }
+  ]
+}

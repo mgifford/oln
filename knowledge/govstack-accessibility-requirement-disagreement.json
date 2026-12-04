@@ -1,0 +1,153 @@
+{
+  "id": "govstack-accessibility-requirement-disagreement",
+  "type": "disagreement",
+  "title": "Accessibility in GovStack: RECOMMENDED WCAG 2.1 AA in the requirements, 'must' WCAG 2.2 AA in the playbook",
+  "summary": "GovStack's quality cross-functional requirement #3 classifies WCAG 2.1 AA as RECOMMENDED, IMMUTABLE and OBSERVABLE, so a software solution can be GovStack compliant without meeting it. The Implementation Playbook's accessibility guidance says government documents must meet WCAG 2.2 AA, and the procurement guidance asks buyers to check accessibility testing results. The 1.0.0 cross-cutting requirements contained no accessibility requirement at all. The sources differ on the obligation, the WCAG version and the evidence required.",
+  "notes": "Position A: accessibility is a RECOMMENDED quality. Requirement #3 in the 2.x quality cross-functional requirements is headed 'Applications meet the accessibility requirements of WCAG 2.1 at the AA level (RECOMMENDED IMMUTABLE OBSERVABLE)'. It says all user-facing applications conform to WCAG 2.1 AA, that this is a legal baseline in many jurisdictions and a core condition for inclusive government services, and that compliance can be verified through automated scanning combined with structured manual testing. Because the level is RECOMMENDED, a solution that fails it can still be GovStack compliant and can still be listed on GovMarket; its RECOMMENDED coverage is simply lower.\n\nPosition B: accessibility is a requirement in practice. The playbook's inclusion guidance says digital documents must fulfil WCAG 2.2 AA requirements, use clear language and support screen readers with full keyboard navigation. It cites the European Accessibility Act, the Web Accessibility Directive and EN 301 549, and describes accessibility as something to anchor in vision, principles and governance. WCAG 2.2 is a later W3C Recommendation than WCAG 2.1, with additional success criteria. The procurement evaluation page asks buyers to verify accessibility through testing results and WCAG compliance, and lists accessibility under a provider quality criterion. GovStack's own principles include 'Design for everyone' and say services should be inclusive, legible and readable.\n\nPosition C: the historical baseline. The 1.0.0 cross-cutting requirements contained no accessibility requirement. A search of that page for WCAG or accessibility found nothing. The 2.x quality requirements added the RECOMMENDED requirement. So the direction of travel is from absent to recommended, not from required to optional, but the current obligation is still optional.\n\nThe dimensions of the disagreement. Obligation: RECOMMENDED in the requirement, 'must' in the playbook guidance. Version: WCAG 2.1 AA in the requirement, WCAG 2.2 AA in the playbook. Evidence: automated scanning plus structured manual testing in the requirement; testing results and WCAG compliance in procurement; no prescribed method in either for assistive-technology testing or evaluation involving disabled people. Assessed object: the requirement applies to user-facing applications; the playbook applies to government documents and services; procurement applies to a provider's evidence.\n\nWhy it matters. A government that relies on a GovStack compliance listing could buy a product that fails WCAG 2.1 AA, because the requirement is optional. A government that follows the playbook could require WCAG 2.2 AA and find that the specification it cites requires only 2.1 AA. A supplier could be compliant with the specification and still fail the buyer's legal obligation. The statutory baseline also varies by jurisdiction, so neither document can be the last word.\n\nWhat is unresolved. Whether GovStack intends to make the requirement mandatory; whether it will move from WCAG 2.1 to 2.2; whether any building-block specification adds a stricter accessibility requirement; how a RECOMMENDED failure is displayed in a listing; and what evidence would count as conformance beyond automated scanning.\n\nWhat a procurement team should do. Treat accessibility as a mandatory requirement in the SRS regardless of the GovStack level. Pin WCAG 2.2 AA and any stricter national baseline. Require automated, manual and assistive-technology evidence, and evaluation involving disabled people for the service journey. Ask whether the product's listing reflects a RECOMMENDED failure. Keep the legal obligation separate from the GovStack claim.\n\nWhy this record does not reconcile the positions. The requirement and the playbook are different instruments with different authority, and neither says it supersedes the other. Reconciling them would require a GovStack decision to change the requirement level or the playbook wording. The record keeps both and marks the reconciliation open.",
+  "topics": [
+    "accessibility",
+    "evaluation",
+    "government",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The 1.0.0 cross-cutting requirements, the 2.x quality requirements, the playbook inclusion page, the procurement evaluation page and the GovStack principles were read on 2026-12-04. WCAG 2.2 was read for its status. No building-block specification was searched for a stricter accessibility requirement, and no legal advice is given.",
+  "relationship": "normative-disagreement",
+  "reconciliation": {
+    "status": "open"
+  },
+  "sources": [
+    {
+      "url": "https://specs.govstack.global/architecture/1.0.0/architecture-and-nonfunctional-requirements/5-cross-cutting-requirements",
+      "title": "Architecture 1.0.0: Cross-Cutting Requirements",
+      "position": "The 1.0.0 cross-cutting requirements contain no WCAG or accessibility requirement.",
+      "revision": "1.0.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+      "title": "6.4 Quality",
+      "position": "Requirement #3 sets WCAG 2.1 AA as RECOMMENDED, IMMUTABLE and OBSERVABLE; a compliant solution need not meet it.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/design-service/ensuring-inclusion-and-accessibility-when-designing-e-government-services",
+      "title": "Ensuring Inclusion and Accessibility When Designing E-Government Services",
+      "position": "Says government documents must fulfil WCAG 2.2 AA, and cites the European Accessibility Act, the Web Accessibility Directive and EN 301 549.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+      "title": "3. Evaluate Software and Service Providers",
+      "position": "Asks buyers to verify accessibility testing results and WCAG compliance, and lists accessibility under a provider quality criterion.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "position": "W3C Recommendation of 12 December 2024, a later version than the WCAG 2.1 that the requirement pins.",
+      "revision": "W3C Recommendation 2024-12-12; checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/about/govstack-principles",
+      "title": "GovStack Principles",
+      "position": "Includes 'Design for everyone', saying services should be inclusive, legible and readable and must not discriminate.",
+      "revision": "Checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "legacy-absent",
+      "text": "The 1.0.0 GovStack cross-cutting requirements contain no WCAG or accessibility requirement."
+    },
+    {
+      "id": "cfr-recommended",
+      "text": "Requirement #3 in the 2.x quality cross-functional requirements classifies WCAG 2.1 AA as RECOMMENDED."
+    },
+    {
+      "id": "playbook-must",
+      "text": "The Implementation Playbook's accessibility guidance says government documents must fulfil WCAG 2.2 AA requirements."
+    },
+    {
+      "id": "procurement-criterion",
+      "text": "The procurement evaluation guidance asks buyers to verify accessibility testing results and WCAG compliance."
+    },
+    {
+      "id": "version-mismatch",
+      "text": "The requirement pins WCAG 2.1 AA while the playbook cites WCAG 2.2 AA."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://specs.govstack.global/architecture/1.0.0/architecture-and-nonfunctional-requirements/5-cross-cutting-requirements",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "legacy-absent",
+      "summary": "The page lists 28 cross-cutting requirements and other considerations; a search for WCAG and accessibility returns no match.",
+      "limitations": "A text search can miss a paraphrase; the page was read in full at section-heading level.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "cfr-recommended",
+      "summary": "The requirement heading includes 'RECOMMENDED IMMUTABLE OBSERVABLE' and the text describes WCAG 2.1 AA as a legal baseline and a condition for inclusive services.",
+      "limitations": "RECOMMENDED is optional in the GovStack model; the page does not say why accessibility is not REQUIRED.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/design-service/ensuring-inclusion-and-accessibility-when-designing-e-government-services",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "playbook-must",
+      "summary": "The page says documents must fulfil WCAG 2.2 AA, use clear language and support screen readers with full keyboard navigation.",
+      "limitations": "Playbook guidance is not a specification requirement and may not bind a GovStack listing.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "procurement-criterion",
+      "summary": "Criterion 7 asks for accessibility testing results and WCAG compliance, and says inclusive design and user research should be in place.",
+      "limitations": "The page does not say how the evidence is weighed or whether it is mandatory.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "version-mismatch",
+      "summary": "WCAG 2.2 is a W3C Recommendation of 12 December 2024; the GovStack requirement cites WCAG 2.1 AA instead.",
+      "limitations": "The difference between 2.1 and 2.2 is not automatically a failure; the specific success criteria matter and were not mapped here.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "govstack-compliance-evaluation",
+    "govstack-specification-framework",
+    "govstack-evaluation-framework",
+    "govstack-accessibility-sustainability-question",
+    "wai-users",
+    "health-procurement-accessibility-ai",
+    "procurement-open-practice"
+  ],
+  "next_steps": "Ask GovStack whether the requirement will become REQUIRED and whether it will move to WCAG 2.2. Search the building-block specifications for stricter accessibility requirements. Map the WCAG 2.1 and 2.2 success criteria to identify what the version gap omits. Record the national statutory baseline separately.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the 1.0.0 and 2.x requirements, the playbook guidance, the procurement criterion and the WCAG 2.2 status, and drafted the disagreement without reconciling it; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "health-international-patient-summary",
+  "type": "resource",
+  "title": "The International Patient Summary: a minimal cross-border record and the standards behind it",
+  "summary": "The International Patient Summary (IPS) is a minimal, non-exhaustive set of clinical data for unplanned care across borders, defined in ISO 27269 and EN 17269:2019 and implemented through HL7 FHIR and CDA specifications. It has a small mandatory core (patient attributes, allergies and intolerances, medication summary, problems and provenance, with cross-border data conditional) and a wider set of sections. Canada, the EU and other jurisdictions use it, but the evidence of benefit is largely indirect and conformance to the standard does not by itself produce technical interoperability.",
+  "notes": "What the IPS is. The IPS is an electronic health record extract containing essential healthcare information about a person. It is designed for unplanned, cross-border care, but it is also used in planned care and inside national and local systems. It is deliberately minimal and non-exhaustive, specialty-agnostic and condition-independent: a small, reusable core rather than a full record. ISO 27269 defines the data set; EN 17269:2019 is the European standard; HL7 publishes FHIR and CDA representations.\n\nThe standards stack. The work is coordinated through the Joint Initiative Council, with CEN/TC 251, HL7 International, IHE International, ISO/TC 215 and SNOMED International. The CEN standard gives the abstract data set and its conformance rules. HL7 gives the FHIR Implementation Guide and CDA templates. IHE gives exchange profiles. National and regional implementation guides adapt the content and the plumbing. This division matters: the IPS standard defines what a summary contains, not how a particular exchange is secured or operated.\n\nWhat is mandatory. The final draft of EN 17269:2019 (FprEN 17269:2019, published on the EU health site for formal vote) says a conformant IPS Document has six mandatory data blocks: patient attributes, allergies and intolerances, medication summary, problems, provenance, and, for cross-border use, cross-border data. The case report counts sixteen sections in the FHIR IPS, including immunisations, results, procedures, vital signs, plan of care and social history. The peer-reviewed case report on QR sharing describes the mandatory sections as allergies, medications and problems, which is a narrower reading than the CEN conformance clause. A reader should check which specification and which conformance profile a claim is made against.\n\nTerminology. SNOMED CT is recommended for encoding clinical content, not required. National vocabularies such as CVX for immunisations are mapped to SNOMED only partially. This is one reason two conformant summaries can carry the same clinical fact in different codes.\n\nThe four sources requested, with their status. The HL7 FHIR IPS Implementation Guide at build.fhir.org is the continuous build for version 2.0.1 (STU 2), maturity level 3; the page says it is not an authorized publication and changes regularly, so a conformance claim should cite a published version, not the build. The international-patient-summary.net site is the global coordination and implementation hub, not a standard; it hosts the Joint Initiative Council, implementation registry, tools and jurisdictional guides. The EU PDF is FprEN 17269:2019, a final draft European Standard at formal-vote stage, with the data-set definitions and conformance rules; the published standard is EN 17269:2019. The Canadian white paper is a CHIEF Executive Forum report (October 2021) funded by Canada Health Infoway; it is an industry white paper, not a peer-reviewed evaluation, and it says there have been almost no formal evaluations of IPS usage and benefits.\n\nWhat the Canadian paper adds. It sets out the expected value (care across provinces and borders, fewer repeated tests and prescriptions, better decisions, fewer readmissions) and the obstacles (clinician time and compensation, education, funding, lengthy harmonisation, no common evaluation method). Its benefit evidence is largely indirect: it draws on health information exchange studies and on England's NHS summary care record evaluation rather than on IPS-specific trials. That is useful context, but it is not proof that IPS changes outcomes.\n\nAdoption. Canada has a Pan-Canadian Patient Summary based on the FHIR IPS, with New Brunswick and Nova Scotia sharing summaries with patients; the EU's patient-summary work fed the standard; Brazil, Australia and other jurisdictions have selected IPS as a basis for summary exchange. The WHO Global Digital Health Certification Network uses an IPS with QR codes for the Hajj pilgrimage. The IPS website maintains an implementation registry. These are adoption signals, not evidence that every implementation is conformant or clinically effective.\n\nLimits. The CEN standard says compliance with it does not imply automatic technical interoperability; that requires the associated technical specifications and implementation guides. Two implementations can be conformant and still differ in terminology, section content, provenance and patient matching. Workflow matters: a clinician still has to reconcile the summary with local records. The evidence base is thin, and the benefits claimed in white papers are largely extrapolated from health information exchange.\n\nRelationship to Kill the Clipboard. The IPS is the payload; a SMART Health Link is the encrypted pointer; a QR code is one way to present the link. Kill the Clipboard is a US adoption campaign that uses IPS and FHIR; it is not the IPS standard. See health-kill-the-clipboard for the QR mechanics and the four implementations.\n\nWhat this record does not claim. It does not claim that IPS is mandatory in any jurisdiction, that a particular product is conformant, or that IPS adoption improves outcomes. It does not reproduce the standards; it points to them and records their status.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The HL7 FHIR IPS continuous build, the IPS coordination website, the EU FprEN 17269:2019 PDF, the Canadian CHIEF white paper and the QR case report were read on 2026-12-04. The published EN 17269:2019 and the published HL7 IG release were not obtained; the build and the final draft are identified as such. No implementation was tested and no clinician or patient was interviewed.",
+  "sources": [
+    {
+      "url": "https://build.fhir.org/ig/HL7/fhir-ips/en/",
+      "title": "International Patient Summary Implementation Guide 2.0.1 (STU 2, continuous build)",
+      "position": "The HL7 FHIR IG: version 2.0.1, STU 2, maturity level 3, based on ISO 27269; the page says it is the continuous build, not an authorized publication, and changes regularly.",
+      "revision": "2.0.1 - STU 2; checked 2026-12-04"
+    },
+    {
+      "url": "https://international-patient-summary.net/",
+      "title": "The International Patient Summary: key health data, worldwide",
+      "position": "The global coordination and implementation hub: describes the IPS as a minimal, non-exhaustive set of basic clinical data; names the Joint Initiative Council and CEN/TC 251, HL7, IHE, ISO/TC 215 and SNOMED International; hosts implementation guidance and a registry.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://health.ec.europa.eu/system/files/2019-07/ev_20190611_co123_en_0.pdf",
+      "title": "FprEN 17269:2019: Health informatics - The International Patient Summary",
+      "position": "CEN/TC 251 final draft European Standard at formal-vote stage; defines the abstract IPS data set, conformance rules and the six mandatory data blocks, and says conformance does not imply automatic technical interoperability.",
+      "revision": "FprEN 17269:2019 final draft; checked 2026-12-04"
+    },
+    {
+      "url": "https://digitalhealthcanada.com/wp-content/uploads/2022/06/Value-of-the-IPS-in-Canada-v11-03-2021.pdf",
+      "title": "The Value of the International Patient Summary in Canada",
+      "position": "CHIEF Executive Forum white paper, October 2021, funded by Canada Health Infoway: expected value, international adoption, obstacles, lessons and indirect benefit evidence; says there have been almost no formal evaluations of IPS usage and benefits.",
+      "revision": "October 2021; checked 2026-12-04"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354518/",
+      "title": "From Pandemic Response to Kill the Clipboard: Patient-Controlled Sharing of Health Data Using International Patient Summary (IPS) and QR codes",
+      "position": "Peer-reviewed case report, CC BY, describing four IPS/QR implementations and the content, terminology, security and access limitations; describes the IPS as a 16-section container with mandatory allergies, medications and problems.",
+      "revision": "Published 2026-07-10; DOI 10.1055/a-2902-8515; checked 2026-12-04"
+    },
+    {
+      "url": "https://hl7.org/fhir/R4/",
+      "title": "HL7 FHIR R4",
+      "position": "The FHIR 4.0.1 specification that the HL7 IPS IG profiles for the FHIR representation.",
+      "revision": "FHIR 4.0.1; checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ips-definition",
+      "text": "The IPS is a minimal, non-exhaustive set of clinical data designed for unplanned cross-border care and also used in planned and local care."
+    },
+    {
+      "id": "standard-stack",
+      "text": "The IPS is defined in ISO 27269 and EN 17269:2019; HL7 publishes FHIR and CDA representations, and the work is coordinated through the Joint Initiative Council."
+    },
+    {
+      "id": "conformance-blocks",
+      "text": "FprEN 17269:2019 makes six data blocks mandatory, including patient attributes, allergies, medication summary, problems, provenance and conditional cross-border data; the HL7 IG describes a wider set of sections."
+    },
+    {
+      "id": "hl7-ig-status",
+      "text": "The HL7 FHIR IPS IG at build.fhir.org is the continuous build for version 2.0.1 (STU 2), not an authorized publication."
+    },
+    {
+      "id": "adoption",
+      "text": "Canada, the EU and other jurisdictions use IPS-based summaries; the WHO GDHCN uses an IPS with QR codes for the Hajj pilgrimage."
+    },
+    {
+      "id": "evidence-gap",
+      "text": "The Canadian white paper says there have been almost no formal evaluations of IPS usage and benefits, so its benefit claims draw on health information exchange and NHS summary care record evidence."
+    },
+    {
+      "id": "limits",
+      "text": "Conformance to the IPS standard does not by itself produce technical interoperability; terminology, section content, provenance and workflow still vary between implementations."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://build.fhir.org/ig/HL7/fhir-ips/en/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "ips-definition",
+      "summary": "The IG describes the IPS as an EHR extract containing essential healthcare information, designed for unplanned cross-border care but useful locally and in planned care.",
+      "limitations": "The page is the continuous build; its wording may change.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://international-patient-summary.net/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "standard-stack",
+      "summary": "The site names the Joint Initiative Council and the five standards bodies and describes the IPS as a minimal, non-exhaustive clinical data set.",
+      "limitations": "A coordination website, not the normative text.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://health.ec.europa.eu/system/files/2019-07/ev_20190611_co123_en_0.pdf",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "conformance-blocks",
+      "summary": "The final draft lists the six mandatory data blocks and the conformance rules, and says compliance does not imply automatic technical interoperability.",
+      "limitations": "A final draft at formal-vote stage, not the published EN; the mandatory-block wording should be checked against the published standard.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://build.fhir.org/ig/HL7/fhir-ips/en/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "hl7-ig-status",
+      "summary": "The page header and banner identify version 2.0.1 - STU 2 and say it is the continuous build, not an authorized publication.",
+      "limitations": "A development build; a conformance claim should cite a published version.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354518/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "adoption",
+      "summary": "The case report describes Canadian, EU-linked, Hajj/GDHCN and app-based IPS implementations.",
+      "limitations": "A purposive case report by participants, not an independent adoption survey.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://digitalhealthcanada.com/wp-content/uploads/2022/06/Value-of-the-IPS-in-Canada-v11-03-2021.pdf",
+      "type": "research",
+      "stance": "supports",
+      "claim": "evidence-gap",
+      "summary": "The white paper says there have been almost no formal evaluations of IPS usage and benefits and draws its benefit case from HIE and NHS summary care record evidence.",
+      "limitations": "An industry white paper funded by Canada Health Infoway, not a peer-reviewed study.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://health.ec.europa.eu/system/files/2019-07/ev_20190611_co123_en_0.pdf",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "limits",
+      "summary": "The standard says conformance to it does not imply automatic technical interoperability, which requires the associated technical specifications and implementation guides.",
+      "limitations": "A standard's own scope statement; it does not measure how far implementations fall short.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "target": "health-kill-the-clipboard",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Kill the Clipboard uses IPS as the summary payload and SHL/QR as the transport."
+    },
+    {
+      "type": "complements",
+      "target": "health-standards-map",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "Adds the IPS standard family and its conformance rules to the map."
+    },
+    {
+      "type": "complements",
+      "target": "health-interoperability",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "A specific cross-border summary standard alongside the broader terminology and exchange material."
+    },
+    {
+      "type": "complements",
+      "target": "health-cross-border-data-sharing",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The IPS is a cross-border content standard; the record covers the governance and trust questions."
+    },
+    {
+      "type": "complements",
+      "target": "who-dpi-h-reference-architecture",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "The DPI-H draft names IPS as a content standard; this record adds its conformance detail."
+    },
+    {
+      "type": "complements",
+      "target": "fhir-openehr-shared-vocabulary",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "note": "IPS is one place where FHIR profiles and clinical terminology meet."
+    }
+  ],
+  "related": [
+    "health-kill-the-clipboard",
+    "health-standards-map",
+    "health-interoperability",
+    "health-cross-border-data-sharing",
+    "health-open-health-stack",
+    "who-dpi-h-reference-architecture",
+    "fhir-openehr-shared-vocabulary",
+    "health-clinical-systems"
+  ],
+  "next_steps": "Obtain the published EN 17269:2019 and a published HL7 IG release, and compare their mandatory sections with the build and the final draft. Test one IPS sample against the HL7 IG validator. Compare the IPS sections with a real intake form and with the FHIR US Core payload used by Kill the Clipboard. Record which jurisdictions mandate or recommend IPS and under what legal basis.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the four requested sources, the HL7 IG, the FHIR R4 specification and the QR case report, and drafted the record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ]
+}

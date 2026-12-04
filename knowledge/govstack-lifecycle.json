@@ -1,0 +1,192 @@
+{
+  "id": "govstack-lifecycle",
+  "type": "resource",
+  "title": "GovStack's lifecycle and feedback loop: an OLN interpretation",
+  "summary": "An OLN interpretation of how GovStack's four offerings connect, from identifying reusable capabilities to procurement and feedback. The entry point for GovStack itself is the govstack record; this record adds an eleven-stage sequence, distinguishes documented process from interpretation, and argues that the feedback loop from implementation evidence to standards is not demonstrated.",
+  "notes": "Scope. The upstream `govstack` record is the entry point for GovStack's surfaces and authority. This record is the lifecycle companion; its eleven-stage sequence is OLN interpretation, not a GovStack process.\n\nWhy a lifecycle. GovStack's public pages describe separate offerings: specifications, a testing service and simulation, learning material, and a marketplace. A reader can see the parts but not how an implementation moves between them. The eleven stages below are OLN's attempt to make that movement explicit and testable. Service patterns (version 0.3) sit beside the specifications as a service-design layer and are not a stage in this sequence.\n\nThe eleven stages. 1. Identify reusable public-sector capabilities, using the building-block catalogue and reference use cases. 2. Develop common architectural and functional requirements in working groups under the specification framework. 3. Publish versioned specifications and API contracts, with semantic versioning on the whole specification and OpenAPI for service APIs. 4. Develop or adapt software implementations, through new software, updated software or the adapter path. 5. Establish conformance evidence, using the deployment, requirement and API categories and the testing service's self-assessments. 6. Demonstrate interoperability through testing and simulation, with GovTest as the public surface and the specification template's requirement-to-test mapping as the documented expectation. 7. Enable market discovery through GovMarket's software, company and freelancer listings. 8. Prepare government institutions through GovLearn, the Enable Package and the playbook's strategy and capacity chapters. 9. Procure software and professional services through the playbook's five-step process and the adapted Software Requirements Specification. 10. Deploy, operate and evaluate services under the cross-functional requirements and the launch guidance. 11. Feed implementation experience back into standards and software communities through working groups, repositories, decision records and the playbook backlog.\n\nWhat is documented and what is inferred. The artifacts behind stages 1-3 are documented in the working groups and the specification framework; stages 4-5 in the specification-use and compliance pages; stage 6 in GovTest and the template; stages 7-9 in GovMarket, GovLearn and the procurement chapter; stage 10 in the cross-functional requirements; stage 11 in the working groups and repositories. The sequence is inferred. GovStack does not publish this eleven-stage process, and a stage can run in parallel with or before an earlier one.\n\nWhere the loop is weak. The feedback channels exist, but the pages read do not describe a mechanism that turns operational evidence from a government deployment into a specification change, nor a public record of such changes. Working-group pages list meetings and specifications but not how implementation evidence is weighed. The playbook's version history records editorial restructuring, not implementation findings. The specification-framework's versioning chapter is a proposal that lists its own unresolved questions for the Architecture Working Group. This is an OLN assessment from the public documents, not a statement from GovStack.\n\nHow to use this record. Read it with govstack-working-groups for the group structure and decision records, govstack-specification-framework for the requirement model, govstack-dpi-architecture for the architecture, and the procurement, compliance, market and readiness records for the later stages. The lifecycle is a research aid: it should be tested against published country experiences before it is treated as a description of practice.",
+  "topics": [
+    "government",
+    "interoperability",
+    "digital-public-infrastructure",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The GovStack offerings, homepage, FAQ, simulation, playbook version history, specifications introduction and architecture pages were fetched on 2026-12-04. The eleven-stage lifecycle and the judgement that the feedback loop is weak are OLN interpretations, not claims from GovStack. No country implementation was interviewed and no internal governance document was read.",
+  "sources": [
+    {
+      "url": "https://govstack.global/",
+      "title": "GovStack: Accelerating the Digital Transformation of Government Services",
+      "position": "Describes GovStack as an open technical blueprint for a sovereign digital state, names BMZ, GIZ, DIAL, ITU and Estonia as partners, and links the specifications, playbook, demonstration environment, learning hub and marketplace.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/offerings/",
+      "title": "Our Offerings",
+      "position": "Groups the work as GovSpecs, GovTest, GovLearn and GovMarket, and separately as technical specifications, guides, eLearning, a demonstration environment and a marketplace.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/about/faq/",
+      "title": "Frequently Asked Questions",
+      "position": "States that GovStack does not develop software building blocks itself, that it is part of the Digital Public Goods Alliance Roadmap, and that products based on its specifications are made available in a catalogue.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/news/govspecs-2-0-strategy-2025-2027-a-blueprint-for-future-ready-digital-public-services/",
+      "title": "GovSpecs 2.0 Strategy (2025-2027)",
+      "position": "Dated 19 August 2025; sets out expansion of building-block specifications, service-design guides, implementation guides, more compliant software including open-source digital public goods, and AI-readiness from 2026.",
+      "revision": "Published 2025-08-19; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/",
+      "title": "GovStack Specification: Introduction",
+      "position": "The documentation entry point, carrying release label 26Q1.3 and the Apache-2.0 licence notice.",
+      "revision": "Release 26Q1.3; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture",
+      "title": "GovStack Architecture 2.2.0",
+      "position": "Describes five areas: common terminology, nine principles, interoperability architecture, the specification framework and cross-functional requirements; says compliance is mandatory for projects applying GovStack principles and for solutions on GovMarket.",
+      "revision": "2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/annex/1-version-history",
+      "title": "Implementation Playbook: version history",
+      "position": "Lists the playbook's releases, including 1.0.0-rc (2 February 2026), 1.0.0 (26 March 2026), 1.0.1 (15 April 2026) and 1.0.2 (2 June 2026).",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/service-patterns",
+      "title": "Service Patterns 0.3",
+      "position": "Defines functional patterns for common service journeys (apply, register, request, make a payment, report, book) and step patterns (collect information, verify identity, upload documents, match records, calculate fees, send notification) as starting points rather than rigid templates.",
+      "revision": "0.3; checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "four-offerings",
+      "text": "GovStack's offerings page groups its work as GovSpecs, GovTest, GovLearn and GovMarket."
+    },
+    {
+      "id": "release-state",
+      "text": "On 2026-12-04 the specifications documentation carried release label 26Q1.3 and the architecture document displayed version 2.2.0."
+    },
+    {
+      "id": "strategy-date",
+      "text": "GovStack published its GovSpecs 2.0 strategy for 2025-2027 on 19 August 2025."
+    },
+    {
+      "id": "no-software",
+      "text": "GovStack's FAQ says the initiative does not develop software building blocks itself."
+    },
+    {
+      "id": "dpga-roadmap",
+      "text": "GovStack's FAQ says GovStack is part of the Digital Public Goods Alliance Roadmap."
+    },
+    {
+      "id": "service-patterns",
+      "text": "GovStack publishes a versioned Service Patterns document covering functional service journeys and reusable step patterns."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://govstack.global/offerings/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "four-offerings",
+      "summary": "The page has a section headed 'Classic Grouping of Offerings' with four subsections: GovSpecs, GovTest, GovLearn and GovMarket.",
+      "limitations": "The page describes an organisational grouping; it does not show that the four parts share a process, budget or governance.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "release-state",
+      "summary": "The documentation navigation displays 26Q1.3, and the architecture page displays 2.2.0.",
+      "limitations": "The version labels are what the pages render; the architecture version-history table lists only up to 2.1.0.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/news/govspecs-2-0-strategy-2025-2027-a-blueprint-for-future-ready-digital-public-services/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "strategy-date",
+      "summary": "The article heading and dateline give 'Aug 19, 2025' and the title names the 2025-2027 period.",
+      "limitations": "The linked full strategy PDF was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/about/faq/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "no-software",
+      "summary": "The answer to 'What is a building block? Does GovStack develop software?' says the initiative does not develop software building blocks but lays their foundations through specifications.",
+      "limitations": "The FAQ is a public summary and may lag changes in practice.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/about/faq/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dpga-roadmap",
+      "summary": "The answer on the Digital Public Goods Alliance says GovStack is part of the DPGA Roadmap and supports governments to deploy, maintain and evolve DPGs.",
+      "limitations": "The FAQ does not link the roadmap entry or state what the commitment requires.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/service-patterns",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "service-patterns",
+      "summary": "The page is headed Service Patterns 0.3 and divides patterns into functional patterns and step patterns, with examples for each.",
+      "limitations": "Version 0.3 is an early version; the page does not report adoption or evaluation of the patterns.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "govstack-working-groups",
+    "govstack-specification-framework",
+    "govstack-dpi-architecture",
+    "govstack-marketplace",
+    "govstack-institutional-readiness",
+    "gov-oss-digital-public-goods"
+  ],
+  "next_steps": "Read GovStack's published adoption reports and impact stories and test the eleven-stage lifecycle against at least two country experiences. Ask GovStack which working group owns each offering and whether implementation evidence has ever caused a specification change. On merge with origin/main, reconcile this record with the upstream `govstack` project record and `govstack-specification-governance`, which already map GovStack's surfaces; decide whether this is the lifecycle companion or is folded into them.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited public pages, drafted the record and interpreted the lifecycle; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack",
+      "note": "Lifecycle companion to the upstream entry point; not a second overview."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-specification-governance",
+      "note": "The lifecycle depends on the governance record for authority."
+    }
+  ]
+}

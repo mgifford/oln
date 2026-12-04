@@ -1,0 +1,159 @@
+{
+  "id": "govstack-dpi-architecture",
+  "type": "resource",
+  "title": "GovStack's modular DPI architecture: building blocks, interoperability layers and the limits of its scope",
+  "summary": "GovStack defines building blocks as independently deployable software modules that expose REST APIs and can be composed into government services. Its architecture document sets out nine principles, an interoperability model with governance and legal as cross-cutting layers plus organisational, semantic, technical and infrastructure layers, and cross-functional requirements that every building block inherits. GovStack says it is not an interoperability framework, that open source is recommended rather than required, and that it does not supply physical connectivity, an inter-institutional payment platform or private-sector integration governance.",
+  "notes": "Building blocks. The building-blocks page says building blocks are composable, interoperable software modules that can be deployed and combined in a standardised way, each working independently but doing more when combined. They are standards-based, preferably open source, designed for scale, and each exposes services as REST APIs consumed by other building blocks or applications. The list in the 26Q1.3 documentation includes Cloud Infrastructure, Consent, Digital Registries, E-Marketplace, E-Signature, Geographic Information System, Identity, Information Mediator, Messaging, Payments, Registration, Scheduler, Wallet and Workflow, alongside overarching architecture and cross-functional requirements.\n\nNine principles. Section 3 of the architecture sets out openness and neutrality; modular and flexible architecture; interoperability; sustainability and robustness; security and privacy; data ownership and portability; user-centred design; observability and maintainability; and policy as code. Several are directly relevant to procurement. Openness says specifications and published materials are open and that standards should focus on interfaces, not implementations. Sustainability and robustness says client-facing functionality should operate in low-resource environments with occasional power, low bandwidth and unreliable connectivity, and that technical debt should be actively managed. Data ownership and portability says data should be portable and reusable, avoiding silos. User-centred design names usability, accessibility and inclusiveness.\n\nOpen source is recommended, not required. The openness principle says GovStack specifications, guides and documentation are intended to be open source under Apache 2.0, and that software development is recommended to follow the Standard for Public Code. It then says open source is not required for GovStack-compliant software, but is highly recommended to avoid vendor lock-in. This is the clearest statement in the sources that conformance and licensing are separate tests.\n\nInteroperability, and what GovStack is not. The interoperability chapter says GovStack and its specifications are not an interoperability framework, but complement one, notably in the non-governance and non-legal blocks. It recommends that governments implement the GovStack architecture specification as part of their own interoperability framework. The chapter's framing is that an interoperability framework has governance and legal as cross-cutting layers, and organisational, semantic, technical and infrastructure layers beneath them. It also gives the familiar scaling argument: fifty systems without common standards face up to 1,225 unique integration paths, while the same systems with a shared framework face fifty connections to common rules.\n\nDPI: two definitions and a bounded scope. The playbook's DPI chapter distinguishes a narrow definition, built around digital identity, digital payment infrastructure and data exchange, from the wider G20 definition of shared digital systems that should be secure, interoperable and buildable on open standards to provide equitable access to public or private services at societal scale. GovStack's specifications describe DPI implementations that are owned or strictly regulated by the public sector and used by the public sector or shared with the private sector; they do not define components used exclusively by the private sector.\n\nThe limits are stated plainly. GovStack does not offer digital payment infrastructure in the narrow DPI sense: its Payments building block is a gateway between government services and existing banking or payment systems, not an inter-institutional payment platform. It does not address physical connectivity, mobile networks or hardware provisioning. It does not provide policy or governance for integrating private-sector actors, although its architecture anticipates technical interoperability with them. These limits are important when a government is deciding which part of a national DPI programme GovStack can actually specify.\n\nHorizontal capabilities and sector-specific ones. From the building-block list and the DPI chapter, the horizontal capabilities GovStack addresses include identity, consent, registries, messaging, payments, workflow, information mediation, digital signatures and wallet. Healthcare-specific capabilities are not in the building-block list: clinical information models, terminology binding, longitudinal health records, clinical decision support, health-specific data exchange profiles and clinical governance belong to health standards and health architectures. GovStack's horizontal blocks can be part of a health system's foundation, but they do not substitute for the clinical layer. This distinction is developed in govstack-health-infrastructure.\n\nOLN's reading. GovStack's architecture is best understood as a set of interface and quality contracts for reusable government capabilities, plus a method for adapting them. It is not a complete national architecture, not an interoperability framework, and not a statement that open source is mandatory. The most procurement-relevant parts are the cross-functional requirements, the modularity and portability principles, and the explicit statement of what GovStack does not cover.",
+  "topics": [
+    "digital-public-infrastructure",
+    "government",
+    "interoperability",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The architecture, building-blocks, principles, interoperability and DPI playbook pages were read on 2026-12-04. The building-block list is the 26Q1.3 release list; individual building-block specifications were not read. The horizontal-versus-healthcare distinction is OLN's reading, not a GovStack taxonomy.",
+  "sources": [
+    {
+      "url": "https://specs.govstack.global/technical-specifications/building-blocks",
+      "title": "Building Blocks",
+      "position": "Defines building blocks as composable software modules that expose REST APIs and lists the blocks in the 26Q1.3 release, from Cloud Infrastructure to Workflow.",
+      "revision": "26Q1.3; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture",
+      "title": "GovStack Architecture 2.2.0",
+      "position": "Sets out the five areas of the architecture, the nine principles and the claim that compliance is mandatory for GovStack projects and GovMarket solutions.",
+      "revision": "2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/3-principles",
+      "title": "3 Principles",
+      "position": "States the nine principles, including that open source is recommended but not required, that standards should focus on interfaces, and that client-facing services should work in low-resource environments.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/4-interoperability-architecture",
+      "title": "4 Interoperability Architecture",
+      "position": "Says GovStack and its specifications are not an interoperability framework but complement one in the non-governance and non-legal blocks, and describes governance, legal, organisational, semantic, technical and infrastructure layers.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/strategy-and-management/build-a-digital-public-infrastructure-dpi",
+      "title": "Build a Digital Public Infrastructure (DPI)",
+      "position": "Gives narrow and wide DPI definitions, says GovStack describes DPI owned or regulated by the public sector or shared with the private sector, and lists what GovStack does not offer: payment infrastructure, physical infrastructure and private-sector integration governance.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    },
+    {
+      "url": "https://govstack.global/about/govstack-principles",
+      "title": "GovStack Principles",
+      "position": "Lists the initiative's principles, including design with the user, use open standards and open source, reuse and improve, design for everyone, and build for sustainability.",
+      "revision": "Checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "bb-api",
+      "text": "GovStack building blocks are independently deployable modules that expose services as REST APIs and can be composed."
+    },
+    {
+      "id": "nine-principles",
+      "text": "The architecture sets out nine principles, including openness, modularity, interoperability, data ownership and portability, and observability."
+    },
+    {
+      "id": "not-interoperability-framework",
+      "text": "GovStack says its specifications are not an interoperability framework but complement one, notably outside the governance and legal layers."
+    },
+    {
+      "id": "open-source-optional",
+      "text": "GovStack says open source is not required for compliant software but is highly recommended to avoid vendor lock-in."
+    },
+    {
+      "id": "dpi-scope-limits",
+      "text": "GovStack's DPI guidance excludes physical connectivity, an inter-institutional payment platform and private-sector integration governance from its scope."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://specs.govstack.global/technical-specifications/building-blocks",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "bb-api",
+      "summary": "The page says building blocks are composable, interoperable modules, each exposing a set of services as REST APIs, and lists the release's blocks.",
+      "limitations": "The list is a release inventory; it does not show that every listed block has a published API or a conformant implementation.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/3-principles",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "nine-principles",
+      "summary": "Sections 3.1 to 3.9 state the nine principles with their recommendations.",
+      "limitations": "Principles are normative guidance for design, not testable requirements; the cross-functional requirements carry the testable obligations.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/4-interoperability-architecture",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "not-interoperability-framework",
+      "summary": "A highlighted note says GovStack and its specifications are not an Interoperability Framework but complement one in the non-governance and non-legal blocks.",
+      "limitations": "The page does not define which blocks count as governance or legal, so the boundary is left to the reader.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/architecture/3-principles",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "open-source-optional",
+      "summary": "The openness principle says open source is not required for compliant software, is highly recommended to avoid lock-in, and recommends the Standard for Public Code.",
+      "limitations": "The principle applies to the architecture; individual building-block specifications may add their own expectations.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://specs.govstack.global/implementation-playbook/strategy-and-management/build-a-digital-public-infrastructure-dpi",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "dpi-scope-limits",
+      "summary": "The 'What does GovStack not offer?' box lists digital payment infrastructure, physical infrastructure and policy or governance for private-sector integration.",
+      "limitations": "The playbook is guidance and its scope statements may change between releases.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "govstack-lifecycle",
+    "govstack-specification-framework",
+    "govstack-procurement",
+    "govstack-health-infrastructure",
+    "govstack-health-standards-division-question",
+    "gov-oss-digital-public-goods",
+    "health-open-health-stack"
+  ],
+  "next_steps": "Read the Identity, Consent, Information Mediator and Payments building-block specifications to test whether the horizontal-capability list holds in detail. Ask GovStack how a national interoperability framework is expected to adopt the architecture, and find a published example. On merge, relate this record to the upstream `govstack-building-blocks` map with a `complements` relation, and use the 81-repository inventory in `reports/repositories/govstack.json` when checking licences and maintenance.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited architecture, building-block, principle and DPI pages, drafted the record and the horizontal-versus-clinical distinction; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-building-blocks",
+      "note": "Architecture and scope limits alongside the block map."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "record_id": "procurement-ditap",
+  "status": "pending",
+  "base": "f1ac156ec96ebbd12e1c3d2210ac843f88f0e4135e9a865497cc93537fb1dda3",
+  "base_status": "approved",
+  "created_at": "2026-12-04",
+  "origin": "Link the GovStack cluster (relationship review needed)",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "related": [
+      "gov-oss-procurement",
+      "gov-oss-evaluation-questions",
+      "govstack-procurement"
+    ]
+  },
+  "updated_at": "2026-12-04"
+}

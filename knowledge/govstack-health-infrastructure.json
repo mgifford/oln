@@ -1,0 +1,209 @@
+{
+  "id": "govstack-health-infrastructure",
+  "type": "resource",
+  "title": "GovStack and health DPI: shared horizontal capabilities, separate clinical standards",
+  "summary": "WHO and ITU's draft DPI for Health reference architecture sets out two layers and twelve components organised around seven health goals, recommends FHIR for exchange and names openEHR archetypes, IHE profiles and WHO SMART Guidelines for clinical content and conformance. It cites GovStack once, in a footnote about the Information Mediator, and no implementation evidence of a GovStack-DPI-H integration was found. The two frameworks overlap on horizontal capabilities such as identity, consent, registries, messaging and workflow, while clinical information models, terminology and longitudinal records remain healthcare-specific.",
+  "notes": "The DPI-H draft. The WHO and ITU document is Draft V1.0 for public comment and runs to 254 pages. It defines a two-layer reference architecture: metadata registries and foundational components, and a business services layer. It uses TOGAF as its methodological foundation and says it builds on the WHO-ITU Digital Health Platform Handbook and the OpenHIE Architecture, which it does not duplicate. It explicitly excludes point-of-service applications such as electronic medical records, order-management platforms, warehouse-management tools, forecasting applications and disease-specific programme tools: those consume shared infrastructure rather than constitute it.\n\nThe twelve components. The foundational layer contains a Client Registry, Health Facility Registry, Health Workforce Registry, Product Registry, Lifelong Health Record, Terminology Service and Logical Information Model Repository. The business services layer contains a Computable Decision Support Engine, Supplier Registry, Benefits Package Registry, Health Management Information System and Public Health Surveillance Platform. In OLN's reading, some are close to generic government capabilities, such as the client, facility, workforce and product registries; others are health-specific, such as the terminology service, logical information model repository, longitudinal health record, decision support and surveillance platform.\n\nThe seven goals. The architecture is organised around trusted data foundations; a capable and well-distributed health workforce; quality and continuity of care; trusted personal health records; optimised supply chain management; efficient and equitable health financing; and climate and epidemic resilience. Each goal is traced through capabilities and components, so a component can be justified by the goal it serves. The draft also says the benefits anticipated in design are not always borne out in practice, and that implementation should be evaluated as it proceeds.\n\nThe standards it names. FHIR is described as the recommended framework for services and transactions, alongside established clinical standards. openEHR archetypes and templates are named for clinical content, and the draft shows that the same clinical concept can be published as a FHIR StructureDefinition or as an openEHR archetype. IHE profiles are referenced for exchange and privacy patterns. WHO SMART Guidelines are treated as computable guidance, with Digital Adaptation Kits and FHIR Implementation Guides. OpenHIE is the prior health information exchange architecture the draft builds on. These standards address different layers: exchange format, clinical information model, content profile, testable guidance and architecture pattern.\n\nThe single GovStack citation. A search of the draft found one GovStack mention, in a footnote to the Information Mediator: the footnote points to the building block's description, cross-cutting requirements for standardised interchange formats and asynchronous publish/subscribe, and functional requirements for distributed access points, signed and timestamped message logs, audit, monitoring and data-sharing-agreement governance. The draft does not adopt GovStack as its architecture, does not map its components to GovStack building blocks, and does not report an implementation that combines the two. This is an absence of evidence, not evidence that no such implementation exists.\n\nConformance in DPI-H. The draft distinguishes three questions: whether the systems that realise the architecture correctly implement the expected capabilities, services and standards; whether an architecture is well formed and aligned with the reference, with deviations and gaps explicit; and whether the architecture is achieving its goals, assessed through outcomes traced back through capabilities and components. It proposes minimum conformance requirements for each component and a testing mechanism, points to an openly available interoperability test bed with validators, simulators and test-management tooling, and suggests that conformance certification against published profiles could be a condition of procurement.\n\nHorizontal versus healthcare-specific. OLN's reading is that the horizontal capabilities are identity, consent, registries, messaging, payments, workflow, information mediation and digital signatures. The healthcare-specific layer is clinical information models, terminology binding, longitudinal health records, clinical decision support, health-specific exchange profiles and clinical governance. A GovStack Identity building block, for example, might provide a foundational identity service, but a DPI-H Client Registry also carries health identifiers, demographic attributes and matching rules that are health-specific. The two can be complementary; they are not the same component.\n\nNational and project examples. India's Ayushman Bharat Digital Mission is a national-scale health DPI. OLN's existing record on the 2026 Global Digital Health Forum talk by the National Health Authority notes that government sources from mid-2026 give lower ABDM totals than the conference slides, and that some related initiatives had no public documentation yet; adoption figures need a source and a date. Open Health Stack is a FHIR-native foundation whose libraries are Apache-2.0 where checked, but OLN's existing record notes that its DPG registration describes the earlier Google-owned suite, expired in January 2026, and does not cover projects built on the stack. These examples show why a DPI-H component list and a DPG listing are not the same as evidence of a working national system.\n\nWhere GovStack could complement DPI-H. GovStack's cross-functional requirements, API contracts and conformance model could supply the horizontal, whole-of-government quality baseline that DPI-H assumes but does not specify, particularly for identity, consent, messaging, workflow and information mediation. DPI-H could supply the health goals, clinical content, terminology and outcome measures that GovStack lacks. FHIR could carry exchange, openEHR could carry clinical models, and SMART could carry computable guidance. This is a proposed division of responsibilities, not an existing integration.\n\nProcurement implications. A health DPI procurement that combines these components has to contract for interoperability across at least four boundaries: horizontal identity and consent services, the health information exchange, clinical content and terminology, and the point-of-service application. That requires interface contracts, data governance and consent terms, portability and migration tests, a named owner for each interface, and long-term responsibility for updates when any standard or component changes. Buying each component separately without an owner for the seams is a known failure mode; the draft's architecture conformance question is one way to make the seams explicit.\n\nWhat this record does not claim. It does not claim that GovStack and DPI-H are integrated, that any government has deployed the combination, or that FHIR or openEHR is mandatory in any particular country. It does not quote the draft as settled guidance: it is a draft for public comment.",
+  "topics": [
+    "health",
+    "interoperability",
+    "digital-public-infrastructure",
+    "data-governance",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "verification": "unverified",
+  "verification_note": "The WHO/ITU DPI-H Draft V1.0 PDF was downloaded and searched on 2026-12-04; the component appendix, goals section, conformance sections, standards references and the single GovStack footnote were read. FHIR R4, openEHR, OpenHIE and SMART landing pages were read. Individual building-block specifications were not read. The division-of-responsibilities analysis is OLN's, not the draft's.",
+  "sources": [
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "title": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector (Draft V1.0)",
+      "position": "The WHO and ITU draft: a two-layer architecture with twelve components, seven health goals, FHIR as the recommended exchange framework, openEHR archetypes and templates for clinical content, SMART Guidelines as computable guidance, and three distinct conformance questions. Cites GovStack once, in a footnote on the Information Mediator.",
+      "revision": "Draft V1.0 for public comment; 254 pages; checked 2026-12-04"
+    },
+    {
+      "url": "https://hl7.org/fhir/R4/",
+      "title": "HL7 FHIR R4",
+      "position": "The FHIR 4.0.1 specification, a standard for health data exchange based on resources, profiles and implementation guides.",
+      "revision": "FHIR 4.0.1; checked 2026-12-04"
+    },
+    {
+      "url": "https://specifications.openehr.org/",
+      "title": "openEHR Specifications",
+      "position": "Describes openEHR as a model-driven specification with a reference model, archetypes and templates that separate clinical semantics from software; the archetype formalism is adopted by ISO 13606-2:2019.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://guides.ohie.org/arch-spec/",
+      "title": "OpenHIE Architecture Specification",
+      "position": "The OpenHIE architecture specification, a prior health information exchange architecture that the DPI-H draft says it builds on.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://smart.who.int/",
+      "title": "WHO SMART Guidelines",
+      "position": "Lists SMART Guideline publications with Digital Adaptation Kits (L2), their components and FHIR Implementation Guides (L3).",
+      "revision": "Page last updated November 2025; checked 2026-12-04"
+    },
+    {
+      "url": "https://specs.govstack.global/technical-specifications/building-blocks",
+      "title": "GovStack Building Blocks",
+      "position": "Lists the horizontal building blocks, including Identity, Consent, Information Mediator, Messaging, Payments and Workflow.",
+      "revision": "26Q1.3; checked 2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dpi-h-two-layers",
+      "text": "The DPI-H draft organises national digital health infrastructure into a foundational metadata-registry layer and a business services layer."
+    },
+    {
+      "id": "dpi-h-twelve-components",
+      "text": "The draft names twelve application components, including client, facility, workforce and product registries, a lifelong health record, terminology and information-model services, decision support, benefits and supplier registries, an HMIS and surveillance."
+    },
+    {
+      "id": "fhir-recommended",
+      "text": "The draft recommends FHIR as the framework for health data exchange and services."
+    },
+    {
+      "id": "clinical-standards",
+      "text": "The draft names openEHR archetypes and templates, IHE profiles and WHO SMART Guidelines for clinical content, exchange patterns and computable guidance."
+    },
+    {
+      "id": "single-govstack-citation",
+      "text": "The draft cites GovStack once, in a footnote on the Information Mediator, and does not map its components to GovStack building blocks."
+    },
+    {
+      "id": "conformance-three-levels",
+      "text": "The draft distinguishes conformance of systems, conformance of the architecture and achievement of health goals."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "dpi-h-two-layers",
+      "summary": "Section 2.1 describes the two layers: metadata registries and foundational components, and the business services layer.",
+      "limitations": "The document is a draft for public comment, not a final WHO/ITU standard.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "dpi-h-twelve-components",
+      "summary": "Appendix C lists the components by name under the foundational and business services layers.",
+      "limitations": "The appendix describes components; it does not show that any country has implemented all twelve.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "fhir-recommended",
+      "summary": "Section 4.3.3 is headed 'Services and Transactions: FHIR as the Recommended Framework' and the draft refers to FHIR-based approaches as the direction of travel.",
+      "limitations": "The draft qualifies the recommendation by local readiness and allows lighter-weight formats with a progression path.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "clinical-standards",
+      "summary": "The glossary and content sections name openEHR archetypes and templates, IHE profiles and SMART Guidelines, and show a clinical concept published as either a FHIR StructureDefinition or an openEHR archetype.",
+      "limitations": "Naming a standard is not evidence that a deployment uses it correctly.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "single-govstack-citation",
+      "summary": "A full-text search found one 'GovStack' occurrence, footnote 29 on the Information Mediator; no component mapping or implementation example was found.",
+      "limitations": "A text search can miss a paraphrase or an image; the absence finding is limited to the searchable text.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "conformance-three-levels",
+      "summary": "Section 3.7 distinguishes conformance of systems, conformance of the architecture and whether the architecture is achieving its goals, with outcomes traced through capabilities and components.",
+      "limitations": "The draft sets out a model; it does not publish completed assessments.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-interoperability",
+    "health-open-health-stack",
+    "health-cross-border-data-sharing",
+    "health-procurement-accessibility-ai",
+    "openehr-data-sovereignty-fit",
+    "gdhf-2026-india-nha-abdm",
+    "health-clinical-systems",
+    "who-smart-guidelines",
+    "govstack-dpi-architecture",
+    "govstack-specification-framework",
+    "govstack-procurement",
+    "govstack-health-standards-division-question"
+  ],
+  "next_steps": "When this branch is reconciled with the main branch, link this record to the existing WHO/ITU DPI-H reference-architecture record, which captures the draft's provenance in more detail. Read DPI-H Appendix D on country examples and look for any published implementation that combines GovStack horizontal services with DPI-H components. Ask WHO and GovStack whether a mapping is planned. On merge, relate this record to `govstack-health-relationships`, `health-standards-map` and `fhir-openehr-shared-vocabulary`; the upstream records already analyse the FHIR/openEHR division and should not be duplicated.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the WHO/ITU DPI-H draft, searched it for GovStack and standards references, read the FHIR, openEHR, OpenHIE and SMART pages, and drafted the record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "govstack-health-relationships",
+      "note": "DPI-H detail alongside the preliminary health links."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target": "who-dpi-h-reference-architecture",
+      "note": "The existing DPI-H record holds the provenance; this record adds the component and goal detail."
+    },
+    {
+      "type": "complements",
+      "status": "documented",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target_url": "https://hl7.org/fhir/R4/",
+      "target_label": "HL7 FHIR R4",
+      "claim": "fhir-recommended",
+      "version": "FHIR 4.0.1",
+      "note": "FHIR covers exchange; GovStack covers the horizontal services."
+    },
+    {
+      "type": "complements",
+      "status": "documented",
+      "observed": "2026-12-04",
+      "drafted_by": "model",
+      "target_url": "https://specifications.openehr.org/",
+      "target_label": "openEHR specifications",
+      "claim": "clinical-standards",
+      "version": "AM 2.3.0 and current",
+      "note": "openEHR covers clinical content; GovStack does not."
+    }
+  ]
+}
