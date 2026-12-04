@@ -42,7 +42,7 @@ separate human decision.
 | Working branch | `main`; `terminology-interop` can be deleted after confirming the merge |
 | Open PRs | #46 (1 commit, 1 file); #48 merged with this handover |
 | Open issue | #45 — 27 GovStack/health records and 8 staged updates |
-| Records | 139 (85 approved, 54 pending) |
+| Records | 140 (85 approved, 55 pending) |
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
 | Tests | 442 pass |
 | Validation | 0 errors, 1 pre-existing warning (`indian` in `gdhf-2026-ai-commons-day-two`) |
