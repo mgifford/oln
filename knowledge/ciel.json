@@ -1,0 +1,127 @@
+{
+  "id": "ciel",
+  "type": "resource",
+  "title": "CIEL: a CC BY 4.0 clinical concept dictionary, now managed in OCL",
+  "summary": "CIEL (Columbia International eHealth Laboratory) is a clinical interface terminology of more than 55,000 concepts used mainly in low- and middle-income countries and OpenMRS. It is licensed CC BY 4.0, with third-party lexical codes excluded, and is distributed monthly. Since October 2026 it has been managed entirely in OCL; it is a Digital Public Good. It maps to ICD, SNOMED CT and LOINC but is not itself a standard or a terminology server.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing",
+    "digital-public-goods"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://openconceptlab.org/blog/ciel-bridging-terminology-for-the-global-community",
+      "title": "CIEL: Bridging Terminology for the Global Community",
+      "revision": "read 2026-12-04",
+      "position": "CIEL is a dictionary of over 53,000 concepts relevant to LMIC health information systems, including diagnoses, procedures, medications and lab tests. It is distributed monthly and was historically provided to OpenMRS through a flat file; it is now on OCL."
+    },
+    {
+      "url": "https://openconceptlab.org/blog/ciel-managed-entirely-in-ocl",
+      "title": "CIEL and OCL Reach a Major Milestone: CIEL Is Now Managed Entirely in OCL",
+      "revision": "read 2026-12-04",
+      "position": "Since October 2026 CIEL lives entirely in OCL, with release-to-release change tracking, full concept metadata and SQL dumps. It is free and open source."
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/a/11053",
+      "title": "CIEL terminology | Digital Public Goods Alliance",
+      "revision": "read 2026-12-04",
+      "position": "CIEL is listed as a Digital Public Good. The entry says the dictionary is licensed CC BY 4.0; third-party lexical codes may carry their own rights and no licence is conveyed for them."
+    },
+    {
+      "url": "https://kghub.org/kg-registry/resource/ciel/ciel.html",
+      "title": "CIEL - Columbia International eHealth Laboratory",
+      "revision": "read 2026-12-04",
+      "position": "The registry describes CIEL as a concept dictionary with over 55,000 concepts and mappings to standard code systems, distributed monthly via OCL."
+    },
+    {
+      "url": "https://github.com/OpenConceptLab/ocl_user_wiki/wiki/CIEL-Legal-Terms-and-License",
+      "title": "CIEL Legal Terms and License",
+      "revision": "read 2026-12-04",
+      "position": "An older OCL wiki page describes non-commercial use conditions for CIEL. This conflicts with the CC BY 4.0 statements on the DPGA and Global Goods Guidebook entries."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ciel-licence",
+      "text": "CIEL is licensed CC BY 4.0 according to its Digital Public Goods entry and the Global Goods Guidebook; third-party lexical codes are excluded from that licence."
+    },
+    {
+      "id": "ciel-scope",
+      "text": "CIEL contains more than 55,000 concepts, is distributed monthly, maps to ICD, SNOMED CT and LOINC, and is used by OpenMRS."
+    },
+    {
+      "id": "ciel-licence-conflict",
+      "text": "An older OCL wiki page states non-commercial conditions for CIEL, which conflicts with the CC BY 4.0 statements; the discrepancy is unresolved."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://app.digitalpublicgoods.net/a/11053",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ciel-licence",
+      "summary": "The DPGA entry states CC BY 4.0 and excludes third-party lexical codes from the licence.",
+      "limitations": "The DPGA listing is a recognition record, not a legal opinion; the CIEL source files were not inspected.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://openconceptlab.org/blog/ciel-managed-entirely-in-ocl",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ciel-scope",
+      "summary": "The post says CIEL is now managed entirely in OCL and describes release tracking, metadata and SQL dumps.",
+      "limitations": "OCL's announcement; the release files were not downloaded.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/OpenConceptLab/ocl_user_wiki/wiki/CIEL-Legal-Terms-and-License",
+      "type": "primary-documentation",
+      "stance": "challenges",
+      "claim": "ciel-licence-conflict",
+      "summary": "The wiki page describes non-commercial use conditions, which conflicts with CC BY 4.0.",
+      "limitations": "Wiki pages can be stale; the current authoritative licence should be confirmed with CIEL/OCL.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "ocl-open-concept-lab",
+    "ocl-online-services",
+    "snomed-ct",
+    "terminology-content-licensing",
+    "occ-terminology-architecture",
+    "health-terminology-ecosystem"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "snomed-ct",
+      "note": "CIEL provides interface terms and mappings; it is not a SNOMED CT edition."
+    },
+    {
+      "type": "depends-on",
+      "status": "proposed",
+      "target": "ocl-online-services",
+      "note": "CIEL is now managed and distributed through OCL, but the content licence is separate from OCL software."
+    }
+  ],
+  "notes": "CIEL is not a standard. It is a curated interface dictionary that sits between clinical applications and standards: it gives implementers a practical concept set and mappings, not a formal ontology. That is why it is central to OpenMRS and many LMIC deployments.\n\nThe licence conflict matters. DPGA and the Global Goods Guidebook say CC BY 4.0; an older OCL wiki page describes non-commercial terms. A project that needs to redistribute CIEL should ask CIEL/OCL for the current licence and keep the third-party-code caveat. Do not resolve the conflict by assuming the more permissive text.\n\nCIEL is absent from OCC's software catalogue. That is a gap: OCC's OpenMRS/LMIC story is incomplete without the dictionary those implementations actually use.",
+  "next_steps": "Ask CIEL/OCL to confirm the current licence and the third-party-code carve-out. Download a monthly release and check the mapping coverage. Add CIEL to the OCC evaluation if OpenMRS is in scope.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read OCL CIEL posts, the DPGA entry, the KG registry and the older OCL wiki page on 2026-12-04. The release files were not downloaded; the licence conflict is unresolved."
+}

@@ -1,0 +1,183 @@
+{
+  "id": "terminology-content-licensing",
+  "type": "resource",
+  "title": "Terminology licensing: open software does not open the content",
+  "summary": "Open-source terminology servers do not make their content open. OCL software is MPL-2.0, but OCL Online content follows each publisher's licence and paid services are proprietary. Snowstorm is Apache-2.0, but SNOMED CT content needs a member or non-member licence; the GPS is CC BY-ND 4.0. CIEL is CC BY 4.0; LOINC and UCUM have custom free-but-restrictive licences; ICD-11 is CC BY-ND 3.0 IGO; openEHR specifications are CC BY-ND 3.0 and archetypes CC BY-SA. NoDerivatives terms constrain translations, extensions and modified redistribution.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing",
+    "digital-public-goods",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://github.com/OpenConceptLab/.github/blob/main/DIGITAL-PUBLIC-GOOD.md",
+      "title": "The OCL Digital Public Good",
+      "revision": "read 2026-12-04",
+      "position": "OCL code is MPL-2.0 with the OCL Healthcare Disclaimer; documentation is CC BY 4.0; OCL Online paid services are proprietary; content is licensed by its publishers."
+    },
+    {
+      "url": "https://openconceptlab.org/terms-of-use",
+      "title": "OCL Terms of Use",
+      "revision": "read 2026-12-04",
+      "position": "OCL hosts content; publishers own it and their stated licences govern use; absent a licence, permission should not be assumed."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/LICENSE.md",
+      "title": "Snowstorm LICENSE.md",
+      "revision": "read 2026-12-04",
+      "position": "Snowstorm is Apache-2.0."
+    },
+    {
+      "url": "https://www.snomed.org/licensing",
+      "title": "Licensing | SNOMED",
+      "revision": "read 2026-12-04",
+      "position": "Full SNOMED CT in non-member territories needs an annual licence and statement of usage; fees are by World Bank income band."
+    },
+    {
+      "url": "https://www.snomed.org/gps",
+      "title": "GPS | SNOMED International",
+      "revision": "read 2026-12-04",
+      "position": "The GPS is CC BY-ND 4.0 and free worldwide, without membership or affiliate licence."
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/a/11053",
+      "title": "CIEL terminology | Digital Public Goods Alliance",
+      "revision": "read 2026-12-04",
+      "position": "CIEL is listed as CC BY 4.0; third-party lexical codes are excluded."
+    },
+    {
+      "url": "https://loinc.org/kb/license/",
+      "title": "LOINC License",
+      "revision": "read 2026-12-04",
+      "position": "LOINC is free to use, copy and distribute for commercial or non-commercial purposes, with attribution and a prohibition on changing LOINC content or creating another vocabulary standard from it."
+    },
+    {
+      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "title": "ICD-11 License",
+      "revision": "read 2026-12-04",
+      "position": "ICD-11 is licensed CC BY-ND 3.0 IGO."
+    },
+    {
+      "url": "https://ucum.org/license",
+      "title": "UCUM Copyright Notice and License",
+      "revision": "read 2026-12-04",
+      "position": "UCUM is free of charge but forbids derivatives, modification and use to create a different units standard; attribution is required."
+    },
+    {
+      "url": "https://specifications.openehr.org/",
+      "title": "openEHR specifications",
+      "revision": "read 2026-12-04",
+      "position": "openEHR specifications are published under CC BY-ND 3.0; archetypes use CC BY-SA (per openEHR licensing policy)."
+    },
+    {
+      "url": "https://discourse.openehr.org/t/community-consultation-openehr-licensing-changes-policy/11688/5",
+      "title": "openEHR licensing changes policy (community consultation)",
+      "revision": "read 2026-12-04",
+      "position": "The openEHR Foundation says it uses CC BY-SA for archetypes and CC BY-ND for specifications and other technical documentation."
+    }
+  ],
+  "claims": [
+    {
+      "id": "licensing-separation",
+      "text": "An open-source terminology server licence does not grant rights to the terminology content it serves; OCL, Snowstorm, SNOMED CT, GPS, CIEL, LOINC, ICD-11, UCUM and openEHR each have separate terms."
+    },
+    {
+      "id": "licensing-nd",
+      "text": "Several important resources use NoDerivatives terms (GPS CC BY-ND 4.0, ICD-11 CC BY-ND 3.0 IGO, UCUM no derivatives, openEHR specifications CC BY-ND 3.0), which constrains translations, national extensions and modified redistribution."
+    },
+    {
+      "id": "licensing-member",
+      "text": "Full SNOMED CT outside member countries requires an annual licence and fees; the GPS is free but lacks the semantic structure needed for many uses."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/OpenConceptLab/.github/blob/main/DIGITAL-PUBLIC-GOOD.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-separation",
+      "summary": "The OCL DPG rule separates MPL-2.0 code, CC BY 4.0 docs and publisher-licensed content, and calls OCL Online paid services proprietary.",
+      "limitations": "A project policy, not a legal opinion.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.snomed.org/licensing",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-member",
+      "summary": "The licensing page states the annual licence, statement of usage and fee bands for non-member territories.",
+      "limitations": "Fees can change; web and mobile uses are quoted separately.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.snomed.org/gps",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-nd",
+      "summary": "The GPS page states CC BY-ND 4.0 and the no-modification condition.",
+      "limitations": "SNOMED International's own description; the release files were not downloaded.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://loinc.org/kb/license/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-separation",
+      "summary": "LOINC permits free use and redistribution with attribution but forbids changing LOINC or creating another vocabulary standard from it.",
+      "limitations": "The licence page was fetched through a documentation mirror; the PDF was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-nd",
+      "summary": "The ICD-11 API licence page states CC BY-ND 3.0 IGO.",
+      "limitations": "The full licence PDF was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://ucum.org/license",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "licensing-nd",
+      "summary": "The UCUM licence forbids derivatives, modification and competing units standards.",
+      "limitations": "The licence is a custom text, not an OSI licence.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "ocl-open-concept-lab",
+    "ocl-terminology-toolkit",
+    "ocl-online-services",
+    "snomed-international",
+    "snomed-ct",
+    "snomed-global-patient-set",
+    "ciel",
+    "occ-terminology-architecture",
+    "health-terminology-ecosystem"
+  ],
+  "notes": "The core lesson is a separation of layers:\n\n1. Server software: OCL MPL-2.0, Snowstorm Apache-2.0. These licences cover code, not content.\n2. Hosted service: OCL Online has plan terms, API authentication and proprietary paid features; Snowstorm has no hosted service from SNOMED International.\n3. Terminology content: SNOMED CT member/non-member licences, GPS CC BY-ND 4.0, CIEL CC BY 4.0, LOINC custom, ICD-11 CC BY-ND 3.0 IGO, UCUM custom no-derivatives.\n4. Clinical models: openEHR specifications CC BY-ND 3.0, archetypes CC BY-SA.\n\nNoDerivatives is not the same as \"no commercial use\". It allows commercial use of the unmodified work but blocks adapted redistributions. That distinction matters for a country that wants to translate or extend a terminology. CC BY 4.0 (CIEL) allows adaptation with attribution; CC BY-ND (GPS, ICD, UCUM, openEHR specs) does not.\n\nWhat is unresolved. The CIEL licence conflict (older OCL wiki non-commercial wording vs CC BY 4.0) is recorded in the CIEL record. The exact SNOMED member/non-member rules for national extensions and translations need a legal reading, not this summary.",
+  "next_steps": "Ask SNOMED International and CIEL/OCL to confirm the current terms for national extensions and translations. Check whether the GPS can be used in a FHIR ValueSet without a separate SNOMED licence. Review OCC's content-licensing assumptions against this table.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read OCL, Snowstorm, SNOMED, GPS, CIEL, LOINC, ICD-11, UCUM and openEHR pages on 2026-12-04. This is not legal advice; several licence PDFs were not read in full."
+}

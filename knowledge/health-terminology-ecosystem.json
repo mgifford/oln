@@ -1,0 +1,237 @@
+{
+  "id": "health-terminology-ecosystem",
+  "type": "resource",
+  "title": "The clinical terminology ecosystem: standards, servers and platforms",
+  "summary": "The terminology ecosystem separates meanings, models, exchange and applications. LOINC covers laboratory tests and observations; ICD classifies disease for reporting; UCUM defines units; openEHR models clinical data; FHIR exchanges it; OpenHIE specifies HIE components; OpenMRS, DHIS2 and OpenSRP are applications; GovStack supplies reusable government building blocks; the DPGA recognises digital public goods. Their licences differ, and documented integration is uneven.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing",
+    "digital-public-goods",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://loinc.org/kb/license/",
+      "title": "LOINC License",
+      "revision": "read 2026-12-04",
+      "position": "LOINC is free to use, copy and distribute with attribution; it forbids changing LOINC content or creating another vocabulary standard from it."
+    },
+    {
+      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "title": "ICD-11 License",
+      "revision": "read 2026-12-04",
+      "position": "ICD-11 is CC BY-ND 3.0 IGO."
+    },
+    {
+      "url": "https://ucum.org/license",
+      "title": "UCUM License",
+      "revision": "read 2026-12-04",
+      "position": "UCUM is free of charge but forbids derivatives and modification; attribution is required."
+    },
+    {
+      "url": "https://ohie.org/practice-area/clinical-terminology/",
+      "title": "OpenHIE Clinical Terminology Services",
+      "revision": "read 2026-12-04",
+      "position": "OpenHIE has a clinical terminology practice area, terminology service workflows and a Terminology Clearinghouse; the site is CC BY 4.0."
+    },
+    {
+      "url": "https://ohie.org/architecture-specification/",
+      "title": "OpenHIE Architecture Specification",
+      "revision": "read 2026-12-04",
+      "position": "OpenHIE specifies a terminology service alongside client, facility and health worker registries, an interoperability layer and a shared health record."
+    },
+    {
+      "url": "https://openmrs.org/",
+      "title": "OpenMRS",
+      "revision": "read 2026-12-04",
+      "position": "OpenMRS is a global community building electronic medical records; its core is MPL-2.0 and it uses concept dictionaries such as CIEL."
+    },
+    {
+      "url": "https://dhis2.org/",
+      "title": "DHIS2",
+      "revision": "read 2026-12-04",
+      "position": "DHIS2 is a health information management platform for collection, validation, analysis and reporting; its core is BSD-3-Clause."
+    },
+    {
+      "url": "https://opensrp.io/",
+      "title": "OpenSRP",
+      "revision": "read 2026-12-04",
+      "position": "OpenSRP describes itself as an open-source, FHIR-native platform for frontline health workers; the server core is Apache-2.0."
+    },
+    {
+      "url": "https://specifications.openehr.org/",
+      "title": "openEHR specifications",
+      "revision": "read 2026-12-04",
+      "position": "openEHR specifications are CC BY-ND 3.0; archetypes are CC BY-SA."
+    },
+    {
+      "url": "https://github.com/ehrbase/ehrbase",
+      "title": "ehrbase/ehrbase",
+      "revision": "read 2026-12-04",
+      "position": "EHRbase is an Apache-2.0 openEHR server."
+    },
+    {
+      "url": "https://govstack.global/",
+      "title": "GovStack",
+      "revision": "read 2026-12-04",
+      "position": "GovStack develops reusable digital government building blocks and specifications."
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/",
+      "title": "Digital Public Goods Alliance",
+      "revision": "read 2026-12-04",
+      "position": "The DPGA maintains the DPG Standard and registry."
+    },
+    {
+      "url": "https://github.com/openmrs/openmrs-core",
+      "title": "openmrs/openmrs-core",
+      "revision": "read 2026-12-04",
+      "position": "GitHub reports the OpenMRS core under the Mozilla Public License 2.0 and active development in December 2026."
+    },
+    {
+      "url": "https://github.com/dhis2/dhis2-core",
+      "title": "dhis2/dhis2-core",
+      "revision": "read 2026-12-04",
+      "position": "GitHub reports the DHIS2 core under BSD-3-Clause and active development in December 2026."
+    },
+    {
+      "url": "https://github.com/opensrp/opensrp-server-core",
+      "title": "opensrp/opensrp-server-core",
+      "revision": "read 2026-12-04",
+      "position": "The OpenSRP server core LICENSE is Apache-2.0."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ecosystem-roles",
+      "text": "LOINC covers laboratory/observations, ICD classifies disease for reporting, UCUM defines units, openEHR models clinical data, FHIR exchanges it, OpenHIE specifies HIE components, OpenMRS/DHIS2/OpenSRP are applications, GovStack provides government building blocks, and DPGA recognises digital public goods."
+    },
+    {
+      "id": "ecosystem-licences",
+      "text": "LOINC and UCUM use custom free-but-restrictive licences; ICD-11 is CC BY-ND 3.0 IGO; openEHR specifications are CC BY-ND 3.0 and archetypes CC BY-SA; OpenMRS is MPL-2.0; DHIS2 is BSD-3-Clause; OpenSRP is Apache-2.0."
+    },
+    {
+      "id": "ecosystem-integration",
+      "text": "Documented integration varies: OpenMRS-OCL-CIEL and DHIS2/OpenHIE terminology links are documented; OpenSRP is FHIR-native but no evidence was found that it uses OCL or SNOMED CT."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://ohie.org/architecture-specification/",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "ecosystem-roles",
+      "summary": "The architecture specification lists the terminology service, registries, interoperability layer and shared health record as components.",
+      "limitations": "The guide is large; only the component list was checked.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://loinc.org/kb/license/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ecosystem-licences",
+      "summary": "LOINC permits use and redistribution with attribution but forbids modification and competing standards.",
+      "limitations": "The licence PDF was not read in full.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://ucum.org/license",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ecosystem-licences",
+      "summary": "UCUM forbids derivatives and modification.",
+      "limitations": "A custom licence, not OSI-approved.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ecosystem-licences",
+      "summary": "ICD-11 is CC BY-ND 3.0 IGO.",
+      "limitations": "The full licence PDF was not read.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://opensrp.io/",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "ecosystem-integration",
+      "summary": "OpenSRP describes itself as FHIR-native; no OCL/SNOMED integration was found on the site.",
+      "limitations": "Absence of evidence on the home page is not proof of no integration.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/openmrs/openmrs-core",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ecosystem-licences",
+      "summary": "GitHub identifies MPL-2.0 for OpenMRS core.",
+      "limitations": "The licence file was read via GitHub metadata/raw LICENSE; the whole repository was not audited.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/dhis2/dhis2-core",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ecosystem-licences",
+      "summary": "GitHub identifies BSD-3-Clause for DHIS2 core.",
+      "limitations": "The licence file was not read in full.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/opensrp/opensrp-server-core",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ecosystem-licences",
+      "summary": "The OpenSRP server core LICENSE is Apache-2.0.",
+      "limitations": "Only the server core was checked; OpenSRP 3 components may differ.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "snomed-ct",
+    "snomed-global-patient-set",
+    "ciel",
+    "openehr",
+    "ehrbase",
+    "ocl-open-concept-lab",
+    "terminology-content-licensing",
+    "occ-terminology-architecture",
+    "govstack-lifecycle",
+    "health-interoperability",
+    "health-standards-map"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "health-standards-map",
+      "note": "The standards map starts from where each standard starts; this record starts from the terminology/server/application layers."
+    }
+  ],
+  "notes": "This is a map, not a taxonomy. The useful distinction is by job:\n\n- Meaning: SNOMED CT (clinical concepts), LOINC (observations), ICD (classification/reporting), UCUM (units), CIEL (interface dictionary).\n- Model: openEHR archetypes/templates; FHIR resources/profiles.\n- Exchange: FHIR; OpenHIE architecture and IHE profiles.\n- Application: OpenMRS (EMR), DHIS2 (HMIS), OpenSRP (frontline).\n- Reusable government infrastructure: GovStack building blocks.\n- Recognition: DPGA.\n\nLicences are not uniform. LOINC and UCUM are free but restrictive; ICD-11 is CC BY-ND; openEHR specifications are CC BY-ND and archetypes CC BY-SA; OpenMRS is MPL-2.0; DHIS2 is BSD-3; OpenSRP is Apache-2.0. A \"global health stack\" that mixes them needs a licence matrix, not a single open-source label.\n\nIntegration evidence is uneven. OpenMRS/OCL/CIEL is the strongest documented chain. DHIS2 and OpenHIE have terminology and interoperability documentation. OpenSRP is FHIR-native, but no OCL/SNOMED integration was found. Do not infer integration from architectural compatibility.",
+  "next_steps": "Add a licence and integration column to the OCC catalogue for each entity. Verify OpenMRS's current OCL module and CIEL release. Check OpenSRP's FHIR terminology use. Check whether OpenHIE's terminology service has a reference implementation.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "verification_note": "Read the official pages and licences on 2026-12-04. Some licence PDFs and the full OpenHIE guide were not read. Integration claims are limited to what the sources state."
+}
