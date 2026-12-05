@@ -9,6 +9,7 @@ the remote server in workers/mcp loads too. Both are checked against the same fi
 tests/fixtures/mcp, so the local and remote servers answer the same way.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,7 +51,171 @@ def _rows(root):
 
 def _url(root, record_id):
     base = (_cfg(root).get('base_url') or '').rstrip('/')
-    return f'{base}/index.html#{record_id}' if base else f'index.html#{record_id}'
+    return f'{base}/records/{record_id}/' if base else f'records/{record_id}/'
+
+
+def _snapshot(root):
+    path = Path(root) / 'site/federation.json'
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding='utf-8')).get('snapshot_id')
+    except ValueError:
+        return None
+
+
+def _citation(root, record):
+    cfg = _cfg(root)
+    author = cfg.get('maintainer')
+    if isinstance(author, dict):
+        author = author.get('name')
+    author = author or cfg.get('name', '')
+    date = record.get('updated_at') or record.get('captured_at') or ''
+    suffix = f', {date}' if date else ''
+    title = str(record.get('title', record['id'])).rstrip(' .!?')
+    text = (f'{author}. "{title}." {cfg.get("name", "")}'
+            f'{suffix}. {_url(root, record["id"])}')
+    citation = {'text': text, 'identifier': record['id'], 'url': _url(root, record['id'])}
+    snapshot = _snapshot(root)
+    if snapshot:
+        citation['snapshot'] = snapshot
+    return citation
+
+
+def _record_payload(root, record):
+    payload = dict(record)
+    payload['url'] = _url(root, record['id'])
+    payload['citation'] = _citation(root, record)
+    snapshot = _snapshot(root)
+    if snapshot:
+        payload['snapshot'] = snapshot
+    return payload
+
+
+STOPWORDS = frozenset('''a an and are as at be been but by can could do does for from
+how in into is it its of on or should that the their them then there these this to was
+were what when where which who why will with would about each other between over under'''.split())
+
+
+def _terms(query):
+    terms = []
+    for term in re.findall(r'[a-z0-9]+', (query or '').lower()):
+        if term in STOPWORDS:
+            continue
+        if len(term) > 4 and term.endswith('s') and not term.endswith('ss'):
+            term = term[:-1]
+        terms.append(term)
+    return terms
+
+
+def _score(record, terms):
+    """Return (weighted score, number of query terms matched).
+
+    A partial match is still useful for a natural-language question; the caller ranks
+    records by how many terms matched before the weighted score.
+    """
+    title = str(record.get('title') or '').lower()
+    summary = str(record.get('summary') or '').lower()
+    notes = str(record.get('notes') or '').lower()
+    topics = ' '.join(str(item) for item in record.get('topics') or []).lower()
+    kind = str(record.get('type') or '').lower()
+    rid = str(record.get('id') or '').lower()
+    score = 0
+    matched = 0
+    for term in terms:
+        if term in title:
+            score += 8
+            matched += 1
+        elif term in summary:
+            score += 4
+            matched += 1
+        elif term in topics:
+            score += 3
+            matched += 1
+        elif term in kind:
+            score += 3
+            matched += 1
+        elif term in notes:
+            score += 2
+            matched += 1
+        elif term in rid:
+            score += 2
+            matched += 1
+    return score, matched
+
+
+def _offset(args, maximum):
+    value = args.get('offset', 0)
+    if not isinstance(value, int) or isinstance(value, bool):
+        value = 0
+    return min(max(value, 0), maximum)
+
+
+def _list_item(root, record):
+    item = {'id': record['id'], 'title': record.get('title', ''),
+            'summary': record.get('summary', ''), 'type': record.get('type', ''),
+            'topics': record.get('topics', []),
+            'verification': record.get('verification', 'unverified'),
+            'review_status': record.get('review_status', ''),
+            'updated_at': record.get('updated_at'), 'url': _url(root, record['id'])}
+    if record.get('question_status'):
+        item['question_status'] = record['question_status']
+    return item
+
+
+def _filtered(rows, args):
+    kind = str(args.get('type') or '').strip().lower()
+    topic = str(args.get('topic') or '').strip().lower()
+    verification = str(args.get('verification') or '').strip().lower()
+    question = str(args.get('question_status') or '').strip().lower()
+    for record in rows:
+        if kind and str(record.get('type', '')).lower() != kind:
+            continue
+        if topic and topic not in [str(value).lower() for value in record.get('topics') or []]:
+            continue
+        if verification and str(record.get('verification', '')).lower() != verification:
+            continue
+        if question and str(record.get('question_status', '')).lower() != question:
+            continue
+        yield record
+
+
+def _topics_payload(root):
+    cfg = _cfg(root)
+    base = (cfg.get('base_url') or '').rstrip('/')
+    meta = {}
+    path = Path(root) / 'site/topics.json'
+    if path.exists():
+        try:
+            for item in json.loads(path.read_text(encoding='utf-8')).get('topics', []):
+                if isinstance(item, dict) and item.get('id'):
+                    meta[item['id']] = item
+        except ValueError:
+            pass
+    labels = {}
+    topic_path = Path(root) / 'config/topics.json'
+    if topic_path.exists():
+        try:
+            data = json.loads(topic_path.read_text(encoding='utf-8'))
+            labels = {item['id']: item for item in data.get('topics', [])
+                      if isinstance(item, dict) and item.get('id')}
+        except ValueError:
+            pass
+    counts = {}
+    for record in _rows(root):
+        for topic in record.get('topics') or []:
+            key = str(topic).strip().lower()
+            counts[key] = counts.get(key, 0) + 1
+    result = []
+    for topic in sorted(set(meta) | set(counts) | set(labels)):
+        entry = meta.get(topic, {})
+        label = entry.get('label') or labels.get(topic, {}).get('label') or topic
+        description = entry.get('description') or labels.get(topic, {}).get('description', '')
+        result.append({'id': topic, 'label': label, 'description': description,
+                       'records': counts.get(topic, 0),
+                       'url': entry.get('url') or (f'{base}/topics/{topic}.html' if base
+                                                   else f'topics/{topic}.html')})
+    return result
 
 
 def _arguments(name, args):
@@ -78,9 +243,7 @@ def _arguments(name, args):
                 raise RpcError(INVALID_PARAMS,
                                f"argument {key!r} is longer than {spec['maxLength']} characters")
         elif spec['type'] == 'integer':
-            if isinstance(value, float) and value.is_integer():
-                value = int(value)
-            if isinstance(value, bool) or not isinstance(value, int):
+            if not isinstance(value, int) or isinstance(value, bool):
                 raise RpcError(INVALID_PARAMS, f'argument {key!r} must be an integer')
         checked[key] = value
     return checked
@@ -124,24 +287,45 @@ def _call(root, name, args):
         raise RpcError(INVALID_PARAMS, f'unknown tool {name!r}')
     args = _arguments(name, args)
     if name == 'search_records':
-        rows = _rows(root)
-        query = args.get('query', '').strip().lower()
-        topic = args.get('topic', '').strip().lower()
         limit = _int(args, 'limit', LIMITS['search_default'], LIMITS['search_max'])
+        offset = _offset(args, LIMITS['offset_max'])
+        terms = _terms(args.get('query', ''))
+        scored = []
+        for record in _filtered(_rows(root), args):
+            score, matched = _score(record, terms)
+            if terms and matched == 0:
+                continue
+            scored.append((matched, score, record))
+        scored.sort(key=lambda item: (-item[0], -item[1], item[2].get('title', '').lower(),
+                                      item[2]['id']))
+        return _text_result([_list_item(root, record)
+                             for _matched, _score_value, record in scored[offset:offset + limit]])
+    if name == 'list_records':
+        rows = list(_filtered(_rows(root), args))
+        sort = str(args.get('sort') or 'recent').strip().lower()
+        if sort == 'title':
+            rows.sort(key=lambda record: (record.get('title', '').lower(), record['id']))
+        else:
+            rows.sort(key=lambda record: (record.get('updated_at')
+                                          or record.get('captured_at') or '', record['id']),
+                      reverse=True)
+        limit = _int(args, 'limit', LIMITS['list_default'], LIMITS['list_max'])
+        offset = _offset(args, LIMITS['offset_max'])
+        return _text_result([_list_item(root, record) for record in rows[offset:offset + limit]])
+    if name == 'recent_changes':
+        limit = _int(args, 'limit', LIMITS['changes_default'], LIMITS['changes_max'])
+        since = str(args.get('since') or '').strip()
+        rows = sorted(_rows(root),
+                      key=lambda record: (record.get('updated_at')
+                                          or record.get('captured_at') or '', record['id']),
+                      reverse=True)
         found = []
         for record in rows:
-            if topic and topic not in (str(value).lower()
-                                       for value in record.get('topics', [])):
-                continue
-            haystack = ' '.join(str(record.get(key, '')) for key in
-                                ('id', 'title', 'summary', 'notes'))
-            haystack += ' ' + ' '.join(record.get('topics', []))
-            if query and query not in haystack.lower():
+            date = record.get('updated_at') or record.get('captured_at') or ''
+            if since and date < since:
                 continue
             found.append({'id': record['id'], 'title': record.get('title', ''),
-                          'summary': record.get('summary', ''),
-                          'topics': record.get('topics', []),
-                          'verification': record.get('verification', 'unverified'),
+                          'type': record.get('type', ''), 'updated_at': date,
                           'url': _url(root, record['id'])})
             if len(found) >= limit:
                 break
@@ -149,16 +333,10 @@ def _call(root, name, args):
     if name == 'get_record':
         for record in _rows(root):
             if record['id'] == args['id']:
-                return _text_result(record)
+                return _text_result(_record_payload(root, record))
         raise RpcError(INVALID_PARAMS, f"no approved public record {args['id']!r}")
     if name == 'list_topics':
-        counts = {}
-        for record in _rows(root):
-            for topic in record.get('topics', []):
-                key = str(topic).strip().lower()
-                counts[key] = counts.get(key, 0) + 1
-        return _text_result([{'id': topic, 'records': count}
-                             for topic, count in sorted(counts.items())])
+        return _text_result(_topics_payload(root))
     if name in ('list_sources', 'get_source'):
         catalogue = source_catalogue(_rows(root))
         if name == 'list_sources':
@@ -226,6 +404,13 @@ def _read_resource(root, uri):
         if path.exists():
             return path.read_text(encoding='utf-8')
         return json.dumps({'record_count': len(rows)}, indent=2)
+    if uri == 'oln://topics.json':
+        return _compact({'schema_version': 1, 'topics': _topics_payload(root)})
+    if uri == 'oln://snapshot.json':
+        path = Path(root) / 'site/snapshot.json'
+        if path.exists():
+            return path.read_text(encoding='utf-8')
+        return _compact({'record_count': len(rows)})
     raise RpcError(INVALID_PARAMS, f'unknown resource {uri!r}')
 
 

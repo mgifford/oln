@@ -27,6 +27,7 @@ export interface FakeUpstream {
 export function fakeUpstream(overrides: Record<string, string> = {}): FakeUpstream {
   const files = new Map<string, string>();
   for (const name of ['federation.json', 'resources.json', 'sources.json', 'llms.txt',
+    'topics.json', 'snapshot.json',
     'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json', 'graph/suggestions.json',
     'graph/metrics.json']) {
     files.set(name, fixtureText('site/' + name));

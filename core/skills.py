@@ -220,7 +220,7 @@ def sheet_body_html(cfg, record, prefix='../', licences=None):
     parts.append(f'<h3>Before you use it</h3><ul>{steps}</ul>')
     parts.append('<p>This sheet is generated from a reviewed record. Change the record, not '
                  'the sheet.</p>')
-    parts.append(f'<p class="meta">Record: <a href="{prefix}index.html#{rid}">{rid}</a> | '
+    parts.append(f'<p class="meta">Record: <a href="{prefix}records/{rid}/">{rid}</a> | '
                  f'<a href="{rid}.md">Markdown sheet</a></p>')
     return ''.join(parts)
 

@@ -15,6 +15,8 @@ decision and its limits are in [ADR 0019](../../docs/adr/0019-remote-mcp-reader.
 | `/` | A short documentation page (HTML, no scripts) |
 | `/health` | JSON: status, version, upstream URL, the knowledge snapshot and cache state. To stay cheap it reads only `federation.json` and `graph/manifest.json`, so `resources_verified` is `null` until that instance has loaded `resources.json` for a tool call, then `true` or `false` |
 | `/mcp` | MCP over Streamable HTTP (stateless: POST only; GET and DELETE answer 405) |
+| `/server.json` | The registry-shaped MCP manifest, from the published site |
+| `/server-card` and `/mcp/server-card` | The experimental MCP Server Card, from the published site |
 
 `/health` reports `degraded` when a cached `resources.json` no longer matches the manifest or
 when a cached copy is stale. Each cache entry reports `age_seconds` for the content and
@@ -22,12 +24,13 @@ when a cached copy is stale. Each cache entry reports `age_seconds` for the cont
 
 ## Tools
 
-The same ten tools and four resources as the local stdio server, defined once in
+The same twelve tools and six resources as the local stdio server, defined once in
 [`schemas/mcp-tools.json`](../../schemas/mcp-tools.json) and listed in
-[docs/MCP.md](../../docs/MCP.md): `search_records`, `get_record`, `list_topics`,
-`list_sources`, `get_source`, `get_manifest`, `get_neighbors`, `find_paths`,
-`find_shared_sources`, `get_graph_metrics`; resources `oln://llms.txt`,
-`oln://resources.json`, `oln://sources.json`, `oln://federation.json`.
+[docs/MCP.md](../../docs/MCP.md): `search_records`, `get_record`, `list_records`,
+`recent_changes`, `list_topics`, `list_sources`, `get_source`, `get_manifest`,
+`get_neighbors`, `find_paths`, `find_shared_sources`, `get_graph_metrics`; resources
+`oln://llms.txt`, `oln://resources.json`, `oln://sources.json`, `oln://topics.json`,
+`oln://snapshot.json`, `oln://federation.json`.
 
 Every tool carries `readOnlyHint`, `destructiveHint: false`, `idempotentHint` and
 `openWorldHint: false`, so clients can discover that the interface is read-only.

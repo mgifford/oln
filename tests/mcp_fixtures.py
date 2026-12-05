@@ -29,6 +29,7 @@ from tests.support import node, record  # noqa: E402
 
 FIXTURES = ROOT / 'tests/fixtures/mcp'
 SITE_FILES = ('federation.json', 'resources.json', 'sources.json', 'llms.txt',
+              'topics.json', 'snapshot.json', 'records/index.json',
               'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json',
               'graph/suggestions.json', 'graph/metrics.json')
 
@@ -91,8 +92,15 @@ def _cases():
         tool('search_records', {'query': '', 'topic': 'health'}),
         tool('search_records', {'query': 'HEALTH', 'limit': 1}),
         tool('search_records', {'query': 'a', 'limit': 1000}),
+        tool('search_records', {'query': 'openEHR', 'offset': 1, 'limit': 1}),
         tool('search_records', {'query': 'secret'}),
         tool('search_records', {'query': 'private'}),
+        tool('list_records', {}),
+        tool('list_records', {'type': 'resource', 'limit': 2}),
+        tool('list_records', {'topic': 'health', 'sort': 'title', 'limit': 1}),
+        tool('list_records', {'verification': 'partially-verified'}),
+        tool('recent_changes', {'limit': 2}),
+        tool('recent_changes', {'since': '2026-01-01'}),
         tool('get_record', {'id': 'alpha'}),
         tool('get_record', {'id': 'gamma'}),
         tool('get_record', {'id': 'secret'}),
@@ -130,6 +138,8 @@ def _cases():
         ('resources/read', {'uri': 'oln://llms.txt'}),
         ('resources/read', {'uri': 'oln://resources.json'}),
         ('resources/read', {'uri': 'oln://sources.json'}),
+        ('resources/read', {'uri': 'oln://topics.json'}),
+        ('resources/read', {'uri': 'oln://snapshot.json'}),
         ('resources/read', {'uri': 'oln://federation.json'}),
         ('resources/read', {'uri': 'oln://../../config/node.json'}),
     ]

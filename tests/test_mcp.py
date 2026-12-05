@@ -133,8 +133,11 @@ class TestBounds(unittest.TestCase):
             self.assertEqual(set(ids), {'upper', 'lower'})
             listed = mcp_server.handle(root, 'tools/call',
                                        {'name': 'list_topics', 'arguments': {}})
-            self.assertEqual(json.loads(listed['content'][0]['text']),
-                             [{'id': 'html', 'records': 2}])
+            topics = json.loads(listed['content'][0]['text'])
+            html = [topic for topic in topics if topic['id'] == 'html']
+            self.assertEqual(len(html), 1)
+            self.assertEqual(html[0]['records'], 2)
+            self.assertIn('url', html[0])
 
     def test_source_list_is_short_and_compact_unless_asked(self):
         rows = [record(id=f'r{index}', review_status='approved',

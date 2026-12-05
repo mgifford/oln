@@ -213,13 +213,13 @@ class TestBuild(unittest.TestCase):
             self.assertIn('../index.html', topics_index)
 
             health = (root / 'site/topics/health.html').read_text(encoding='utf-8')
-            self.assertIn('<h2>Health</h2>', health)
+            self.assertIn('<h2>Records in Health</h2>', health)
             self.assertIn('Health record', health)
             self.assertNotIn('Drupal record', health)
             self.assertIn('href="../index.html"', health)
 
             empty = (root / 'site/topics/procurement.html').read_text(encoding='utf-8')
-            self.assertIn('<h2>Procurement</h2>', empty)
+            self.assertIn('<h2>Records in Procurement</h2>', empty)
             self.assertIn('No published records in this topic yet.', empty)
             self.assertIn('Propose a source', empty)
             self.assertIn('Procurement</a> (no records yet)', topics_index)

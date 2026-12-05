@@ -119,7 +119,9 @@ change only. See ADR 0011.
 
 ## Limits
 
-- **No discovery and no subscription state.** A peer is a directory someone hands you.
+- **No peer discovery and no subscription state.** A peer is a directory someone hands you.
+  Machine-readable discovery (`server.json`, `server-card.json`, `discovery.json`) describes
+  this node's public service; it does not discover other OLN nodes or prove their identity.
 - **No incremental sync.** Re-import re-scans the bundle; unchanged records are skipped, but
   changed peer records are not updated automatically.
 - **No authentication.** The hash detects corruption, not a malicious sender.

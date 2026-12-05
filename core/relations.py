@@ -124,7 +124,7 @@ def relation_errors(record):
     return errors
 
 
-def render(record, prefix='', esc=str, titles=None):
+def render(record, prefix='', esc=str, titles=None, record_base=None):
     """HTML list of a record's relations, grouped so proposals never read as findings."""
     relations = [r for r in record.get('relations') or [] if isinstance(r, dict)]
     if not relations:
@@ -138,7 +138,11 @@ def render(record, prefix='', esc=str, titles=None):
                 continue
             if item.get('target'):
                 name = titles.get(item['target'], item['target'])
-                link = f'<a href="{prefix}index.html#{esc(item["target"])}">{esc(name)}</a>'
+                if record_base is None:
+                    href = f'{prefix}index.html#{item["target"]}'
+                else:
+                    href = f'{record_base}{item["target"]}/'
+                link = f'<a href="{esc(href)}">{esc(name)}</a>'
             else:
                 link = (f'<a href="{esc(item["target_url"])}">'
                         f'{esc(item.get("target_label") or item["target_url"])}</a>')

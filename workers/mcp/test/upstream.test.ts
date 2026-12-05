@@ -41,7 +41,8 @@ test('a record lookup does not load the graph, and a graph query does not load t
   const fake = fakeUpstream();
   const target = app(fake);
   await rpc(target, 'tools/call', { name: 'get_record', arguments: { id: 'alpha' } });
-  assert.deepEqual(fake.log.map((entry) => entry.url), [BASE + 'resources.json']);
+  assert.deepEqual(fake.log.map((entry) => entry.url),
+    [BASE + 'resources.json', BASE + 'federation.json']);
   fake.log.length = 0;
   await rpc(target, 'tools/call', { name: 'get_neighbors', arguments: { id: 'alpha' } });
   assert.deepEqual(fake.log.map((entry) => entry.url).sort(),

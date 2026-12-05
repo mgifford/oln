@@ -1,0 +1,741 @@
+{
+  "pages": 128,
+  "failing": 0,
+  "results": [
+    {
+      "path": "api/index.html",
+      "url": "http://127.0.0.1:8123/api/",
+      "violations": []
+    },
+    {
+      "path": "connections.html",
+      "url": "http://127.0.0.1:8123/connections.html",
+      "violations": []
+    },
+    {
+      "path": "contribute.html",
+      "url": "http://127.0.0.1:8123/contribute.html",
+      "violations": []
+    },
+    {
+      "path": "disagreements.html",
+      "url": "http://127.0.0.1:8123/disagreements.html",
+      "violations": []
+    },
+    {
+      "path": "events/ehrcon26.html",
+      "url": "http://127.0.0.1:8123/events/ehrcon26.html",
+      "violations": []
+    },
+    {
+      "path": "events/gdhf-2026.html",
+      "url": "http://127.0.0.1:8123/events/gdhf-2026.html",
+      "violations": []
+    },
+    {
+      "path": "events/index.html",
+      "url": "http://127.0.0.1:8123/events/",
+      "violations": []
+    },
+    {
+      "path": "gaps.html",
+      "url": "http://127.0.0.1:8123/gaps.html",
+      "violations": []
+    },
+    {
+      "path": "guides/index.html",
+      "url": "http://127.0.0.1:8123/guides/",
+      "violations": []
+    },
+    {
+      "path": "guides/procurement/2026-12.html",
+      "url": "http://127.0.0.1:8123/guides/procurement/2026-12.html",
+      "violations": []
+    },
+    {
+      "path": "guides/procurement/index.html",
+      "url": "http://127.0.0.1:8123/guides/procurement/",
+      "violations": []
+    },
+    {
+      "path": "guides/working-with-ai/2026-12.html",
+      "url": "http://127.0.0.1:8123/guides/working-with-ai/2026-12.html",
+      "violations": []
+    },
+    {
+      "path": "guides/working-with-ai/index.html",
+      "url": "http://127.0.0.1:8123/guides/working-with-ai/",
+      "violations": []
+    },
+    {
+      "path": "index.html",
+      "url": "http://127.0.0.1:8123/",
+      "violations": []
+    },
+    {
+      "path": "records/accessibility-md/index.html",
+      "url": "http://127.0.0.1:8123/records/accessibility-md/",
+      "violations": []
+    },
+    {
+      "path": "records/accessibility-skills/index.html",
+      "url": "http://127.0.0.1:8123/records/accessibility-skills/",
+      "violations": []
+    },
+    {
+      "path": "records/axe/index.html",
+      "url": "http://127.0.0.1:8123/records/axe/",
+      "violations": []
+    },
+    {
+      "path": "records/disabled-controls-question/index.html",
+      "url": "http://127.0.0.1:8123/records/disabled-controls-question/",
+      "violations": []
+    },
+    {
+      "path": "records/dpg-maturity-assessment/index.html",
+      "url": "http://127.0.0.1:8123/records/dpg-maturity-assessment/",
+      "violations": []
+    },
+    {
+      "path": "records/dpg-registry-health-lesson/index.html",
+      "url": "http://127.0.0.1:8123/records/dpg-registry-health-lesson/",
+      "violations": []
+    },
+    {
+      "path": "records/dpg-registry-health/index.html",
+      "url": "http://127.0.0.1:8123/records/dpg-registry-health/",
+      "violations": []
+    },
+    {
+      "path": "records/drupal-accessibility/index.html",
+      "url": "http://127.0.0.1:8123/records/drupal-accessibility/",
+      "violations": []
+    },
+    {
+      "path": "records/drupal-core-lab/index.html",
+      "url": "http://127.0.0.1:8123/records/drupal-core-lab/",
+      "violations": []
+    },
+    {
+      "path": "records/ehrcon26-summary/index.html",
+      "url": "http://127.0.0.1:8123/records/ehrcon26-summary/",
+      "violations": []
+    },
+    {
+      "path": "records/fhir-openehr-shared-vocabulary/index.html",
+      "url": "http://127.0.0.1:8123/records/fhir-openehr-shared-vocabulary/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-ai-commons-day-two/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-ai-commons-day-two/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-exhibit-leads/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-exhibit-leads/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-india-nha-abdm/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-india-nha-abdm/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-ohs-foundation-session/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-ohs-foundation-session/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-open-models-panel/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-open-models-panel/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-open-source-repositories/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-open-source-repositories/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-open-source-status/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-open-source-status/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-policy-dialogue/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-policy-dialogue/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-poster-leads/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-poster-leads/",
+      "violations": []
+    },
+    {
+      "path": "records/gdhf-2026-summary/index.html",
+      "url": "http://127.0.0.1:8123/records/gdhf-2026-summary/",
+      "violations": []
+    },
+    {
+      "path": "records/goose-sighting/index.html",
+      "url": "http://127.0.0.1:8123/records/goose-sighting/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-conference-reports/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-conference-reports/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-digital-public-goods/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-digital-public-goods/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-evaluation-questions/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-evaluation-questions/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-governance-funding/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-governance-funding/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-implementations/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-implementations/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-licensing/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-licensing/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-procurement/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-procurement/",
+      "violations": []
+    },
+    {
+      "path": "records/gov-oss-usability-sustainability-sovereignty/index.html",
+      "url": "http://127.0.0.1:8123/records/gov-oss-usability-sustainability-sovereignty/",
+      "violations": []
+    },
+    {
+      "path": "records/guidepup/index.html",
+      "url": "http://127.0.0.1:8123/records/guidepup/",
+      "violations": []
+    },
+    {
+      "path": "records/health-bangladesh-core-fhir/index.html",
+      "url": "http://127.0.0.1:8123/records/health-bangladesh-core-fhir/",
+      "violations": []
+    },
+    {
+      "path": "records/health-clinical-systems/index.html",
+      "url": "http://127.0.0.1:8123/records/health-clinical-systems/",
+      "violations": []
+    },
+    {
+      "path": "records/health-community-care/index.html",
+      "url": "http://127.0.0.1:8123/records/health-community-care/",
+      "violations": []
+    },
+    {
+      "path": "records/health-community-health-fhir-bangladesh/index.html",
+      "url": "http://127.0.0.1:8123/records/health-community-health-fhir-bangladesh/",
+      "violations": []
+    },
+    {
+      "path": "records/health-comparison-questions/index.html",
+      "url": "http://127.0.0.1:8123/records/health-comparison-questions/",
+      "violations": []
+    },
+    {
+      "path": "records/health-cross-border-data-sharing/index.html",
+      "url": "http://127.0.0.1:8123/records/health-cross-border-data-sharing/",
+      "violations": []
+    },
+    {
+      "path": "records/health-digital-ehrs/index.html",
+      "url": "http://127.0.0.1:8123/records/health-digital-ehrs/",
+      "violations": []
+    },
+    {
+      "path": "records/health-indigenous-data-governance/index.html",
+      "url": "http://127.0.0.1:8123/records/health-indigenous-data-governance/",
+      "violations": []
+    },
+    {
+      "path": "records/health-interoperability/index.html",
+      "url": "http://127.0.0.1:8123/records/health-interoperability/",
+      "violations": []
+    },
+    {
+      "path": "records/health-open-health-stack/index.html",
+      "url": "http://127.0.0.1:8123/records/health-open-health-stack/",
+      "violations": []
+    },
+    {
+      "path": "records/health-procurement-accessibility-ai/index.html",
+      "url": "http://127.0.0.1:8123/records/health-procurement-accessibility-ai/",
+      "violations": []
+    },
+    {
+      "path": "records/health-prompts-ulizallama/index.html",
+      "url": "http://127.0.0.1:8123/records/health-prompts-ulizallama/",
+      "violations": []
+    },
+    {
+      "path": "records/health-public-implementations/index.html",
+      "url": "http://127.0.0.1:8123/records/health-public-implementations/",
+      "violations": []
+    },
+    {
+      "path": "records/health-standards-map/index.html",
+      "url": "http://127.0.0.1:8123/records/health-standards-map/",
+      "violations": []
+    },
+    {
+      "path": "records/health-us-federal-ehr/index.html",
+      "url": "http://127.0.0.1:8123/records/health-us-federal-ehr/",
+      "violations": []
+    },
+    {
+      "path": "records/ihs-health-information-systems/index.html",
+      "url": "http://127.0.0.1:8123/records/ihs-health-information-systems/",
+      "violations": []
+    },
+    {
+      "path": "records/index.html",
+      "url": "http://127.0.0.1:8123/records/",
+      "violations": []
+    },
+    {
+      "path": "records/indigenous-data-exchange-webinars/index.html",
+      "url": "http://127.0.0.1:8123/records/indigenous-data-exchange-webinars/",
+      "violations": []
+    },
+    {
+      "path": "records/indigenous-data-governance-standards/index.html",
+      "url": "http://127.0.0.1:8123/records/indigenous-data-governance-standards/",
+      "violations": []
+    },
+    {
+      "path": "records/indigenous-data-rights-foundations/index.html",
+      "url": "http://127.0.0.1:8123/records/indigenous-data-rights-foundations/",
+      "violations": []
+    },
+    {
+      "path": "records/indigenous-data-sovereignty-in-practice/index.html",
+      "url": "http://127.0.0.1:8123/records/indigenous-data-sovereignty-in-practice/",
+      "violations": []
+    },
+    {
+      "path": "records/indigenous-health-data-evaluation-question/index.html",
+      "url": "http://127.0.0.1:8123/records/indigenous-health-data-evaluation-question/",
+      "violations": []
+    },
+    {
+      "path": "records/indigenous-health-service-delivery/index.html",
+      "url": "http://127.0.0.1:8123/records/indigenous-health-service-delivery/",
+      "violations": []
+    },
+    {
+      "path": "records/mai-skills/index.html",
+      "url": "http://127.0.0.1:8123/records/mai-skills/",
+      "violations": []
+    },
+    {
+      "path": "records/medinfo-2027-call/index.html",
+      "url": "http://127.0.0.1:8123/records/medinfo-2027-call/",
+      "violations": []
+    },
+    {
+      "path": "records/nsch-aian-childrens-health-2022-2024/index.html",
+      "url": "http://127.0.0.1:8123/records/nsch-aian-childrens-health-2022-2024/",
+      "violations": []
+    },
+    {
+      "path": "records/ohs-foundation-repositories/index.html",
+      "url": "http://127.0.0.1:8123/records/ohs-foundation-repositories/",
+      "violations": []
+    },
+    {
+      "path": "records/oln-automated-checks-experiment/index.html",
+      "url": "http://127.0.0.1:8123/records/oln-automated-checks-experiment/",
+      "violations": []
+    },
+    {
+      "path": "records/oln-automated-checks-question/index.html",
+      "url": "http://127.0.0.1:8123/records/oln-automated-checks-question/",
+      "violations": []
+    },
+    {
+      "path": "records/open-health-models/index.html",
+      "url": "http://127.0.0.1:8123/records/open-health-models/",
+      "violations": []
+    },
+    {
+      "path": "records/open-scans/index.html",
+      "url": "http://127.0.0.1:8123/records/open-scans/",
+      "violations": []
+    },
+    {
+      "path": "records/open-source-guides/index.html",
+      "url": "http://127.0.0.1:8123/records/open-source-guides/",
+      "violations": []
+    },
+    {
+      "path": "records/openehr-data-sovereignty-fit/index.html",
+      "url": "http://127.0.0.1:8123/records/openehr-data-sovereignty-fit/",
+      "violations": []
+    },
+    {
+      "path": "records/openehr-indigenous-data-sovereignty-question/index.html",
+      "url": "http://127.0.0.1:8123/records/openehr-indigenous-data-sovereignty-question/",
+      "violations": []
+    },
+    {
+      "path": "records/openehr-indigenous-lineage/index.html",
+      "url": "http://127.0.0.1:8123/records/openehr-indigenous-lineage/",
+      "violations": []
+    },
+    {
+      "path": "records/openimis/index.html",
+      "url": "http://127.0.0.1:8123/records/openimis/",
+      "violations": []
+    },
+    {
+      "path": "records/people-led-ai-in-health/index.html",
+      "url": "http://127.0.0.1:8123/records/people-led-ai-in-health/",
+      "violations": []
+    },
+    {
+      "path": "records/playwright-mcp/index.html",
+      "url": "http://127.0.0.1:8123/records/playwright-mcp/",
+      "violations": []
+    },
+    {
+      "path": "records/practice-check-the-live-url/index.html",
+      "url": "http://127.0.0.1:8123/records/practice-check-the-live-url/",
+      "violations": []
+    },
+    {
+      "path": "records/practice-pair-axe-with-a-tab-walk/index.html",
+      "url": "http://127.0.0.1:8123/records/practice-pair-axe-with-a-tab-walk/",
+      "violations": []
+    },
+    {
+      "path": "records/practice-version-the-tool/index.html",
+      "url": "http://127.0.0.1:8123/records/practice-version-the-tool/",
+      "violations": []
+    },
+    {
+      "path": "records/procurement-ditap/index.html",
+      "url": "http://127.0.0.1:8123/records/procurement-ditap/",
+      "violations": []
+    },
+    {
+      "path": "records/procurement-open-practice/index.html",
+      "url": "http://127.0.0.1:8123/records/procurement-open-practice/",
+      "violations": []
+    },
+    {
+      "path": "records/procurement-posterity-global/index.html",
+      "url": "http://127.0.0.1:8123/records/procurement-posterity-global/",
+      "violations": []
+    },
+    {
+      "path": "records/snomed-ct/index.html",
+      "url": "http://127.0.0.1:8123/records/snomed-ct/",
+      "violations": []
+    },
+    {
+      "path": "records/sparked-csiro/index.html",
+      "url": "http://127.0.0.1:8123/records/sparked-csiro/",
+      "violations": []
+    },
+    {
+      "path": "records/thailand-commercial-determinants-of-health/index.html",
+      "url": "http://127.0.0.1:8123/records/thailand-commercial-determinants-of-health/",
+      "violations": []
+    },
+    {
+      "path": "records/umn-webdev-list/index.html",
+      "url": "http://127.0.0.1:8123/records/umn-webdev-list/",
+      "violations": []
+    },
+    {
+      "path": "records/us-youth-health-data-sources/index.html",
+      "url": "http://127.0.0.1:8123/records/us-youth-health-data-sources/",
+      "violations": []
+    },
+    {
+      "path": "records/vital-core/index.html",
+      "url": "http://127.0.0.1:8123/records/vital-core/",
+      "violations": []
+    },
+    {
+      "path": "records/wai-users/index.html",
+      "url": "http://127.0.0.1:8123/records/wai-users/",
+      "violations": []
+    },
+    {
+      "path": "records/who-dpi-h-reference-architecture/index.html",
+      "url": "http://127.0.0.1:8123/records/who-dpi-h-reference-architecture/",
+      "violations": []
+    },
+    {
+      "path": "records/who-smart-guidelines/index.html",
+      "url": "http://127.0.0.1:8123/records/who-smart-guidelines/",
+      "violations": []
+    },
+    {
+      "path": "records/wsg/index.html",
+      "url": "http://127.0.0.1:8123/records/wsg/",
+      "violations": []
+    },
+    {
+      "path": "records/zivtech-skills/index.html",
+      "url": "http://127.0.0.1:8123/records/zivtech-skills/",
+      "violations": []
+    },
+    {
+      "path": "skills/accessibility-skills.html",
+      "url": "http://127.0.0.1:8123/skills/accessibility-skills.html",
+      "violations": []
+    },
+    {
+      "path": "skills/index.html",
+      "url": "http://127.0.0.1:8123/skills/",
+      "violations": []
+    },
+    {
+      "path": "skills/mai-skills.html",
+      "url": "http://127.0.0.1:8123/skills/mai-skills.html",
+      "violations": []
+    },
+    {
+      "path": "skills/zivtech-skills.html",
+      "url": "http://127.0.0.1:8123/skills/zivtech-skills.html",
+      "violations": []
+    },
+    {
+      "path": "sources.html",
+      "url": "http://127.0.0.1:8123/sources.html",
+      "violations": []
+    },
+    {
+      "path": "topics/accessibility.html",
+      "url": "http://127.0.0.1:8123/topics/accessibility.html",
+      "violations": []
+    },
+    {
+      "path": "topics/ai.html",
+      "url": "http://127.0.0.1:8123/topics/ai.html",
+      "violations": []
+    },
+    {
+      "path": "topics/assistive-technology.html",
+      "url": "http://127.0.0.1:8123/topics/assistive-technology.html",
+      "violations": []
+    },
+    {
+      "path": "topics/data-governance.html",
+      "url": "http://127.0.0.1:8123/topics/data-governance.html",
+      "violations": []
+    },
+    {
+      "path": "topics/digital-public-goods.html",
+      "url": "http://127.0.0.1:8123/topics/digital-public-goods.html",
+      "violations": []
+    },
+    {
+      "path": "topics/digital-public-infrastructure.html",
+      "url": "http://127.0.0.1:8123/topics/digital-public-infrastructure.html",
+      "violations": []
+    },
+    {
+      "path": "topics/drupal.html",
+      "url": "http://127.0.0.1:8123/topics/drupal.html",
+      "violations": []
+    },
+    {
+      "path": "topics/evaluation.html",
+      "url": "http://127.0.0.1:8123/topics/evaluation.html",
+      "violations": []
+    },
+    {
+      "path": "topics/gender.html",
+      "url": "http://127.0.0.1:8123/topics/gender.html",
+      "violations": []
+    },
+    {
+      "path": "topics/government.html",
+      "url": "http://127.0.0.1:8123/topics/government.html",
+      "violations": []
+    },
+    {
+      "path": "topics/health.html",
+      "url": "http://127.0.0.1:8123/topics/health.html",
+      "violations": []
+    },
+    {
+      "path": "topics/html.html",
+      "url": "http://127.0.0.1:8123/topics/html.html",
+      "violations": []
+    },
+    {
+      "path": "topics/index.html",
+      "url": "http://127.0.0.1:8123/topics/",
+      "violations": []
+    },
+    {
+      "path": "topics/indigenous-health.html",
+      "url": "http://127.0.0.1:8123/topics/indigenous-health.html",
+      "violations": []
+    },
+    {
+      "path": "topics/indigenous-youth.html",
+      "url": "http://127.0.0.1:8123/topics/indigenous-youth.html",
+      "violations": []
+    },
+    {
+      "path": "topics/indigenous.html",
+      "url": "http://127.0.0.1:8123/topics/indigenous.html",
+      "violations": []
+    },
+    {
+      "path": "topics/interoperability.html",
+      "url": "http://127.0.0.1:8123/topics/interoperability.html",
+      "violations": []
+    },
+    {
+      "path": "topics/licensing.html",
+      "url": "http://127.0.0.1:8123/topics/licensing.html",
+      "violations": []
+    },
+    {
+      "path": "topics/open-source.html",
+      "url": "http://127.0.0.1:8123/topics/open-source.html",
+      "violations": []
+    },
+    {
+      "path": "topics/procurement.html",
+      "url": "http://127.0.0.1:8123/topics/procurement.html",
+      "violations": []
+    },
+    {
+      "path": "topics/sustainability.html",
+      "url": "http://127.0.0.1:8123/topics/sustainability.html",
+      "violations": []
+    },
+    {
+      "path": "topics/testing.html",
+      "url": "http://127.0.0.1:8123/topics/testing.html",
+      "violations": []
+    },
+    {
+      "path": "topics/youth.html",
+      "url": "http://127.0.0.1:8123/topics/youth.html",
+      "violations": []
+    }
+  ],
+  "tool": "axe-core 4.14.0 via @axe-core/playwright 4.14.0",
+  "date": "2026-12-05",
+  "scope": "All 128 built HTML pages at 1280px light mode, plus six representative pages (home, /api/, records index, one record, topic, sources) at 320px, dark mode and forced-colours mode. WCAG 2.0-2.2 A/AA tags.",
+  "additional_conditions": [
+    {
+      "condition": "mobile-320",
+      "path": "/",
+      "violations": []
+    },
+    {
+      "condition": "mobile-320",
+      "path": "/api/",
+      "violations": []
+    },
+    {
+      "condition": "mobile-320",
+      "path": "/records/",
+      "violations": []
+    },
+    {
+      "condition": "mobile-320",
+      "path": "/records/fhir-openehr-shared-vocabulary/",
+      "violations": []
+    },
+    {
+      "condition": "mobile-320",
+      "path": "/topics/interoperability.html",
+      "violations": []
+    },
+    {
+      "condition": "mobile-320",
+      "path": "/sources.html",
+      "violations": []
+    },
+    {
+      "condition": "dark",
+      "path": "/",
+      "violations": []
+    },
+    {
+      "condition": "dark",
+      "path": "/api/",
+      "violations": []
+    },
+    {
+      "condition": "dark",
+      "path": "/records/",
+      "violations": []
+    },
+    {
+      "condition": "dark",
+      "path": "/records/fhir-openehr-shared-vocabulary/",
+      "violations": []
+    },
+    {
+      "condition": "dark",
+      "path": "/topics/interoperability.html",
+      "violations": []
+    },
+    {
+      "condition": "dark",
+      "path": "/sources.html",
+      "violations": []
+    },
+    {
+      "condition": "forced-colors",
+      "path": "/",
+      "violations": []
+    },
+    {
+      "condition": "forced-colors",
+      "path": "/api/",
+      "violations": []
+    },
+    {
+      "condition": "forced-colors",
+      "path": "/records/",
+      "violations": []
+    },
+    {
+      "condition": "forced-colors",
+      "path": "/records/fhir-openehr-shared-vocabulary/",
+      "violations": []
+    },
+    {
+      "condition": "forced-colors",
+      "path": "/topics/interoperability.html",
+      "violations": []
+    },
+    {
+      "condition": "forced-colors",
+      "path": "/sources.html",
+      "violations": []
+    }
+  ]
+}

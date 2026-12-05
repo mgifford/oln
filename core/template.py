@@ -13,7 +13,7 @@ TEMPLATE_ID = 'example-node'
 COPY_DIRS = ('core', 'scripts', 'schemas', 'tests', 'examples')
 COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore', 'VERSION', 'AGENTS.md')
 COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md', 'TERMINOLOGY.md',
-             'ENGAGE.md', 'MCP.md')
+             'ENGAGE.md', 'MCP.md', 'NODE-DISCOVERABILITY.md')
 COPY_WORKFLOWS = ('pages.yml', 'link-check.yml', 'source-check.yml')
 
 NODE_CONFIG = {
@@ -25,9 +25,18 @@ NODE_CONFIG = {
     'visibility': 'public',
     'peers': [],
     'topics': [],
+    'node_type': 'independent public knowledge node',
+    'about': 'Replace this with what this node is for and how it is maintained.',
+    'language': 'en',
+    'maintainer': {'name': 'Your name', 'url': ''},
+    'mcp_description': 'Read-only Model Context Protocol access to approved records.',
     'publication': {'require_review': True},
     'ai': {'provider': 'none'},
     'repository': '',
+    'discovery': {'server_name': 'org.example/example-node',
+                  'protocol_versions': ['2024-11-05'],
+                  'registry': 'https://registry.modelcontextprotocol.io',
+                  'server_card': 'experimental'},
     'software_licence': 'AGPL-3.0-only',
     'content_licence': 'CC-BY-SA-4.0',
     'licence_note': ('Software is AGPL-3.0-only. Content licensing is your decision; the '

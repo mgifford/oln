@@ -120,3 +120,34 @@ test('protocol versions in use today are negotiated', async () => {
     assert.equal(reply.result.protocolVersion, version);
   }
 });
+
+test('server.json, the Server Card and /mcp/server-card are served from the published files', async () => {
+  const server = {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+    name: 'io.github.example/oln',
+    description: 'Read-only test server',
+    version: '0.7.0',
+    remotes: [{ type: 'streamable-http', url: 'https://example.test/mcp' }],
+  };
+  const card = {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+    name: 'io.github.example/oln',
+    description: 'Read-only test server',
+    version: '0.7.0',
+    remotes: [{ type: 'streamable-http', url: 'https://example.test/mcp',
+                supportedProtocolVersions: ['2024-11-05'] }],
+  };
+  const target = app(fakeUpstream({ 'server.json': JSON.stringify(server),
+                                    'server-card.json': JSON.stringify(card) }));
+  for (const path of ['/server.json', '/server-card', '/mcp/server-card']) {
+    const response = await get(target, path);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get('content-type') ?? '', /application\/json/);
+    const body = await response.json() as any;
+    assert.equal(body.name, 'io.github.example/oln');
+    assert.equal(body.remotes[0].url, 'https://example.test/mcp');
+  }
+  const postResponse = await target.fetch(new Request('http://localhost:8787/server.json', {
+    method: 'POST', headers: { host: 'localhost:8787' } }), CTX);
+  assert.equal(postResponse.status, 405);
+});

@@ -156,8 +156,12 @@ The [personal OLN implementation](https://github.com/mgifford/oln) provides stru
 
 An agent that can read the web needs nothing installed. The published site has plain files to fetch:
 
-- [`llms.txt`](https://mgifford.github.io/oln/llms.txt): what to read first
+- [API and AI access](https://mgifford.github.io/oln/api/): endpoint, tools, citation and alternatives
+- [`llms.txt`](https://mgifford.github.io/oln/llms.txt): a short map for clients that read it
+- [`records/index.json`](https://mgifford.github.io/oln/records/index.json): every approved record with a stable page, summary and JSON/Markdown links
 - [`resources.json`](https://mgifford.github.io/oln/resources.json): approved public records
+- [`server.json`](https://mgifford.github.io/oln/server.json): the MCP Registry-shaped service manifest
+- [`discovery.json`](https://mgifford.github.io/oln/discovery.json): an OLN-specific manifest, not a standard
 - [`sources.json`](https://mgifford.github.io/oln/sources.json): the source catalogue
 - [`graph/manifest.json`](https://mgifford.github.io/oln/graph/manifest.json): the knowledge graph files, with a description of each relationship (edge) type
 - [`skills/index.json`](https://mgifford.github.io/oln/skills/index.json): reviewed notes about externally maintained skills, with the upstream revision each was read at. Nothing there is installable
@@ -177,4 +181,4 @@ Fabric users can try a reviewed guidance sheet as a pattern without any integrat
 
 Without a clone, a client that supports Streamable HTTP can use the same tools remotely, with no install or account: `https://oln-mcp.mike-gifford.workers.dev/mcp`. It reads the published site, so it sees only approved public records.
 
-The remote server's own documentation is [workers/mcp/README.md](workers/mcp/README.md). [docs/MCP.md](docs/MCP.md) has the configuration JSON and the list of tools. Read [AGENTS.md](AGENTS.md) before proposing a change; nothing is published by a tool call.
+The remote server's own documentation is [workers/mcp/README.md](workers/mcp/README.md). [docs/MCP.md](docs/MCP.md) has the configuration JSON and the list of tools. [docs/DISCOVERABILITY.md](docs/DISCOVERABILITY.md) records the audit, the discovery artifacts, the crawler decision and the limits; [docs/LESSONS-DISCOVERABILITY.md](docs/LESSONS-DISCOVERABILITY.md) records what worked and what did not. Read [AGENTS.md](AGENTS.md) before proposing a change; nothing is published by a tool call.

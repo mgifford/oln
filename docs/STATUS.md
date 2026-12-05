@@ -5,7 +5,7 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-04, `main` at `7bc684a` (after pull requests 38 to 52) |
+| Measured | 2026-12-05, working tree on `41fb061` plus the discoverability change |
 | Knowledge records | 85 public and approved; 55 pending candidates unpublished; 9 staged updates |
 | Source references / unique URLs | 492 / 452 in approved records (840 / 631 including pending) |
 | Sources with a readable title | 226 of the 452 unique URLs in approved records |
@@ -17,8 +17,10 @@ listed at the end; do not estimate.
 | Tracked sources / reviewed | 49 / 17 (31 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 140 (85 approved, 55 pending), team 0, private 0 |
-| Tests | 442, passing on 3.9.6 locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 41 pages, 0 external asset requests, 1,038 B inline JavaScript (636 library filter, 402 contribute) |
+| Tests | 452, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Site | static, 128 HTML pages (85 canonical record pages), 0 external asset requests; homepage 660 KB uncompressed / 163 KB gzip; 1,038 B inline JavaScript for the library filter and contribute form |
+| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (123 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
+| MCP | 12 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
@@ -64,7 +66,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Upstream inventories | Implemented and tested (ADR 0021, proposed): `repo-inventory` lists an organisation's public repositories with SPDX licences, an activity band and changes since the last listing; `mcp-probe` lists an MCP server's tools, resources and prompts without calling any. Run once each, for GovStack (81 repositories; one server with four tools, one of which writes upstream). On demand only; reports committed |
 | GovStack knowledge | 32 pending records (2026-12-04): 31 GovStack records, among them 2 disagreements and 12 questions, and a reusable lesson, after pull requests 41 and 43. 2 Git repositories tracked. Pull request 46 (the public compliance list as evidence) is merged. Backlog in `docs/audit/2026-12-04-govstack-backlog.md`; questions for GovStack drafted in `docs/audit/2026-12-04-govstack-questions.md` |
 | Clinical terminology | 13 pending records (2026-12-04, pull request 48): Open Concept Lab as an initiative, a toolkit and a hosted service; SNOMED International, Snowstorm and the Global Patient Set; CIEL; openEHR and EHRbase; the wider terminology ecosystem; content licensing; a terminology server comparison; and Open Care Commons' terminology architecture. Synthesis in `reports/clinical-terminology-interoperability-2026-12-04.md` |
-| Offline review | Implemented and tested: `offline-pack` saves the sources of records awaiting review into `local/offline/` with an index page; `docs/REVIEW-ON-FLIGHT.md` lists what works offline. Every review and reflection command in it was run with the network cut off (2026-12-04). First run: 17 records, 110 sources, 88 saved, 22 refused by the drafting environment's network. After pull requests 43 and 44: 41 records and 8 updates, 209 sources, 164 saved (45 MB). The guide's commands were run verbatim in interactive zsh |
+| Offline review | Implemented and tested: `offline-pack` saves the sources of records awaiting review into `local/offline/` with an index page; `docs/REVIEW-ON-FLIGHT.md` lists what works offline. Every review and reflection command in it was run with the network cut off (2026-12-04). First run: 17 records, 110 sources, 88 saved, 22 refused by the drafting environment's network. After pull requests 43 and 44: 41 records and 8 updates, 209 sources, 164 saved (45 MB). After PR #48 and the day-three update: 64 items (55 pending records and 9 staged updates), 264 sources, 260 saved (79 MB), 4 refused. The guide's commands were run verbatim in interactive zsh |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
 | Indigenous terminology | Guide, validation warnings and import flags; topics for Indigenous, Indigenous health and Indigenous youth |
@@ -73,6 +75,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Youth health data sources | 2 records: 7 U.S. general sources, plus the NSCH Indigenous children brief (2022-2024) |
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
+| Machine-readable discovery (P1 enabler) | Implemented and tested locally: stable record pages and JSON/Markdown, sitemap, JSON-LD, `/api/`, `llms.txt`, `agents.md`, `server.json`, experimental `server-card.json`, `discovery.json`; `scripts/check_discovery.py` and `scripts/discovery_benchmark.py`. Not yet deployed; MCP Registry publication and root robots/sitemap are owner actions. See `docs/DISCOVERABILITY.md` and [ADR 0022](adr/0022-public-record-urls-and-discovery.md); this is not P0 and does not replace review |
 | AI-assisted drafting | Disclosed per record in `assisted_by`; human review required; no runtime AI provider |
 | AI governance | `docs/AI-GOVERNANCE.md`: local-context precedence, ModelCheck, handoff, provenance, disagreement, the discretionary margin |
 | Team collaboration, mobile, Mastodon, Slack | Not implemented, deferred |
@@ -81,13 +84,15 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 
 ## Known limits
 
-- Automated accessibility only: axe-core 4.14.1 (WCAG 2.0-2.2 A/AA and best-practice rules)
-  found 0 violations on all 41 built pages in light, dark and emulated forced colours on
-  2026-12-04, and all 41 fit a 320px viewport. The built site holds approved records only; a
-  scratch build with the pending GovStack, Calibrate and Pacific workshop records set to
-  approved also found 0 violations on the home, government and health pages. Before body text
-  was set to break long words, paths, URNs and bare URLs in record text overflowed by up to
-  78px. No keyboard walk, screen reader or participant testing. No conformance claim is made.
+- Automated accessibility only: axe-core 4.14.0 via `@axe-core/playwright` found **0
+  violations on all 128 built pages on 2026-12-05** at 1280px, light mode, with the WCAG
+  2.0-2.2 A/AA tags. Six representative pages (home, `/api/`, records index, one record, a
+  topic and sources) also had 0 violations at 320px, in dark mode and in forced-colours mode.
+  The earlier 2026-12-04 run covered the then 41 pages in light, dark and emulated forced
+  colours, and all 41 fit a 320px viewport. Before body text was set to break long
+  words, paths, URNs and bare URLs in record text overflowed by up to 78px. No keyboard walk,
+  screen reader or participant testing. No conformance claim is made. Raw result:
+  `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
 - Review is one record at a time.

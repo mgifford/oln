@@ -1134,7 +1134,7 @@ def cmd_share(root, args):
         return 1
     cfg = load(root / 'config/node.json')
     base = (cfg.get('base_url') or '').rstrip('/')
-    link = f"{base}/index.html#{record.get('id')}" if base else f"index.html#{record.get('id')}"
+    link = f"{base}/records/{record.get('id')}/" if base else f"records/{record.get('id')}/"
     verification = (record.get('verification') or 'unverified').replace('-', ' ')
     print(record.get('title', ''))
     print()

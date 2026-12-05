@@ -2,97 +2,119 @@
   "topics": [
     {
       "id": "accessibility",
-      "label": "Accessibility"
+      "label": "Accessibility",
+      "description": "Digital accessibility: standards, inclusive design, assistive technology, testing and procurement."
     },
     {
       "id": "ai",
-      "label": "AI"
+      "label": "AI",
+      "description": "AI-assisted research and work, evaluation methods, governance and the limits of automated checks."
     },
     {
       "id": "assistive-technology",
-      "label": "Assistive technology"
+      "label": "Assistive technology",
+      "description": "Tools and interfaces that disabled people use, and what they require of the systems around them."
     },
     {
       "id": "data-governance",
-      "label": "Data governance"
+      "label": "Data governance",
+      "description": "Who decides how data is collected, shared, reused and protected, including Indigenous data authority."
     },
     {
       "id": "digital-public-goods",
-      "label": "Digital public goods"
+      "label": "Digital public goods",
+      "description": "Open, shareable digital assets that meet the DPG Standard, and the evidence behind the label."
     },
     {
       "id": "digital-public-infrastructure",
       "label": "Digital public infrastructure",
-      "generic": true
+      "generic": true,
+      "description": "Shared, reusable digital foundations for public services, and the governance they need."
     },
     {
       "id": "drupal",
-      "label": "Drupal"
+      "label": "Drupal",
+      "description": "Drupal as a content management system and public-sector platform, including its accessibility work."
     },
     {
       "id": "evaluation",
       "label": "Evaluation",
-      "generic": true
+      "generic": true,
+      "description": "How interventions, products and AI systems are assessed, and what the evidence can support."
     },
     {
       "id": "gender",
-      "label": "Gender"
+      "label": "Gender",
+      "description": "Gender in health information, digital services and data collection."
     },
     {
       "id": "government",
-      "label": "Government"
+      "label": "Government",
+      "description": "Public-sector digital service design, procurement, ownership and accountability."
     },
     {
       "id": "health",
-      "label": "Health"
+      "label": "Health",
+      "description": "Digital health systems, clinical data, standards and the organisations that build them."
     },
     {
       "id": "html",
       "label": "HTML",
-      "generic": true
+      "generic": true,
+      "description": "HTML semantics and the platform features that make accessible, resilient pages possible."
     },
     {
       "id": "indigenous",
-      "label": "Indigenous"
+      "label": "Indigenous",
+      "description": "Indigenous knowledge, rights, terminology and data sovereignty."
     },
     {
       "id": "indigenous-health",
-      "label": "Indigenous health"
+      "label": "Indigenous health",
+      "description": "Health information systems and services considered from Indigenous authority and self-determination."
     },
     {
       "id": "indigenous-youth",
-      "label": "Indigenous youth"
+      "label": "Indigenous youth",
+      "description": "Indigenous young people, data and digital services."
     },
     {
       "id": "interoperability",
-      "label": "Interoperability"
+      "label": "Interoperability",
+      "description": "How health and government systems exchange meaning, not only messages: FHIR, openEHR and related standards."
     },
     {
       "id": "licensing",
-      "label": "Licensing"
+      "label": "Licensing",
+      "description": "Content, software and model licences, and what they permit for reuse and redistribution."
     },
     {
       "id": "open-source",
-      "label": "Open source"
+      "label": "Open source",
+      "description": "Open-source software, communities, governance and sustainability."
     },
     {
       "id": "procurement",
       "label": "Procurement",
-      "generic": true
+      "generic": true,
+      "description": "How public organisations buy, reuse and govern digital services and their exit terms."
     },
     {
       "id": "sustainability",
       "label": "Sustainability",
-      "generic": true
+      "generic": true,
+      "description": "The environmental and maintenance costs of digital services, including the W3C Web Sustainability Guidelines."
     },
     {
       "id": "testing",
       "label": "Testing",
-      "generic": true
+      "generic": true,
+      "description": "Automated and human testing, including accessibility checks and their limits."
     },
     {
       "id": "youth",
-      "label": "Youth"
+      "label": "Youth",
+      "description": "Young people as users, participants and data subjects in digital services."
     }
   ]
 }
