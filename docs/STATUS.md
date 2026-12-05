@@ -3,6 +3,9 @@
 Measured state of this node. The only place maturity claims live. Refresh with the commands
 listed at the end; do not estimate.
 
+The figures are accurate as of the measurement date and commit in the first row. They are not
+refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
+
 | | |
 |---|---|
 | Measured | 2026-12-05, `ea3837d` (after pull request 61) |
@@ -75,7 +78,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Youth health data sources | 2 records: 7 U.S. general sources, plus the NSCH Indigenous children brief (2022-2024) |
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
-| Machine-readable discovery (P1 enabler) | Implemented and tested locally: stable record pages and JSON/Markdown, sitemap, JSON-LD, `/api/`, `llms.txt`, `agents.md`, `server.json`, experimental `server-card.json`, `discovery.json`; `scripts/check_discovery.py` and `scripts/discovery_benchmark.py`. Not yet deployed; MCP Registry publication and root robots/sitemap are owner actions. See `docs/DISCOVERABILITY.md` and [ADR 0022](adr/0022-public-record-urls-and-discovery.md); this is not P0 and does not replace review |
+| Machine-readable discovery (P1 enabler) | Implemented and tested locally: stable record pages and JSON/Markdown, sitemap, JSON-LD, `/api/`, `llms.txt`, `agents.md`, `server.json`, experimental `server-card.json`, `discovery.json`; `scripts/check_discovery.py` and `scripts/discovery_benchmark.py`. Deployed: on 2026-12-05 the live `records/index.json` listed 85 records and `/api/` responded. MCP Registry publication and root robots/sitemap are owner actions. See `docs/DISCOVERABILITY.md` and [ADR 0022](adr/0022-public-record-urls-and-discovery.md); this is not P0 and does not replace review |
 | AI-assisted drafting | Disclosed per record in `assisted_by`; human review required; no runtime AI provider |
 | AI governance | `docs/AI-GOVERNANCE.md`: local-context precedence, ModelCheck, handoff, provenance, disagreement, the discretionary margin |
 | Team collaboration, mobile, Mastodon, Slack | Not implemented, deferred |

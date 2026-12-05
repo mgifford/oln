@@ -1,0 +1,106 @@
+{
+  "id": "obo-foundry",
+  "type": "project",
+  "title": "OBO Foundry: openly licensed biomedical ontologies under shared principles",
+  "summary": "The Open Biological and Biomedical Ontology (OBO) Foundry is a community developing interoperable ontologies for the biological sciences under shared principles. On 5 December 2026 its registry listed 269 ontologies, 193 of them active; 188 of the active ones are CC BY or CC0, and 42 are in its health domain, among them the Human Disease Ontology and Mondo. The principles require openness, permanent identifiers, versioning and definitions, and a new identifier whenever a change would alter what a term refers to.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "captured_at": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://obofoundry.org/",
+      "title": "The OBO Foundry",
+      "revision": "read 2026-12-05",
+      "role": "documentation",
+      "position": "The Foundry's home page: 'Community development of interoperable ontologies for the biological sciences', with its principles, a code of conduct, operations and working groups, a GitHub issue tracker, a submission process and the full table of ontologies."
+    },
+    {
+      "url": "https://obofoundry.org/principles/fp-000-summary.html",
+      "title": "Principles: Overview",
+      "revision": "read 2026-12-05",
+      "role": "documentation",
+      "position": "The principles are normative for OBO Foundry ontologies and are applied, with RFC 2119 wording, when an ontology is reviewed for inclusion. The page notes an ongoing process to clarify their wording."
+    },
+    {
+      "url": "https://obofoundry.org/registry/ontologies.jsonld",
+      "title": "OBO Foundry registry (JSON-LD)",
+      "revision": "downloaded 2026-12-05",
+      "role": "data",
+      "position": "The machine-readable registry behind the home page table: for each ontology its activity status, licence, domain, repository and products. Counts in this record were computed from it on 2026-12-05."
+    }
+  ],
+  "claims": [
+    {
+      "id": "obo-principle-open",
+      "text": "OBO Foundry principle 1 requires an ontology to be openly available to all, with only two constraints: its origin must be acknowledged, and it must not be altered and redistributed under the original name or with the same identifiers."
+    },
+    {
+      "id": "obo-term-stability",
+      "text": "OBO Foundry principle 19 requires that a term's definition always denote the same things; a change that would substantially alter them needs a new term with a new IRI."
+    },
+    {
+      "id": "obo-registry-licences",
+      "text": "On 5 December 2026 the OBO Foundry registry listed 269 ontologies (193 active, 71 inactive, 5 orphaned); 188 of the 193 active ontologies were licensed CC BY 4.0, CC BY 3.0, CC BY 2.0 or CC0, and 42 were in the health domain."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://obofoundry.org/principles/fp-000-summary.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "obo-principle-open",
+      "summary": "The quick summary states principle 1 in these terms, with MUST.",
+      "limitations": "The summary page only; the full principle page was not read.",
+      "revision": "read 2026-12-05",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://obofoundry.org/principles/fp-000-summary.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "obo-term-stability",
+      "summary": "The quick summary states principle 19, term stability, in these terms.",
+      "limitations": "The summary page only; how reviews test it was not read.",
+      "revision": "read 2026-12-05",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://obofoundry.org/registry/ontologies.jsonld",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "obo-registry-licences",
+      "summary": "Counted from the registry's activity_status, license and domain fields: CC BY 4.0 100, CC BY 3.0 49, CC0 38, CC BY 2.0 1; the other five are Artistic 2.0 (2), Apache 2.0, GPL-3.0 and the Human Phenotype Ontology's own licence.",
+      "limitations": "A count made on one day from the registry's own metadata; the licences were not checked in each ontology's repository.",
+      "revision": "downloaded 2026-12-05",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "notes": "Recorded on 5 December 2026 at the maintainer's request, from the OBO Foundry home page, its principles summary and its registry data, all read that day.\n\nWhat the sources say. The principles are written as requirements for ontologies seeking inclusion. Among them: open availability (1), a common formal format (2), a permanent URL as identifier (3), documented and marked versions (4), a clear scope (5), textual definitions for most classes (6), reuse of existing relations, with new ones submitted to the Relations Ontology (7), documentation (8), evidence of use by several independent people or organisations (9), collaboration (10), a named person responsible for communication with the community (11), unique names (12), advance notice of major changes (13), maintenance that follows scientific consensus and community requests (16), term stability (19) and responsiveness (20).\n\nThe registry. Of 269 entries, 193 are active, 71 inactive and 5 orphaned. All 193 active ontologies publish an OWL file, and 190 keep their repository on GitHub. The 42 active health ontologies include the Human Disease Ontology (CC0), Mondo Disease Ontology (CC BY 4.0), the Symptom Ontology (CC0), the Vaccine Ontology, the Infectious Disease Ontology, the Ontology of Adverse Events, the NCI Thesaurus OBO Edition and the Ontology for General Medical Science. The Human Phenotype Ontology, in the phenotype domain, is listed under its own licence, which was not read.\n\nEditorial reading, not a source claim. OLN's licensing record (terminology-content-licensing) finds the clinical terminologies used in health records restrictive: SNOMED CT needs a licence, and ICD-11, LOINC and UCUM forbid or limit derivatives. OBO's openness rule is different in kind: it allows changes and asks only that an altered version not be passed off under the original name or identifiers. That protects identity without blocking translation or extension. The registry shows open licensing of biomedical vocabularies working at scale. Whether OBO health ontologies could stand in for clinical terminologies in a health record was not assessed, and the sources read say nothing about binding them to information models such as FHIR or openEHR, the boundary Rector's 2001 paper addresses (see health-terminology-ecosystem).\n\nEditorial reading, not a source claim. The principles echo OLN's own rules. Term stability, a new identifier rather than a changed meaning, is the same idea as OLN's immutable approved records changed only through reviewed updates; permanent URLs match OLN's stable record pages; a named person responsible matches maintainer review. The 71 inactive and 5 orphaned ontologies are a reminder that open vocabularies need maintainers as much as open software does. The home page carries the whole ontology table and was about 870 KB of HTML as downloaded; its accessibility was not tested.",
+  "related": [
+    "health-terminology-ecosystem",
+    "terminology-content-licensing",
+    "snomed-ct",
+    "ciel",
+    "ocl-open-concept-lab",
+    "fhir-openehr-shared-vocabulary"
+  ],
+  "next_steps": "Maintainer: decide whether OBO belongs in OLN's terminology map as a peer of the clinical terminologies or as a research resource. Read the Human Phenotype Ontology's licence and the full text of principles 1 and 20. Check whether OCL, CIEL or any national health information system maps to OBO health ontologies such as Mondo or the Human Disease Ontology. Test the OBO site and an ontology browser with a keyboard and a screen reader.",
+  "verification_note": "Read on 2026-12-05, directly: the home page, the principles summary and the registry's JSON-LD. Counts were computed from the registry that day and will change as ontologies are added or retired. Individual ontologies, their repositories and the full principle pages were not read.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the OBO Foundry pages and registry at the maintainer's request, counted the registry and drafted this record; did not verify or approve it",
+      "at": "2026-12-05"
+    }
+  ]
+}
