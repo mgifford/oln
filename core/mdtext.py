@@ -13,6 +13,9 @@ def md_escape(value):
     for character in '`*_{}[]<>#|!':
         text = text.replace(character, '\\' + character)
     text = re.sub(r'^(\s*)(#{1,6}\s|[-+*>]\s)', r'\1\\\2', text, flags=re.MULTILINE)
+    # A line of only "=" or only "-" makes the line above it a heading, and three
+    # "-" (spaces allowed) make a rule. "*" and "_" are escaped above, so "***" is safe.
+    text = re.sub(r'^([ \t]*)(?=(?:=+[ \t]*|-[- \t]*)\r?$)', r'\1\\', text, flags=re.MULTILINE)
     # Only punctuation can be escaped, so the backslash goes before "." or ")":
     # "\1. " would show its backslash, "1\. " shows "1. ".
     return re.sub(r'^(\s*\d+)([.)]\s)', r'\1\\\2', text, flags=re.MULTILINE)
