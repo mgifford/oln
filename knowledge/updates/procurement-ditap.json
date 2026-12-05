@@ -1,6 +1,6 @@
 {
   "record_id": "procurement-ditap",
-  "status": "pending",
+  "status": "applied",
   "base": "f1ac156ec96ebbd12e1c3d2210ac843f88f0e4135e9a865497cc93537fb1dda3",
   "base_status": "approved",
   "created_at": "2026-12-04",
@@ -14,5 +14,7 @@
       "govstack-procurement"
     ]
   },
-  "updated_at": "2026-12-04"
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-05",
+  "applied_by": "Mike Gifford"
 }

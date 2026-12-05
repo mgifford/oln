@@ -38,13 +38,24 @@
     }
   ],
   "next_steps": "Repeat after layout changes and add a keyboard trace and a screen reader pass so the limitation is reduced rather than restated.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-05",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "The axe run was executed on 2026-11-29 and recorded with its limitations: automated rules on four pages at one commit, no assistive technology testing."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Checked that every related id exists and that the GovStack link is not overstated; the targets are pending, so the public export omits them until GovStack is approved.",
+      "change": "update"
     }
+  ],
+  "related": [
+    "govstack-compliance-evaluation",
+    "govstack-compliance-evidence-question"
   ]
 }
