@@ -63,7 +63,7 @@ class TestRecordPages(unittest.TestCase):
                               'summary': 'The source describes the split.',
                               'limitations': 'One source only.',
                               'visibility': 'public', 'review_status': 'approved'}],
-                   related=['beta']),
+                   related=['beta', 'pending-one']),
             record(id='beta', title='Beta', summary='A second record.',
                    review_status='approved', topics=['testing'], captured_at='2026-11-01'),
             record(id='pending-one', title='PENDING SECRET', summary='Must not be published.',
@@ -91,6 +91,8 @@ class TestRecordPages(unittest.TestCase):
         self.assertIn('index.json', page)
         self.assertIn('index.md', page)
         data = json.loads((self.site / 'records/alpha/index.json').read_text(encoding='utf-8'))
+        self.assertIn('beta', data['related'])
+        self.assertNotIn('pending-one', data['related'])
         self.assertEqual(data['url'], 'https://example.org/records/alpha/')
         self.assertTrue(data['citation']['text'].startswith('Test Maintainer.'))
         self.assertEqual(data['snapshot'], self.snapshot)

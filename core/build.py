@@ -46,7 +46,7 @@ CSS = (
 )
 
 
-def records(root, preview=False, audience='public'):
+def records(root, preview=False, audience='public', filter_unpublished=True):
     """Exported record shapes, filtered by audience scope and review status."""
     result, ids = [], set()
     for _, r, _error in iter_records(root):
@@ -80,6 +80,23 @@ def records(root, preview=False, audience='public'):
             and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
         ]
         result.append(item)
+    # A public export must not link to a record that is not public. Approved records can
+    # legitimately name pending or private records while work is in progress; those names are
+    # removed from the public representation rather than rendered as broken links.
+    if not filter_unpublished:
+        return result
+    public_ids = {item['id'] for item in result}
+    for item in result:
+        if isinstance(item.get('related'), list):
+            item['related'] = [value for value in item['related'] if value in public_ids]
+        if isinstance(item.get('relations'), list):
+            item['relations'] = [
+                relation for relation in item['relations']
+                if not isinstance(relation, dict) or not relation.get('target')
+                or relation.get('target') in public_ids
+            ]
+        if item.get('question') and item['question'] not in public_ids:
+            item.pop('question', None)
     return result
 
 
@@ -1762,7 +1779,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
     from .graph import build_graph, neighborhoods as graph_neighborhoods, write_graph
-    graph = build_graph(root, audience=audience, rows=rows)
+    graph_rows = records(root, preview, audience, filter_unpublished=False)
+    graph = build_graph(root, audience=audience, rows=graph_rows)
     neighborhoods = graph_neighborhoods(graph)
     write_graph(graph, out / 'graph')
     edges = _supersession_edges(rows)

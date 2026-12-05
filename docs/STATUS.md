@@ -6,7 +6,7 @@ listed at the end; do not estimate.
 | | |
 |---|---|
 | Measured | 2026-12-05, working tree on `41fb061` plus the discoverability change |
-| Knowledge records | 85 public and approved; 55 pending candidates unpublished; 9 staged updates |
+| Knowledge records | 85 public and approved; 55 pending candidates unpublished; 8 staged updates |
 | Source references / unique URLs | 492 / 452 in approved records (840 / 631 including pending) |
 | Sources with a readable title | 226 of the 452 unique URLs in approved records |
 | Evidence items | 203 in 43 approved records, 91 of them approved (in 23 records) and drawn in the graph |
@@ -32,7 +32,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Capability | Maturity |
 |---|---|
 | Validation, export allowlist, private/pending exclusion | Implemented and tested |
-| Reviewable updates to published records | Implemented, tested, used (29 applied, 9 staged) |
+| Reviewable updates to published records | Implemented, tested, used (30 applied, 8 staged) |
 | Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |

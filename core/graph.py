@@ -125,7 +125,8 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
     cfg = json.loads((root / 'config/node.json').read_text(encoding='utf-8'))
     node = cfg['id']
     if rows is None:
-        rows = public_records(root, preview=False, audience=audience)
+        rows = public_records(root, preview=False, audience=audience,
+                             filter_unpublished=False)
     topic_labels = _topic_labels(root)
 
     nodes, edge_set = {}, set()
@@ -199,21 +200,21 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
             if target in record_ids:
                 edge(rnode, record_ids[target], 'references')
             else:
-                warnings.append(f'{rid}: related target {target!r} is not in the public export')
+                warnings.append(f'{rid}: a related target is not in the public export')
 
         question = record.get('question')
         if question:
             if question in record_ids:
                 edge(rnode, record_ids[question], 'investigates')
             else:
-                warnings.append(f'{rid}: question {question!r} is not in the public export')
+                warnings.append(f'{rid}: a question target is not in the public export')
 
         for sup in record.get('supersedes') or []:
             target = sup.get('id') if isinstance(sup, dict) else sup
             if isinstance(target, str) and target in record_ids:
                 edge(rnode, record_ids[target], 'supersedes')
             elif isinstance(target, str):
-                warnings.append(f'{rid}: supersedes target {target!r} is not in the public export')
+                warnings.append(f'{rid}: a supersedes target is not in the public export')
 
         for item in record.get('relations') or []:
             if not isinstance(item, dict) or item.get('type') not in _RELATION_TYPES:
@@ -234,7 +235,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
             if isinstance(target, str) and target in record_ids:
                 edge(origin, record_ids[target], item['type'], status)
             elif isinstance(target, str):
-                warnings.append(f'{rid}: relation target {target!r} is not in the public export')
+                warnings.append(f'{rid}: a relation target is not in the public export')
             elif isinstance(url, str) and safe_url(url):
                 sid = source_id(url)
                 if sid:

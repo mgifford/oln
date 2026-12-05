@@ -19,7 +19,7 @@ test directly. Search-engine metadata and speculative agent-discovery formats ar
 
 Existing plans matter:
 
-- `HANDOVER.md` P0 is human review of 55 pending records, 9 staged updates, PR #46 and issue
+- `HANDOVER.md` P0 is human review of 55 pending records, 8 staged updates, PR #46 and issue
   #45. Nothing in this work unblocks that review.
 - The 2026-11-29 assessment recommended evidence and verification as the next milestone; that
   capability now exists. The roadmap listed AI, MCP and template extraction as deferred.

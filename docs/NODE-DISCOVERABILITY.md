@@ -12,7 +12,7 @@ the deployed endpoint has passed `npm run verify`. Add:
 {
   "discovery": {
     "server_name": "io.github.<owner>/<server>",
-    "protocol_versions": ["2024-11-05"],
+    "protocol_versions": ["2024-11-05", "2025-06-18", "2025-11-25"],
     "registry": "https://registry.modelcontextprotocol.io",
     "server_card": "experimental"
   }
