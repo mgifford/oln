@@ -26,7 +26,8 @@ export interface FakeUpstream {
 /** Serves files under BASE from a map (defaulting to the fixture site), with ETags. */
 export function fakeUpstream(overrides: Record<string, string> = {}): FakeUpstream {
   const files = new Map<string, string>();
-  for (const name of ['federation.json', 'resources.json', 'sources.json', 'llms.txt',
+  for (const name of ['federation.json', 'resources.json', 'sources.json', 'claims.json',
+    'llms.txt',
     'topics.json', 'snapshot.json',
     'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json', 'graph/suggestions.json',
     'graph/metrics.json']) {

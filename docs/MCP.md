@@ -130,6 +130,8 @@ live endpoints still returned 404 while the PR was open.
 | `find_paths` | `start`, `end`, optional `max_hops` (4, at most 6), `limit` (3, at most 10) | simple paths, shortest first |
 | `find_shared_sources` | `id` | sources the record shares with other records |
 | `get_graph_metrics` | — | graph counts and content fingerprint |
+| `search_claims` | `query`, `limit` | claims and their evidence, with a canonical `#claim-…` URL |
+| `get_claim_evidence` | `id` | one claim's supporting, challenging and informing evidence |
 
 Every tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` and
 `openWorldHint: false` in the shared contract, so a client can tell from discovery that a call
@@ -203,7 +205,8 @@ an agent can cite a public page without requiring the reader to have an MCP clie
 - Path search stops after 10,000 queued partial paths; if it finds nothing before then, it
   says so (`-32602`) rather than returning an empty list that looks like “no path”.
 - `get_record`, `get_neighbors` and `get_source` refuse an unknown id (`-32602`).
-  `find_paths` returns `[]` for an unknown start or end, and `find_shared_sources` returns `[]`
+  `get_claim_evidence` refuses an unknown or ambiguous claim id, and a claim result never
+  inherits the parent record's `verification`; `find_paths` returns `[]` for an unknown start or end, and `find_shared_sources` returns `[]`
   for an unknown record: they treat it as “no path” or “no shared source”, not as an invalid
   argument.
 - A result over 262,144 characters is refused (`-32603`) rather than truncated.

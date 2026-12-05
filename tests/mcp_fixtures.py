@@ -31,7 +31,7 @@ FIXTURES = ROOT / 'tests/fixtures/mcp'
 SITE_FILES = ('federation.json', 'resources.json', 'sources.json', 'llms.txt',
               'topics.json', 'snapshot.json', 'records/index.json',
               'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json',
-              'graph/suggestions.json', 'graph/metrics.json')
+              'graph/suggestions.json', 'graph/metrics.json', 'claims.json')
 
 REGISTRY = 'https://example.org/registry'
 
@@ -122,6 +122,10 @@ def _cases():
         tool('find_paths', {'start': 'gamma', 'end': 'beta', 'max_hops': 1000, 'limit': 1000}),
         tool('find_paths', {'start': 'delta', 'end': 'alpha', 'max_hops': 2}),
         tool('find_paths', {'start': 'missing', 'end': 'alpha'}),
+        tool('search_claims', {'query': 'digital public good'}),
+        tool('search_claims', {'query': 'no-such-concept-xyz'}),
+        tool('get_claim_evidence', {'id': 'oln:test-node:claim:alpha:alpha-dpg'}),
+        tool('get_claim_evidence', {'id': 'missing-claim'}),
         tool('find_shared_sources', {'id': 'alpha'}),
         tool('find_shared_sources', {'id': 'delta'}),
         tool('find_shared_sources', {'id': 'missing'}),

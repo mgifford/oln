@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from .build import llms_text, records as public_records, source_catalogue
+from .claims import build_claims, by_id as claim_by_id, search as search_claim_index
 from .graph import build_graph, find_paths, neighborhoods, neighbors
 from .model import load
 from .version import read_version
@@ -80,6 +81,17 @@ def _citation(root, record):
     if snapshot:
         citation['snapshot'] = snapshot
     return citation
+
+
+def _claims(root):
+    path = Path(root) / 'site/claims.json'
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            pass
+    cfg = _cfg(root)
+    return build_claims(cfg['id'], _rows(root), cfg.get('base_url', ''), _snapshot(root))
 
 
 def _record_payload(root, record):
@@ -351,6 +363,21 @@ def _call(root, name, args):
             if entry['id'] == args['id']:
                 return _text_result(entry)
         raise RpcError(INVALID_PARAMS, f"no source {args['id']!r}")
+    if name in ('search_claims', 'get_claim_evidence'):
+        index = _claims(root)
+        if name == 'search_claims':
+            limit = _int(args, 'limit', LIMITS['claims_default'], LIMITS['claims_max'])
+            return _text_result(search_claim_index(index, args['query'], limit))
+        entry = claim_by_id(index, args['id'])
+        if entry is None:
+            raise RpcError(INVALID_PARAMS, f"no claim {args['id']!r}")
+        return _text_result({
+            'claim': entry,
+            'record_level_evidence': (index.get('record_level_evidence') or {}).get(
+                entry['record'], []),
+            'record_url': entry['record_url'],
+            'snapshot': index.get('snapshot_id'),
+        })
     if name == 'get_neighbors':
         graph = _graph(root)
         found = neighbors(graph, _resolve(graph, args['id']),

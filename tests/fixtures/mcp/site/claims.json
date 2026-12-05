@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "node": "test-node",
+  "snapshot_id": "6009a4951a01.6d0fcaa68e1c",
+  "claim_count": 1,
+  "claims": [
+    {
+      "id": "oln:test-node:claim:alpha:alpha-dpg",
+      "claim": "alpha-dpg",
+      "record": "alpha",
+      "text": "Alpha is listed as a digital public good.",
+      "url": "https://example.org/records/alpha/#claim-alpha-dpg",
+      "record_url": "https://example.org/records/alpha/",
+      "verification": null,
+      "record_verification": "partially-verified",
+      "record_review_status": "approved",
+      "evidence": [
+        {
+          "url": "https://example.org/registry",
+          "type": "primary-documentation",
+          "stance": "supports",
+          "summary": "The registry lists Alpha.",
+          "limitations": "The review has expired.",
+          "revision": null,
+          "review_status": "approved",
+          "visibility": "public"
+        }
+      ],
+      "evidence_counts": {
+        "supports": 1,
+        "challenges": 0,
+        "informs": 0
+      },
+      "has_public_evidence": true,
+      "reconciliation": null,
+      "snapshot": "6009a4951a01.6d0fcaa68e1c"
+    }
+  ],
+  "record_level_evidence": {}
+}
