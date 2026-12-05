@@ -163,8 +163,11 @@ class RelationOutputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [software(), record(id='spec', title='Spec')])
             graph = build_graph(root)
-            self.assertTrue(any("relation target 'spec'" in w
-                                for w in graph['manifest']['warnings']))
+            warnings = graph['manifest']['warnings']
+            self.assertTrue(any('relation target' in w and 'not in the public export' in w
+                                for w in warnings))
+            # The public graph manifest must not leak an unpublished record id.
+            self.assertFalse(any("'spec'" in w for w in warnings))
 
     def test_render_groups_by_status_and_labels_proposals(self):
         html = render(software(), '', str, {'spec': 'The specification'})
