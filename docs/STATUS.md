@@ -6,7 +6,7 @@ listed at the end; do not estimate.
 | | |
 |---|---|
 | Measured | 2026-12-05, `ea3837d` (after pull request 61) |
-| Knowledge records | 85 public and approved; 56 pending candidates unpublished; 9 staged updates |
+| Knowledge records | 85 public and approved; 56 pending candidates unpublished; 11 staged updates |
 | Source references / unique URLs | 492 / 452 in approved records (842 / 632 including pending) |
 | Sources with a readable title | 226 of the 452 unique URLs in approved records |
 | Evidence items | 203 in 43 approved records, 91 of them approved (in 23 records) and drawn in the graph |
