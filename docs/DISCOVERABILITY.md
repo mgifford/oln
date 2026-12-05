@@ -24,7 +24,7 @@ not unblock the human review queue. It splits as follows:
 
 | Priority | Work in this change | Why |
 |---|---|---|
-| **P0 — unchanged** | Review 55 pending records, 9 staged updates, PR #46 and issue #45 | Only a person can decide; no code here changes that |
+| **P0 — unchanged** | Review 58 pending records, 14 staged updates and issue #45; PR #46 is merged but its evidence still needs review | Only a person can decide; no code here changes that |
 | **P1 enabler — ship first** | Canonical record pages and JSON/Markdown, citation URLs in MCP, natural-language search, `records/index.json`, `/api/`, `llms.txt`, `agents.md` | Makes review, citation and agent use possible; small, low-risk, supports the charter's traceability test |
 | **P2 — decide, do not let it displace P0** | Sitemap, JSON-LD, Open Graph, `server.json`, experimental `server-card.json`, `discovery.json`, `changes.json`, `snapshot.json`, benchmark harness | Valuable for search and answer engines, but not required to review a record; some parts are experimental or owner actions |
 | **P3 / deferred** | Template extraction, AI Catalog, synthesis pages, compact homepage, `llms-full.txt`, registry publication | Needs demonstrated use, editorial review or owner infrastructure; the 2026-11-29 assessment explicitly deferred template extraction and AI |
@@ -114,7 +114,7 @@ an SEO copy.
     related `mentions`, and `additionalProperty` for review and verification state.
   - `CollectionPage` on records, topics, sources and indexes.
   - `WebAPI` + `Dataset` descriptions on `/api/`.
-- A single `sitemap.xml` with 123 canonical URLs at the time of writing (85 record pages plus
+- A single `sitemap.xml` with 125 canonical URLs at the time of writing (87 record pages plus
   indexes, topics, sources, events, guides and API). Every URL has a `lastmod` where a date is
   known. Record pages without a date are omitted from `lastmod`, not given a false one.
 - Topic descriptions are written for the actual collection and stored in
@@ -207,7 +207,7 @@ into `site/`.
 
 - Record pages are static HTML with no JavaScript, one `h1`, semantic headings, a skip link,
   landmarks, breadcrumbs and a visible focus style.
-- All 128 built pages were run with axe-core 4.14.0 on 2026-12-05 (WCAG 2.0-2.2 A/AA tags,
+- All 130 built pages were run with axe-core 4.14.0 on 2026-12-05 (WCAG 2.0-2.2 A/AA tags,
   1280px, light mode): **0 violations**. Six representative pages (home, `/api/`, records
   index, one record, a topic and sources) also had 0 violations at 320px, in dark mode and in
   forced-colours mode. This is an automated check, not a conformance claim. No keyboard or
@@ -215,7 +215,7 @@ into `site/`.
 - The homepage filter remains progressive enhancement; the content is present without
   JavaScript.
 - No external fonts, scripts or images are requested. CSS is inline.
-- The homepage is still about 660 KB uncompressed (about 163 KB gzip) because it keeps all 85
+- The homepage is still about 660 KB uncompressed (about 163 KB gzip) because it keeps all 87
   full record cards for fragment compatibility. This is a known performance trade-off; the
   record pages and topic indexes are much smaller (topic pages are summaries, not full
   articles).
@@ -303,7 +303,7 @@ Local result on 2026-12-05:
 | C: homepage → API | `200` API page, endpoint and server.json/record index links present |
 | D: MCP direct | initialize 122 ms, 12 tools, search 48 ms, first result `fhir-openehr-shared-vocabulary`, citation URL and snapshot returned |
 | E: preconfigured MCP | same as D; no discovery step needed |
-| F: HTML/JSON only | 85 records; `records/index.json` matched the openEHR/FHIR records and gave a record URL |
+| F: HTML/JSON only | 87 records; `records/index.json` matched the openEHR/FHIR records and gave a record URL |
 | A: no URL | not run; requires an AI client. Prompt: “How do openEHR and FHIR complement each other?” |
 
 Before the change, the same primary MCP search returned zero results and the site had no

@@ -39,16 +39,16 @@ separate human decision.
 
 | Item | State |
 |---|---|
-| `origin/main` | Includes PR #48; run `git log -1` for the merge commit |
-| Working branch | `main`; `terminology-interop` can be deleted after confirming the merge |
-| Open PRs | #46 (1 commit, 1 file); #48 merged with this handover |
-| Open issue | #45 — 27 GovStack/health records and 8 staged updates |
-| Records | 140 (85 approved, 55 pending) |
+| `origin/main` | `d7573d0`; run `git log -1` for the current merge commit |
+| Working branch | `main` |
+| Open PRs | None; #46, #48, #63, #65, #68 and #70 are merged |
+| Open issue | #45 — 27 GovStack/health records and 8 staged updates (now 14; update the issue) |
+| Records | 145 (87 approved, 58 pending) |
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
-| Tests | 442 pass |
+| Tests | 469 pass |
 | Validation | 0 errors, 1 pre-existing warning (`indian` in `gdhf-2026-ai-commons-day-two`) |
-| Staged updates | 9 |
-| Published | No |
+| Staged updates | 14 |
+| Published | 87 approved records; Worker deployed and verified with 12 tools |
 
 PR #43 (GovStack/health records) and PR #44 (source tracking, Indian clarification, implementation
 report, PR summary, EWARS todo) are already merged. PR #46 carries the compliance-list evidence
@@ -69,14 +69,14 @@ that landed after PR #44 merged. PR #48 merged the terminology work with this ha
   - Does the report avoid claiming OCL/CIEL/Snowstorm/SNOMED International attended GDHF?
 - [ ] **Do not approve the terminology records in the same step as the merge.** PR #48 is merged;
   the records are still pending.
-- [ ] **Review PR #46.** It adds the public compliance list (54 rows, 32 products) as evidence in
+- [ ] **Review the merged PR #46 evidence.** It adds the public compliance list (54 rows, 32 products) as evidence in
   `govstack-compliance-evaluation`. Check the counts and the limitations, then decide merge.
-- [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 9 staged updates and the
+- [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 14 staged updates and the
   decisions needed. This is the human-review queue.
-- [ ] **Do not apply the staged updates before review.** The list is:
-  `procurement-ditap`, `oln-automated-checks-experiment`, `wsg`, `gdhf-2026-exhibit-leads`
-  (Pax), `gdhf-2026-ai-commons-day-two` (Indian clarification), `fhir-openehr-shared-vocabulary`,
-  `gdhf-2026-open-models-panel`, `gdhf-2026-summary` (day three), `health-open-health-stack`.
+- [ ] **Do not apply the staged updates before review.** Run
+  `python3 scripts/oln.py updates`; 14 were staged on 5 December 2026, including the GDHF
+  corrections, `fhir-openehr-shared-vocabulary`, the two literal-bold-marker fixes and
+  `health-open-health-stack`.
 
 ### P1 — After approval
 
@@ -102,7 +102,8 @@ ADR 0022 and `docs/DISCOVERABILITY.md`.
 - [ ] Owner decisions: origin-root `robots.txt` and sitemap, GitHub repository topics, MCP
   Registry publication, and whether to compact the 660 KB homepage.
 - [ ] Do not describe the Server Card as standard or the registry manifest as published. The
-  live site and Worker remain on the previous build until deployment.
+  site and Worker are deployed as of 5 December 2026; the Worker was verified with 12 tools,
+  citation URLs and the record snapshot. MCP Registry publication is still an owner action.
 
 ### P2 — Research that is still open
 
@@ -206,8 +207,8 @@ The short version:
 
 ## Definition of done for the next session
 
-- A person has reviewed PR #46 and the 13 terminology records, or explicitly deferred them.
-- Issue #45 has decisions for the 27 records and the 9 staged updates.
+- A person has reviewed the merged PR #46 evidence and the 13 terminology records, or explicitly deferred them.
+- Issue #45 has decisions for the 27 records and the 14 staged updates.
 - Any approved updates are applied; `STATUS.md` and `check-links` are refreshed after approval.
 - The terminology research questions above are either answered with sources or left open with a
   named owner.
