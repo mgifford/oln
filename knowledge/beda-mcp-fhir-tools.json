@@ -5,7 +5,7 @@
   "summary": "MCP FHIR Tools is an Apache-2.0 collection of Model Context Protocol servers for FHIR data, published under Beda Software with a CSIRO copyright notice. It contains three packages: fhir-tools for resource validation and UUID generation, au-fhir-tools for fictional Australian healthcare identifiers, and tx-tools for FHIR terminology code lookup. The README documents stdio and SSE modes.",
   "notes": "What the repository says. The README describes a collection of tools for working with FHIR data, designed for use with large language models through the Model Context Protocol. It lists three packages: fhir-tools (FHIR resource validation and UUID generation), au-fhir-tools (Australian-specific identifiers) and tx-tools (terminology lookup). The package READMEs give Claude Desktop and Goose configuration examples; the repository supports a stdio command and an SSE web server. The root README carries a CSIRO copyright notice and Apache-2.0 licence.\n\nThe Australian identifier tools. The au-fhir-tools README says it generates valid but fictional HPI-I, HPI-O, IHI, Medicare and DVA numbers that pass checksum validation. That is useful for testing and dangerous outside it: generated identifiers must never be presented as real patient or provider identifiers.\n\nThe terminology tool. tx-tools looks up clinical codes from text descriptions through a FHIR terminology server. Its README gives a default server of https://tx.ontoserver.csiro.au/fhir and allows TX_SERVER to point elsewhere. The record does not establish which server or value sets a user would have permission to query.\n\nWhat was not done. The repository was not cloned, the servers were not started and no tool was called. The README's existence is not evidence that a package is maintained, complete or safe. The CSIRO copyright and the Beda Software organisation suggest a relationship with CSIRO/Sparked that should be asked about, not inferred.\n\nEditorial reading, not a source claim. This is directly relevant to OLN's own MCP and FHIR work: it is a worked example of exposing validation, identifier and terminology operations as tools rather than as prose. It also illustrates the risk of an identifier generator being mistaken for a source of real identifiers.",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "verification": "unverified",
   "verification_note": "Read the repository README and the three package READMEs from the main branch on 5 December 2026. The repository was not cloned, the packages were not installed or run, and no tool was called. Licence and copyright are as stated in the README; the LICENSE file was not read for this record.",
   "captured_at": "2026-12-05",
@@ -140,6 +140,14 @@
       "model": "deepseek-flash",
       "role": "read the repository and package READMEs and drafted this pending record",
       "at": "2026-12-05"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Approved after reading the README and package docs; servers not run."
     }
   ]
 }

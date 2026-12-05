@@ -5,7 +5,7 @@
   "summary": "Beda Software is a software organization whose public GitHub account publishes FHIR tooling, including an EMR (fhir-emr), a Python FHIR client (fhir-py), a FHIRPath implementation (fhirpath-py), Structured Data Capture tooling (fhir-sdc) and a set of MCP tools for FHIR. Its GitHub organization dates from 2014 and listed 202 public repositories on 5 December 2026. The checked repositories use MIT licences; the MCP FHIR tools use Apache-2.0.",
   "notes": "Why this record. The maintainer reported a conversation at the Global Digital Health Forum 2026 in Bangkok on Thursday 3 December 2026 with Beda Software's founder, together with Jordi Piera Jiménez and Kate Ebrill. Only the fact of the conversation is recorded here; what was said is not. No founder name, contact details or personal data are recorded.\n\nThe public GitHub organization. The organization page gives the name beda.software and the website http://beda.software/; its description is empty. GitHub's API reported 202 public repositories and a creation date of 4 December 2014 when read on 5 December 2026. The organization page and repository metadata were read; no repository was cloned and the website was not read.\n\nThe FHIR work visible in public repositories. fhir-emr is described as an EMR based on FHIR and is MIT-licensed. fhir-py is a FHIR client for Python, fhirpath-py is a FHIRPath implementation in Python, and fhir-sdc is a Structured Data Capture implementation in Python; all three are MIT-licensed. beda-mcp-fhir-tools is a separate Apache-2.0 collection of MCP tools for FHIR, described in its own record. The presence of these repositories does not establish production use, clinical deployment, maintenance commitments or support arrangements. One repository, mcp-fhir-tools, carries a CSIRO copyright notice, so the relationship between Beda Software and CSIRO/Sparked should be asked about rather than inferred.\n\nEditorial reading, not a source claim. The combination is relevant to the Pacific CDI discussion because it includes both an EMR and tooling for FHIR validation, identifiers and terminology lookup. Reading the repositories is not the same as testing them; the record is a lead for review, not an endorsement.",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "verification": "unverified",
   "verification_note": "Read the public GitHub organization page and repository metadata on 5 December 2026. No repository was cloned, no README was read for this record and the website was not read. The conversation is the maintainer's report; its date and participants are as reported.",
   "captured_at": "2026-12-05",
@@ -199,6 +199,14 @@
       "model": "deepseek-flash",
       "role": "read the public GitHub organization and repository metadata and drafted this pending record; the maintainer reported the conversation",
       "at": "2026-12-05"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Approved after reading the public GitHub organization and repository metadata."
     }
   ]
 }
