@@ -9,7 +9,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | | |
 |---|---|
 | Measured | 2026-12-05, `50da946` (after pull request 76) |
-| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 7 staged updates |
+| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 1 staged update |
 | Source references / unique URLs | 502 / 461 in approved records (866 / 651 including pending) |
 | Sources with a readable title | 235 of the 461 unique URLs in approved records |
 | Evidence items | 220 across 87 approved records, 91 of them approved (in 23 records) and drawn in the graph |

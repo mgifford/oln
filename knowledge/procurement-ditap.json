@@ -13,7 +13,7 @@
   "visibility": "public",
   "review_status": "approved",
   "captured_at": "2026-12-03",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-05",
   "verification": "unverified",
   "verification_note": "README, licence, repository structure and the USDS programme page were fetched on 2026-12-03. The curriculum modules themselves were not read, and no claim is made about the programme's results.",
   "sources": [
@@ -56,7 +56,8 @@
   ],
   "related": [
     "gov-oss-procurement",
-    "gov-oss-evaluation-questions"
+    "gov-oss-evaluation-questions",
+    "govstack-procurement"
   ],
   "next_steps": "Read the core curriculum and the consortium governance documents, and check whether any agency has published results from the refreshed programme.",
   "assisted_by": [
@@ -73,6 +74,13 @@
       "at": "2026-12-03",
       "by": "Mike Gifford",
       "note": "..."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Checked that every related id exists and that the GovStack link is not overstated; the targets are pending, so the public export omits them until GovStack is approved.",
+      "change": "update"
     }
   ]
 }

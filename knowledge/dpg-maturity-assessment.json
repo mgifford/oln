@@ -2,7 +2,7 @@
   "id": "dpg-maturity-assessment",
   "type": "resource",
   "title": "Measuring maturity: the DPG Standard, the DPG maturity self-assessment, and an enterprise data governance blueprint",
-  "summary": "The Digital Public Goods Standard decides whether a product is recognised as a digital public good. In 2025 the Digital Public Goods Alliance (DPGA), with UNICEF, FAO, Digital Square at PATH and GitHub, launched a maturity self-assessment to sit alongside it. The self-assessment site could not be read here, so this record uses the published code and indicator repositories and the DPGA's 2025 ecosystem report. A Databricks blog post on data governance architecture is kept beside them as a contrast: it measures the maturity of an organisation's data governance, not of a software product. None of the sources read names accessibility as an indicator.",
+  "summary": "The Digital Public Goods Standard decides whether a product is recognised as a digital public good. In 2025 the Digital Public Goods Alliance (DPGA), with UNICEF, FAO, Digital Square at PATH and GitHub, launched a maturity self-assessment to sit alongside it. The self-assessment site, read on 5 December 2026, names seven pillars and nine indicators; its questions sit behind a login, so this record also uses the published code and indicator repositories and the DPGA's 2025 ecosystem report. A Databricks blog post on data governance architecture is kept beside them as a contrast: it measures the maturity of an organisation's data governance, not of a software product. None of the sources read names accessibility as an indicator.",
   "topics": [
     "digital-public-goods",
     "open-source",
@@ -13,7 +13,7 @@
   "visibility": "public",
   "review_status": "approved",
   "captured_at": "2026-12-03",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "sources": [
     {
       "url": "https://www.digitalpublicgoods.net/standard",
@@ -24,8 +24,8 @@
     {
       "url": "https://maturity.digitalpublicgoods.net/",
       "title": "DPG maturity self-assessment (DPGA)",
-      "revision": "not read: blocked on 2026-12-03",
-      "position": "The DPGA's maturity self-assessment site, as supplied by the maintainer. It could not be read: direct requests got a Vercel security checkpoint (HTTP 403) and the fetch tool could not resolve the host. Nothing about its pillars, indicators or scoring is recorded from it here."
+      "revision": "landing page read 2026-12-05; blocked on 2026-12-03",
+      "position": "The DPGA's maturity self-assessment site, as supplied by the maintainer. On 2026-12-03 direct requests got a Vercel security checkpoint; on 2026-12-05 the landing page was read. It names the 'Universal Software Maturity Self-Assessment Tool': nine indicators mapped to seven pillars in a three-step wizard, results as a radar chart of maturity bands and confidence levels, and submission by DPG product owners after logging in through the DPG nomination portal. The questions behind the login were not read."
     },
     {
       "url": "https://github.com/DPGAlliance/CoP-Maturity-Indicators",
@@ -60,6 +60,10 @@
     {
       "id": "dpg-maturity-self-assessment-2025",
       "text": "In 2025 the DPGA, with UNICEF, FAO, Digital Square at PATH and GitHub, launched a DPG maturity self-assessment intended to complement compliance with the DPG Standard."
+    },
+    {
+      "id": "dpg-maturity-seven-pillars",
+      "text": "The DPGA's self-assessment site presents a Universal Software Maturity Self-Assessment Tool with nine indicators mapped to seven pillars (governance, security and privacy, open standards, product roadmap, source code, total cost and composability), shows results as a radar chart of maturity bands and confidence levels, and has DPG product owners submit through their DPG nomination portal."
     },
     {
       "id": "dpg-maturity-tool-github-scans",
@@ -106,6 +110,17 @@
       "review_status": "approved"
     },
     {
+      "url": "https://maturity.digitalpublicgoods.net/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dpg-maturity-seven-pillars",
+      "summary": "The landing page names the seven pillars, the nine indicators, the three-step wizard, the radar visualisation and the login through the DPG nomination portal.",
+      "limitations": "Landing page only, read on 2026-12-05. The indicators, questions and scoring sit behind a login and were not read; the site's script bundles contained no indicator text. The page does not say whether results are published.",
+      "revision": "landing page read 2026-12-05",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
       "url": "https://github.com/DPGAlliance/maturity-tool",
       "type": "primary-documentation",
       "stance": "supports",
@@ -146,16 +161,22 @@
     "who-dpi-h-reference-architecture",
     "health-indigenous-data-governance"
   ],
-  "next_steps": "Read maturity.digitalpublicgoods.net in a browser and record its pillars, indicators and scoring, and whether results are published. Read the indicator files in the CoP-Maturity-Indicators repository. Ask the DPGA whether accessibility (WCAG 2.2, EN 301 549) has been considered as a maturity indicator or a Standard indicator, and whether scans of GitLab, Codeberg or self-hosted forges are planned. Ask whether the contributor location collector is used by the hosted tool. Read PATH's Climate and Health Maturity Model for how it measures low-carbon contributions. Check whether the maturity-tool repository has a licence. Look separately at the DPGA's OSS Government Maturity Self-Assessment (oss-assessment.digitalpublicgoods.net) and the FOSDEM 2026 session on Universal Software Maturity Indicators, which were found in searches but not read.",
+  "next_steps": "Ask the DPGA, or a product owner with a login, for the nine maturity indicators, the questions and the scoring behind the self-assessment, and whether results are published. Read the indicator files in the CoP-Maturity-Indicators repository. Ask the DPGA whether accessibility (WCAG 2.2, EN 301 549) has been considered as a maturity indicator or a Standard indicator, and whether scans of GitLab, Codeberg or self-hosted forges are planned. Ask whether the hosted tool uses the published GitHub scanner, language-model summaries or the contributor location collector. Read PATH's Climate and Health Maturity Model for how it measures low-carbon contributions. Check whether the maturity-tool repository has a licence. Look separately at the DPGA's OSS Government Maturity Self-Assessment (oss-assessment.digitalpublicgoods.net) and the FOSDEM 2026 session on Universal Software Maturity Indicators, which were found in searches but not read; the self-assessment's own heading uses the same name.",
   "verification": "unverified",
-  "verification_note": "Read on 2026-12-03. The DPG Standard page was read through the fetch tool; direct requests to www.digitalpublicgoods.net got a Vercel security checkpoint. maturity.digitalpublicgoods.net could not be read at all, and no attempt was made to get past its checkpoint. The two DPGAlliance repositories were read as raw files from their main branches. The 2025 ecosystem report was read as text extracted from its PDF. The Databricks post was read directly. Search results described the self-assessment's pillars, but they are not recorded here because the site itself was not read.",
-  "notes": "Recorded on 3 December 2026 from links the maintainer supplied.\n\nWhat the sources say. The DPG Standard is a threshold: a product meets its nine indicators or it is not recognised as a digital public good. It 'exclusively focuses on the design of the core solution'. The DPGA's 2025 report presents the maturity self-assessment as the next step, because 'being listed in the DPG Registry is only the first step towards building confidence in an open-source solution'. The tool lets product owners evaluate their 'sustainability and technical resilience'. FAO, UNICEF and PATH each report a hand in the indicators. PATH also reports aligning them with its Climate and Health Maturity Model and UNICEF's DJENGA model. The published code shows how at least part of the assessment works: it scans GitHub repositories, stores metrics snapshots and asks a language model to summarise them.\n\nEditorial reading, not a source claim. These sources measure two different things, and they should not be merged. The DPG Standard and the maturity self-assessment assess a software product. The Databricks post assesses an organisation's own governance of its data: who owns it, who looks after it and how policy is enforced. A ministry adopting a mature digital public good still needs the second kind of maturity to govern the data the product holds.\n\nEditorial reading, not a source claim. None of the sources read names accessibility. The Standard's nine indicators include privacy, standards and protection from harm, but not whether disabled people can use the product. The maturity passages in the 2025 report speak of sustainability and technical resilience. PATH's model includes equity, which may or may not cover disability; its indicators were not read. A product could therefore be recognised as a digital public good, and score as mature, while being unusable with a screen reader or a keyboard. The report itself is a 78-page PDF that its metadata reports as untagged, so its headings and reading order are not exposed to assistive technology.\n\nEditorial reading, not a source claim. 'Sustainability' carries two meanings here. In the DPGA's report it means a product's ability to last: funding, maintenance, community. Only PATH's model, as reported, measures environmental impact, through 'low-carbon contributions' and 'climate-resilient systems'. Neither the Standard nor the readable maturity sources ask about the energy a product uses or the hardware it requires.\n\nEditorial reading, not a source claim. The published scanner reads only GitHub, and GitHub co-leads the work. The Standard has an indicator for platform independence. If the hosted assessment depends on the same scanner, a project kept on GitLab, Codeberg or a government's own forge would get less from it today; the README says other hosts are logged for prioritisation. The summaries come from a commercial model through an API key. Both are readings of the code, not of the hosted site, which could not be read.\n\nEditorial reading, not a source claim. The scripts documentation describes an experimental collector that geocodes contributors' public profile locations. It is marked experimental, and nothing read says the hosted tool uses it. It is still a fair question for a tool built around a standard that has privacy indicators.\n\nEditorial reading, not a source claim. The Databricks model places ownership of data with 'senior business representatives' inside the organisation. Indigenous data governance, recorded separately (see health-indigenous-data-governance), places authority over data about a people with that Nation or community, wherever the data is held. An enterprise maturity score would not register that difference.",
+  "verification_note": "Read on 2026-12-03. The DPG Standard page was read through the fetch tool; direct requests to www.digitalpublicgoods.net got a Vercel security checkpoint. maturity.digitalpublicgoods.net could not be read that day, and no attempt was made to get past its checkpoint. The two DPGAlliance repositories were read as raw files from their main branches. The 2025 ecosystem report was read as text extracted from its PDF. The Databricks post was read directly. Search results described the self-assessment's pillars, but they are not recorded here because the site itself was not read. On 2026-12-05, after the host was allowed, the self-assessment's landing page was read directly and its script bundles were searched for indicator text, which they did not contain; nothing behind the login was attempted.",
+  "notes": "Recorded on 3 December 2026 from links the maintainer supplied.\n\nWhat the sources say. The DPG Standard is a threshold: a product meets its nine indicators or it is not recognised as a digital public good. It 'exclusively focuses on the design of the core solution'. The DPGA's 2025 report presents the maturity self-assessment as the next step, because 'being listed in the DPG Registry is only the first step towards building confidence in an open-source solution'. The tool lets product owners evaluate their 'sustainability and technical resilience'. FAO, UNICEF and PATH each report a hand in the indicators. PATH also reports aligning them with its Climate and Health Maturity Model and UNICEF's DJENGA model. The published code shows how at least part of the assessment works: it scans GitHub repositories, stores metrics snapshots and asks a language model to summarise them.\n\nWhat the self-assessment site says. Its landing page, read on 5 December 2026, calls it the 'Universal Software Maturity Self-Assessment Tool'. It asks questions 'across 9 indicators mapped to 7 key pillars in a guided 3-step wizard': Governance, Security & Privacy, Open Standards, Product Roadmap, Source Code, Total Cost and Composability. Results are shown as 'a radar visualization showing maturity bands and confidence levels across all pillars'. 'DPG product owners must login to the assessment tool via their DPG nomination portal to submit their assessments.' The indicators, questions and scoring sit behind that login and were not read, and the page does not say whether results are published. The pillars are not the Standard's nine indicators: Product Roadmap, Total Cost and Composability, for instance, are not among them.\n\nEditorial reading, not a source claim. These sources measure two different things, and they should not be merged. The DPG Standard and the maturity self-assessment assess a software product. The Databricks post assesses an organisation's own governance of its data: who owns it, who looks after it and how policy is enforced. A ministry adopting a mature digital public good still needs the second kind of maturity to govern the data the product holds.\n\nEditorial reading, not a source claim. None of the sources read names accessibility. The Standard's nine indicators include privacy, standards and protection from harm, but not whether disabled people can use the product. The maturity passages in the 2025 report speak of sustainability and technical resilience, and the self-assessment's seven pillars, as its landing page names them, do not include accessibility either. PATH's model includes equity, which may or may not cover disability; its indicators were not read. A product could therefore be recognised as a digital public good, and score as mature, while being unusable with a screen reader or a keyboard. The report itself is a 78-page PDF that its metadata reports as untagged, so its headings and reading order are not exposed to assistive technology.\n\nEditorial reading, not a source claim. 'Sustainability' carries two meanings here. In the DPGA's report it means a product's ability to last: funding, maintenance, community. The self-assessment's Total Cost pillar uses it in the same sense: 'cost transparency and sustainability for long-term viability'. Only PATH's model, as reported, measures environmental impact, through 'low-carbon contributions' and 'climate-resilient systems'. Neither the Standard nor the readable maturity sources ask about the energy a product uses or the hardware it requires.\n\nEditorial reading, not a source claim. The published scanner reads only GitHub, and GitHub co-leads the work. The Standard has an indicator for platform independence. If the hosted assessment depends on the same scanner, a project kept on GitLab, Codeberg or a government's own forge would get less from it today; the README says other hosts are logged for prioritisation. The summaries come from a commercial model through an API key. Both are readings of the code. The hosted site's landing page, read later, does not say whether it uses the scanner or a language model.\n\nEditorial reading, not a source claim. The scripts documentation describes an experimental collector that geocodes contributors' public profile locations. It is marked experimental, and nothing read says the hosted tool uses it. It is still a fair question for a tool built around a standard that has privacy indicators.\n\nEditorial reading, not a source claim. The Databricks model places ownership of data with 'senior business representatives' inside the organisation. Indigenous data governance, recorded separately (see health-indigenous-data-governance), places authority over data about a people with that Nation or community, wherever the data is held. An enterprise maturity score would not register that difference.",
   "assisted_by": [
     {
       "tool": "Claude Code",
       "model": "Claude",
       "role": "read the DPG Standard page, the two DPGAlliance repositories, the 2025 ecosystem report and the Databricks post, and drafted this record; the maintainer supplied the links; did not verify or approve it",
       "at": "2026-12-03"
+    },
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the self-assessment site's landing page at the maintainer's request once it could be reached and drafted this update; did not verify or approve it",
+      "at": "2026-12-05"
     }
   ],
   "review_history": [
@@ -170,6 +191,13 @@
       "at": "2026-12-04",
       "by": "Mike Gifford",
       "note": "Evidence approved at the maintainer's request; Claude Code staged and applied the update. Each entry summarises a source that was read; approval is not verification, and the record stays unverified.",
+      "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Read the self-assessment landing page; the seven pillars and nine indicators match the record, and the questions behind the login are still described as unread.",
       "change": "update"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "record_id": "dpg-maturity-assessment",
-  "status": "pending",
+  "status": "applied",
   "base": "52a71c5d61a96f59e07fd9a08634405062295d97f7053b125ab7aea08fae8d4b",
   "base_status": "approved",
   "created_at": "2026-12-05",
@@ -133,5 +133,7 @@
     ],
     "updated_at": "2026-12-05"
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-05",
+  "applied_at": "2026-12-05",
+  "applied_by": "Mike Gifford"
 }

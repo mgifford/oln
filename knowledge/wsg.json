@@ -16,13 +16,24 @@
   ],
   "evidence": [],
   "next_steps": "Review source and record relevant changes or learning.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-05",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Batch review 2026-11-29: source URL resolves and the summary matches the live source. Licence remains unknown where not recorded."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Checked that every related id exists and that the GovStack link is not overstated; the targets are pending, so the public export omits them until GovStack is approved.",
+      "change": "update"
     }
+  ],
+  "related": [
+    "govstack-accessibility-sustainability-question",
+    "govstack-evaluation-framework"
   ]
 }

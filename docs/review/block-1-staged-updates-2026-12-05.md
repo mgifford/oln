@@ -1,9 +1,10 @@
 # Block 1 — the nine staged updates, one worksheet each
 
-Written 2026-12-05. Nine updates were `pending` when this was written. Two of them,
-`gdhf-2026-summary` (section 1) and `gdhf-2026-ai-commons-day-two` (section 5), have since been
-applied; **seven remain**. This document is a reading aid, not an approval and not a change to
-any record.
+Written 2026-12-05. Nine updates were `pending` when this was written. **Eight have since been
+applied** (sections 1, 2, 3, 4, 5, 7, 8, 9). **One remains held deliberately**:
+`fhir-openehr-shared-vocabulary` (section 6) waits for the terminology decisions, because it
+changes that record's conclusion. This document is a reading aid, not an approval and not a
+change to any record.
 
 Each section says what the update changes, which sources it adds inline, what a reviewer has to
 decide, and the command that applies it. Read the section, decide, apply one update at a time.
@@ -22,16 +23,16 @@ Do not apply several in one commit: each creates its own applied update and revi
 | # | Record | What it changes | Risk | Recommendation |
 |---|---|---|---|---|
 | 1 | `gdhf-2026-summary` | Adds the whole day-three section, a claim, evidence and 21 links | largest diff; agenda-derived prose | **applied 2026-12-05** |
-| 2 | `health-open-health-stack` | Adds the Linux Foundation and Google launch posts | must keep "intent to launch" | **apply** |
-| 3 | `dpg-maturity-assessment` | Adds what the self-assessment landing page says | questions still behind login | **apply** |
-| 4 | `gdhf-2026-policy-dialogue` | Adds WHO wallet initiative and EB160 documents | carries WHO's wording, not Thailand's | **apply** |
+| 2 | `health-open-health-stack` (applied) | Adds the Linux Foundation and Google launch posts | must keep "intent to launch" | applied 2026-12-05 |
+| 3 | `dpg-maturity-assessment` (applied) | Adds what the self-assessment landing page says | questions still behind login | applied 2026-12-05 |
+| 4 | `gdhf-2026-policy-dialogue` (applied) | Adds WHO wallet initiative and EB160 documents | carries WHO's wording, not Thailand's | applied 2026-12-05 |
 | 5 | `gdhf-2026-ai-commons-day-two` | Adds the published procurement deck and Calibrate | keeps the `indian` validator warning | **applied 2026-12-05** |
-| 6 | `fhir-openehr-shared-vocabulary` | Adds Sparked/AUCDI and changes the conclusion | changes a shared-vocabulary finding | **hold** until terminology decisions |
-| 7 | `oln-automated-checks-experiment` | Adds two links | none public until GovStack is approved | **apply** |
-| 8 | `procurement-ditap` | Adds one link | none public until GovStack is approved | **apply** |
-| 9 | `wsg` | Adds two links | none public until GovStack is approved | **apply** |
+| 6 | `fhir-openehr-shared-vocabulary` | Adds Sparked/AUCDI and changes the conclusion | changes a shared-vocabulary finding | **held** for the terminology block |
+| 7 | `oln-automated-checks-experiment` (applied) | Adds two links | none public until GovStack is approved | applied 2026-12-05 |
+| 8 | `procurement-ditap` (applied) | Adds one link | none public until GovStack is approved | applied 2026-12-05 |
+| 9 | `wsg` (applied) | Adds two links | none public until GovStack is approved | applied 2026-12-05 |
 
-Order for what remains: 3 → 4 → 2 → 7/8/9 → 6 last, with the terminology block.
+All sections except 6 are applied. Section 6 stays held until the terminology block.
 
 ---
 
@@ -351,9 +352,9 @@ review needed)". Each changes only `related`. No sources, claims or evidence.
 
 | # | Record | Adds |
 |---|---|---|
-| 7 | `oln-automated-checks-experiment` | `govstack-compliance-evaluation` (pending), `govstack-compliance-evidence-question` (pending) |
-| 8 | `procurement-ditap` | `govstack-procurement` (pending) |
-| 9 | `wsg` | `govstack-accessibility-sustainability-question` (pending), `govstack-evaluation-framework` (pending) |
+| 7 | `oln-automated-checks-experiment` (applied) | `govstack-compliance-evaluation` (pending), `govstack-compliance-evidence-question` (pending) |
+| 8 | `procurement-ditap` (applied) | `govstack-procurement` (pending) |
+| 9 | `wsg` (applied) | `govstack-accessibility-sustainability-question` (pending), `govstack-evaluation-framework` (pending) |
 
 All five target ids exist. They are pending, so the public export drops these links until the
 GovStack records are approved — `core/build.py` states that an approved record "can legitimately

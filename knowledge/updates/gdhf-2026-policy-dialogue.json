@@ -1,6 +1,6 @@
 {
   "record_id": "gdhf-2026-policy-dialogue",
-  "status": "pending",
+  "status": "applied",
   "base": "b7623dcd9b017ef5c633ca78b980387cbe272e76e51380eb0deafe01e3613074",
   "base_status": "approved",
   "created_at": "2026-12-05",
@@ -108,5 +108,7 @@
     ],
     "updated_at": "2026-12-05"
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-05",
+  "applied_at": "2026-12-05",
+  "applied_by": "Mike Gifford"
 }
