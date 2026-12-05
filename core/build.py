@@ -159,11 +159,28 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(description)}">',
         f'<meta property="og:locale" content="{language}">',
-        f'<meta name="twitter:card" content="summary">',
+        f'<meta name="twitter:card" content="{"summary_large_image" if cfg.get("_visual_identity") and not preview and audience == "public" else "summary"}">',
         f'<meta name="twitter:title" content="{esc(title)}">',
         f'<meta name="twitter:description" content="{esc(description)}">',
-        '<link rel="icon" href="data:,">',
     ]
+    brand = cfg.get('_visual_identity')
+    if brand:
+        head += [f'<link rel="icon" href="{prefix}brand/favicon.ico" sizes="any">',
+                 f'<link rel="icon" href="{prefix}brand/favicon-96.png" type="image/png" sizes="96x96">',
+                 f'<link rel="icon" href="{prefix}brand/favicon.svg" type="image/svg+xml" sizes="any">',
+                 f'<link rel="apple-touch-icon" href="{prefix}brand/apple-touch-icon.png" sizes="180x180">']
+        if not preview and audience == 'public':
+            image_url = esc(discovery.site_url(cfg, 'brand/social.png'))
+            image_alt = esc(brand['social_image_alt'])
+            head += [f'<meta property="og:image" content="{image_url}">',
+                     '<meta property="og:image:type" content="image/png">',
+                     '<meta property="og:image:width" content="1200">',
+                     '<meta property="og:image:height" content="630">',
+                     f'<meta property="og:image:alt" content="{image_alt}">',
+                     f'<meta name="twitter:image" content="{image_url}">',
+                     f'<meta name="twitter:image:alt" content="{image_alt}">']
+    else:
+        head.append('<link rel="icon" href="data:,">')
     if canonical:
         head += [f'<link rel="canonical" href="{esc(canonical)}">',
                  f'<meta property="og:url" content="{esc(canonical)}">']
@@ -1773,6 +1790,17 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     if blocking:
         raise ValueError('Refusing to publish invalid records: ' + '; '.join(blocking))
 
+    # Local, optional brand assets; never copy arbitrary media or another node's brand.
+    brand_dir = root / 'brand'
+    brand_files = ('favicon.svg', 'favicon-96.png', 'favicon.ico', 'apple-touch-icon.png',
+                   'social.png')
+    brand_config = brand_dir / 'metadata.json'
+    cfg = dict(cfg)
+    if brand_config.is_file() and all((brand_dir / name).is_file() for name in brand_files):
+        brand = json.loads(brand_config.read_text(encoding='utf-8'))
+        if brand.get('base_url', '').rstrip('/') == cfg.get('base_url', '').rstrip('/'):
+            cfg['_visual_identity'] = brand
+
     rows = records(root, preview, audience)
     if out is not None:
         out = Path(out)
@@ -1785,6 +1813,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
+    if cfg.get('_visual_identity'):
+        (out / 'brand').mkdir()
+        for name in brand_files:
+            shutil.copyfile(brand_dir / name, out / 'brand' / name)
 
     registry = load_registry(root)
     topic_defs = _load_topic_definitions(root)
