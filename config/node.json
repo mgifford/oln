@@ -32,11 +32,12 @@
     "name": "Mike Gifford",
     "url": "https://github.com/mgifford"
   },
-  "mcp_description": "Read-only Model Context Protocol access to approved public records, sources and relationships in this Open Learning Network node.",
+  "mcp_description": "Read-only MCP access to approved public records, sources and relationships in this OLN node.",
   "content_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "software_licence_url": "https://www.gnu.org/licenses/agpl-3.0.html",
   "discovery": {
     "server_name": "io.github.mgifford/oln",
+    "well_known_name": "oln-mcp",
     "protocol_versions": [
       "2024-11-05",
       "2025-06-18",

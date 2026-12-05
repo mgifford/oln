@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "kind": "mcp-probe",
+  "probed_at": "2026-12-05",
+  "note": "Lists what the server advertised when probed. No tool was called.",
+  "url": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+  "transport": "streamable-http",
+  "initialize": {
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "authentication_challenge": false,
+    "protocol_version": "2025-06-18",
+    "server_name": "oln",
+    "server_title": "",
+    "server_version": "0.7.0",
+    "capabilities": [
+      "resources",
+      "tools"
+    ],
+    "instructions_sha256": "sha256:b1d8ef4c5aa20e38251f032a9059e85e7612746f15e558e7f6e1a9db475afbd4"
+  },
+  "protocol_versions": {
+    "2025-11-25": "2025-11-25",
+    "2025-06-18": "2025-06-18",
+    "2025-03-26": "2025-03-26",
+    "2024-11-05": "2024-11-05",
+    "1900-01-01": "2025-11-25"
+  },
+  "lists": {
+    "tools": "10 listed",
+    "resources": "4 listed",
+    "prompts": "error -32601: Method not found"
+  },
+  "tools": [
+    {
+      "name": "find_paths",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "end",
+        "limit",
+        "max_hops",
+        "start"
+      ],
+      "required": [
+        "end",
+        "start"
+      ],
+      "description_length": 191,
+      "description_sha256": "sha256:89ef723aebfb3118ee1a0c04937eacff469b3d20a1af9a325b512ab3bc533050",
+      "writes": false
+    },
+    {
+      "name": "find_shared_sources",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "id"
+      ],
+      "required": [
+        "id"
+      ],
+      "description_length": 48,
+      "description_sha256": "sha256:750e3f5477c784d416670efd29102a11ffa2b2c56f2f88cc52562c33df53a99c",
+      "writes": false
+    },
+    {
+      "name": "get_graph_metrics",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [],
+      "required": [],
+      "description_length": 45,
+      "description_sha256": "sha256:3de11bcd47d1704352a2abd330f960156deb68eff4a9bdfac5ac5c3e87d7a8ac",
+      "writes": false
+    },
+    {
+      "name": "get_manifest",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [],
+      "required": [],
+      "description_length": 42,
+      "description_sha256": "sha256:d1b23078f0b61b751e57a7ce79d9afe8a166ec1f33009151720bb9017bf52835",
+      "writes": false
+    },
+    {
+      "name": "get_neighbors",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "id",
+        "limit"
+      ],
+      "required": [
+        "id"
+      ],
+      "description_length": 59,
+      "description_sha256": "sha256:6c6e0625fa0257fb892bb057233aa0d5700275a5306688dfa4eda4382972f96b",
+      "writes": false
+    },
+    {
+      "name": "get_record",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "id"
+      ],
+      "required": [
+        "id"
+      ],
+      "description_length": 37,
+      "description_sha256": "sha256:624ce8ca2816263f885ed5bd9fc88dddaf190f17f171b5aa9723fe98a3a4203d",
+      "writes": false
+    },
+    {
+      "name": "get_source",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "id"
+      ],
+      "required": [
+        "id"
+      ],
+      "description_length": 44,
+      "description_sha256": "sha256:96867ac1719241e4e7c1bcb65bb424701d5aa95faddbd521f794863d18eec7fe",
+      "writes": false
+    },
+    {
+      "name": "list_sources",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "limit",
+        "query"
+      ],
+      "required": [],
+      "description_length": 124,
+      "description_sha256": "sha256:845fcb4b67ed133a5ca120564d7755d50050cff5fa883506dd594f8acd4e8950",
+      "writes": false
+    },
+    {
+      "name": "list_topics",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [],
+      "required": [],
+      "description_length": 56,
+      "description_sha256": "sha256:ce9626771d9fef183aeeabce38c11209b35d9144551740592db3a3cb59228a2a",
+      "writes": false
+    },
+    {
+      "name": "search_records",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "limit",
+        "query",
+        "topic"
+      ],
+      "required": [
+        "query"
+      ],
+      "description_length": 58,
+      "description_sha256": "sha256:7a6cb3d4e6aeb230cfa8609d4cf87068c6b8c32095a6c40dddd1fdce7e2fb94d",
+      "writes": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "llms.txt",
+      "description_sha256": "sha256:f39d4713dda28865fe69f3cd3b7b94edc2b84ef77f627a11f96bc28629933077"
+    },
+    {
+      "name": "manifest",
+      "description_sha256": "sha256:6497e828656e28c3bd41f5d9e943527ffbd7d31bd43379cc706277c1db285cce"
+    },
+    {
+      "name": "records",
+      "description_sha256": "sha256:0174055a03e256ae566d5dda8c8781b765673fa877c0adfc2989638d01401575"
+    },
+    {
+      "name": "sources",
+      "description_sha256": "sha256:05c7e296fb1cb5e18ad3e0b8937572a4d51a87bd8881e952d8ed4e10df13a1e2"
+    }
+  ],
+  "prompts": [],
+  "errors": [],
+  "fingerprint": "sha256:74e332e93a4fb3b2d530bfd016114c8d7af400c7c436745dbf6450ee8cba1fba"
+}

@@ -3,6 +3,7 @@
 These are the guarantees a person or an agent needs in order to find, read and cite one
 record without loading the whole homepage.
 """
+import hashlib
 import json
 import re
 import tempfile
@@ -14,6 +15,7 @@ from core import mcp_server
 from core.build import build
 from tests.support import node, record
 
+ROOT = Path(__file__).resolve().parent.parent
 SITEMAP = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 JSONLD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
@@ -114,8 +116,10 @@ class TestRecordPages(unittest.TestCase):
     def test_homepage_is_canonical_and_states_the_mcp_offer(self):
         text, blocks = markup(self.site / 'index.html')
         self.assertIn('<link rel="canonical" href="https://example.org/">', text)
-        self.assertIn('The Open Learning Network provides a public, read-only Model Context '
-                      'Protocol (MCP) server', text)
+        self.assertIn('<h2 id="ai-agents">Use this with an AI agent</h2>', text)
+        self.assertIn('<pre><code>claude mcp add --transport http oln '
+                      'https://mcp.example.org/mcp</code></pre>', text)
+        self.assertIn('<a href="llms.txt">llms.txt</a>', text)
         self.assertIn('api/index.html', text)
         types = [item.get('@type') for item in blocks[0]['@graph']]
         self.assertIn('WebSite', types)
@@ -230,9 +234,94 @@ class TestRecordPages(unittest.TestCase):
             'name': 'recent_changes', 'arguments': {'limit': 1}})
         self.assertEqual(json.loads(recent['content'][0]['text'])[0]['id'], 'alpha')
 
+    def test_jekyll_is_off_and_llms_txt_gives_install_lines(self):
+        # GitHub Pages runs Jekyll on a branch without .nojekyll, and Jekyll drops .well-known.
+        self.assertTrue((self.site / '.nojekyll').is_file())
+        # No deployed-server snapshot in this node, so nothing describes its tools.
+        self.assertFalse((self.site / '.well-known/mcp.json').exists())
+        llms = (self.site / 'llms.txt').read_text(encoding='utf-8')
+        self.assertIn('claude mcp add --transport http oln https://mcp.example.org/mcp', llms)
+        self.assertIn('{"mcpServers":{"oln":{"url":"https://mcp.example.org/mcp"}}}', llms)
+        self.assertNotIn('Tools the server listed', llms)
+
+    def _snapshot(self, endpoint='https://mcp.example.org/mcp'):
+        snapshot = {'endpoint': endpoint, 'observed_at': '2026-12-05',
+                    'server': {'name': 'oln', 'version': '1.2.3',
+                               'capabilities': ['resources', 'tools'],
+                               'authentication_challenge': False},
+                    'tools': [{'name': 'search_records', 'description': 'Search as deployed.'}]}
+        (self.root / 'config/mcp-deployed-tools.json').write_text(
+            json.dumps(snapshot), encoding='utf-8')
+        build(self.root)
+        return snapshot
+
+    def test_well_known_mcp_follows_the_published_example(self):
+        snapshot = self._snapshot()
+        card = json.loads((self.site / '.well-known/mcp.json').read_text(encoding='utf-8'))
+        # Field names and nesting of community.cloudflare.com/.well-known/mcp.json.
+        self.assertEqual(list(card), ['name', 'serverInfo', 'description', 'url', 'transport',
+                                      'capabilities', 'tools', 'authentication'])
+        self.assertEqual(card['serverInfo'], {'name': 'oln', 'version': '1.2.3'})
+        self.assertEqual(card['url'], 'https://example.org/')
+        self.assertEqual(card['transport'], {'type': 'streamable-http',
+                                             'url': 'https://mcp.example.org/mcp'})
+        self.assertEqual(card['capabilities'],
+                         {'tools': True, 'resources': True, 'prompts': False})
+        self.assertEqual(card['tools'], snapshot['tools'])
+        self.assertEqual(card['authentication']['type'], 'none')
+        llms = (self.site / 'llms.txt').read_text(encoding='utf-8')
+        self.assertIn('- `search_records`: Search as deployed.', llms)
+        self.assertIn('https://example.org/.well-known/mcp.json', llms)
+
+    def test_a_snapshot_from_another_endpoint_is_ignored(self):
+        self._snapshot(endpoint='https://elsewhere.example/mcp')
+        self.assertFalse((self.site / '.well-known/mcp.json').exists())
+        self.assertNotIn('Search as deployed.',
+                         (self.site / 'llms.txt').read_text(encoding='utf-8'))
+
     @property
     def snapshot(self):
         return json.loads((self.site / 'snapshot.json').read_text(encoding='utf-8'))['id']
+
+
+
+class TestDeployedToolSnapshot(unittest.TestCase):
+    """The committed tool list is what the deployed server returned, not hand-written text."""
+
+    def setUp(self):
+        path = ROOT / 'config/mcp-deployed-tools.json'
+        if not path.is_file():
+            self.skipTest('this node has no deployed-tool snapshot')
+        self.snapshot = json.loads(path.read_text(encoding='utf-8'))
+        self.cfg = json.loads((ROOT / 'config/node.json').read_text(encoding='utf-8'))
+
+    def test_descriptions_match_the_committed_probe_report(self):
+        self.assertEqual(self.snapshot['endpoint'], self.cfg['mcp_endpoint'])
+        probe = json.loads((ROOT / self.snapshot['probe_report']).read_text(encoding='utf-8'))
+        self.assertEqual(probe['url'], self.snapshot['endpoint'])
+        self.assertEqual(probe['probed_at'], self.snapshot['observed_at'])
+        hashes = {tool['name']: tool['description_sha256'] for tool in probe['tools']}
+        self.assertEqual(set(hashes), {tool['name'] for tool in self.snapshot['tools']})
+        for tool in self.snapshot['tools']:
+            digest = hashlib.sha256(tool['description'].encode('utf-8')).hexdigest()
+            self.assertEqual(hashes[tool['name']], 'sha256:' + digest, tool['name'])
+
+    def test_server_info_matches_the_committed_probe_report(self):
+        probe = json.loads((ROOT / self.snapshot['probe_report']).read_text(encoding='utf-8'))
+        init = probe['initialize']
+        self.assertEqual(self.snapshot['server'], {
+            'name': init['server_name'], 'version': init['server_version'],
+            'capabilities': init['capabilities'],
+            'authentication_challenge': init['authentication_challenge']})
+
+    def test_deployed_tools_are_in_the_contract(self):
+        contract = json.loads((ROOT / 'schemas/mcp-tools.json').read_text(encoding='utf-8'))
+        self.assertLessEqual({tool['name'] for tool in self.snapshot['tools']},
+                             {tool['name'] for tool in contract['tools']})
+
+    def test_card_description_fits_the_published_schema_limit(self):
+        # server.json and the Server Card both cap description at 100 characters.
+        self.assertLessEqual(len(self.cfg['mcp_description']), 100)
 
 
 if __name__ == '__main__':

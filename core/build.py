@@ -642,14 +642,13 @@ def _home_intro(cfg, rows, registry):
     endpoint = cfg.get('mcp_endpoint')
     agent = ''
     if endpoint:
-        agent = (f'<p>The Open Learning Network provides a public, read-only Model Context '
-                 f'Protocol (MCP) server for querying its knowledge records, sources and '
-                 f'relationships. AI agents with MCP support can use this interface to retrieve '
-                 f'structured evidence and cite the original records. Alternative HTML and JSON '
-                 f'interfaces are available.</p>'
-                 f'<p><a href="{esc(endpoint)}">MCP endpoint</a> · '
-                 f'<a href="api/index.html">API and AI access</a> · '
-                 f'<a href="llms.txt">llms.txt</a></p>')
+        agent = (f'<p>A public, read-only Model Context Protocol (MCP) server lets an AI agent '
+                 f'search the approved records, read their sources and follow their '
+                 f'relationships, with no account.</p>'
+                 f'<p>Endpoint: <code>{esc(endpoint)}</code>. To add it to Claude Code, run:</p>'
+                 f'<pre><code>{esc(discovery.install_lines(cfg)[0])}</code></pre>'
+                 f'<p>Tools and other clients: <a href="llms.txt">llms.txt</a> · '
+                 f'<a href="api/index.html">API and AI access</a></p>')
     else:
         agent = (f'<p>AI agents can read the <a href="resources.json">records as JSON</a> '
                  f'or use the <a href="records/index.html">record index</a>. No MCP endpoint '
@@ -679,7 +678,7 @@ def _home_intro(cfg, rows, registry):
             f'<li><a href="disagreements.html">Disagreements</a> and open research questions</li>'
             f'<li><a href="contribute.html">Contribute a source or a correction</a></li>'
             f'</ul>'
-            f'<h2>For AI agents</h2>{agent}'
+            f'<h2 id="ai-agents">Use this with an AI agent</h2>{agent}'
             f'<h2>Other OLN nodes</h2>{other}</section>')
 
 
@@ -1347,11 +1346,12 @@ def _sources_page(cfg, rows, preview, prefix='', audience='public'):
                  jsonld=jsonld, noindex=preview)
 
 
-def llms_text(cfg, rows):
+def llms_text(cfg, rows, root=ROOT):
     """A short map for clients that choose to read llms.txt.
 
     It is a proposed convention, not a ranking signal and not a guarantee of discovery.  It
-    links to the exact files instead of repeating the knowledge base.
+    links to the exact files instead of repeating the knowledge base.  `root` locates the
+    deployed tool snapshot, so the local MCP server's oln://llms.txt lists the same tools.
     """
     base = (cfg.get('base_url') or '').rstrip('/')
     repo = cfg.get('repository', '')
@@ -1410,12 +1410,22 @@ def llms_text(cfg, rows):
                   'guidance sheet as a Fabric pattern, and what is not tested.', '']
     lines += ['## MCP', '']
     if endpoint:
+        deployed = discovery.deployed_tools(root, cfg)
+        command, entry = discovery.install_lines(cfg)
         lines += [f'Remote read-only MCP server (Streamable HTTP, no install, no account): '
                   f'{endpoint}',
-                  f'The server at {endpoint} exposes read-only tools to search records, get one '
-                  'record, list topics and sources, follow graph neighbours and paths, and read '
-                  'the federation manifest. The tool names, descriptions, argument limits and '
-                  'resources are in the [API page](' + path('api/') + ') and in the '
+                  'It answers from the approved public records on this site and cannot write.',
+                  '', 'Add it to Claude Code:', '', '```sh', command, '```', '',
+                  'Or add this entry to a client that reads an `mcpServers` list:', '',
+                  '```json', entry, '```', '']
+        if deployed:
+            lines += [f'Tools the server listed on {deployed.get("observed_at", "")}, with its '
+                      'own descriptions (the live `tools/list` reply is authoritative):', '']
+            lines += [f'- `{tool["name"]}`: {tool["description"]}' for tool in deployed['tools']]
+            lines += ['', f'The same list, with server info and capabilities, as JSON: '
+                          f'{path(".well-known/mcp.json")}', '']
+        lines += ['Argument limits and resources '
+                  'are on the [API page](' + path('api/') + ') and in the '
                   '[registry manifest](' + path('server.json') + ').',
                   f'Read-only MCP server (stdio, no writes) for local tools: clone {repo}, then '
                   'run `python3 scripts/oln_mcp.py --root .` in the clone. Client '
@@ -1864,6 +1874,13 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         client = discovery.mcp_client_config(cfg)
         if client:
             discovery.write_json(out / 'mcp.json', client)
+        well_known = discovery.well_known_mcp(cfg, discovery.deployed_tools(root, cfg))
+        if well_known:
+            (out / '.well-known').mkdir(exist_ok=True)
+            discovery.write_json(out / '.well-known/mcp.json', well_known)
+        # GitHub Pages runs Jekyll on a branch unless this file exists, and Jekyll drops
+        # dot-directories, so without it .well-known/ would not be published.
+        (out / '.nojekyll').write_text('', encoding='utf-8')
 
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience,
@@ -1877,7 +1894,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'gaps.html').write_text(
         _gaps_page(cfg, rows, graph, preview, audience, source_gaps=source_gaps),
         encoding='utf-8')
-    (out / 'llms.txt').write_text(llms_text(cfg, rows), encoding='utf-8')
+    (out / 'llms.txt').write_text(llms_text(cfg, rows, root), encoding='utf-8')
     (out / 'sources.html').write_text(
         _sources_page(cfg, rows, preview, '', audience), encoding='utf-8')
 

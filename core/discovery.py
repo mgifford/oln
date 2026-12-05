@@ -343,6 +343,64 @@ def server_card(cfg, version):
     return card
 
 
+DEPLOYED_TOOLS = 'config/mcp-deployed-tools.json'
+CLIENT_NAME = 'oln'
+
+
+def deployed_tools(root, cfg):
+    """Tools the deployed server listed for tools/list, as committed in DEPLOYED_TOOLS.
+
+    None when there is no snapshot, or when it was taken from another endpoint, so a fork
+    never advertises this node's tools as its own.
+    """
+    path = Path(root) / DEPLOYED_TOOLS
+    if not cfg.get('mcp_endpoint') or not path.is_file():
+        return None
+    snapshot = json.loads(path.read_text(encoding='utf-8'))
+    if snapshot.get('endpoint') != cfg['mcp_endpoint'] or not snapshot.get('tools'):
+        return None
+    return snapshot
+
+
+def well_known_mcp(cfg, deployed):
+    """/.well-known/mcp.json in the field names and nesting of Cloudflare's published example
+    (community.cloudflare.com/.well-known/mcp.json, read 2026-12-05).
+
+    That file is one site's convention, not a specification; server-card.json is the
+    standard-shaped document. serverInfo, capabilities, tools and authentication are what the
+    deployed server returned when probed, so nothing is written without a snapshot of this
+    endpoint. The example describes a stdio server; an HTTP endpoint goes in `transport.url`.
+    """
+    if not deployed:
+        return None
+    server = deployed.get('server') or {}
+    offered = set(server.get('capabilities') or [])
+    result = {
+        'name': (cfg.get('discovery') or {}).get('well_known_name') or server.get('name', ''),
+        'serverInfo': {'name': server.get('name', ''), 'version': server.get('version', '')},
+        'description': _clean(cfg.get('mcp_description') or cfg.get('description')),
+        'url': site_url(cfg),
+        'transport': {'type': 'streamable-http', 'url': cfg['mcp_endpoint']},
+        'capabilities': {kind: kind in offered for kind in ('tools', 'resources', 'prompts')},
+        'tools': [{'name': tool['name'], 'description': tool['description']}
+                  for tool in deployed['tools']],
+    }
+    if server.get('authentication_challenge') is False:
+        result['authentication'] = {
+            'type': 'none',
+            'description': 'No authentication. The server is read-only and has no write tools.'}
+    return result
+
+
+def install_lines(cfg):
+    """Copy-paste client setup: a Claude Code command and a minimal mcpServers entry."""
+    endpoint = cfg.get('mcp_endpoint')
+    if not endpoint:
+        return []
+    return [f'claude mcp add --transport http {CLIENT_NAME} {endpoint}',
+            json.dumps({'mcpServers': {CLIENT_NAME: {'url': endpoint}}}, separators=(',', ':'))]
+
+
 def discovery_manifest(cfg, rows, sources, snapshot, tools, version):
     """OLN project convention, not an accepted standard. Links every public surface."""
     endpoint = cfg.get('mcp_endpoint')
