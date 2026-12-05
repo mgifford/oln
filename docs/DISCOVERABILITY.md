@@ -129,7 +129,7 @@ Generated from `config/node.json`, `VERSION` and the shared MCP contract:
 |---|---|---|
 | `/server.json` | Official MCP Registry `server.json` shape with name, description, version, repository and remote endpoint | Generated; **not yet published to the registry** (needs namespace authentication) |
 | `/server-card.json` | MCP Server Card, experimental extension | Generated; experimental, not an accepted MCP standard |
-| `/.well-known/mcp.json` | The Server Card plus the tools the deployed server listed, under a namespaced `_meta` key; the build writes `.nojekyll` so GitHub Pages publishes the dot-directory | Generated; tool list is a dated snapshot (`config/mcp-deployed-tools.json`), checked against `reports/mcp/` |
+| `/.well-known/mcp.json` | Server info, endpoint, capabilities and the tools the deployed server listed, in the field names of Cloudflare's published example; the build writes `.nojekyll` so GitHub Pages publishes the dot-directory | Generated; a site convention, not a standard; written from a dated snapshot (`config/mcp-deployed-tools.json`) checked against `reports/mcp/` |
 | `/discovery.json` | OLN project convention linking website, data, MCP, server manifests and snapshot | Project-specific, explicitly not a standard |
 | `/mcp.json` | Minimal client configuration for clients that accept an MCP server list | Generated |
 | `/api/index.json` | Machine-readable endpoint, protocol and tool list | Generated |

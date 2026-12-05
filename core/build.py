@@ -1422,8 +1422,9 @@ def llms_text(cfg, rows, root=ROOT):
             lines += [f'Tools the server listed on {deployed.get("observed_at", "")}, with its '
                       'own descriptions (the live `tools/list` reply is authoritative):', '']
             lines += [f'- `{tool["name"]}`: {tool["description"]}' for tool in deployed['tools']]
-            lines += ['']
-        lines += [f'Server Card: {path(".well-known/mcp.json")}. Argument limits and resources '
+            lines += ['', f'The same list, with server info and capabilities, as JSON: '
+                          f'{path(".well-known/mcp.json")}', '']
+        lines += ['Argument limits and resources '
                   'are on the [API page](' + path('api/') + ') and in the '
                   '[registry manifest](' + path('server.json') + ').',
                   f'Read-only MCP server (stdio, no writes) for local tools: clone {repo}, then '
@@ -1873,8 +1874,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         client = discovery.mcp_client_config(cfg)
         if client:
             discovery.write_json(out / 'mcp.json', client)
-        well_known = discovery.well_known_card(
-            cfg, version, discovery.deployed_tools(root, cfg))
+        well_known = discovery.well_known_mcp(cfg, discovery.deployed_tools(root, cfg))
         if well_known:
             (out / '.well-known').mkdir(exist_ok=True)
             discovery.write_json(out / '.well-known/mcp.json', well_known)

@@ -1,8 +1,17 @@
 {
-  "_note": "What the deployed MCP server returned for tools/list, copied from its reply. The build lists these tools in .well-known/mcp.json and llms.txt. This can lag schemas/mcp-tools.json until the Worker is redeployed. After a deploy, run `python3 scripts/oln.py mcp-probe <endpoint>` and copy the new tools/list reply here; the tests check every description against that probe report.",
+  "_note": "What the deployed MCP server returned to initialize and tools/list, copied from its replies. The build writes .well-known/mcp.json and the llms.txt tool list from it. This can lag schemas/mcp-tools.json until the Worker is redeployed. After a deploy, run `python3 scripts/oln.py mcp-probe <endpoint>` and copy the new replies here; the tests check every field against that probe report.",
   "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
   "observed_at": "2026-12-05",
   "probe_report": "reports/mcp/oln-mcp.mike-gifford.workers.dev.json",
+  "server": {
+    "name": "oln",
+    "version": "0.7.0",
+    "capabilities": [
+      "resources",
+      "tools"
+    ],
+    "authentication_challenge": false
+  },
   "tools": [
     {
       "name": "search_records",

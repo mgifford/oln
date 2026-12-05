@@ -234,41 +234,50 @@ class TestRecordPages(unittest.TestCase):
             'name': 'recent_changes', 'arguments': {'limit': 1}})
         self.assertEqual(json.loads(recent['content'][0]['text'])[0]['id'], 'alpha')
 
-    def test_well_known_card_is_published_and_jekyll_is_off(self):
+    def test_jekyll_is_off_and_llms_txt_gives_install_lines(self):
         # GitHub Pages runs Jekyll on a branch without .nojekyll, and Jekyll drops .well-known.
         self.assertTrue((self.site / '.nojekyll').is_file())
-        card = json.loads((self.site / '.well-known/mcp.json').read_text(encoding='utf-8'))
-        server_card = json.loads((self.site / 'server-card.json').read_text(encoding='utf-8'))
-        # No deployed-tool snapshot in this node, so the card is the plain Server Card.
-        self.assertEqual(card, server_card)
-        self.assertNotIn('_meta', card)
+        # No deployed-server snapshot in this node, so nothing describes its tools.
+        self.assertFalse((self.site / '.well-known/mcp.json').exists())
         llms = (self.site / 'llms.txt').read_text(encoding='utf-8')
         self.assertIn('claude mcp add --transport http oln https://mcp.example.org/mcp', llms)
         self.assertIn('{"mcpServers":{"oln":{"url":"https://mcp.example.org/mcp"}}}', llms)
         self.assertNotIn('Tools the server listed', llms)
 
-    def test_deployed_tool_snapshot_reaches_the_card_and_llms_txt(self):
-        tools = [{'name': 'search_records', 'description': 'Search as deployed.'}]
-        snapshot = {'endpoint': 'https://mcp.example.org/mcp', 'observed_at': '2026-12-05',
-                    'tools': tools}
+    def _snapshot(self, endpoint='https://mcp.example.org/mcp'):
+        snapshot = {'endpoint': endpoint, 'observed_at': '2026-12-05',
+                    'server': {'name': 'oln', 'version': '1.2.3',
+                               'capabilities': ['resources', 'tools'],
+                               'authentication_challenge': False},
+                    'tools': [{'name': 'search_records', 'description': 'Search as deployed.'}]}
         (self.root / 'config/mcp-deployed-tools.json').write_text(
             json.dumps(snapshot), encoding='utf-8')
         build(self.root)
+        return snapshot
+
+    def test_well_known_mcp_follows_the_published_example(self):
+        snapshot = self._snapshot()
         card = json.loads((self.site / '.well-known/mcp.json').read_text(encoding='utf-8'))
-        self.assertEqual(card['_meta']['io.github.example/tools'], tools)
-        self.assertEqual(card['_meta']['io.github.example/tools-observed-at'], '2026-12-05')
+        # Field names and nesting of community.cloudflare.com/.well-known/mcp.json.
+        self.assertEqual(list(card), ['name', 'serverInfo', 'description', 'url', 'transport',
+                                      'capabilities', 'tools', 'authentication'])
+        self.assertEqual(card['serverInfo'], {'name': 'oln', 'version': '1.2.3'})
+        self.assertEqual(card['url'], 'https://example.org/')
+        self.assertEqual(card['transport'], {'type': 'streamable-http',
+                                             'url': 'https://mcp.example.org/mcp'})
+        self.assertEqual(card['capabilities'],
+                         {'tools': True, 'resources': True, 'prompts': False})
+        self.assertEqual(card['tools'], snapshot['tools'])
+        self.assertEqual(card['authentication']['type'], 'none')
         llms = (self.site / 'llms.txt').read_text(encoding='utf-8')
         self.assertIn('- `search_records`: Search as deployed.', llms)
+        self.assertIn('https://example.org/.well-known/mcp.json', llms)
 
     def test_a_snapshot_from_another_endpoint_is_ignored(self):
-        snapshot = {'endpoint': 'https://elsewhere.example/mcp', 'observed_at': '2026-12-05',
-                    'tools': [{'name': 'search_records', 'description': 'Not ours.'}]}
-        (self.root / 'config/mcp-deployed-tools.json').write_text(
-            json.dumps(snapshot), encoding='utf-8')
-        build(self.root)
-        card = json.loads((self.site / '.well-known/mcp.json').read_text(encoding='utf-8'))
-        self.assertNotIn('_meta', card)
-        self.assertNotIn('Not ours.', (self.site / 'llms.txt').read_text(encoding='utf-8'))
+        self._snapshot(endpoint='https://elsewhere.example/mcp')
+        self.assertFalse((self.site / '.well-known/mcp.json').exists())
+        self.assertNotIn('Search as deployed.',
+                         (self.site / 'llms.txt').read_text(encoding='utf-8'))
 
     @property
     def snapshot(self):
@@ -296,6 +305,14 @@ class TestDeployedToolSnapshot(unittest.TestCase):
         for tool in self.snapshot['tools']:
             digest = hashlib.sha256(tool['description'].encode('utf-8')).hexdigest()
             self.assertEqual(hashes[tool['name']], 'sha256:' + digest, tool['name'])
+
+    def test_server_info_matches_the_committed_probe_report(self):
+        probe = json.loads((ROOT / self.snapshot['probe_report']).read_text(encoding='utf-8'))
+        init = probe['initialize']
+        self.assertEqual(self.snapshot['server'], {
+            'name': init['server_name'], 'version': init['server_version'],
+            'capabilities': init['capabilities'],
+            'authentication_challenge': init['authentication_challenge']})
 
     def test_deployed_tools_are_in_the_contract(self):
         contract = json.loads((ROOT / 'schemas/mcp-tools.json').read_text(encoding='utf-8'))

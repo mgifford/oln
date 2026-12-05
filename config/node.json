@@ -37,6 +37,7 @@
   "software_licence_url": "https://www.gnu.org/licenses/agpl-3.0.html",
   "discovery": {
     "server_name": "io.github.mgifford/oln",
+    "well_known_name": "oln-mcp",
     "protocol_versions": [
       "2024-11-05",
       "2025-06-18",

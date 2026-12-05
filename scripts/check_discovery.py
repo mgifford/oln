@@ -97,15 +97,17 @@ def main():
         # GitHub Pages runs Jekyll on a branch without .nojekyll, and Jekyll drops .well-known.
         if not (SITE / '.nojekyll').is_file():
             problems.append('.nojekyll is missing, so GitHub Pages would drop .well-known/')
+        # Written only from a snapshot of the deployed server (config/mcp-deployed-tools.json).
         well_known = SITE / '.well-known/mcp.json'
-        if not well_known.is_file():
-            problems.append('.well-known/mcp.json is missing')
-        else:
-            published = json.loads(well_known.read_text(encoding='utf-8'))
-            if published.get('remotes', [{}])[0].get('url') != endpoint:
-                problems.append('.well-known/mcp.json endpoint does not match config')
-            if {k: v for k, v in published.items() if k != '_meta'} != card:
-                problems.append('.well-known/mcp.json differs from server-card.json')
+        if (ROOT / 'config/mcp-deployed-tools.json').is_file():
+            if not well_known.is_file():
+                problems.append('.well-known/mcp.json is missing')
+            else:
+                published = json.loads(well_known.read_text(encoding='utf-8'))
+                if published.get('transport', {}).get('url') != endpoint:
+                    problems.append('.well-known/mcp.json endpoint does not match config')
+                if not published.get('tools'):
+                    problems.append('.well-known/mcp.json lists no tools')
         llms = (SITE / 'llms.txt').read_text(encoding='utf-8')
         if f'claude mcp add --transport http oln {endpoint}' not in llms:
             problems.append('llms.txt does not give the claude mcp add line')

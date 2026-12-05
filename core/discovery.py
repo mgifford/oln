@@ -362,23 +362,34 @@ def deployed_tools(root, cfg):
     return snapshot
 
 
-def well_known_card(cfg, version, deployed):
-    """The Server Card for /.well-known/mcp.json, with the deployed tool list in `_meta`.
+def well_known_mcp(cfg, deployed):
+    """/.well-known/mcp.json in the field names and nesting of Cloudflare's published example
+    (community.cloudflare.com/.well-known/mcp.json, read 2026-12-05).
 
-    Server Cards deliberately do not enumerate tools (the live tools/list is authoritative),
-    so the list sits under a namespaced `_meta` key, the extension point the card schema
-    provides, with the date it was observed.
+    That file is one site's convention, not a specification; server-card.json is the
+    standard-shaped document. serverInfo, capabilities, tools and authentication are what the
+    deployed server returned when probed, so nothing is written without a snapshot of this
+    endpoint. The example describes a stdio server; an HTTP endpoint goes in `transport.url`.
     """
-    card = server_card(cfg, version)
-    if not card or not deployed:
-        return card
-    namespace = card['name'].split('/')[0]
-    card['_meta'] = {
-        f'{namespace}/tools': [{'name': tool['name'], 'description': tool['description']}
-                               for tool in deployed['tools']],
-        f'{namespace}/tools-observed-at': deployed.get('observed_at', ''),
+    if not deployed:
+        return None
+    server = deployed.get('server') or {}
+    offered = set(server.get('capabilities') or [])
+    result = {
+        'name': (cfg.get('discovery') or {}).get('well_known_name') or server.get('name', ''),
+        'serverInfo': {'name': server.get('name', ''), 'version': server.get('version', '')},
+        'description': _clean(cfg.get('mcp_description') or cfg.get('description')),
+        'url': site_url(cfg),
+        'transport': {'type': 'streamable-http', 'url': cfg['mcp_endpoint']},
+        'capabilities': {kind: kind in offered for kind in ('tools', 'resources', 'prompts')},
+        'tools': [{'name': tool['name'], 'description': tool['description']}
+                  for tool in deployed['tools']],
     }
-    return card
+    if server.get('authentication_challenge') is False:
+        result['authentication'] = {
+            'type': 'none',
+            'description': 'No authentication. The server is read-only and has no write tools.'}
+    return result
 
 
 def install_lines(cfg):
