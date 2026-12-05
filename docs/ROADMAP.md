@@ -51,7 +51,7 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 |---|---|---|
 | C1 | `verify.mjs` identifies the server and fails early on a mismatch | done |
 | C2 | Snapshot diagnostics; document `resources_verified` null/false/true | done |
-| C3 | Source and citation role assessment; uncommon-connection hypotheses | not started |
+| C3 | Source and citation role assessment; uncommon-connection hypotheses | assessment done; hypotheses open |
 | C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | not started |
 
 ## Track D — owner and release (not for an agent)
