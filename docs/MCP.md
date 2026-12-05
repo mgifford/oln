@@ -84,11 +84,11 @@ repository fails here instead of looking healthy.
 
 ```sh
 # the deployed node
-node workers/mcp/scripts/verify.mjs https://oln-mcp.mike-gifford.workers.dev \
-  --expect-node=mgifford-oln
+node workers/mcp/scripts/verify.mjs https://oln-mcp.<account>.workers.dev \
+  --expect-node=<node-id>
 
 # a second node, or a local server, in its own process: no shared shell state
-node workers/mcp/scripts/verify.mjs http://localhost:8787 --expect-node=mgifford-oln
+node workers/mcp/scripts/verify.mjs http://localhost:8787 --expect-node=<node-id>
 ```
 
 Flags: `--expect-node=<id>`, `--expect-version=<version>`, `--expect-protocol=<version>`. A
