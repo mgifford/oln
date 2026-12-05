@@ -1,7 +1,7 @@
 # 23. The review queue is the milestone; weekly reflection is the practice
 
 Date: 2026-12-05
-Status: accepted (owner decision, 2026-12-05)
+Status: accepted (owner decision, 2026-12-05); narrowed by the amendment below
 
 ## Context
 
@@ -67,3 +67,17 @@ now points here, `docs/REFLECTION.md` says reflection is a practice rather than 
 the weekly question obligation is discharged inside review as decision 3 describes. The
 remaining questions in item 7 — which cluster goes first, which staged updates to apply, and the
 confidence gate — are review work, not sequencing, and stay open.
+
+## Amendment, 2026-12-05
+
+Decision 1 was written when the alternatives were starting M5, M6 or M7 as a workstream. Two
+retrieval amendments arrived the same day and the owner directed them to proceed. The rule is
+narrowed, not abandoned:
+
+- The review queue remains the gate for **publication**. A capability merge publishes no record.
+- Capability work may proceed in parallel when it is delivered in increments that publish
+  nothing and do not depend on the queue clearing.
+- A capability whose use depends on records that are still pending waits for the queue.
+
+`docs/ROADMAP.md` records the resulting order: Track A is the gate, Track B is the parallel
+capability work, Track D stays with the owner.
