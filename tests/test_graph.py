@@ -238,8 +238,8 @@ class TestConnectionsPage(unittest.TestCase):
             self.assertIn('Beta', html)
             self.assertIn('Suggested, not reviewed', html)
             self.assertIn('not a finding', html)
-            self.assertIn('index.html#a', html)
-            self.assertIn('index.html#b', html)
+            self.assertIn('records/a/', html)
+            self.assertIn('records/b/', html)
 
     def test_empty_page_does_not_call_records_disconnected(self):
         with tempfile.TemporaryDirectory() as d:

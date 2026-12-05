@@ -471,6 +471,39 @@ python3 scripts/oln.py validate
 
 Review the dry run and back up the node before applying. Shared files are hash-checked; node-owned knowledge, configuration, governance and reports are protected, and any other path a release lists (a git hook, an absolute path, a `..` path) is reported and ignored. Review changes to workflows and licensing files too. Hashes do not establish trust in a release publisher. See [ADR 0014](adr/0014-software-synchronisation.md).
 
+## Public URLs, snapshots and discovery
+
+The public build has one knowledge model and several representations. An approved record is
+published as a canonical page at `records/<id>/`, a JSON object at `records/<id>/index.json`, a
+Markdown document at `records/<id>/index.md`, and an entry in `records/index.json`. The older
+`index.html#<id>` fragment remains, but it is not the citation URL.
+
+`core/discovery.py` generates the machine-readable layer from `config/node.json`, the approved
+rows, `VERSION` and `schemas/mcp-tools.json`:
+
+- `sitemap.xml` — canonical pages only, with `lastmod` where a date is known.
+- `server.json` — MCP Registry shape, generated only when `mcp_endpoint` and
+  `discovery.server_name` are set.
+- `server-card.json` — experimental MCP Server Card, same conditions.
+- `discovery.json` — an OLN project convention linking website, data, MCP and snapshot; it is
+  not an accepted standard.
+- `mcp.json`, `api/index.json`, `topics.json`, `changes.json`, `snapshot.json`,
+  `records/index.json`.
+
+The snapshot id is `resources_sha256[:12] + '.' + graph_fingerprint[:12]`. It is derived, not
+invented, and appears in `federation.json`, `snapshot.json`, record citations and MCP
+`get_record` results. The build is deterministic; it does not write a wall-clock timestamp.
+
+JSON-LD is generated from the same rows: `WebSite`/`CollectionPage` on the homepage,
+`Article`/`BreadcrumbList` on records, `CollectionPage` on topic and source indexes, and
+`WebAPI`/`Dataset` on the API page. Tests parse every block and check the visible page and
+structured data agree on the canonical URL and record id.
+
+Run `python3 scripts/check_discovery.py` after a build. It checks the built files and performs
+a real MCP initialize/search/get round trip. `scripts/discovery_benchmark.py` is the reproducible
+retrieval benchmark; it is not an LLM benchmark. The audit, baseline, crawler decision and
+remaining limitations are in [DISCOVERABILITY.md](DISCOVERABILITY.md).
+
 ## Organizational deployment and security
 
 For an organization such as CivicActions, a separate private repository with an organization-wide Read team and designated reviewers is a possible deployment. Use issues for broad contributions, protected branches for canonical records, and least-privilege credentials for automation. Restrict outside collaborators and review private fork policies. This is a proposed configuration, not a verified organizational deployment.

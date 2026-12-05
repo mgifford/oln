@@ -11,7 +11,7 @@ has not yet been refreshed for the pending terminology records).
    `needs human review`; merging is not approval.
 2. **Nothing is approved or published.** 27 GovStack/health records and 13 terminology records
    are `pending`; the public site and MCP cannot see them.
-3. **Eight staged updates are waiting.** Do not apply them until a person has reviewed the
+3. **Nine staged updates are waiting.** Do not apply them until a person has reviewed the
    sources. They are listed in [issue #45](https://github.com/mgifford/oln/issues/45).
 4. **PR #48 is merged; the terminology branch can be deleted.** The 13 records are in `main`
    but remain pending, so the public site and MCP still do not show them.
@@ -46,7 +46,7 @@ separate human decision.
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
 | Tests | 442 pass |
 | Validation | 0 errors, 1 pre-existing warning (`indian` in `gdhf-2026-ai-commons-day-two`) |
-| Staged updates | 8 |
+| Staged updates | 9 |
 | Published | No |
 
 PR #43 (GovStack/health records) and PR #44 (source tracking, Indian clarification, implementation
@@ -70,12 +70,12 @@ that landed after PR #44 merged. PR #48 merged the terminology work with this ha
   the records are still pending.
 - [ ] **Review PR #46.** It adds the public compliance list (54 rows, 32 products) as evidence in
   `govstack-compliance-evaluation`. Check the counts and the limitations, then decide merge.
-- [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 8 staged updates and the
+- [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 9 staged updates and the
   decisions needed. This is the human-review queue.
 - [ ] **Do not apply the staged updates before review.** The list is:
   `procurement-ditap`, `oln-automated-checks-experiment`, `wsg`, `gdhf-2026-exhibit-leads`
   (Pax), `gdhf-2026-ai-commons-day-two` (Indian clarification), `fhir-openehr-shared-vocabulary`,
-  `gdhf-2026-open-models-panel`, `health-open-health-stack`.
+  `gdhf-2026-open-models-panel`, `gdhf-2026-summary` (day three), `health-open-health-stack`.
 
 ### P1 — After approval
 
@@ -86,6 +86,22 @@ that landed after PR #44 merged. PR #48 merged the terminology work with this ha
 - [ ] Run `check-links` and `check-sources` (with `GITHUB_TOKEN` set).
 - [ ] Re-run `validate`, tests and `doctor`; confirm the public MCP still sees only approved
   records.
+
+### P1.5 — Discoverability (parallel, not a substitute for review)
+
+The 2026-12-05 discoverability branch adds canonical `/records/<id>/` pages, JSON/Markdown,
+citation URLs in MCP, natural-language search, `/api/`, `records/index.json`, `llms.txt`,
+`agents.md`, a sitemap, JSON-LD and machine-readable discovery manifests. It is recorded in
+ADR 0022 and `docs/DISCOVERABILITY.md`.
+
+- [ ] Review the **P1 slice first**: record pages, citations, MCP URL/search, API/llms. This
+  supports review and research; it does not replace the P0 human decisions.
+- [ ] Treat the **P2 slice** (SEO/AEO metadata, Server Card, registry manifest, benchmark) as
+  separate; it should not displace P0 review.
+- [ ] Owner decisions: origin-root `robots.txt` and sitemap, GitHub repository topics, MCP
+  Registry publication, and whether to compact the 660 KB homepage.
+- [ ] Do not describe the Server Card as standard or the registry manifest as published. The
+  live site and Worker remain on the previous build until deployment.
 
 ### P2 — Research that is still open
 
@@ -104,6 +120,8 @@ that landed after PR #44 merged. PR #48 merged the terminology work with this ha
 - [ ] Test the OCL TermBrowser/Mapper for keyboard, screen-reader and reflow accessibility.
 - [ ] EWARS research is still deferred: see `reports/ewars-research-todo.md` (11 tasks, draft
   records proposed).
+- [ ] Review the Open Contracting Partnership resources for the Procurement guide and records:
+  <https://www.open-contracting.org/resources/>. See `docs/HUMAN-TODO.md` item 6.
 
 ### P3 — Maintenance and cleanup
 
@@ -188,7 +206,7 @@ The short version:
 ## Definition of done for the next session
 
 - A person has reviewed PR #46 and the 13 terminology records, or explicitly deferred them.
-- Issue #45 has decisions for the 27 records and the 8 staged updates.
+- Issue #45 has decisions for the 27 records and the 9 staged updates.
 - Any approved updates are applied; `STATUS.md` and `check-links` are refreshed after approval.
 - The terminology research questions above are either answered with sources or left open with a
   named owner.

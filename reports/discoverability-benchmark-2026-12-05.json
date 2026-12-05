@@ -1,0 +1,77 @@
+{
+  "question": "How do openEHR and FHIR complement each other?",
+  "base": "http://127.0.0.1:55141/",
+  "conditions": {
+    "B_homepage": {
+      "status": 200,
+      "bytes": 660509,
+      "ms": 7.3,
+      "api_link": true,
+      "record_links": 88,
+      "mcp_endpoint_mentioned": true
+    },
+    "C_homepage_then_api": {
+      "status": 200,
+      "bytes": 12993,
+      "ms": 0.8,
+      "endpoint_in_page": true,
+      "server_json_link": true,
+      "record_index_link": true
+    },
+    "F_json_only": {
+      "status": 200,
+      "ms": 0.8,
+      "records": 85,
+      "matched_ids": [
+        "health-standards-map",
+        "fhir-openehr-shared-vocabulary",
+        "who-dpi-h-reference-architecture",
+        "sparked-csiro"
+      ],
+      "citation_url": "https://mgifford.github.io/oln/records/health-standards-map/"
+    },
+    "D_mcp_direct": {
+      "initialize_ms": 121.7,
+      "server": {
+        "name": "oln",
+        "version": "0.7.0"
+      },
+      "tools": [
+        "search_records",
+        "get_record",
+        "list_records",
+        "recent_changes",
+        "list_topics",
+        "list_sources",
+        "get_source",
+        "get_manifest",
+        "get_neighbors",
+        "find_paths",
+        "find_shared_sources",
+        "get_graph_metrics"
+      ],
+      "search_ms": 47.7,
+      "result_ids": [
+        "fhir-openehr-shared-vocabulary",
+        "sparked-csiro",
+        "health-standards-map",
+        "who-dpi-h-reference-architecture",
+        "ehrcon26-summary"
+      ],
+      "first_url": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/",
+      "get_record_ms": 20.1,
+      "citation_url": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/",
+      "snapshot": "945d31ca7917.6cbb1bae8396"
+    },
+    "E_mcp_preconfigured": {
+      "same_as": "D_mcp_direct",
+      "note": "A client with the server already configured needs no discovery step."
+    },
+    "A_no_url": {
+      "run": false,
+      "reason": "Without a URL there is nothing to fetch. This condition needs an AI client and is reported with the prompt pack, not simulated here.",
+      "prompt": "How do openEHR and FHIR complement each other?"
+    }
+  },
+  "ok": true
+}

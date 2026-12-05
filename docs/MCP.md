@@ -1,6 +1,6 @@
 # MCP servers (read-only)
 
-This node's approved public records can be read over the Model Context Protocol in two ways:
+Approved public records can be read over the Model Context Protocol in two ways:
 
 | | Local | Remote (optional) |
 |---|---|---|
@@ -8,11 +8,26 @@ This node's approved public records can be read over the Model Context Protocol 
 | Transport | stdio JSON-RPC | Streamable HTTP at `/mcp` |
 | Reads | the repository's records, as the build does | the files the node publishes |
 | Needs | a clone and Python 3.9+, no dependencies | nothing: a URL |
-| Status | in use | deployed; passed `npm run verify` on 2 December 2026 and advertised ([ADR 0019](adr/0019-remote-mcp-reader.md)) |
+| Status | in use | deployed; passed `npm run verify` on 2 December 2026 and advertised in `config/node.json` |
 
 Both serve the same tools, resources, limits and answers. The interface is defined once in
 [`schemas/mcp-tools.json`](../schemas/mcp-tools.json), and both servers are tested against the
 same fixtures in `tests/fixtures/mcp/` (see [Keeping them the same](#keeping-them-the-same)).
+
+## Client-facing discovery
+
+- Human and agent documentation: `/api/`
+- Short map: `llms.txt`
+- Agent instructions: `/agents.md`
+- Registry-shaped manifest: `/server.json`
+- Experimental Server Card: `/server-card.json` (also served at `/server-card` and
+  `/mcp/server-card` by the Worker)
+- OLN project-specific manifest: `/discovery.json`
+- Minimal client configuration: `/mcp.json`
+
+The Server Card is an experimental extension, not an accepted MCP standard. `server.json` is
+prepared for the official MCP Registry but is **not published** until namespace authentication
+and a reviewed registration are complete. See [NODE-DISCOVERABILITY.md](NODE-DISCOVERABILITY.md) for setup; this node's audit is in `docs/DISCOVERABILITY.md`.
 
 ## Local server
 
@@ -39,22 +54,38 @@ It uses only the Python standard library, makes no network calls, and cannot wri
 
 Deployment, configuration, security boundaries, costs and other hosts are in
 [workers/mcp/README.md](../workers/mcp/README.md). A remote endpoint is advertised in
-`llms.txt` and `federation.json` only when `mcp_endpoint` is set in `config/node.json`, which is
-done in a reviewed change after the deployed URL has passed `npm run verify`. This node's
-endpoint, which passed on 2 December 2026, is `https://oln-mcp.mike-gifford.workers.dev/mcp`.
+`llms.txt`, `federation.json` and the discovery files only when `mcp_endpoint` is set in
+`config/node.json`, which is done in a reviewed change after the deployed URL has passed
+`npm run verify`. This node's endpoint is
+`https://oln-mcp.mike-gifford.workers.dev/mcp`.
+
+HTTP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "oln": {
+      "type": "http",
+      "url": "https://oln-mcp.mike-gifford.workers.dev/mcp"
+    }
+  }
+}
+```
 
 ## Tools
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `search_records` | `query`, optional `topic`, `limit` (10, at most 50) | id, title, summary, topics, verification, URL |
-| `get_record` | `id` | the full public record |
-| `list_topics` | — | topic ids with record counts |
+| `search_records` | `query`, optional `topic`, `type`, `verification`, `limit` (10, at most 50), `offset` | ranked records with id, title, summary, type, topics, verification, review status, `updated_at` and canonical record URL |
+| `get_record` | `id` | the full public record, canonical `url`, `citation` object and snapshot id |
+| `list_records` | optional `type`, `topic`, `verification`, `question_status`, `sort` (`recent` or `title`), `limit` (20, at most 100), `offset` | filtered records with canonical URLs |
+| `recent_changes` | optional `since` (YYYY-MM-DD), `limit` (20, at most 100) | records ordered by `updated_at`/`captured_at` |
+| `list_topics` | — | topic id, label, description, record count and topic URL |
 | `list_sources` | optional `query`, `limit` (20, at most 100) | unique sources with citing records |
 | `get_source` | `id` | one source and the records citing it |
-| `get_manifest` | — | the federation manifest |
+| `get_manifest` | — | federation manifest with snapshot id, counts, licences and endpoints |
 | `get_neighbors` | `id`, optional `limit` (20, at most 100) | adjacent records, sources, topics and claims with edge type and direction |
-| `find_paths` | `start`, `end`, optional `max_hops` (4, at most 6), `limit` (3, at most 10) | simple paths, shortest first, with reverse markers |
+| `find_paths` | `start`, `end`, optional `max_hops` (4, at most 6), `limit` (3, at most 10) | simple paths, shortest first |
 | `find_shared_sources` | `id` | sources the record shares with other records |
 | `get_graph_metrics` | — | graph counts and content fingerprint |
 
@@ -69,7 +100,48 @@ only reads published knowledge.
 | `oln://llms.txt` | what to read first |
 | `oln://resources.json` | approved public records |
 | `oln://sources.json` | the source catalogue |
+| `oln://topics.json` | topic labels, descriptions, counts and URLs |
+| `oln://snapshot.json` | current snapshot id, counts and hashes |
 | `oln://federation.json` | the manifest |
+
+## Search semantics
+
+Search is deterministic, not semantic:
+
+1. The query is lower-cased and split into alphanumeric terms.
+2. Common stopwords (“how”, “the”, “and”, …) are removed.
+3. A trailing plural “s” is removed from words longer than four characters.
+4. Every record with at least one matching term is a candidate; a record matching more terms
+   ranks first.
+5. Within the same number of matched terms, matches weigh title (8), summary (4), topic/type
+   (3), notes (2) and id (2).
+6. Ties are broken by title and id, so results are deterministic.
+7. If a query has terms and no record matches any term, the result is empty. `list_records`
+   is the way to browse.
+
+This is why `openEHR FHIR` and the full question “How do openEHR and FHIR complement each
+other?” both find the relevant records; the old literal substring search did not.
+
+## Results and citation
+
+A `get_record` result is the public record plus:
+
+```json
+{
+  "url": "https://<node-base>/records/<id>/",
+  "citation": {
+    "text": "Mike Gifford. \"<title>.\" Mike Gifford | Open Learning Network, 2026-12-04. https://...",
+    "identifier": "<id>",
+    "url": "https://<node-base>/records/<id>/",
+    "snapshot": "945d31ca7917.6cbb1bae8396"
+  },
+  "snapshot": "945d31ca7917.6cbb1bae8396"
+}
+```
+
+Search and list results carry the same canonical `url` and the record's verification state, so
+an agent can cite a public page without requiring the reader to have an MCP client. The
+`citation` text is generated from the record and node identity; it is not hand-maintained.
 
 ## Guarantees and limits
 
@@ -82,21 +154,21 @@ only reads published knowledge.
   server's `instructions` say so.
 - Arguments are checked against the shared schema: a wrong type, an over-long string or a
   missing required argument is refused with `-32602`, as is an unknown tool. An integer outside
-  its range is clamped; `0` or a missing value means the default.
-- Search is a case-insensitive substring over title, summary, notes, id and topics. Topic ids
-  are matched case-insensitively and `list_topics` reports them lower-cased, so `HTML` and
-  `html` do not split a topic. There is no semantic search and no ranking beyond the order of
-  records.
-- `limit` defaults to 10 for search and 20 for sources; there is no cursor pagination. Read
-  `oln://sources.json` for the whole catalogue.
+  its range is clamped; `0` or a missing value means the default for `limit`. `offset` is
+  clamped to 0..1000.
+- `limit` defaults to 10 for search, 20 for lists and sources, and 20 for recent changes; the
+  maxima are 50, 100 and 100. `offset` provides simple pagination.
 - Path search stops after 10,000 queued partial paths; if it finds nothing before then, it
-  says so (`-32602`) rather than returning an empty list that looks like "no path".
+  says so (`-32602`) rather than returning an empty list that looks like “no path”.
 - `get_record`, `get_neighbors` and `get_source` refuse an unknown id (`-32602`).
   `find_paths` returns `[]` for an unknown start or end, and `find_shared_sources` returns `[]`
-  for an unknown record: they treat it as "no path" or "no shared source", not as an invalid
+  for an unknown record: they treat it as “no path” or “no shared source”, not as an invalid
   argument.
 - A result over 262,144 characters is refused (`-32603`) rather than truncated.
 - Results are compact JSON (no indentation), to keep model token use down.
+- The remote Worker applies a per-client rate limit (a soft in-isolate brake plus an optional
+  Cloudflare binding) and caps request bodies at 64 KiB; see `workers/mcp/README.md`. The local
+  stdio server makes no network calls and has no account or rate limit.
 - `/health` reports `degraded` when a cached `resources.json` no longer matches the manifest's
   SHA-256, as well as when the upstream copy is stale.
 

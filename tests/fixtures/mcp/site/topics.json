@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "id": "accessibility",
+      "label": "Accessibility",
+      "description": "",
+      "records": 1,
+      "url": "https://example.org/topics/accessibility.html"
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "description": "",
+      "records": 2,
+      "url": "https://example.org/topics/health.html"
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "description": "",
+      "records": 2,
+      "url": "https://example.org/topics/testing.html"
+    }
+  ]
+}

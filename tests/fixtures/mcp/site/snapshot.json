@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "6009a4951a01.e2a2d163eac7",
+  "node": "test-node",
+  "record_count": 4,
+  "source_count": 5,
+  "resources_sha256": "6009a4951a01d4d97ee232dd2495add4e2ddf3e7b42eeeaccdde4f001fee3e9b",
+  "graph_fingerprint": "e2a2d163eac77b4aea3ebdddf773f5783073396f8d6fa308f9244a746c2a1755",
+  "software_version": "0.7.0",
+  "mcp_endpoint": null,
+  "files": {
+    "records": "resources.json",
+    "record_index": "records/index.json",
+    "sources": "sources.json",
+    "topics": "topics.json",
+    "changes": "changes.json",
+    "graph": "graph/manifest.json",
+    "federation": "federation.json"
+  }
+}

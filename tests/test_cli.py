@@ -128,7 +128,7 @@ class TestShare(unittest.TestCase):
             text = out.getvalue()
             self.assertIn('One', text)
             self.assertIn('A shareable summary.', text)
-            self.assertIn('https://example.org/index.html#one', text)
+            self.assertIn('https://example.org/records/one/', text)
             self.assertIn('Verification: unverified', text)
 
     def test_share_refuses_a_pending_record(self):

@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, and the GovStack records in item 5. Last written 2026-12-04.
+Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, and the Open Contracting resources in item 6. Last written 2026-12-05.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -173,6 +173,42 @@ Done when `surfaces` shows no unexplained gap.
 `reports/mcp/specs.govstack.global.json` are the committed inventories the records cite.
 
 An agent must not approve these records or tick this item.
+
+## 6. Review the Open Contracting Partnership resources for the procurement guide
+
+**Source:** <https://www.open-contracting.org/resources/>
+
+The Procurement guide (`config/guides.json`, series `procurement`) and the procurement records
+currently cover DITAP, GovStack procurement, open-source procurement and related policy. The
+Open Contracting Partnership publishes practical resources on the contracting process and open
+contracting data; those are a likely gap in the guide's account of what happens after a
+requirement is written.
+
+**Decide:**
+- Which resources are guidance, standards, case studies or advocacy, and which are current.
+  Keep the distinction in the source `position`; do not treat a case study as independent
+  evaluation.
+- Whether the guide should describe the contracting lifecycle explicitly — planning, tender,
+  award, contract and implementation — and where disclosure and re-use of contract data fit.
+- Whether a new pending record (for example an Open Contracting resource record) is justified,
+  or whether the existing procurement records should cite specific resources through staged
+  updates.
+- Which claims, if any, need evidence beyond the Partnership's own description of its work.
+  The Partnership is a source, not an independent evaluator of its own approach.
+
+**Read first:** the resources index above, then the existing procurement records
+(`procurement-ditap`, `gov-oss-procurement`, `govstack-procurement`) and the Procurement guide
+intro. Check the publication date and licence of each resource before citing it.
+
+**Close with:**
+```sh
+python3 scripts/oln.py capture <resource-url> --public
+python3 scripts/oln.py validate
+python3 scripts/oln.py updates
+```
+
+A record created this way is `pending`. Do not approve it in the same step; the source still has
+to be read and its `position` and limitations recorded.
 
 ## What is already done, so a reviewer does not redo it
 

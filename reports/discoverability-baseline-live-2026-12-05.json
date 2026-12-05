@@ -1,0 +1,35 @@
+{
+  "measured_at": "2026-12-05",
+  "base": "https://mgifford.github.io/oln/",
+  "homepage": {
+    "status": 200,
+    "bytes": 633485,
+    "canonical": false,
+    "jsonld": 0,
+    "og": 0,
+    "h1": 1,
+    "articles": 85,
+    "api_link": false
+  },
+  "surfaces": {
+    "records/": 404,
+    "api/": 404,
+    "sitemap.xml": 404,
+    "robots.txt": 404,
+    "llms.txt": 200,
+    "federation.json": 200,
+    "resources.json": 200
+  },
+  "github": {
+    "topics": [],
+    "description": "Open Learning Network",
+    "homepage": "https://mgifford.github.io/oln/"
+  },
+  "mcp": {
+    "tools_count": 10,
+    "resources_count": 4,
+    "search_openehr_fhir_results": 0,
+    "get_record_has_url": false,
+    "get_record_has_citation": false
+  }
+}

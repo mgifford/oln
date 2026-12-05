@@ -24,6 +24,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -b
       - run: python3 scripts/oln.py validate
       - run: python3 scripts/build.py
+      - run: python3 scripts/check_discovery.py
 
       # Publish the generated site as a branch. This avoids the artifact API that
       # deploy-pages depends on, and a branch of static files is portable: any static host,

@@ -226,7 +226,7 @@ class TestGuides(unittest.TestCase):
             old_guide = (site / 'guides/series-a/index.html').read_text(encoding='utf-8')
             self.assertNotIn('id="old"', old_guide)
             self.assertIn('Retired', old_guide)
-            self.assertIn('href="../../index.html#new"', old_guide)
+            self.assertIn('href="../../records/new/"', old_guide)
             new_guide = (site / 'guides/series-b/index.html').read_text(encoding='utf-8')
             self.assertIn('id="new"', new_guide)
 

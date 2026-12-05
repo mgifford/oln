@@ -61,7 +61,10 @@ class TestSiteStructure(unittest.TestCase):
             site = self.build_site(node(d))
             for page in site.rglob('*.html'):
                 text = page.read_text(encoding='utf-8')
-                for match in re.findall(r'<(?:script|img|link)[^>]*(?:src|href)="([^"]+)"', text):
+                for match in re.findall(r'<(?:script|img)[^>]*src="([^"]+)"', text):
+                    self.assertFalse(match.startswith(('http://', 'https://')),
+                                     f'{page.name} loads {match}')
+                for match in re.findall(r'<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"', text):
                     self.assertFalse(match.startswith(('http://', 'https://')),
                                      f'{page.name} loads {match}')
 

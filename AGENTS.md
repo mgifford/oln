@@ -80,13 +80,18 @@ when the record asserts something checkable. `python3 scripts/oln.py validate` m
 
 ## Machine access
 
+- **Stable pages**: every approved record has `/records/<id>/` plus `index.json` and
+  `index.md`; `/records/index.json` lists them. `/api/` is the human and agent entry point.
 - **Static files** at the site root: `resources.json` (records), `sources.json` (catalogue),
-  `federation.json` (manifest), `llms.txt` (what to read first).
+  `federation.json` (manifest), `topics.json`, `changes.json`, `snapshot.json`,
+  `server.json`, `server-card.json`, `discovery.json`, `llms.txt` and `agents.md`.
 - **MCP**, read-only, stdio: `python3 scripts/oln_mcp.py --root .`. Tools: `search_records`,
-  `get_record`, `list_topics`, `list_sources`, `get_source`, `get_manifest`, `get_neighbors`,
-  `find_paths`, `find_shared_sources`, `get_graph_metrics`. Resources:
-  `oln://llms.txt`, `oln://resources.json`, `oln://sources.json`, `oln://federation.json`.
-  Pending records and drafts are invisible; there is no write API. See `docs/MCP.md`.
+  `get_record`, `list_records`, `recent_changes`, `list_topics`, `list_sources`, `get_source`,
+  `get_manifest`, `get_neighbors`, `find_paths`, `find_shared_sources`, `get_graph_metrics`.
+  Resources: `oln://llms.txt`, `oln://resources.json`, `oln://sources.json`,
+  `oln://topics.json`, `oln://snapshot.json`, `oln://federation.json`. Pending records and
+  drafts are invisible; there is no write API. See `docs/MCP.md` and
+  `docs/DISCOVERABILITY.md`.
 - **Remote MCP** (optional, `workers/mcp/`): the same tools over Streamable HTTP, read from the
   published files. Both servers load `schemas/mcp-tools.json`; after changing a tool or limit,
   run `python3 -m tests.mcp_fixtures` and both test suites. Never add `mcp_endpoint` to

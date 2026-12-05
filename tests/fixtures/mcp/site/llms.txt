@@ -2,24 +2,57 @@
 
 > A node built by the test suite.
 
-A review-gated public knowledge node. Records are JSON; each names its sources and keeps each source's position separate. Approval is not verification.
+A review-gated public knowledge node.
 
-## Files
-- [Knowledge records](https://example.org/resources.json)
-- [Source catalogue](https://example.org/sources.json)
-- [Federation manifest](https://example.org/federation.json)
-- [Knowledge graph](https://example.org/graph/manifest.json): relationships between records, sources, topics and claims. The manifest describes each edge type; suggestions.json holds candidates, not relationships.
-- [Contribute](https://example.org/contribute.html)
-- [Connections](https://example.org/connections.html)
-- [Knowledge gaps](https://example.org/gaps.html)
-- [Agent guide](https://example.org/node/blob/main/AGENTS.md)
-- [Technical guide](https://example.org/node/blob/main/docs/ENGAGE.md)
+Canonical site: https://example.org/
+Record index: https://example.org/records/index.json
+Topics: https://example.org/topics.json
+Snapshot: https://example.org/snapshot.json
+
+## Read first
+
+- [Record index](https://example.org/records/index.json): every approved record with id, title, summary, topic, verification, canonical URL, JSON and Markdown links.
+- [Full records](https://example.org/resources.json): sources, claims, evidence, relations and provenance. This is the single public knowledge export.
+- [Topic index](https://example.org/topics.json): labels, descriptions and counts.
+- [Source catalogue](https://example.org/sources.json): every cited source and the records that cite it.
+- [Recent changes](https://example.org/changes.json) and [snapshot](https://example.org/snapshot.json).
+- [Federation manifest](https://example.org/federation.json): node identity, counts, snapshot and MCP endpoint.
+- [Knowledge graph](https://example.org/graph/manifest.json): relationships between records, sources, topics and claims. The manifest describes each edge type; `suggestions.json` holds candidates, not findings.
+- [Sitemap](https://example.org/sitemap.xml) for canonical HTML pages.
+
+## Browse
+
+- [Knowledge library](https://example.org/) · [Records](https://example.org/records/) · [Topics](https://example.org/topics/) · [Sources](https://example.org/sources.html)
+- [Disagreements](https://example.org/disagreements.html) · [Gaps](https://example.org/gaps.html) · [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
+- [Agent instructions](https://example.org/agents.md) · [API and AI access](https://example.org/api/)
+
+- [Repository](https://example.org/node) · [Governance](https://example.org/node/blob/main/governance/GOVERNANCE.md) · [Agent guide](https://example.org/node/blob/main/AGENTS.md) · [MCP guide](https://example.org/node/blob/main/docs/MCP.md)
 - [Fabric interop](https://example.org/node/blob/main/docs/FABRIC.md): try a reviewed guidance sheet as a Fabric pattern, and what is not tested.
 
-## For AI tools
-- Read AGENTS.md before changing anything.
-- The files above need no install: fetch them directly.
-- Read-only MCP server (stdio, no writes) for local tools: clone https://example.org/node, then run `python3 scripts/oln_mcp.py --root .` in the clone. Client configuration: [MCP guide](https://example.org/node/blob/main/docs/MCP.md).
+## MCP
 
-## Counts
-- 4 records, 5 unique sources
+No MCP endpoint is configured for this node. Use the JSON and HTML files above.
+
+Read-only MCP server (stdio, no writes) for local tools: clone https://example.org/node, then run `python3 scripts/oln_mcp.py --root .` in the clone. Client configuration: [MCP guide](https://example.org/node/blob/main/docs/MCP.md).
+
+## Citation
+
+Cite the record page (for example https://example.org/records/<record-id>/), not only a search result. The record JSON includes `citation.text`, a stable identifier and, when available, the snapshot id.
+
+## Review and verification
+
+- `review_status: approved` means a person published the record; it does not mean the content was independently verified.
+- `verification`: `unverified`, `partially-verified` or `verified`; read `verification_note` and evidence limitations.
+- `evidence[].stance` keeps a source position separate from OLN's reading.
+- `relations[].status`: `documented` has a claim with supporting evidence; `proposed` and `hypothesis` are not findings.
+
+## Governance and licensing
+
+Records, annotations and compiled descriptions are CC-BY-SA-4.0. Software is AGPL-3.0-only. Linked sources keep their own licences. Approval is editorial publication, not verification.
+
+## Limits
+
+- Pending, private and team-scoped records are not in these files.
+- A snapshot shows what was published at that point; sources may change.
+- `llms.txt` is a proposed convention. It does not guarantee search visibility, MCP discovery or inclusion in any AI system.
+- 4 approved records, 5 unique sources.

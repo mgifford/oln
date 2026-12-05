@@ -204,6 +204,31 @@ export function createApp(options: AppOptions) {
           },
         });
       }
+      if (url.pathname === '/server.json' || url.pathname === '/server-card'
+          || url.pathname === '/mcp/server-card') {
+        if (request.method !== 'GET' && request.method !== 'HEAD') {
+          return new Response('Method not allowed\n', { status: 405,
+                                                        headers: { allow: 'GET, HEAD' } });
+        }
+        if (!upstream) {
+          return json({ error: `server misconfigured: ${configError}` }, 500);
+        }
+        const key = url.pathname === '/server.json' ? 'serverJson' : 'serverCard';
+        try {
+          const text = await upstream.text(key);
+          return new Response(request.method === 'HEAD' ? null : text, {
+            headers: {
+              'content-type': 'application/json; charset=utf-8',
+              'cache-control': 'public, max-age=300',
+              'access-control-allow-origin': '*',
+              ...SECURITY_HEADERS,
+            },
+          });
+        } catch (error) {
+          const message = error instanceof UpstreamError ? error.message : 'upstream unavailable';
+          return json({ error: message }, 503);
+        }
+      }
       if (url.pathname !== '/health' && url.pathname !== '/mcp') {
         return new Response('Not found. See / for this service.\n', {
           status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS },
@@ -286,6 +311,7 @@ table{border-collapse:collapse;width:100%} td,th{overflow-wrap:anywhere} th,td{b
 <p>Endpoint (Streamable HTTP): <code>${escapeHtml(endpoint)}</code></p>
 <pre><code>${config}</code></pre>
 <p>Status and the current knowledge snapshot: <a href="/health">/health</a>.</p>
+<p>Machine-readable discovery: <a href="/server.json">/server.json</a> and the experimental <a href="/server-card">/server-card</a>.</p>
 <h2>Tools</h2>
 <table>
 <caption class="muted">The same tools as the node's local stdio server, defined once in <code>schemas/mcp-tools.json</code>.</caption>

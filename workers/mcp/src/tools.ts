@@ -1,5 +1,5 @@
 /**
- * The ten MCP tools and four resources, answered from the node's published files.
+ * The MCP tools and resources, answered from the node's published files.
  *
  * Each tool reads only the files it needs: a record lookup never loads the graph, and a
  * graph query never loads the records. Results follow core/mcp_server.py field for field.
@@ -18,8 +18,12 @@ interface PublicRecord {
   summary?: string;
   notes?: string;
   topics?: string[];
+  type?: string;
   verification?: string;
   review_status?: string;
+  question_status?: string;
+  updated_at?: string;
+  captured_at?: string;
   visibility?: string;
   [key: string]: unknown;
 }
@@ -31,8 +35,13 @@ interface SourceEntry {
   cited_by: string[];
 }
 
+interface Maintainer { name?: string; url?: string }
+
 interface Federation {
   url?: string;
+  name?: string;
+  maintainer?: Maintainer | string;
+  snapshot_id?: string;
   [key: string]: unknown;
 }
 
@@ -59,7 +68,112 @@ async function graph(upstream: Upstream): Promise<Graph> {
 
 function recordUrl(federation: Federation, id: string): string {
   const base = (federation.url ?? '').replace(/\/+$/, '');
-  return base ? `${base}/index.html#${id}` : `index.html#${id}`;
+  return base ? `${base}/records/${id}/` : `records/${id}/`;
+}
+
+function snapshot(federation: Federation): string | undefined {
+  const value = federation.snapshot_id;
+  return typeof value === 'string' && value ? value : undefined;
+}
+
+function citation(federation: Federation, record: PublicRecord): Record<string, string> {
+  const maintainer = federation.maintainer;
+  const author = (typeof maintainer === 'string' ? maintainer : maintainer?.name)
+    ?? federation.name ?? '';
+  const date = record.updated_at ?? record.captured_at ?? '';
+  const suffix = date ? `, ${date}` : '';
+  const url = recordUrl(federation, record.id);
+  const title = String(record.title ?? record.id).replace(/[ .!?]+$/, '');
+  const item: Record<string, string> = {
+    text: `${author}. "${title}." ${federation.name ?? ''}${suffix}. ${url}`,
+    identifier: record.id,
+    url,
+  };
+  const snap = snapshot(federation);
+  if (snap) item.snapshot = snap;
+  return item;
+}
+
+function recordPayload(federation: Federation, record: PublicRecord): PublicRecord {
+  const payload: PublicRecord = { ...record, url: recordUrl(federation, record.id),
+                                  citation: citation(federation, record) };
+  const snap = snapshot(federation);
+  if (snap) payload.snapshot = snap;
+  return payload;
+}
+
+const STOPWORDS = new Set(`a an and are as at be been but by can could do does for from
+how in into is it its of on or should that the their them then there these this to was were
+what when where which who why will with would about each other between over under`.split(/\s+/));
+
+function terms(query: unknown): string[] {
+  const found: string[] = [];
+  for (let word of String(query ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? []) {
+    if (STOPWORDS.has(word)) continue;
+    if (word.length > 4 && word.endsWith('s') && !word.endsWith('ss')) word = word.slice(0, -1);
+    found.push(word);
+  }
+  return found;
+}
+
+function score(record: PublicRecord, words: string[]): { score: number; matched: number } {
+  const title = String(record.title ?? '').toLowerCase();
+  const summary = String(record.summary ?? '').toLowerCase();
+  const notes = String(record.notes ?? '').toLowerCase();
+  const topics = (record.topics ?? []).map(String).join(' ').toLowerCase();
+  const kind = String(record.type ?? '').toLowerCase();
+  const id = record.id.toLowerCase();
+  let value = 0;
+  let matched = 0;
+  for (const word of words) {
+    if (title.includes(word)) { value += 8; matched += 1; }
+    else if (summary.includes(word)) { value += 4; matched += 1; }
+    else if (topics.includes(word)) { value += 3; matched += 1; }
+    else if (kind.includes(word)) { value += 3; matched += 1; }
+    else if (notes.includes(word)) { value += 2; matched += 1; }
+    else if (id.includes(word)) { value += 2; matched += 1; }
+  }
+  return { score: value, matched };
+}
+
+function offsetArg(args: Record<string, unknown>, maximum: number): number {
+  const value = args.offset;
+  return typeof value === 'number' && Number.isInteger(value)
+    ? Math.min(Math.max(value, 0), maximum) : 0;
+}
+
+function listItem(federation: Federation, record: PublicRecord): Record<string, unknown> {
+  const item: Record<string, unknown> = {
+    id: record.id,
+    title: record.title ?? '',
+    summary: record.summary ?? '',
+    type: record.type ?? '',
+    topics: record.topics ?? [],
+    verification: record.verification ?? 'unverified',
+    review_status: record.review_status ?? '',
+    updated_at: record.updated_at ?? null,
+    url: recordUrl(federation, record.id),
+  };
+  if (record.question_status) item.question_status = record.question_status;
+  return item;
+}
+
+function filtered(rows: PublicRecord[], args: Record<string, unknown>): PublicRecord[] {
+  const kind = String(args.type ?? '').trim().toLowerCase();
+  const topic = String(args.topic ?? '').trim().toLowerCase();
+  const verification = String(args.verification ?? '').trim().toLowerCase();
+  const question = String(args.question_status ?? '').trim().toLowerCase();
+  return rows.filter((record) => {
+    if (kind && String(record.type ?? '').toLowerCase() !== kind) return false;
+    if (topic && !(record.topics ?? []).some((value) => String(value).toLowerCase() === topic)) return false;
+    if (verification && String(record.verification ?? '').toLowerCase() !== verification) return false;
+    if (question && String(record.question_status ?? '').toLowerCase() !== question) return false;
+    return true;
+  });
+}
+
+function compareText(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
 }
 
 function text(payload: unknown): string {
@@ -72,37 +186,89 @@ export async function callTool(upstream: Upstream, name: string, rawArgs: unknow
     case 'search_records': {
       const [rows, federation] = await Promise.all([records(upstream),
         upstream.json<Federation>('federation')]);
-      const query = String(args.query ?? '').trim().toLowerCase();
-      const topic = String(args.topic ?? '').trim().toLowerCase();
+      const words = terms(args.query);
+      const scored: { score: number; matched: number; record: PublicRecord }[] = [];
+      for (const record of filtered(rows, args)) {
+        const value = score(record, words);
+        if (words.length && value.matched === 0) continue;
+        scored.push({ score: value.score, matched: value.matched, record });
+      }
+      scored.sort((left, right) => (right.matched - left.matched)
+        || (right.score - left.score)
+        || compareText(String(left.record.title ?? '').toLowerCase(),
+                       String(right.record.title ?? '').toLowerCase())
+        || compareText(left.record.id, right.record.id));
       const limit = intArg(args, 'limit', LIMITS.search_default, LIMITS.search_max);
+      const offset = offsetArg(args, LIMITS.offset_max);
+      return text(scored.slice(offset, offset + limit)
+        .map((entry) => listItem(federation, entry.record)));
+    }
+    case 'get_record': {
+      const rows = await records(upstream);
+      const federation = await upstream.json<Federation>('federation');
+      const record = rows.find((row) => row.id === args.id);
+      if (!record) throw new ToolError(INVALID_PARAMS, `no approved public record ${pyRepr(args.id)}`);
+      return text(recordPayload(federation, record));
+    }
+    case 'list_records': {
+      const [rows, federation] = await Promise.all([records(upstream),
+        upstream.json<Federation>('federation')]);
+      const found = filtered(rows, args);
+      const sort = String(args.sort ?? 'recent').trim().toLowerCase();
+      if (sort === 'title') {
+        found.sort((left, right) => compareText(String(left.title ?? '').toLowerCase(),
+                                                String(right.title ?? '').toLowerCase())
+          || compareText(left.id, right.id));
+      } else {
+        found.sort((left, right) => compareText(String(right.updated_at ?? right.captured_at ?? ''),
+                                                String(left.updated_at ?? left.captured_at ?? ''))
+          || compareText(right.id, left.id));
+      }
+      const limit = intArg(args, 'limit', LIMITS.list_default, LIMITS.list_max);
+      const offset = offsetArg(args, LIMITS.offset_max);
+      return text(found.slice(offset, offset + limit)
+        .map((record) => listItem(federation, record)));
+    }
+    case 'recent_changes': {
+      const [rows, federation] = await Promise.all([records(upstream),
+        upstream.json<Federation>('federation')]);
+      const since = String(args.since ?? '').trim();
+      const limit = intArg(args, 'limit', LIMITS.changes_default, LIMITS.changes_max);
+      const ordered = [...rows].sort((left, right) => compareText(
+        String(right.updated_at ?? right.captured_at ?? ''),
+        String(left.updated_at ?? left.captured_at ?? '')) || compareText(right.id, left.id));
       const found = [];
-      for (const record of rows) {
-        const topics = record.topics ?? [];
-        if (topic && !topics.some((id) => String(id).toLowerCase() === topic)) continue;
-        const haystack = ['id', 'title', 'summary', 'notes']
-          .map((key) => String(record[key] ?? '')).join(' ') + ' ' + topics.join(' ');
-        if (query && !haystack.toLowerCase().includes(query)) continue;
-        found.push({ id: record.id, title: record.title ?? '', summary: record.summary ?? '',
-                     topics, verification: record.verification ?? 'unverified',
-                     url: recordUrl(federation, record.id) });
+      for (const record of ordered) {
+        const date = record.updated_at ?? record.captured_at ?? '';
+        if (since && date < since) continue;
+        found.push({ id: record.id, title: record.title ?? '', type: record.type ?? '',
+                     updated_at: date, url: recordUrl(federation, record.id) });
         if (found.length >= limit) break;
       }
       return text(found);
     }
-    case 'get_record': {
-      const record = (await records(upstream)).find((row) => row.id === args.id);
-      if (!record) throw new ToolError(INVALID_PARAMS, `no approved public record ${pyRepr(args.id)}`);
-      return text(record);
-    }
     case 'list_topics': {
+      const [rows, data] = await Promise.all([records(upstream),
+        upstream.json<{ topics?: Array<Record<string, unknown>> }>('topics')]);
+      const meta = new Map<string, Record<string, unknown>>();
+      for (const item of data.topics ?? []) {
+        if (item && typeof item.id === 'string') meta.set(item.id, item);
+      }
       const counts = new Map<string, number>();
-      for (const record of await records(upstream)) {
+      for (const record of rows) {
         for (const topic of record.topics ?? []) {
           const id = String(topic).trim().toLowerCase();
           counts.set(id, (counts.get(id) ?? 0) + 1);
         }
       }
-      return text([...counts.keys()].sort().map((id) => ({ id, records: counts.get(id) })));
+      const ids = [...new Set([...meta.keys(), ...counts.keys()])].sort();
+      const base = upstream.base.toString().replace(/\/+$/, '');
+      return text(ids.map((id) => {
+        const entry = meta.get(id) ?? {};
+        return { id, label: entry.label ?? id, description: entry.description ?? '',
+                 records: counts.get(id) ?? 0,
+                 url: entry.url ?? `${base}/topics/${id}.html` };
+      }));
     }
     case 'list_sources':
     case 'get_source': {
@@ -166,6 +332,14 @@ export async function readResource(upstream: Upstream, uri: string): Promise<{ m
       return { mimeType: 'application/json',
                text: bounded(compact({ schema_version: 1, sources: catalogue.sources }), hint) };
     }
+    case 'oln://topics.json': {
+      const data = await upstream.json<{ topics?: unknown[] }>('topics');
+      return { mimeType: 'application/json',
+               text: bounded(compact({ schema_version: 1, topics: data.topics ?? [] }), hint) };
+    }
+    case 'oln://snapshot.json':
+      return { mimeType: 'application/json',
+               text: bounded(await upstream.text('snapshot'), hint) };
     case 'oln://federation.json':
       return { mimeType: 'application/json', text: bounded(await upstream.text('federation'), hint) };
     default:

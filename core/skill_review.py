@@ -138,7 +138,7 @@ def worksheet_markdown(cfg, record, tracked=()):
     if record.get('topics'):
         facts.append('Topics: ' + ', '.join(record['topics']))
     base = (cfg.get('base_url') or '').rstrip('/')
-    record_link = f'{base}/index.html#{rid}' if base else f'index.html#{rid}'
+    record_link = f'{base}/records/{rid}/' if base else f'records/{rid}/'
 
     lines = [f'# Review worksheet: {md_escape(title)}', '',
              'Not published. A local working note generated from the record; it is not evidence '

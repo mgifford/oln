@@ -31,6 +31,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -b
       - run: python3 scripts/oln.py validate
       - run: python3 scripts/oln.py build
+      - run: python3 scripts/check_discovery.py
 
   mcp-worker:
     # The optional remote MCP server (workers/mcp). Its parity tests replay the fixtures the
