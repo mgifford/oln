@@ -5,9 +5,9 @@ listed at the end; do not estimate.
 
 | | |
 |---|---|
-| Measured | 2026-12-05, working tree on `41fb061` plus the discoverability change |
-| Knowledge records | 85 public and approved; 55 pending candidates unpublished; 9 staged updates |
-| Source references / unique URLs | 492 / 452 in approved records (840 / 631 including pending) |
+| Measured | 2026-12-05, `ea3837d` (after pull request 61) |
+| Knowledge records | 85 public and approved; 56 pending candidates unpublished; 9 staged updates |
+| Source references / unique URLs | 492 / 452 in approved records (842 / 632 including pending) |
 | Sources with a readable title | 226 of the 452 unique URLs in approved records |
 | Evidence items | 203 in 43 approved records, 91 of them approved (in 23 records) and drawn in the graph |
 | Verification | Approved: 17 partially verified, 68 unverified, 0 verified. Pending: 1 partially verified |
@@ -16,8 +16,8 @@ listed at the end; do not estimate.
 | Explicit relationships | 3: 1 `contextual-difference` (approved), 2 `normative-disagreement` (pending GovStack records) |
 | Tracked sources / reviewed | 49 / 17 (31 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
-| Scopes in use | public 140 (85 approved, 55 pending), team 0, private 0 |
-| Tests | 452, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Scopes in use | public 141 (85 approved, 56 pending), team 0, private 0 |
+| Tests | 469, passing locally; CI runs 3.9 and 3.12 on every pull request |
 | Site | static, 128 HTML pages (85 canonical record pages), 0 external asset requests; homepage 660 KB uncompressed / 163 KB gzip; 1,038 B inline JavaScript for the library filter and contribute form |
 | Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (123 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 12 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
