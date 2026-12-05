@@ -39,6 +39,18 @@ class TestQuestionLifecycle(unittest.TestCase):
             ])
             self.assertEqual(main(['--root', str(root), 'questions', '--status', 'open']), 0)
 
+    def test_status_change_rejects_a_non_question(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='not-a-question', type='resource')])
+            self.assertEqual(main(['--root', str(root), 'question-status',
+                                   'not-a-question', 'open']), 1)
+
+    def test_status_change_rejects_an_unknown_status(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='q', type='question')])
+            self.assertEqual(main(['--root', str(root), 'question-status',
+                                   'q', 'maybe']), 2)
+
 
 class TestExperiments(unittest.TestCase):
     def test_result_is_a_closed_vocabulary(self):
@@ -105,6 +117,25 @@ class TestReflection(unittest.TestCase):
             data = json.loads((root / 'reports/r.json').read_text())
             self.assertEqual(data['since'], '2026-11-28')
             self.assertEqual([item['id'] for item in data['captured']], ['one'])
+
+    def test_reflect_json_separates_question_and_experiment_states(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='q-open', type='question', question_status='open',
+                       captured_at='2026-01-01'),
+                record(id='q-answered', type='question', question_status='answered',
+                       captured_at='2026-01-01'),
+                record(id='e-incomplete', type='experiment', result='incomplete',
+                       captured_at='2026-01-01'),
+                record(id='e-supported', type='experiment', result='supported',
+                       captured_at='2026-01-01'),
+            ])
+            self.assertEqual(main(['--root', str(root), 'reflect', '--since', '2026-02-01',
+                                   '--json', 'reports/r.json']), 0)
+            data = json.loads((root / 'reports/r.json').read_text())
+            self.assertEqual([item['id'] for item in data['questions_open']], ['q-open'])
+            self.assertEqual([item['id'] for item in data['experiments_incomplete']],
+                             ['e-incomplete'])
 
 
 if __name__ == '__main__':
