@@ -77,6 +77,33 @@ HTTP client configuration:
 
 ## Testing the deployed server
 
+`workers/mcp/scripts/verify.mjs` identifies the server before it exercises it: endpoint,
+service and version, transport, node identity, snapshot, graph fingerprint and the negotiated
+protocol version. Expected tools come from `schemas/mcp-tools.json`, so a server behind the
+repository fails here instead of looking healthy.
+
+```sh
+# the deployed node
+node workers/mcp/scripts/verify.mjs https://oln-mcp.mike-gifford.workers.dev \
+  --expect-node=mgifford-oln
+
+# a second node, or a local server, in its own process: no shared shell state
+node workers/mcp/scripts/verify.mjs http://localhost:8787 --expect-node=mgifford-oln
+```
+
+Flags: `--expect-node=<id>`, `--expect-version=<version>`, `--expect-protocol=<version>`. A
+mismatch stops the run before any tool is called. The script never changes the server; a wrong
+expectation means the *client* was pointed at the wrong server.
+
+`/health` reports `resources_verified` as `null`, `false` or `true`. `null` means the isolate
+has not fetched `resources.json` yet, so it has nothing to hash — it is not a mismatch, and it
+turns `true` after the first tool call that reads the file. `false` is a real mismatch between
+the published `resources_sha256` and the bytes served. `true` is a match.
+
+`workers/mcp/scripts/investigate.mjs` records the same identity and snapshot at the start and
+the end of a run, with `snapshot.changed` and `snapshot.snapshots_used`. A run that spans a
+publish is marked rather than silently mixing two snapshots.
+
 The official [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector)
 works with this endpoint because its CLI, TUI and web clients connect through a local process,
 not directly from a third-party browser page:

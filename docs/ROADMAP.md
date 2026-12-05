@@ -49,8 +49,8 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 
 | | Step | State |
 |---|---|---|
-| C1 | `verify.mjs` identifies the server and fails early on a mismatch | not started |
-| C2 | Snapshot diagnostics; document `resources_verified` null/false/true | not started; the `null` on a cold isolate is already understood |
+| C1 | `verify.mjs` identifies the server and fails early on a mismatch | done |
+| C2 | Snapshot diagnostics; document `resources_verified` null/false/true | done |
 | C3 | Source and citation role assessment; uncommon-connection hypotheses | not started |
 | C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | not started |
 

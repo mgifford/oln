@@ -6,17 +6,31 @@
  *   node scripts/verify.mjs https://oln-mcp.<account>.workers.dev
  *   node scripts/verify.mjs http://localhost:8787
  */
+import { readFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 
-const origin = (process.argv[2] ?? '').replace(/\/+$/, '');
+const flags = process.argv.slice(2).filter((arg) => arg.startsWith('--'));
+const positional = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+const origin = (positional[0] ?? '').replace(/\/+$/, '');
+const expected = {};
+for (const flag of flags) {
+  const [key, value] = flag.replace(/^--/, '').split('=');
+  if (!key || value === undefined) {
+    console.error(`usage: unkown option ${flag}`);
+    process.exit(2);
+  }
+  expected[key] = value;
+}
 if (!/^https?:\/\//.test(origin)) {
   console.error('usage: node scripts/verify.mjs <origin of the server, e.g. https://oln-mcp.example.workers.dev>');
   process.exit(2);
 }
 
-const EXPECTED_TOOLS = ['search_records', 'get_record', 'list_records', 'recent_changes',
-  'list_topics', 'list_sources', 'get_source', 'get_manifest', 'get_neighbors', 'find_paths',
-  'find_shared_sources', 'get_graph_metrics'];
+// Expected tools come from the shared contract, so a server behind the repository fails here
+// rather than looking healthy because the script hard-codes an older list.
+const CONTRACT = JSON.parse(readFileSync(new URL('../../../schemas/mcp-tools.json', import.meta.url),
+  'utf8'));
+const EXPECTED_TOOLS = CONTRACT.tools.map((tool) => tool.name);
 
 function check(condition, message) {
   if (!condition) throw new Error(message);
@@ -37,11 +51,49 @@ const health = await timed('health', async () => {
 });
 check(health.status === 200, `/health answers 200 (status: ${health.body.status})`);
 check(health.body.read_only === true, '/health says the service is read-only');
+const node = health.body.snapshot?.node;
+const snapshot = health.body.snapshot?.id;
+console.log(`    endpoint ${origin}/mcp`);
+console.log(`    service ${health.body.service} ${health.body.version} (${health.body.transport})`);
 console.log(`    upstream ${health.body.upstream}`);
-console.log(`    snapshot ${health.body.snapshot?.id} (${health.body.snapshot?.record_count} records)`);
+console.log(`    node ${node}, snapshot ${snapshot} (${health.body.snapshot?.record_count} records)`);
+console.log(`    graph ${String(health.body.snapshot?.graph_fingerprint ?? '').slice(0, 16)}`);
+if (expected['expect-node']) {
+  check(node === expected['expect-node'],
+    `node is ${expected['expect-node']} (got ${node})`);
+}
+if (expected['expect-version']) {
+  check(health.body.version === expected['expect-version'],
+    `version is ${expected['expect-version']} (got ${health.body.version})`);
+}
 
 const page = await fetch(`${origin}/`);
 check(page.status === 200 && (page.headers.get('content-type') ?? '').includes('text/html'), '/ serves the documentation page');
+
+// The MCP client does not expose the negotiated protocol version, so ask for it once.
+async function negotiatedProtocol() {
+  try {
+    const response = await fetch(`${origin}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json',
+                 accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize',
+        params: { protocolVersion: '2025-06-18', capabilities: {},
+                  clientInfo: { name: 'oln-verify', version: '1.0.0' } } }),
+    });
+    const body = await response.text();
+    const line = body.split('\n').find((item) => item.startsWith('data: ')) ?? body;
+    return JSON.parse(line.replace(/^data: /, '')).result?.protocolVersion ?? 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+const protocol = await negotiatedProtocol();
+console.log(`    protocol ${protocol}`);
+if (expected['expect-protocol'] && protocol !== 'unknown') {
+  check(protocol === expected['expect-protocol'],
+    `protocol is ${expected['expect-protocol']} (got ${protocol})`);
+}
 
 const client = new Client({ name: 'oln-verify', version: '1.0.0' });
 await timed('initialize', () => client.connect(new StreamableHTTPClientTransport(new URL(`${origin}/mcp`))));
@@ -50,8 +102,10 @@ check(info?.name === 'oln', `initialized with server ${info?.name} ${info?.versi
 
 const { tools } = await timed('tools/list', () => client.listTools());
 const names = tools.map((tool) => tool.name);
-check(names.length === EXPECTED_TOOLS.length && EXPECTED_TOOLS.every((name) => names.includes(name)),
-  `tools/list offers all ${EXPECTED_TOOLS.length} tools`);
+const missing = EXPECTED_TOOLS.filter((name) => !names.includes(name));
+check(names.length === EXPECTED_TOOLS.length && missing.length === 0,
+  `tools/list offers all ${EXPECTED_TOOLS.length} tools`
+  + (missing.length ? `; missing ${missing.join(', ')} (the server is behind the contract)` : ''));
 
 const metrics = await timed('get_graph_metrics', () => client.callTool({ name: 'get_graph_metrics', arguments: {} }));
 const parsed = JSON.parse(metrics.content[0].text);

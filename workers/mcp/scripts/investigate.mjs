@@ -37,8 +37,18 @@ if (!/^https?:\/\//.test(origin)) {
   process.exit(2);
 }
 
+async function health() {
+  try {
+    const response = await fetch(`${origin.replace(/\/+$/, '')}/health`);
+    return await response.json();
+  } catch (error) {
+    return { error: String(error?.message ?? error) };
+  }
+}
 const client = new Client({ name: 'oln-investigate', version: '1.0.0' });
+const startHealth = await health();
 const started = Date.now();
+const startedAt = new Date(started).toISOString();
 let calls = 0;
 const timings = {};
 
@@ -128,8 +138,30 @@ for (let i = 0; i < firsts.length && pairs < 12; i += 1) {
   }
 }
 transcript.graph = await call('get_graph_metrics', {});
+const endHealth = await health();
+const finished = Date.now();
+const startSnapshot = startHealth?.snapshot?.id ?? null;
+const endSnapshot = endHealth?.snapshot?.id ?? null;
+transcript.started_at = startedAt;
+transcript.finished_at = new Date(finished).toISOString();
+transcript.identity = {
+  service: startHealth?.service,
+  version: startHealth?.version,
+  node: startHealth?.snapshot?.node,
+  transport: startHealth?.transport,
+  mcp_endpoint: startHealth?.mcp_endpoint,
+};
+transcript.snapshot = {
+  start: startSnapshot,
+  end: endSnapshot,
+  graph_fingerprint: startHealth?.snapshot?.graph_fingerprint,
+  resources_sha256: startHealth?.snapshot?.resources_sha256,
+  resources_verified: startHealth?.snapshot?.resources_verified,
+  changed: startSnapshot !== endSnapshot,
+  snapshots_used: [...new Set([startSnapshot, endSnapshot].filter(Boolean))],
+};
 transcript.calls = calls;
-transcript.elapsed_ms = Date.now() - started;
+transcript.elapsed_ms = finished - started;
 transcript.tool_ms = Object.fromEntries(Object.entries(timings)
   .map(([name, ms]) => [name, Math.round(ms)]));
 await client.close();
