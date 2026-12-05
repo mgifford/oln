@@ -8,8 +8,8 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-05, `d7573d0` (after pull request 70) |
-| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 14 staged updates |
+| Measured | 2026-12-05, `40435fd` (after pull request 73) |
+| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 9 staged updates |
 | Source references / unique URLs | 502 / 461 in approved records (866 / 651 including pending) |
 | Sources with a readable title | 235 of the 461 unique URLs in approved records |
 | Evidence items | 220 across 87 approved records, 91 of them approved (in 23 records) and drawn in the graph |
@@ -20,7 +20,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Tracked sources / reviewed | 49 / 17 (31 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 145 (87 approved, 58 pending), team 0, private 0 |
-| Tests | 469, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Tests | 476, passing locally; CI runs 3.9 and 3.12 on every pull request |
 | Site | static, 130 HTML pages (87 canonical record pages), 0 external asset requests; homepage 660 KB uncompressed / 163 KB gzip; 1,038 B inline JavaScript for the library filter and contribute form |
 | Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (125 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 12 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
@@ -35,7 +35,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Capability | Maturity |
 |---|---|
 | Validation, export allowlist, private/pending exclusion | Implemented and tested |
-| Reviewable updates to published records | Implemented, tested, used (27 applied, 14 staged) |
+| Reviewable updates to published records | Implemented, tested, used (32 applied, 9 staged) |
 | Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |

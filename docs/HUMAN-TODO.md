@@ -213,7 +213,7 @@ to be read and its `position` and limitations recorded.
 ## 7. Review the roadmap and set the manual review gate
 
 The capability work has run ahead of the human review queue. On 2026-12-05 `doctor` reports
-**145 records (87 approved, 58 pending) and 14 staged updates**; issue #45 still says 8 staged
+**145 records (87 approved, 58 pending) and 9 staged updates**; issue #45 still says 8 staged
 updates, so it is stale. `docs/STATUS.md` and `HANDOVER.md` have drifted from the measured counts.
 
 **Decide:**

@@ -39,15 +39,15 @@ separate human decision.
 
 | Item | State |
 |---|---|
-| `origin/main` | `d7573d0`; run `git log -1` for the current merge commit |
+| `origin/main` | `40435fd`; run `git log -1` for the current merge commit |
 | Working branch | `main` |
 | Open PRs | None; #46, #48, #63, #65, #68 and #70 are merged |
 | Open issue | #45 — 27 GovStack/health records and 8 staged updates (now 14; update the issue) |
 | Records | 145 (87 approved, 58 pending) |
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
-| Tests | 469 pass |
+| Tests | 476 pass |
 | Validation | 0 errors, 1 pre-existing warning (`indian` in `gdhf-2026-ai-commons-day-two`) |
-| Staged updates | 14 |
+| Staged updates | 9 |
 | Published | 87 approved records; Worker deployed and verified with 12 tools |
 
 PR #43 (GovStack/health records) and PR #44 (source tracking, Indian clarification, implementation
@@ -71,7 +71,7 @@ that landed after PR #44 merged. PR #48 merged the terminology work with this ha
   the records are still pending.
 - [ ] **Review the merged PR #46 evidence.** It adds the public compliance list (54 rows, 32 products) as evidence in
   `govstack-compliance-evaluation`. Check the counts and the limitations, then decide merge.
-- [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 14 staged updates and the
+- [ ] **Work issue #45.** It lists the 27 GovStack/health records, the 9 staged updates and the
   decisions needed. This is the human-review queue.
 - [ ] **Do not apply the staged updates before review.** Run
   `python3 scripts/oln.py updates`; 14 were staged on 5 December 2026, including the GDHF
@@ -208,7 +208,7 @@ The short version:
 ## Definition of done for the next session
 
 - A person has reviewed the merged PR #46 evidence and the 13 terminology records, or explicitly deferred them.
-- Issue #45 has decisions for the 27 records and the 14 staged updates.
+- Issue #45 has decisions for the 27 records and the 9 staged updates.
 - Any approved updates are applied; `STATUS.md` and `check-links` are refreshed after approval.
 - The terminology research questions above are either answered with sources or left open with a
   named owner.
