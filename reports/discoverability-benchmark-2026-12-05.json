@@ -1,27 +1,27 @@
 {
   "question": "How do openEHR and FHIR complement each other?",
-  "base": "http://127.0.0.1:55141/",
+  "base": "http://127.0.0.1:60564/",
   "conditions": {
     "B_homepage": {
       "status": 200,
-      "bytes": 660509,
-      "ms": 7.3,
+      "bytes": 678867,
+      "ms": 8.3,
       "api_link": true,
-      "record_links": 88,
+      "record_links": 90,
       "mcp_endpoint_mentioned": true
     },
     "C_homepage_then_api": {
       "status": 200,
-      "bytes": 12993,
-      "ms": 0.8,
+      "bytes": 13017,
+      "ms": 0.9,
       "endpoint_in_page": true,
       "server_json_link": true,
       "record_index_link": true
     },
     "F_json_only": {
       "status": 200,
-      "ms": 0.8,
-      "records": 85,
+      "ms": 0.9,
+      "records": 87,
       "matched_ids": [
         "health-standards-map",
         "fhir-openehr-shared-vocabulary",
@@ -31,7 +31,7 @@
       "citation_url": "https://mgifford.github.io/oln/records/health-standards-map/"
     },
     "D_mcp_direct": {
-      "initialize_ms": 121.7,
+      "initialize_ms": 159.4,
       "server": {
         "name": "oln",
         "version": "0.7.0"
@@ -50,7 +50,7 @@
         "find_shared_sources",
         "get_graph_metrics"
       ],
-      "search_ms": 47.7,
+      "search_ms": 56.4,
       "result_ids": [
         "fhir-openehr-shared-vocabulary",
         "sparked-csiro",
@@ -59,9 +59,9 @@
         "ehrcon26-summary"
       ],
       "first_url": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/",
-      "get_record_ms": 20.1,
+      "get_record_ms": 25.1,
       "citation_url": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/",
-      "snapshot": "945d31ca7917.6cbb1bae8396"
+      "snapshot": "a0b1fe4c2e34.af7cffb1f748"
     },
     "E_mcp_preconfigured": {
       "same_as": "D_mcp_direct",
