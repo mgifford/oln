@@ -8,6 +8,7 @@ records**.
 - [GovStack packet](govstack-2026-12-05.md) — the 31 pending GovStack records, the 11 core
   records, the questions that can stay open, and the five decisions.
 - [Staged updates](updates-2026-12-05.md) — five applied, nine remaining, in recommended order.
+- [Post-publish audit](audit-2026-12-05.md) — links, live sitemap, JSON-LD, MCP and axe results.
 
 The public state is in [`docs/STATUS.md`](../STATUS.md). The human-only decisions are in
 [`docs/HUMAN-TODO.md`](../HUMAN-TODO.md). No packet here authorises an approval or an update.
