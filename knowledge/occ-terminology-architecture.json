@@ -172,5 +172,6 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read OCC's README, blocks, software catalogue and the OCL/Snowstorm/CIEL/OpenHIE sources on 2026-12-04. OCC is a discussion draft; no OCC deployment was tested."
+  "verification_note": "Read OCC's README, blocks, software catalogue and the OCL/Snowstorm/CIEL/OpenHIE sources on 2026-12-04. OCC is a discussion draft; no OCC deployment was tested.",
+  "question_status": "open"
 }
