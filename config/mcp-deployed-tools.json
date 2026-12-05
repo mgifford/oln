@@ -1,0 +1,48 @@
+{
+  "_note": "What the deployed MCP server returned for tools/list, copied from its reply. The build lists these tools in .well-known/mcp.json and llms.txt. This can lag schemas/mcp-tools.json until the Worker is redeployed. After a deploy, run `python3 scripts/oln.py mcp-probe <endpoint>` and copy the new tools/list reply here; the tests check every description against that probe report.",
+  "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+  "observed_at": "2026-12-05",
+  "probe_report": "reports/mcp/oln-mcp.mike-gifford.workers.dev.json",
+  "tools": [
+    {
+      "name": "search_records",
+      "description": "Search approved public records by text and optional topic."
+    },
+    {
+      "name": "get_record",
+      "description": "Get one approved public record by id."
+    },
+    {
+      "name": "list_topics",
+      "description": "List topics with the number of approved records in each."
+    },
+    {
+      "name": "list_sources",
+      "description": "List unique sources, optionally filtered by text (default 20, at most 100; read oln://sources.json for the whole catalogue)."
+    },
+    {
+      "name": "get_source",
+      "description": "Get one source and the records that cite it."
+    },
+    {
+      "name": "get_manifest",
+      "description": "Get the federation manifest for this node."
+    },
+    {
+      "name": "get_neighbors",
+      "description": "List graph neighbors of a record (default 20, at most 100)."
+    },
+    {
+      "name": "find_paths",
+      "description": "Find simple paths between two records (default 3 paths of up to 4 hops; at most 10 paths of 6 hops). The search stops after a fixed amount of work, so a long or crowded path may not be found."
+    },
+    {
+      "name": "find_shared_sources",
+      "description": "List sources a record shares with other records."
+    },
+    {
+      "name": "get_graph_metrics",
+      "description": "Get graph counts and the content fingerprint."
+    }
+  ]
+}

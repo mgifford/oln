@@ -22,6 +22,8 @@ same fixtures in `tests/fixtures/mcp/` (see [Keeping them the same](#keeping-the
 - Registry-shaped manifest: `/server.json`
 - Experimental Server Card: `/server-card.json` (also served at `/server-card` and
   `/mcp/server-card` by the Worker)
+- Server Card with the deployed tool list: `/.well-known/mcp.json`, under the site's base path
+  (tools from `config/mcp-deployed-tools.json`, refreshed after each Worker deploy)
 - OLN project-specific manifest: `/discovery.json`
 - Minimal client configuration: `/mcp.json`
 

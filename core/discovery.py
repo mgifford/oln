@@ -343,6 +343,53 @@ def server_card(cfg, version):
     return card
 
 
+DEPLOYED_TOOLS = 'config/mcp-deployed-tools.json'
+CLIENT_NAME = 'oln'
+
+
+def deployed_tools(root, cfg):
+    """Tools the deployed server listed for tools/list, as committed in DEPLOYED_TOOLS.
+
+    None when there is no snapshot, or when it was taken from another endpoint, so a fork
+    never advertises this node's tools as its own.
+    """
+    path = Path(root) / DEPLOYED_TOOLS
+    if not cfg.get('mcp_endpoint') or not path.is_file():
+        return None
+    snapshot = json.loads(path.read_text(encoding='utf-8'))
+    if snapshot.get('endpoint') != cfg['mcp_endpoint'] or not snapshot.get('tools'):
+        return None
+    return snapshot
+
+
+def well_known_card(cfg, version, deployed):
+    """The Server Card for /.well-known/mcp.json, with the deployed tool list in `_meta`.
+
+    Server Cards deliberately do not enumerate tools (the live tools/list is authoritative),
+    so the list sits under a namespaced `_meta` key, the extension point the card schema
+    provides, with the date it was observed.
+    """
+    card = server_card(cfg, version)
+    if not card or not deployed:
+        return card
+    namespace = card['name'].split('/')[0]
+    card['_meta'] = {
+        f'{namespace}/tools': [{'name': tool['name'], 'description': tool['description']}
+                               for tool in deployed['tools']],
+        f'{namespace}/tools-observed-at': deployed.get('observed_at', ''),
+    }
+    return card
+
+
+def install_lines(cfg):
+    """Copy-paste client setup: a Claude Code command and a minimal mcpServers entry."""
+    endpoint = cfg.get('mcp_endpoint')
+    if not endpoint:
+        return []
+    return [f'claude mcp add --transport http {CLIENT_NAME} {endpoint}',
+            json.dumps({'mcpServers': {CLIENT_NAME: {'url': endpoint}}}, separators=(',', ':'))]
+
+
 def discovery_manifest(cfg, rows, sources, snapshot, tools, version):
     """OLN project convention, not an accepted standard. Links every public surface."""
     endpoint = cfg.get('mcp_endpoint')
