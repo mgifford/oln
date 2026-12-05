@@ -24,7 +24,7 @@ Work from [`brief-updates-2026-12-05.md`](brief-updates-2026-12-05.md), one upda
 5. `health-open-health-stack`
 
 For each: read the diff, check the named source, then apply or leave staged. Stop after two if
-your attention is gone. Eight good decisions are better than fourteen rushed ones.
+your attention is gone. Seven good decisions are better than fourteen rushed ones.
 
 ## Session B — terminology (45–60 minutes)
 

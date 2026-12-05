@@ -7,7 +7,7 @@ records**.
   five decisions that unblock the cluster.
 - [GovStack packet](govstack-2026-12-05.md) — the 31 pending GovStack records, the 11 core
   records, the questions that can stay open, and the five decisions.
-- [Staged updates](updates-2026-12-05.md) — five applied, nine remaining, in recommended order.
+- [Staged updates](updates-2026-12-05.md) — seven applied, seven remaining, in recommended order.
 - [Post-publish audit](audit-2026-12-05.md) — links, live sitemap, JSON-LD, MCP and axe results.
 - [Evidence and lifecycle gaps](evidence-gaps-2026-12-05.md) — structural gaps in the 58 pending records.
 - [Desk agenda](desk-agenda.md) — the review sequence, time boxes and stop rules.
