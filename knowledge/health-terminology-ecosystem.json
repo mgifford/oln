@@ -104,6 +104,18 @@
       "title": "opensrp/opensrp-server-core",
       "revision": "read 2026-12-04",
       "position": "The OpenSRP server core LICENSE is Apache-2.0."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11604742/",
+      "title": "The interface between information, terminology, and inference models",
+      "revision": "Rector AL, Studies in Health Technology and Informatics 84(Pt 1):246-50, 2001; abstract read 2026-12-05",
+      "position": "Argues that information, terminology and inference models overlap and need principled criteria for allocating information among them, the resulting choices forming an interface that lets each be developed independently. Supplied by the maintainer; the PubMed page showed a browser check, so the abstract was read through NCBI's E-utilities. The full text was not read."
+    },
+    {
+      "url": "https://obofoundry.org/",
+      "title": "The OBO Foundry",
+      "revision": "read 2026-12-05",
+      "position": "A community developing interoperable, openly licensed ontologies for biology and biomedicine; recorded in obo-foundry."
     }
   ],
   "claims": [
@@ -118,6 +130,10 @@
     {
       "id": "ecosystem-integration",
       "text": "Documented integration varies: OpenMRS-OCL-CIEL and DHIS2/OpenHIE terminology links are documented; OpenSRP is FHIR-native but no evidence was found that it uses OCL or SNOMED CT."
+    },
+    {
+      "id": "information-terminology-interface",
+      "text": "Rector (2001) argued that information, terminology and inference models overlap and need principled criteria for allocating information among them, forming an interface that lets work on each proceed independently."
     }
   ],
   "evidence": [
@@ -200,6 +216,17 @@
       "limitations": "Only the server core was checked; OpenSRP 3 components may differ.",
       "visibility": "public",
       "review_status": "pending"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11604742/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "information-terminology-interface",
+      "summary": "The abstract states the argument in these terms.",
+      "limitations": "Abstract only; the criteria and notation in the full paper were not read.",
+      "revision": "abstract read 2026-12-05",
+      "visibility": "public",
+      "review_status": "pending"
     }
   ],
   "related": [
@@ -213,7 +240,9 @@
     "occ-terminology-architecture",
     "govstack-lifecycle",
     "health-interoperability",
-    "health-standards-map"
+    "health-standards-map",
+    "obo-foundry",
+    "fhir-openehr-shared-vocabulary"
   ],
   "relations": [
     {
@@ -223,15 +252,22 @@
       "note": "The standards map starts from where each standard starts; this record starts from the terminology/server/application layers."
     }
   ],
-  "notes": "This is a map, not a taxonomy. The useful distinction is by job:\n\n- Meaning: SNOMED CT (clinical concepts), LOINC (observations), ICD (classification/reporting), UCUM (units), CIEL (interface dictionary).\n- Model: openEHR archetypes/templates; FHIR resources/profiles.\n- Exchange: FHIR; OpenHIE architecture and IHE profiles.\n- Application: OpenMRS (EMR), DHIS2 (HMIS), OpenSRP (frontline).\n- Reusable government infrastructure: GovStack building blocks.\n- Recognition: DPGA.\n\nLicences are not uniform. LOINC and UCUM are free but restrictive; ICD-11 is CC BY-ND; openEHR specifications are CC BY-ND and archetypes CC BY-SA; OpenMRS is MPL-2.0; DHIS2 is BSD-3; OpenSRP is Apache-2.0. A \"global health stack\" that mixes them needs a licence matrix, not a single open-source label.\n\nIntegration evidence is uneven. OpenMRS/OCL/CIEL is the strongest documented chain. DHIS2 and OpenHIE have terminology and interoperability documentation. OpenSRP is FHIR-native, but no OCL/SNOMED integration was found. Do not infer integration from architectural compatibility.",
-  "next_steps": "Add a licence and integration column to the OCC catalogue for each entity. Verify OpenMRS's current OCL module and CIEL release. Check OpenSRP's FHIR terminology use. Check whether OpenHIE's terminology service has a reference implementation.",
+  "notes": "This is a map, not a taxonomy. The useful distinction is by job:\n\n- Meaning: SNOMED CT (clinical concepts), LOINC (observations), ICD (classification/reporting), UCUM (units), CIEL (interface dictionary). Open biomedical ontologies from the OBO Foundry, such as the Human Disease Ontology and Mondo, also carry meaning (see obo-foundry).\n- Model: openEHR archetypes/templates; FHIR resources/profiles.\n- Exchange: FHIR; OpenHIE architecture and IHE profiles.\n- Application: OpenMRS (EMR), DHIS2 (HMIS), OpenSRP (frontline).\n- Reusable government infrastructure: GovStack building blocks.\n- Recognition: DPGA.\n\nLicences are not uniform. LOINC and UCUM are free but restrictive; ICD-11 is CC BY-ND; openEHR specifications are CC BY-ND and archetypes CC BY-SA; OpenMRS is MPL-2.0; DHIS2 is BSD-3; OpenSRP is Apache-2.0. Most active OBO Foundry ontologies are CC BY or CC0. A \"global health stack\" that mixes them needs a licence matrix, not a single open-source label.\n\nIntegration evidence is uneven. OpenMRS/OCL/CIEL is the strongest documented chain. DHIS2 and OpenHIE have terminology and interoperability documentation. OpenSRP is FHIR-native, but no OCL/SNOMED integration was found. Do not infer integration from architectural compatibility.\n\nWhere the boundaries fall. A 2001 paper by A.L. Rector argues that information models, terminologies and inference models overlap, that principled criteria are needed to decide which of them holds each item of information, and that those choices, with their mutual constraints, form an interface that lets work on each proceed independently. The paper outlines criteria and a possible notation for recording the choices. Only its abstract was read.\n\nEditorial reading, not a source claim. This map's split between meaning and model is the interface Rector describes, and it is still not settled: FHIR places meaning mainly in external codes, openEHR in archetype paths with terminology bindings (see fhir-openehr-shared-vocabulary). A licence matrix tells an implementer what they may use; an agreed boundary tells them where each piece of meaning should live.",
+  "next_steps": "Add a licence and integration column to the OCC catalogue for each entity. Verify OpenMRS's current OCL module and CIEL release. Check OpenSRP's FHIR terminology use. Check whether OpenHIE's terminology service has a reference implementation. Read Rector (2001) in full for its criteria and notation, and decide whether OBO health ontologies belong on this map as a peer of the clinical terminologies.",
   "assisted_by": [
     {
       "tool": "DeepSeek Harness",
       "model": "deepseek-flash",
       "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "added Rector (2001) and the OBO Foundry at the maintainer's request and drafted the additions; did not verify or approve them",
+      "at": "2026-12-05"
     }
   ],
-  "verification_note": "Read the official pages and licences on 2026-12-04. Some licence PDFs and the full OpenHIE guide were not read. Integration claims are limited to what the sources state."
+  "verification_note": "Read the official pages and licences on 2026-12-04. Some licence PDFs and the full OpenHIE guide were not read. Integration claims are limited to what the sources state. On 2026-12-05 the abstract of Rector (2001) was read through NCBI's E-utilities and the OBO Foundry pages directly (see obo-foundry).",
+  "updated_at": "2026-12-05"
 }
