@@ -1,6 +1,6 @@
 {
   "record_id": "indigenous-health-data-evaluation-question",
-  "status": "pending",
+  "status": "applied",
   "base": "a2020f4bc664a29a3758bf3a690e253c7182dcbed76e5fb53c5a269817a46e38",
   "base_status": "approved",
   "created_at": "2026-12-05",
@@ -10,5 +10,7 @@
   "set_fields": {
     "notes": "1. Authority. Who decides how data is collected, stored, accessed, shared, and reused? How are those decisions enforced in agreements and software?\n\n2. Referrals. Who can see whether a referral was sent, received, authorized, scheduled, or closed? Which organization can correct each status, and how is the patient informed?\n\n3. Access. Can patients use the service with assistive technology, limited connectivity, or help from an authorized caregiver? Is there a practical alternative for people without portal access?\n\n4. Provenance. Can recipients see where a record came from, who changed it, and which community rules apply? Are those details preserved when data moves between systems?\n\n5. Continuity. During a system transition, how will clinicians and patients retrieve historical records and reconcile referrals that were already in progress?\n\n6. Secondary use. Who can authorize research, analytics, or AI use? How are the scope of permission, retention rules, and decisions about future use documented?"
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-05",
+  "applied_at": "2026-12-05",
+  "applied_by": "Mike Gifford"
 }

@@ -13,7 +13,7 @@
   "sources": [],
   "evidence": [],
   "summary_status": "written",
-  "notes": "1. **Authority.** Who decides how data is collected, stored, accessed, shared, and reused? How are those decisions enforced in agreements and software?\n\n2. **Referrals.** Who can see whether a referral was sent, received, authorized, scheduled, or closed? Which organization can correct each status, and how is the patient informed?\n\n3. **Access.** Can patients use the service with assistive technology, limited connectivity, or help from an authorized caregiver? Is there a practical alternative for people without portal access?\n\n4. **Provenance.** Can recipients see where a record came from, who changed it, and which community rules apply? Are those details preserved when data moves between systems?\n\n5. **Continuity.** During a system transition, how will clinicians and patients retrieve historical records and reconcile referrals that were already in progress?\n\n6. **Secondary use.** Who can authorize research, analytics, or AI use? How are the scope of permission, retention rules, and decisions about future use documented?",
+  "notes": "1. Authority. Who decides how data is collected, stored, accessed, shared, and reused? How are those decisions enforced in agreements and software?\n\n2. Referrals. Who can see whether a referral was sent, received, authorized, scheduled, or closed? Which organization can correct each status, and how is the patient informed?\n\n3. Access. Can patients use the service with assistive technology, limited connectivity, or help from an authorized caregiver? Is there a practical alternative for people without portal access?\n\n4. Provenance. Can recipients see where a record came from, who changed it, and which community rules apply? Are those details preserved when data moves between systems?\n\n5. Continuity. During a system transition, how will clinicians and patients retrieve historical records and reconcile referrals that were already in progress?\n\n6. Secondary use. Who can authorize research, analytics, or AI use? How are the scope of permission, retention rules, and decisions about future use documented?",
   "question_status": "open",
   "related": [
     "indigenous-data-governance-standards",
@@ -21,7 +21,7 @@
     "ihs-health-information-systems",
     "indigenous-data-exchange-webinars"
   ],
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-05",
   "review_history": [
     {
       "status": "approved",
@@ -34,6 +34,13 @@
       "at": "2026-11-30",
       "by": "Mike Gifford",
       "note": "Corrected import artefacts before publication: removed the auto-applied current event, restored the six sources lost when the governance list was reordered, and cleaned a list dash.",
+      "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Formatting-only: removed literal Markdown bold markers from notes; no factual change.",
       "change": "update"
     }
   ]
