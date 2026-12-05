@@ -250,6 +250,17 @@ class TestGuides(unittest.TestCase):
         # CommonMark list numbers end in "." or ")"; both get the backslash.
         self.assertEqual(md_escape('1) x\n  12) y'), '1\\) x\n  12\\) y')
 
+    def test_markdown_escapes_a_marker_that_ends_the_text(self):
+        # "+" or "1." with nothing after it still opens an empty list.
+        markers = {'+': '\\+', '-': '\\-', '1.': '1\\.', '12)': '12\\)', '  +': '  \\+',
+                   'Notes\n\n+': 'Notes\n\n\\+', 'Steps\n3.': 'Steps\n3\\.'}
+        for text, escaped in markers.items():
+            with self.subTest(text=text):
+                self.assertEqual(md_escape(text), escaped)
+        for text in ('C++', 'a+', '1.5', 'v1.', 'x 1.', '2024'):
+            with self.subTest(text=text):
+                self.assertEqual(md_escape(text), text)
+
     def test_markdown_escapes_a_heading_underline_and_a_rule(self):
         # Under a text line, a line of only "-" or "=" makes a heading; "---" and
         # "-- -" make a rule even alone. The backslash goes before the punctuation.

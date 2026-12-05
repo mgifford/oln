@@ -2010,7 +2010,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                      row.get('updated_at') or row.get('captured_at')) for row in rows]
         entries += [(discovery.topic_url(cfg, topic_id), latest) for topic_id in buckets]
         entries += [(discovery.site_url(cfg, f'events/{event_id}.html'), latest)
-                    for event_id in set(by_event) | set(events)]
+                    for event_id in sorted(set(by_event) | set(events))]
         entries += [(discovery.site_url(cfg, f'guides/{guide["series"]}/index.html'), latest)
                     for guide in guides]
         (out / 'sitemap.xml').write_text(discovery.sitemap_xml(entries), encoding='utf-8')
