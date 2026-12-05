@@ -3,6 +3,22 @@
   "nodes": 13,
   "edges": 15,
   "suggestions": 1,
+  "direct_record_relationships": 2,
+  "typed_relations": {
+    "documented": 0,
+    "proposed": 0,
+    "hypothesis": 0
+  },
+  "broad_topic_edges": 0,
+  "cross_topic_record_relationships": 1,
+  "claims_without_linked_evidence": 0,
+  "source_specificity": {
+    "shared-two-or-three": 1,
+    "single-record": 4
+  },
+  "evidence_by_type": {
+    "primary-documentation": 1
+  },
   "nodes_by_type": {
     "claim": 1,
     "record": 4,

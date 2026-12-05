@@ -1214,6 +1214,27 @@ def cmd_graph(root, args):
     node = cfg['id']
     start = args.start if args.start.startswith('oln:') else record_node(node, args.start)
     end = args.end if args.end.startswith('oln:') else record_node(node, args.end)
+    if args.graph_command == 'paths':
+        from .graph import rank_paths, ranking_config
+        stats = {}
+        paths = rank_paths(graph, start, end, args.max_hops, args.limit,
+                           mode=args.mode, ranking=ranking_config(root), stats=stats)
+        if args.json:
+            print(json.dumps({'paths': paths, 'stats': stats}, indent=2, ensure_ascii=False))
+            return 0
+        short = lambda value: value.rsplit(':', 1)[-1]
+        print(f'{stats.get("candidates", 0)} candidate path(s), '
+              f'{stats.get("groups", 0)} after grouping ({args.mode}); '
+              f'exhausted: {stats.get("exhausted")}')
+        for index, path in enumerate(paths, 1):
+            records = ' -> '.join(short(item) for item in path['records'])
+            print(f'\n{index}. score {path["score"]:.3f}  ({path["hops"]} hop(s), '
+                  f'{path["merged"]} merged, {path["edge_variants"]} edge variant(s))')
+            print(f'   {records}')
+            print(f'   why: {"; ".join(path["reasons"]) or "no ranking factors"}')
+        if not paths:
+            print('No path found within the hop limit.')
+        return 0
     result = shortest_path(graph, start, end, args.max_hops)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
@@ -1323,6 +1344,16 @@ def build_parser():
     graph_path.add_argument('end')
     graph_path.add_argument('--out', default='site/graph')
     graph_path.add_argument('--max-hops', type=int, default=4)
+    graph_paths = graph_sub.add_parser(
+        'paths', help='ranked paths between two records, grouped and explained')
+    graph_paths.add_argument('start')
+    graph_paths.add_argument('end')
+    graph_paths.add_argument('--out', default='site/graph')
+    graph_paths.add_argument('--max-hops', type=int, default=4)
+    graph_paths.add_argument('--limit', type=int, default=5)
+    graph_paths.add_argument('--mode', default='alternative',
+                             choices=('records', 'edges', 'alternative', 'all'))
+    graph_paths.add_argument('--json', action='store_true')
 
     share = sub.add_parser('share', help='print a Slack-ready summary and link for a record')
     share.add_argument('id')
