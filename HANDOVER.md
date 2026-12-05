@@ -39,19 +39,20 @@ separate human decision.
 
 | Item | State |
 |---|---|
-| `origin/main` | `40435fd`; run `git log -1` for the current merge commit |
+| `origin/main` | `50da946`; run `git log -1` for the current merge commit |
 | Working branch | `main` |
-| Open PRs | None; #46, #48, #63, #65, #68 and #70 are merged |
-| Open issue | #45 — 27 GovStack/health records and 8 staged updates (now 14; update the issue) |
+| Open PRs | #75 is a draft review queue; #46, #48, #63, #65, #68, #70, #71, #72, #73, #74 and #76 are merged |
+| Open issue | #45 — 27 GovStack/health records and 8 staged updates (now 9; update the issue) |
 | Records | 145 (87 approved, 58 pending) |
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
-| Tests | 476 pass |
+| Tests | 479 pass |
 | Validation | 0 errors, 1 pre-existing warning (`indian` in `gdhf-2026-ai-commons-day-two`) |
 | Staged updates | 9 |
 | Published | 87 approved records; Worker deployed and verified with 12 tools |
 
-PR #43 (GovStack/health records) and PR #44 (source tracking, Indian clarification, implementation
-report, PR summary, EWARS todo) are already merged. PR #46 carries the compliance-list evidence
+The 2026-12-05 session handover is `docs/handover/2026-12-05.md`. PR #43 (GovStack/health
+records) and PR #44 (source tracking, Indian clarification, implementation report, PR summary,
+EWARS todo) are already merged. PR #46 carries the compliance-list evidence
 that landed after PR #44 merged. PR #48 merged the terminology work with this handover.
 
 ## Todo
