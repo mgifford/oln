@@ -9,15 +9,15 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | | |
 |---|---|
 | Measured | 2026-12-05, `50da946` (after pull request 76) |
-| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 9 staged updates |
+| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 7 staged updates |
 | Source references / unique URLs | 502 / 461 in approved records (866 / 651 including pending) |
 | Sources with a readable title | 235 of the 461 unique URLs in approved records |
 | Evidence items | 220 across 87 approved records, 91 of them approved (in 23 records) and drawn in the graph |
 | Verification | Approved: 17 partially verified, 70 unverified, 0 verified. Pending: 1 partially verified |
-| Research questions | 20 (17 open, 1 testing, 1 answered, 0 without a status); 12 of the open ones are pending review |
+| Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); 13 of the open ones are pending review |
 | Experiments | 2: 1 supported (approved), 1 inconclusive (pending, the GovStack MCP server test) |
 | Explicit relationships | 3: 1 `contextual-difference` (approved), 2 `normative-disagreement` (pending GovStack records) |
-| Tracked sources / reviewed | 49 / 17 (31 enabled not yet checked; 1 disabled) |
+| Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 145 (87 approved, 58 pending), team 0, private 0 |
 | Tests | 479, passing locally; CI runs 3.9 and 3.12 on every pull request |
@@ -39,7 +39,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |
-| Source monitoring (commit, file, ETag) | Implemented, tested, used (49 sources, 17 reviewed); changed sources and records with no tracked source are listed on `/gaps.html` |
+| Source monitoring (commit, file, ETag) | Implemented, tested, used (50 sources, 17 reviewed); changed sources and records with no tracked source are listed on `/gaps.html` |
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
 | Link checking | Implemented, tested, weekly |
 | Source titles | Implemented, tested, used (226 unique URLs in approved records) |
@@ -118,8 +118,6 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - One validator warning remains: `knowledge/gdhf-2026-ai-commons-day-two.json` uses
   "indian" in `notes`. It needs a terminology decision, either the official name or a
   paraphrase.
-- One pending question record (`occ-terminology-architecture`) has no `question_status`, so it
-  is counted among the 20 questions but not by state.
 - The GovStack records are pending and unreviewed, so the site, the graph and both MCP servers
   do not show them yet. Their relations were drafted by a model; documented ones rest on cited
   sources, the rest are proposals. GovStack has not reviewed them.
