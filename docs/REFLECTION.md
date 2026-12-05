@@ -56,7 +56,7 @@ broken link or draft a question; a person supplies the interpretation and the re
 On 2026-12-05 the inventory since 2026-12-01 reported:
 
 - 96 records captured and 3 updated;
-- 14 staged updates;
+- 14 staged updates at the time of the inventory; five were applied later that day, leaving 9;
 - 19 open or testing questions;
 - 1 incomplete experiment;
 - 0 tracked sources changed but unreviewed;
