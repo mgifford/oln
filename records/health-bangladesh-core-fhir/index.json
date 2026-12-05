@@ -1,0 +1,114 @@
+{
+  "id": "health-bangladesh-core-fhir",
+  "type": "resource",
+  "title": "Bangladesh Core FHIR Implementation Guide",
+  "summary": "Bangladesh's Directorate General of Health Services publishes a national Core FHIR implementation guide, version 0.5.0, with national profiles, value sets, terminology bindings and an ICD-11 section. It is marked informative at maturity level 1 and based on FHIR R4, so it is a starting point for exchange, not a mature or mandatory standard.",
+  "notes": "The guide is published by the Directorate General of Health Services (DGHS) under the Ministry of Health and Family Welfare, and describes itself as part of the Bangladesh Digital Health Blueprint. It aims to define how health information is exchanged safely between hospitals, clinics and national programmes, and mentions future cross-border exchange as a goal.\n\nIts status matters. Version 0.5.0 is below 1.0, the guide is marked Informative rather than normative, and its maturity level is 1. It provides national FHIR profiles, value sets and terminology bindings, an ICD-11 implementation section, and a live sandbox at sandbox.fhir.dghs.gov.bd that implements the profiles for testing and integration only. A national implementation guide being public does not show that national systems implement it, and it does not show how terminology is governed in practice.\n\nThe guide also embeds an implementation assistant powered by a large language model. The guide itself says the assistant can make mistakes and that answers must be confirmed against the guide. That is a sensible disclosure, and it is worth recording as an example of an LLM placed next to a specification rather than in the clinical workflow.\n\nThe Global Digital Health Forum 2026 poster on a central national data repository is a separate lead, recorded unverified in gdhf-2026-poster-leads. Nothing in this guide establishes that the repository described there uses it.",
+  "topics": [
+    "health",
+    "interoperability",
+    "government"
+  ],
+  "next_steps": "Review the profile and terminology-binding list, query the sandbox, and find the guide's licence, maintenance owner and release cadence before relying on a version.",
+  "review_status": "approved",
+  "captured_at": "2026-12-02",
+  "updated_at": "2026-12-02",
+  "related": [
+    "gdhf-2026-summary",
+    "gdhf-2026-poster-leads",
+    "health-open-health-stack",
+    "health-interoperability",
+    "health-public-implementations",
+    "health-digital-ehrs"
+  ],
+  "event": "gdhf-2026",
+  "verification": "partially-verified",
+  "verification_note": "The guide's home page was read on 2026-12-02. Not checked: individual profiles, value sets and terminology bindings, sandbox responses, the ICD-11 implementation, the assistant, the guide's licence, or whether any national system implements the guide.",
+  "claims": [
+    {
+      "id": "bd-core-ig-version",
+      "text": "The Bangladesh Core FHIR Implementation Guide is version 0.5.0, published by DGHS, marked Informative at maturity level 1 and based on FHIR 4.0.1."
+    },
+    {
+      "id": "bd-core-scope",
+      "text": "The guide publishes national FHIR profiles, value sets and terminology bindings for exchange across Bangladesh, with an ICD-11 implementation section, as part of the Bangladesh Digital Health Blueprint."
+    },
+    {
+      "id": "bd-core-sandbox",
+      "text": "A public sandbox implements the BD Core profiles and terminology bindings for testing and integration."
+    },
+    {
+      "id": "bd-core-assistant",
+      "text": "The guide includes a language-model implementation assistant that the guide itself says can make mistakes."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the implementation guide's home page",
+      "at": "2026-12-02"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-7d92df025c",
+      "url": "https://fhir.dghs.gov.bd/core/",
+      "position": "The implementation guide's home page: version 0.5.0, Informative status, maturity level 1, FHIR R4 (4.0.1) basis, DGHS publication, scope, ICD-11 section, sandbox and LLM assistant.",
+      "revision": "Generated 2026-10-15; checked 2026-12-02"
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://fhir.dghs.gov.bd/core/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "The guide's home page states version 0.5.0, Informative standards status, maturity level 1, and a FHIR 4.0.1 basis, published by DGHS under the Ministry of Health and Family Welfare.",
+      "limitations": "A publication page for the guide; it does not show adoption or conformance by any system.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-core-ig-version"
+    },
+    {
+      "url": "https://fhir.dghs.gov.bd/core/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "The guide presents itself as part of the Bangladesh Digital Health Blueprint, defining national FHIR profiles, value sets and terminology bindings, with an ICD-11 implementation section.",
+      "limitations": "Scope as stated by the publisher; the profiles and bindings themselves were not reviewed.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-core-scope"
+    },
+    {
+      "url": "https://fhir.dghs.gov.bd/core/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "A public sandbox at sandbox.fhir.dghs.gov.bd is described as supporting FHIR R4 and implementing the BD Core profiles and terminology bindings for testing only.",
+      "limitations": "The sandbox was not queried; the claim is the guide's description of it.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-core-sandbox"
+    },
+    {
+      "url": "https://fhir.dghs.gov.bd/core/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "The guide includes a large-language-model implementation assistant and states that it can make mistakes and must be checked against the guide.",
+      "limitations": "The assistant was not tested; its accuracy and data handling are unknown.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-core-assistant"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/",
+  "json_url": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Bangladesh Core FHIR Implementation Guide.\" Mike Gifford | Open Learning Network, 2026-12-02. https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/",
+    "url": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/",
+    "identifier": "health-bangladesh-core-fhir",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

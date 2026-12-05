@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "mgifford-oln",
+  "name": "Mike Gifford | Open Learning Network",
+  "description": "Public learning about accessibility, Drupal, sustainability, open source and AI-assisted work.",
+  "about": "An independent node of the Open Learning Network: a public, review-gated knowledge commons about digital accessibility, web sustainability, open standards, digital public infrastructure, digital public goods, structured knowledge and digital health interoperability. Records keep their sources, claims, disagreements, typed relationships and verification state separate, and the node publishes its knowledge graph and source provenance for people and agents.",
+  "language": "en",
+  "maintainer": {
+    "name": "Mike Gifford",
+    "url": "https://github.com/mgifford"
+  },
+  "url": "https://mgifford.github.io/oln/",
+  "repository": "https://github.com/mgifford/oln",
+  "resources": "resources.json",
+  "claims": "claims.json",
+  "record_index": "records/index.json",
+  "records": "records/",
+  "topics": "topics.json",
+  "changes": "changes.json",
+  "snapshot": "snapshot.json",
+  "api": "api/",
+  "sources": "sources.json",
+  "llms": "llms.txt",
+  "graph": "graph/manifest.json",
+  "sitemap": "sitemap.xml",
+  "source_count": 471,
+  "resources_sha256": "53dbed08efa25b020f0f836fa9c208372bcfd9dd1f20125aacea1d2ccf206a8e",
+  "record_count": 87,
+  "snapshot_id": "53dbed08efa2.9031abf9b029",
+  "licence": "AGPL-3.0-only",
+  "software_licence": "AGPL-3.0-only",
+  "content_licence": "CC-BY-SA-4.0",
+  "sharing": {
+    "public_only": true,
+    "pending_excluded": true,
+    "scopes": [
+      "public"
+    ]
+  },
+  "mcp": {
+    "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+    "transport": "streamable-http",
+    "read_only": true,
+    "tools": "schemas/mcp-tools.json",
+    "server_json": "server.json",
+    "server_card": "server-card.json",
+    "protocol_versions": [
+      "2024-11-05",
+      "2025-06-18",
+      "2025-11-25"
+    ]
+  }
+}

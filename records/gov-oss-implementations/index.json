@@ -1,0 +1,147 @@
+{
+  "id": "gov-oss-implementations",
+  "type": "resource",
+  "title": "Public-sector implementations and shared infrastructure",
+  "summary": "Published government source code and shared services to study: benefits administration, tax filing, grants, notifications and workplace suites.",
+  "topics": [
+    "open-source",
+    "government"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-9437676c03",
+      "url": "https://www.cms.gov/digital-service/open-source-program-office",
+      "position": "An example of a federal agency publishing open-source policy, practices, and code."
+    },
+    {
+      "id": "src-d6f8b4b52c",
+      "url": "https://github.com/DSACMS",
+      "position": "An example of a federal agency publishing open-source policy, practices, and code."
+    },
+    {
+      "id": "src-2bb75c3706",
+      "url": "https://github.com/navapbc/oscer",
+      "position": "Nava's open-source software for Medicaid community engagement reporting. The repository documents a benefits administration use case."
+    },
+    {
+      "id": "src-c96cd78936",
+      "url": "https://www.navapbc.com/events/demo-day-1-open-source-community-engagement-reporting-oscer-initiative",
+      "position": "Nava's open-source software for Medicaid community engagement reporting. The repository documents a benefits administration use case."
+    },
+    {
+      "id": "src-21d4d1cf53",
+      "url": "https://dsacms.github.io/ospo-guide/inbound/inbound-review-checklist/",
+      "position": "A working example of how a government open source program office reviews third-party software before adoption."
+    },
+    {
+      "id": "src-79e4236385",
+      "url": "https://github.com/IRS-Public/direct-file",
+      "position": "Published source for the IRS tax filing service."
+    },
+    {
+      "id": "src-6248630376",
+      "url": "https://www.publiccode.net/",
+      "position": "Shared practices for developing and maintaining reusable public-sector software."
+    },
+    {
+      "id": "src-cb94b3f743",
+      "url": "https://github.com/VNG-Realisatie/common-ground/blob/master/cg-vision.md",
+      "position": "Dutch municipal collaboration on shared information architecture and reusable components."
+    },
+    {
+      "id": "src-657213323d",
+      "url": "https://www.bk.admin.ch/en/boss-poc-feasibility-study",
+      "position": "A Swiss Federal Chancellery study of an open-source workplace software stack."
+    },
+    {
+      "id": "src-3af3528f03",
+      "url": "https://lasuite.numerique.gouv.fr/produits/visio",
+      "position": "A public-sector video conferencing service and the repository for the software behind it."
+    },
+    {
+      "id": "src-029b9d9544",
+      "url": "https://github.com/suitenumerique/meet",
+      "position": "A public-sector video conferencing service and the repository for the software behind it."
+    },
+    {
+      "id": "src-2801af163a",
+      "url": "https://docs.scs.community/",
+      "position": "Documentation for an open set of cloud infrastructure standards and implementations."
+    },
+    {
+      "id": "src-8b35e1583b",
+      "url": "https://digitalgovernmenthub.org/get-involved/rules-as-code-interest-area/",
+      "position": "Digital Government Hub resources on representing policy and eligibility rules in machine-readable form."
+    },
+    {
+      "id": "src-1f35188e1c",
+      "url": "https://github.com/HHS/simpler-grants-gov",
+      "position": "The source repository for a U.S. federal grants discovery and application service."
+    },
+    {
+      "id": "src-2f121ebc64",
+      "url": "https://www.dol.gov/agencies/eta/ui-modernization/open-UI-initiative",
+      "position": "U.S. Department of Labor initiative for modular development and software reuse in unemployment insurance systems."
+    },
+    {
+      "id": "src-93a0bc4e19",
+      "url": "https://cfpb.github.io/",
+      "position": "The Consumer Financial Protection Bureau's public software and design resources."
+    },
+    {
+      "id": "src-ef393c5480",
+      "url": "https://nmfs-opensci.github.io/GitHub-Guide/",
+      "position": "A practical guide to version control and repository collaboration for open science."
+    },
+    {
+      "id": "src-8f51f8d9fa",
+      "url": "https://github.com/uscensusbureau/DAS_2020_DHC_Production_Code",
+      "position": "Published source for the algorithm used in one release of 2020 Census demographic and housing data."
+    },
+    {
+      "id": "src-22d93f593b",
+      "url": "https://www.opendesk.eu/en/",
+      "position": "An office and collaboration suite for public administrations. See how the project combines open-source components into a deployable service."
+    },
+    {
+      "id": "src-a981cb2002",
+      "url": "https://www.openownership.org/en/blog/an-open-solution-for-interoperability-the-launch-of-version-04-of-the-beneficial-ownership-data-standard/",
+      "position": "Open Ownership's account of an open data standard for exchanging information about who ultimately owns or controls companies."
+    },
+    {
+      "id": "src-5d6052191b",
+      "url": "https://www.notifications.service.gov.uk/",
+      "position": "A cross-government example of reusing software for email and text notifications."
+    },
+    {
+      "id": "src-2166ee667c",
+      "url": "https://digital.canada.ca/2019/11/26/introducing-notify/",
+      "position": "A cross-government example of reusing software for email and text notifications."
+    },
+    {
+      "id": "src-2043a2cd1f",
+      "url": "https://github.com/openfiletax/openfile",
+      "position": "A reuse example based on the IRS Direct File codebase. The repository documents the project and its scope."
+    },
+    {
+      "id": "src-1bfb741570",
+      "url": "https://www.openmobilityfoundation.org/",
+      "position": "A collaboration between public agencies and other contributors on open tools and standards for managing mobility in public space."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gov-oss-implementations/",
+  "json_url": "https://mgifford.github.io/oln/records/gov-oss-implementations/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gov-oss-implementations/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Public-sector implementations and shared infrastructure.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/gov-oss-implementations/",
+    "url": "https://mgifford.github.io/oln/records/gov-oss-implementations/",
+    "identifier": "gov-oss-implementations",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

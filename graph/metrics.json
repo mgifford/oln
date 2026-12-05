@@ -1,0 +1,53 @@
+{
+  "records": 87,
+  "nodes": 745,
+  "edges": 1336,
+  "suggestions": 40,
+  "direct_record_relationships": 294,
+  "typed_relations": {
+    "documented": 0,
+    "proposed": 0,
+    "hypothesis": 0
+  },
+  "broad_topic_edges": 21,
+  "cross_topic_record_relationships": 1,
+  "claims_without_linked_evidence": 104,
+  "source_specificity": {
+    "shared-two-or-three": 24,
+    "single-record": 443,
+    "widely-cited": 4
+  },
+  "evidence_by_type": {
+    "automated-test": 4,
+    "manual-at-test": 2,
+    "practice-guidance": 3,
+    "primary-documentation": 58,
+    "professional-assessment": 3,
+    "research": 8,
+    "standard": 13
+  },
+  "nodes_by_type": {
+    "claim": 168,
+    "record": 87,
+    "source": 472,
+    "topic": 18
+  },
+  "edges_by_type": {
+    "asserts": 168,
+    "cites": 513,
+    "evidence-informs": 5,
+    "evidence-supports": 86,
+    "has-topic": 270,
+    "investigates": 1,
+    "references": 293
+  },
+  "claims": 168,
+  "evidence": 91,
+  "questions": 7,
+  "experiments": 1,
+  "topics": 18,
+  "shared_sources": 28,
+  "records_without_shared_features": 0,
+  "records_without_record_edges": 22,
+  "record_components": 24
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ihs-health-information-systems",
+  "type": "resource",
+  "title": "Health information systems and modernization",
+  "summary": "The information systems behind U.S. Indigenous health care: RPMS clinical applications, the Central Interoperability Suite, and the PATH electronic health record modernization, including its first go-live as a single service-unit account.",
+  "topics": [
+    "indigenous",
+    "indigenous-health",
+    "health",
+    "government"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "sources": [
+    {
+      "id": "src-5a3c6b7342",
+      "url": "https://www.ihs.gov/rpms/applications/clinical/",
+      "title": "RPMS clinical applications",
+      "position": "IHS documentation on clinical functions in the Resource and Patient Management System (RPMS)."
+    },
+    {
+      "id": "src-d0177a4511",
+      "url": "https://www.ihs.gov/cis/",
+      "title": "IHS Central Interoperability Suite",
+      "position": "Agency documentation for its interoperability suite, including the personal health record, direct messaging, and shared clinical-viewing components."
+    },
+    {
+      "id": "src-209f7ae8e8",
+      "url": "https://www.ihs.gov/hit/path-ehr/",
+      "title": "PATH EHR modernization",
+      "position": "IHS's PATH electronic health record modernization program."
+    },
+    {
+      "id": "src-082fbb1e82",
+      "url": "https://www.ihs.gov/newsroom/ihs-blog/october-2026-blogs/path-ehr-go-live-lawton-supports-a-new-phase-of-modernization/",
+      "title": "IHS report on the Lawton PATH go-live",
+      "position": "IHS's account of the first PATH go-live, at the Lawton service unit. One service unit at one point in time, not a system-wide assessment."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/",
+  "json_url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Health information systems and modernization.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/ihs-health-information-systems/",
+    "url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/",
+    "identifier": "ihs-health-information-systems",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

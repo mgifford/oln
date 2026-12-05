@@ -1,0 +1,133 @@
+{
+  "id": "health-community-health-fhir-bangladesh",
+  "type": "project",
+  "title": "Community health work on FHIR in Bangladesh",
+  "summary": "BRAC's national community health worker programme upgraded its mHealth platform to a FHIR-compliant stack, using Ona's OpenSRP FHIR app built on the Android FHIR SDK, with mPower working alongside Open Health Stack and Ona on performance. The published account documents scale and engineering work, not the AI chatbot described on a 2026 GDHF poster.",
+  "notes": "Google's Open Health Stack case study describes the BRAC mHealth system in Bangladesh as one of the largest community health worker deployments in the world: 4,500 community health workers and 1,500 other providers serving more than 90 million beneficiaries across 64 districts, with over 540 million service data points. Those figures are the case study's own.\n\nThe engineering story is the useful part. BRAC's Health, Nutrition and Population Program upgraded the platform to be FHIR-compliant. mPower worked with the Open Health Stack and Ona teams to improve the Android FHIR SDK that Ona's OpenSRP FHIR app is built on, and the case study reports average performance gains of about 35 times for household and service data, 3.5 times for patients and 8 times for pagination. The case study does not publish its benchmark method, so the numbers are a partner account, not an independent measurement. The Open Health Stack DPGA application separately lists mPower among technical partners adopting OHS components, which is consistent with the case study and says nothing about the chatbot.\n\nOn openness, the public mPower GitHub organisation contains fourteen repositories, most of them forks of OpenMRS or FHIR Core projects. The FHIR Core / OpenSRP 2 fork declares Apache-2.0; several other repositories have no recognised licence. No repository corresponding to the chatbot described on the GDHF poster was identified. The poster reports a local approved-answer bank, an AI fallback, expert review and explicitly simulated cost and utilisation results; none of that appears in the public sources checked, and it is not recorded here as a finding. The poster lead itself stays in gdhf-2026-poster-leads, marked unverified.",
+  "topics": [
+    "health",
+    "open-source",
+    "interoperability"
+  ],
+  "next_steps": "Trace the BRAC deployment to a current public description, check whether the FHIR app is still in production, and treat the poster's chatbot claims as unverified until a paper, code or evaluation exists.",
+  "review_status": "approved",
+  "captured_at": "2026-12-02",
+  "updated_at": "2026-12-02",
+  "related": [
+    "gdhf-2026-summary",
+    "gdhf-2026-poster-leads",
+    "health-open-health-stack",
+    "health-community-care",
+    "health-bangladesh-core-fhir",
+    "gov-oss-digital-public-goods",
+    "gdhf-2026-open-source-status"
+  ],
+  "event": "gdhf-2026",
+  "verification": "partially-verified",
+  "verification_note": "Checked on 2026-12-02: the case study, the Open Health Stack DPGA application, the public repository list and two repository licence declarations. Not checked: the BRAC deployment itself, the benchmark method, current production status, or the chatbot described on the poster.",
+  "claims": [
+    {
+      "id": "bd-brac-scale",
+      "text": "BRAC's mHealth system, as described in the Open Health Stack case study, is used by 4,500 community health workers and 1,500 other providers serving over 90 million beneficiaries in 64 districts."
+    },
+    {
+      "id": "bd-opensrp-stack",
+      "text": "Ona's OpenSRP FHIR app is built on the Android FHIR SDK, and mPower worked with the Open Health Stack and Ona teams to improve it for BRAC's programme."
+    },
+    {
+      "id": "bd-performance",
+      "text": "The case study reports performance improvements of roughly 35 times for household and service data, 3.5 times for patients and 8 times for pagination."
+    },
+    {
+      "id": "bd-mpower-repos",
+      "text": "mPower's public repositories are mostly forks of other projects, including an Apache-2.0 FHIR Core / OpenSRP 2 fork, and none corresponds to the chatbot on its GDHF poster."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record and checked the case study and repository metadata",
+      "at": "2026-12-02"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-da02076cb0",
+      "url": "https://developers.google.com/open-health-stack/stories/mpower",
+      "position": "Case study: BRAC mHealth scale, the FHIR upgrade, mPower's work with Open Health Stack and Ona, and the reported performance improvements.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "id": "src-bdd3a07ae7",
+      "url": "https://github.com/Mpower-social",
+      "position": "Public organisation repositories: fourteen repositories, mostly forks, with licence metadata per repository.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "id": "src-e0fc563f12",
+      "url": "https://github.com/Mpower-social/fhircore-smart-health-bd",
+      "position": "Fork of FHIR Core / OpenSRP 2, declaring Apache-2.0.",
+      "revision": "Checked 2026-12-02"
+    },
+    {
+      "id": "src-e2244e41ce",
+      "url": "https://app.digitalpublicgoods.net/a/12111",
+      "position": "DPGA application for Open Health Stack; lists mPower in Bangladesh among technical partners adopting its components.",
+      "revision": "Checked 2026-12-02"
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://developers.google.com/open-health-stack/stories/mpower",
+      "type": "professional-assessment",
+      "stance": "supports",
+      "summary": "The case study states 4,500 community health workers and 1,500 other providers serving over 90 million beneficiaries across 64 districts.",
+      "limitations": "A partner case study published by the SDK provider; not independently audited and not peer-reviewed.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-brac-scale"
+    },
+    {
+      "url": "https://developers.google.com/open-health-stack/stories/mpower",
+      "type": "professional-assessment",
+      "stance": "supports",
+      "summary": "Ona's OpenSRP FHIR app is described as built on the Android FHIR SDK, with mPower working with the Open Health Stack and Ona teams on enhancements for BRAC's programme.",
+      "limitations": "A description of the stack by a participant; the code was not traced end to end.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-opensrp-stack"
+    },
+    {
+      "url": "https://developers.google.com/open-health-stack/stories/mpower",
+      "type": "professional-assessment",
+      "stance": "supports",
+      "summary": "The case study reports average improvements of about 35 times for households and services, 3.5 times for patients and 8 times for pagination after SDK changes.",
+      "limitations": "No baseline, dataset, device set or measurement method is published, so the figures cannot be reproduced.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-performance"
+    },
+    {
+      "url": "https://github.com/Mpower-social",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "The public organisation has fourteen repositories, mostly forks, including an Apache-2.0 FHIR Core / OpenSRP 2 fork, and no repository matching the poster's chatbot.",
+      "limitations": "Repository metadata is a snapshot; a private or renamed repository could exist, and forked code does not establish what the organisation deploys.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "bd-mpower-repos"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/",
+  "json_url": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Community health work on FHIR in Bangladesh.\" Mike Gifford | Open Learning Network, 2026-12-02. https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/",
+    "url": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/",
+    "identifier": "health-community-health-fhir-bangladesh",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

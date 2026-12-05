@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "guidance-sheet-index",
+  "installable": false,
+  "note": "Reviewed notes about externally maintained skills. Nothing here is a skill package; read a sheet, then fetch the skill from the upstream revision it names.",
+  "node": {
+    "id": "mgifford-oln",
+    "name": "Mike Gifford | Open Learning Network",
+    "url": "https://mgifford.github.io/oln/"
+  },
+  "content_licence": "CC-BY-SA-4.0",
+  "sheets": [
+    {
+      "id": "accessibility-skills",
+      "title": "Accessibility Skills",
+      "summary": "Topic-specific agent skills with reviewed upstream synchronization.",
+      "verification": "unverified",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "approved": "2026-12",
+      "record": "https://mgifford.github.io/oln/index.html#accessibility-skills",
+      "sheet": "https://mgifford.github.io/oln/skills/accessibility-skills.md",
+      "html": "https://mgifford.github.io/oln/skills/accessibility-skills.html",
+      "upstream": [
+        {
+          "url": "https://github.com/mgifford/accessibility-skills",
+          "title": "mgifford/accessibility-skills",
+          "licence": "AGPL-3.0",
+          "revision": "3f7adea",
+          "pinned": true,
+          "position": "Source reference; description requires maintainer review."
+        }
+      ]
+    },
+    {
+      "id": "mai-skills",
+      "title": "Mike Mai’s Agent Skills",
+      "summary": "Native-first frontend and platform-specific coding guidance; adapt to project context.",
+      "verification": "unverified",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "approved": "2026-12",
+      "record": "https://mgifford.github.io/oln/index.html#mai-skills",
+      "sheet": "https://mgifford.github.io/oln/skills/mai-skills.md",
+      "html": "https://mgifford.github.io/oln/skills/mai-skills.html",
+      "upstream": [
+        {
+          "url": "https://github.com/mikemai2awesome/agent-skills",
+          "title": "mikemai2awesome/agent-skills",
+          "licence": "MIT",
+          "revision": "5ca6fcf",
+          "pinned": true,
+          "position": "Source reference; description requires maintainer review."
+        }
+      ]
+    },
+    {
+      "id": "zivtech-skills",
+      "title": "Zivtech Accessibility Skills",
+      "summary": "Accessibility planning, testing, critique and evaluation benchmarks.",
+      "verification": "unverified",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "approved": "2026-12",
+      "record": "https://mgifford.github.io/oln/index.html#zivtech-skills",
+      "sheet": "https://mgifford.github.io/oln/skills/zivtech-skills.md",
+      "html": "https://mgifford.github.io/oln/skills/zivtech-skills.html",
+      "upstream": [
+        {
+          "url": "https://github.com/zivtech/accessibility-skills",
+          "title": "zivtech/accessibility-skills",
+          "licence": "GPL-3.0",
+          "revision": "f3493f7",
+          "pinned": true,
+          "position": "Source reference; description requires maintainer review."
+        }
+      ]
+    }
+  ]
+}

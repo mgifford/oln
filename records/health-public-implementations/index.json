@@ -1,0 +1,114 @@
+{
+  "id": "health-public-implementations",
+  "type": "resource",
+  "title": "Public implementations and national programs",
+  "summary": "National and regional digital health programmes worth following for rollout evidence, architecture and policy, including Europe, the UK, Australia, Japan and Ukraine.",
+  "topics": [
+    "health",
+    "government"
+  ],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "event": "ehrcon26",
+  "sources": [
+    {
+      "id": "src-d39fe10492",
+      "url": "https://ucp.onelondon.online/landing/",
+      "position": "A shared care planning service across organizations. Useful for understanding a bounded clinical workflow and its rollout."
+    },
+    {
+      "id": "src-c0736d3d0d",
+      "url": "https://openuk.uk/case-studies/openehrtheukin2024phasethree/",
+      "position": "Public case-study material about openEHR. See also Apperta's open platform definition and its personal health record program."
+    },
+    {
+      "id": "src-30fc63ad01",
+      "url": "https://apperta.org/assets/Apperta_Defining_an_Open_Platform.pdf",
+      "position": "Public case-study material about openEHR. See also Apperta's open platform definition and its personal health record program."
+    },
+    {
+      "id": "src-a35205ea74",
+      "url": "https://apperta.org/coPHR/",
+      "position": "Public case-study material about openEHR. See also Apperta's open platform definition and its personal health record program."
+    },
+    {
+      "id": "src-0c604fc1a3",
+      "url": "https://www.gov.scot/publications/scotlands-digital-health-care-strategy/",
+      "position": "Scotland's policy and service development for digital health and care access."
+    },
+    {
+      "id": "src-38c8f0d200",
+      "url": "https://www.digihealthcare.scot/our-work/digital-front-door/",
+      "position": "Scotland's policy and service development for digital health and care access."
+    },
+    {
+      "id": "src-b30a3853ae",
+      "url": "https://www.resus.org.uk/respect",
+      "position": "A concrete example of a clinical workflow that crosses care settings."
+    },
+    {
+      "id": "src-8a3898ef1e",
+      "url": "https://www.health.gov.au/resources/publications/sparked-program-review-evaluation-report-2023-2025?language=en",
+      "position": "Standards development and the national framework for digital health interoperability."
+    },
+    {
+      "id": "src-eccd077a9b",
+      "url": "https://www.digitalhealth.gov.au/sites/default/files/documents/national-framework-for-digital-health-standards.pdf",
+      "position": "Standards development and the national framework for digital health interoperability."
+    },
+    {
+      "id": "src-3ab6650d29",
+      "url": "https://www.digital.go.jp/en/policies/health/public-medical-hub",
+      "position": "A government initiative for linking public health and medical information."
+    },
+    {
+      "id": "src-ce3282a2da",
+      "url": "https://ehealth.gov.ua/",
+      "position": "A national digital health program and its published software."
+    },
+    {
+      "id": "src-5a0cf29b6f",
+      "url": "https://github.com/ehealth-ua",
+      "position": "A national digital health program and its published software."
+    },
+    {
+      "id": "src-848f3131db",
+      "url": "https://ehr-exchange-format.eu/",
+      "position": "European work on record exchange and on governance for secondary use. Follow the applicable program for each purpose."
+    },
+    {
+      "id": "src-f6a351a7f8",
+      "url": "https://tehdas.eu/",
+      "position": "European work on record exchange and on governance for secondary use. Follow the applicable program for each purpose."
+    },
+    {
+      "id": "src-7dde1ce4b4",
+      "url": "https://smart.who.int/ra/",
+      "position": "Reference architecture and guidance. Check publication status and version before citing individual components."
+    },
+    {
+      "id": "src-cdc203fc68",
+      "url": "https://www.oecd.org/en/publications/interoperability-in-healthcare_eb71b7be-en.html",
+      "position": "Comparative policy research for following interoperability across jurisdictions."
+    },
+    {
+      "id": "src-da431fddad",
+      "url": "https://healthit.gov/data/dashboards/non-federal-acute-care-hospital-health-it-adoption-and-use/",
+      "position": "Public adoption data for non-federal acute care hospitals."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/health-public-implementations/",
+  "json_url": "https://mgifford.github.io/oln/records/health-public-implementations/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-public-implementations/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Public implementations and national programs.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/health-public-implementations/",
+    "url": "https://mgifford.github.io/oln/records/health-public-implementations/",
+    "identifier": "health-public-implementations",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

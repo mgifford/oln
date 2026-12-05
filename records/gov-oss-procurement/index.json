@@ -1,0 +1,153 @@
+{
+  "id": "gov-oss-procurement",
+  "type": "resource",
+  "title": "Procurement, reuse, and public policy",
+  "summary": "Guidance, statutes and procurement frameworks for buying, reusing and publishing government software, drawn from the UK, the EU, the Netherlands, Germany, Canada and the United States.",
+  "topics": [
+    "open-source",
+    "government",
+    "procurement"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-c33c57c6d6",
+      "url": "https://www.gov.uk/guidance/share-and-reuse-technology",
+      "position": "UK government guidance on finding and reusing technology, data, and services and sharing work across organizations."
+    },
+    {
+      "id": "src-b0fca24f90",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/public-procurement-open-source-software",
+      "position": "Interoperable Europe resources on procuring open-source software in public administration."
+    },
+    {
+      "id": "src-0aece6541f",
+      "url": "https://minvws.opensourcewerken.nl/open-source-gereedschapskist-voor-het-aanbesteden-van-standaardsoftware/",
+      "position": "Dutch-language guidance on accounting for open source when procuring off-the-shelf software."
+    },
+    {
+      "id": "src-a4a43974a1",
+      "url": "https://minvws.opensourcewerken.nl/open-source-ambitieladder-voor-opensourcewerken-in-projecten/",
+      "position": "Dutch-language model for setting progressively stronger requirements for working in the open, including licensing and release practices."
+    },
+    {
+      "id": "src-b51c2bf416",
+      "url": "https://opencode.de/en/knowledge",
+      "position": "German public-sector guidance and resources for publishing, reusing, and collaborating on open-source software."
+    },
+    {
+      "id": "src-2ff43593b7",
+      "url": "https://github.github.com/government-open-source-policies/",
+      "position": "A comparative dataset on government open-source policies. Check the dates and underlying policy texts before relying on entries."
+    },
+    {
+      "id": "src-4b57689091",
+      "url": "https://www.nldigitalgovernment.nl/news/how-to-convince-your-manager-to-embrace-open-source/",
+      "position": "A Dutch Digital Government article on making the case for open source inside a public organization."
+    },
+    {
+      "id": "src-4c3ff6a0c8",
+      "url": "https://www.newamerica.org/insights/digital-government-mapping-project/10-principles-for-building-a-digital-government-stack/",
+      "position": "New America's lessons from mapping digital government platforms, including how governments build and reuse shared tools."
+    },
+    {
+      "id": "src-4bf2b916dd",
+      "url": "https://www.govinfo.gov/app/details/PLAW-118publ187",
+      "position": "The U.S. federal source-code sharing law. The text sets out agency obligations, definitions, and exceptions."
+    },
+    {
+      "id": "src-43e3d551c7",
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/open-source-software-policy",
+      "position": "Program-specific policy on publication of software produced with NASA Earth science funding. Read the policy for its scope and exceptions."
+    },
+    {
+      "id": "src-89576d7d87",
+      "url": "https://science.nasa.gov/researchers/science-information-policy/",
+      "position": "Program-specific policy on publication of software produced with NASA Earth science funding. Read the policy for its scope and exceptions."
+    },
+    {
+      "id": "src-c1942b6b6e",
+      "url": "https://digital.gov.bc.ca/design/dcop/open/",
+      "position": "Provincial expectations for sharing work and source code, including when information needs to be protected."
+    },
+    {
+      "id": "src-7d4f6cbd8c",
+      "url": "https://osb-alliance.de/publikationen/veroeffentlichungen/selection-criteria-for-the-sustainable-procurement-of-open-source-software",
+      "position": "The Open Source Business Alliance's criteria for comparing suppliers, community relationships, and long-term stewardship."
+    },
+    {
+      "id": "src-fbd67632da",
+      "url": "https://opensource.un.org/en/news/united-nations-open-source-principles",
+      "position": "A set of principles for how organizations in the UN system use, develop, and share open-source software."
+    },
+    {
+      "id": "src-da3fc2655d",
+      "url": "https://www.gov.uk/guidance/be-open-and-use-open-source#buying-technology-that-uses-open-source",
+      "position": "UK Technology Code of Practice guidance on publishing code, contributing changes, and buying technology that uses open source."
+    },
+    {
+      "id": "src-43adf4dc0b",
+      "url": "https://publications.iadb.org/publications/english/document/Open-Source-Software-Procurement.pdf",
+      "position": "Inter-American Development Bank technical note for project teams procuring open-source software."
+    },
+    {
+      "id": "src-bde78bca77",
+      "url": "https://www.linuxfoundation.org/resources/publications/a-guide-to-open-source-software-for-procurement-professionals",
+      "position": "Linux Foundation guidance on evaluating open-source suppliers and managing licensing and support in procurement."
+    },
+    {
+      "id": "src-5cef5f5faa",
+      "url": "https://standard.publiccode.net/",
+      "position": "The standard sets criteria for publishing and collaborating on reusable public code. The metadata specification helps people find and evaluate published software."
+    },
+    {
+      "id": "src-3357bb96d0",
+      "url": "https://yml.publiccode.tools/",
+      "position": "The standard sets criteria for publishing and collaborating on reusable public code. The metadata specification helps people find and evaluate published software."
+    },
+    {
+      "id": "src-e74133bb85",
+      "url": "https://www.gov.uk/service-manual/service-standard/point-12-make-new-source-code-open",
+      "position": "The current Service Manual location for guidance on publishing reusable source code under an appropriate open licence, including when some code needs to stay private."
+    },
+    {
+      "id": "src-a888110f45",
+      "url": "https://www.gov.uk/government/publications/open-standards-principles/open-standards-principles",
+      "position": "Principles for selecting and applying open standards in government technology."
+    },
+    {
+      "id": "src-9704efe00b",
+      "url": "https://www.canada.ca/en/government/system/digital-government/guideline-service-digital.html",
+      "position": "Implementation guidance on federal digital practices, including the use of open standards and open-source software where appropriate."
+    },
+    {
+      "id": "src-7545b99732",
+      "url": "https://open.gsa.gov/oss-policy/",
+      "position": "An agency example of policy for developing, sharing, and reusing source code."
+    },
+    {
+      "id": "src-1745a36edf",
+      "url": "https://www.dhs.gov/sites/default/files/2023-09/23_0913_ocio-policy-directive-142-04-rev-02.pdf",
+      "position": "The 2023 revision of the Department of Homeland Security directive assigning responsibilities for source-code reuse and release."
+    },
+    {
+      "id": "src-0e6280f1df",
+      "url": "https://obamawhitehouse.archives.gov/sites/default/files/omb/memoranda/2016/m_16_21.pdf",
+      "position": "The archived OMB memorandum provides historical context for federal code inventories, reuse, and publication. See the SHARE IT Act entry for the later statute."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gov-oss-procurement/",
+  "json_url": "https://mgifford.github.io/oln/records/gov-oss-procurement/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gov-oss-procurement/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Procurement, reuse, and public policy.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/gov-oss-procurement/",
+    "url": "https://mgifford.github.io/oln/records/gov-oss-procurement/",
+    "identifier": "gov-oss-procurement",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

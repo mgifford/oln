@@ -1,0 +1,29 @@
+# Open Scans
+
+- Record: `open-scans`
+- Type: project
+- Review status: approved
+- Verification: unverified
+- Updated: 2026-11-29
+- Snapshot: `53dbed08efa2.9031abf9b029`
+
+Canonical page: <https://mgifford.github.io/oln/records/open-scans/>
+
+## Summary
+
+Compare accessibility scanning approaches and investigate coverage.
+
+## Sources and positions
+
+- [https://github.com/mgifford/open-scans](<https://github.com/mgifford/open-scans>)
+  - Source reference; description requires maintainer review.
+
+## Next steps
+
+Review source and record relevant changes or learning.
+
+## Cite this record
+
+Mike Gifford. "Open Scans." Mike Gifford \| Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/open-scans/
+
+Stable identifier: `open-scans`

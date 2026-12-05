@@ -1,0 +1,155 @@
+{
+  "id": "health-interoperability",
+  "type": "resource",
+  "title": "Interoperability, terminology, and analytics",
+  "summary": "Standards, terminology and analytics resources for exchanging and understanding health data. Verify mappings, versions and profiles for each deployment rather than trusting a general claim of support.",
+  "notes": "Version and profile requirements differ by deployment; compare them before relying on support for either specification.",
+  "topics": [
+    "health",
+    "interoperability"
+  ],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-30",
+  "event": "ehrcon26",
+  "verification": "partially-verified",
+  "verification_note": "The two specifications were checked for what they define. No deployment was tested, and versions and profiles differ by implementation.",
+  "claims": [
+    {
+      "id": "fhir-defines",
+      "text": "FHIR defines the resources and interfaces used to exchange health data."
+    },
+    {
+      "id": "smart-launch",
+      "text": "SMART App Launch defines how apps launch and request authorised access to FHIR APIs."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-a97a87410a",
+      "url": "https://specifications.openehr.org/",
+      "position": "Clinical record architecture, data models, query and API specifications, and reusable clinical archetypes and templates."
+    },
+    {
+      "id": "src-8be11e8548",
+      "url": "https://ckm.openehr.org/ckm/",
+      "position": "Clinical record architecture, data models, query and API specifications, and reusable clinical archetypes and templates."
+    },
+    {
+      "id": "src-c0c33ca99f",
+      "url": "https://www.ehrbase.org/",
+      "position": "An open-source openEHR clinical data repository and its implementation."
+    },
+    {
+      "id": "src-7053af3163",
+      "url": "https://github.com/ehrbase/ehrbase",
+      "position": "An open-source openEHR clinical data repository and its implementation."
+    },
+    {
+      "id": "src-56dde956be",
+      "url": "https://ferroehr.eu/",
+      "position": "A Rust implementation of an openEHR clinical data repository. Evaluate specification coverage and release maturity."
+    },
+    {
+      "id": "src-7660753c87",
+      "url": "https://github.com/santedb/santedb-server",
+      "position": "Source for a health information exchange platform."
+    },
+    {
+      "id": "src-7488e45fc4",
+      "url": "https://hl7.org/fhir/",
+      "title": "HL7 FHIR",
+      "position": "Defines resources and interfaces for exchanging health data."
+    },
+    {
+      "id": "src-ab0c9652c1",
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "title": "SMART App Launch",
+      "position": "Defines how apps launch and request authorized access to FHIR APIs."
+    },
+    {
+      "id": "src-8d5d588e16",
+      "url": "https://www.nature.com/articles/s44482-026-00037-3",
+      "position": "A published mapping approach and a related implementation for exchanging data between openEHR and FHIR. Verify the mappings for the clinical concepts and directions you need."
+    },
+    {
+      "id": "src-3dcabf5cad",
+      "url": "https://docs.snomed.org/",
+      "position": "A clinical terminology and a platform for managing, mapping, and publishing terminologies. Check licensing and jurisdictional requirements for any terminology you adopt."
+    },
+    {
+      "id": "src-9cab1deba6",
+      "url": "https://openconceptlab.org/",
+      "position": "A clinical terminology and a platform for managing, mapping, and publishing terminologies. Check licensing and jurisdictional requirements for any terminology you adopt."
+    },
+    {
+      "id": "src-616cbdc2b8",
+      "url": "https://www.ohdsi.org/software-tools/",
+      "position": "A common structure and tools for observational research and analytics. Track which details or provenance may be lost when transforming clinical or exchange data into an analytics model."
+    },
+    {
+      "id": "src-1ae93c3c3e",
+      "url": "https://ohdsi.github.io/CommonDataModel/",
+      "position": "A common structure and tools for observational research and analytics. Track which details or provenance may be lost when transforming clinical or exchange data into an analytics model."
+    },
+    {
+      "id": "src-09fcc59a8b",
+      "url": "https://docs.openfn.org/adaptors/packages/dhis2-readme",
+      "position": "A concrete integration example for moving data into or out of DHIS2."
+    },
+    {
+      "id": "src-ebb2c6b8c8",
+      "url": "https://docs.openreferral.org/en/latest/",
+      "position": "Data specifications for community services and resource directories."
+    },
+    {
+      "id": "src-66e3504001",
+      "url": "https://github.com/synthetichealth/synthea",
+      "position": "Synthetic patient records for development and testing, including FHIR exports."
+    },
+    {
+      "id": "src-0a0c674824",
+      "url": "https://simplifier.net/",
+      "position": "Published FHIR implementation guides and profiles, plus related tooling."
+    },
+    {
+      "id": "src-0703a47d2e",
+      "url": "https://github.com/firelyteam",
+      "position": "Published FHIR implementation guides and profiles, plus related tooling."
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://hl7.org/fhir/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "FHIR defines the resources and interfaces used to exchange health data.",
+      "limitations": "A specification; it does not show that a system implements it.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "fhir-defines"
+    },
+    {
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "SMART App Launch defines how apps launch and request authorised access to FHIR APIs.",
+      "limitations": "A specification; conformance varies by deployment.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "smart-launch"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/health-interoperability/",
+  "json_url": "https://mgifford.github.io/oln/records/health-interoperability/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-interoperability/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Interoperability, terminology, and analytics.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/health-interoperability/",
+    "url": "https://mgifford.github.io/oln/records/health-interoperability/",
+    "identifier": "health-interoperability",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

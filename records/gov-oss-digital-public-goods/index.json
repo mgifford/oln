@@ -1,0 +1,119 @@
+{
+  "id": "gov-oss-digital-public-goods",
+  "type": "resource",
+  "title": "Digital public goods, infrastructure, and commons",
+  "summary": "Definitions, registries, governance and financing for digital public goods and digital public infrastructure, including the UN Global Digital Compact context.",
+  "notes": "A digital public good is an openly licensed digital resource that meets the Digital Public Goods Standard. Digital public infrastructure consists of shared systems that support services at scale and can use digital public goods as components. Operating those systems also requires governance, funding, privacy protections, and accountability.",
+  "topics": [
+    "open-source",
+    "digital-public-goods",
+    "government"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-416b6a7a08",
+      "url": "https://www.digitalpublicgoods.net/registry",
+      "position": "Find recognized projects and understand the criteria used to assess them."
+    },
+    {
+      "id": "src-bf9d5a9428",
+      "url": "https://www.digitalpublicgoods.net/blog/a-practical-guide-to-the-dpg-standard",
+      "position": "Find recognized projects and understand the criteria used to assess them."
+    },
+    {
+      "id": "src-6dcc3156f3",
+      "url": "https://www.digitalpublicgoods.net/DPI-DPG-BB-Definitions.pdf",
+      "position": "GovStack definitions for distinguishing shared systems, reusable components, and openly licensed resources."
+    },
+    {
+      "id": "src-50021d5d39",
+      "url": "https://dial.global/work/charter-for-digital-public-goods/",
+      "position": "A framework for cooperation on developing, adopting, and sustaining digital public goods."
+    },
+    {
+      "id": "src-77d747b1b9",
+      "url": "https://www.un.org/pact-for-the-future/en/annex-i-global-digital-compact",
+      "position": "The adopted text includes commitments on digital public goods and digital public infrastructure."
+    },
+    {
+      "id": "src-79202bf895",
+      "url": "https://beeckcenter.georgetown.edu/report/landscape-scan-of-digital-public-goods-use-in-government/",
+      "position": "A Beeck Center study of how governments find, adopt, and use digital public goods."
+    },
+    {
+      "id": "src-f040d53135",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099031025172027713",
+      "position": "A World Bank paper on digital public infrastructure for development, including policy and implementation considerations."
+    },
+    {
+      "id": "src-06f4df6597",
+      "url": "https://www.ucl.ac.uk/bartlett/publications/2025/mar/economics-shared-digital-infrastructures",
+      "position": "A UCL framework for assessing the societal value of shared digital infrastructure."
+    },
+    {
+      "id": "src-4634b5c73c",
+      "url": "https://ash.harvard.edu/wp-content/uploads/2024/02/best_practices_for_the_governance_of_digital_public_goods.pdf",
+      "position": "An Ash Center report on governance choices and the institutions that sustain digital public goods."
+    },
+    {
+      "id": "src-5d841f819f",
+      "url": "https://www.digitalpublicgoods.net/blog/privacy-and-data-security-framework-for-dpg-standard",
+      "position": "The Digital Public Goods Alliance's explanation of privacy and security considerations for the standard."
+    },
+    {
+      "id": "src-d9273e88e6",
+      "url": "https://unicef.github.io/publicgoods-accelerator-guide/",
+      "position": "UNICEF guidance for teams developing and improving digital public goods."
+    },
+    {
+      "id": "src-c01b7f9f0a",
+      "url": "https://dial.global/work/govstack/",
+      "position": "An initiative to develop reusable building blocks for digital government services."
+    },
+    {
+      "id": "src-265dd6e342",
+      "url": "https://dial.global/research/can-we-future-proof-digital-public-goods-rethinking-sustainable-business-models/",
+      "position": "Digital Impact Alliance research on financing deployment and long-term maintenance."
+    },
+    {
+      "id": "src-3d9172082b",
+      "url": "https://dhis2.org/shared-services-fee/",
+      "position": "A concrete financing model for shared maintenance and services around an open-source health information platform."
+    },
+    {
+      "id": "src-a735d2423c",
+      "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
+      "position": "A dated overview of digital public goods initiatives, adoption, and stewardship."
+    },
+    {
+      "id": "src-7b281a4bf5",
+      "url": "https://dcpc.info/publications/best-practices-guide-for-digital-commons-government-relations/",
+      "position": "Guidance on relationships between digital commons communities and public authorities."
+    },
+    {
+      "id": "src-0d0930c600",
+      "url": "https://digital.canada.ca/2026/06/29/the-government-of-canada-through-the-canadian-digital-service-joins-the-digital-public-goods-alliance/",
+      "position": "The Canadian Digital Service's account of why it joined the alliance and how the membership relates to its work."
+    },
+    {
+      "id": "src-0bceeed7f6",
+      "url": "https://www.digitalpublicgoods.net/blog/open-source-policy-builder",
+      "position": "A Digital Public Goods Alliance resource for organizations developing open-source policies."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/",
+  "json_url": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Digital public goods, infrastructure, and commons.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/",
+    "url": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/",
+    "identifier": "gov-oss-digital-public-goods",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

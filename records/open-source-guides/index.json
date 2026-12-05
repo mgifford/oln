@@ -1,0 +1,33 @@
+{
+  "id": "open-source-guides",
+  "type": "resource",
+  "title": "Open Source Guides",
+  "summary": "Community guides covering how to launch, grow and sustain an open source project, including maintainer health, governance and contribution workflows.",
+  "topics": [
+    "open-source"
+  ],
+  "next_steps": "Review which guides are reusable under CC-BY-4.0 with attribution, and which are guidance rather than evidence.",
+  "review_status": "approved",
+  "licence": "CC-BY-4.0",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-b20ce5ffe2",
+      "url": "https://opensource.guide/",
+      "position": "Publishes the guide set; the repository states CC-BY-4.0."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/open-source-guides/",
+  "json_url": "https://mgifford.github.io/oln/records/open-source-guides/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/open-source-guides/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Open Source Guides.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/open-source-guides/",
+    "url": "https://mgifford.github.io/oln/records/open-source-guides/",
+    "identifier": "open-source-guides",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

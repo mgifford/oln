@@ -1,0 +1,876 @@
+{
+  "schema_version": 1,
+  "count": 87,
+  "records": [
+    {
+      "id": "wsg",
+      "title": "Web Sustainability Guidelines",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/wsg/"
+    },
+    {
+      "id": "procurement-ditap",
+      "title": "DITAP: an open curriculum for digital IT acquisition",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/procurement-ditap/"
+    },
+    {
+      "id": "oln-automated-checks-experiment",
+      "title": "Automated checks on the generated site",
+      "type": "experiment",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/"
+    },
+    {
+      "id": "indigenous-health-data-evaluation-question",
+      "title": "How should a health data system be assessed for Indigenous authority?",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/indigenous-health-data-evaluation-question/"
+    },
+    {
+      "id": "health-open-health-stack",
+      "title": "Open Health Stack: FHIR building blocks under a foundation",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/health-open-health-stack/"
+    },
+    {
+      "id": "health-comparison-questions",
+      "title": "Questions for comparing systems",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/health-comparison-questions/"
+    },
+    {
+      "id": "gdhf-2026-summary",
+      "title": "Global Digital Health Forum 2026: what the forum covered",
+      "type": "lesson",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-summary/"
+    },
+    {
+      "id": "gdhf-2026-policy-dialogue",
+      "title": "GDHF 2026: 'What Governments Must Get Right Before 2030' and Thailand's proposed WHA80 resolution",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-policy-dialogue/"
+    },
+    {
+      "id": "gdhf-2026-open-source-repositories",
+      "title": "GDHF 2026: public code repositories and licences for the projects raised",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-repositories/"
+    },
+    {
+      "id": "gdhf-2026-open-models-panel",
+      "title": "GDHF 2026: 'From Black Box to Open Weights: Empowering Global Health Innovation with Open Models'",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-open-models-panel/"
+    },
+    {
+      "id": "gdhf-2026-exhibit-leads",
+      "title": "Global Digital Health Forum 2026: exhibit, handout, session and conversation leads from day one",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-exhibit-leads/"
+    },
+    {
+      "id": "gdhf-2026-ai-commons-day-two",
+      "title": "GDHF 2026 day two: inside the AI Commons for Global Health, on clinical decision support, AI evals, procurement and data sharing",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-ai-commons-day-two/"
+    },
+    {
+      "id": "dpg-maturity-assessment",
+      "title": "Measuring maturity: the DPG Standard, the DPG maturity self-assessment, and an enterprise data governance blueprint",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/dpg-maturity-assessment/"
+    },
+    {
+      "id": "beda-software",
+      "title": "Beda Software",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/beda-software/"
+    },
+    {
+      "id": "beda-mcp-fhir-tools",
+      "title": "MCP FHIR Tools (Beda Software)",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/"
+    },
+    {
+      "id": "who-smart-guidelines",
+      "title": "WHO SMART Guidelines: five layers, licensing and an AI authoring package",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/who-smart-guidelines/"
+    },
+    {
+      "id": "who-dpi-h-reference-architecture",
+      "title": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector (DPI-H), Draft V1.0 for public comment",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/who-dpi-h-reference-architecture/"
+    },
+    {
+      "id": "thailand-commercial-determinants-of-health",
+      "title": "Thailand advances action on the commercial determinants of health",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/thailand-commercial-determinants-of-health/"
+    },
+    {
+      "id": "sparked-csiro",
+      "title": "Sparked (CSIRO): Australia's FHIR accelerator, built on openEHR archetypes",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/sparked-csiro/"
+    },
+    {
+      "id": "snomed-ct",
+      "title": "SNOMED CT: licensing, the free Global Patient Set, and its place beside FHIR",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/snomed-ct/"
+    },
+    {
+      "id": "people-led-ai-in-health",
+      "title": "People-Led AI for Health (PLAIH): a conference to launch a Digital Health Rights Charter (New Delhi, February 2026)",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/people-led-ai-in-health/"
+    },
+    {
+      "id": "openimis",
+      "title": "openIMIS",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/openimis/"
+    },
+    {
+      "id": "open-health-models",
+      "title": "MedGemma 2 and the alternatives: how open are health AI models?",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/open-health-models/"
+    },
+    {
+      "id": "ohs-foundation-repositories",
+      "title": "Open Health Stack Software Foundation: repositories, interfaces and how to follow them",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/ohs-foundation-repositories/"
+    },
+    {
+      "id": "medinfo-2027-call",
+      "title": "MEDINFO 2027: call for submissions and scientific tracks",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/medinfo-2027-call/"
+    },
+    {
+      "id": "health-standards-map",
+      "title": "A map of health standards: what each is strongest at, and why the starting point matters",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/health-standards-map/"
+    },
+    {
+      "id": "health-cross-border-data-sharing",
+      "title": "Cross-border health data sharing: positions on standards, sovereignty and trust",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/health-cross-border-data-sharing/"
+    },
+    {
+      "id": "gdhf-2026-ohs-foundation-session",
+      "title": "GDHF 2026: 'Introducing the Open Health Stack Software Foundation: Shaping the Future of Standards-Based Global Digital Health Innovation Together'",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-ohs-foundation-session/"
+    },
+    {
+      "id": "gdhf-2026-india-nha-abdm",
+      "title": "GDHF 2026: India's National Health Authority on ABDM, health AI and governed data access",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-india-nha-abdm/"
+    },
+    {
+      "id": "fhir-openehr-shared-vocabulary",
+      "title": "Is there a shared dictionary of FHIR and openEHR terms, and what would one need?",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/"
+    },
+    {
+      "id": "dpg-registry-health-lesson",
+      "title": "Counting health DPGs: a registry's filters are not its contents",
+      "type": "lesson",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/dpg-registry-health-lesson/"
+    },
+    {
+      "id": "procurement-posterity-global",
+      "title": "Posterity Global: digital-era procurement practice",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "url": "https://mgifford.github.io/oln/records/procurement-posterity-global/"
+    },
+    {
+      "id": "procurement-open-practice",
+      "title": "Open practices and reusable procurement language",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "url": "https://mgifford.github.io/oln/records/procurement-open-practice/"
+    },
+    {
+      "id": "dpg-registry-health",
+      "title": "Digital Public Goods registry: the health subset, December 2026",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "url": "https://mgifford.github.io/oln/records/dpg-registry-health/"
+    },
+    {
+      "id": "zivtech-skills",
+      "title": "Zivtech Accessibility Skills",
+      "type": "skill",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/zivtech-skills/"
+    },
+    {
+      "id": "mai-skills",
+      "title": "Mike Mai’s Agent Skills",
+      "type": "skill",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/mai-skills/"
+    },
+    {
+      "id": "health-prompts-ulizallama",
+      "title": "PROMPTS and UlizaLlama: maternal health messaging in Kenya",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/health-prompts-ulizallama/"
+    },
+    {
+      "id": "health-community-health-fhir-bangladesh",
+      "title": "Community health work on FHIR in Bangladesh",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/"
+    },
+    {
+      "id": "health-bangladesh-core-fhir",
+      "title": "Bangladesh Core FHIR Implementation Guide",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/"
+    },
+    {
+      "id": "gdhf-2026-poster-leads",
+      "title": "Global Digital Health Forum 2026: poster and banner leads",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-poster-leads/"
+    },
+    {
+      "id": "gdhf-2026-open-source-status",
+      "title": "What is actually open, and registered as a digital public good, in the GDHF 2026 poster projects?",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-status/"
+    },
+    {
+      "id": "accessibility-skills",
+      "title": "Accessibility Skills",
+      "type": "skill",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/accessibility-skills/"
+    },
+    {
+      "id": "practice-version-the-tool",
+      "title": "Put the tool version in the evidence",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "url": "https://mgifford.github.io/oln/records/practice-version-the-tool/"
+    },
+    {
+      "id": "practice-pair-axe-with-a-tab-walk",
+      "title": "Pair axe with a scripted Tab walk",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "url": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/"
+    },
+    {
+      "id": "practice-check-the-live-url",
+      "title": "Check the live URL, not just the build",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "url": "https://mgifford.github.io/oln/records/practice-check-the-live-url/"
+    },
+    {
+      "id": "us-youth-health-data-sources",
+      "title": "U.S. youth health data sources",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/us-youth-health-data-sources/"
+    },
+    {
+      "id": "openehr-indigenous-lineage",
+      "title": "openEHR's Australian lineage and Indigenous health records",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/"
+    },
+    {
+      "id": "openehr-indigenous-data-sovereignty-question",
+      "title": "What would Indigenous data sovereignty require of an openEHR-based shared health record?",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/"
+    },
+    {
+      "id": "openehr-data-sovereignty-fit",
+      "title": "openEHR as a substrate for Indigenous data authority: a first fit test",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/"
+    },
+    {
+      "id": "nsch-aian-childrens-health-2022-2024",
+      "title": "Indigenous children's health in the U.S.: NSCH data brief, 2022-2024",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/"
+    },
+    {
+      "id": "indigenous-health-service-delivery",
+      "title": "U.S. Indigenous health service delivery and referrals",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-health-service-delivery/"
+    },
+    {
+      "id": "indigenous-data-sovereignty-in-practice",
+      "title": "From commitment to practice: Indigenous data sovereignty in a Canadian health system",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-sovereignty-in-practice/"
+    },
+    {
+      "id": "indigenous-data-rights-foundations",
+      "title": "Indigenous data rights: the foundation and its limits",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-rights-foundations/"
+    },
+    {
+      "id": "indigenous-data-governance-standards",
+      "title": "Indigenous data governance and provenance",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/"
+    },
+    {
+      "id": "indigenous-data-exchange-webinars",
+      "title": "Indigenous Data Exchange webinar recordings (2026)",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-exchange-webinars/"
+    },
+    {
+      "id": "ihs-health-information-systems",
+      "title": "Health information systems and modernization",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/"
+    },
+    {
+      "id": "health-interoperability",
+      "title": "Interoperability, terminology, and analytics",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/health-interoperability/"
+    },
+    {
+      "id": "drupal-accessibility",
+      "title": "Drupal accessibility",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/drupal-accessibility/"
+    },
+    {
+      "id": "disabled-controls-question",
+      "title": "When should unavailable controls remain focusable?",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/disabled-controls-question/"
+    },
+    {
+      "id": "wai-users",
+      "title": "Involving users in evaluating accessibility",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/wai-users/"
+    },
+    {
+      "id": "vital-core",
+      "title": "Vital Core",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/vital-core/"
+    },
+    {
+      "id": "umn-webdev-list",
+      "title": "University of Minnesota Webdev list and Web Design Update",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "partially-verified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/umn-webdev-list/"
+    },
+    {
+      "id": "playwright-mcp",
+      "title": "Playwright MCP",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/playwright-mcp/"
+    },
+    {
+      "id": "open-source-guides",
+      "title": "Open Source Guides",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/open-source-guides/"
+    },
+    {
+      "id": "open-scans",
+      "title": "Open Scans",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/open-scans/"
+    },
+    {
+      "id": "oln-automated-checks-question",
+      "title": "Do this node's own pages pass automated accessibility checks?",
+      "type": "question",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/oln-automated-checks-question/"
+    },
+    {
+      "id": "health-us-federal-ehr",
+      "title": "U.S. federal EHR modernization",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-us-federal-ehr/"
+    },
+    {
+      "id": "health-public-implementations",
+      "title": "Public implementations and national programs",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-public-implementations/"
+    },
+    {
+      "id": "health-procurement-accessibility-ai",
+      "title": "Procurement, accessibility, and AI",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-procurement-accessibility-ai/"
+    },
+    {
+      "id": "health-indigenous-data-governance",
+      "title": "Indigenous data governance and health systems",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-indigenous-data-governance/"
+    },
+    {
+      "id": "health-digital-ehrs",
+      "title": "Open digital health and electronic health records",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-digital-ehrs/"
+    },
+    {
+      "id": "health-community-care",
+      "title": "Community care",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-community-care/"
+    },
+    {
+      "id": "health-clinical-systems",
+      "title": "Clinical systems and public health platforms",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-clinical-systems/"
+    },
+    {
+      "id": "guidepup",
+      "title": "Guidepup",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/guidepup/"
+    },
+    {
+      "id": "gov-oss-usability-sustainability-sovereignty",
+      "title": "Usability, sustainability, and digital sovereignty",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-usability-sustainability-sovereignty/"
+    },
+    {
+      "id": "gov-oss-procurement",
+      "title": "Procurement, reuse, and public policy",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-procurement/"
+    },
+    {
+      "id": "gov-oss-licensing",
+      "title": "Licensing and compliance",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-licensing/"
+    },
+    {
+      "id": "gov-oss-implementations",
+      "title": "Public-sector implementations and shared infrastructure",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-implementations/"
+    },
+    {
+      "id": "gov-oss-governance-funding",
+      "title": "Governance, stewardship, and funding",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/"
+    },
+    {
+      "id": "gov-oss-evaluation-questions",
+      "title": "Questions for evaluating an open-source approach",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-evaluation-questions/"
+    },
+    {
+      "id": "gov-oss-digital-public-goods",
+      "title": "Digital public goods, infrastructure, and commons",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/"
+    },
+    {
+      "id": "gov-oss-conference-reports",
+      "title": "Conference reports, slides, and recordings",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/"
+    },
+    {
+      "id": "goose-sighting",
+      "title": "Record a Goose Sighting",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/goose-sighting/"
+    },
+    {
+      "id": "ehrcon26-summary",
+      "title": "EHRcon26: what the conference covered",
+      "type": "lesson",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/ehrcon26-summary/"
+    },
+    {
+      "id": "drupal-core-lab",
+      "title": "Drupal Core Lab",
+      "type": "project",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/drupal-core-lab/"
+    },
+    {
+      "id": "axe",
+      "title": "axe-core",
+      "type": "resource",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/axe/"
+    },
+    {
+      "id": "accessibility-md",
+      "title": "ACCESSIBILITY.md",
+      "type": "practice",
+      "review_status": "approved",
+      "verification": "unverified",
+      "captured_at": null,
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/accessibility-md/"
+    }
+  ]
+}

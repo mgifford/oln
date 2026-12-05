@@ -1,0 +1,38 @@
+{
+  "id": "health-community-care",
+  "type": "resource",
+  "title": "Community care",
+  "summary": "Community and nurse-led care models that shape what health software must document and coordinate outside hospitals.",
+  "topics": [
+    "health"
+  ],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "event": "ehrcon26",
+  "sources": [
+    {
+      "id": "src-a0dc594631",
+      "url": "https://www.buurtzorg.com/our-story",
+      "position": "A nurse-led model of community care. Useful for considering how teams document and coordinate care outside hospitals."
+    },
+    {
+      "id": "src-a49694d89b",
+      "url": "https://joinchic.org/",
+      "position": "Resources on community health workers and the conditions needed to support their work. Use this context when identifying who creates health data and who needs to access it."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/health-community-care/",
+  "json_url": "https://mgifford.github.io/oln/records/health-community-care/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-community-care/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Community care.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/health-community-care/",
+    "url": "https://mgifford.github.io/oln/records/health-community-care/",
+    "identifier": "health-community-care",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

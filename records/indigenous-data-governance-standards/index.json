@@ -1,0 +1,76 @@
+{
+  "id": "indigenous-data-governance-standards",
+  "type": "resource",
+  "title": "Indigenous data governance and provenance",
+  "summary": "Standards and tools for Indigenous authority over data: the CARE principles, U.S. Indigenous data sovereignty resources, a provenance standard (IEEE 2890-2025), and Local Contexts labels and notices that carry community protocols into metadata.",
+  "topics": [
+    "indigenous",
+    "indigenous-health",
+    "data-governance"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "sources": [
+    {
+      "id": "src-a6f22b8d5a",
+      "url": "https://www.gida-global.org/careprinciples",
+      "title": "CARE Principles for Indigenous Data Governance",
+      "position": "The Global Indigenous Data Alliance's principles of Collective Benefit, Authority to Control, Responsibility, and Ethics. Use them to ask who benefits and who has authority over collection, access and reuse."
+    },
+    {
+      "id": "src-3c9fd67ebd",
+      "url": "https://usindigenousdatanetwork.org/",
+      "title": "U.S. Indigenous Data Sovereignty Network",
+      "position": "U.S.-focused resources and research on Indigenous data sovereignty and Tribal data governance."
+    },
+    {
+      "id": "src-9aed0ee193",
+      "url": "https://indigenousdatalab.org/",
+      "title": "The Collaboratory for Indigenous Data Governance",
+      "position": "Research and resources on Indigenous data sovereignty, governance and practice."
+    },
+    {
+      "id": "src-a12fce471f",
+      "url": "https://fnigc.ca/ocap-training/",
+      "title": "First Nations principles of OCAP®",
+      "position": "The First Nations Information Governance Centre's training and resources on Ownership, Control, Access and Possession in a First Nations context in Canada."
+    },
+    {
+      "id": "src-c5a06345c8",
+      "url": "https://standards.ieee.org/ieee/2890/10318/",
+      "title": "IEEE 2890-2025: Provenance of Indigenous Peoples’ Data",
+      "position": "A recommended practice for documenting the origins and provenance of data about or related to Indigenous Peoples."
+    },
+    {
+      "id": "src-acb41e1f4b",
+      "url": "https://localcontexts.org/labels/traditional-knowledge-labels/",
+      "title": "Local Contexts Traditional Knowledge Labels",
+      "position": "Community-applied Traditional Knowledge Labels that make protocols and responsibilities visible in metadata. Applied by the community, not the institution."
+    },
+    {
+      "id": "src-2add07e8df",
+      "url": "https://localcontexts.org/notices/disclosure-notices/",
+      "title": "Local Contexts Disclosure Notices",
+      "position": "Institution-applied Disclosure Notices that state protocols and permissions. Compare with the community-applied Labels."
+    },
+    {
+      "id": "src-2cfbb2f083",
+      "url": "https://abundant-intelligences.net/",
+      "title": "Abundant Intelligences",
+      "position": "Research on AI grounded in Indigenous knowledge systems. Use it as a starting point for questions about whose knowledge a system uses and who governs that use."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/",
+  "json_url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Indigenous data governance and provenance.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/indigenous-data-governance-standards/",
+    "url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/",
+    "identifier": "indigenous-data-governance-standards",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

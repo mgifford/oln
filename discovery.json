@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "_note": "OLN project-specific discovery manifest. It is not an MCP standard; server.json and server-card.json are the standard-shaped documents.",
+  "node": {
+    "id": "mgifford-oln",
+    "name": "Mike Gifford | Open Learning Network",
+    "description": "Public learning about accessibility, Drupal, sustainability, open source and AI-assisted work.",
+    "url": "https://mgifford.github.io/oln/",
+    "repository": "https://github.com/mgifford/oln"
+  },
+  "snapshot": {
+    "schema_version": 1,
+    "id": "53dbed08efa2.9031abf9b029",
+    "node": "mgifford-oln",
+    "record_count": 87,
+    "source_count": 471,
+    "resources_sha256": "53dbed08efa25b020f0f836fa9c208372bcfd9dd1f20125aacea1d2ccf206a8e",
+    "graph_fingerprint": "9031abf9b02956f6e22812dd8c9e677c4c620ef6e03c50e65d55dae1d665b85b",
+    "software_version": "0.7.0",
+    "mcp_endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+    "files": {
+      "records": "resources.json",
+      "record_index": "records/index.json",
+      "sources": "sources.json",
+      "topics": "topics.json",
+      "changes": "changes.json",
+      "graph": "graph/manifest.json",
+      "federation": "federation.json"
+    }
+  },
+  "website": {
+    "home": "https://mgifford.github.io/oln/",
+    "records": "https://mgifford.github.io/oln/records/",
+    "topics": "https://mgifford.github.io/oln/topics/",
+    "sources": "https://mgifford.github.io/oln/sources.html",
+    "api": "https://mgifford.github.io/oln/api/",
+    "llms": "https://mgifford.github.io/oln/llms.txt",
+    "sitemap": "https://mgifford.github.io/oln/sitemap.xml"
+  },
+  "data": {
+    "records": "https://mgifford.github.io/oln/resources.json",
+    "record_index": "https://mgifford.github.io/oln/records/index.json",
+    "sources": "https://mgifford.github.io/oln/sources.json",
+    "topics": "https://mgifford.github.io/oln/topics.json",
+    "changes": "https://mgifford.github.io/oln/changes.json",
+    "graph": "https://mgifford.github.io/oln/graph/manifest.json",
+    "federation": "https://mgifford.github.io/oln/federation.json"
+  },
+  "counts": {
+    "records": 87,
+    "sources": 471
+  },
+  "software_version": "0.7.0",
+  "crawler_policy": {
+    "policy": "Allow search and answer-engine crawlers to index approved public pages. Do not grant model-training crawlers by default.",
+    "allow": [
+      "Googlebot",
+      "Bingbot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "PerplexityBot"
+    ],
+    "disallow": [
+      "GPTBot",
+      "Google-Extended",
+      "CCBot",
+      "ClaudeBot",
+      "anthropic-ai",
+      "Bytespider"
+    ]
+  },
+  "mcp": {
+    "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+    "transport": "streamable-http",
+    "authentication": "none",
+    "read_only": true,
+    "documentation": "https://mgifford.github.io/oln/api/",
+    "server_json": "https://mgifford.github.io/oln/server.json",
+    "server_card": "https://mgifford.github.io/oln/server-card.json",
+    "protocol_versions": [
+      "2024-11-05",
+      "2025-06-18",
+      "2025-11-25"
+    ],
+    "tools": [
+      "search_records",
+      "get_record",
+      "list_records",
+      "recent_changes",
+      "list_topics",
+      "list_sources",
+      "get_source",
+      "get_manifest",
+      "get_neighbors",
+      "find_paths",
+      "find_shared_sources",
+      "get_graph_metrics",
+      "search_claims",
+      "get_claim_evidence"
+    ]
+  }
+}

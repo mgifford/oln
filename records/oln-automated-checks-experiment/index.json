@@ -1,0 +1,54 @@
+{
+  "id": "oln-automated-checks-experiment",
+  "type": "experiment",
+  "title": "Automated checks on the generated site",
+  "summary": "axe-core reported no violations on four generated pages on 2026-11-29, with the core content present and the skip link working without JavaScript.",
+  "topics": [
+    "accessibility",
+    "testing"
+  ],
+  "next_steps": "Repeat after layout changes and add a keyboard trace and a screen reader pass so the limitation is reduced rather than restated.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-12-05",
+  "related": [],
+  "verification": "partially-verified",
+  "verification_note": "The axe run was executed for this record. The result covers automated rules on four pages at one commit; it does not establish accessibility.",
+  "hypothesis": "The generated pages produce no axe-core violations under the WCAG 2.0, 2.1, 2.2 A and AA rule sets.",
+  "method": "axe-core 4.10.2 injected into Chromium via Playwright against the locally built site; index, topics/health.html, events/ehrcon26.html and contribute.html; light colour scheme; 2026-11-29.",
+  "expected": "Zero violations; all records present with JavaScript disabled; the skip link moves focus to main.",
+  "observed": "Zero violations on all four pages (41, 31, 31 and 41 rules passing). 34 records rendered with JavaScript disabled. The skip link moved focus to main on every page.",
+  "limitations": "Automated rules only. No keyboard walk, screen reader, forced-colours or participant testing. Four pages were sampled from one build of one commit.",
+  "result": "supported",
+  "question": "oln-automated-checks-question",
+  "sources": [
+    {
+      "id": "src-ffda5b0730",
+      "url": "https://github.com/dequelabs/axe-core",
+      "title": "axe-core",
+      "position": "The rule engine used, version 4.10.2."
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://github.com/dequelabs/axe-core",
+      "type": "automated-test",
+      "stance": "supports",
+      "summary": "axe-core 4.10.2 reported no violations on four generated pages.",
+      "limitations": "Covers roughly a third of WCAG issue classes and cannot establish usability or conformance.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/",
+  "json_url": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Automated checks on the generated site.\" Mike Gifford | Open Learning Network, 2026-12-05. https://mgifford.github.io/oln/records/oln-automated-checks-experiment/",
+    "url": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/",
+    "identifier": "oln-automated-checks-experiment",
+    "snapshot": "53dbed08efa2.9031abf9b029"
+  },
+  "snapshot": "53dbed08efa2.9031abf9b029"
+}

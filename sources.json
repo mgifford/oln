@@ -1,0 +1,4314 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "src-2cfbb2f083",
+      "url": "https://abundant-intelligences.net/",
+      "titles": [
+        "Abundant Intelligences"
+      ],
+      "cited_by": [
+        "indigenous-data-governance-standards"
+      ]
+    },
+    {
+      "id": "src-bf38280e90",
+      "url": "https://actforyouth.org/adolescence/demographics/health.cfm",
+      "titles": [
+        "ACT for Youth: youth statistics, health"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-5cbe99d358",
+      "url": "https://aehrc.csiro.au/kate-ebrill-fhirs-up-talking-healthtech-podcast/",
+      "titles": [
+        "Kate Ebrill 'FHIR's up Talking HealthTech podcast"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-888fefddde",
+      "url": "https://app.digitalpublicgoods.net/a/11241",
+      "titles": [],
+      "cited_by": [
+        "gdhf-2026-open-source-status"
+      ]
+    },
+    {
+      "id": "src-e2244e41ce",
+      "url": "https://app.digitalpublicgoods.net/a/12111",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health-lesson",
+        "dpg-registry-health",
+        "gdhf-2026-open-source-status",
+        "health-community-health-fhir-bangladesh",
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-489ece2089",
+      "url": "https://app.digitalpublicgoods.net/a/12245",
+      "titles": [
+        "openIMIS application 12245"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-3a875b7f6c",
+      "url": "https://app.digitalpublicgoods.net/api/v1/dpgs",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health-lesson",
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-30fc63ad01",
+      "url": "https://apperta.org/assets/Apperta_Defining_an_Open_Platform.pdf",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-a35205ea74",
+      "url": "https://apperta.org/coPHR/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-b1c950dc0a",
+      "url": "https://apps.who.int/gb/ebwha/pdf_files/EB160/B160_1-en.pdf",
+      "titles": [
+        "Executive Board 160th session: provisional agenda (EB160/1)"
+      ],
+      "cited_by": [
+        "gdhf-2026-policy-dialogue"
+      ]
+    },
+    {
+      "id": "src-b58cc57dc2",
+      "url": "https://apps.who.int/gb/ebwha/pdf_files/EB160/B160_14-en.pdf",
+      "titles": [
+        "Draft global strategy on digital health 2028–2033 (EB160/14)"
+      ],
+      "cited_by": [
+        "gdhf-2026-policy-dialogue"
+      ]
+    },
+    {
+      "id": "src-0c98787737",
+      "url": "https://archive.fosdem.org/2025/schedule/track/funding/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-92bb3c67f4",
+      "url": "https://arxiv.org/abs/2511.14618",
+      "titles": [
+        "FHIRconnect: Towards a seamless integration of openEHR and FHIR"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-4634b5c73c",
+      "url": "https://ash.harvard.edu/wp-content/uploads/2024/02/best_practices_for_the_governance_of_digital_public_goods.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-95dd0fb201",
+      "url": "https://assets.public.digital/Open_Source_Report.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-f6a0424ce5",
+      "url": "https://axiom.org/slides/launch-2026",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-79202bf895",
+      "url": "https://beeckcenter.georgetown.edu/report/landscape-scan-of-digital-public-goods-use-in-government/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-8db6275a8c",
+      "url": "https://berjon.com/digital-sovereignty/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-251553444c",
+      "url": "https://blog.google/innovation-and-ai/technology/health/open-health-stack-software-foundation/",
+      "titles": [
+        "Building the future of global health, together (Google blog)"
+      ],
+      "cited_by": [
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-da785d6987",
+      "url": "https://caiml.org/dighum/dighum-manifesto/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-1008dfc43c",
+      "url": "https://calibrate.artpark.ai/",
+      "titles": [
+        "Calibrate: AI agent evaluation for non-profits"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-a9f6a6105a",
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+      "titles": [
+        "DRAFT V1.0 Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-1728ab165f",
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-global-digital-heatlh-strategy.pdf?sfvrsn=e4e90045_3",
+      "titles": [
+        "WHO: Global Strategy on Digital Health 2028-2033, draft for consultation"
+      ],
+      "cited_by": [
+        "health-cross-border-data-sharing"
+      ]
+    },
+    {
+      "id": "src-fef52f4b2e",
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/who_dak_twopager_l5.pdf?sfvrsn=1f75b771_5",
+      "titles": [
+        "Digital Adaptation Kits: what are they and why should I use them?"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-94dfc15970",
+      "url": "https://cdt.org/wp-content/uploads/2021/02/2021-02-09-CDT-and-eHI-Proposed-Consumer-Privacy-Framework-for-Health-Data-d-FINAL.pdf",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-93a0bc4e19",
+      "url": "https://cfpb.github.io/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-c3265e0fb9",
+      "url": "https://civicactions.github.io/open-practice/",
+      "titles": [
+        "CivicActions' Open Practice Guides"
+      ],
+      "cited_by": [
+        "procurement-open-practice"
+      ]
+    },
+    {
+      "id": "src-8be11e8548",
+      "url": "https://ckm.openehr.org/ckm/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-b49b9a57f9",
+      "url": "https://codefor.ca/digital-sovereignty",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-34c68ba795",
+      "url": "https://commons.ngi.eu/2025/03/13/webinar-series-report-public-policies-for-digital-commons/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-bc648033b3",
+      "url": "https://commons.ngi.eu/2025/12/04/digital-commons-policy-summit-2025-europe-moves-from-why-to-how-on-digital-commons-adoption/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-6d0453b86c",
+      "url": "https://community.apache.org/apache-way/apache-project-maturity-model.html",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-1d8643731a",
+      "url": "https://coss.fi/coss-ry/yhteistyokumppanit/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-6c2f9be6ac",
+      "url": "https://datacenter.aecf.org/data#USA/1/0/char/0",
+      "titles": [
+        "Annie E. Casey Foundation: KIDS COUNT Data Center"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-7b281a4bf5",
+      "url": "https://dcpc.info/publications/best-practices-guide-for-digital-commons-government-relations/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-b1f2042bee",
+      "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Volume-5-Information-Technology-Programs-and-Electronic-Health-Record-Modernization.pdf",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-816e9378ad",
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
+      "titles": [
+        "MedGemma | Health AI Developer Foundations"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-models-panel",
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-9c429854be",
+      "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+      "titles": [
+        "Health AI Developer Foundations Terms of Use"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-models-panel"
+      ]
+    },
+    {
+      "id": "src-da02076cb0",
+      "url": "https://developers.google.com/open-health-stack/stories/mpower",
+      "titles": [],
+      "cited_by": [
+        "health-community-health-fhir-bangladesh"
+      ]
+    },
+    {
+      "id": "src-3b0ce7a048",
+      "url": "https://dhcf.eu/videos/sam-heard",
+      "titles": [
+        "Sam Heard interview: Empowering Aboriginal health through openEHR"
+      ],
+      "cited_by": [
+        "openehr-indigenous-lineage"
+      ]
+    },
+    {
+      "id": "src-c634e25fa4",
+      "url": "https://dhis2.org/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-fccec555b7",
+      "url": "https://dhis2.org/about-2/",
+      "titles": [
+        "About DHIS2"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-3d9172082b",
+      "url": "https://dhis2.org/shared-services-fee/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-265dd6e342",
+      "url": "https://dial.global/research/can-we-future-proof-digital-public-goods-rethinking-sustainable-business-models/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-50021d5d39",
+      "url": "https://dial.global/work/charter-for-digital-public-goods/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-c01b7f9f0a",
+      "url": "https://dial.global/work/govstack/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-08440b138f",
+      "url": "https://diday.ca/en/",
+      "titles": [
+        "DI.DAY live site"
+      ],
+      "cited_by": [
+        "practice-check-the-live-url"
+      ]
+    },
+    {
+      "id": "src-fecb6d5b6b",
+      "url": "https://digital-commons-edic.eu/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-0b97e2b290",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/digital-commons-edic-launches-advance-europes-technological-sovereignty",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-b6c8035133",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/open-source-strategy",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-2166ee667c",
+      "url": "https://digital.canada.ca/2019/11/26/introducing-notify/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-0d0930c600",
+      "url": "https://digital.canada.ca/2026/06/29/the-government-of-canada-through-the-canadian-digital-service-joins-the-digital-public-goods-alliance/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-c1942b6b6e",
+      "url": "https://digital.gov.bc.ca/design/dcop/open/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-b80206950f",
+      "url": "https://digital.va.gov/ehr-modernization/",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-8b35e1583b",
+      "url": "https://digitalgovernmenthub.org/get-involved/rules-as-code-interest-area/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-55af3fcfaa",
+      "url": "https://digitalpublicgoods.net/r/bahmni",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-9dbabacd50",
+      "url": "https://digitalpublicgoods.net/r/commcare",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-da1db61f5e",
+      "url": "https://digitalpublicgoods.net/r/dhis2",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health-lesson",
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-a6a3baa3a6",
+      "url": "https://digitalpublicgoods.net/r/openmrs",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-044f9c0ced",
+      "url": "https://discourse.openehr.org/c/community/procurements/24",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-8298d36a30",
+      "url": "https://docs.google.com/presentation/d/1JzYIEVW2tTf4cj69xwoK6tDIHOYF76Ve/htmlpresent",
+      "titles": [
+        "AI Commons for Global Health Workshop, Africa Health Tech Summit 2026, Kigali (slides)"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-511fb8cef4",
+      "url": "https://docs.ohs.foundation/fhir-foundations/",
+      "titles": [
+        "Open Health Stack: FHIR Foundations"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-status",
+        "health-open-health-stack",
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-09fcc59a8b",
+      "url": "https://docs.openfn.org/adaptors/packages/dhis2-readme",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-ebb2c6b8c8",
+      "url": "https://docs.openreferral.org/en/latest/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-2801af163a",
+      "url": "https://docs.scs.community/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-3dcabf5cad",
+      "url": "https://docs.snomed.org/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-f040d53135",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099031025172027713",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-f7fed41d90",
+      "url": "https://documents1.worldbank.org/curated/en/672901582561140400/pdf/Open-Source-for-Global-Public-Goods.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-06ed5dbc5c",
+      "url": "https://doi.org/10.1177/08404704261444735",
+      "titles": [
+        "From Commitment to Practice: Advancing Indigenous Data Sovereignty in Health Systems"
+      ],
+      "cited_by": [
+        "indigenous-data-sovereignty-in-practice"
+      ]
+    },
+    {
+      "id": "src-eb53fbf464",
+      "url": "https://doi.org/10.5334/dsj-2020-043",
+      "titles": [],
+      "cited_by": [
+        "health-indigenous-data-governance"
+      ]
+    },
+    {
+      "id": "src-6dd61040a6",
+      "url": "https://dphconf.org/speaker/jordi-piera-jimenez/",
+      "titles": [
+        "Dr Jordi Piera Jiménez"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-8ffc3b014d",
+      "url": "https://drsamheard.com/2026/08/27/the-history-of-openehr-before-the-revolution/",
+      "titles": [
+        "The history of openEHR: before the revolution"
+      ],
+      "cited_by": [
+        "openehr-indigenous-lineage"
+      ]
+    },
+    {
+      "id": "src-21d4d1cf53",
+      "url": "https://dsacms.github.io/ospo-guide/inbound/inbound-review-checklist/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-b520ffb733",
+      "url": "https://ecosyste.ms/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-ce3282a2da",
+      "url": "https://ehealth.gov.ua/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-55b7689124",
+      "url": "https://ehebel.github.io/",
+      "titles": [
+        "Esteban Hebel, MD, MMSc"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-848f3131db",
+      "url": "https://ehr-exchange-format.eu/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-60f05eea90",
+      "url": "https://en.wikipedia.org/wiki/Seeing_Like_a_State",
+      "titles": [
+        "Seeing Like a State (Wikipedia)"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-3ecc7d674d",
+      "url": "https://endlessglobal.com/our-focus-on-health",
+      "titles": [
+        "Health & Endless"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-3d8d6f2a2b",
+      "url": "https://endowment.dev/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-2faab16403",
+      "url": "https://eu-stf.openforumeurope.org/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-56dde956be",
+      "url": "https://ferroehr.eu/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-7d92df025c",
+      "url": "https://fhir.dghs.gov.bd/core/",
+      "titles": [],
+      "cited_by": [
+        "health-bangladesh-core-fhir"
+      ]
+    },
+    {
+      "id": "src-77422a727f",
+      "url": "https://floss.fund/blog/announcing-floss-fund/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-360f1aeda9",
+      "url": "https://fnha.ca/about/about-fnha/data-and-privacy/data-governance/",
+      "titles": [],
+      "cited_by": [
+        "health-indigenous-data-governance"
+      ]
+    },
+    {
+      "id": "src-a12fce471f",
+      "url": "https://fnigc.ca/ocap-training/",
+      "titles": [
+        "First Nations principles of OCAP®"
+      ],
+      "cited_by": [
+        "health-indigenous-data-governance",
+        "indigenous-data-governance-standards",
+        "openehr-data-sovereignty-fit"
+      ]
+    },
+    {
+      "id": "src-42b4b1e90f",
+      "url": "https://force11.org/info/software-citation-principles-published-2016/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-47cf623c3a",
+      "url": "https://github.com/CivicActions/open-practice",
+      "titles": [
+        "CivicActions Open Practice"
+      ],
+      "cited_by": [
+        "procurement-open-practice"
+      ]
+    },
+    {
+      "id": "src-940038822b",
+      "url": "https://github.com/DPGAlliance/CoP-Maturity-Indicators",
+      "titles": [
+        "CoP-Maturity-Indicators (README)"
+      ],
+      "cited_by": [
+        "dpg-maturity-assessment"
+      ]
+    },
+    {
+      "id": "src-e2408f7f2a",
+      "url": "https://github.com/DPGAlliance/dpg-resources/blob/main/docs/dpg-review-policy.md",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health-lesson",
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-0a74dd4221",
+      "url": "https://github.com/DPGAlliance/maturity-tool",
+      "titles": [
+        "maturity-tool (README and docs)"
+      ],
+      "cited_by": [
+        "dpg-maturity-assessment"
+      ]
+    },
+    {
+      "id": "src-d6f8b4b52c",
+      "url": "https://github.com/DSACMS",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-1f35188e1c",
+      "url": "https://github.com/HHS/simpler-grants-gov",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-79e4236385",
+      "url": "https://github.com/IRS-Public/direct-file",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-531a2e34ce",
+      "url": "https://github.com/Intelehealth/intelehealth-fhw-mobileapp",
+      "titles": [
+        "Intelehealth health-worker app"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-e69102eb99",
+      "url": "https://github.com/Medtronic-LABS",
+      "titles": [
+        "Medtronic LABS on GitHub"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-bdd3a07ae7",
+      "url": "https://github.com/Mpower-social",
+      "titles": [],
+      "cited_by": [
+        "health-community-health-fhir-bangladesh"
+      ]
+    },
+    {
+      "id": "src-e0fc563f12",
+      "url": "https://github.com/Mpower-social/fhircore-smart-health-bd",
+      "titles": [],
+      "cited_by": [
+        "health-community-health-fhir-bangladesh"
+      ]
+    },
+    {
+      "id": "src-f221bb06d5",
+      "url": "https://github.com/NHA-ABDM/UHI",
+      "titles": [
+        "NHA-ABDM: UHI"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-f41ade2009",
+      "url": "https://github.com/SevKohler/FHIRconnect-spec",
+      "titles": [
+        "FHIRconnect-spec (README)"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-cb94b3f743",
+      "url": "https://github.com/VNG-Realisatie/common-ground/blob/master/cg-vision.md",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-912d6c7a80",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/tree/aipackage/ai",
+      "titles": [
+        "SMART IG starter kit: AI-ready package (aipackage branch)"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-e0d6ba1353",
+      "url": "https://github.com/WorldHealthOrganization/smart-skills",
+      "titles": [
+        "WHO smart-skills"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-6fa1859490",
+      "url": "https://github.com/WorldVistA/docker-vista",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-07445a9270",
+      "url": "https://github.com/aehrc",
+      "titles": [
+        "CSIRO Australian e-Health Research Centre on GitHub"
+      ],
+      "cited_by": [
+        "gdhf-2026-policy-dialogue"
+      ]
+    },
+    {
+      "id": "src-98fea30c16",
+      "url": "https://github.com/beda-software",
+      "titles": [
+        "Beda Software on GitHub"
+      ],
+      "cited_by": [
+        "beda-software"
+      ]
+    },
+    {
+      "id": "src-63cdb7c4f9",
+      "url": "https://github.com/beda-software/fhir-emr",
+      "titles": [
+        "beda-software/fhir-emr"
+      ],
+      "cited_by": [
+        "beda-software"
+      ]
+    },
+    {
+      "id": "src-7a89f2f381",
+      "url": "https://github.com/beda-software/fhir-py",
+      "titles": [
+        "beda-software/fhir-py"
+      ],
+      "cited_by": [
+        "beda-software"
+      ]
+    },
+    {
+      "id": "src-b943f9bd20",
+      "url": "https://github.com/beda-software/fhir-sdc",
+      "titles": [
+        "beda-software/fhir-sdc"
+      ],
+      "cited_by": [
+        "beda-software"
+      ]
+    },
+    {
+      "id": "src-e51792da58",
+      "url": "https://github.com/beda-software/fhirpath-py",
+      "titles": [
+        "beda-software/fhirpath-py"
+      ],
+      "cited_by": [
+        "beda-software"
+      ]
+    },
+    {
+      "id": "src-4b7807b3ad",
+      "url": "https://github.com/beda-software/mcp-fhir-tools",
+      "titles": [
+        "beda-software/mcp-fhir-tools"
+      ],
+      "cited_by": [
+        "beda-mcp-fhir-tools",
+        "beda-software"
+      ]
+    },
+    {
+      "id": "src-80500113e7",
+      "url": "https://github.com/beda-software/mcp-fhir-tools/blob/main/au-fhir-tools/README.md",
+      "titles": [
+        "au-fhir-tools README"
+      ],
+      "cited_by": [
+        "beda-mcp-fhir-tools"
+      ]
+    },
+    {
+      "id": "src-275de28b0b",
+      "url": "https://github.com/beda-software/mcp-fhir-tools/blob/main/fhir-tools/README.md",
+      "titles": [
+        "fhir-tools README"
+      ],
+      "cited_by": [
+        "beda-mcp-fhir-tools"
+      ]
+    },
+    {
+      "id": "src-dd4e1db628",
+      "url": "https://github.com/beda-software/mcp-fhir-tools/blob/main/tx-tools/README.md",
+      "titles": [
+        "tx-tools README"
+      ],
+      "cited_by": [
+        "beda-mcp-fhir-tools"
+      ]
+    },
+    {
+      "id": "src-441eb6130b",
+      "url": "https://github.com/better-care/fhir-connect-mapping-spec",
+      "titles": [
+        "fhir-connect-mapping-spec (README)"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-ffda5b0730",
+      "url": "https://github.com/dequelabs/axe-core",
+      "titles": [
+        "axe-core"
+      ],
+      "cited_by": [
+        "axe",
+        "oln-automated-checks-experiment"
+      ]
+    },
+    {
+      "id": "src-90404152ea",
+      "url": "https://github.com/dequelabs/axe-core/releases/tag/v4.14.1",
+      "titles": [
+        "axe-core v4.14.1 release"
+      ],
+      "cited_by": [
+        "practice-version-the-tool"
+      ]
+    },
+    {
+      "id": "src-10bb269f53",
+      "url": "https://github.com/dhis2/dhis2-core",
+      "titles": [
+        "DHIS2 core"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-5a0cf29b6f",
+      "url": "https://github.com/ehealth-ua",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-7053af3163",
+      "url": "https://github.com/ehrbase/ehrbase",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-0703a47d2e",
+      "url": "https://github.com/firelyteam",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-34ab57a464",
+      "url": "https://github.com/lamisplus",
+      "titles": [
+        "LAMISPlus on GitHub"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-607ab7d272",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+      "titles": [],
+      "cited_by": [
+        "accessibility-md"
+      ]
+    },
+    {
+      "id": "src-36c43f3490",
+      "url": "https://github.com/mgifford/DiDay/commit/cd744aec30a8f48698fe02fe1022a00a381bcb9b",
+      "titles": [
+        "DiDay commit cd744ae"
+      ],
+      "cited_by": [
+        "practice-check-the-live-url"
+      ]
+    },
+    {
+      "id": "src-7f357a928f",
+      "url": "https://github.com/mgifford/accessibility-skills",
+      "titles": [
+        "mgifford/accessibility-skills"
+      ],
+      "cited_by": [
+        "accessibility-skills"
+      ]
+    },
+    {
+      "id": "src-c602470543",
+      "url": "https://github.com/mgifford/drupal-core-lab",
+      "titles": [],
+      "cited_by": [
+        "drupal-core-lab"
+      ]
+    },
+    {
+      "id": "src-4b212c27a4",
+      "url": "https://github.com/mgifford/drupal-core/pull/105",
+      "titles": [
+        "drupal-core PR #105"
+      ],
+      "cited_by": [
+        "practice-version-the-tool"
+      ]
+    },
+    {
+      "id": "src-9398537295",
+      "url": "https://github.com/mgifford/html2sign-language/commit/64994249e87b699de62f430789adb3065f9f21e6",
+      "titles": [
+        "html2sign-language commit 6499424"
+      ],
+      "cited_by": [
+        "practice-pair-axe-with-a-tab-walk"
+      ]
+    },
+    {
+      "id": "src-5c7dd5c923",
+      "url": "https://github.com/mgifford/open-scans",
+      "titles": [],
+      "cited_by": [
+        "open-scans"
+      ]
+    },
+    {
+      "id": "src-e3737949de",
+      "url": "https://github.com/mgifford/record-a-goose-sighting",
+      "titles": [],
+      "cited_by": [
+        "goose-sighting"
+      ]
+    },
+    {
+      "id": "src-cd0b9b276e",
+      "url": "https://github.com/mgifford/vital-core",
+      "titles": [],
+      "cited_by": [
+        "vital-core"
+      ]
+    },
+    {
+      "id": "src-ba31bde2df",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "titles": [],
+      "cited_by": [
+        "playwright-mcp"
+      ]
+    },
+    {
+      "id": "src-33d8782cd8",
+      "url": "https://github.com/mikemai2awesome/agent-skills",
+      "titles": [
+        "mikemai2awesome/agent-skills"
+      ],
+      "cited_by": [
+        "mai-skills"
+      ]
+    },
+    {
+      "id": "src-5eccebb3b5",
+      "url": "https://github.com/mikemai2awesome/agent-skills/blob/main/skills/frontend-a11y/SKILL.md",
+      "titles": [],
+      "cited_by": [
+        "disabled-controls-question"
+      ]
+    },
+    {
+      "id": "src-2bb75c3706",
+      "url": "https://github.com/navapbc/oscer",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-29217b6014",
+      "url": "https://github.com/ohs-foundation",
+      "titles": [
+        "Open Health Stack on GitHub",
+        "Open Health Stack Software Foundation on GitHub"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories",
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-ef6382ac7c",
+      "url": "https://github.com/ohs-foundation/.github/blob/main/profile/README.md",
+      "titles": [
+        "Open Health Stack Software Foundation: organisation README"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-fd040db1c7",
+      "url": "https://github.com/ohs-foundation/fhir-pipes-rs",
+      "titles": [
+        "fhir-pipes-rs"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-9fcbbf07ff",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir",
+      "titles": [],
+      "cited_by": [
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-9524e1f437",
+      "url": "https://github.com/ohs-foundation/kotlin-fhirpath-server",
+      "titles": [
+        "kotlin-fhirpath-server"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-fc42e4878e",
+      "url": "https://github.com/ohs-foundation/labs-ohs-agent",
+      "titles": [
+        "OHS Agent Experiment (labs-ohs-agent)"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-3ce33f53d4",
+      "url": "https://github.com/ohs-foundation/labs-ohs-agent/blob/main/results/app-scores.md",
+      "titles": [
+        "OHS Agent Experiment: app scores"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-419d78bfc6",
+      "url": "https://github.com/ohs-foundation/ohs-docs",
+      "titles": [
+        "OHS Docs"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-1c04cb5e89",
+      "url": "https://github.com/ohs-foundation/ohs-labs",
+      "titles": [
+        "OHS Labs"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-e15836cb5e",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+      "titles": [
+        "OHS Player reference web portal"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-11ae1001f9",
+      "url": "https://github.com/ohs-foundation/ohs-sf-website",
+      "titles": [
+        "Open Health Stack Software Foundation: website source"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-11bd84673e",
+      "url": "https://github.com/ohs-foundation/player-client",
+      "titles": [
+        "OHS Player Client"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-58ad765e5a",
+      "url": "https://github.com/ohs-foundation/player-reference",
+      "titles": [
+        "OHS Player reference client app (player-reference)"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-f2bfbc56f6",
+      "url": "https://github.com/ohs-foundation/player-reference-ig",
+      "titles": [
+        "OHS Player reference implementation guide"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-75539274b2",
+      "url": "https://github.com/ohs-foundation/smart-trust-demo-impl",
+      "titles": [
+        "smart-trust-demo-impl"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-4c0fa58cfc",
+      "url": "https://github.com/ohs-foundation/technical-docs",
+      "titles": [
+        "OHS Technical Specifications & Proposals"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-2043a2cd1f",
+      "url": "https://github.com/openfiletax/openfile",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-d844ab90af",
+      "url": "https://github.com/openimis",
+      "titles": [
+        "openIMIS on GitHub"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-4f84db9fb5",
+      "url": "https://github.com/orgs/DPGAlliance/repositories",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-7660753c87",
+      "url": "https://github.com/santedb/santedb-server",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-b05c299e04",
+      "url": "https://github.com/sscproject/dpi-h-lab",
+      "titles": [
+        "DPI-H Lab"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-029b9d9544",
+      "url": "https://github.com/suitenumerique/meet",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-66e3504001",
+      "url": "https://github.com/synthetichealth/synthea",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-8f51f8d9fa",
+      "url": "https://github.com/uscensusbureau/DAS_2020_DHC_Production_Code",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-f4ecc63c92",
+      "url": "https://github.com/usds/ditap-curriculum-update",
+      "titles": [
+        "DITAP Curriculum Update"
+      ],
+      "cited_by": [
+        "procurement-ditap"
+      ]
+    },
+    {
+      "id": "src-f372cd238d",
+      "url": "https://github.com/zivtech/accessibility-skills",
+      "titles": [
+        "zivtech/accessibility-skills"
+      ],
+      "cited_by": [
+        "zivtech-skills"
+      ]
+    },
+    {
+      "id": "src-2ff43593b7",
+      "url": "https://github.github.com/government-open-source-policies/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-b5c109fd02",
+      "url": "https://groups.google.com/a/d.umn.edu/g/webdev",
+      "titles": [
+        "webdev Google Group"
+      ],
+      "cited_by": [
+        "umn-webdev-list"
+      ]
+    },
+    {
+      "id": "src-03f92752c7",
+      "url": "https://healthdatagovernance.org/",
+      "titles": [
+        "Health Data Governance"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-da431fddad",
+      "url": "https://healthit.gov/data/dashboards/non-federal-acute-care-hospital-health-it-adoption-and-use/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-7488e45fc4",
+      "url": "https://hl7.org/fhir/",
+      "titles": [
+        "HL7 FHIR"
+      ],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-6053f120fd",
+      "url": "https://hl7.org/fhir/R5/comparison-other.html",
+      "titles": [
+        "Comparison-other - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-f9feaa926b",
+      "url": "https://hl7.org/fhir/R5/comparison.html",
+      "titles": [
+        "Comparison - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-1b21884f99",
+      "url": "https://hl7.org/fhir/R5/composition.html",
+      "titles": [
+        "Composition - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-8bed665bee",
+      "url": "https://hl7.org/fhir/R5/glossary.html",
+      "titles": [
+        "Glossary - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-7ee70376da",
+      "url": "https://hl7.org/fhir/R5/immunization.html",
+      "titles": [
+        "Immunization - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-8b17ab1eb6",
+      "url": "https://hl7.org/fhir/R5/measurereport.html",
+      "titles": [
+        "MeasureReport - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-29372ce9e6",
+      "url": "https://hl7.org/fhir/R5/overview.html",
+      "titles": [
+        "Overview - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-9722c9725d",
+      "url": "https://hl7.org/fhir/R5/summary.html",
+      "titles": [
+        "Summary - FHIR v5.0.0"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-ab0c9652c1",
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "titles": [
+        "SMART App Launch"
+      ],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-c78b4782d6",
+      "url": "https://hl7.org/fhir/uv/ips/",
+      "titles": [
+        "International Patient Summary Implementation Guide"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-6474217c28",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute",
+      "titles": [],
+      "cited_by": [
+        "disabled-controls-question"
+      ]
+    },
+    {
+      "id": "src-63b81ae75b",
+      "url": "https://huggingface.co/BioMistral/BioMistral-7B",
+      "titles": [
+        "BioMistral/BioMistral-7B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-61ea3b49de",
+      "url": "https://huggingface.co/FreedomIntelligence/HuatuoGPT-o1-72B",
+      "titles": [
+        "FreedomIntelligence/HuatuoGPT-o1-72B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-0bd7f26822",
+      "url": "https://huggingface.co/HPAI-BSC/Qwen2.5-Aloe-Beta-72B",
+      "titles": [
+        "HPAI-BSC/Qwen2.5-Aloe-Beta-72B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-9a8402a1b7",
+      "url": "https://huggingface.co/Intelligent-Internet/II-Medical-8B",
+      "titles": [
+        "Intelligent-Internet/II-Medical-8B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-e8b41364e8",
+      "url": "https://huggingface.co/Jacaranda/UlizaLlama",
+      "titles": [],
+      "cited_by": [
+        "gdhf-2026-open-source-status",
+        "health-prompts-ulizallama"
+      ]
+    },
+    {
+      "id": "src-0216de5a9b",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+      "titles": [
+        "Qwen/Qwen2.5-72B-Instruct (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-72544b08ae",
+      "url": "https://huggingface.co/aaditya/Llama3-OpenBioLLM-70B",
+      "titles": [
+        "aaditya/Llama3-OpenBioLLM-70B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-98ada111ce",
+      "url": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B",
+      "titles": [
+        "baichuan-inc/Baichuan-M2-32B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-911a5e80c0",
+      "url": "https://huggingface.co/epfl-llm/meditron-70b",
+      "titles": [
+        "epfl-llm/meditron-70b (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-c2fe5f47d0",
+      "url": "https://huggingface.co/google/gemma-4-26b-a4b-it",
+      "titles": [
+        "google/gemma-4-26b-a4b-it (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-a28feae22f",
+      "url": "https://huggingface.co/google/gemma-4-E4B-it",
+      "titles": [
+        "google/gemma-4-E4B-it (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-4ae7edbe2f",
+      "url": "https://huggingface.co/google/medgemma-2-26b-a4b-it",
+      "titles": [
+        "google/medgemma-2-26b-a4b-it (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-dbabec4409",
+      "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "titles": [
+        "google/medgemma-2-E4B-it (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-3c32b69a52",
+      "url": "https://huggingface.co/google/medgemma-4b-it",
+      "titles": [
+        "google/medgemma-4b-it on Hugging Face"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-models-panel"
+      ]
+    },
+    {
+      "id": "src-5a8a365f19",
+      "url": "https://huggingface.co/johnsnowlabs/JSL-MedLlama-3-8B-v2.0",
+      "titles": [
+        "johnsnowlabs/JSL-MedLlama-3-8B-v2.0 (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-b94614da67",
+      "url": "https://huggingface.co/m42-health/Llama3-Med42-70B",
+      "titles": [
+        "m42-health/Llama3-Med42-70B (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-818a3253d2",
+      "url": "https://huggingface.co/microsoft/MediPhi-Instruct",
+      "titles": [
+        "microsoft/MediPhi-Instruct (Hugging Face)"
+      ],
+      "cited_by": [
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-1068bc42f6",
+      "url": "https://ieeexplore.ieee.org/document/10891766",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-d494575f26",
+      "url": "https://indiaai.gov.in/article/pmjay-auto-adjudication-hackathon",
+      "titles": [
+        "IndiaAI: PMJAY Auto Adjudication Hackathon"
+      ],
+      "cited_by": [
+        "gdhf-2026-india-nha-abdm"
+      ]
+    },
+    {
+      "id": "src-9aed0ee193",
+      "url": "https://indigenousdatalab.org/",
+      "titles": [
+        "The Collaboratory for Indigenous Data Governance"
+      ],
+      "cited_by": [
+        "health-indigenous-data-governance",
+        "indigenous-data-governance-standards"
+      ]
+    },
+    {
+      "id": "src-38e5d9ebb5",
+      "url": "https://indigenousdatalab.org/2026-indigenous-data-exchange-idx-webinars/",
+      "titles": [
+        "Indigenous Data Exchange spring 2026 recordings"
+      ],
+      "cited_by": [
+        "indigenous-data-exchange-webinars"
+      ]
+    },
+    {
+      "id": "src-eabcd7c9a0",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/news/event-key-takeaways-spotlight-ospos-public-sector",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-63e550aa8f",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/news/updated-osor-handbook-published",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-b0fca24f90",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/public-procurement-open-source-software",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-722df43b59",
+      "url": "https://iris.who.int/handle/10665/339744",
+      "titles": [
+        "Digital adaptation kit for antenatal care: web annex D: functional and non-functional requirements"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-1e56c99a8f",
+      "url": "https://itav.lyrasis.org/toolkit-governance/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-e3211f8de7",
+      "url": "https://itforchange.net/people-led-ai-health/",
+      "titles": [
+        "People-Led AI in Health | IT for Change"
+      ],
+      "cited_by": [
+        "people-led-ai-in-health"
+      ]
+    },
+    {
+      "id": "src-f5422b1ebb",
+      "url": "https://jacarandahealth.org/prompts/",
+      "titles": [],
+      "cited_by": [
+        "health-prompts-ulizallama"
+      ]
+    },
+    {
+      "id": "src-eb696c2e09",
+      "url": "https://jacarandahealth.org/ypoagriw/2024/08/PROMPTS_Jacaranda-Health.pdf",
+      "titles": [],
+      "cited_by": [
+        "health-prompts-ulizallama"
+      ]
+    },
+    {
+      "id": "src-a49694d89b",
+      "url": "https://joinchic.org/",
+      "titles": [],
+      "cited_by": [
+        "health-community-care"
+      ]
+    },
+    {
+      "id": "src-3af3528f03",
+      "url": "https://lasuite.numerique.gouv.fr/produits/visio",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-ca7f65f585",
+      "url": "https://librehealth.io/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-f356cc162d",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-19-5554-9_1",
+      "titles": [
+        "Indigenous data sovereignty: Kukutai and Taylor"
+      ],
+      "cited_by": [
+        "indigenous-data-rights-foundations"
+      ]
+    },
+    {
+      "id": "src-acb41e1f4b",
+      "url": "https://localcontexts.org/labels/traditional-knowledge-labels/",
+      "titles": [
+        "Local Contexts Traditional Knowledge Labels"
+      ],
+      "cited_by": [
+        "indigenous-data-governance-standards"
+      ]
+    },
+    {
+      "id": "src-2add07e8df",
+      "url": "https://localcontexts.org/notices/disclosure-notices/",
+      "titles": [
+        "Local Contexts Disclosure Notices"
+      ],
+      "cited_by": [
+        "indigenous-data-governance-standards"
+      ]
+    },
+    {
+      "id": "src-1c56a8454b",
+      "url": "https://maturity.digitalpublicgoods.net/",
+      "titles": [
+        "DPG maturity self-assessment (DPGA)"
+      ],
+      "cited_by": [
+        "dpg-maturity-assessment"
+      ]
+    },
+    {
+      "id": "src-eada9ed837",
+      "url": "https://mchb.hrsa.gov/data-research/national-survey-childrens-health",
+      "titles": [
+        "HRSA: National Survey of Children's Health"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-c9bfd5996c",
+      "url": "https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-aian-data-brief.pdf",
+      "titles": [
+        "NSCH American Indian and Alaska Native Children's Health, 2022-2024 Data Brief"
+      ],
+      "cited_by": [
+        "nsch-aian-childrens-health-2022-2024"
+      ]
+    },
+    {
+      "id": "src-ab3c9955f2",
+      "url": "https://mesamalaria.org/resource-hub/snt-toolbox/",
+      "titles": [
+        "MESA resource hub: SNT Toolbox"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-a4a43974a1",
+      "url": "https://minvws.opensourcewerken.nl/open-source-ambitieladder-voor-opensourcewerken-in-projecten/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-0aece6541f",
+      "url": "https://minvws.opensourcewerken.nl/open-source-gereedschapskist-voor-het-aanbesteden-van-standaardsoftware/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-51f3690581",
+      "url": "https://news.typo3.com/article/how-to-fund-the-four-freedoms-report-from-wordcamp-europe-2024",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-ef393c5480",
+      "url": "https://nmfs-opensci.github.io/GitHub-Guide/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-0e6280f1df",
+      "url": "https://obamawhitehouse.archives.gov/sites/default/files/omb/memoranda/2016/m_16_21.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-1998240011",
+      "url": "https://ohc.network/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-1ae93c3c3e",
+      "url": "https://ohdsi.github.io/CommonDataModel/",
+      "titles": [
+        "OMOP Common Data Model"
+      ],
+      "cited_by": [
+        "health-interoperability",
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-f582c1888e",
+      "url": "https://ohie.org/",
+      "titles": [
+        "OpenHIE"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-6ad1ee943a",
+      "url": "https://ohs.foundation/",
+      "titles": [],
+      "cited_by": [
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-0344772b0c",
+      "url": "https://ohs.foundation/.netlify/functions/community-events",
+      "titles": [
+        "Open Health Stack Software Foundation: community events (JSON)"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-23e7bd2f0d",
+      "url": "https://ohs.foundation/blog/blog-launch-announcement",
+      "titles": [
+        "Building blocks for the future of global digital health — introducing the OHS Software Foundation"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-369c8d7995",
+      "url": "https://ohs.foundation/community",
+      "titles": [
+        "Open Health Stack Software Foundation: Community",
+        "Open Health Stack Software Foundation: community"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two",
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-326fb8197b",
+      "url": "https://ohs.foundation/feed.xml",
+      "titles": [
+        "Open Health Stack Software Foundation: blog feed"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-3f6c02b037",
+      "url": "https://ohs.foundation/foundation",
+      "titles": [
+        "Open Health Stack Software Foundation: about the foundation",
+        "Open Health Stack Software Foundation: governance"
+      ],
+      "cited_by": [
+        "health-open-health-stack",
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-c84341d008",
+      "url": "https://ohs.foundation/members",
+      "titles": [
+        "Open Health Stack Software Foundation: members and supporters"
+      ],
+      "cited_by": [
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-727457d319",
+      "url": "https://ohs.foundation/projects",
+      "titles": [
+        "Open Health Stack Software Foundation: Projects",
+        "Open Health Stack Software Foundation: projects"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two",
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-bbb083f4e9",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/hpja.70055",
+      "titles": [
+        "The time has come: Indigenous Peoples and data sovereignty"
+      ],
+      "cited_by": [
+        "indigenous-data-rights-foundations"
+      ]
+    },
+    {
+      "id": "src-bb599ce9cd",
+      "url": "https://opa.hhs.gov/adolescent-health/adolescent-health-data",
+      "titles": [
+        "HHS Office of Population Affairs: adolescent health data"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-c514ff5437",
+      "url": "https://open-fhir.com/documentation/3.0.4/terminology.html",
+      "titles": [
+        "Terminology — openFHIR 3.0.4 documentation"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-7545b99732",
+      "url": "https://open.gsa.gov/oss-policy/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-b51c2bf416",
+      "url": "https://opencode.de/en/knowledge",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-9cab1deba6",
+      "url": "https://openconceptlab.org/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-685a885c6f",
+      "url": "https://openehr.org/about/origins",
+      "titles": [
+        "Origins of openEHR (archive)"
+      ],
+      "cited_by": [
+        "openehr-indigenous-lineage"
+      ]
+    },
+    {
+      "id": "src-51a63b9767",
+      "url": "https://openehr.org/ehrcon26/",
+      "titles": [],
+      "cited_by": [
+        "ehrcon26-summary"
+      ]
+    },
+    {
+      "id": "src-8a704379b5",
+      "url": "https://openehr.org/ehrcon26/programme/",
+      "titles": [],
+      "cited_by": [
+        "ehrcon26-summary"
+      ]
+    },
+    {
+      "id": "src-7adeb29428",
+      "url": "https://openehr.org/news-our-new-ceo-dr-jordi-piera-jimenez/",
+      "titles": [
+        "NEWS: Our new CEO: Dr Jordi Piera-Jiménez"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-a7859260df",
+      "url": "https://openehr.org/press-release-converge-collaborate-2026/",
+      "titles": [
+        "Press Release: Converge & Collaborate 2026"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-e1a631c5a4",
+      "url": "https://openehr.org/press-release-hl7-fhir-openehr-collaboration/",
+      "titles": [
+        "Press Release: HL7 FHIR-openEHR collaboration"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-cf84ddcd75",
+      "url": "https://openehr.org/what-is-openehr/",
+      "titles": [
+        "What is openEHR"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-dd089f3cc8",
+      "url": "https://openforumeurope.org/projects-and-initiatives/open-source-impact-study/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-0322e666e9",
+      "url": "https://openhealthtechnology.org/",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-4e4b635afc",
+      "url": "https://openimis.org/",
+      "titles": [
+        "openIMIS"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-bbdc6e0822",
+      "url": "https://openimis.org/ai-claims-solution",
+      "titles": [
+        "AI Claims Solution"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-c5d4afa395",
+      "url": "https://openimis.org/blog/investments-digital-self-reliance-openimis-contributes-digital-sovereignty",
+      "titles": [
+        "Investments in digital self-reliance: How open source solutions like openIMIS contribute to digital sovereignty"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-50f51a71a5",
+      "url": "https://openimis.org/community",
+      "titles": [
+        "Community"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-fbbd9a0c1d",
+      "url": "https://openimis.org/health-insurance",
+      "titles": [
+        "Health Insurance"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-186c646735",
+      "url": "https://openimis.org/origins",
+      "titles": [
+        "Origins"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-11a29537b4",
+      "url": "https://openimis.org/what-openimis",
+      "titles": [
+        "What is openIMIS?"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-0a1e1a797a",
+      "url": "https://openlmis.org/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-a406895b2e",
+      "url": "https://openmrs.org/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-b20ce5ffe2",
+      "url": "https://opensource.guide/",
+      "titles": [],
+      "cited_by": [
+        "open-source-guides"
+      ]
+    },
+    {
+      "id": "src-cb4c66eb61",
+      "url": "https://opensource.org/ai/open-source-ai-definition",
+      "titles": [
+        "The Open Source AI Definition 1.0",
+        "The Open Source AI Definition"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-models-panel",
+        "gov-oss-usability-sustainability-sovereignty",
+        "open-health-models"
+      ]
+    },
+    {
+      "id": "src-2629574b34",
+      "url": "https://opensource.org/licenses",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-licensing"
+      ]
+    },
+    {
+      "id": "src-6c93c2c7dc",
+      "url": "https://opensource.org/osd",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-licensing"
+      ]
+    },
+    {
+      "id": "src-dd26749b6f",
+      "url": "https://opensource.siemens.io/events/2024/slides/Matthias_St%C3%BCrmer_The_new_Swiss_Law_-_Public_Money_Public_Code.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-fbd67632da",
+      "url": "https://opensource.un.org/en/news/united-nations-open-source-principles",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-90e09c211f",
+      "url": "https://opensourcepledge.com/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-12f5ced295",
+      "url": "https://openssf.org/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-c0736d3d0d",
+      "url": "https://openuk.uk/case-studies/openehrtheukin2024phasethree/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-7d4f6cbd8c",
+      "url": "https://osb-alliance.de/publikationen/veroeffentlichungen/selection-criteria-for-the-sustainable-procurement-of-open-source-software",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-540335021e",
+      "url": "https://ospo-alliance.org/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-67407784b6",
+      "url": "https://ospobook.todogroup.org/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-bb31a306d5",
+      "url": "https://osr.finos.org/docs/operations/oslc",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-licensing"
+      ]
+    },
+    {
+      "id": "src-2bcaa6e34b",
+      "url": "https://otevrenamesta.cz/declaration/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-8258520d92",
+      "url": "https://paxtech.eu/",
+      "titles": [
+        "Pax: The Humanitarian Technology Company"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-876a4fdcf0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12197306/",
+      "titles": [
+        "Rectifying genocidal data stewardship: sharing data with Tribal entities"
+      ],
+      "cited_by": [
+        "indigenous-data-rights-foundations"
+      ]
+    },
+    {
+      "id": "src-b60e41bcc3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517630/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-0719f45092",
+      "url": "https://profiles.ihe.net/QRPH/",
+      "titles": [
+        "IHE Quality, Research and Public Health (QRPH) profiles"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-b195312489",
+      "url": "https://profiles.ihe.net/QRPH/mADX/index.html",
+      "titles": [
+        "Mobile Aggregate Data Exchange (mADX)"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-43adf4dc0b",
+      "url": "https://publications.iadb.org/publications/english/document/Open-Source-Software-Procurement.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-a2bc4b84db",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144908",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-b571367dbd",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41057574/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-57f105a910",
+      "url": "https://raw.githubusercontent.com/BLSQ/iaso/main/LICENSE",
+      "titles": [
+        "IASO: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-8764b4476c",
+      "url": "https://raw.githubusercontent.com/BLSQ/openhexa/main/LICENSE",
+      "titles": [
+        "OpenHEXA: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-098be75513",
+      "url": "https://raw.githubusercontent.com/CivicActions/open-practice/main/open-requirements-library/accessibility.md",
+      "titles": [
+        "Open Requirements: Section 508 compliance for website maintenance and enhancement"
+      ],
+      "cited_by": [
+        "procurement-open-practice"
+      ]
+    },
+    {
+      "id": "src-bcdf5e284f",
+      "url": "https://raw.githubusercontent.com/CivicActions/open-practice/main/open-requirements-library/modernized-procurement.md",
+      "titles": [
+        "Modernized Procurement Workflow: discovery objectives"
+      ],
+      "cited_by": [
+        "procurement-open-practice"
+      ]
+    },
+    {
+      "id": "src-77425efd35",
+      "url": "https://raw.githubusercontent.com/DPGAlliance/dpg-api/main/docs/dpgs/index.json",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health-lesson",
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-675bc78623",
+      "url": "https://raw.githubusercontent.com/Medtronic-LABS/spice-2.0-server/main/LICENSE",
+      "titles": [
+        "SPICE 2.0 server licence"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-e988a97022",
+      "url": "https://raw.githubusercontent.com/OpenFn/adaptors/main/LICENSE",
+      "titles": [
+        "OpenFn adaptors: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-988e0ef803",
+      "url": "https://raw.githubusercontent.com/OpenFn/lightning/main/COPYING.LESSER",
+      "titles": [
+        "OpenFn Lightning: COPYING.LESSER"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-803634dfdc",
+      "url": "https://raw.githubusercontent.com/OpenFn/lightning/main/LICENSE",
+      "titles": [
+        "OpenFn Lightning: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-7417634ff3",
+      "url": "https://raw.githubusercontent.com/WorldHealthOrganization/smart-ig-starter-kit/main/LICENSE",
+      "titles": [
+        "SMART IG starter kit: licence details"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-68ead2c7e7",
+      "url": "https://raw.githubusercontent.com/beyondessential/tamanu/main/LICENSE-BSL",
+      "titles": [
+        "Tamanu: LICENSE-BSL"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-1144afa0f1",
+      "url": "https://raw.githubusercontent.com/beyondessential/tamanu/main/package.json",
+      "titles": [
+        "Tamanu: root package.json"
+      ],
+      "cited_by": [
+        "gdhf-2026-open-source-repositories"
+      ]
+    },
+    {
+      "id": "src-dbb97d9e10",
+      "url": "https://raw.githubusercontent.com/beyondessential/tupaia/master/LICENSE",
+      "titles": [
+        "Tupaia: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-b2128db6bd",
+      "url": "https://raw.githubusercontent.com/dhis2-chap/chap-core/master/LICENSE",
+      "titles": [
+        "CHAP core: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-3df24f7709",
+      "url": "https://raw.githubusercontent.com/dhis2/open-geo-service/main/LICENSE",
+      "titles": [
+        "DHIS2 Open Geo Service: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-538c6147de",
+      "url": "https://raw.githubusercontent.com/ohs-foundation/fhir-gateway/main/LICENSE",
+      "titles": [],
+      "cited_by": [
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-1a618df9b0",
+      "url": "https://raw.githubusercontent.com/openimis/openimis-be_py/develop/LICENSE.md",
+      "titles": [
+        "openimis-be_py LICENSE.md"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-a94eabee19",
+      "url": "https://raw.githubusercontent.com/opensrp/fhircore/main/LICENSE",
+      "titles": [
+        "OpenSRP FHIR Core: LICENSE"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-26d8aa149c",
+      "url": "https://raw.githubusercontent.com/usds/ditap-curriculum-update/main/LICENSE.md",
+      "titles": [
+        "DITAP curriculum licence"
+      ],
+      "cited_by": [
+        "procurement-ditap"
+      ]
+    },
+    {
+      "id": "src-abfeabc837",
+      "url": "https://raxa.org/",
+      "titles": [
+        "Raxa Foundation | Health Sovereignty & Health Privacy"
+      ],
+      "cited_by": [
+        "people-led-ai-in-health"
+      ]
+    },
+    {
+      "id": "src-a044d08f65",
+      "url": "https://repo1.maven.org/maven2/dev/ohs/fhir/",
+      "titles": [
+        "Maven Central: dev.ohs.fhir"
+      ],
+      "cited_by": [
+        "ohs-foundation-repositories"
+      ]
+    },
+    {
+      "id": "src-89576d7d87",
+      "url": "https://science.nasa.gov/researchers/science-information-policy/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-0c887b99bc",
+      "url": "https://sfconservancy.org/projects/current/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-0a0c674824",
+      "url": "https://simplifier.net/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-9cbab5aba7",
+      "url": "https://smart.who.int/immunizations/",
+      "titles": [
+        "WHO SMART Guidelines: Immunizations implementation guide"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-7dde1ce4b4",
+      "url": "https://smart.who.int/ra/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-3e8190c076",
+      "url": "https://smart.who.int/ra/architects_guide.html",
+      "titles": [
+        "Reference Architecture: Architect's Guide (smart.who.int.ra 0.1.0)"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-9f1e31a87d",
+      "url": "https://smart.who.int/ra/governance.html",
+      "titles": [
+        "Governance and Operational Framework for the DPI-H Reference Architecture Technical Working Group (TWG)"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-4d3529eb82",
+      "url": "https://smart.who.int/ra/package-list.json",
+      "titles": [
+        "Reference Architecture (smart.who.int.ra) version list"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-9f4bc02f00",
+      "url": "https://solve.mit.edu/solutions/102946",
+      "titles": [
+        "MIT Solve: SDSC neurosurgical training pilot in Tanzania"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-d357157972",
+      "url": "https://sparked.csiro.au/",
+      "titles": [
+        "Sparked"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-49aa94833f",
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/",
+      "titles": [
+        "Australian Clinical Data for Interoperability (AUCDI)"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-67161e10c1",
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-fhir-and-au-core/",
+      "titles": [
+        "AUCDI, FHIR and AU Core"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-a34479b2f8",
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-openehr/",
+      "titles": [
+        "AUCDI and openEHR"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-687482d6a1",
+      "url": "https://sparked.csiro.au/wp-content/uploads/2026/11/Sparked_Glossary-2-1.xlsx",
+      "titles": [
+        "Sparked: Acronyms & Glossary (XLSX)"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-a97a87410a",
+      "url": "https://specifications.openehr.org/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-649e9a58aa",
+      "url": "https://specifications.openehr.org/releases/QUERY/latest/AQL.html",
+      "titles": [
+        "openEHR Archetype Query Language (AQL)"
+      ],
+      "cited_by": [
+        "openehr-data-sovereignty-fit"
+      ]
+    },
+    {
+      "id": "src-7cd8fdf88a",
+      "url": "https://specifications.openehr.org/releases/RM/latest/common.html",
+      "titles": [
+        "openEHR Common Information Model"
+      ],
+      "cited_by": [
+        "openehr-data-sovereignty-fit"
+      ]
+    },
+    {
+      "id": "src-2ea6e50561",
+      "url": "https://specifications.openehr.org/releases/RM/latest/ehr.html",
+      "titles": [
+        "openEHR EHR Information Model"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary",
+        "openehr-data-sovereignty-fit"
+      ]
+    },
+    {
+      "id": "src-ecdd9ceeba",
+      "url": "https://specifications.openehr.org/releases/TERM/latest",
+      "titles": [
+        "openEHR Terminology (TERM) Component"
+      ],
+      "cited_by": [
+        "fhir-openehr-shared-vocabulary"
+      ]
+    },
+    {
+      "id": "src-5cef5f5faa",
+      "url": "https://standard.publiccode.net/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-c5a06345c8",
+      "url": "https://standards.ieee.org/ieee/2890/10318/",
+      "titles": [
+        "IEEE 2890-2025: Provenance of Indigenous Peoples’ Data"
+      ],
+      "cited_by": [
+        "indigenous-data-governance-standards"
+      ]
+    },
+    {
+      "id": "src-f7fd5de94c",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc202676912801.pdf",
+      "titles": [
+        "PIB Research: Ayushman Bharat Digital Mission, India's Digital Health Backbone"
+      ],
+      "cited_by": [
+        "gdhf-2026-india-nha-abdm"
+      ]
+    },
+    {
+      "id": "src-9257aed31f",
+      "url": "https://techfarhub.usds.gov/get-started/ditap/",
+      "titles": [
+        "Digital IT Acquisition Professional Training Program (DITAP)"
+      ],
+      "cited_by": [
+        "procurement-ditap"
+      ]
+    },
+    {
+      "id": "src-f6a351a7f8",
+      "url": "https://tehdas.eu/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-8f1ebe2a4a",
+      "url": "https://tmi.or.th/international-visitors/",
+      "titles": [
+        "Thai Medical Informatics Association: international visitors"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-c1720a0f05",
+      "url": "https://transformhealthcoalition.org/roadmap-to-2030/",
+      "titles": [
+        "Transform Health: Roadmap to 2030"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-d39fe10492",
+      "url": "https://ucp.onelondon.online/landing/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-06d738bcdf",
+      "url": "https://unctad.org/system/files/non-official-document/cstd2026-27_data_c17_south-centre_en.pdf",
+      "titles": [
+        "South Centre contribution to the CSTD 2026-2027 theme on data governance for development"
+      ],
+      "cited_by": [
+        "health-cross-border-data-sharing"
+      ]
+    },
+    {
+      "id": "src-9205aa0fd7",
+      "url": "https://unctad.org/system/files/non-official-document/cstd2026-27_data_c21_who_en.pdf",
+      "titles": [
+        "WHO contribution to the CSTD 2026-2027 theme on data governance for development"
+      ],
+      "cited_by": [
+        "health-cross-border-data-sharing"
+      ]
+    },
+    {
+      "id": "src-d9273e88e6",
+      "url": "https://unicef.github.io/publicgoods-accelerator-guide/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-53446cadbc",
+      "url": "https://unite.un.org/en/news/open-source-week-2026-forging-future-digital-cooperation",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-3c9fd67ebd",
+      "url": "https://usindigenousdatanetwork.org/",
+      "titles": [
+        "U.S. Indigenous Data Sovereignty Network"
+      ],
+      "cited_by": [
+        "indigenous-data-governance-standards"
+      ]
+    },
+    {
+      "id": "src-34c0db42d5",
+      "url": "https://video.fosdem.org/2025/k3601/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-0eab162150",
+      "url": "https://www.agency.fund/",
+      "titles": [
+        "The Agency Fund"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-95d0aa2a15",
+      "url": "https://www.agency.fund/team",
+      "titles": [
+        "The Agency Fund: Our Team"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-3c64641c3d",
+      "url": "https://www.akd.eu/insights/european-health-data-space-regulation-cross-border-access-to-health-data/",
+      "titles": [
+        "AKD: European Health Data Space regulation and cross-border access to health data"
+      ],
+      "cited_by": [
+        "health-cross-border-data-sharing"
+      ]
+    },
+    {
+      "id": "src-4fa74b65e9",
+      "url": "https://www.amandalmia.com/ai-commons-gdhf-calibrate-procurement/",
+      "titles": [
+        "Procurement · Inside the AI Commons (The Agency Fund, slides)"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-3435786668",
+      "url": "https://www.asiaehealthinformationnetwork.org/mind_the_gaps/",
+      "titles": [
+        "AeHIN: Mind the GAPS"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-0d8828c82f",
+      "url": "https://www.atlanticcouncil.org/in-depth-research-reports/report/open-source-software-as-infrastructure/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-a11d7b5968",
+      "url": "https://www.bahmni.org/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-16b6323ef8",
+      "url": "https://www.beckersbehavioralhealth.com/rankings/states-with-the-most-fewest-at-risk-youth/",
+      "titles": [
+        "Becker's: states with the most and fewest at-risk youth"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-6d555100cd",
+      "url": "https://www.bia.gov/regional-offices/great-plains/self-determination",
+      "titles": [],
+      "cited_by": [
+        "health-indigenous-data-governance"
+      ]
+    },
+    {
+      "id": "src-657213323d",
+      "url": "https://www.bk.admin.ch/en/boss-poc-feasibility-study",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-a0dc594631",
+      "url": "https://www.buurtzorg.com/our-story",
+      "titles": [],
+      "cited_by": [
+        "health-community-care"
+      ]
+    },
+    {
+      "id": "src-9704efe00b",
+      "url": "https://www.canada.ca/en/government/system/digital-government/guideline-service-digital.html",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-0625012aa1",
+      "url": "https://www.cdc.gov/nchs/fastats/adolescent-health.htm",
+      "titles": [
+        "CDC NCHS FastStats: adolescent health"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-bce3da1c0b",
+      "url": "https://www.chaoss.community/kb/metric-elephant-factor/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-7727d7ab1e",
+      "url": "https://www.chaoss.community/practitioner-guide-contributor-sustainability/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-c46dffa023",
+      "url": "https://www.childhealthdata.org/browse/rankings-temp",
+      "titles": [
+        "Data Resource Center: state rankings"
+      ],
+      "cited_by": [
+        "us-youth-health-data-sources"
+      ]
+    },
+    {
+      "id": "src-263a8020c9",
+      "url": "https://www.cisa.gov/sites/default/files/2025-01/joint-guidance-product-security-bad-practices-508c_0.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-7cc5544a95",
+      "url": "https://www.clintonhealthaccess.org/blog/ai-commons-for-global-health/",
+      "titles": [
+        "AI Commons for Global Health: Building AI that works for everyone"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two"
+      ]
+    },
+    {
+      "id": "src-9437676c03",
+      "url": "https://www.cms.gov/digital-service/open-source-program-office",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-b233330424",
+      "url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/frequently-asked-questions/general",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-2cc199f855",
+      "url": "https://www.cms.gov/medicaid-chip/community-engagement-support/eligibility-made-easy",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-20391f2c78",
+      "url": "https://www.csiro.au/en/",
+      "titles": [
+        "CSIRO"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-6cf75172e6",
+      "url": "https://www.csiro.au/en/about/Policies/Legal/Copyright",
+      "titles": [
+        "Copyright - CSIRO"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-776bb8d760",
+      "url": "https://www.csiro.au/en/news/all/news/2026/june/new-sparked-podcast-season-spotlights-the-people-shaping-australias-digital-health-future",
+      "titles": [
+        "New Sparked podcast season spotlights the people shaping Australia's digital health future"
+      ],
+      "cited_by": [
+        "sparked-csiro"
+      ]
+    },
+    {
+      "id": "src-b30a4693d3",
+      "url": "https://www.d.umn.edu/itss/training/online/webdesign/webdev_listserv.html",
+      "titles": [
+        "Web Design References: Webdev Newsletter"
+      ],
+      "cited_by": [
+        "umn-webdev-list"
+      ]
+    },
+    {
+      "id": "src-c4bd710f31",
+      "url": "https://www.databricks.com/blog/data-governance-architecture",
+      "titles": [
+        "Data Governance Architecture: A Complete Blueprint for Modern Organizations"
+      ],
+      "cited_by": [
+        "dpg-maturity-assessment"
+      ]
+    },
+    {
+      "id": "src-f5e5cafd5c",
+      "url": "https://www.ddregpharma.com/blogs/gidh-who-global-strategy-digital-health-2027",
+      "titles": [
+        "DDReg: GIDH and WHO Global Strategy on Digital Health 2027"
+      ],
+      "cited_by": [
+        "health-cross-border-data-sharing"
+      ]
+    },
+    {
+      "id": "src-79320e5fbc",
+      "url": "https://www.debian.org/social_contract",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-licensing"
+      ]
+    },
+    {
+      "id": "src-1745a36edf",
+      "url": "https://www.dhs.gov/sites/default/files/2023-09/23_0913_ocio-policy-directive-142-04-rev-02.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-4f4a746fb6",
+      "url": "https://www.dida.psu.ac.th/research",
+      "titles": [
+        "PSU Faculty of Medicine: Division of Digital Innovation and Data Analytics"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-38c8f0d200",
+      "url": "https://www.digihealthcare.scot/our-work/digital-front-door/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-3ab6650d29",
+      "url": "https://www.digital.go.jp/en/policies/health/public-medical-hub",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-eccd077a9b",
+      "url": "https://www.digitalhealth.gov.au/sites/default/files/documents/national-framework-for-digital-health-standards.pdf",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-960fe36e82",
+      "url": "https://www.digitalhealthtraining.org/game",
+      "titles": [
+        "Architects of Digital Health: the board game"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-a735d2423c",
+      "url": "https://www.digitalpublicgoods.net/2025-DPG-Ecosystem-Report",
+      "titles": [
+        "2025 State of the Digital Public Goods Ecosystem (PDF)"
+      ],
+      "cited_by": [
+        "dpg-maturity-assessment",
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-6dcc3156f3",
+      "url": "https://www.digitalpublicgoods.net/DPI-DPG-BB-Definitions.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-bf9d5a9428",
+      "url": "https://www.digitalpublicgoods.net/blog/a-practical-guide-to-the-dpg-standard",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-0bceeed7f6",
+      "url": "https://www.digitalpublicgoods.net/blog/open-source-policy-builder",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-5d841f819f",
+      "url": "https://www.digitalpublicgoods.net/blog/privacy-and-data-security-framework-for-dpg-standard",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-9388c66b33",
+      "url": "https://www.digitalpublicgoods.net/dpgs-for-dpi",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-c7f9b36f37",
+      "url": "https://www.digitalpublicgoods.net/r/care",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-3d0cbc9e2a",
+      "url": "https://www.digitalpublicgoods.net/r/open-health-stack",
+      "titles": [],
+      "cited_by": [
+        "gdhf-2026-open-source-status"
+      ]
+    },
+    {
+      "id": "src-c6fb4e6a23",
+      "url": "https://www.digitalpublicgoods.net/r/openimis",
+      "titles": [
+        "openIMIS | Digital Public Goods Alliance"
+      ],
+      "cited_by": [
+        "openimis"
+      ]
+    },
+    {
+      "id": "src-5321997c37",
+      "url": "https://www.digitalpublicgoods.net/r/opensrp",
+      "titles": [],
+      "cited_by": [
+        "gdhf-2026-open-source-status"
+      ]
+    },
+    {
+      "id": "src-416b6a7a08",
+      "url": "https://www.digitalpublicgoods.net/registry",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health",
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-5eec1c9b1f",
+      "url": "https://www.digitalpublicgoods.net/sitemap.xml",
+      "titles": [],
+      "cited_by": [
+        "dpg-registry-health"
+      ]
+    },
+    {
+      "id": "src-ccf467d817",
+      "url": "https://www.digitalpublicgoods.net/standard",
+      "titles": [
+        "Digital Public Goods Standard"
+      ],
+      "cited_by": [
+        "dpg-maturity-assessment",
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-2f121ebc64",
+      "url": "https://www.dol.gov/agencies/eta/ui-modernization/open-UI-initiative",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-3ef5bd0d42",
+      "url": "https://www.drupal.org/about/features/accessibility",
+      "titles": [],
+      "cited_by": [
+        "drupal-accessibility"
+      ]
+    },
+    {
+      "id": "src-43e3d551c7",
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/open-source-software-policy",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-c0c33ca99f",
+      "url": "https://www.ehrbase.org/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-dd8671218c",
+      "url": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-8ba5939f0a",
+      "url": "https://www.flickr.com/photos/mgifford/55550368577/in/datetaken/",
+      "titles": [],
+      "cited_by": [
+        "ehrcon26-summary"
+      ]
+    },
+    {
+      "id": "src-afa4fde53c",
+      "url": "https://www.flickr.com/photos/mgifford/55551774395/in/datetaken/",
+      "titles": [],
+      "cited_by": [
+        "ehrcon26-summary"
+      ]
+    },
+    {
+      "id": "src-a751f14016",
+      "url": "https://www.gao.gov/products/gao-27-109529",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-3cfd4b0ba2",
+      "url": "https://www.gdhf.digital/",
+      "titles": [],
+      "cited_by": [
+        "gdhf-2026-poster-leads",
+        "gdhf-2026-summary"
+      ]
+    },
+    {
+      "id": "src-7e59efafd5",
+      "url": "https://www.gdhf.digital/abstracts2026",
+      "titles": [],
+      "cited_by": [
+        "gdhf-2026-poster-leads"
+      ]
+    },
+    {
+      "id": "src-b613b9a348",
+      "url": "https://www.gdhf.digital/js/agenda-2026.js",
+      "titles": [
+        "GDHF 2026 agenda data (loaded by the public speakers page)",
+        "Global Digital Health Forum 2026: agenda data",
+        "GDHF 2026 agenda data"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two",
+        "gdhf-2026-ohs-foundation-session",
+        "gdhf-2026-open-models-panel",
+        "gdhf-2026-policy-dialogue",
+        "gdhf-2026-summary",
+        "people-led-ai-in-health"
+      ]
+    },
+    {
+      "id": "src-4e18f9fd73",
+      "url": "https://www.gdhf.digital/news/moph-co-host",
+      "titles": [
+        "GDHF 2026: Thailand's Ministry of Public Health to co-host"
+      ],
+      "cited_by": [
+        "gdhf-2026-policy-dialogue"
+      ]
+    },
+    {
+      "id": "src-e521f93bbd",
+      "url": "https://www.gdhf.digital/programme",
+      "titles": [
+        "GDHF 2026 programme",
+        "Global Digital Health Forum 2026: programme overview"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two",
+        "gdhf-2026-india-nha-abdm",
+        "gdhf-2026-poster-leads",
+        "gdhf-2026-summary"
+      ]
+    },
+    {
+      "id": "src-65ebb69579",
+      "url": "https://www.gdhf.digital/speakers-2026",
+      "titles": [
+        "GDHF 2026 speakers",
+        "Global Digital Health Forum 2026: speakers"
+      ],
+      "cited_by": [
+        "gdhf-2026-ai-commons-day-two",
+        "gdhf-2026-exhibit-leads",
+        "gdhf-2026-india-nha-abdm",
+        "gdhf-2026-policy-dialogue"
+      ]
+    },
+    {
+      "id": "src-0ccc0c10f0",
+      "url": "https://www.gdhf.digital/sponsor-exhibit",
+      "titles": [
+        "Global Digital Health Forum 2026: Sponsor & Exhibit"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-a6f22b8d5a",
+      "url": "https://www.gida-global.org/careprinciples",
+      "titles": [
+        "CARE Principles for Indigenous Data Governance"
+      ],
+      "cited_by": [
+        "indigenous-data-governance-standards",
+        "openehr-data-sovereignty-fit"
+      ]
+    },
+    {
+      "id": "src-c5b07450ee",
+      "url": "https://www.gnuhealth.org/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-0c604fc1a3",
+      "url": "https://www.gov.scot/publications/scotlands-digital-health-care-strategy/",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-a888110f45",
+      "url": "https://www.gov.uk/government/publications/open-standards-principles/open-standards-principles",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-da3fc2655d",
+      "url": "https://www.gov.uk/guidance/be-open-and-use-open-source#buying-technology-that-uses-open-source",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-c33c57c6d6",
+      "url": "https://www.gov.uk/guidance/share-and-reuse-technology",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-e74133bb85",
+      "url": "https://www.gov.uk/service-manual/service-standard/point-12-make-new-source-code-open",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-4bf2b916dd",
+      "url": "https://www.govinfo.gov/app/details/PLAW-118publ187",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-a526a571c0",
+      "url": "https://www.guariniglobal.org/critical-digital-infrastructure",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-238b779587",
+      "url": "https://www.guidepup.dev/",
+      "titles": [],
+      "cited_by": [
+        "guidepup"
+      ]
+    },
+    {
+      "id": "src-c067be5dcc",
+      "url": "https://www.hardhats.org/projects/New/SetUpHL7.html",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-8a3898ef1e",
+      "url": "https://www.health.gov.au/resources/publications/sparked-program-review-evaluation-report-2023-2025?language=en",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-2b0c580abf",
+      "url": "https://www.hitlab.org/cross-border-health-data-regional-cooperation/",
+      "titles": [
+        "HITLAB: Cross-Border Health Data Sharing: A Roadmap for Regional Cooperation in Digital Health"
+      ],
+      "cited_by": [
+        "health-cross-border-data-sharing"
+      ]
+    },
+    {
+      "id": "src-7a68b47b3d",
+      "url": "https://www.ihs.gov/PRC/eligibility/requirements-eligibility/",
+      "titles": [
+        "IHS Purchased/Referred Care eligibility requirements"
+      ],
+      "cited_by": [
+        "indigenous-health-service-delivery"
+      ]
+    },
+    {
+      "id": "src-1c4cad9057",
+      "url": "https://www.ihs.gov/SelfGovernance/aboutus/",
+      "titles": [
+        "IHS Office of Tribal Self-Governance"
+      ],
+      "cited_by": [
+        "indigenous-health-service-delivery"
+      ]
+    },
+    {
+      "id": "src-d0177a4511",
+      "url": "https://www.ihs.gov/cis/",
+      "titles": [
+        "IHS Central Interoperability Suite"
+      ],
+      "cited_by": [
+        "ihs-health-information-systems"
+      ]
+    },
+    {
+      "id": "src-35293d86c1",
+      "url": "https://www.ihs.gov/diabetes/files/?fileName=6831_Handout_Tribal_Data",
+      "titles": [
+        "Tribal data sovereignty (IHS handout)"
+      ],
+      "cited_by": [
+        "indigenous-data-rights-foundations"
+      ]
+    },
+    {
+      "id": "src-07173b1f32",
+      "url": "https://www.ihs.gov/hit/",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-209f7ae8e8",
+      "url": "https://www.ihs.gov/hit/path-ehr/",
+      "titles": [
+        "PATH EHR modernization"
+      ],
+      "cited_by": [
+        "health-us-federal-ehr",
+        "ihs-health-information-systems"
+      ]
+    },
+    {
+      "id": "src-ca131dcf50",
+      "url": "https://www.ihs.gov/newsroom/factsheets/purchasedreferredcare/",
+      "titles": [
+        "IHS Purchased/Referred Care fact sheet"
+      ],
+      "cited_by": [
+        "indigenous-health-service-delivery"
+      ]
+    },
+    {
+      "id": "src-082fbb1e82",
+      "url": "https://www.ihs.gov/newsroom/ihs-blog/october-2026-blogs/path-ehr-go-live-lawton-supports-a-new-phase-of-modernization/",
+      "titles": [
+        "IHS report on the Lawton PATH go-live"
+      ],
+      "cited_by": [
+        "ihs-health-information-systems"
+      ]
+    },
+    {
+      "id": "src-5a3c6b7342",
+      "url": "https://www.ihs.gov/rpms/applications/clinical/",
+      "titles": [
+        "RPMS clinical applications"
+      ],
+      "cited_by": [
+        "ihs-health-information-systems"
+      ]
+    },
+    {
+      "id": "src-ce6aaeeb67",
+      "url": "https://www.ihs.gov/urban/",
+      "titles": [
+        "IHS Office of Urban Indian Health Programs"
+      ],
+      "cited_by": [
+        "indigenous-health-service-delivery"
+      ]
+    },
+    {
+      "id": "src-7d34d76b16",
+      "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-open-health-stack-software-foundation-to-advance-open-source-digital-health-innovation",
+      "titles": [
+        "Linux Foundation Announces Intent to Launch Open Health Stack Software Foundation to Advance Open Source Digital Health Innovation"
+      ],
+      "cited_by": [
+        "health-open-health-stack"
+      ]
+    },
+    {
+      "id": "src-b5a924bc65",
+      "url": "https://www.linuxfoundation.org/research/2025-state-of-commercial-open-source",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-b9e3de1713",
+      "url": "https://www.linuxfoundation.org/research/2026-state-of-commercial-open-source?hsLang=en",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-c4e0d5e2c0",
+      "url": "https://www.linuxfoundation.org/research/ospo-2026?hsLang=en",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-bde78bca77",
+      "url": "https://www.linuxfoundation.org/resources/publications/a-guide-to-open-source-software-for-procurement-professionals",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-9edb33359a",
+      "url": "https://www.medinfo-2027.org/abstracts.php",
+      "titles": [
+        "MEDINFO 2027: scientific tracks and abstracts"
+      ],
+      "cited_by": [
+        "medinfo-2027-call"
+      ]
+    },
+    {
+      "id": "src-8d5d588e16",
+      "url": "https://www.nature.com/articles/s44482-026-00037-3",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-c96cd78936",
+      "url": "https://www.navapbc.com/events/demo-day-1-open-source-community-engagement-reporting-oscer-initiative",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-4c3ff6a0c8",
+      "url": "https://www.newamerica.org/insights/digital-government-mapping-project/10-principles-for-building-a-digital-government-stack/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-f66e21eafb",
+      "url": "https://www.nihb.org/",
+      "titles": [
+        "National Indian Health Board"
+      ],
+      "cited_by": [
+        "indigenous-health-service-delivery"
+      ]
+    },
+    {
+      "id": "src-4b57689091",
+      "url": "https://www.nldigitalgovernment.nl/news/how-to-convince-your-manager-to-embrace-open-source/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    },
+    {
+      "id": "src-5d6052191b",
+      "url": "https://www.notifications.service.gov.uk/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-cdc203fc68",
+      "url": "https://www.oecd.org/en/publications/interoperability-in-healthcare_eb71b7be-en.html",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-616cbdc2b8",
+      "url": "https://www.ohdsi.org/software-tools/",
+      "titles": [],
+      "cited_by": [
+        "health-interoperability"
+      ]
+    },
+    {
+      "id": "src-fae1981e79",
+      "url": "https://www.open-contracting.org/topics/guidance-modernizing-medicaid-benefits-systems/",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-7f0c6ce72f",
+      "url": "https://www.open-emr.org/",
+      "titles": [],
+      "cited_by": [
+        "health-clinical-systems"
+      ]
+    },
+    {
+      "id": "src-22d93f593b",
+      "url": "https://www.opendesk.eu/en/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-3901776152",
+      "url": "https://www.openfn.org/",
+      "titles": [
+        "OpenFn"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-1bfb741570",
+      "url": "https://www.openmobilityfoundation.org/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-a981cb2002",
+      "url": "https://www.openownership.org/en/blog/an-open-solution-for-interoperability-the-launch-of-version-04-of-the-beneficial-ownership-data-standard/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-2b602a7f3e",
+      "url": "https://www.openrightsgroup.org/publications/tech-giants-and-giant-slayers-the-case-for-digital-sovereignty-and-the-digital-commons/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-usability-sustainability-sovereignty"
+      ]
+    },
+    {
+      "id": "src-b448567eaa",
+      "url": "https://www.ou.edu/nativenationscenter/research/prc-and-cancer",
+      "titles": [
+        "Purchased/Referred Care and Cancer"
+      ],
+      "cited_by": [
+        "indigenous-health-service-delivery"
+      ]
+    },
+    {
+      "id": "src-a50fc89657",
+      "url": "https://www.posterity.global/",
+      "titles": [
+        "Posterity Global"
+      ],
+      "cited_by": [
+        "procurement-posterity-global"
+      ]
+    },
+    {
+      "id": "src-436997286d",
+      "url": "https://www.posterity.global/how-we-work",
+      "titles": [
+        "How We Work"
+      ],
+      "cited_by": [
+        "procurement-posterity-global"
+      ]
+    },
+    {
+      "id": "src-6248630376",
+      "url": "https://www.publiccode.net/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-implementations"
+      ]
+    },
+    {
+      "id": "src-b30a3853ae",
+      "url": "https://www.resus.org.uk/respect",
+      "titles": [],
+      "cited_by": [
+        "health-public-implementations"
+      ]
+    },
+    {
+      "id": "src-3af84da68d",
+      "url": "https://www.sac-isc.gc.ca/eng/1576093687903/1576093725971",
+      "titles": [],
+      "cited_by": [
+        "health-indigenous-data-governance"
+      ]
+    },
+    {
+      "id": "src-0b446014a5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0164121226002311",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-44ea54537b",
+      "url": "https://www.snomed.org/",
+      "titles": [
+        "SNOMED International | SNOMED CT for Interoperability"
+      ],
+      "cited_by": [
+        "snomed-ct"
+      ]
+    },
+    {
+      "id": "src-266c997158",
+      "url": "https://www.snomed.org/fee-exemptions",
+      "titles": [
+        "Fee exemptions | SNOMED International"
+      ],
+      "cited_by": [
+        "snomed-ct"
+      ]
+    },
+    {
+      "id": "src-20f756f8d9",
+      "url": "https://www.snomed.org/gps",
+      "titles": [
+        "GPS | SNOMED International"
+      ],
+      "cited_by": [
+        "snomed-ct"
+      ]
+    },
+    {
+      "id": "src-fa331c6c89",
+      "url": "https://www.snomed.org/licensing",
+      "titles": [
+        "Licensing | SNOMED"
+      ],
+      "cited_by": [
+        "snomed-ct"
+      ]
+    },
+    {
+      "id": "src-35c7ffd1ee",
+      "url": "https://www.snomed.org/news/hl7-international-and-snomed-international-strengthen-collaboration-to-advance-global-health-data-interoperability",
+      "titles": [
+        "HL7 International and SNOMED International Strengthen Collaboration to Advance Global Health Data Interoperability"
+      ],
+      "cited_by": [
+        "snomed-ct"
+      ]
+    },
+    {
+      "id": "src-3a1e466485",
+      "url": "https://www.snomed.org/news/snomed-international-significantly-expands-the-scope-of-the-global-patient-set",
+      "titles": [
+        "SNOMED International significantly expands the scope of the Global Patient Set"
+      ],
+      "cited_by": [
+        "snomed-ct"
+      ]
+    },
+    {
+      "id": "src-ede3c4141a",
+      "url": "https://www.softwareheritage.org/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-1511ebb554",
+      "url": "https://www.sovereign.tech/programs/fund",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-governance-funding"
+      ]
+    },
+    {
+      "id": "src-f9087dc844",
+      "url": "https://www.techchange.org/2022/12/05/global-digital-health-series-part-2-teaching-dh-concepts-through-play/",
+      "titles": [
+        "TechChange: Teaching digital health concepts through play"
+      ],
+      "cited_by": [
+        "gdhf-2026-exhibit-leads"
+      ]
+    },
+    {
+      "id": "src-06f4df6597",
+      "url": "https://www.ucl.ac.uk/bartlett/publications/2025/mar/economics-shared-digital-infrastructures",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-75a0ab5cca",
+      "url": "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html",
+      "titles": [
+        "United Nations Declaration on the Rights of Indigenous Peoples"
+      ],
+      "cited_by": [
+        "indigenous-data-rights-foundations"
+      ]
+    },
+    {
+      "id": "src-27eae1408c",
+      "url": "https://www.un.org/digital-emerging-technologies/sites/www.un.org.techenvoy/files/OPSOs_for_Good_2024_Conference_Report.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-bfd77d4c7f",
+      "url": "https://www.un.org/digital-emerging-technologies/sites/www.un.org.techenvoy/files/OSPOs_for_Good_Report_1.pdf",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-conference-reports"
+      ]
+    },
+    {
+      "id": "src-77d747b1b9",
+      "url": "https://www.un.org/pact-for-the-future/en/annex-i-global-digital-compact",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-digital-public-goods"
+      ]
+    },
+    {
+      "id": "src-6afb3811d9",
+      "url": "https://www.vaoig.gov/",
+      "titles": [],
+      "cited_by": [
+        "health-us-federal-ehr"
+      ]
+    },
+    {
+      "id": "src-dccdaced83",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "titles": [],
+      "cited_by": [
+        "health-procurement-accessibility-ai"
+      ]
+    },
+    {
+      "id": "src-d6ed2a1c36",
+      "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+      "titles": [],
+      "cited_by": [
+        "wsg"
+      ]
+    },
+    {
+      "id": "src-ca82b9bb6a",
+      "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+      "titles": [],
+      "cited_by": [
+        "wai-users"
+      ]
+    },
+    {
+      "id": "src-ee93d03507",
+      "url": "https://www.who.int/news-room/articles-detail/call-for-expressions-of-interest--technical-experts-for-who-itu-technical-working-group-on-reference-architecture-for-digital-public-infrastructure-for-health",
+      "titles": [
+        "Call for expressions of interest: technical experts for WHO-ITU Technical Working Group on Reference Architecture for Digital Public Infrastructure for Health"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-857747d581",
+      "url": "https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review",
+      "titles": [
+        "Call for public comments and invitation to review - Draft Reference Architecture Guidance for Digital Public Infrastructure for Health (DPI-H)"
+      ],
+      "cited_by": [
+        "who-dpi-h-reference-architecture"
+      ]
+    },
+    {
+      "id": "src-8bbce5b4a1",
+      "url": "https://www.who.int/news/item/23-03-2026-who-and-partners-launch-new-initiative-to-expand-use-of-digital-health-wallets",
+      "titles": [
+        "WHO and partners launch new initiative to expand use of digital health wallets"
+      ],
+      "cited_by": [
+        "gdhf-2026-policy-dialogue"
+      ]
+    },
+    {
+      "id": "src-2d510960b1",
+      "url": "https://www.who.int/publications/i/item/9789240020306",
+      "titles": [
+        "Digital Adaptation Kit for Antenatal Care: operational requirements for implementing WHO recommendations in digital systems"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-f373e25fe3",
+      "url": "https://www.who.int/standards/classifications/classification-of-diseases",
+      "titles": [
+        "International Statistical Classification of Diseases and Related Health Problems (ICD)"
+      ],
+      "cited_by": [
+        "health-standards-map"
+      ]
+    },
+    {
+      "id": "src-82ab68a4e5",
+      "url": "https://www.who.int/teams/digital-health-and-innovation/smart-guidelines",
+      "titles": [
+        "SMART Guidelines (WHO Digital Health and Innovation)"
+      ],
+      "cited_by": [
+        "who-smart-guidelines"
+      ]
+    },
+    {
+      "id": "src-b7c42d34dd",
+      "url": "https://www.who.int/thailand/news/feature-stories/detail/thailand-advances-action-on-commercial-determinants-of-health",
+      "titles": [
+        "WHO Thailand: Thailand advances action on commercial determinants of health"
+      ],
+      "cited_by": [
+        "thailand-commercial-determinants-of-health"
+      ]
+    },
+    {
+      "id": "src-3357bb96d0",
+      "url": "https://yml.publiccode.tools/",
+      "titles": [],
+      "cited_by": [
+        "gov-oss-procurement"
+      ]
+    }
+  ]
+}
