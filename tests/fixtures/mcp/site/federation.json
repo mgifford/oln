@@ -9,6 +9,7 @@
   "url": "https://example.org/",
   "repository": "https://example.org/node",
   "resources": "resources.json",
+  "claims": "claims.json",
   "record_index": "records/index.json",
   "records": "records/",
   "topics": "topics.json",

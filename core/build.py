@@ -6,6 +6,7 @@ config/node.json.
 """
 import hashlib, json, shutil
 from pathlib import Path
+from .claims import build_claims
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
                     source_id, AUDIENCE_RANK, visible_to, ID_RE, approved_month,
@@ -359,7 +360,8 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 claim_note = (f'<p class="meta">Difference: {esc(state.get("status", ""))}'
                               f'{note}</p>')
             claim_list.append(
-                f'<li><strong>{esc(claim.get("text", ""))}</strong>{claim_note}{body}</li>')
+                f'<li id="claim-{esc(claim.get("id", ""))}">'
+                f'<strong>{esc(claim.get("text", ""))}</strong>{claim_note}{body}</li>')
         unclaimed = [item for item in r['evidence'] if item.get('claim') not in claimed]
         other = (f'<{sub}>Other evidence</{sub}><ul>'
                  f'{"".join(evidence_item(item) for item in unclaimed)}</ul>'
@@ -1811,6 +1813,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         snapshot_payload = discovery.snapshot_json(
             cfg, rows, catalogue, resources_sha256, graph['manifest']['fingerprint'], version)
         snapshot_id = snapshot_payload['id']
+        claims_payload = build_claims(cfg['id'], rows, cfg.get('base_url', ''), snapshot_id)
+        (out / 'claims.json').write_text(
+            json.dumps(claims_payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         manifest = {
             'schema_version': MANIFEST_VERSION,
             'id': cfg['id'],
@@ -1822,6 +1827,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             'url': cfg.get('base_url', ''),
             'repository': cfg.get('repository', ''),
             'resources': 'resources.json',
+            'claims': 'claims.json',
             'record_index': 'records/index.json',
             'records': 'records/',
             'topics': 'topics.json',
