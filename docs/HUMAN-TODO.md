@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, and the Open Contracting resources in item 6. Last written 2026-12-05.
+Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, the Open Contracting resources in item 6, the roadmap review in item 7, and the US spelling policy in item 8. Last written 2026-12-05.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -209,6 +209,80 @@ python3 scripts/oln.py updates
 
 A record created this way is `pending`. Do not approve it in the same step; the source still has
 to be read and its `position` and limitations recorded.
+
+## 7. Review the roadmap and set the manual review gate
+
+The capability work has run ahead of the human review queue. On 2026-12-05 `doctor` reports
+**145 records (87 approved, 58 pending) and 14 staged updates**; issue #45 still says 8 staged
+updates, so it is stale. `docs/STATUS.md` and `HANDOVER.md` have drifted from the measured counts.
+
+**Decide:**
+- **What is next?** The 2026-11-29 roadmap put evidence/verification first; that capability now
+  exists. The realistic next milestone is clearing the review queue, not starting M5
+  reflection/questions, M6 multi-audience sharing or M7 federation. Record the choice.
+- **Which cluster gets the first block?** Clinical terminology (13), GovStack (31), GDHF/health
+  (7) or the remainder. The terminology and GovStack records carry the highest licence and
+  compliance consequence; the GDHF records are the ones only the maintainer can check against
+  photos and memory.
+- **Which staged updates can be applied as-is**, which need amendment, and which should be
+  rejected. Run `python3 scripts/oln.py updates` for the current list; do not trust the stale
+  issue #45 count.
+- **What is the confidence gate before more capability work?** The Worker is deployed and
+  verified with 12 tools (#63 and #70); the remaining gate is the day-three summary decision,
+  a keyboard/screen-reader pass, and the owner actions below.
+
+**Manual checks before confidence:**
+- Done: `workers/mcp` is deployed and verified. The Inspector and `npm run verify` see 12
+  tools, natural-language search and record-page citations; re-run after future changes.
+- Decide whether the applied day-three `gdhf-2026-summary` change should replace the pending
+  update now on `main`. The applied version is preserved in the `discoverability` branch and in
+  `local/gdhf-2026-summary-applied.patch`; do not merge it without reading the difference.
+- Update or close issue #45; its "8 staged updates" is now 14.
+- Keyboard walk and at least one screen-reader pass on `/`, `/api/`, a record page and the
+  topics index. The axe run is not a conformance claim.
+- Owner actions: origin-root `robots.txt` and sitemap, GitHub repository topics, MCP Registry
+  publication, and the 660 KB homepage decision.
+
+An agent must not tick this item or choose the next milestone for the owner.
+
+## 8. Decide and apply a US English spelling policy
+
+The node's own prose mixes British/Commonwealth and US spellings: *organised*, *programme*,
+*behaviour*, *colour*, *centre*, *recognise*, *summarise*, *prioritise*, *modelling*, *labelled*
+and *licence*. A reader should not have to wonder whether the difference is meaningful.
+
+**Decide the scope before changing text:**
+
+- **Change:** OLN-authored prose — summaries, positions, notes, docs, UI copy, code comments and
+  commit messages. Use US English (*organize*, *program*, *behavior*, *color*, *center*,
+  *recognize*, *summarize*, *prioritize*, *modeling*, *labeled*, *license*).
+- **Do not change:** quoted source titles and quotations, proper names, official organisation
+  names, legal terms, Indigenous terms covered by `docs/TERMINOLOGY.md`, URLs, record ids,
+  slugs, or existing citation links.
+- **Field names are a separate decision.** `licence` is a public record field used throughout
+  `knowledge/`, `config/`, the schema, exports and MCP. Renaming it to `license` is a data-model
+  and API break: it needs a schema version, a migration of every record, staged updates for
+  approved records, contract changes and tests. Keeping `licence` for compatibility while using
+  US spelling in prose is a valid outcome; if so, document that exception explicitly.
+
+**Work:**
+
+1. Add a short style section to `docs/TERMINOLOGY.md` or a new `docs/STYLE.md` with the variant
+   list and the exclusions.
+2. Add a deterministic checker for authored fields. It must skip `title`, `sources[].title` and
+   quoted text; report the exact variant and field.
+3. Apply the change to pending records directly. Approved records are immutable: stage updates
+   and review them as content, not as a bulk rewrite.
+4. Update docs, fixtures and tests that assert the old spellings. Do not rename public ids,
+   URLs or field names without the schema decision above.
+5. Add the policy to `AGENTS.md` and the contribution guidance so new text does not reintroduce
+   the mix.
+
+**Close when:** the checker passes on OLN-authored prose, the documented exceptions are
+explicit, and the `licence`/`license` field decision is recorded (or a migration is planned).
+
+An agent may build the checker and prepare a list, but must not bulk-edit approved records or
+choose the field-name migration.
 
 ## What is already done, so a reviewer does not redo it
 
