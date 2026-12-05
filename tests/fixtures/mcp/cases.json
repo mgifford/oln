@@ -347,6 +347,57 @@
        "properties": {},
        "required": []
       }
+     },
+     {
+      "name": "search_claims",
+      "description": "Search individual claims and their evidence. Returns claim text, the parent record, a canonical claim URL with an anchor, the claim's own evidence with stance and review status, and the snapshot id. A claim never inherits the record's verification.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string",
+         "maxLength": 200
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 50,
+         "description": "Results to return (default 10, at most 50)."
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     },
+     {
+      "name": "get_claim_evidence",
+      "description": "Get one claim's evidence, separated into supporting, challenging and informing entries, with each item's review status and limitations. Record-level evidence is reported separately and is not assigned to the claim.",
+      "annotations": {
+       "readOnlyHint": true,
+       "destructiveHint": false,
+       "idempotentHint": true,
+       "openWorldHint": false
+      },
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "maxLength": 256,
+         "description": "A claim id (oln:<node>:claim:<record>:<claim>), <record>:<claim>, or a local claim id when unambiguous."
+        }
+       },
+       "required": [
+        "id"
+       ]
+      }
      }
     ]
    }
@@ -960,6 +1011,70 @@
       "text": "[]"
      }
     ]
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "search_claims",
+    "arguments": {
+     "query": "digital public good"
+    }
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "[{\"id\":\"oln:test-node:claim:alpha:alpha-dpg\",\"claim\":\"alpha-dpg\",\"record\":\"alpha\",\"text\":\"Alpha is listed as a digital public good.\",\"url\":\"https://example.org/records/alpha/#claim-alpha-dpg\",\"record_url\":\"https://example.org/records/alpha/\",\"verification\":null,\"record_verification\":\"partially-verified\",\"record_review_status\":\"approved\",\"evidence\":[{\"url\":\"https://example.org/registry\",\"type\":\"primary-documentation\",\"stance\":\"supports\",\"summary\":\"The registry lists Alpha.\",\"limitations\":\"The review has expired.\",\"revision\":null,\"review_status\":\"approved\",\"visibility\":\"public\"}],\"evidence_counts\":{\"supports\":1,\"challenges\":0,\"informs\":0},\"has_public_evidence\":true,\"reconciliation\":null,\"snapshot\":\"6009a4951a01.6d0fcaa68e1c\"}]"
+     }
+    ]
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "search_claims",
+    "arguments": {
+     "query": "no-such-concept-xyz"
+    }
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "[]"
+     }
+    ]
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "get_claim_evidence",
+    "arguments": {
+     "id": "oln:test-node:claim:alpha:alpha-dpg"
+    }
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"claim\":{\"id\":\"oln:test-node:claim:alpha:alpha-dpg\",\"claim\":\"alpha-dpg\",\"record\":\"alpha\",\"text\":\"Alpha is listed as a digital public good.\",\"url\":\"https://example.org/records/alpha/#claim-alpha-dpg\",\"record_url\":\"https://example.org/records/alpha/\",\"verification\":null,\"record_verification\":\"partially-verified\",\"record_review_status\":\"approved\",\"evidence\":[{\"url\":\"https://example.org/registry\",\"type\":\"primary-documentation\",\"stance\":\"supports\",\"summary\":\"The registry lists Alpha.\",\"limitations\":\"The review has expired.\",\"revision\":null,\"review_status\":\"approved\",\"visibility\":\"public\"}],\"evidence_counts\":{\"supports\":1,\"challenges\":0,\"informs\":0},\"has_public_evidence\":true,\"reconciliation\":null,\"snapshot\":\"6009a4951a01.6d0fcaa68e1c\"},\"record_level_evidence\":[],\"record_url\":\"https://example.org/records/alpha/\",\"snapshot\":\"6009a4951a01.6d0fcaa68e1c\"}"
+     }
+    ]
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "get_claim_evidence",
+    "arguments": {
+     "id": "missing-claim"
+    }
+   },
+   "error": {
+    "code": -32602,
+    "message": "no claim 'missing-claim'"
    }
   },
   {

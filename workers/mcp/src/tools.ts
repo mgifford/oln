@@ -102,6 +102,60 @@ function recordPayload(federation: Federation, record: PublicRecord): PublicReco
   return payload;
 }
 
+
+interface ClaimEntry {
+  id: string;
+  claim: string;
+  record: string;
+  text: string;
+  url: string;
+  record_url: string;
+  verification: null;
+  record_verification?: string;
+  record_review_status?: string;
+  evidence: Array<Record<string, unknown>>;
+  evidence_counts: Record<string, number>;
+  has_public_evidence: boolean;
+  snapshot?: string;
+}
+
+interface ClaimsIndex {
+  schema_version: number;
+  node: string;
+  snapshot_id: string;
+  claim_count: number;
+  claims: ClaimEntry[];
+  record_level_evidence: Record<string, Array<Record<string, unknown>>>;
+}
+
+/** Claim text and evidence summaries, as core.claims.search scores them. */
+function searchClaims(index: ClaimsIndex, query: string, limit: number): ClaimEntry[] {
+  const wanted = terms(query);
+  if (!wanted.length) return [];
+  const hits: Array<[number, number, string, ClaimEntry]> = [];
+  for (const entry of index.claims ?? []) {
+    const body = String(entry.text ?? '').toLowerCase();
+    const evidence = (entry.evidence ?? [])
+      .map((item) => String(item.summary ?? '').toLowerCase()).join(' ');
+    const textScore = wanted.filter((term) => body.includes(term)).length * 2;
+    const evidenceScore = wanted.filter((term) => evidence.includes(term)).length;
+    if (!textScore && !evidenceScore) continue;
+    hits.push([textScore + evidenceScore, textScore, entry.id, entry]);
+  }
+  hits.sort((a, b) => b[0] - a[0] || b[1] - a[1]
+    || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0));
+  return hits.slice(0, Math.max(0, limit)).map((hit) => hit[3]);
+}
+
+/** Full id first, then `<record>:<claim>` or a bare local id when unambiguous. */
+function claimById(index: ClaimsIndex, id: string): ClaimEntry | undefined {
+  const exact = (index.claims ?? []).find((entry) => entry.id === id);
+  if (exact) return exact;
+  const matches = (index.claims ?? []).filter((entry) => id === `${entry.record}:${entry.claim}`
+    || id === entry.claim);
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 const STOPWORDS = new Set(`a an and are as at be been but by can could do does for from
 how in into is it its of on or should that the their them then there these this to was were
 what when where which who why will with would about each other between over under`.split(/\s+/));
@@ -282,6 +336,22 @@ export async function callTool(upstream: Upstream, name: string, rawArgs: unknow
       const matched = query ? catalogue.filter((entry) => entry.url.toLowerCase().includes(query)
         || entry.titles.some((title) => title.toLowerCase().includes(query))) : catalogue;
       return text(matched.slice(0, intArg(args, 'limit', LIMITS.sources_default, LIMITS.sources_max)));
+    }
+    case 'search_claims': {
+      const index = await upstream.json<ClaimsIndex>('claims');
+      const limit = intArg(args, 'limit', LIMITS.claims_default, LIMITS.claims_max);
+      return text(searchClaims(index, String(args.query ?? ''), limit));
+    }
+    case 'get_claim_evidence': {
+      const index = await upstream.json<ClaimsIndex>('claims');
+      const entry = claimById(index, String(args.id));
+      if (!entry) throw new ToolError(INVALID_PARAMS, `no claim ${pyRepr(args.id)}`);
+      return text({
+        claim: entry,
+        record_level_evidence: index.record_level_evidence?.[entry.record] ?? [],
+        record_url: entry.record_url,
+        snapshot: index.snapshot_id,
+      });
     }
     case 'get_neighbors': {
       const g = await graph(upstream);
