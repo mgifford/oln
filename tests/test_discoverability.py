@@ -150,6 +150,21 @@ class TestRecordPages(unittest.TestCase):
         for item in tree.findall('.//s:url', SITEMAP):
             self.assertIsNotNone(item.find('s:lastmod', SITEMAP), item.find('s:loc', SITEMAP).text)
 
+    def test_sitemap_lists_event_pages_in_a_stable_order(self):
+        # Event ids came from a set, so each build could list them in another order.
+        events = ['epsilon', 'alpha', 'delta', 'beta', 'gamma']
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id=f'r-{event}', title=event, summary='An event record.',
+                                   review_status='approved', captured_at='2026-12-01',
+                                   event=event) for event in events])
+            configure(root)
+            site = build(root)
+            pages = [item.text for item in ET.parse(site / 'sitemap.xml').findall('.//s:loc', SITEMAP)
+                     if re.search(r'/events/[^/]+\.html$', item.text)]
+        for event in events:
+            self.assertIn(f'https://example.org/events/{event}.html', pages)
+        self.assertEqual(pages, sorted(pages))
+
     def test_api_page_names_the_endpoint_tools_and_non_mcp_alternatives(self):
         text, blocks = markup(self.site / 'api/index.html')
         self.assertIn('<a href="https://mcp.example.org/mcp">', text)
