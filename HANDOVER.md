@@ -41,7 +41,7 @@ separate human decision.
 |---|---|
 | `origin/main` | `50da946`; run `git log -1` for the current merge commit |
 | Working branch | `main` |
-| Open PRs | #75 is a draft review queue; #46, #48, #63, #65, #68, #70, #71, #72, #73, #74 and #76 are merged |
+| Open PRs | #75 is a draft review queue; #77 is this handover; #46, #48, #63, #65, #68, #70, #71, #72, #73, #74 and #76 are merged |
 | Open issue | #45 — 27 GovStack/health records and 8 staged updates (now 9; update the issue) |
 | Records | 145 (87 approved, 58 pending) |
 | Terminology records | 13 new, all `pending`, `verification: unverified` |
