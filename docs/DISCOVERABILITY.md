@@ -141,7 +141,9 @@ under a project subpath.
 
 - endpoint: `https://oln-mcp.mike-gifford.workers.dev/mcp`
 - transport: `streamable-http`
-- protocol version: `2024-11-05`
+- protocol versions: `2024-11-05`, `2025-06-18` and `2025-11-25`. A `2026-07-28`
+  initialization is answered with `2025-11-25`; this is negotiation, not support for the
+  newer draft.
 - read-only, no authentication
 
 The Server Card is experimental. It is not described as universally supported, and the

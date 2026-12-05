@@ -72,6 +72,45 @@ HTTP client configuration:
 }
 ```
 
+## Testing the deployed server
+
+The official [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector)
+works with this endpoint because its CLI, TUI and web clients connect through a local process,
+not directly from a third-party browser page:
+
+```sh
+npx @modelcontextprotocol/inspector --cli https://oln-mcp.mike-gifford.workers.dev/mcp \
+  --transport http --method tools/list
+
+npx @modelcontextprotocol/inspector --cli https://oln-mcp.mike-gifford.workers.dev/mcp \
+  --transport http --method tools/call \
+  --tool-name search_records --tool-arg query='openEHR FHIR' --tool-arg limit=3
+```
+
+For the web or TUI client, launch `npx @modelcontextprotocol/inspector` and add the URL as a
+Streamable HTTP server. The Inspector requires a recent Node release; on a machine whose Node
+version is outside its supported range, use `nvm`/`fnm` to select one it supports.
+
+A **browser-hosted playground** such as `mcpplaygroundonline.com` sends an `Origin` header.
+The Worker rejects unknown browser origins with `403 Invalid Origin` unless the origin is in
+`MCP_ALLOWED_HOSTS`. For a test-only deployment, add both the Worker hostname and the playground
+hostname to the `vars` in `workers/mcp/wrangler.jsonc`, then redeploy:
+
+```jsonc
+"vars": {
+  "OLN_BASE_URL": "https://<node-base>/",
+  "MCP_ALLOWED_HOSTS": "oln-mcp.mike-gifford.workers.dev,mcpplaygroundonline.com"
+}
+```
+
+This lets that third-party page make read-only requests from a visitor's browser. It does not
+add authentication or change the public data, but it is a deliberate host/origin allowlist
+change, not a default. The official Inspector avoids it.
+
+`/health` reports the upstream snapshot and cache state. `/server.json` and `/server-card` are
+served by the Worker only after the branch that adds those routes is deployed; on 2026-12-05 the
+live endpoints still returned 404 while the PR was open.
+
 ## Tools
 
 | Tool | Arguments | Returns |
