@@ -120,6 +120,50 @@ def _source_label(titles, url):
     return url
 
 
+DEFAULT_RANKING = {
+    'edge_weights': {
+        'documented': 1.5,
+        'proposed': 0.7,
+        'hypothesis': 0.5,
+        'references': 1.1,
+        'investigates': 1.2,
+        'supersedes': 1.2,
+        'evidence': 1.3,
+        'cites': 0.6,
+        'asserts': 0.5,
+        'has-topic': 0.2,
+        'generic_topic': 0.05,
+        'other': 0.5,
+    },
+    'hub_degree': 12,
+    'hub_penalty': 0.4,
+    'diverse_overlap_penalty': 0.6,
+    'hop_penalty': 0.05,
+}
+
+
+def ranking_config(root):
+    """The path ranking, with config/graph.json overriding the built-in defaults.
+
+    The file is optional; a node without one ranks with the defaults. Unknown keys are kept so
+    a reader can see them, but only the documented ones affect the score.
+    """
+    ranking = json.loads(json.dumps(DEFAULT_RANKING))
+    path = Path(root) / 'config/graph.json'
+    if not path.exists():
+        return ranking
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except ValueError:
+        return ranking
+    for key, value in (data.get('path_ranking') or {}).items():
+        if isinstance(value, dict) and isinstance(ranking.get(key), dict):
+            ranking[key].update(value)
+        else:
+            ranking[key] = value
+    return ranking
+
+
 def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows=None):
     root = Path(root)
     cfg = json.loads((root / 'config/node.json').read_text(encoding='utf-8'))
@@ -326,11 +370,66 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
             seen.add(current)
             stack.extend(record_adj[current] - seen)
 
+    # Distinctions the exploration amendment asks for: explicit versus inferred, direct versus
+    # topic connectivity, and specific versus widely cited sources. None is a quality score.
+    record_node_ids = set(record_ids.values())
+    record_topics = {}
+    for record in rows:
+        record_topics[record_ids[record['id']]] = {
+            _node(node, 'topic', slug(topic)) for topic in record.get('topics') or []
+            if slug(topic)}
+    direct_edges = [edge for edge in edges
+                    if edge['type'] in ('references', 'investigates', 'supersedes')]
+    typed_edges = [edge for edge in edges if edge['type'] in _RELATION_TYPES]
+    cross_topic = 0
+    for edge in edges:
+        if edge['type'] not in RECORD_LINK_TYPES:
+            continue
+        if edge['source'] not in record_node_ids or edge['target'] not in record_node_ids:
+            continue
+        if not (record_topics.get(edge['source'], set())
+                & record_topics.get(edge['target'], set())):
+            cross_topic += 1
+    evidenced_claims = {edge['target'] for edge in edges
+                        if str(edge['type']).startswith('evidence-')}
+    claim_node_ids = {node_id for node_id, item in nodes.items() if item['type'] == 'claim'}
+    citing_records = defaultdict(set)
+    for edge in edges:
+        if edge['type'] == 'cites' and edge['source'] in record_node_ids:
+            citing_records[edge['target']].add(edge['source'])
+    specificity = Counter()
+    for source_node, citers in citing_records.items():
+        if nodes[source_node]['type'] != 'source':
+            continue
+        if len(citers) == 1:
+            specificity['single-record'] += 1
+        elif len(citers) <= 3:
+            specificity['shared-two-or-three'] += 1
+        else:
+            specificity['widely-cited'] += 1
+    evidence_types = Counter()
+    for record in rows:
+        for item in record.get('evidence') or []:
+            if isinstance(item, dict) and item.get('type'):
+                evidence_types[item['type']] += 1
+
     metrics = {
         'records': total,
         'nodes': len(nodes),
         'edges': len(edges),
         'suggestions': len(suggestions),
+        'direct_record_relationships': len(direct_edges),
+        'typed_relations': {
+            'documented': sum(1 for edge in typed_edges if edge.get('origin') == 'documented'),
+            'proposed': sum(1 for edge in typed_edges if edge.get('origin') == 'proposed'),
+            'hypothesis': sum(1 for edge in typed_edges if edge.get('origin') == 'hypothesis'),
+        },
+        'broad_topic_edges': sum(1 for edge in edges if edge['type'] == 'has-topic'
+                                and edge['target'] in generic_topics),
+        'cross_topic_record_relationships': cross_topic,
+        'claims_without_linked_evidence': len(claim_node_ids - evidenced_claims),
+        'source_specificity': dict(sorted(specificity.items())),
+        'evidence_by_type': dict(sorted(evidence_types.items())),
         'nodes_by_type': dict(sorted(Counter(item['type'] for item in nodes.values()).items())),
         'edges_by_type': dict(sorted(Counter(item['type'] for item in edges).items())),
         'claims': sum(len(record.get('claims') or []) for record in rows),
@@ -364,6 +463,7 @@ def build_graph(root, audience='public', suggestion_limit=SUGGESTION_LIMIT, rows
         'fingerprint': fingerprint,
         'files': ['nodes.json', 'edges.json', 'suggestions.json', 'metrics.json'],
         'edge_types': EDGE_TYPES,
+        'generic_topics': sorted(generic_topics),
         'warnings': sorted(set(warnings)),
     }
     return {'manifest': manifest, 'nodes': content['nodes'], 'edges': edges,
@@ -548,6 +648,208 @@ def find_paths(graph, start, end, max_hops=4, limit=3, max_work=None, stats=None
             queue.append((target, steps + [step], seen | {target}))
             work += 1
     return results
+
+
+PATH_MODES = ('records', 'edges', 'alternative', 'all')
+
+
+def _enumerate_paths(graph, start, end, max_hops, max_work, cap):
+    """Breadth-first simple paths, shortest first, up to `cap`, with the usual work budget."""
+    adjacency = defaultdict(list)
+    for edge in graph['edges']:
+        adjacency[edge['source']].append((edge['target'], edge))
+        adjacency[edge['target']].append((edge['source'], edge))
+    results = []
+    queue = deque([(start, [], {start})])
+    work = 1
+    exhausted = False
+    while queue and len(results) < cap:
+        current, steps, seen = queue.popleft()
+        if current == end:
+            results.append(steps)
+            continue
+        if len(steps) >= max_hops:
+            continue
+        if max_work is not None and work >= max_work:
+            exhausted = True
+            continue
+        for target, edge in adjacency[current]:
+            if target in seen:
+                continue
+            if max_work is not None and work >= max_work:
+                exhausted = True
+                break
+            step = {'from': current, 'to': target, 'edge': edge}
+            if edge['source'] != current:
+                step['direction'] = 'reverse'
+            queue.append((target, steps + [step], seen | {target}))
+            work += 1
+    return results, exhausted, work
+
+
+def _path_nodes(steps):
+    if not steps:
+        return []
+    return [steps[0]['from']] + [step['to'] for step in steps]
+
+
+def _edge_key(step):
+    edge = step['edge']
+    return (edge.get('source'), edge.get('target'), edge.get('type'),
+            step.get('direction', 'forward'), edge.get('origin') or '')
+
+
+def _degrees(graph):
+    degrees = Counter()
+    for edge in graph['edges']:
+        degrees[edge['source']] += 1
+        degrees[edge['target']] += 1
+    return degrees
+
+
+def score_path(steps, graph, nodes=None, degrees=None, ranking=None, generic_topics=None):
+    """A score for one route, and the reasons behind it.
+
+    The score is the sum of its edge weights divided by the square root of the hop count, with
+    a penalty for passing through a hub node. It orders routes for a reader; it never removes an
+    edge, and a low score is not a judgement about the records at either end.
+    """
+    ranking = ranking or DEFAULT_RANKING
+    weights = ranking['edge_weights']
+    nodes = nodes or {item['id']: item for item in graph['nodes']}
+    degrees = degrees if degrees is not None else _degrees(graph)
+    generic_topics = set(generic_topics or graph['manifest'].get('generic_topics') or [])
+    total = 0.0
+    reasons = []
+    for step in steps:
+        edge = step['edge']
+        etype = edge.get('type')
+        if etype in _RELATION_TYPES:
+            status = edge.get('origin') or 'proposed'
+            total += weights.get(status, weights['proposed'])
+            reasons.append(f'{status} relation ({etype})')
+        elif etype == 'has-topic':
+            topic = str(edge['target']).rsplit(':', 1)[-1]
+            if edge['target'] in generic_topics:
+                total += weights['generic_topic']
+                reasons.append(f'broad topic ({topic})')
+            else:
+                total += weights['has-topic']
+                reasons.append(f'topic ({topic})')
+        elif str(etype).startswith('evidence-'):
+            total += weights['evidence']
+            reasons.append(f'{etype} from a source')
+        else:
+            total += weights.get(etype, weights['other'])
+            reasons.append(str(etype))
+    hubs = 0
+    for node_id in _path_nodes(steps)[1:-1]:
+        degree = degrees.get(node_id, 0)
+        if degree > ranking['hub_degree']:
+            hubs += 1
+            label = (nodes.get(node_id) or {}).get('label', node_id)
+            reasons.append(f'hub {label} (degree {degree})')
+    hops = max(1, len(steps))
+    # Mean edge weight, not the sum: otherwise every extra hop would raise the score and a
+    # two-hop route through a busy record would outrank a direct relationship.
+    total = total / hops
+    total -= ranking['hub_penalty'] * hubs
+    total -= ranking['hop_penalty'] * (hops - 1)
+    counts = Counter(reasons)
+    explained = [f'{reason} x{count}' if count > 1 else reason
+                 for reason, count in counts.items()]
+    return round(total, 4), explained
+
+
+def rank_paths(graph, start, end, max_hops=4, limit=3, max_work=None,
+               mode='records', ranking=None, stats=None):
+    """Paths between two nodes, grouped, scored and explained.
+
+    Modes:
+      records      one entry per node sequence; parallel edges and reversed directions are
+                   merged into it, so two records that cite each other appear once.
+      edges        one entry per directional edge sequence, so parallel edges stay separate.
+      alternative  record sequences, then a greedy selection that penalises overlap between
+                   routes, for a reader who wants different routes rather than the shortest.
+      all          no grouping: the raw shortest-first paths, as find_paths returns them.
+
+    Each entry keeps every underlying path in `variants`, so provenance is not lost by grouping.
+    """
+    nodes = {item['id']: item for item in graph['nodes']}
+    if start not in nodes or end not in nodes:
+        return []
+    if mode not in PATH_MODES:
+        raise ValueError(f'unknown mode {mode!r}; expected one of {", ".join(PATH_MODES)}')
+    ranking = ranking or DEFAULT_RANKING
+    cap = max(limit * 10, 40)
+    raw, exhausted, work = _enumerate_paths(graph, start, end, max_hops,
+                                            max_work if max_work is not None else 10000, cap)
+    if stats is not None:
+        stats['exhausted'] = exhausted
+        stats['candidates'] = len(raw)
+        stats['work'] = work
+    degrees = _degrees(graph)
+    generic_topics = set(graph['manifest'].get('generic_topics') or [])
+
+    groups = {}
+    order = []
+    for steps in raw:
+        node_seq = tuple(_path_nodes(steps))
+        if mode == 'all':
+            key = ('path', len(order))
+        elif mode == 'edges':
+            key = tuple(_edge_key(step) for step in steps)
+        else:
+            key = node_seq
+        if key not in groups:
+            groups[key] = {'steps': steps, 'records': list(node_seq),
+                           'variants': [], 'merged': 0}
+            order.append(key)
+        groups[key]['variants'].append([_edge_key(step) for step in steps])
+        groups[key]['merged'] += 1
+
+    candidates = []
+    for key in order:
+        group = groups[key]
+        score, reasons = score_path(group['steps'], graph, nodes, degrees, ranking,
+                                    generic_topics)
+        candidates.append({
+            'records': group['records'],
+            'hops': len(group['steps']),
+            'score': score,
+            'reasons': reasons,
+            'merged': group['merged'],
+            'edge_variants': len({tuple(variant) for variant in group['variants']}),
+            'steps': group['steps'],
+        })
+    if stats is not None:
+        stats['groups'] = len(candidates)
+
+    candidates.sort(key=lambda item: (-item['score'], item['hops'], item['records']))
+    if mode != 'alternative':
+        return candidates[:max(0, limit)]
+
+    selected = []
+    overlap_penalty = ranking['diverse_overlap_penalty']
+    remaining = list(candidates)
+    while remaining and len(selected) < max(0, limit):
+        best, best_rank = None, None
+        for candidate in remaining:
+            inner = set(candidate['records'][1:-1])
+            penalty = 0.0
+            if inner and selected:
+                overlaps = []
+                for chosen in selected:
+                    other = set(chosen['records'][1:-1])
+                    union = inner | other
+                    overlaps.append(len(inner & other) / len(union) if union else 0.0)
+                penalty = overlap_penalty * max(overlaps)
+            rank = candidate['score'] - penalty
+            if best_rank is None or rank > best_rank:
+                best, best_rank = candidate, rank
+        selected.append(best)
+        remaining.remove(best)
+    return selected
 
 
 def knowledge_gaps(graph, rows):

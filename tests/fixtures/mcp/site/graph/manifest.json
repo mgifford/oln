@@ -6,7 +6,7 @@
   "node_count": 13,
   "edge_count": 15,
   "suggestion_count": 1,
-  "fingerprint": "e2a2d163eac77b4aea3ebdddf773f5783073396f8d6fa308f9244a746c2a1755",
+  "fingerprint": "6d0fcaa68e1c49dd0b33794c55fea7cabab0a84dd3ca74a9be04a26009c12555",
   "files": [
     "nodes.json",
     "edges.json",
@@ -240,5 +240,6 @@
       "description": "May fit with the target. Use with proposed or hypothesis status for a potential alignment that merits investigation. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
     }
   },
+  "generic_topics": [],
   "warnings": []
 }
