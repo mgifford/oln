@@ -1,0 +1,13 @@
+# Review queue
+
+These are working notes for the maintainer. They are **not findings, approvals or published
+records**.
+
+- [Terminology packet](terminology-2026-12-05.md) — the 13 pending terminology records and the
+  five decisions that unblock the cluster.
+- [GovStack packet](govstack-2026-12-05.md) — the 31 pending GovStack records, the 11 core
+  records, the questions that can stay open, and the five decisions.
+- [Staged updates](updates-2026-12-05.md) — five applied, nine remaining, in recommended order.
+
+The public state is in [`docs/STATUS.md`](../STATUS.md). The human-only decisions are in
+[`docs/HUMAN-TODO.md`](../HUMAN-TODO.md). No packet here authorises an approval or an update.
