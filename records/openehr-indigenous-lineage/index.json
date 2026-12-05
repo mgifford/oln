@@ -1,0 +1,116 @@
+{
+  "id": "openehr-indigenous-lineage",
+  "type": "resource",
+  "title": "openEHR's Australian lineage and Indigenous health records",
+  "summary": "openEHR's specification grew from the EU-funded GEHR project and Australian informatics collaboration. Its architects' work in Indigenous community-controlled health shaped later priorities, and the first openEHR system for remote Indigenous patients was built in the Northern Territory in 2010.",
+  "topics": [
+    "health",
+    "interoperability",
+    "indigenous",
+    "data-governance"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "related": [
+    "health-interoperability",
+    "indigenous-data-governance-standards"
+  ],
+  "verification": "partially-verified",
+  "verification_note": "Read the openEHR origins archive, Sam Heard's history and the DHCF interview. The 2010 date and the practice claim rest on one architect's account, not an independent history.",
+  "claims": [
+    {
+      "id": "gehr-origin",
+      "text": "openEHR's specification lineage begins with the EU-funded GEHR project (1991-1995), not with an Aboriginal health service."
+    },
+    {
+      "id": "nt-2010",
+      "text": "The first openEHR system for remote, mobile Aboriginal patients was built in the Northern Territory in 2010."
+    },
+    {
+      "id": "practice-shaped",
+      "text": "Aboriginal community-controlled health practice shaped the architects' later priorities, including records as a way to reconnect families separated by the stolen generations."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-685a885c6f",
+      "url": "https://openehr.org/about/origins",
+      "title": "Origins of openEHR (archive)",
+      "position": "David Ingram's account of the AIM programme, the GEHR project (1991-1995), the Australian two-level modelling work, and the naming of the openEHR Foundation in 1998. It does not mention Aboriginal health services."
+    },
+    {
+      "id": "src-8ffc3b014d",
+      "url": "https://drsamheard.com/2026/08/27/the-history-of-openehr-before-the-revolution/",
+      "title": "The history of openEHR: before the revolution",
+      "position": "Sam Heard's account: GEHR, the 1997 archetype breakthrough in Darwin, Ocean Informatics, and the 2010 Northern Territory system for remote, mobile Aboriginal people."
+    },
+    {
+      "id": "src-3b0ce7a048",
+      "url": "https://dhcf.eu/videos/sam-heard",
+      "title": "Sam Heard interview: Empowering Aboriginal health through openEHR",
+      "position": "Interview summary describing data sovereignty for Aboriginal health services, records that follow the person, and records as a means of reconnecting families separated by the stolen generations."
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://openehr.org/about/origins",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "Places the GEHR project at the centre of openEHR's origin and describes the Australian two-level modelling contribution.",
+      "limitations": "An institutional history covering the period to about 2002.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "gehr-origin"
+    },
+    {
+      "url": "https://drsamheard.com/2026/08/27/the-history-of-openehr-before-the-revolution/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "An architect dates the GEHR project to 1991 and describes the openEHR work beginning in Australia in the mid-1990s.",
+      "limitations": "The architect's own account.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "gehr-origin"
+    },
+    {
+      "url": "https://drsamheard.com/2026/08/27/the-history-of-openehr-before-the-revolution/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "States that Heath Frankel and Chunlan Ma built the first openEHR system for remote, mobile Aboriginal people in the Northern Territory in 2010.",
+      "limitations": "A single architect's account; not independently corroborated here.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "nt-2010"
+    },
+    {
+      "url": "https://dhcf.eu/videos/sam-heard",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "summary": "Records data sovereignty for Aboriginal health services and family reconnection as motivations, and says the architecture already supports them.",
+      "limitations": "A third-party interview summary, not a transcript.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "practice-shaped"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/",
+  "json_url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"openEHR's Australian lineage and Indigenous health records.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/openehr-indigenous-lineage/",
+    "url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/",
+    "identifier": "openehr-indigenous-lineage",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

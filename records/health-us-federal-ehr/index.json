@@ -1,0 +1,70 @@
+{
+  "id": "health-us-federal-ehr",
+  "type": "resource",
+  "title": "U.S. federal EHR modernization",
+  "summary": "U.S. federal electronic health record modernization and its independent oversight. Compare agency announcements with GAO and Inspector General findings rather than relying on either alone.",
+  "topics": [
+    "health",
+    "government",
+    "procurement"
+  ],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "event": "ehrcon26",
+  "sources": [
+    {
+      "id": "src-b80206950f",
+      "url": "https://digital.va.gov/ehr-modernization/",
+      "position": "The VA's official account of rollout and program updates. Compare agency announcements with independent oversight when assessing progress."
+    },
+    {
+      "id": "src-b1f2042bee",
+      "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Volume-5-Information-Technology-Programs-and-Electronic-Health-Record-Modernization.pdf",
+      "position": "A dated primary source for program scope and spending plans."
+    },
+    {
+      "id": "src-6afb3811d9",
+      "url": "https://www.vaoig.gov/",
+      "position": "Independent oversight of deployment, patient safety, implementation, and sustainment."
+    },
+    {
+      "id": "src-a751f14016",
+      "url": "https://www.gao.gov/products/gao-27-109529",
+      "position": "Independent oversight of deployment, patient safety, implementation, and sustainment."
+    },
+    {
+      "id": "src-209f7ae8e8",
+      "url": "https://www.ihs.gov/hit/path-ehr/",
+      "position": "The IHS program and its Patients at the Heart EHR. Follow its milestones and participation separately from the VA rollout."
+    },
+    {
+      "id": "src-07173b1f32",
+      "url": "https://www.ihs.gov/hit/",
+      "position": "The IHS program and its Patients at the Heart EHR. Follow its milestones and participation separately from the VA rollout."
+    },
+    {
+      "id": "src-6fa1859490",
+      "url": "https://github.com/WorldVistA/docker-vista",
+      "position": "WorldVistA's containerized environment for exploring VistA. Check the repository's current setup and maintenance before reuse."
+    },
+    {
+      "id": "src-c067be5dcc",
+      "url": "https://www.hardhats.org/projects/New/SetUpHL7.html",
+      "position": "Historical technical documentation for exploring VistA interfaces. Validate it against the specific distribution and environment before reuse."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/health-us-federal-ehr/",
+  "json_url": "https://mgifford.github.io/oln/records/health-us-federal-ehr/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-us-federal-ehr/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"U.S. federal EHR modernization.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/health-us-federal-ehr/",
+    "url": "https://mgifford.github.io/oln/records/health-us-federal-ehr/",
+    "identifier": "health-us-federal-ehr",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

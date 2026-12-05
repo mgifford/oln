@@ -1,0 +1,34 @@
+{
+  "id": "mai-skills",
+  "type": "skill",
+  "title": "Mike Mai’s Agent Skills",
+  "summary": "Native-first frontend and platform-specific coding guidance; adapt to project context.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "next_steps": "Review source and record relevant changes or learning.",
+  "review_status": "approved",
+  "updated_at": "2026-12-02",
+  "sources": [
+    {
+      "id": "src-33d8782cd8",
+      "url": "https://github.com/mikemai2awesome/agent-skills",
+      "title": "mikemai2awesome/agent-skills",
+      "position": "Source reference; description requires maintainer review.",
+      "revision": "5ca6fcf"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/mai-skills/",
+  "json_url": "https://mgifford.github.io/oln/records/mai-skills/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/mai-skills/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Mike Mai’s Agent Skills.\" Mike Gifford | Open Learning Network, 2026-12-02. https://mgifford.github.io/oln/records/mai-skills/",
+    "url": "https://mgifford.github.io/oln/records/mai-skills/",
+    "identifier": "mai-skills",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "wai-users",
+  "type": "resource",
+  "title": "Involving users in evaluating accessibility",
+  "summary": "W3C guidance on involving people with disabilities in evaluation.",
+  "topics": [
+    "accessibility"
+  ],
+  "next_steps": "Review source and record relevant changes or learning.",
+  "review_status": "approved",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-ca82b9bb6a",
+      "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/wai-users/",
+  "json_url": "https://mgifford.github.io/oln/records/wai-users/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/wai-users/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Involving users in evaluating accessibility.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/wai-users/",
+    "url": "https://mgifford.github.io/oln/records/wai-users/",
+    "identifier": "wai-users",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

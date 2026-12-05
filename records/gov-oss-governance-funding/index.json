@@ -1,0 +1,173 @@
+{
+  "id": "gov-oss-governance-funding",
+  "type": "resource",
+  "title": "Governance, stewardship, and funding",
+  "summary": "How open-source programmes are governed and paid for: open source program offices, foundations, endowments, fiscal sponsorship and public funding programmes.",
+  "topics": [
+    "open-source",
+    "government",
+    "sustainability"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-540335021e",
+      "url": "https://ospo-alliance.org/",
+      "position": "Community resources for creating and operating an open source program office (OSPO)."
+    },
+    {
+      "id": "src-1e56c99a8f",
+      "url": "https://itav.lyrasis.org/toolkit-governance/",
+      "position": "Exercises for defining authority, roles, and decision-making in open-source programs. Developed for cultural heritage, with practices applicable to other sectors."
+    },
+    {
+      "id": "src-1511ebb554",
+      "url": "https://www.sovereign.tech/programs/fund",
+      "position": "Germany's program for investing in the maintenance and resilience of foundational open-source technologies."
+    },
+    {
+      "id": "src-2faab16403",
+      "url": "https://eu-stf.openforumeurope.org/",
+      "position": "OpenForum Europe's proposal for funding shared infrastructure. Use it to examine the proposed funding and governance design."
+    },
+    {
+      "id": "src-fecb6d5b6b",
+      "url": "https://digital-commons-edic.eu/",
+      "position": "The consortium and its mandate for cross-border collaboration on digital commons."
+    },
+    {
+      "id": "src-0b97e2b290",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/digital-commons-edic-launches-advance-europes-technological-sovereignty",
+      "position": "The consortium and its mandate for cross-border collaboration on digital commons."
+    },
+    {
+      "id": "src-a526a571c0",
+      "url": "https://www.guariniglobal.org/critical-digital-infrastructure",
+      "position": "NYU Law's research on how critical digital infrastructure is governed."
+    },
+    {
+      "id": "src-b520ffb733",
+      "url": "https://ecosyste.ms/",
+      "position": "Open data and tools for examining software dependencies and the ecosystems that maintain them."
+    },
+    {
+      "id": "src-b9e3de1713",
+      "url": "https://www.linuxfoundation.org/research/2026-state-of-commercial-open-source?hsLang=en",
+      "position": "Linux Foundation research on commercial open-source models and business practices."
+    },
+    {
+      "id": "src-b5a924bc65",
+      "url": "https://www.linuxfoundation.org/research/2025-state-of-commercial-open-source",
+      "position": "Linux Foundation research on commercial open-source models and business practices."
+    },
+    {
+      "id": "src-1d8643731a",
+      "url": "https://coss.fi/coss-ry/yhteistyokumppanit/",
+      "position": "Finnish-language directory of organizations working with the centre."
+    },
+    {
+      "id": "src-ccf467d817",
+      "url": "https://www.digitalpublicgoods.net/standard",
+      "position": "Criteria for evaluating digital public goods, including licensing, ownership, documentation, and privacy."
+    },
+    {
+      "id": "src-0b446014a5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0164121226002311",
+      "position": "Research on how public institutions organize open source program offices and build shared capacity."
+    },
+    {
+      "id": "src-67407784b6",
+      "url": "https://ospobook.todogroup.org/",
+      "position": "A reference for setting up and running an open source program office."
+    },
+    {
+      "id": "src-2bcaa6e34b",
+      "url": "https://otevrenamesta.cz/declaration/",
+      "position": "A Czech civil society declaration proposing steps toward a national open source program office."
+    },
+    {
+      "id": "src-c4e0d5e2c0",
+      "url": "https://www.linuxfoundation.org/research/ospo-2026?hsLang=en",
+      "position": "Linux Foundation and TODO Group survey research on how organizations structure and run open source programs."
+    },
+    {
+      "id": "src-3d8d6f2a2b",
+      "url": "https://endowment.dev/",
+      "position": "An example of an endowment model for financing open-source maintenance."
+    },
+    {
+      "id": "src-6d0453b86c",
+      "url": "https://community.apache.org/apache-way/apache-project-maturity-model.html",
+      "position": "Criteria for assessing how a project handles source, releases, governance, and community."
+    },
+    {
+      "id": "src-bce3da1c0b",
+      "url": "https://www.chaoss.community/kb/metric-elephant-factor/",
+      "position": "A metric for assessing how concentrated contributions are among organizations."
+    },
+    {
+      "id": "src-63e550aa8f",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/news/updated-osor-handbook-published",
+      "position": "A guide from the European Commission's Open Source Observatory for public administrations using, developing, and contributing to open source."
+    },
+    {
+      "id": "src-7727d7ab1e",
+      "url": "https://www.chaoss.community/practitioner-guide-contributor-sustainability/",
+      "position": "Guidance on assessing whether a project can retain contributors and distribute work over time."
+    },
+    {
+      "id": "src-90e09c211f",
+      "url": "https://opensourcepledge.com/",
+      "position": "A voluntary funding model based on organizations committing to pay open-source maintainers."
+    },
+    {
+      "id": "src-f7fed41d90",
+      "url": "https://documents1.worldbank.org/curated/en/672901582561140400/pdf/Open-Source-for-Global-Public-Goods.pdf",
+      "position": "A World Bank technical note on using open-source software to deliver global public goods."
+    },
+    {
+      "id": "src-dd089f3cc8",
+      "url": "https://openforumeurope.org/projects-and-initiatives/open-source-impact-study/",
+      "position": "Research commissioned by the European Commission on the economic impact of open-source software and hardware in the EU."
+    },
+    {
+      "id": "src-0c887b99bc",
+      "url": "https://sfconservancy.org/projects/current/",
+      "position": "Examples of open-source projects using fiscal sponsorship and shared organizational services."
+    },
+    {
+      "id": "src-77422a727f",
+      "url": "https://floss.fund/blog/announcing-floss-fund/",
+      "position": "An example of a grant program set up to fund free and open-source software maintenance."
+    },
+    {
+      "id": "src-ede3c4141a",
+      "url": "https://www.softwareheritage.org/",
+      "position": "An archive for preserving and retrieving publicly available source code."
+    },
+    {
+      "id": "src-95dd0fb201",
+      "url": "https://assets.public.digital/Open_Source_Report.pdf",
+      "position": "Public Digital's research on the institutional conditions that help governments use, develop, and sustain open source."
+    },
+    {
+      "id": "src-0d8828c82f",
+      "url": "https://www.atlanticcouncil.org/in-depth-research-reports/report/open-source-software-as-infrastructure/",
+      "position": "An Atlantic Council report on treating widely used open-source software as infrastructure and supporting its long-term maintenance."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/",
+  "json_url": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Governance, stewardship, and funding.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/gov-oss-governance-funding/",
+    "url": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/",
+    "identifier": "gov-oss-governance-funding",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

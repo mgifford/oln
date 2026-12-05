@@ -1,0 +1,1137 @@
+[
+  {
+    "source": "oln:mgifford-oln:record:axe",
+    "target": "oln:mgifford-oln:record:oln-automated-checks-experiment",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 2.162922,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-ffda5b0730",
+        "label": "axe-core",
+        "frequency": 2,
+        "weight": 4.3787,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:accessibility",
+        "label": "Accessibility",
+        "frequency": 28,
+        "weight": 2.11,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): axe-core"
+  },
+  {
+    "source": "oln:mgifford-oln:record:drupal-accessibility",
+    "target": "oln:mgifford-oln:record:drupal-core-lab",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.622191,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:accessibility",
+        "label": "Accessibility",
+        "frequency": 28,
+        "weight": 2.11,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:drupal",
+        "label": "Drupal",
+        "frequency": 2,
+        "weight": 4.3787,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Drupal"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.000047,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "target": "oln:mgifford-oln:record:openehr-data-sovereignty-fit",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.874148,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a12fce471f",
+        "label": "First Nations principles of OCAP®",
+        "frequency": 3,
+        "weight": 4.091,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-a6f22b8d5a",
+        "label": "CARE Principles for Indigenous Data Governance",
+        "frequency": 2,
+        "weight": 4.3787,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): First Nations principles of OCAP®, CARE Principles for Indigenous Data Governance"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-ohs-foundation-session",
+    "target": "oln:mgifford-oln:record:people-led-ai-in-health",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.846376,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b613b9a348",
+        "label": "GDHF 2026 agenda data (loaded by the public speakers page)",
+        "frequency": 5,
+        "weight": 3.6856,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:ai",
+        "label": "AI",
+        "frequency": 21,
+        "weight": 2.3863,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF 2026 agenda data (loaded by the public speakers page)"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-ai-commons-day-two",
+    "target": "oln:mgifford-oln:record:gdhf-2026-india-nha-abdm",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.83761,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-65ebb69579",
+        "label": "GDHF 2026 speakers",
+        "frequency": 4,
+        "weight": 3.8679,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-e521f93bbd",
+        "label": "GDHF 2026 programme",
+        "frequency": 4,
+        "weight": 3.8679,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:ai",
+        "label": "AI",
+        "frequency": 21,
+        "weight": 2.3863,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 29,
+        "weight": 2.0761,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF 2026 speakers, GDHF 2026 programme"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.803136,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.800038,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.796385,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.73873,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.727307,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dpg-registry-health-lesson",
+    "target": "oln:mgifford-oln:record:gdhf-2026-open-source-status",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.686091,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-e2244e41ce",
+        "label": "https://app.digitalpublicgoods.net/a/12111",
+        "frequency": 5,
+        "weight": 3.6856,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 10,
+        "weight": 3.0794,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): https://app.digitalpublicgoods.net/a/12111"
+  },
+  {
+    "source": "oln:mgifford-oln:record:health-indigenous-data-governance",
+    "target": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.675726,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-9aed0ee193",
+        "label": "The Collaboratory for Indigenous Data Governance",
+        "frequency": 2,
+        "weight": 4.3787,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-a12fce471f",
+        "label": "First Nations principles of OCAP®",
+        "frequency": 3,
+        "weight": 4.091,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): The Collaboratory for Indigenous Data Governance, First Nations principles of OCAP®"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.666698,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-ai-commons-day-two",
+    "target": "oln:mgifford-oln:record:gdhf-2026-poster-leads",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.645387,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-e521f93bbd",
+        "label": "GDHF 2026 programme",
+        "frequency": 4,
+        "weight": 3.8679,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:ai",
+        "label": "AI",
+        "frequency": 21,
+        "weight": 2.3863,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 29,
+        "weight": 2.0761,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF 2026 programme"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.624662,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.615413,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:health-indigenous-data-governance",
+    "target": "oln:mgifford-oln:record:openehr-data-sovereignty-fit",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.569885,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a12fce471f",
+        "label": "First Nations principles of OCAP®",
+        "frequency": 3,
+        "weight": 4.091,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): First Nations principles of OCAP®"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dpg-registry-health-lesson",
+    "target": "oln:mgifford-oln:record:health-community-health-fhir-bangladesh",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.554763,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-e2244e41ce",
+        "label": "https://app.digitalpublicgoods.net/a/12111",
+        "frequency": 5,
+        "weight": 3.6856,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): https://app.digitalpublicgoods.net/a/12111"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-ai-commons-day-two",
+    "target": "oln:mgifford-oln:record:gdhf-2026-policy-dialogue",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.553329,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-65ebb69579",
+        "label": "GDHF 2026 speakers",
+        "frequency": 4,
+        "weight": 3.8679,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 29,
+        "weight": 2.0761,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF 2026 speakers"
+  },
+  {
+    "source": "oln:mgifford-oln:record:health-us-federal-ehr",
+    "target": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.51663,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-209f7ae8e8",
+        "label": "PATH EHR modernization",
+        "frequency": 2,
+        "weight": 4.3787,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): PATH EHR modernization"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:indigenous-data-rights-foundations",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.511087,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-rights-foundations",
+    "target": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.500023,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dpg-registry-health",
+    "target": "oln:mgifford-oln:record:gdhf-2026-open-source-status",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.490065,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-e2244e41ce",
+        "label": "https://app.digitalpublicgoods.net/a/12111",
+        "frequency": 5,
+        "weight": 3.6856,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 10,
+        "weight": 3.0794,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): https://app.digitalpublicgoods.net/a/12111"
+  },
+  {
+    "source": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.438693,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.432458,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 22,
+        "weight": 2.3418,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.430324,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.379698,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dpg-registry-health",
+    "target": "oln:mgifford-oln:record:health-community-health-fhir-bangladesh",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.379575,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-e2244e41ce",
+        "label": "https://app.digitalpublicgoods.net/a/12111",
+        "frequency": 5,
+        "weight": 3.6856,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): https://app.digitalpublicgoods.net/a/12111"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.371202,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.364457,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "target": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.33973,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.1748,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.321708,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 50,
+        "weight": 1.5455,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.298192,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-open-models-panel",
+    "target": "oln:mgifford-oln:record:gov-oss-usability-sustainability-sovereignty",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.275994,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-cb4c66eb61",
+        "label": "The Open Source AI Definition",
+        "frequency": 3,
+        "weight": 4.091,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): The Open Source AI Definition"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:indigenous-health-service-delivery",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.252316,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.2801,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gov-oss-usability-sustainability-sovereignty",
+    "target": "oln:mgifford-oln:record:open-health-models",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.178584,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-cb4c66eb61",
+        "label": "The Open Source AI Definition",
+        "frequency": 3,
+        "weight": 4.091,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 32,
+        "weight": 1.9808,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): The Open Source AI Definition"
+  }
+]

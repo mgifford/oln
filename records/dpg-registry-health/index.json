@@ -1,0 +1,138 @@
+{
+  "id": "dpg-registry-health",
+  "type": "resource",
+  "title": "Digital Public Goods registry: the health subset, December 2026",
+  "summary": "On 3 December 2026 the Digital Public Goods registry listed 259 DPGs, of which 60 are health or healthcare products; 27 carry the registry's Health sector tag, 89 list SDG 3, and only 9 of the 60 have a review expiry still in the future. The registry's own health facet is unreliable in both directions, and the public API dump on GitHub is three years stale.",
+  "notes": "Method. The snapshot was taken on 3 December 2026 from the API the registry front end calls, checked against the sitemap's 259 detail-page URLs, and then against all 60 health detail pages, which were fetched and parsed for \"Date Reviewed\" and \"Date of Expiry\". The 60 are this record's classification from the registry's descriptions and SDG-3 relevance, not a DPGA label. GitHub was read through the public API. The health list below is the selection, with the registry's own tags noted where they disagree.\n\nCounts. 259 DPGs in total. 27 carry the Health sector tag, 89 list SDG 3 among their SDGs, 74 mark SDG 3 as primary relevance, and 60 are health or healthcare products on a reading of the descriptions. Health is the second-largest sector label after \"Reform / modernization of the state\" (28).\n\nHealth information systems, EMR and hospital systems (25): DHIS2, CommCare, OpenMRS, Bahmni, Ozone, Care / Open Healthcare Network, OpenClinic GA, GNU Health, SanteSuite, OpenEyes, OpenSRP, Community Health Toolkit, Avni, Connect For Life, Everwell Hub, MEDPlat, SPICE, E-Heza, Bisa Health, HCW@Home, OpenTeleRehab, neotree, AMRIT, Simple, Immunization Calculation Engine.\n\nPublic health, surveillance and epidemiology (12): Go.Data, SORMAS, Project AEDES, AccessMod, Global Healthsites, Global Open Facility Registry, OpenHexa, Ersilia Model Hub, cfr, finalsize, epiCo, linelist.\n\nDiagnostics, medicines and supply chain (11): caMicroscope, OpenELIS Global, Orthanc, PreSco, OpenRIMS, OpenRIMS-PV, Product Catalog Management Tool, Quantification Analytics Tool, SMILE, VaccineLedger, Vxnaid.\n\nStandards, financing, workforce and mental health (12): Android FHIR SDK, Open Health Stack, CIEL terminology, Open Concept Lab, JemPI, Synthea, Health Claims Data Exchange, openIMIS, iHRIS, Advocacy Training for Community Health Workers, if me, Oky.\n\nAdded since January 2025 (9): epiCo and Open Concept Lab (January 2025), JemPI and Health Claims Data Exchange (April 2025), caMicroscope (July 2025), AMRIT (December 2025), Ozone (May 2026), neotree (July 2026), SMILE (August 2026).\n\nThe sector tag is wrong in both directions. It includes SimpleAudit (AI red-teaming), WSO2 Identity Server, KoboToolbox and FAO's Digital Services Portfolio, while excluding DHIS2, OpenMRS, Bahmni and OpenELIS. Only 13 of the 60 health products carry it. Filtering the registry by sector Health therefore produces both false positives and false negatives, and an SDG-3 filter alone is also too broad: 89 records list SDG 3, many as a use case rather than a purpose.\n\nRenewal. Under the review policy a DPG listing is valid for one year. Only 9 of the 60 show a future expiry date. The other 51 show no expiry date and their last review dates run from 24 October 2022 to 11 November 2025, all older than the one-year window. DHIS2, reviewed 22 January 2025, and Bahmni, reviewed 23 January 2024, both show a blank Date of Expiry. Open Health Stack's application log shows an expiry of 28 January 2026 and no renewal review since, although the registry still lists it. \"On the registry\" therefore means listed, not re-validated this year; the practical check is the Date of Expiry on the individual detail page.\n\nGitHub. The DPGAlliance organisation holds the standard, the review policy, resource guidance and the maturity tool, not the products. Its 17 repositories include nine archived ones, among them the old registry engine (publicgoods-candidates) and the old website. The dpg-api repository is not archived but its registry JSON has not been updated since January 2023 and holds 165 records, so anyone consuming that path is 94 DPGs behind the live registry. Fifty of the 60 health products point at GitHub, all under steward organisations such as dhis2, openmrs, Bahmni, dimagi, medic, I-TECH-UW, ozone-his and openimis.\n\nCaveats. The dpgSince date is used as the addition date and may reflect when a record was listed rather than when it was reviewed. The 60-item boundary is a judgement: Avni is multi-domain but health-dominant, while OpenCRVS, IASO, OpenSPP and KoboToolbox are cross-sector and were left out of the health count. Counts move as records are added, so the figures are dated to the snapshot.",
+  "topics": [
+    "health",
+    "digital-public-goods",
+    "open-source"
+  ],
+  "next_steps": "Owner: spot-check the API count and two or three detail pages, decide the verification level, then approve or reject. If approved, re-run the snapshot before citing the counts, since the registry changes. The upstream fixes worth raising with the DPGA are the stale dpg-api JSON and the Health sector tag.",
+  "review_status": "approved",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "related": [
+    "gov-oss-digital-public-goods",
+    "health-open-health-stack",
+    "health-digital-ehrs",
+    "health-interoperability",
+    "gdhf-2026-summary"
+  ],
+  "claims": [
+    {
+      "id": "registry-count",
+      "text": "The registry listed 259 DPGs on 3 December 2026, and the sitemap lists the same number of detail pages."
+    },
+    {
+      "id": "health-count",
+      "text": "Of the 259 DPGs, 27 carry the Health sector tag, 89 list SDG 3, 74 mark SDG 3 as primary, and 60 are health or healthcare products on this record's reading."
+    },
+    {
+      "id": "sector-tag-unreliable",
+      "text": "The Health sector tag includes non-health products such as SimpleAudit and WSO2 Identity Server, and excludes DHIS2, OpenMRS, Bahmni and OpenELIS."
+    },
+    {
+      "id": "renewal-gap",
+      "text": "Nine of the 60 health DPGs have a future review expiry date; the other 51 show no expiry date and were last reviewed more than a year ago."
+    },
+    {
+      "id": "api-stale",
+      "text": "The DPGA's public registry JSON in dpg-api holds 165 records and has not been updated since January 2023."
+    },
+    {
+      "id": "org-hosts-no-health",
+      "text": "The DPGAlliance GitHub organisation has 17 repositories, nine archived, and none of them is a health product."
+    },
+    {
+      "id": "dpi-collection",
+      "text": "The DPI collection has 18 DPGs, of which DHIS2 is the only health product."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "pulled the registry API, sitemap and 60 detail pages, computed the counts and drafted the record",
+      "at": "2026-12-03"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-416b6a7a08",
+      "url": "https://www.digitalpublicgoods.net/registry",
+      "position": "The public registry. It is rendered client-side, so the HTML carries no record count and no data to scrape."
+    },
+    {
+      "id": "src-3a875b7f6c",
+      "url": "https://app.digitalpublicgoods.net/api/v1/dpgs",
+      "position": "Returns 259 records as a bare JSON array on 3 December 2026, with SDGs, sectors, review and expiry dates, licences and GitHub metrics.",
+      "role": "api"
+    },
+    {
+      "id": "src-5eec1c9b1f",
+      "url": "https://www.digitalpublicgoods.net/sitemap.xml",
+      "position": "Lists 259 /r/ detail pages, which matches the API count independently."
+    },
+    {
+      "id": "src-4f84db9fb5",
+      "url": "https://github.com/orgs/DPGAlliance/repositories",
+      "position": "Seventeen repositories on 3 December 2026, none of them a health product; nine are archived.",
+      "role": "repository"
+    },
+    {
+      "id": "src-77425efd35",
+      "url": "https://raw.githubusercontent.com/DPGAlliance/dpg-api/main/docs/dpgs/index.json",
+      "position": "Holds 165 records and was last changed in January 2023, so it is 94 records behind the live registry.",
+      "role": "data"
+    },
+    {
+      "id": "src-e2408f7f2a",
+      "url": "https://github.com/DPGAlliance/dpg-resources/blob/main/docs/dpg-review-policy.md",
+      "position": "States that DPG status is valid for one year from the date of completion of review and must be renewed."
+    },
+    {
+      "id": "src-9388c66b33",
+      "url": "https://www.digitalpublicgoods.net/dpgs-for-dpi",
+      "position": "The DPI collection holds 18 DPGs; DHIS2 is the only health product in it, described as the national health system of record for 77 governments (HISP Centre, May 2026, steward-reported)."
+    },
+    {
+      "id": "src-da1db61f5e",
+      "url": "https://digitalpublicgoods.net/r/dhis2",
+      "position": "Shows Date Reviewed 2025-01-22 and no Date of Expiry."
+    },
+    {
+      "id": "src-55af3fcfaa",
+      "url": "https://digitalpublicgoods.net/r/bahmni",
+      "position": "Shows Date Reviewed 2024-01-23 and no Date of Expiry."
+    },
+    {
+      "id": "src-a6a3baa3a6",
+      "url": "https://digitalpublicgoods.net/r/openmrs",
+      "position": "Shows Date Reviewed 2025-04-01 and no Date of Expiry."
+    },
+    {
+      "id": "src-9dbabacd50",
+      "url": "https://digitalpublicgoods.net/r/commcare",
+      "position": "Shows Date Reviewed 2026-03-17 and Date of Expiry 2027-03-17, an example of a current record."
+    },
+    {
+      "id": "src-e2244e41ce",
+      "url": "https://app.digitalpublicgoods.net/a/12111",
+      "position": "The Open Health Stack application log: reviewed 28 January 2025, expiry 28 January 2026, and no later renewal review in the log."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/dpg-registry-health/",
+  "json_url": "https://mgifford.github.io/oln/records/dpg-registry-health/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/dpg-registry-health/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Digital Public Goods registry: the health subset, December 2026.\" Mike Gifford | Open Learning Network, 2026-12-03. https://mgifford.github.io/oln/records/dpg-registry-health/",
+    "url": "https://mgifford.github.io/oln/records/dpg-registry-health/",
+    "identifier": "dpg-registry-health",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

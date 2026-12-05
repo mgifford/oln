@@ -1,0 +1,44 @@
+{
+  "id": "openehr-indigenous-data-sovereignty-question",
+  "type": "question",
+  "title": "What would Indigenous data sovereignty require of an openEHR-based shared health record?",
+  "summary": "Whether openEHR's archetype and provenance design can support community authority, patient-controlled sharing and records that follow the person rather than the institution, and what governance and procurement would still be required.",
+  "topics": [
+    "indigenous-health",
+    "data-governance",
+    "health",
+    "interoperability"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "related": [
+    "openehr-indigenous-lineage",
+    "indigenous-data-governance-standards",
+    "indigenous-health-data-evaluation-question",
+    "health-interoperability",
+    "openehr-data-sovereignty-fit"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
+    }
+  ],
+  "question_status": "testing",
+  "sources": [],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/",
+  "json_url": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"What would Indigenous data sovereignty require of an openEHR-based shared health record.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/",
+    "url": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/",
+    "identifier": "openehr-indigenous-data-sovereignty-question",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

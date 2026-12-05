@@ -1,0 +1,80 @@
+{
+  "id": "health-clinical-systems",
+  "type": "resource",
+  "title": "Clinical systems and public health platforms",
+  "summary": "Open-source and public health platforms for clinical care, aggregate reporting and supply chains. Compare an open standard, an open-source implementation and a vendor offering separately.",
+  "notes": "For historical evidence on functionality and user performance, see Comparison of open-source EHR systems.",
+  "topics": [
+    "health",
+    "open-source"
+  ],
+  "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "event": "ehrcon26",
+  "sources": [
+    {
+      "id": "src-7f0c6ce72f",
+      "url": "https://www.open-emr.org/",
+      "position": "Ambulatory EHR and practice management, including scheduling and billing."
+    },
+    {
+      "id": "src-a406895b2e",
+      "url": "https://openmrs.org/",
+      "position": "Modular medical record platform for building and adapting clinical workflows."
+    },
+    {
+      "id": "src-a11d7b5968",
+      "url": "https://www.bahmni.org/",
+      "position": "Hospital information system built around OpenMRS. Review its approach to connecting clinical workflows with laboratory and other hospital services."
+    },
+    {
+      "id": "src-c5b07450ee",
+      "url": "https://www.gnuhealth.org/",
+      "position": "Health and hospital information system and related digital health components."
+    },
+    {
+      "id": "src-ca7f65f585",
+      "url": "https://librehealth.io/",
+      "position": "Umbrella for health IT projects. Check activity at the individual repository before comparing options."
+    },
+    {
+      "id": "src-c7f9b36f37",
+      "url": "https://www.digitalpublicgoods.net/r/care",
+      "position": "Digital Public Goods Registry entry for the CARE health platform. See also Open Healthcare Network."
+    },
+    {
+      "id": "src-1998240011",
+      "url": "https://ohc.network/",
+      "position": "Digital Public Goods Registry entry for the CARE health platform. See also Open Healthcare Network."
+    },
+    {
+      "id": "src-c634e25fa4",
+      "url": "https://dhis2.org/",
+      "position": "Health information platform for aggregate reporting, surveillance, and individual-level programs through Tracker."
+    },
+    {
+      "id": "src-0a1e1a797a",
+      "url": "https://openlmis.org/",
+      "position": "Logistics management information system for health supply chains."
+    },
+    {
+      "id": "src-b60e41bcc3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517630/",
+      "position": "For historical evidence on functionality and user performance, see Comparison of open-source EHR systems. For commercial market context, see Epic and Oracle Health."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/health-clinical-systems/",
+  "json_url": "https://mgifford.github.io/oln/records/health-clinical-systems/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-clinical-systems/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Clinical systems and public health platforms.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/health-clinical-systems/",
+    "url": "https://mgifford.github.io/oln/records/health-clinical-systems/",
+    "identifier": "health-clinical-systems",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

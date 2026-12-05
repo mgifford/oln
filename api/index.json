@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "node": "mgifford-oln",
+  "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+  "transport": "streamable-http",
+  "protocol_versions": [
+    "2024-11-05",
+    "2025-06-18",
+    "2025-11-25"
+  ],
+  "authentication": "none",
+  "read_only": true,
+  "tools": [
+    "search_records",
+    "get_record",
+    "list_records",
+    "recent_changes",
+    "list_topics",
+    "list_sources",
+    "get_source",
+    "get_manifest",
+    "get_neighbors",
+    "find_paths",
+    "find_shared_sources",
+    "get_graph_metrics"
+  ],
+  "resources": [
+    "oln://llms.txt",
+    "oln://resources.json",
+    "oln://sources.json",
+    "oln://federation.json",
+    "oln://topics.json",
+    "oln://snapshot.json"
+  ],
+  "documentation": "https://mgifford.github.io/oln/api/",
+  "records": "https://mgifford.github.io/oln/records/index.json",
+  "snapshot": "d0894112a905.71b16e089e34"
+}

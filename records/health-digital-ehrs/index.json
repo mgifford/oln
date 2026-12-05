@@ -1,0 +1,40 @@
+{
+  "id": "health-digital-ehrs",
+  "type": "practice",
+  "title": "Open digital health and electronic health records",
+  "summary": "A curated map of open digital health and EHR resources, separated by purpose: clinical systems, interoperability standards, national programmes, oversight, and data governance. The resources are not interchangeable and should be assessed separately.",
+  "notes": "Clinical applications support care delivery. Repositories store structured records. Exchange standards define interfaces. Analytics models support research and reporting. A standard, an implementation and a hosted offering have different owners, licences and evidence, so assess each on its own terms.\n\nEach section below is a separate record. Use the comparison questions before choosing a system, and record which sources were actually checked rather than assuming a listed resource still says what it said when it was added.",
+  "topics": [
+    "health",
+    "open-source",
+    "interoperability"
+  ],
+  "next_steps": "Add evidence when a specific comparison is actually tested, and keep the comparison questions current.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "related": [
+    "health-clinical-systems",
+    "health-interoperability",
+    "health-public-implementations",
+    "health-us-federal-ehr",
+    "health-indigenous-data-governance",
+    "health-procurement-accessibility-ai",
+    "health-community-care",
+    "health-comparison-questions"
+  ],
+  "event": "ehrcon26",
+  "sources": [],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/health-digital-ehrs/",
+  "json_url": "https://mgifford.github.io/oln/records/health-digital-ehrs/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-digital-ehrs/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Open digital health and electronic health records.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/health-digital-ehrs/",
+    "url": "https://mgifford.github.io/oln/records/health-digital-ehrs/",
+    "identifier": "health-digital-ehrs",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "ehrcon26-summary",
+  "type": "lesson",
+  "title": "EHRcon26: what the conference covered",
+  "summary": "The openEHR International conference in Amsterdam, 22-23 September 2026, brought together clinicians, modellers, developers and vendors around interoperability, patient-centred records, sustainability, the European Health Data Space and agentic AI. This page collects the published recap, the programme and the node's related health records.",
+  "notes": "EHRcon26 was the annual openEHR International conference, held at the Meervaart Theatre in Amsterdam on 22 and 23 September 2026, with a modelling workshop on 21 September.\n\nThe published conference recap describes a programme covering interoperability, patient-centred care, sustainability, the European Health Data Space and agentic AI. It reports, among other positions, a claim that national shared care records are being built on openEHR in Catalonia, Greece, Ireland and Slovenia; Ireland's Shared Care Record presented by HSE alongside MyHealth@IE; an argument from Nictiz that funders should pay for maintenance rather than one-off projects; and a composable stack combining openEHR REST, HL7 FHIR and SMART-on-FHIR with an AI layer. These are reported positions from the source, not findings verified by this node.\n\nThe records linked from this event are a reading list assembled around the conference: clinical systems, interoperability standards, national programmes, Indigenous data governance, procurement and community care. They are not a session-by-session account, and none of them records what any individual said.\n\nOne photographed slide reads EDUCATION, RESEARCH, PRACTICE / MODELLING GOVERNANCE / ARCHITECTURE / STANDARDS. It looks like a map of the community's work rather than a claim, which is why it is linked rather than quoted as a finding.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source"
+  ],
+  "next_steps": "Add a personal takeaway only when it can be attributed to a session, a speaker or a conversation, and keep reported positions attributed to the published recap.",
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "related": [
+    "health-digital-ehrs",
+    "health-clinical-systems",
+    "health-interoperability",
+    "health-public-implementations",
+    "health-us-federal-ehr",
+    "health-indigenous-data-governance",
+    "health-procurement-accessibility-ai",
+    "health-community-care",
+    "health-comparison-questions"
+  ],
+  "event": "ehrcon26",
+  "sources": [
+    {
+      "id": "src-51a63b9767",
+      "url": "https://openehr.org/ehrcon26/",
+      "position": "Event page: dates, venue, and the workshop on 21 September."
+    },
+    {
+      "id": "src-8a704379b5",
+      "url": "https://openehr.org/ehrcon26/programme/",
+      "position": "Published recap describing the programme, sessions and positions reported here."
+    },
+    {
+      "id": "src-afa4fde53c",
+      "url": "https://www.flickr.com/photos/mgifford/55551774395/in/datetaken/",
+      "position": "Photograph of a slide mapping the community's areas of work."
+    },
+    {
+      "id": "src-8ba5939f0a",
+      "url": "https://www.flickr.com/photos/mgifford/55550368577/in/datetaken/",
+      "position": "Photograph from the conference; no text was legible."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/ehrcon26-summary/",
+  "json_url": "https://mgifford.github.io/oln/records/ehrcon26-summary/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/ehrcon26-summary/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"EHRcon26: what the conference covered.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/ehrcon26-summary/",
+    "url": "https://mgifford.github.io/oln/records/ehrcon26-summary/",
+    "identifier": "ehrcon26-summary",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "beda-mcp-fhir-tools",
+  "type": "project",
+  "title": "MCP FHIR Tools (Beda Software)",
+  "summary": "MCP FHIR Tools is an Apache-2.0 collection of Model Context Protocol servers for FHIR data, published under Beda Software with a CSIRO copyright notice. It contains three packages: fhir-tools for resource validation and UUID generation, au-fhir-tools for fictional Australian healthcare identifiers, and tx-tools for FHIR terminology code lookup. The README documents stdio and SSE modes.",
+  "notes": "What the repository says. The README describes a collection of tools for working with FHIR data, designed for use with large language models through the Model Context Protocol. It lists three packages: fhir-tools (FHIR resource validation and UUID generation), au-fhir-tools (Australian-specific identifiers) and tx-tools (terminology lookup). The package READMEs give Claude Desktop and Goose configuration examples; the repository supports a stdio command and an SSE web server. The root README carries a CSIRO copyright notice and Apache-2.0 licence.\n\nThe Australian identifier tools. The au-fhir-tools README says it generates valid but fictional HPI-I, HPI-O, IHI, Medicare and DVA numbers that pass checksum validation. That is useful for testing and dangerous outside it: generated identifiers must never be presented as real patient or provider identifiers.\n\nThe terminology tool. tx-tools looks up clinical codes from text descriptions through a FHIR terminology server. Its README gives a default server of https://tx.ontoserver.csiro.au/fhir and allows TX_SERVER to point elsewhere. The record does not establish which server or value sets a user would have permission to query.\n\nWhat was not done. The repository was not cloned, the servers were not started and no tool was called. The README's existence is not evidence that a package is maintained, complete or safe. The CSIRO copyright and the Beda Software organisation suggest a relationship with CSIRO/Sparked that should be asked about, not inferred.\n\nEditorial reading, not a source claim. This is directly relevant to OLN's own MCP and FHIR work: it is a worked example of exposing validation, identifier and terminology operations as tools rather than as prose. It also illustrates the risk of an identifier generator being mistaken for a source of real identifiers.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "ai",
+    "licensing"
+  ],
+  "next_steps": "Clone the repository and run its tests; start the stdio server and call each tool with a known FHIR resource; check which terminology server and value sets are authorised; confirm the CSIRO/Beda Software relationship and current maintenance; never use generated identifiers as real patient or provider identifiers.",
+  "review_status": "approved",
+  "licence": "Apache-2.0",
+  "captured_at": "2026-12-05",
+  "updated_at": "2026-12-05",
+  "related": [
+    "beda-software",
+    "health-interoperability",
+    "fhir-openehr-shared-vocabulary",
+    "sparked-csiro",
+    "snomed-ct"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the repository README and the three package READMEs from the main branch on 5 December 2026. The repository was not cloned, the packages were not installed or run, and no tool was called. Licence and copyright are as stated in the README; the LICENSE file was not read for this record.",
+  "claims": [
+    {
+      "id": "mcp-fhir-tools-purpose",
+      "text": "MCP FHIR Tools is a collection of Model Context Protocol servers for working with FHIR data, with three packages: fhir-tools, au-fhir-tools and tx-tools."
+    },
+    {
+      "id": "mcp-fhir-tools-packages",
+      "text": "fhir-tools validates FHIR resources and generates UUIDs; au-fhir-tools generates fictional Australian healthcare identifiers; tx-tools looks up terminology codes through a FHIR terminology server."
+    },
+    {
+      "id": "mcp-fhir-tools-licence",
+      "text": "The repository is Apache-2.0 and its root README carries a CSIRO copyright notice."
+    },
+    {
+      "id": "mcp-fhir-tools-transport",
+      "text": "The repository documents stdio and SSE server modes."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the repository and package READMEs and drafted this pending record",
+      "at": "2026-12-05"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-4b7807b3ad",
+      "url": "https://github.com/beda-software/mcp-fhir-tools",
+      "title": "beda-software/mcp-fhir-tools",
+      "position": "Repository metadata: 'A collection of tools for working with FHIR data, designed to be used with Large Language Models via the Model Context Protocol'; Apache-2.0; created 3 October 2025; last pushed 23 November 2026.",
+      "revision": "metadata and main README read 2026-12-05"
+    },
+    {
+      "id": "src-275de28b0b",
+      "url": "https://github.com/beda-software/mcp-fhir-tools/blob/main/fhir-tools/README.md",
+      "title": "fhir-tools README",
+      "position": "Describes FHIR resource validation against the official FHIR validator and UUID v4 generation, with stdio and SSE usage.",
+      "revision": "main branch, read 2026-12-05"
+    },
+    {
+      "id": "src-80500113e7",
+      "url": "https://github.com/beda-software/mcp-fhir-tools/blob/main/au-fhir-tools/README.md",
+      "title": "au-fhir-tools README",
+      "position": "Describes generators for fictional Australian HPI-I, HPI-O, IHI, Medicare and DVA identifiers that pass checksum validation.",
+      "revision": "main branch, read 2026-12-05"
+    },
+    {
+      "id": "src-dd4e1db628",
+      "url": "https://github.com/beda-software/mcp-fhir-tools/blob/main/tx-tools/README.md",
+      "title": "tx-tools README",
+      "position": "Describes clinical code lookup through a FHIR terminology server; default TX_SERVER is https://tx.ontoserver.csiro.au/fhir.",
+      "revision": "main branch, read 2026-12-05"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/",
+  "json_url": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"MCP FHIR Tools (Beda Software).\" Mike Gifford | Open Learning Network, 2026-12-05. https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/",
+    "url": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/",
+    "identifier": "beda-mcp-fhir-tools",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

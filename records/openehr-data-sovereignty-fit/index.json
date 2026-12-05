@@ -1,0 +1,165 @@
+{
+  "id": "openehr-data-sovereignty-fit",
+  "type": "resource",
+  "title": "openEHR as a substrate for Indigenous data authority: a first fit test",
+  "summary": "openEHR provides strong provenance and versioning: imported data can carry a feeder audit, committed changes carry audit details and contributions, and objects are versioned. It models access control as an EHR-wide settings object, but the rules and consent it contains are supplied by the implementation. Collective authority and benefit are governance requirements the specification does not model.",
+  "topics": [
+    "health",
+    "indigenous-health",
+    "data-governance",
+    "interoperability"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "related": [
+    "openehr-indigenous-lineage",
+    "indigenous-data-rights-foundations",
+    "openehr-indigenous-data-sovereignty-question",
+    "indigenous-health-data-evaluation-question",
+    "health-interoperability"
+  ],
+  "verification": "partially-verified",
+  "verification_note": "Read the openEHR EHR, Common and AQL specifications. The mapping to CARE and OCAP is this node's analysis, not a claim made by openEHR. It tests the specifications, not any particular implementation.",
+  "claims": [
+    {
+      "id": "provenance-carried",
+      "text": "openEHR carries provenance: imported data can carry a feeder audit, committed change carries audit details and contributions, and objects are versioned."
+    },
+    {
+      "id": "access-is-settings",
+      "text": "openEHR models access control as an EHR-wide settings object; the rules and consent it contains are supplied by the implementation, not the specification."
+    },
+    {
+      "id": "collective-authority-unmodelled",
+      "text": "CARE Authority to Control and OCAP ownership and control are collective governance requirements; openEHR has no concept of a Nation or community as the data authority."
+    },
+    {
+      "id": "secondary-use-is-policy",
+      "text": "AQL makes cross-record and historical queries technically easy; whether a query is permitted is a policy decision the query language does not make."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-2ea6e50561",
+      "url": "https://specifications.openehr.org/releases/RM/latest/ehr.html",
+      "title": "openEHR EHR Information Model",
+      "position": "Defines EHR_ACCESS as an access-control settings object, Contributions as change-set audits, and versioned compositions. GEHR requirements included medico-legal traceability, audit and secondary uses."
+    },
+    {
+      "id": "src-7cd8fdf88a",
+      "url": "https://specifications.openehr.org/releases/RM/latest/common.html",
+      "title": "openEHR Common Information Model",
+      "position": "Defines FEEDER_AUDIT for data received from other systems, AUDIT_DETAILS and contributions for committal, attestations, and versioning semantics."
+    },
+    {
+      "id": "src-649e9a58aa",
+      "url": "https://specifications.openehr.org/releases/QUERY/latest/AQL.html",
+      "title": "openEHR Archetype Query Language (AQL)",
+      "position": "Declarative queries over archetype-based data, including historical versions. It says nothing about who is permitted to ask."
+    },
+    {
+      "id": "src-a6f22b8d5a",
+      "url": "https://www.gida-global.org/careprinciples",
+      "title": "CARE Principles for Indigenous Data Governance",
+      "position": "Collective Benefit, Authority to Control, Responsibility and Ethics."
+    },
+    {
+      "id": "src-a12fce471f",
+      "url": "https://fnigc.ca/ocap-training/",
+      "title": "First Nations principles of OCAP®",
+      "position": "Ownership, Control, Access and Possession for First Nations data in Canada."
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://specifications.openehr.org/releases/RM/latest/common.html",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "FEEDER_AUDIT records the originating and feeder systems for imported data; AUDIT_DETAILS records committal; change control versions each object.",
+      "limitations": "A specification: it defines structures, not whether an implementation uses them.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "provenance-carried"
+    },
+    {
+      "url": "https://specifications.openehr.org/releases/RM/latest/ehr.html",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "Contributions document change-sets and compositions are versioned.",
+      "limitations": "A specification.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "provenance-carried"
+    },
+    {
+      "url": "https://specifications.openehr.org/releases/RM/latest/ehr.html",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "EHR_ACCESS is described as an object containing access control settings for the record.",
+      "limitations": "The specification provides the container; the policy content is implementation-defined.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "access-is-settings"
+    },
+    {
+      "url": "https://www.gida-global.org/careprinciples",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "'Authority to Control' is one of the four CARE principles.",
+      "limitations": "Principles, not an enforceable standard.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "collective-authority-unmodelled"
+    },
+    {
+      "url": "https://fnigc.ca/ocap-training/",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "summary": "Ownership and control are two of the four OCAP principles for First Nations data in Canada.",
+      "limitations": "A Canadian First Nations framework; other Nations have their own protocols.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "collective-authority-unmodelled"
+    },
+    {
+      "url": "https://specifications.openehr.org/releases/QUERY/latest/AQL.html",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "AQL is a declarative query language over archetype data, including historical versions.",
+      "limitations": "A query language has no notion of permission or purpose.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "secondary-use-is-policy"
+    },
+    {
+      "url": "https://www.gida-global.org/careprinciples",
+      "type": "standard",
+      "stance": "supports",
+      "summary": "CARE asks who benefits and who authorises use, questions AQL cannot answer.",
+      "limitations": "Principles, not an enforceable standard.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "secondary-use-is-policy"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/",
+  "json_url": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"openEHR as a substrate for Indigenous data authority: a first fit test.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/",
+    "url": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/",
+    "identifier": "openehr-data-sovereignty-fit",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

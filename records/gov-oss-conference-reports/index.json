@@ -1,0 +1,82 @@
+{
+  "id": "gov-oss-conference-reports",
+  "type": "resource",
+  "title": "Conference reports, slides, and recordings",
+  "summary": "Conference proceedings and recordings on public-sector open source, funding models and digital commons.",
+  "topics": [
+    "open-source",
+    "government"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-27eae1408c",
+      "url": "https://www.un.org/digital-emerging-technologies/sites/www.un.org.techenvoy/files/OPSOs_for_Good_2024_Conference_Report.pdf",
+      "position": "Proceedings and recommendations on OSPOs as institutional capacity, collaboration across sectors, and funding and governance for digital public goods. The recommendations reflect the conference's discussions."
+    },
+    {
+      "id": "src-53446cadbc",
+      "url": "https://unite.un.org/en/news/open-source-week-2026-forging-future-digital-cooperation",
+      "position": "The UN's post-event recap of work on open-source infrastructure and cooperation."
+    },
+    {
+      "id": "src-eabcd7c9a0",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/news/event-key-takeaways-spotlight-ospos-public-sector",
+      "position": "Interoperable Europe's post-event takeaways on how public-sector OSPOs are organized and what they do."
+    },
+    {
+      "id": "src-f6a0424ce5",
+      "url": "https://axiom.org/slides/launch-2026",
+      "position": "A public briefing on the foundation's approach to encoding tax and benefit policy in executable, auditable rules."
+    },
+    {
+      "id": "src-0c98787737",
+      "url": "https://archive.fosdem.org/2025/schedule/track/funding/",
+      "position": "Session materials and recordings on public and private funding models for open-source maintenance."
+    },
+    {
+      "id": "src-34c0db42d5",
+      "url": "https://video.fosdem.org/2025/k3601/",
+      "position": "Session materials and recordings on public and private funding models for open-source maintenance."
+    },
+    {
+      "id": "src-dd26749b6f",
+      "url": "https://opensource.siemens.io/events/2024/slides/Matthias_St%C3%BCrmer_The_new_Swiss_Law_-_Public_Money_Public_Code.pdf",
+      "position": "Conference slides explaining the Swiss federal approach to making government software available as open source."
+    },
+    {
+      "id": "src-51f3690581",
+      "url": "https://news.typo3.com/article/how-to-fund-the-four-freedoms-report-from-wordcamp-europe-2024",
+      "position": "A published report from WordCamp Europe 2024 on sustainable funding across open-source CMS communities."
+    },
+    {
+      "id": "src-34c68ba795",
+      "url": "https://commons.ngi.eu/2025/03/13/webinar-series-report-public-policies-for-digital-commons/",
+      "position": "NGI Commons' report compiling findings from its webinar series on public policy."
+    },
+    {
+      "id": "src-bc648033b3",
+      "url": "https://commons.ngi.eu/2025/12/04/digital-commons-policy-summit-2025-europe-moves-from-why-to-how-on-digital-commons-adoption/",
+      "position": "A published recap of European examples of adopting and sustaining digital commons."
+    },
+    {
+      "id": "src-bfd77d4c7f",
+      "url": "https://www.un.org/digital-emerging-technologies/sites/www.un.org.techenvoy/files/OSPOs_for_Good_Report_1.pdf",
+      "position": "Proceedings from the first symposium, including discussion of open-source coordination and collaboration across institutions."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/",
+  "json_url": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Conference reports, slides, and recordings.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/gov-oss-conference-reports/",
+    "url": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/",
+    "identifier": "gov-oss-conference-reports",
+    "snapshot": "d0894112a905.71b16e089e34"
+  },
+  "snapshot": "d0894112a905.71b16e089e34"
+}

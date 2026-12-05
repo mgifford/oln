@@ -1,0 +1,93 @@
+# Mike Gifford | Open Learning Network
+
+> Public learning about accessibility, Drupal, sustainability, open source and AI-assisted work.
+
+An independent node of the Open Learning Network: a public, review-gated knowledge commons about digital accessibility, web sustainability, open standards, digital public infrastructure, digital public goods, structured knowledge and digital health interoperability. Records keep their sources, claims, disagreements, typed relationships and verification state separate, and the node publishes its knowledge graph and source provenance for people and agents.
+
+Canonical site: https://mgifford.github.io/oln/
+Record index: https://mgifford.github.io/oln/records/index.json
+Topics: https://mgifford.github.io/oln/topics.json
+Snapshot: https://mgifford.github.io/oln/snapshot.json
+
+MCP endpoint: https://oln-mcp.mike-gifford.workers.dev/mcp (Streamable HTTP, read-only, no account)
+API and AI access: https://mgifford.github.io/oln/api/
+Server Card (experimental): https://mgifford.github.io/oln/server-card.json
+Registry manifest: https://mgifford.github.io/oln/server.json
+
+## Read first
+
+- [Record index](https://mgifford.github.io/oln/records/index.json): every approved record with id, title, summary, topic, verification, canonical URL, JSON and Markdown links.
+- [Full records](https://mgifford.github.io/oln/resources.json): sources, claims, evidence, relations and provenance. This is the single public knowledge export.
+- [Topic index](https://mgifford.github.io/oln/topics.json): labels, descriptions and counts.
+- [Source catalogue](https://mgifford.github.io/oln/sources.json): every cited source and the records that cite it.
+- [Recent changes](https://mgifford.github.io/oln/changes.json) and [snapshot](https://mgifford.github.io/oln/snapshot.json).
+- [Federation manifest](https://mgifford.github.io/oln/federation.json): node identity, counts, snapshot and MCP endpoint.
+- [Knowledge graph](https://mgifford.github.io/oln/graph/manifest.json): relationships between records, sources, topics and claims. The manifest describes each edge type; `suggestions.json` holds candidates, not findings.
+- [Sitemap](https://mgifford.github.io/oln/sitemap.xml) for canonical HTML pages.
+- [Skill guidance](https://mgifford.github.io/oln/skills/index.json): reviewed notes about externally maintained skills, each naming the upstream revision it was read at. A skill sheet is a reviewed note, not a package. Nothing there is installable.
+
+## Browse
+
+- [Knowledge library](https://mgifford.github.io/oln/) · [Records](https://mgifford.github.io/oln/records/) · [Topics](https://mgifford.github.io/oln/topics/) · [Sources](https://mgifford.github.io/oln/sources.html)
+- [Disagreements](https://mgifford.github.io/oln/disagreements.html) · [Gaps](https://mgifford.github.io/oln/gaps.html) · [Connections](https://mgifford.github.io/oln/connections.html) · [Contribute](https://mgifford.github.io/oln/contribute.html)
+- [Agent instructions](https://mgifford.github.io/oln/agents.md) · [API and AI access](https://mgifford.github.io/oln/api/)
+
+- [Repository](https://github.com/mgifford/oln) · [Governance](https://github.com/mgifford/oln/blob/main/governance/GOVERNANCE.md) · [Agent guide](https://github.com/mgifford/oln/blob/main/AGENTS.md) · [MCP guide](https://github.com/mgifford/oln/blob/main/docs/MCP.md)
+- [Fabric interop](https://github.com/mgifford/oln/blob/main/docs/FABRIC.md): try a reviewed guidance sheet as a Fabric pattern, and what is not tested.
+
+## MCP
+
+Remote read-only MCP server (Streamable HTTP, no install, no account): https://oln-mcp.mike-gifford.workers.dev/mcp
+It answers from the approved public records on this site and cannot write.
+
+Add it to Claude Code:
+
+```sh
+claude mcp add --transport http oln https://oln-mcp.mike-gifford.workers.dev/mcp
+```
+
+Or add this entry to a client that reads an `mcpServers` list:
+
+```json
+{"mcpServers":{"oln":{"url":"https://oln-mcp.mike-gifford.workers.dev/mcp"}}}
+```
+
+Tools the server listed on 2026-12-05, with its own descriptions (the live `tools/list` reply is authoritative):
+
+- `search_records`: Search approved public records by text and optional topic.
+- `get_record`: Get one approved public record by id.
+- `list_topics`: List topics with the number of approved records in each.
+- `list_sources`: List unique sources, optionally filtered by text (default 20, at most 100; read oln://sources.json for the whole catalogue).
+- `get_source`: Get one source and the records that cite it.
+- `get_manifest`: Get the federation manifest for this node.
+- `get_neighbors`: List graph neighbors of a record (default 20, at most 100).
+- `find_paths`: Find simple paths between two records (default 3 paths of up to 4 hops; at most 10 paths of 6 hops). The search stops after a fixed amount of work, so a long or crowded path may not be found.
+- `find_shared_sources`: List sources a record shares with other records.
+- `get_graph_metrics`: Get graph counts and the content fingerprint.
+
+The same list, with server info and capabilities, as JSON: https://mgifford.github.io/oln/.well-known/mcp.json
+
+Argument limits and resources are on the [API page](https://mgifford.github.io/oln/api/) and in the [registry manifest](https://mgifford.github.io/oln/server.json).
+Read-only MCP server (stdio, no writes) for local tools: clone https://github.com/mgifford/oln, then run `python3 scripts/oln_mcp.py --root .` in the clone. Client configuration: [MCP guide](https://github.com/mgifford/oln/blob/main/docs/MCP.md).
+
+## Citation
+
+Cite the record page (for example https://mgifford.github.io/oln/records/<record-id>/), not only a search result. The record JSON includes `citation.text`, a stable identifier and, when available, the snapshot id.
+
+## Review and verification
+
+- `review_status: approved` means a person published the record; it does not mean the content was independently verified.
+- `verification`: `unverified`, `partially-verified` or `verified`; read `verification_note` and evidence limitations.
+- `evidence[].stance` keeps a source position separate from OLN's reading.
+- `relations[].status`: `documented` has a claim with supporting evidence; `proposed` and `hypothesis` are not findings.
+
+## Governance and licensing
+
+Records, annotations and compiled descriptions are CC-BY-SA-4.0. Software is AGPL-3.0-only. Linked sources keep their own licences. Approval is editorial publication, not verification.
+
+## Limits
+
+- Pending, private and team-scoped records are not in these files.
+- A snapshot shows what was published at that point; sources may change.
+- `llms.txt` is a proposed convention. It does not guarantee search visibility, MCP discovery or inclusion in any AI system.
+- 87 approved records, 466 unique sources.
