@@ -2,7 +2,7 @@
   "id": "ocl-online-services",
   "type": "resource",
   "title": "OCL Online: free public terminology, an authenticated API and paid plans",
-  "summary": "OCL Online is the hosted instance of the OCL toolkit. Public terminology browsing and publishing are free, but the API now requires an account and plan: an anonymous request to the CIEL organisation returned HTTP 403. Paid Community, Pro, Team and Enterprise plans add quotas, private repositories, the FHIR terminology service and MCP access. Content is owned by its publishers and governed by each repository licence; paid OCL services are proprietary.",
+  "summary": "OCL Online is the hosted instance of the OCL toolkit. Public terminology browsing and publishing are free, but the API now requires an account and plan: an anonymous request to the CIEL organisation returned HTTP 403. A free Community plan covers public terminology; paid Pro, Team and Enterprise plans add quotas, private repositories, the FHIR terminology service and MCP access. Content is owned by its publishers and governed by each repository licence; paid OCL services are proprietary.",
   "topics": [
     "health",
     "interoperability",
