@@ -1,6 +1,6 @@
 {
   "record_id": "gdhf-2026-exhibit-leads",
-  "status": "pending",
+  "status": "applied",
   "base": "9ec94f34321bef49ec64a264d54e4e55ad5509d8c06cbce83876142115501e96",
   "base_status": "approved",
   "created_at": "2026-12-04",
@@ -291,5 +291,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-05",
+  "applied_at": "2026-12-05",
+  "applied_by": "Mike Gifford"
 }

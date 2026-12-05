@@ -3,7 +3,7 @@
   "type": "practice",
   "title": "Questions for comparing systems",
   "summary": "Six questions for comparing health systems: scope, interoperability, portability, maintenance, governance and accessibility, and modernization.",
-  "notes": "**Scope.** Which workflows are supported directly, and which depend on separate systems for identity, labs, prescribing, billing, scheduling, reporting, or patient access?\n\n**Interoperability.** Which versions, profiles, terminology bindings, and mappings are implemented? Can you demonstrate exchange and reimport with representative synthetic data?\n\n**Portability.** Can an organization export records, attachments, audit history, and configuration in documented formats? Who can reproduce the deployment and operate it after a contract ends?\n\n**Maintenance.** Who governs the project, and where are its licenses, release histories, security policies, and deployment documentation? What is the support model for each component?\n\n**Governance and accessibility.** Who controls access and secondary use? What evidence exists from accessibility testing and from clinical and patient workflows in comparable settings?\n\n**Modernization.** For upgrades to a running system, what evidence supports the migration, coexistence, rollback, downtime, and data reconciliation plans?",
+  "notes": "Scope. Which workflows are supported directly, and which depend on separate systems for identity, labs, prescribing, billing, scheduling, reporting, or patient access?\n\nInteroperability. Which versions, profiles, terminology bindings, and mappings are implemented? Can you demonstrate exchange and reimport with representative synthetic data?\n\nPortability. Can an organization export records, attachments, audit history, and configuration in documented formats? Who can reproduce the deployment and operate it after a contract ends?\n\nMaintenance. Who governs the project, and where are its licenses, release histories, security policies, and deployment documentation? What is the support model for each component?\n\nGovernance and accessibility. Who controls access and secondary use? What evidence exists from accessibility testing and from clinical and patient workflows in comparable settings?\n\nModernization. For upgrades to a running system, what evidence supports the migration, coexistence, rollback, downtime, and data reconciliation plans?",
   "topics": [
     "health",
     "procurement"
@@ -14,13 +14,20 @@
   "sources": [],
   "evidence": [],
   "next_steps": "Answer these per system and keep the evidence with the answer.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-05",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Maintainer instruction 2026-11-29. Link check the same day: 77 ok, 5 blocked (401/403/429), 4 unreachable from this network, 0 not-found. Summaries were drafted from the compiled source document for this import."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05",
+      "by": "Mike Gifford",
+      "note": "Formatting-only: removed literal Markdown bold markers from notes; no factual change.",
+      "change": "update"
     }
   ],
   "event": "ehrcon26"

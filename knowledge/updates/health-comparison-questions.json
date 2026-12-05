@@ -1,6 +1,6 @@
 {
   "record_id": "health-comparison-questions",
-  "status": "pending",
+  "status": "applied",
   "base": "adcae617c2a4922b4e5893e608d2bf009321de70090c2ca71ce8e07d68c9d89c",
   "base_status": "approved",
   "created_at": "2026-12-05",
@@ -10,5 +10,7 @@
   "set_fields": {
     "notes": "Scope. Which workflows are supported directly, and which depend on separate systems for identity, labs, prescribing, billing, scheduling, reporting, or patient access?\n\nInteroperability. Which versions, profiles, terminology bindings, and mappings are implemented? Can you demonstrate exchange and reimport with representative synthetic data?\n\nPortability. Can an organization export records, attachments, audit history, and configuration in documented formats? Who can reproduce the deployment and operate it after a contract ends?\n\nMaintenance. Who governs the project, and where are its licenses, release histories, security policies, and deployment documentation? What is the support model for each component?\n\nGovernance and accessibility. Who controls access and secondary use? What evidence exists from accessibility testing and from clinical and patient workflows in comparable settings?\n\nModernization. For upgrades to a running system, what evidence supports the migration, coexistence, rollback, downtime, and data reconciliation plans?"
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-05",
+  "applied_at": "2026-12-05",
+  "applied_by": "Mike Gifford"
 }
