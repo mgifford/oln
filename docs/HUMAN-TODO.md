@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, the Open Contracting resources in item 6, the roadmap review in item 7, and the US spelling policy in item 8. Last written 2026-12-05.
+Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, and the US spelling policy in item 8. Last written 2026-12-05.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -213,13 +213,15 @@ to be read and its `position` and limitations recorded.
 ## 7. Review the roadmap and set the manual review gate
 
 The capability work has run ahead of the human review queue. On 2026-12-05 `doctor` reports
-**145 records (87 approved, 58 pending) and 9 staged updates**; issue #45 still says 8 staged
+**145 records (87 approved, 58 pending) and 7 staged updates**; issue #45 still says 8 staged
 updates, so it is stale. `docs/STATUS.md` and `HANDOVER.md` have drifted from the measured counts.
 
 **Decide:**
-- **What is next?** The 2026-11-29 roadmap put evidence/verification first; that capability now
-  exists. The realistic next milestone is clearing the review queue, not starting M5
-  reflection/questions, M6 multi-audience sharing or M7 federation. Record the choice.
+- **What is next?** Settled on 2026-12-05 in
+  `docs/adr/0023-review-queue-before-capability.md`: the review queue is the milestone and weekly
+  reflection is a practice that rides on it. No new capability block starts until the terminology
+  and GovStack records have a decision or a named deferral. This bullet no longer asks for the
+  choice.
 - **Which cluster gets the first block?** Clinical terminology (13), GovStack (31), GDHF/health
   (7) or the remainder. The terminology and GovStack records carry the highest licence and
   compliance consequence; the GDHF records are the ones only the maintainer can check against
@@ -234,10 +236,11 @@ updates, so it is stale. `docs/STATUS.md` and `HANDOVER.md` have drifted from th
 **Manual checks before confidence:**
 - Done: `workers/mcp` is deployed and verified. The Inspector and `npm run verify` see 12
   tools, natural-language search and record-page citations; re-run after future changes.
-- Decide whether the applied day-three `gdhf-2026-summary` change should replace the pending
-  update now on `main`. The applied version is preserved in the `discoverability` branch and in
-  `local/gdhf-2026-summary-applied.patch`; do not merge it without reading the difference.
-- Update or close issue #45; its "8 staged updates" is now 14.
+- The day-three `gdhf-2026-summary` staged update was applied on 2026-12-05, so that decision is
+  made. An alternative version is preserved in the `discoverability` branch and in
+  `local/gdhf-2026-summary-applied.patch`; it was not merged. Compare it and discard it if it
+  adds nothing.
+- Update or close issue #45; its "8 staged updates" is now 7.
 - Keyboard walk and at least one screen-reader pass on `/`, `/api/`, a record page and the
   topics index. The axe run is not a conformance claim.
 - Owner actions: origin-root `robots.txt` and sitemap, GitHub repository topics, MCP Registry

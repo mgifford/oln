@@ -633,5 +633,18 @@
     "licence": "Apache-2.0",
     "cadence": "monthly",
     "enabled": true
+  },
+  {
+    "id": "who-smart-guidelines",
+    "type": "web",
+    "url": "https://www.who.int/teams/digital-health-and-innovation/smart-guidelines",
+    "topics": [
+      "health",
+      "interoperability"
+    ],
+    "trust": "canonical",
+    "cadence": "monthly",
+    "enabled": true,
+    "note": "WHO's programme page for SMART Guidelines; the source of the who-smart-guidelines record."
   }
 ]
