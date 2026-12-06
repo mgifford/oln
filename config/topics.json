@@ -11,6 +11,11 @@
       "description": "AI-assisted research and work, evaluation methods, governance and the limits of automated checks."
     },
     {
+      "id": "ai-commons",
+      "label": "AI Commons",
+      "description": "Shared health AI work under the AI Commons name: the Open Health Stack Software Foundation's AI Commons pillar (evals, Health MCPs, verifiable AI with WHO) and the AI Commons for Global Health. The two share a name and partners but are described separately."
+    },
+    {
       "id": "assistive-technology",
       "label": "Assistive technology",
       "description": "Tools and interfaces that disabled people use, and what they require of the systems around them."
@@ -87,6 +92,11 @@
       "id": "licensing",
       "label": "Licensing",
       "description": "Content, software and model licences, and what they permit for reuse and redistribution."
+    },
+    {
+      "id": "open-health-stack",
+      "label": "Open Health Stack",
+      "description": "The Open Health Stack Software Foundation, hosted by the Linux Foundation: its FHIR Foundations libraries, the OHS Player reference toolkit and its AI Commons pillar, with the code, governance and deployments behind them."
     },
     {
       "id": "open-source",

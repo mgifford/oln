@@ -1,0 +1,22 @@
+{
+  "record_id": "gdhf-2026-ohs-foundation-session",
+  "status": "pending",
+  "base": "aad97f2ad9eb92b80f4d2cd1ca5af74d822acec97aeadf694e35e09b073b9e64",
+  "base_status": "approved",
+  "created_at": "2026-12-06",
+  "origin": "add the open-health-stack and ai-commons topics, at the maintainer's request",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source",
+      "ai",
+      "accessibility",
+      "open-health-stack",
+      "ai-commons"
+    ]
+  },
+  "updated_at": "2026-12-06"
+}

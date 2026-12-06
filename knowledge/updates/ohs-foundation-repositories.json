@@ -1,0 +1,21 @@
+{
+  "record_id": "ohs-foundation-repositories",
+  "status": "pending",
+  "base": "b5915167351dc94429e043ee7da2475bf8095be0fff1f3cdeafa64f34ea329a6",
+  "base_status": "approved",
+  "created_at": "2026-12-06",
+  "origin": "add the open-health-stack and ai-commons topics, at the maintainer's request",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "topics": [
+      "health",
+      "interoperability",
+      "open-source",
+      "ai",
+      "accessibility",
+      "open-health-stack"
+    ]
+  },
+  "updated_at": "2026-12-06"
+}
