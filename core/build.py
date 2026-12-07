@@ -99,7 +99,10 @@ CSS = TOKENS_CSS + (
     '.site-nav a[aria-current="page"]{background:var(--soft);color:var(--accent);'
     'font-weight:700}'
     '.header-tools{grid-area:theme;display:flex;align-items:center;gap:.5rem;'
-    'justify-self:end}'
+    'justify-self:end;flex-wrap:wrap}'
+    '.theme-control{flex-wrap:wrap;max-width:100%}'
+    '@media (max-width:36rem){.header-bar{grid-template-columns:1fr;'
+    'grid-template-areas:"brand" "nav" "theme"}.header-tools{justify-self:start}}'
     '.repo-link{display:inline-grid;place-items:center;width:44px;height:44px;'
     'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
     'color:var(--text);text-decoration:none}'
@@ -126,7 +129,7 @@ CSS = TOKENS_CSS + (
     '.stats strong{font-size:1.3rem;color:var(--text);margin-inline-end:.25rem}'
     '.discovery-strip{margin-block:2rem 0}'
     '.page-body ul.discovery-links{display:grid;gap:.6rem;list-style:none;margin:0;padding:0;'
-    'grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));max-width:none}'
+    'grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));max-width:none}'
     '.discovery-links a{display:block;height:100%;padding:.8rem .9rem;border:1px solid var(--line);'
     'border-radius:.8rem;background:var(--surface);text-decoration:none}'
     '.discovery-links a:hover{border-color:var(--accent)}'
@@ -135,7 +138,7 @@ CSS = TOKENS_CSS + (
     '.discovery-links span{display:block;color:var(--muted);font-size:.82rem}'
     '.topics{margin-block:2.5rem 0}'
     '.page-body ul.topic-grid{display:grid;gap:.8rem;list-style:none;margin:0;padding:0;'
-    'grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));max-width:none}'
+    'grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));max-width:none}'
     '.topic-card{height:100%;padding:1rem 1.1rem;border:1px solid var(--line);'
     'border-radius:.9rem;background:var(--surface)}'
     '.topic-card h3{margin:0 0 .35rem;font-size:1.05rem}'
@@ -1185,7 +1188,8 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
          _plural(total, 'approved record', 'approved records')),
         (f'{prefix}topics/index.html', 'Topics', _plural(topic_count, 'subject', 'subjects')),
         (f'{prefix}sources.html', 'Sources', _plural(source_count, 'cited URL', 'cited URLs')),
-        (f'{prefix}events/index.html', 'Events', _plural(len(events or {}), 'gathering', 'gatherings')),
+        (f'{prefix}events/index.html', 'Events',
+         _plural(len(events or {}), 'gathering', 'gatherings')),
         (f'{prefix}connections.html', 'Connections', 'shared sources and relations'),
         (f'{prefix}gaps.html', 'Gaps', 'where review is needed'),
         (f'{prefix}disagreements.html', 'Disagreements', 'where sources differ'),

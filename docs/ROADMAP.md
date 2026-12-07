@@ -17,7 +17,7 @@ which sequences the evidence-centred retrieval work.
 | Validation | 0 errors, 1 accepted warning |
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 150 pages; homepage 68,461 B / 17,247 B gzip; 3,065 B inline JS; 0 external assets |
+| Site | 150 pages; homepage 68,680 B / 17,292 B gzip; 3,065 B inline JS; 0 external assets |
 | Tests | 530 (528 on `main` at the close-out, plus two search regression tests) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
@@ -70,7 +70,7 @@ Done:
 
 Open:
 
-- Keyboard and screen-reader pass over the theme group and search; contrast, forced colours and zoom have not been checked since the 2026-12-07 interface work.
+- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done.
 - MCP Registry publication: a registry search for `io.github.mgifford/oln` returns no server on 2026-12-07.
 - Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.
 
@@ -82,8 +82,8 @@ Open:
 | E2 | Homepage becomes a compact overview; `/records/` becomes the full static index; Search in the shared navigation | done |
 | E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | done, with known gaps: topic/verification/sort parameters, and verification state on result cards |
 | E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
-| E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | partial: build, search and theme tests exist; there is no browser runtime guard, forced-colours, reflow or zoom pass |
-| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | partial: homepage size, inline JS and request count are recorded; search payload and query timing are not |
+| E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | done: `scripts/browser_smoke.py` covers search and Back, the theme buttons, 320px reflow, 200% text and forced colours; keyboard and screen-reader testing remains Track D |
+| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 68,680 B / 17,292 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
 | E7 | The handover's "Stage E": topic collections and the discovery strip | done: the homepage has a Discover strip including Events, described topic cards, and topic pages now add related subjects and open questions |
 
 ## Order
@@ -91,7 +91,7 @@ Open:
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
 1. **Human review:** A3 (31 GovStack records), then the 15 non-GovStack pending records and A5/issue #45.
-2. **Agent capability work:** finish E5/E6 (browser runtime guard, forced colours, reflow/zoom, search timing), then B2–B5. E7 is done: the homepage has a Discover strip with Events and described topic cards, and topic pages add related subjects and open questions.
+2. **Agent capability work:** B2–B5. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
 3. **Owner:** Track D's keyboard/screen-reader pass and MCP Registry publication.
 
 That order follows the 2026-12-07 handover, which put Stage E and Track D first. A3 remains the
