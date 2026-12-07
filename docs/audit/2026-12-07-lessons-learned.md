@@ -119,8 +119,8 @@ are worth more than a broken suite with momentum behind it.
 ## What is still open
 
 Stage E (topic collections, discovery strip); Track D (MCP Registry, origin-root `robots.txt`
-and sitemap); an axe scan and a screen-reader pass (contrast, forced colours, zoom); the search
-result cap is not disclosed; the licence caveats on 13 records are provisional by design; 67
-merged local branches, five unmerged branches and two stashes remain to review. No-JavaScript
+and sitemap); an axe scan and a screen-reader pass (contrast, forced colours, zoom); the licence
+caveats on 13 records are provisional by design; 63 merged local branches, four unmerged
+branches and two stashes remain to review. No-JavaScript
 support is no longer a requirement: JavaScript is permitted, and progressive enhancement is
 preferred only where it is cheap (ADR 0002, amended 2026-12-07).

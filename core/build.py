@@ -1207,7 +1207,9 @@ _FIND_SCRIPT = """
   var node;
   while ((node = walker.nextNode())) {
     var parent = node.parentElement;
-    if (!parent || parent.closest('script, style, mark')) continue;
+    // Skip chrome and the in-page contents: the breadcrumb repeats the title and the
+    // contents nav repeats the headings, so the first match must not be either of them.
+    if (!parent || parent.closest('script, style, mark, nav')) continue;
     var at = node.nodeValue.toLowerCase().indexOf(lower);
     if (at < 0) continue;
     var range = document.createRange();
@@ -1233,18 +1235,22 @@ _SEARCH_SCRIPT = """
   var list = document.getElementById('search-results');
   var data = null;
   function terms(value) {
-    // A quoted phrase is one term, spaces included; everything else is split on letters,
-    // numbers, dots and hyphens, so GPL-3.0 and openEHR stay whole.
-    var text = String(value || '').toLowerCase();
+    // A double-quoted phrase is one term, spaces included; everything else is split on
+    // letters, numbers, dots, hyphens and apostrophes, so GPL-3.0, openEHR and don't stay
+    // whole. Single quotes are not phrase delimiters because they are common in words.
+    var text = String(value || '').toLowerCase().replace(/[’]/g, "'");
     var phrases = [];
-    var quoted = /"([^"]+)"|'([^']+)'/g;
+    var quoted = /"([^"]+)"/g;
     var found;
     while ((found = quoted.exec(text))) {
-      var phrase = (found[1] || found[2] || '').trim();
+      var phrase = (found[1] || '').trim();
       if (phrase) phrases.push(phrase);
     }
     var rest = text.replace(quoted, ' ');
-    return phrases.concat(rest.match(/[\\p{L}\\p{N}._-]+/gu) || []);
+    var words = (rest.match(/[\\p{L}\\p{N}._'’-]+/gu) || [])
+      .map(function (word) { return word.replace(/^['’-]+|['’-]+$/g, ''); })
+      .filter(Boolean);
+    return phrases.concat(words);
   }
   function load() {
     if (data) return Promise.resolve(data);
@@ -1264,7 +1270,7 @@ _SEARCH_SCRIPT = """
     (record.sources || []).forEach(function (source) {
       parts.push(source.title || '', source.url || '', source.position || '');
     });
-    return parts.join(' ').toLowerCase();
+    return parts.join(' ').toLowerCase().replace(/[’]/g, "'");
   }
   function matches(record, wanted) {
     var body = textOf(record);
@@ -1351,9 +1357,13 @@ _SEARCH_SCRIPT = """
       });
       found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
         || (a.title || '').localeCompare(b.title || ''); });
-      showResults(found.slice(0, 100), wanted);
-      status.textContent = found.length + (found.length === 1 ? ' record' : ' records')
-        + ' match “' + query + '”.';
+      var shown = found.slice(0, 100);
+      showResults(shown, wanted);
+      status.textContent = found.length > shown.length
+        ? 'Showing the first ' + shown.length + ' of ' + found.length
+          + ' records matching “' + query + '”.'
+        : found.length + (found.length === 1 ? ' record' : ' records')
+          + ' match “' + query + '”.';
       if (!found.length) status.textContent = 'No records match “' + query + '”.';
     }).catch(function (error) {
       status.textContent = 'Search could not load the record list (' + error.message + ').';
@@ -1371,6 +1381,7 @@ _SEARCH_SCRIPT = """
     input.value = params.get('q') || '';
     type.value = params.get('type') || '';
     if (input.value) render();
+    else { list.textContent = ''; status.textContent = 'Enter one or more words.'; }
   });
   var initial = new URLSearchParams(location.search);
   input.value = initial.get('q') || '';

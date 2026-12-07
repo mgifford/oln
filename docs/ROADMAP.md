@@ -1,8 +1,8 @@
 # Roadmap
 
-Dated 2026-12-05. This is a working order, not a promise. It changes only with a commit, and
-the counts in it are measurements, not targets — run `python3 scripts/oln.py doctor` for current
-figures.
+Originally dated 2026-12-05; refreshed 2026-12-07. This is a working order, not a promise. It
+changes only with a commit, and the counts in it are measurements, not targets — run
+`python3 scripts/oln.py doctor` and `python3 scripts/oln.py graph stats` for current figures.
 
 Two documents govern it: [ADR 0023](adr/0023-review-queue-before-capability.md), which makes the
 review queue the gate for publication, and [ADR 0024](adr/0024-evidence-centred-retrieval.md),
@@ -12,16 +12,17 @@ which sequences the evidence-centred retrieval work.
 
 | | |
 |---|---|
-| Records | 145 — 87 approved public, 58 pending |
-| Staged updates | 7 pending, 34 applied |
+| Records | 146 — 100 approved public, 46 pending (31 GovStack, 9 GDHF, 6 other) |
+| Staged updates | 0 (44 applied in total) |
 | Validation | 0 errors, 1 accepted warning |
-| Graph | 737 nodes, 1,323 edges, 37 suggestions, 165 claims, 91 public+approved evidence |
-| Published | `/claims.json` (165 claims) with `#claim-…` anchors on record pages |
-| Tests | 508 |
+| Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
+| Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
+| Site | 150 pages; homepage 66,259 B / 16,681 B gzip; 3,065 B inline JS; 0 external assets |
+| Tests | 530 (528 on `main` at the close-out, plus two search regression tests) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
-`stance: challenges`**, and 101 approved claims are shown without their public approved
-evidence because that evidence is still pending.
+`stance: challenges`**, and 144 of the 208 claims have no linked evidence in the public graph.
+The pending queue is now concentrated: GovStack (31), GDHF (9) and six other records.
 
 ## Track A — the publication gate
 
@@ -29,21 +30,25 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 
 | | Step | State |
 |---|---|---|
-| A1 | Decide the seven staged updates | worksheet ready in `docs/review/block-1-staged-updates-2026-12-05.md` |
-| A2 | Terminology block, 13 records | not started; unblocks the held `fhir-openehr-shared-vocabulary` update |
-| A3 | GovStack block, 31 records | not started; needs named deferrals for what will not be decided |
-| A4 | GDHF/health (7) and the remainder (7) | not started; poster-derived records need the maintainer |
-| A5 | Refresh counts, close issue #45 | after A1–A4 |
+| A1 | Decide the seven staged updates | done: the queue is empty; 44 updates have been applied in total |
+| A2 | Terminology block, 13 records | done: approved in pull request 114, with the recorded licence caveat |
+| A3 | GovStack block, 31 records | open and not started; needs named deferrals for what will not be decided |
+| A4 | GDHF/health and the remainder | mostly done: 9 GDHF and 6 other records remain pending; the GDHF event page shows 19 approved records |
+| A5 | Refresh counts, close issue #45 | counts refreshed; issue #45 is still open and still says "58 pending records and 7 staged updates" |
+
+The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-international-patient-summary`,
+`health-kill-the-clipboard`, `language-data-clear-global-common-voice`, `obo-foundry` and
+`upstream-community-mapping`.
 
 ## Track B — evidence-centred retrieval (ADR 0024)
 
 | | Step | State |
 |---|---|---|
-| B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | not started |
-| B2 | `get_research_bundle`, with snapshot-pin detection | after B1 |
-| B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | after B1 |
-| B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | after B3 |
-| B5 | Retrieval quality report: 13 representative tasks, calls and response size | after B1–B4 |
+| B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | done: both tools are in the 14-tool Worker `a1ea31fc`, the shared schema and both test suites |
+| B2 | `get_research_bundle`, with snapshot-pin detection | not started |
+| B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | not started |
+| B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | not started |
+| B5 | Retrieval quality report: 13 representative tasks, calls and response size | not started; C4 measured cost, not answer quality |
 
 ## Track C — first-amendment leftovers
 
@@ -52,32 +57,45 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 | C1 | `verify.mjs` identifies the server and fails early on a mismatch | done |
 | C2 | Snapshot diagnostics; document `resources_verified` null/false/true | done |
 | C3 | Source and citation role assessment; uncommon-connection hypotheses | done |
-| C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | in progress: byte accounting and the lean mode measured (67 → 27 calls); the seven-task run and the bundle estimate remain |
+| C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | done: the post-deploy run and the decision are in `docs/analysis/retrieval-cost-2026-12-07.md`; lean mode took the first task from 67 to 27 calls and the seven-task set from 181 to 63; no batch tool is justified |
+
+## Track D — owner and release (not for an agent)
+
+Done:
+
+- The draft review pull request #75 is merged.
+- The 660 KB homepage decision is resolved: the homepage is 66,259 B.
+- The GitHub repository has topics: accessibility, digital-health, interoperability, knowledge-graph, mcp, open-learning-network and open-source.
+- The origin-root `robots.txt` allows `/oln/`, and the root sitemap includes `https://mgifford.github.io/oln/sitemap.xml`.
+
+Open:
+
+- Keyboard and screen-reader pass over the theme group and search; contrast, forced colours and zoom have not been checked since the 2026-12-07 interface work.
+- MCP Registry publication: a registry search for `io.github.mgifford/oln` returns no server on 2026-12-07.
+- Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.
 
 ## Track E — human-first search and appearance
-
-A specification received 2026-12-07: a prominent search form on the homepage and in the shared
-navigation, a `search.html` page with URL parameters, dependency-free client-side search over
-`resources.json`, and a System/Light/Dark appearance control on every page, to WCAG 2.2 AA.
-
-It is a capability block, not a record change, so ADR 0023's amendment permits it. It touches
-ADR 0002 (no-JS-first site), so it starts with an amendment to that ADR rather than a new one.
-
-Sequenced after C4. The ADR 0002 amendment is written; the implementation has not started.
 
 | | Step | State |
 |---|---|---|
 | E1 | ADR 0002 amendment and this plan | done |
-| E2 | Homepage becomes a compact overview; `/records/` becomes the full static index; Search in the shared navigation | not started |
-| E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | not started |
-| E4 | Appearance control on every page: System / Light / Dark, early application, no flash | not started |
-| E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | not started |
-| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | not started |
+| E2 | Homepage becomes a compact overview; `/records/` becomes the full static index; Search in the shared navigation | done |
+| E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | done, with known gaps: topic/verification/sort parameters, and verification state on result cards |
+| E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
+| E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | partial: build, search and theme tests exist; there is no browser runtime guard, forced-colours, reflow or zoom pass |
+| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | partial: homepage size, inline JS and request count are recorded; search payload and query timing are not |
+| E7 | The handover's "Stage E": topic collections and the discovery strip | open: the homepage still uses compact topic chips rather than described topic cards, topic pages are plain listings, and the discovery strip is not defined |
 
-## Track D — owner and release (not for an agent)
+## Order
 
-Keyboard and screen-reader pass; MCP Registry publication; origin-root `robots.txt` and sitemap;
-GitHub repository topics; the 660 KB homepage decision; merge or close the draft review PR #75.
+The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
+
+1. **Human review:** A3 (31 GovStack records), then the 15 non-GovStack pending records and A5/issue #45.
+2. **Agent capability work:** E7 (topic collections and discovery strip), then the E5/E6 gaps; B2–B5 are unblocked after B1 but are not sequenced ahead of E7.
+3. **Owner:** Track D's keyboard/screen-reader pass and MCP Registry publication.
+
+That order follows the 2026-12-07 handover, which put Stage E and Track D first. A3 remains the
+largest publication gate, but it needs a person to read the sources; no agent work can clear it.
 
 ## Deliberately not on the roadmap
 
@@ -87,8 +105,3 @@ GitHub repository topics; the 660 KB homepage decision; merge or close the draft
   It is the largest gap in the public library and no tool fixes it.
 - **Filling the queue with new records.** A growing pending queue is an editorial choice, not
   progress.
-
-## Order
-
-A1, B1, A2 in that order unless the owner says otherwise. C is small and can ride along with
-any of them. D is the owner's.

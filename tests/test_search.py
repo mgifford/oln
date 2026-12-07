@@ -1,7 +1,7 @@
 import pathlib, tempfile, unittest
 
 from core.build import build
-from tests.support import node, record
+from tests.support import node, record, record_page
 
 
 class TestSearchPage(unittest.TestCase):
@@ -44,6 +44,21 @@ class TestSearchPage(unittest.TestCase):
         self.assertIn('resources.json', pages['search.html'])
         self.assertNotIn('Hidden one', pages['records/index.html'])
 
+    def test_back_to_an_empty_query_clears_the_previous_results(self):
+        pages = self.build_site([record(id='alpha', title='Alpha',
+                                        review_status='approved')])
+        self.assertIn(
+            "else { list.textContent = ''; status.textContent = 'Enter one or more words.'; }",
+            pages['search.html'])
+
+    def test_record_highlight_skips_the_breadcrumb_and_contents_nav(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='alpha', title='Alpha',
+                                   review_status='approved')])
+            build(root)
+            page = record_page(root, 'alpha')
+            self.assertIn("parent.closest('script, style, mark, nav')", page)
+
 
 class TestPublishedSearchFeatures(unittest.TestCase):
     def test_published_page_contains_the_features_we_claim(self):
@@ -63,7 +78,9 @@ class TestPublishedSearchFeatures(unittest.TestCase):
             # function declaration shadows the first one and the page loops forever.
             self.assertEqual(page.count('function render('), 1)
             self.assertIn('function showResults(rows, wanted)', page)
-            self.assertIn('showResults(found.slice(0, 100), wanted)', page)
+            self.assertIn('var shown = found.slice(0, 100);', page)
+            self.assertIn('showResults(shown, wanted)', page)
+            self.assertIn('Showing the first ', page)
 
 
 if __name__ == '__main__':

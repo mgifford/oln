@@ -8,11 +8,11 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-07, `main` at `7fcfc34` |
+| Measured | 2026-12-07, `main` at `1b84db0` |
 | Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
 | Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
 | Sources with a readable title | 296 of the 517 unique URLs in approved records |
-| Evidence items | 279 across 100 approved records, 91 of them approved (in 23 records) and drawn in the graph |
+| Evidence items | 280 across 100 approved records, 91 of them approved (in 23 records) and drawn in the graph |
 | Verification | Approved: 17 partially verified, 83 unverified (41 with none recorded), 0 verified. Pending: 1 partially verified, 45 unverified |
 | Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); 12 of the open ones are pending review |
 | Experiments | 2: 1 supported (approved), 1 inconclusive (pending, the GovStack MCP server test) |
@@ -64,7 +64,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Skill reviews open | 3, in `docs/HUMAN-TODO.md`. Each needs a person to read the upstream at its pinned revision; no field records a review that found nothing to change |
 | Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Skill inventory | Implemented and tested: `skill-inventory` reads each approved collection at its pinned revision and writes `reports/skills/<id>.json` (name, "use when" description, licence, version, path, hash). 64 skill files across three collections; 2 without front matter; 9 duplicated names in zivtech. Catalogue, not adoption; network only on demand; reports committed |
-| Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Ten approved projects and three skill records name no typed surface yet; six projects are pending (ADR 0018, 2026-12-04) |
+| Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Seventeen approved projects and three skill records name no typed surface yet; two projects are pending (ADR 0018, 2026-12-04) |
 | Typed relations | Implemented and tested (ADR 0020, proposed): eleven relation types with `documented`, `proposed` or `hypothesis` status, version, date and `drafted_by`; documented relations must name a claim with supporting evidence; an optional subject lets a map record link one upstream identifier to another. Rendered on cards under "not a finding" headings for proposals, exported, and drawn as graph edges. Used by 11 approved and 17 pending records (2026-12-07): 66 relations, 18 documented, 46 proposed and 2 hypotheses |
 | Upstream inventories | Implemented and tested (ADR 0021, proposed): `repo-inventory` lists an organisation's public repositories with SPDX licences, an activity band and changes since the last listing; `mcp-probe` lists an MCP server's tools, resources and prompts without calling any. Run once each, for GovStack (81 repositories; one server with four tools, one of which writes upstream). On demand only; reports committed |
 | GovStack knowledge | 32 pending records (2026-12-04): 31 GovStack records, among them 2 disagreements and 12 questions, and a reusable lesson, after pull requests 41 and 43. 2 Git repositories tracked. Pull request 46 (the public compliance list as evidence) is merged. Backlog in `docs/audit/2026-12-04-govstack-backlog.md`; questions for GovStack drafted in `docs/audit/2026-12-04-govstack-questions.md` |
