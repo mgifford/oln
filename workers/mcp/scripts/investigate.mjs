@@ -13,12 +13,14 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 
 const args = process.argv.slice(2);
-const options = { follow: 1, maxRecords: 40 };
+const options = { follow: 1, maxRecords: 40, lean: false };
 const terms = [];
 for (const arg of args) {
   const match = arg.match(/^--(follow|max-records)=(\d+)$/);
   if (match) {
     options[match[1] === 'follow' ? 'follow' : 'maxRecords'] = Number(match[2]);
+  } else if (arg === '--lean') {
+    options.lean = true;
   } else if (arg.startsWith('--')) {
     console.error(`unknown option ${arg}`);
     process.exit(2);
@@ -51,6 +53,7 @@ const started = Date.now();
 const startedAt = new Date(started).toISOString();
 let calls = 0;
 const timings = {};
+const bytes = {};
 
 async function call(name, toolArgs) {
   calls += 1;
@@ -59,6 +62,8 @@ async function call(name, toolArgs) {
     const result = await client.callTool({ name, arguments: toolArgs });
     timings[name] = (timings[name] ?? 0) + (performance.now() - begin);
     const text = result.content?.find((item) => item.type === 'text')?.text;
+    const size = text === undefined ? JSON.stringify(result).length : Buffer.byteLength(text);
+    bytes[name] = (bytes[name] ?? 0) + size;
     return text === undefined ? result : JSON.parse(text);
   } catch (error) {
     return { error: String(error?.message ?? error) };
@@ -115,6 +120,7 @@ for (let depth = 0; depth <= options.follow; depth += 1) {
   transcript.layers.push({ depth, ids: layer });
   const next = [];
   for (const id of layer) {
+    if (options.lean) continue;
     const neighbours = await call('get_neighbors', { id, limit: 100 });
     transcript.neighbors[id] = neighbours;
     if (Array.isArray(neighbours)) {
@@ -124,7 +130,7 @@ for (let depth = 0; depth <= options.follow; depth += 1) {
     }
     transcript.shared_sources[id] = await call('find_shared_sources', { id });
   }
-  frontier = next;
+  frontier = options.lean ? [] : next;
 }
 
 const firsts = [...new Set(Object.values(byTerm).map((ids) => ids[0]).filter(Boolean))];
@@ -161,6 +167,8 @@ transcript.snapshot = {
   snapshots_used: [...new Set([startSnapshot, endSnapshot].filter(Boolean))],
 };
 transcript.calls = calls;
+transcript.bytes_by_tool = Object.fromEntries(Object.entries(bytes).sort());
+transcript.bytes_total = Object.values(bytes).reduce((sum, value) => sum + value, 0);
 transcript.elapsed_ms = finished - started;
 transcript.tool_ms = Object.fromEntries(Object.entries(timings)
   .map(([name, ms]) => [name, Math.round(ms)]));
