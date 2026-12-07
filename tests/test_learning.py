@@ -3,7 +3,7 @@ import json, pathlib, tempfile, unittest
 from core.build import build
 from core.cli import main
 from core.validate import validate_record, validate_tree
-from tests.support import node, record
+from tests.support import node, record, record_page
 
 
 class TestQuestionLifecycle(unittest.TestCase):
@@ -80,13 +80,13 @@ class TestExperiments(unittest.TestCase):
                        limitations='One source only.'),
             ])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'exp')
             self.assertIn('Experiment', html)
             self.assertIn('<dt>Hypothesis</dt>', html)
             self.assertIn('It is true.', html)
             self.assertIn('<dt>Result</dt>', html)
             self.assertIn('supported', html)
-            self.assertIn('href="index.html#q"', html)
+            self.assertIn('href="../q/"', html)
             self.assertIn('Is it true?', html)
 
 

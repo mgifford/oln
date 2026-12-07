@@ -20,8 +20,8 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
-| Tests | 523, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 149 HTML pages (100 canonical record pages), 0 external asset requests; homepage 211,400 B uncompressed / 55,635 B gzip; 3,586 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
+| Tests | 524, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Site | static, 149 HTML pages (100 canonical record pages), 0 external asset requests; homepage 66,679 B uncompressed / 16,662 B gzip; 3,586 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
 | Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (140 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 14 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
 | Software licence | AGPL-3.0-only (`LICENSE`) |

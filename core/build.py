@@ -489,7 +489,8 @@ def _record_href(prefix, record_id, record_base=None):
 
 
 def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None,
-                   neighborhood=None, edges=None, record_base=None, include_title=True):
+                   neighborhood=None, edges=None, record_base=None, include_title=True,
+                   compact=False):
 
     head, sub = f'h{level}', f'h{level + 1}'
     verification = r.get('verification', 'unverified')
@@ -548,6 +549,18 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             parts.append(f'<a href="{prefix}topics/{topic_id}.html">'
                          f'{esc(registry.get(topic_id, topic))}</a>')
         topics = '<p>Topics: ' + ', '.join(parts) + '</p>'
+    if compact:
+        href = esc(f'{prefix}records/{r["id"]}/')
+        card_meta = [item for item in meta
+                     if not item.startswith(('Licence:', 'AI-assisted:',
+                                             'Imported from'))]
+        return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
+                f'<{head}><a href="{href}">{esc(r["title"])}</a></{head}>'
+                f'<p class="meta">{". ".join(card_meta)}.</p>'
+                f'{_needs_review_html(r)}'
+                f'<p>{esc(r["summary"])}</p>{topics}'
+                f'<p class="meta"><a href="{href}">Read the record</a></p>'
+                '</article>')
     notes = _paragraphs(r['notes']) if r.get('notes') else ''
     related = ''
     if r.get('related'):
@@ -857,14 +870,15 @@ def _records_index(cfg, rows, preview, registry, snapshot=None,
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         cards = ''.join(
             _render_record(row, '../', registry, events, 3, titles,
-                           neighborhood=(neighborhood or {}).get(row['id']), edges=edges)
+                           neighborhood=(neighborhood or {}).get(row['id']), edges=edges,
+                           compact=True)
             for row in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
     items = ''.join(sections)
     body = (f'<h2>All approved records</h2><p>{len(rows)} approved public record'
             f'{"" if len(rows) == 1 else "s"}. Each has a stable page, a JSON '
-            f'representation and a Markdown representation. The knowledge library also '
-            f'keeps <a href="../index.html">the full collection</a>.</p>'
+            f'representation and a Markdown representation. The homepage shows a '
+            f'selection by type.</p>'
             f'<p><a href="index.json">JSON index</a> · <a href="index.md">Markdown index</a>'
             + (f' · snapshot <code>{esc(snapshot)}</code>' if snapshot else '')
             + f'</p>{items}')
@@ -1094,8 +1108,7 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
         shown = by_type[kind][:3]
         cards = ''.join(_render_record(r, prefix, registry, events, 3, titles,
-                                       neighborhood=(neighborhoods or {}).get(r['id']),
-                                       edges=edges)
+                                       compact=True)
                         for r in shown)
         more = ''
         if len(by_type[kind]) > len(shown):
@@ -1141,13 +1154,16 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
         f'<button type="submit">Search</button> '
         f'<p><a href="{prefix}records/index.html">Browse all {count_text}</a>, '
         f'or <a href="{prefix}search.html">search by type</a>.</p></form>')
+    library = (f'<section class="library" aria-labelledby="library">'
+               f'<h2 id="library">Knowledge library</h2>'
+               f'<p>Every record names its public sources. Positions are recorded per '
+               f'source; they are not merged into a single conclusion.</p>{body_records}'
+               '</section>')
     body = (stats +
             search_form +
             topic_nav +
+            library +
             _home_intro(cfg, rows, registry or {}) +
-            f'<h2>Knowledge library</h2>'
-            f'<p>Every record names its public sources. Positions are recorded per source; '
-            f'they are not merged into a single conclusion.</p>{body_records}'
             f'<script>const q=document.querySelector("#search"),k=document.querySelector("#kind");'
             f'const f=document.querySelector("#filters");if(f)f.hidden=false;'
             f'function apply(){{let n=0;document.querySelectorAll("article").forEach(a=>{{'

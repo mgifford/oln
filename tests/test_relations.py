@@ -188,7 +188,8 @@ class RelationOutputTests(unittest.TestCase):
             items = exported['records'] if isinstance(exported, dict) else exported
             product = next(r for r in items if r['id'] == 'product')
             self.assertEqual(product['relations'][0]['type'], 'tested-against')
-            self.assertIn('Relations: documented', (site / 'index.html').read_text())
+            self.assertIn('Relations: documented',
+                          (site / 'records/product/index.html').read_text())
 
 
 if __name__ == '__main__':

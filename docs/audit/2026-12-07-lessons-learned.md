@@ -59,7 +59,7 @@ pull request 108.
 
 The homepage target was measured (723,260 → 35,194 bytes) before the change, and the safe version
 measured 212,912 during the session; the state before the interface refresh built to 199,954
-bytes (149 pages), and the refreshed page is 211,400. A size is only comparable with its
+bytes (149 pages), and the refreshed page is 66,679. A size is only comparable with its
 command and commit recorded: `site/` is gitignored, so the number cannot be reproduced from
 the repository alone. C4's lean pattern cut calls 65% with a
 flag rather than a new tool. The rate limit on the Worker shaped the earlier 185-call report and

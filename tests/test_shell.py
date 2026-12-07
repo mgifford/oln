@@ -39,6 +39,15 @@ class TestShell(unittest.TestCase):
         search = self.build_site()['search.html']
         self.assertIn('<h1>Search</h1>', search)
 
+    def test_homepage_cards_are_compact_and_link_to_the_record(self):
+        index = self.build_site()['index.html']
+        start = index.index('<article')
+        article = index[start:index.index('</article>', start)]
+        self.assertIn('<h3><a href="records/alpha/">Alpha</a></h3>', article)
+        self.assertIn('A sample summary.', article)
+        self.assertIn('Read the record', article)
+        self.assertNotIn('Sources and positions', article)
+
     def test_record_page_has_breadcrumb_and_contents_column(self):
         page = self.build_site()['records/alpha/index.html']
         self.assertLess(page.index('class="breadcrumb"'), page.index('<h1'))

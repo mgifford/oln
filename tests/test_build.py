@@ -2,7 +2,7 @@ import json, pathlib, tempfile, unittest
 
 from core.build import build
 from core.model import iter_records
-from tests.support import node, record
+from tests.support import node, record, record_page
 
 
 class TestBuild(unittest.TestCase):
@@ -43,7 +43,7 @@ class TestBuild(unittest.TestCase):
             build(root)
             exported = json.loads((root / 'site/resources.json').read_text())
             self.assertEqual(exported[0]['sources'][0]['role'], 'repository')
-            page = (root / 'site/index.html').read_text()
+            page = record_page(root, 'typed')
             self.assertIn('<span class="meta">repository</span>', page)
 
     def test_llms_txt_lists_the_machine_files(self):
@@ -152,14 +152,18 @@ class TestBuild(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [hostile, quoting])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
-            self.assertNotIn('<script>alert(1)</script>', html)
-            self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt;', html)
-            self.assertNotIn('onerror=alert(2)>', html)
-            self.assertNotIn('javascript:alert(3)', html)
-            self.assertIn('No public source recorded.', html)
-            self.assertIn('&amp;b=&quot;&gt;&lt;script&gt;', html)
-            self.assertNotIn('<b>not markup</b>', html)
+            hostile_page = record_page(root, 'hostile')
+            self.assertNotIn('<script>alert(1)</script>', hostile_page)
+            self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt;', hostile_page)
+            start = hostile_page.index('<article')
+            article = hostile_page[start:hostile_page.index('</article>', start)]
+            self.assertNotIn('<img src=x', article)
+            self.assertIn('&lt;img src=x onerror=alert(2)&gt;', article)
+            self.assertNotIn('javascript:alert(3)', article)
+            self.assertIn('No public source recorded.', article)
+            self.assertNotIn('<b>not markup</b>', article)
+            self.assertIn('&amp;b=&quot;&gt;&lt;script&gt;',
+                          record_page(root, 'quoting'))
 
     def test_ai_assistance_labels_are_escaped(self):
         assisted = record(id='assisted', review_status='approved',
@@ -168,7 +172,7 @@ class TestBuild(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [assisted])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'assisted')
             self.assertNotIn('<img src=x', html)
             self.assertIn('AI-assisted: &lt;img src=x onerror=alert(1)&gt; (m&lt;b&gt;)', html)
 
@@ -239,7 +243,7 @@ class TestBuild(unittest.TestCase):
             root = node(d, [record(id='listed', review_status='approved',
                                    notes='Lead line:\n- first\n- second')])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'listed')
             self.assertIn('<p>Lead line:</p><ul><li>first</li><li>second</li></ul>', html)
 
 

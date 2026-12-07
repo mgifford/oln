@@ -3,7 +3,7 @@ import json, tempfile, unittest
 from core.build import build
 from core.cli import main
 from core.validate import validate_record
-from tests.support import node, record
+from tests.support import node, record, record_page
 
 CLAIMS = [{'id': 'one', 'text': 'The first assertion.'},
           {'id': 'two', 'text': 'The second assertion.'}]
@@ -50,7 +50,7 @@ class TestClaimReconciliation(unittest.TestCase):
             root = node(d, [record(id='r', title='R', review_status='approved',
                                    claims=claims)])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'r')
             self.assertIn('Difference: open', html)
             self.assertIn('Node A reads this differently', html)
 
