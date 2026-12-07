@@ -65,6 +65,16 @@ CSS = TOKENS_CSS + (
 )
 
 
+
+def _landing(cfg, title, lede, links, preview, prefix=''):
+    items = ''.join(
+        f'<li><a href="{esc(href if href.startswith(("http://", "https://")) else prefix + href)}">'
+        f'{esc(label)}</a> — {esc(description)}</li>'
+        for href, label, description in links)
+    body = f'<h2>{esc(title)}</h2><p>{esc(lede)}</p><ul>{items}</ul>'
+    return _page(cfg, title, body, title, preview, prefix, 'public', heading=title, lede=lede)
+
+
 def records(root, preview=False, audience='public', filter_unpublished=True):
     """Exported record shapes, filtered by audience scope and review status."""
     result, ids = [], set()
@@ -119,15 +129,19 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
     return result
 
 
+NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Explore',
+              'Sources': 'Explore', 'Connections': 'Explore', 'Gaps': 'Learning',
+              'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
+              'Events': 'Learning', 'API and AI access': 'About', 'Contribute': 'Contribute',
+              'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning'}
+
+
 def _nav(cfg, current, preview, prefix=''):
+    current = NAV_GROUPS.get(current, current)
     repo = cfg.get('repository', '')
-    items = [('index.html', 'Knowledge library'), ('search.html', 'Search'),
-             ('records/index.html', 'Records'),
-             ('topics/index.html', 'Topics'), ('sources.html', 'Sources'),
-             ('api/index.html', 'API and AI access'), ('events/index.html', 'Events'),
-             ('guides/index.html', 'Guides'), ('skills/index.html', 'Skills'),
-             ('disagreements.html', 'Disagreements'), ('connections.html', 'Connections'),
-             ('gaps.html', 'Gaps'), ('contribute.html', 'Contribute')]
+    items = [('index.html', 'Home'), ('search.html', 'Search'),
+             ('explore.html', 'Explore'), ('learning.html', 'Learning'),
+             ('contribute.html', 'Contribute'), ('about.html', 'About')]
     if repo:
         items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
         items.append((repo, 'Repository'))
@@ -2174,6 +2188,33 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                edges=edges, neighborhoods=neighborhoods),
         encoding='utf-8')
     (out / 'search.html').write_text(_search(cfg, preview, audience, rows), encoding='utf-8')
+    (out / 'explore.html').write_text(_landing(
+        cfg, 'Explore', 'Every approved record, the topics that group them, the sources they '
+        'cite and the connections between them.',
+        [('records/index.html', 'All records', 'the full collection, grouped by type'),
+         ('topics/index.html', 'Topics', 'browse by subject'),
+         ('sources.html', 'Sources', 'every cited source and the records that use it'),
+         ('connections.html', 'Connections', 'records that share sources or relate')],
+        preview), encoding='utf-8')
+    (out / 'learning.html').write_text(_landing(
+        cfg, 'Learning', 'Guides, skills, events and the places where knowledge is still '
+        'missing or contested.',
+        [('guides/index.html', 'Guides', 'short paths through the material'),
+         ('skills/index.html', 'Skills', 'agent skills this node tracks'),
+         ('events/index.html', 'Events', 'the events behind the records'),
+         ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
+         ('disagreements.html', 'Disagreements', 'where sources differ')],
+        preview), encoding='utf-8')
+    (out / 'about.html').write_text(_landing(
+        cfg, 'About', 'What this node is, how it is governed, and how to read or write it.',
+        [('api/index.html', 'API and MCP', 'agents and machine access'),
+         (cfg.get('repository', '') + '/blob/main/governance/GOVERNANCE.md', 'Governance',
+          'review rules'),
+         (cfg.get('repository', '') + '/blob/main/docs/FEDERATION.md', 'Federation',
+          'how nodes exchange'),
+         (cfg.get('repository', '') or 'https://github.com', 'Repository',
+          'the source of this site')],
+        preview), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
