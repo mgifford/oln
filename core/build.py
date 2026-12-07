@@ -28,6 +28,12 @@ TYPE_LABELS = {
 
 _KIT = Path(__file__).resolve().parent.parent / 'design/kit'
 TOKENS_CSS = (_KIT / 'tokens.css').read_text(encoding='utf-8') if (_KIT / 'tokens.css').exists() else ''
+THEME_INIT = ((_KIT / 'theme-init.js').read_text(encoding='utf-8')
+              if (_KIT / 'theme-init.js').exists() else '')
+THEME_JS = ((_KIT / 'theme.js').read_text(encoding='utf-8')
+            if (_KIT / 'theme.js').exists() else '')
+THEME_CONTROL = ((_KIT / 'theme-control.html').read_text(encoding='utf-8')
+                 if (_KIT / 'theme-control.html').exists() else '')
 
 CSS = TOKENS_CSS + (
     'body{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;'
@@ -46,7 +52,16 @@ CSS = TOKENS_CSS + (
     'pre{overflow-x:auto;padding:.75rem;border:1px solid var(--line);background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}'
     'input,select,textarea,button{font:inherit;max-width:100%}'
     '[hidden]{display:none}'
-    '@media print{nav{display:none}article{break-inside:avoid}}'
+    '.theme-control{position:relative}'
+    '.theme-trigger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;'
+    'background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:.4rem;padding:.5rem}'
+    '.theme-trigger svg{width:1.25rem;height:1.25rem}'
+    '.theme-panel{position:absolute;inset-inline-end:0;z-index:10;background:var(--surface);color:var(--text);'
+    'border:1px solid var(--border);border-radius:.5rem;padding:.75rem;margin-block-start:.25rem}'
+    '.theme-panel fieldset{border:0;margin:0;padding:0}'
+    '.theme-option{display:flex;align-items:flex-start;gap:.5rem;padding:.35rem 0}'
+    '.theme-option small{display:block;color:var(--muted)}'
+    '@media print{nav{display:none}article{break-inside:avoid}.theme-control{display:none}}'
 )
 
 
@@ -215,7 +230,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
                         f'<a href="{prefix}llms.txt">For AI tools</a>']
     footer = ' | '.join(footer_bits)
     licence = f'<p>{note}</p>' if note else ''
-    return f'''<!doctype html><html lang="{language}"><head>{''.join(head)}</head><body><a href="#main">Skip to content</a><header>{site_link}<h1>{esc(heading)}</h1><p>{esc(lede)}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></footer></body></html>'''
+    return f'''<!doctype html><html lang="{language}"><head><script>{THEME_INIT}</script>{''.join(head)}</head><body><a href="#main">Skip to content</a><header>{site_link}<h1>{esc(heading)}</h1><p>{esc(lede)}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}{THEME_CONTROL}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></footer><script>{THEME_JS}</script></body></html>'''
 
 def _neighborhood_html(data, prefix, sub, record_base=None):
     """Render related knowledge derived from the graph; suggestions stay separate."""
