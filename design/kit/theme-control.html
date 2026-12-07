@@ -1,15 +1,6 @@
-<!-- Place once in the shared header, after navigation/search in DOM order. -->
-<div class="theme-control" hidden>
-  <button class="theme-trigger" type="button" id="theme-trigger" aria-expanded="false" aria-controls="theme-panel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
-    <span id="theme-trigger-label">Theme: System</span>
-  </button>
-  <div class="theme-panel" id="theme-panel" hidden>
-    <fieldset>
-      <legend>Light or dark mode</legend>
-      <label class="theme-option"><input type="radio" name="theme" value="system" checked><span><strong>System</strong><small>Follow your device setting</small></span></label>
-      <label class="theme-option"><input type="radio" name="theme" value="light"><span><strong>Light</strong><small>Always use the light theme</small></span></label>
-      <label class="theme-option"><input type="radio" name="theme" value="dark"><span><strong>Dark</strong><small>Always use the dark theme</small></span></label>
-    </fieldset>
-  </div>
+<!-- Three-state theme control. theme.js reveals it; the head bootstrap sets the theme before paint. -->
+<div class="theme-control" id="theme-selector" role="group" aria-label="Colour theme" hidden>
+  <button class="theme-mode-btn" type="button" data-theme-value="system" aria-pressed="false">System</button>
+  <button class="theme-mode-btn" type="button" data-theme-value="light" aria-pressed="false">Light</button>
+  <button class="theme-mode-btn" type="button" data-theme-value="dark" aria-pressed="false">Dark</button>
 </div>
