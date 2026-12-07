@@ -883,7 +883,16 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
                         f'<option value="">All types</option>{"".join(options)}</select></div>'
                         f'<p id="count" role="status">{count_text}</p>'
                         + ''.join(sections))
+    search_form = (
+        f'<form class="home-search" role="search" action="{prefix}search.html" method="get">'
+        f'<h2>Search the library</h2>'
+        f'<label for="home-q">Words to look for</label> '
+        f'<input id="home-q" name="q" type="search" autocomplete="off"> '
+        f'<button type="submit">Search</button> '
+        f'<p><a href="{prefix}records/index.html">Browse all {count_text}</a>, '
+        f'or <a href="{prefix}search.html">search by type</a>.</p></form>')
     body = (_home_intro(cfg, rows, registry or {}) +
+            search_form +
             f'<h2>Knowledge library</h2>'
             f'<p>Every record names its public sources. Positions are recorded per source; '
             f'they are not merged into a single conclusion.</p>{body_records}'
