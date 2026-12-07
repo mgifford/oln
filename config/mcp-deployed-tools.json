@@ -1,7 +1,7 @@
 {
   "_note": "What the deployed MCP server returned to initialize and tools/list, copied from its replies. The build writes .well-known/mcp.json and the llms.txt tool list from it. This can lag schemas/mcp-tools.json until the Worker is redeployed. After a deploy, run `python3 scripts/oln.py mcp-probe <endpoint>` and copy the new replies here; the tests check every field against that probe report.",
   "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
-  "observed_at": "2026-12-05",
+  "observed_at": "2026-12-07",
   "probe_report": "reports/mcp/oln-mcp.mike-gifford.workers.dev.json",
   "server": {
     "name": "oln",
@@ -20,6 +20,10 @@
     {
       "name": "find_shared_sources",
       "description": "List sources a record shares with other records."
+    },
+    {
+      "name": "get_claim_evidence",
+      "description": "Get one claim's evidence, separated into supporting, challenging and informing entries, with each item's review status and limitations. Record-level evidence is reported separately and is not assigned to the claim."
     },
     {
       "name": "get_graph_metrics",
@@ -56,6 +60,10 @@
     {
       "name": "recent_changes",
       "description": "List the approved records whose updated_at or captured_at date is newest. Use it to see what changed since a date or to find recent work; dates are ISO YYYY-MM-DD."
+    },
+    {
+      "name": "search_claims",
+      "description": "Search individual claims and their evidence. Returns claim text, the parent record, a canonical claim URL with an anchor, the claim's own evidence with stance and review status, and the snapshot id. A claim never inherits the record's verification."
     },
     {
       "name": "search_records",
