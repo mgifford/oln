@@ -145,7 +145,7 @@ class TestSkillSheets(unittest.TestCase):
             page = (site / 'skills/alpha.html').read_text(encoding='utf-8')
             self.assertEqual(len(re.findall(r'<h1[ >]', page)), 1)
             self.assertIn('aria-current="page"', page)
-            self.assertIn('href="../skills/index.html"', page)
+            self.assertIn('href="../learning.html"', page)
 
     def test_llms_txt_points_at_the_skill_index(self):
         with tempfile.TemporaryDirectory() as d:
