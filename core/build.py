@@ -12,7 +12,8 @@ from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
                     source_id, AUDIENCE_RANK, visible_to, ID_RE, approved_month,
                     public_evidence as _public_evidence, paragraphs as _paragraphs)
-from .mdtext import md_escape as _md_escape, md_url as _md_url, md_link as _md_link
+from .mdtext import (markdown_to_html, md_escape as _md_escape, md_url as _md_url,
+                     md_link as _md_link)
 from . import discovery
 from . import skills as skill_sheets
 from .events import load_events, describe
@@ -35,6 +36,11 @@ THEME_JS = ((_KIT / 'theme.js').read_text(encoding='utf-8')
             if (_KIT / 'theme.js').exists() else '')
 THEME_CONTROL = ((_KIT / 'theme-control.html').read_text(encoding='utf-8')
                  if (_KIT / 'theme-control.html').exists() else '')
+
+GITHUB_MARK = (
+    '<svg class="repo-mark" viewBox="0 0 16 16" width="20" height="20" '
+    'aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 '
+    '3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>')
 
 CSS = TOKENS_CSS + (
     '*{box-sizing:border-box}'
@@ -92,7 +98,13 @@ CSS = TOKENS_CSS + (
     '.site-nav a:hover{background:var(--soft);color:var(--text)}'
     '.site-nav a[aria-current="page"]{background:var(--soft);color:var(--accent);'
     'font-weight:700}'
-    '.theme-control{grid-area:theme;justify-self:end}'
+    '.header-tools{grid-area:theme;display:flex;align-items:center;gap:.5rem;'
+    'justify-self:end}'
+    '.repo-link{display:inline-grid;place-items:center;width:44px;height:44px;'
+    'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
+    'color:var(--text);text-decoration:none}'
+    '.repo-link:hover{background:var(--soft);color:var(--accent)}'
+    '.repo-mark{display:block}'
     '.theme-trigger{cursor:pointer}'
     '.page-head{padding-block:clamp(1.75rem,4vw,3.25rem) clamp(1rem,2.5vw,1.75rem)}'
     '.page-head h1{max-width:28ch}'
@@ -278,7 +290,8 @@ NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Expl
               'Sources': 'Explore', 'Connections': 'Explore', 'Gaps': 'Learning',
               'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
               'Events': 'Learning', 'API and AI access': 'About', 'Contribute': 'Contribute',
-              'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning'}
+              'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning',
+              'Governance': 'Governance'}
 
 def _with_contents(body):
     """Give a record's sections stable ids and, when there are several, an On this page nav."""
@@ -309,13 +322,10 @@ def _with_contents(body):
 
 def _nav(cfg, current, preview, prefix=''):
     current = NAV_GROUPS.get(current, current)
-    repo = cfg.get('repository', '')
     items = [('index.html', 'Home'), ('search.html', 'Search'),
              ('explore.html', 'Explore'), ('learning.html', 'Learning'),
-             ('contribute.html', 'Contribute'), ('about.html', 'About')]
-    if repo:
-        items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
-        items.append((repo, 'Repository'))
+             ('contribute.html', 'Contribute'), ('about.html', 'About'),
+             ('governance.html', 'Governance')]
     links = ''.join(
         '<li><a href="{href}"{current}>{label}</a></li>'.format(
             href=esc(href if href.startswith(('http://', 'https://')) else prefix + href),
@@ -401,9 +411,8 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
         for block in blocks:
             payload = json.dumps(block, ensure_ascii=False).replace('</', '<\\/')
             head.append(f'<script type="application/ld+json">{payload}</script>')
-    footer_bits = []
+    footer_bits = [f'<a href="{prefix}governance.html">Governance</a>']
     if repo:
-        footer_bits.append(f'<a href="{repo}/blob/main/governance/GOVERNANCE.md">Governance</a>')
         footer_bits.append(f'<a href="{repo}/blob/main/AGENTS.md">Agent guide</a>')
     if not preview:
         footer_bits += [f'<a href="{prefix}records/index.html">Record index</a>',
@@ -420,6 +429,11 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
                   else '<span class="brand-mark" aria-hidden="true">OLN</span>')
     audience_note = ('Local preview: includes pending candidates. Do not publish.'
                      if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public']))
+    repo_link = ''
+    if repo:
+        repo_link = (f'<a class="repo-link" href="{repo}" target="_blank" rel="noopener" '
+                     f'aria-label="Repository on GitHub (external site, opens in a new tab)">'
+                     f'{GITHUB_MARK}</a>')
     lede_html = f'<p class="lede">{esc(lede)}</p>' if lede else ''
     return (f'<!doctype html><html lang="{language}"><head><script>{THEME_INIT}</script>'
             f'{"".join(head)}</head><body>'
@@ -427,7 +441,8 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
             f'<header class="site-header"><div class="wrap header-bar">'
             f'<a class="brand" href="{prefix}index.html">{brand_mark}'
             f'<span class="brand-name">{esc(brand_name)}</span></a>'
-            f'{_nav(cfg, current, preview, prefix)}{THEME_CONTROL}</div></header>'
+            f'{_nav(cfg, current, preview, prefix)}'
+            f'<div class="header-tools">{THEME_CONTROL}{repo_link}</div></div></header>'
             f'<main id="main" tabindex="-1"><div class="wrap page-head">{breadcrumb}'
             f'<h1>{esc(heading)}</h1>{lede_html}'
             f'<p class="audience">{esc(audience_note)}</p></div>'
@@ -1913,7 +1928,7 @@ def llms_text(cfg, rows, root=ROOT):
               f'- [Agent instructions]({path("agents.md")}) · [API and AI access]({path("api/")})',
               '']
     if repo:
-        lines += [f'- [Repository]({repo}) · [Governance]({repo}/blob/main/governance/GOVERNANCE.md) · '
+        lines += [f'- [Repository]({repo}) · [Governance]({path("governance.html")}) · '
                   f'[Agent guide]({repo}/blob/main/AGENTS.md) · '
                   f'[MCP guide]({repo}/blob/main/docs/MCP.md)',
                   f'- [Fabric interop]({repo}/blob/main/docs/FABRIC.md): try a reviewed '
@@ -2433,15 +2448,36 @@ def build(root=ROOT, preview=False, audience='public', out=None):
          ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
          ('disagreements.html', 'Disagreements', 'where sources differ')],
         preview), encoding='utf-8')
+    repository = esc(cfg.get('repository', ''))
+    governance_file = Path(root) / 'governance' / 'GOVERNANCE.md'
+    if governance_file.is_file():
+        governance_html = markdown_to_html(governance_file.read_text(encoding='utf-8'))
+    else:
+        governance_html = '<p>This node has no governance file.</p>'
+    governance_body = (
+        '<p>This node is currently one person\'s public record of what they have learned; '
+        'the wider network is still aspirational. These are the rules the node holds '
+        'itself to.</p>' + governance_html
+        + (f'<p class="meta">The authoritative source is <a '
+           f'href="{repository}/blob/main/governance/GOVERNANCE.md">'
+           f'governance/GOVERNANCE.md</a> in the repository (external).</p>'
+           if repository else ''))
+    (out / 'governance.html').write_text(_page(
+        cfg, 'Governance', governance_body, 'Governance', preview, '',
+        heading='Governance',
+        lede='How this node decides what to publish, what it will not publish, and how '
+             'review differs from verification.',
+        description='How this node is governed: review, evidence, privacy, licensing and AI.',
+        canonical=None if preview else discovery.site_url(cfg, 'governance.html'),
+        noindex=preview), encoding='utf-8')
     (out / 'about.html').write_text(_landing(
         cfg, 'About', 'What this node is, how it is governed, and how to read or write it.',
         [('api/index.html', 'API and MCP', 'agents and machine access'),
-         (cfg.get('repository', '') + '/blob/main/governance/GOVERNANCE.md', 'Governance',
-          'review rules'),
+         ('governance.html', 'Governance', 'review, evidence and privacy rules'),
          (cfg.get('repository', '') + '/blob/main/docs/FEDERATION.md', 'Federation',
           'how nodes exchange'),
          (cfg.get('repository', '') or 'https://github.com', 'Repository',
-          'the source of this site')],
+          'the source of this site (external)')],
         preview), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
@@ -2597,6 +2633,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'connections.html'), latest),
                    (discovery.site_url(cfg, 'gaps.html'), latest),
                    (discovery.site_url(cfg, 'contribute.html'), latest),
+                   (discovery.site_url(cfg, 'governance.html'), latest),
                    (discovery.site_url(cfg, 'events/'), latest),
                    (discovery.site_url(cfg, 'guides/'), latest),
                    (discovery.site_url(cfg, 'skills/'), latest)]

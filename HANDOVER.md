@@ -15,9 +15,9 @@ updates; all of those are settled and the update queue is empty.
 | Branch | `review/2026-12-07-followup`, based on `main` (`f84a38c`): the review fixes, the interface refresh and the compact index cards. **Not merged.** The Sparked/AUCDI update and the 2026-12-07 lessons are in `main` through pull requests 115 and 116. |
 | Records | 146: 100 approved, 46 pending |
 | Staged updates | 0. The last one was applied; its predecessor is archived under `knowledge/updates/applied/` |
-| Tests | 524 pass |
+| Tests | 529 pass |
 | Validation | 0 errors, 1 known terminology warning |
-| Site | 149 pages; homepage 67,094 B (16,778 B gzip), down from 211,400; masthead, topic chips, compact record cards, record contents column and dark mode from the design kit |
+| Site | 150 pages; homepage 68,143 B (17,256 B gzip), down from 211,400; masthead, topic chips, compact record cards, record contents column and dark mode from the design kit |
 
 ## Start here
 
