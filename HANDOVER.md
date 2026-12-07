@@ -11,11 +11,14 @@ updates; all of those are settled and the update queue is empty.
 Session closed 2026-12-07: pull requests 115 to 118 are merged, the live site is deployed, and
 the OCC-style theme group was verified in a browser with light and dark preferences.
 
+The detailed reflection, including what worked and what did not in the afternoon, is
+[`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md).
+
 ## State at 2026-12-07
 
 | Item | State |
 |---|---|
-| Branch | `main` at `7fcfc34`: the review follow-up (#117) and the OCC three-button theme control (#118) are merged. No session branch is outstanding. |
+| Branch | `main` at `7fcfc34`: the review follow-up (#117) and the OCC three-button theme control (#118) are merged. No code branch is outstanding; this close-out is a docs-only change. |
 | Records | 146: 100 approved, 46 pending |
 | Staged updates | 0. The last one was applied; its predecessor is archived under `knowledge/updates/applied/` |
 | Tests | 528 pass |
