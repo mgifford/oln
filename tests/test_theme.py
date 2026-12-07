@@ -37,9 +37,14 @@ class TestThemeControl(unittest.TestCase):
         head = index.split('</head>', 1)[0]
         self.assertIn("localStorage.getItem('oln.theme')", head)
         self.assertIn('dataset.themeMode', head)
+        self.assertIn('root.dataset.theme = resolved', head)
+        self.assertIn('root.style.colorScheme = resolved', head)
         self.assertLess(head.index('oln.theme'), head.index('<style>'))
+        self.assertIn('name="color-scheme" content="light dark"', index)
         self.assertIn("localStorage.getItem('oln.theme')", index)
         self.assertIn("localStorage.setItem('oln.theme'", index)
+        self.assertIn('root.dataset.theme = resolved', index)
+        self.assertIn("trigger.setAttribute('aria-label'", index)
 
     def test_the_script_reveals_the_control_only_when_it_works(self):
         index = self.build_site()['index.html']

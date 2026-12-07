@@ -38,7 +38,9 @@ THEME_CONTROL = ((_KIT / 'theme-control.html').read_text(encoding='utf-8')
 
 CSS = TOKENS_CSS + (
     '*{box-sizing:border-box}'
-    'html{scroll-behavior:smooth}'
+    'html{scroll-padding-block-start:1.5rem}'
+    '[id]{scroll-margin-block-start:1.5rem}'
+    '@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}'
     '@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}'
     '*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}'
     'body{margin:0;min-height:100vh;display:flex;flex-direction:column;'
@@ -350,6 +352,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
     head = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<meta name="color-scheme" content="light dark">',
         f'<meta name="description" content="{esc(description)}">',
         f'<meta name="author" content="{esc(cfg.get("maintainer", {}).get("name", cfg["name"]) if isinstance(cfg.get("maintainer"), dict) else cfg.get("maintainer", cfg["name"]))}">',
         f'<meta name="robots" content="{"noindex,nofollow" if (preview or noindex) else "index,follow"}">',
@@ -1273,7 +1276,7 @@ _SEARCH_SCRIPT = """
     return { text: (start ? '…' : '') + (value || '').slice(start, at + 150) + '…',
              hit: wanted.find(function (t) { return lower.indexOf(t) === at; }) };
   }
-  function render(rows, wanted) {
+  function showResults(rows, wanted) {
     list.textContent = '';
     rows.forEach(function (record) {
       var item = document.createElement('li');
@@ -1334,7 +1337,7 @@ _SEARCH_SCRIPT = """
       });
       found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
         || (a.title || '').localeCompare(b.title || ''); });
-      render(found.slice(0, 100), wanted);
+      showResults(found.slice(0, 100), wanted);
       status.textContent = found.length + (found.length === 1 ? ' record' : ' records')
         + ' match “' + query + '”.';
       if (!found.length) status.textContent = 'No records match “' + query + '”.';

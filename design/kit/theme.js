@@ -13,11 +13,14 @@
   try { var stored = localStorage.getItem('oln.theme'); if (modes.includes(stored)) mode = stored; } catch (_) {}
   function apply(next, persist) {
     mode = modes.includes(next) ? next : 'system';
-    root.dataset.themeMode = mode;
-    if (mode === 'system') delete root.dataset.theme; else root.dataset.theme = mode;
     var resolved = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+    root.dataset.themeMode = mode;
+    root.dataset.theme = resolved;
     root.dataset.resolvedTheme = resolved;
-    label.textContent = 'Theme: ' + mode[0].toUpperCase() + mode.slice(1);
+    root.style.colorScheme = resolved;
+    var name = 'Theme: ' + mode[0].toUpperCase() + mode.slice(1);
+    label.textContent = name;
+    trigger.setAttribute('aria-label', name + '. Choose light or dark mode.');
     radios.forEach(function (radio) { radio.checked = radio.value === mode; });
     if (persist) { try { localStorage.setItem('oln.theme', mode); } catch (_) {} }
     document.dispatchEvent(new CustomEvent('oln-themechange', { detail: { mode: mode, resolved: resolved } }));

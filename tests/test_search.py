@@ -59,6 +59,11 @@ class TestPublishedSearchFeatures(unittest.TestCase):
             self.assertIn('phrases.push(phrase)', page)
             self.assertIn('var type = document.getElementById(\'type\');', page)
             self.assertIn('function render()', page)
+            # The results renderer and the form handler must not share a name: a duplicate
+            # function declaration shadows the first one and the page loops forever.
+            self.assertEqual(page.count('function render('), 1)
+            self.assertIn('function showResults(rows, wanted)', page)
+            self.assertIn('showResults(found.slice(0, 100), wanted)', page)
 
 
 if __name__ == '__main__':

@@ -17,7 +17,7 @@ updates; all of those are settled and the update queue is empty.
 | Staged updates | 0. The last one was applied; its predecessor is archived under `knowledge/updates/applied/` |
 | Tests | 524 pass |
 | Validation | 0 errors, 1 known terminology warning |
-| Site | 149 pages; homepage 66,679 B (16,662 B gzip), down from 211,400; masthead, topic chips, compact record cards, record contents column and dark mode from the design kit |
+| Site | 149 pages; homepage 67,094 B (16,778 B gzip), down from 211,400; masthead, topic chips, compact record cards, record contents column and dark mode from the design kit |
 
 ## Start here
 
