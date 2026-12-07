@@ -11,7 +11,7 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "verification": "unverified",
   "captured_at": "2026-12-04",
   "sources": [
@@ -269,5 +269,13 @@
     }
   ],
   "verification_note": "Read the official pages and licences on 2026-12-04. Some licence PDFs and the full OpenHIE guide were not read. Integration claims are limited to what the sources state. On 2026-12-05 the abstract of Rector (2001) was read through NCBI's E-utilities and the OBO Foundry pages directly (see obo-foundry). Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-07",
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-07",
+      "by": "Mike Gifford",
+      "note": "Owner decision 2026-12-07: approve with the licence-uncertainty caveat recorded in the record; not a verified licence finding."
+    }
+  ]
 }

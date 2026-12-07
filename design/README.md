@@ -16,7 +16,7 @@ copied here.
 | `kit/DESIGN.md` | the design specification and the test matrix |
 | `kit/contrast-report.md` | measured contrast for the proposed palette |
 
-The storage key in the kit is `theme-mode`. The other `mgifford.github.io` projects share an
+The storage key in the kit is `oln.theme`. The other `mgifford.github.io` projects share an
 origin, so a shared key is deliberate; decide whether OLN shares it or uses `oln.theme` and
 record the choice.
 
