@@ -889,11 +889,16 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
     for kind in order:
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
+        shown = by_type[kind][:3]
         cards = ''.join(_render_record(r, prefix, registry, events, 3, titles,
                                        neighborhood=(neighborhoods or {}).get(r['id']),
                                        edges=edges)
-                        for r in by_type[kind])
-        sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
+                        for r in shown)
+        more = ''
+        if len(by_type[kind]) > len(shown):
+            more = (f'<p><a href="{prefix}records/index.html">All {len(by_type[kind])} '
+                    f'{esc(label.lower())}</a> in the record index.</p>')
+        sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}{more}</section>')
 
     total = len(rows)
     count_text = f'{total} record' + ('' if total == 1 else 's')
