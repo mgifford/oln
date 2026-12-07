@@ -103,7 +103,8 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
 
 def _nav(cfg, current, preview, prefix=''):
     repo = cfg.get('repository', '')
-    items = [('index.html', 'Knowledge library'), ('records/index.html', 'Records'),
+    items = [('index.html', 'Knowledge library'), ('search.html', 'Search'),
+             ('records/index.html', 'Records'),
              ('topics/index.html', 'Topics'), ('sources.html', 'Sources'),
              ('api/index.html', 'API and AI access'), ('events/index.html', 'Events'),
              ('guides/index.html', 'Guides'), ('skills/index.html', 'Skills'),
@@ -897,6 +898,138 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
     return _page(cfg, cfg['name'], body, 'Knowledge library', preview, prefix, audience,
                  canonical=None if preview else discovery.site_url(cfg),
                  jsonld=None if preview else discovery.website_jsonld(cfg, rows))
+
+
+
+_SEARCH_SCRIPT = """
+(function () {
+  var form = document.getElementById('search-form');
+  var input = document.getElementById('q');
+  var status = document.getElementById('search-status');
+  var list = document.getElementById('search-results');
+  var data = null;
+  function terms(value) {
+    return (value.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || []);
+  }
+  function load() {
+    if (data) return Promise.resolve(data);
+    status.textContent = 'Loading the record list…';
+    return fetch('resources.json').then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (payload) { data = payload; return payload; });
+  }
+  function textOf(record) {
+    var parts = [record.title, record.id, record.summary, record.notes,
+      (record.topics || []).join(' '), record.type, record.review_status];
+    (record.claims || []).forEach(function (claim) { parts.push(claim.text || ''); });
+    (record.evidence || []).forEach(function (item) {
+      parts.push(item.summary || '', item.limitations || '');
+    });
+    (record.sources || []).forEach(function (source) {
+      parts.push(source.title || '', source.url || '', source.position || '');
+    });
+    return parts.join(' ').toLowerCase();
+  }
+  function matches(record, wanted) {
+    var body = textOf(record);
+    return wanted.every(function (term) { return body.indexOf(term) >= 0; });
+  }
+  function fieldScore(record, wanted) {
+    var weights = [[record.title, 8], [record.id, 6], [record.summary, 4],
+      [(record.topics || []).join(' '), 3], [record.notes, 2]];
+    var score = 0;
+    wanted.forEach(function (term) {
+      weights.forEach(function (pair) {
+        if ((pair[0] || '').toLowerCase().indexOf(term) >= 0) score += pair[1];
+      });
+    });
+    return score;
+  }
+  function excerpt(value, wanted) {
+    var lower = (value || '').toLowerCase();
+    var at = -1;
+    for (var i = 0; i < wanted.length && at < 0; i += 1) at = lower.indexOf(wanted[i]);
+    if (at < 0) return { text: (value || '').slice(0, 200), hit: null };
+    var start = Math.max(0, at - 70);
+    return { text: (start ? '…' : '') + (value || '').slice(start, at + 150) + '…',
+             hit: wanted.find(function (t) { return lower.indexOf(t) === at; }) };
+  }
+  function render(rows, wanted) {
+    list.textContent = '';
+    rows.forEach(function (record) {
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = 'records/' + encodeURIComponent(record.id) + '/';
+      link.textContent = record.title;
+      item.appendChild(link);
+      var meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = [record.type, (record.topics || []).join(', '),
+        record.updated_at || record.captured_at, record.review_status].filter(Boolean).join(' · ');
+      item.appendChild(meta);
+      var snippet = excerpt(record.summary || record.notes || '', wanted);
+      var para = document.createElement('p');
+      if (snippet.hit) {
+        var at = snippet.text.toLowerCase().indexOf(snippet.hit);
+        para.appendChild(document.createTextNode(snippet.text.slice(0, at)));
+        var mark = document.createElement('mark');
+        mark.textContent = snippet.text.slice(at, at + snippet.hit.length);
+        para.appendChild(mark);
+        para.appendChild(document.createTextNode(snippet.text.slice(at + snippet.hit.length)));
+      } else {
+        para.textContent = snippet.text;
+      }
+      item.appendChild(para);
+      list.appendChild(item);
+    });
+  }
+  function run() {
+    var query = input.value;
+    var wanted = terms(query);
+    var params = new URLSearchParams();
+    if (query) params.set('q', query);
+    history.pushState(null, '', params.toString() ? '?' + params.toString() : 'search.html');
+    if (!wanted.length) { list.textContent = ''; status.textContent = 'Enter one or more words.'; return; }
+    load().then(function (rows) {
+      var found = rows.filter(function (record) { return matches(record, wanted); });
+      found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
+        || (a.title || '').localeCompare(b.title || ''); });
+      render(found.slice(0, 100), wanted);
+      status.textContent = found.length + (found.length === 1 ? ' record' : ' records')
+        + ' match “' + query + '”.';
+      if (!found.length) status.textContent = 'No records match “' + query + '”.';
+    }).catch(function (error) {
+      status.textContent = 'Search could not load the record list (' + error.message + ').';
+    });
+  }
+  form.addEventListener('submit', function (event) { event.preventDefault(); run(); });
+  window.addEventListener('popstate', function () {
+    input.value = new URLSearchParams(location.search).get('q') || '';
+    if (input.value) run();
+  });
+  var initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial; run(); }
+}());
+"""
+
+
+def _search(cfg, preview, audience='public'):
+    body = (
+        '<h2>Search</h2>'
+        '<form id="search-form" role="search" action="search.html" method="get">'
+        '<label for="q">Words to look for</label> '
+        '<input id="q" name="q" type="search" autocomplete="off"> '
+        '<button type="submit">Search</button>'
+        '</form>'
+        '<p id="search-status" role="status" aria-live="polite">'
+        'Enter one or more words.</p>'
+        '<ol id="search-results" class="record-list"></ol>'
+        '<noscript><p>Search needs JavaScript. '
+        '<a href="records/index.html">Browse the full record index</a> instead.</p></noscript>'
+        '<script>' + _SEARCH_SCRIPT + '</script>')
+    return _page(cfg, 'Search', body, 'Search', preview, audience=audience,
+                 description='Search the approved public records.')
 
 
 def _contribute(cfg, preview, audience='public'):
@@ -1924,6 +2057,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _index(cfg, rows, preview, registry, '', events, titles, audience,
                edges=edges, neighborhoods=neighborhoods),
         encoding='utf-8')
+    (out / 'search.html').write_text(_search(cfg, preview, audience), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')

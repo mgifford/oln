@@ -1,0 +1,49 @@
+import pathlib, tempfile, unittest
+
+from core.build import build
+from tests.support import node, record
+
+
+class TestSearchPage(unittest.TestCase):
+    def build_site(self, records):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, records)
+            out = pathlib.Path(d) / 'site'
+            build(root, out=out)
+            return {name: (out / name).read_text(encoding='utf-8')
+                    for name in ('search.html', 'index.html', 'records/index.html')}
+
+    def test_search_page_has_a_form_and_a_fallback(self):
+        pages = self.build_site([record(id='alpha', title='Alpha',
+                                        review_status='approved')])
+        page = pages['search.html']
+        self.assertIn('id="search-form"', page)
+        self.assertIn('role="search"', page)
+        self.assertIn('<label for="q">', page)
+        self.assertIn('<noscript>', page)
+        self.assertIn('records/index.html', page)
+        self.assertIn('resources.json', page)
+
+    def test_search_is_in_the_shared_navigation(self):
+        pages = self.build_site([record(id='alpha', title='Alpha',
+                                        review_status='approved')])
+        for name in ('index.html', 'records/index.html'):
+            self.assertIn('search.html"', pages[name])
+            self.assertIn('>Search<', pages[name])
+
+    def test_search_does_not_write_markup_from_data(self):
+        pages = self.build_site([record(id='alpha', title='Alpha',
+                                        review_status='approved')])
+        self.assertNotIn('innerHTML', pages['search.html'])
+        self.assertNotIn('document.write', pages['search.html'])
+
+    def test_pending_records_are_not_in_the_static_index(self):
+        pages = self.build_site([
+            record(id='alpha', title='Alpha', review_status='approved'),
+            record(id='hidden-one', title='Hidden one', review_status='pending')])
+        self.assertIn('resources.json', pages['search.html'])
+        self.assertNotIn('Hidden one', pages['records/index.html'])
+
+
+if __name__ == '__main__':
+    unittest.main()
