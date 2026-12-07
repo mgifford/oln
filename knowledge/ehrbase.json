@@ -92,5 +92,5 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read the EHRbase site, GitHub metadata and OCC catalogue on 2026-12-04. No EHRbase instance was run."
+  "verification_note": "Read the EHRbase site, GitHub metadata and OCC catalogue on 2026-12-04. No EHRbase instance was run. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution."
 }

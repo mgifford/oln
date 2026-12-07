@@ -164,5 +164,5 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read OCL, Snowstorm and community sources on 2026-12-04. The OCL QA CapabilityStatement was fetched; Snowstorm public endpoints returned HTTP 423, so its operation list comes from its documentation. No live operation was executed."
+  "verification_note": "Read OCL, Snowstorm and community sources on 2026-12-04. The OCL QA CapabilityStatement was fetched; Snowstorm public endpoints returned HTTP 423, so its operation list comes from its documentation. No live operation was executed. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution."
 }

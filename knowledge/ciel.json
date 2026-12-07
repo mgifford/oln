@@ -123,5 +123,5 @@
       "at": "2026-12-04"
     }
   ],
-  "verification_note": "Read OCL CIEL posts, the DPGA entry, the KG registry and the older OCL wiki page on 2026-12-04. The release files were not downloaded; the licence conflict is unresolved."
+  "verification_note": "Read OCL CIEL posts, the DPGA entry, the KG registry and the older OCL wiki page on 2026-12-04. The release files were not downloaded; the licence conflict is unresolved. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution."
 }
