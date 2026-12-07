@@ -610,7 +610,7 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
             + (f' · snapshot <code>{esc(snapshot)}</code>' if snapshot else '')
             + '</p><p><a href="index.json">JSON representation</a> · '
               '<a href="index.md">Markdown representation</a></p></section>')
-    body = crumbs + article + cite
+    body = crumbs + article + cite + f'<script>{_FIND_SCRIPT}</script>'
     jsonld = discovery.record_jsonld(cfg, record, registry, titles)
     return _page(
         cfg, f'{record.get("title", record["id"])} | {cfg["name"]}', body, 'Records',
@@ -910,6 +910,35 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
 
 
 
+
+_FIND_SCRIPT = """
+(function () {
+  var term = (new URLSearchParams(location.search).get('q') || '').trim();
+  if (!term) return;
+  var main = document.getElementById('main');
+  if (!main) return;
+  var lower = term.toLowerCase();
+  var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, null);
+  var node;
+  while ((node = walker.nextNode())) {
+    var parent = node.parentElement;
+    if (!parent || parent.closest('script, style, mark')) continue;
+    var at = node.nodeValue.toLowerCase().indexOf(lower);
+    if (at < 0) continue;
+    var range = document.createRange();
+    range.setStart(node, at);
+    range.setEnd(node, at + term.length);
+    var mark = document.createElement('mark');
+    range.surroundContents(mark);
+    mark.setAttribute('tabindex', '-1');
+    mark.scrollIntoView({ block: 'center' });
+    mark.focus({ preventScroll: true });
+    return;
+  }
+}());
+"""
+
+
 _SEARCH_SCRIPT = """
 (function () {
   var form = document.getElementById('search-form');
@@ -979,9 +1008,9 @@ _SEARCH_SCRIPT = """
       item.appendChild(meta);
       var snippet = excerpt(record.summary || record.notes || '', wanted);
       // Send the reader to the first occurrence on the page, not to the top of a long record.
-      // A text fragment is native and needs no script on the record page; browsers without
-      // support ignore the fragment and land at the top, as before.
-      if (snippet.hit) link.href += '#:~:text=' + encodeURIComponent(snippet.hit);
+      // The record page reads ?q= and marks and focuses the first match, which works in every
+      // browser; with scripting off it lands at the top, as before.
+      if (snippet.hit) link.href += '?q=' + encodeURIComponent(snippet.hit);
       var para = document.createElement('p');
       if (snippet.hit) {
         var at = snippet.text.toLowerCase().indexOf(snippet.hit);
