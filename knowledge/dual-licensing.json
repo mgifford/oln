@@ -1,0 +1,64 @@
+{
+  "id": "dual-licensing",
+  "type": "lesson",
+  "title": "Dual licensing: a choice of licences is not the same as mixing them",
+  "summary": "Dual licensing offers the same software under two licences, and the user chooses which applies. It is often confused with two other arrangements: different parts of a product under different licences, and source-available licences that restrict production use. Tamanu shows why the distinction matters.",
+  "notes": "Three arrangements are routinely called dual licensing, and only the first is what open-source guidance means by it.\n\n1. Dual licensing. One copyright holder publishes the same code under two licences, typically a copyleft licence and a commercial one, and a user picks. The OSI education page is the clearest short explanation, and the one to point a reader at.\n\n2. Combined licensing. Different components carry different licences, and the combination governs what you may do. This is not a choice: the terms attach to the parts. Tamanu is described this way in the GDHF repository inventory: GPL-3.0 for most of it and the Business Source License 1.1 for its core packages, so it is not open source throughout.\n\n3. Source-available. A licence that publishes source but restricts use, commonly production use, until a change date. The Business Source License is the usual example. Source-available is not open source, however the code is distributed.\n\nThe practical question is not which label applies but which terms bind a given deployment: who must be asked, for what, and what obligation follows redistribution. For a product like Tamanu, a reader should start at the product page and the repository's licence files, then ask the vendor which licence applies to their use.\n\nThis record is a pointer, not a legal reading. It exists so the Tamanu licence entry has somewhere to send a reader who wants the concept explained.",
+  "topics": [
+    "licensing",
+    "open-source",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-07",
+  "sources": [
+    {
+      "url": "https://opensource.org/education/whats-dual-licensing",
+      "title": "What is dual licensing? (Open Source Initiative)",
+      "position": "The primary pointer: the OSI's short explanation of dual licensing as a choice between two licences for the same code. Recommended as the link to offer a reader who asks what dual licensing means.",
+      "revision": "Linked 2026-12-07; page not read in full here"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Multi-licensing",
+      "title": "Multi-licensing (Wikipedia)",
+      "position": "A reference overview of multi-licensing, including dual and tri-licensing arrangements and the distinction from per-component licences. Secondary.",
+      "revision": "Linked 2026-12-07"
+    },
+    {
+      "url": "https://fossa.com/blog/dual-licensing-models-explained/",
+      "title": "Dual licensing models explained (FOSSA)",
+      "position": "A vendor explanation of dual-licensing business models. Secondary, and written by a commercial licence-scanning company.",
+      "revision": "Linked 2026-12-07"
+    },
+    {
+      "url": "https://blog.opentap.io/dual-licensing-open-source-software",
+      "title": "Dual licensing in open source software (OpenTap)",
+      "position": "A company blog explaining why a project might dual license. Secondary, and written by a vendor that uses the model.",
+      "revision": "Linked 2026-12-07"
+    },
+    {
+      "url": "https://www.bes.au/products/tamanu/",
+      "title": "Tamanu (BES)",
+      "position": "The product page for the example used here. It presents Tamanu as a health platform; it is the page a reader should reach when a record names the product, before any licence file.",
+      "revision": "Linked 2026-12-07"
+    }
+  ],
+  "evidence": [],
+  "related": [
+    "gdhf-2026-open-source-repositories",
+    "gdhf-2026-exhibit-leads",
+    "terminology-content-licensing"
+  ],
+  "next_steps": "Read the OSI page and record one claim with evidence once it has been read. Then, through staged updates, point the Tamanu mentions in gdhf-2026-open-source-repositories and gdhf-2026-exhibit-leads at this record and at the product page, and label the licence files as licence evidence with the date checked.",
+  "verification": "unverified",
+  "verification_note": "Drafted on 2026-12-07 from the maintainer's pointers. The OSI page and the secondary explanations were linked but not read in full, so no claim carries evidence and the licence reading is deliberately short. The Tamanu description follows the licence finding already recorded in gdhf-2026-open-source-repositories.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the maintainer's pointers and the existing Tamanu licence finding; did not read the sources or approve it",
+      "at": "2026-12-07"
+    }
+  ]
+}
