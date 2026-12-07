@@ -8,7 +8,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-07, working tree on `docs/lessons-2026-12-07` (base `4b5e147`) |
+| Measured | 2026-12-07, working tree on `review/2026-12-07-followup` (base `f84a38c`) |
 | Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
 | Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
 | Sources with a readable title | 296 of the 517 unique URLs in approved records |
