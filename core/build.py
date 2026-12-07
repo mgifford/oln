@@ -26,21 +26,24 @@ TYPE_LABELS = {
     'lesson': 'Lessons', 'disagreement': 'Disagreements', 'evidence': 'Evidence',
 }
 
-CSS = (
+_KIT = Path(__file__).resolve().parent.parent / 'design/kit'
+TOKENS_CSS = (_KIT / 'tokens.css').read_text(encoding='utf-8') if (_KIT / 'tokens.css').exists() else ''
+
+CSS = TOKENS_CSS + (
     'body{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;'
-    'color-scheme:light dark;background:Canvas;color:CanvasText;overflow-wrap:break-word}'
-    'a{overflow-wrap:anywhere;color:LinkText}'
-    ':focus-visible{outline:3px solid;outline-offset:3px}'
-    'article{border-block-start:1px solid;padding-block:1rem}'
-    '.meta{font-size:1rem}'
+    'background:var(--bg);color:var(--text);overflow-wrap:break-word}'
+    'a{overflow-wrap:anywhere;color:var(--accent)}'
+    ':focus-visible{outline:3px solid var(--focus);outline-offset:3px}'
+    'article{border-block-start:1px solid var(--line);padding-block:1rem}'
+    '.meta{font-size:1rem;color:var(--muted)}'
     '.needs-review{border:2px solid;padding:.5rem .75rem}'
     'nav ul{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0}'
     '.site{font-size:1rem}'
     'nav[aria-label="Breadcrumb"] ol{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}'
     'nav[aria-label="Breadcrumb"] li+li::before{content:"/";padding-inline-end:.5rem}'
     '.record-list{list-style:none;padding:0}.record-list li{border-block-start:1px solid;padding-block:1rem}'
-    'table{border-collapse:collapse;width:100%}th,td{border:1px solid;padding:.4rem;text-align:start}'
-    'pre{overflow-x:auto;padding:.75rem;border:1px solid;white-space:pre-wrap;overflow-wrap:anywhere}'
+    'table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:.4rem;text-align:start}'
+    'pre{overflow-x:auto;padding:.75rem;border:1px solid var(--line);background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}'
     'input,select,textarea,button{font:inherit;max-width:100%}'
     '[hidden]{display:none}'
     '@media print{nav{display:none}article{break-inside:avoid}}'
