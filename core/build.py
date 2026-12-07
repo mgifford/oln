@@ -978,6 +978,10 @@ _SEARCH_SCRIPT = """
         record.updated_at || record.captured_at, record.review_status].filter(Boolean).join(' · ');
       item.appendChild(meta);
       var snippet = excerpt(record.summary || record.notes || '', wanted);
+      // Send the reader to the first occurrence on the page, not to the top of a long record.
+      // A text fragment is native and needs no script on the record page; browsers without
+      // support ignore the fragment and land at the top, as before.
+      if (snippet.hit) link.href += '#:~:text=' + encodeURIComponent(snippet.hit);
       var para = document.createElement('p');
       if (snippet.hit) {
         var at = snippet.text.toLowerCase().indexOf(snippet.hit);
