@@ -12,17 +12,17 @@ updates; all of those are settled and the update queue is empty.
 
 | Item | State |
 |---|---|
-| Branch | `review/2026-12-07-followup`, based on `main` (`f84a38c`): the review fixes, the interface refresh and the compact index cards. **Not merged.** The Sparked/AUCDI update and the 2026-12-07 lessons are in `main` through pull requests 115 and 116. |
+| Branch | `fix/theme-occ-pattern`, based on `main` (`6c09fc6`): the OCC-style three-button theme control. **Not merged.** The review follow-up was merged in pull request 117; the Sparked update and lessons in 115 and 116. |
 | Records | 146: 100 approved, 46 pending |
 | Staged updates | 0. The last one was applied; its predecessor is archived under `knowledge/updates/applied/` |
-| Tests | 529 pass |
+| Tests | 528 pass |
 | Validation | 0 errors, 1 known terminology warning |
-| Site | 150 pages; homepage 68,143 B (17,256 B gzip), down from 211,400; masthead, topic chips, compact record cards, record contents column and dark mode from the design kit |
+| Site | 150 pages; homepage 66,259 B (16,681 B gzip), down from 211,400; masthead, topic chips, compact record cards, record contents column and the OCC-style theme group |
 
 ## Start here
 
 ```sh
-git switch review/2026-12-07-followup
+git switch fix/theme-occ-pattern
 python3 scripts/oln.py doctor
 python3 -m unittest discover -s tests -b
 python3 scripts/oln.py validate
@@ -32,13 +32,13 @@ python3 scripts/check_discovery.py
 
 ## Most important
 
-1. **Merge this branch.** It carries the review fixes, the interface refresh and the compact
-   cards; the Sparked update and the lessons are already in `main` (pull requests 115 and 116).
-   A commit is not shipped until it is in `main`.
+1. **Merge this branch.** It replaces the popup theme control with the OCC-style three-button
+   group; the review follow-up is already in `main` (pull request 117). A commit is not shipped
+   until it is in `main`.
 2. **Stage E** — topic collections and the discovery strip.
 3. **Track D** — MCP Registry, origin-root `robots.txt` and sitemap; then a keyboard and
    screen-reader pass over the appearance control and search.
-4. **Prune deliberately.** 64 merged local branches and two stashes can be reviewed for pruning.
+4. **Prune deliberately.** 66 merged local branches and two stashes can be reviewed for pruning.
    Six unmerged branches cannot: this branch, the stale local `docs/lessons-2026-12-07` duplicate,
    `backup/local-main-surfaces-20261204`, `content/review-block-2026-12-05`,
    `discoverability/public-record-urls` and `feat/search-page`.

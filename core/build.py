@@ -105,7 +105,6 @@ CSS = TOKENS_CSS + (
     'color:var(--text);text-decoration:none}'
     '.repo-link:hover{background:var(--soft);color:var(--accent)}'
     '.repo-mark{display:block}'
-    '.theme-trigger{cursor:pointer}'
     '.page-head{padding-block:clamp(1.75rem,4vw,3.25rem) clamp(1rem,2.5vw,1.75rem)}'
     '.page-head h1{max-width:28ch}'
     '.page-head h1::before{content:"";display:block;width:2.5rem;height:.3rem;'

@@ -6,7 +6,7 @@ from tests.support import node, record
 
 @unittest.skipUnless(THEME_CONTROL, 'this node does not ship the design kit')
 class TestThemeControl(unittest.TestCase):
-    """The System/Light/Dark control is present, labelled and applied before paint."""
+    """The System/Light/Dark group is present, labelled and applied before paint."""
 
     def build_site(self):
         with tempfile.TemporaryDirectory() as d:
@@ -22,15 +22,16 @@ class TestThemeControl(unittest.TestCase):
         for name, text in pages.items():
             self.assertEqual(text.count('class="theme-control"'), 1, name)
 
-    def test_the_control_is_a_labelled_disclosure(self):
+    def test_the_control_is_a_labelled_group_of_three_buttons(self):
         index = self.build_site()['index.html']
-        self.assertIn('id="theme-trigger"', index)
-        self.assertIn('aria-expanded="false"', index)
-        self.assertIn('aria-controls="theme-panel"', index)
-        self.assertIn('<legend>Light or dark mode</legend>', index)
-        self.assertIn('>Theme: System<', index)
+        self.assertIn('id="theme-selector"', index)
+        self.assertIn('role="group"', index)
+        self.assertIn('aria-label="Colour theme"', index)
         for value in ('system', 'light', 'dark'):
-            self.assertIn(f'value="{value}"', index)
+            self.assertIn(f'data-theme-value="{value}"', index)
+        self.assertIn('aria-pressed="false"', index)
+        self.assertNotIn('theme-trigger', index)
+        self.assertNotIn('theme-panel', index)
 
     def test_the_preference_has_its_own_key_and_is_applied_before_paint(self):
         index = self.build_site()['index.html']
@@ -41,16 +42,12 @@ class TestThemeControl(unittest.TestCase):
         self.assertIn('root.style.colorScheme = resolved', head)
         self.assertLess(head.index('oln.theme'), head.index('<style>'))
         self.assertIn('name="color-scheme" content="light dark"', index)
-        self.assertIn("localStorage.getItem('oln.theme')", index)
-        self.assertIn("localStorage.setItem('oln.theme'", index)
+        self.assertIn("KEY = 'oln.theme'", index)
+        self.assertIn('localStorage.setItem(KEY', index)
         self.assertIn('root.dataset.theme = resolved', index)
-        self.assertIn("trigger.setAttribute('aria-label'", index)
-
-    def test_the_script_reveals_the_control_only_when_it_works(self):
-        index = self.build_site()['index.html']
-        self.assertIn('control.hidden = false', index)
-        self.assertIn("trigger.addEventListener('click'", index)
-        self.assertIn("e.key === 'Escape'", index)
+        self.assertIn("button.addEventListener('click'", index)
+        self.assertIn("setAttribute('aria-pressed'", index)
+        self.assertIn('selector.hidden = false', index)
 
 
 if __name__ == '__main__':

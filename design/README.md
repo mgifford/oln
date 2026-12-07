@@ -10,9 +10,9 @@ copied here.
 |---|---|
 | `kit/tokens.json` | semantic colour tokens for light and dark, the source of truth for CSS |
 | `kit/tokens.css` | the tokens as custom properties, including `light-dark()` usage |
-| `kit/theme-control.html` | the System / Light / Dark control: a labelled fieldset of native radios |
+| `kit/theme-control.html` | the System / Light / Dark control: three buttons in a labelled group with `aria-pressed` |
 | `kit/theme-init.js` | the head bootstrap that applies the stored choice before paint |
-| `kit/theme.js` | the behaviour: open, choose, Escape, outside click, focus restore |
+| `kit/theme.js` | the behaviour: press a mode, persist it, and follow the system when System is selected |
 | `kit/DESIGN.md` | the design specification and the test matrix |
 | `kit/contrast-report.md` | measured contrast for the proposed palette |
 
@@ -28,7 +28,8 @@ build still works without the kit; the template export does not copy this direct
 
 The theme pass applies the kit to the shared shell: a masthead with the network mark, a 1200px
 page shell, card surfaces for records, topic chips on the homepage, a two-column record page with
-its contents nav, and dark mode from the tokens. `tokens.css` is prepended to the inline
+its contents nav, and dark mode from the tokens. The selector follows the OCC pattern: three
+visible modes in one labelled group, applied before paint by the head bootstrap. `tokens.css` is prepended to the inline
 stylesheet in `_page()`; the kit's scripts are inlined in the head and before `</body>`.
 
 Before changing the palette, screenshot the homepage, a record page and the search page in both
