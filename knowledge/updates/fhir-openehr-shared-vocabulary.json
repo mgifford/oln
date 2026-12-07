@@ -1,6 +1,6 @@
 {
   "record_id": "fhir-openehr-shared-vocabulary",
-  "status": "pending",
+  "status": "applied",
   "base": "bc8a22a2516ec659bb6a07016fa342053b4e77cb2dce019d066edc4395c014d6",
   "base_status": "approved",
   "created_at": "2026-12-04",
@@ -182,5 +182,7 @@
     ],
     "verification_note": "Read on 2026-12-04: the FHIR R5 comparison, glossary and Composition pages; openEHR's EHR Information Model and Terminology component; the FHIRconnect paper on arXiv; both FHIR Connect specification READMEs; openFHIR's terminology documentation; and two openEHR press releases. Searches that day for a joint HL7 and openEHR glossary found none. Absence in what was read is not proof that none exists. Added 2026-12-04: Sparked's AUCDI and openEHR, and AUCDI, FHIR and AU Core pages, and its glossary spreadsheet."
   },
-  "updated_at": "2026-12-04"
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-07",
+  "applied_by": "Mike Gifford"
 }
