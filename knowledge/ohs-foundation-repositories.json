@@ -8,12 +8,13 @@
     "interoperability",
     "open-source",
     "ai",
-    "accessibility"
+    "accessibility",
+    "open-health-stack"
   ],
   "visibility": "public",
   "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-07",
   "sources": [
     {
       "url": "https://github.com/ohs-foundation",
@@ -298,6 +299,13 @@
       "by": "Mike Gifford",
       "note": "Published at the maintainer's request before a full review, labelled Needs review; the command was run by Claude Code in the session where the record was drafted. Verification stays unverified and evidence entries remain pending review.",
       "needs_review": true
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-07",
+      "by": "Mike Gifford",
+      "note": "Topic-only update; applied by Claude at the owner's request on 2026-12-07",
+      "change": "update"
     }
   ]
 }

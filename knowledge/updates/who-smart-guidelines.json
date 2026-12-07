@@ -1,6 +1,6 @@
 {
   "record_id": "who-smart-guidelines",
-  "status": "pending",
+  "status": "applied",
   "base": "14e89e5384f66a9c127629527e518cdebe19339befe13081085e489a07e9af76",
   "base_status": "approved",
   "created_at": "2026-12-07",
@@ -18,5 +18,7 @@
       "open-health-stack"
     ]
   },
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-07",
+  "applied_at": "2026-12-07",
+  "applied_by": "Mike Gifford"
 }

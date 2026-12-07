@@ -10,13 +10,15 @@
     "interoperability",
     "procurement",
     "government",
-    "data-governance"
+    "data-governance",
+    "ai-commons",
+    "open-health-stack"
   ],
   "visibility": "public",
   "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-03",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "sources": [
     {
       "url": "https://www.gdhf.digital/speakers-2026",
@@ -254,6 +256,13 @@
       "at": "2026-12-05",
       "by": "Mike Gifford",
       "note": "Owner decision 2026-12-05: accepted the standing 'indian' warning on the official institution name, rather than losing the name. Read the procurement paragraph against the published 24-slide deck and the Calibrate page; the deck is the author's account of a method, not an evaluation result.",
+      "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-07",
+      "by": "Mike Gifford",
+      "note": "Topic-only update; applied by Claude at the owner's request on 2026-12-07",
       "change": "update"
     }
   ]

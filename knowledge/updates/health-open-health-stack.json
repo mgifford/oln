@@ -1,6 +1,6 @@
 {
   "record_id": "health-open-health-stack",
-  "status": "pending",
+  "status": "applied",
   "base": "5e8e4deba06984038b0a2b1bb6158ef78182decb588866643d0ef119ea33ad09",
   "base_status": "approved",
   "created_at": "2026-12-06",
@@ -17,5 +17,7 @@
       "ai-commons"
     ]
   },
-  "updated_at": "2026-12-06"
+  "updated_at": "2026-12-06",
+  "applied_at": "2026-12-07",
+  "applied_by": "Mike Gifford"
 }

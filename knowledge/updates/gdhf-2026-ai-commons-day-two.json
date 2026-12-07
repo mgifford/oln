@@ -1,6 +1,6 @@
 {
   "record_id": "gdhf-2026-ai-commons-day-two",
-  "status": "pending",
+  "status": "applied",
   "base": "b93835acfc6dd111851e927ee73a66a35ad093d96da5481c84541336c7db0059",
   "base_status": "approved",
   "created_at": "2026-12-06",
@@ -20,5 +20,7 @@
       "open-health-stack"
     ]
   },
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-07",
+  "applied_at": "2026-12-07",
+  "applied_by": "Mike Gifford"
 }
