@@ -20,11 +20,16 @@ The storage key in the kit is `oln.theme`. The other `mgifford.github.io` projec
 origin, so a shared key is deliberate; decide whether OLN shares it or uses `oln.theme` and
 record the choice.
 
-These files are a reference until the build uses them. Nothing in `core/build.py` reads this
-directory yet, and no published page depends on it.
+`core/build.py` reads `kit/tokens.css`, `kit/theme-init.js`, `kit/theme.js` and
+`kit/theme-control.html` at import time. A missing file is treated as an absent feature, so the
+build still works without the kit; the template export does not copy this directory.
 
-## Next step
+## Applied, 2026-12-07
 
-Stage A: move the inline stylesheet in `_page()` onto `kit/tokens.css`, add the head bootstrap
-before first paint, and render the control in the shared header. Take before and after
-screenshots in both themes before merging.
+The theme pass applies the kit to the shared shell: a masthead with the network mark, a 1200px
+page shell, card surfaces for records, topic chips on the homepage, a two-column record page with
+its contents nav, and dark mode from the tokens. `tokens.css` is prepended to the inline
+stylesheet in `_page()`; the kit's scripts are inlined in the head and before `</body>`.
+
+Before changing the palette, screenshot the homepage, a record page and the search page in both
+themes, and check the pairs against `kit/contrast-report.md`.

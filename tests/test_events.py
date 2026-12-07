@@ -161,7 +161,7 @@ class TestEventSummary(unittest.TestCase):
             self.assertIn('What I took away', page)
             self.assertIn('<h3>Records linked to this event</h3>', page)
             self.assertEqual(page.count('What I took away'), 1)
-            self.assertIn('<h4>A talk</h4>', page)
+            self.assertIn('<h4><a href="../records/talk/">A talk</a></h4>', page)
 
     def test_summary_must_belong_to_the_event(self):
         with tempfile.TemporaryDirectory() as d:

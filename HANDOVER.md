@@ -12,12 +12,12 @@ updates; all of those are settled and the update queue is empty.
 
 | Item | State |
 |---|---|
-| Branch | `docs/lessons-2026-12-07`, three commits ahead of `main` (`4b5e147`): the applied Sparked/AUCDI update, the lessons, and this review pass. **Not merged.** `content/apply-sparked-update` holds the applied update too. |
+| Branch | `docs/lessons-2026-12-07`, four commits ahead of `main` (`4b5e147`): the applied Sparked/AUCDI update, the lessons, the review pass and the interface refresh. **Not merged.** `content/apply-sparked-update` holds the applied update too. |
 | Records | 146: 100 approved, 46 pending |
 | Staged updates | 0. The last one was applied; its predecessor is archived under `knowledge/updates/applied/` |
-| Tests | 519 pass |
+| Tests | 523 pass |
 | Validation | 0 errors, 1 known terminology warning |
-| Site | 149 pages; homepage 199,954 B (53,269 B gzip) |
+| Site | 149 pages; homepage 211,400 B (55,635 B gzip); masthead, topic chips, record contents column and dark mode from the design kit |
 
 ## Start here
 
