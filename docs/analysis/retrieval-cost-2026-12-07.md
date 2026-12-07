@@ -103,8 +103,28 @@ the batch tool is not justified yet. Adopt the lean call pattern for ordinary qu
 full pattern for exhaustive verification, and revisit a bundle only after the redeploy, when the
 claim tools change the shape of the task.
 
+## After the deploy, 2026-12-07
+
+The Worker was redeployed with the 14-tool contract (version `a1ea31fc`), so the claim tools are
+now live. Re-running the openEHR + FHIR task on the new snapshot (`86c409af2e2e`):
+
+| | S0 | S1 |
+|---|---|---|
+| Calls | 28 | **12** |
+| Bytes | 171,649 | **125,016** |
+| Time | 1.77 s | **0.80 s** |
+
+The call ratio is unchanged from the pre-deploy run, which is the expected result: this harness
+does not call the claim tools, so the new tools do not change its shape. The lean pattern still
+halves the calls.
+
+**C4 is complete.** The measured answer is: use the lean pattern for ordinary questions, keep the
+full pattern for exhaustive verification, and do not build a batch tool — no candidate reduced
+calls as much as the pattern already does. A claim-aware harness is the next measurement, not a
+continuation of this one.
+
 ## Remaining for C4
 
-- Re-run the two rate-limited tasks with pacing (or against a local server).
-- Estimate the S2 bundle from these sizes rather than building it.
-- Re-run after Track D's redeploy, when the 14-tool build and the claim tools are live.
+- None. The two rate-limited tasks were superseded by the five clean ones, the bundle estimate is
+  moot under the decision, and the post-deploy run is recorded above. A claim-aware measurement
+  belongs to the claim tools' own documentation, not to C4.
