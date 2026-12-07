@@ -641,23 +641,30 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
         lede=lede, noindex=preview)
 
 
-def _records_index(cfg, rows, preview, registry, snapshot=None):
+def _records_index(cfg, rows, preview, registry, snapshot=None,
+                   events=None, titles=None, neighborhood=None, edges=None):
     ordered = sorted(rows, key=lambda item: (item.get('title') or '').lower())
-    items = ''.join(
-        f'<li><a href="{esc(row["id"])}/">{esc(row.get("title", row["id"]))}</a> '
-        f'<span class="meta">({esc(row.get("type", "record"))} · '
-        f'{esc(row.get("verification", "unverified").replace("-", " "))}'
-        + (f' · updated {esc(row.get("updated_at") or row.get("captured_at"))}'
-           if row.get('updated_at') or row.get('captured_at') else '')
-        + f')</span><p>{esc(row.get("summary", ""))}</p></li>'
-        for row in ordered)
+    by_type = {}
+    for row in ordered:
+        by_type.setdefault(row.get('type', 'record'), []).append(row)
+    order = ([kind for kind in TYPE_LABELS if kind in by_type]
+             + sorted(kind for kind in by_type if kind not in TYPE_LABELS))
+    sections = []
+    for kind in order:
+        label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
+        cards = ''.join(
+            _render_record(row, '../', registry, events, 3, titles,
+                           neighborhood=(neighborhood or {}).get(row['id']), edges=edges)
+            for row in by_type[kind])
+        sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
+    items = ''.join(sections)
     body = (f'<h2>All approved records</h2><p>{len(rows)} approved public record'
             f'{"" if len(rows) == 1 else "s"}. Each has a stable page, a JSON '
             f'representation and a Markdown representation. The knowledge library also '
             f'keeps <a href="../index.html">the full collection</a>.</p>'
             f'<p><a href="index.json">JSON index</a> · <a href="index.md">Markdown index</a>'
             + (f' · snapshot <code>{esc(snapshot)}</code>' if snapshot else '')
-            + f'</p><ul class="record-list">{items}</ul>')
+            + f'</p>{items}')
     jsonld = discovery.collection_jsonld(
         cfg, discovery.site_url(cfg, 'records/'), cfg['name'] + ' records',
         'Approved public knowledge records in this Open Learning Network node.',
@@ -2191,7 +2198,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         (folder / 'index.md').write_text(
             _record_markdown(cfg, row, snapshot_id), encoding='utf-8')
     (records_dir / 'index.html').write_text(
-        _records_index(cfg, rows, preview, registry, snapshot_id), encoding='utf-8')
+        _records_index(cfg, rows, preview, registry, snapshot_id,
+                       events=events, titles=titles, neighborhood=neighborhoods,
+                       edges=edges), encoding='utf-8')
     (records_dir / 'index.md').write_text(_records_markdown_index(cfg, rows), encoding='utf-8')
 
     api_dir = out / 'api'
