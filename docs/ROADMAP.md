@@ -63,7 +63,16 @@ navigation, a `search.html` page with URL parameters, dependency-free client-sid
 It is a capability block, not a record change, so ADR 0023's amendment permits it. It touches
 ADR 0002 (no-JS-first site), so it starts with an amendment to that ADR rather than a new one.
 
-Sequenced after C4, which is a measured session rather than a new feature. Not started.
+Sequenced after C4. The ADR 0002 amendment is written; the implementation has not started.
+
+| | Step | State |
+|---|---|---|
+| E1 | ADR 0002 amendment and this plan | done |
+| E2 | Homepage becomes a compact overview; `/records/` becomes the full static index; Search in the shared navigation | not started |
+| E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | not started |
+| E4 | Appearance control on every page: System / Light / Dark, early application, no flash | not started |
+| E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | not started |
+| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | not started |
 
 ## Track D — owner and release (not for an agent)
 
