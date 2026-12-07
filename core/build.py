@@ -961,11 +961,13 @@ _SEARCH_SCRIPT = """
 (function () {
   var form = document.getElementById('search-form');
   var input = document.getElementById('q');
+  var type = document.getElementById('type');
   var status = document.getElementById('search-status');
   var list = document.getElementById('search-results');
   var data = null;
   function terms(value) {
-    return (value.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || []);
+    // Keep dots and hyphens: GPL-3.0, openEHR, and URLs stay whole instead of splitting.
+    return (value.toLowerCase().match(/[\\p{L}\\p{N}._-]+/gu) || []);
   }
   function load() {
     if (data) return Promise.resolve(data);
@@ -1024,7 +1026,19 @@ _SEARCH_SCRIPT = """
       meta.textContent = [record.type, (record.topics || []).join(', '),
         record.updated_at || record.captured_at, record.review_status].filter(Boolean).join(' · ');
       item.appendChild(meta);
-      var snippet = excerpt(record.summary || record.notes || '', wanted);
+      // Explain a match with the field that contains it: a term only in the notes or a
+      // source URL must not be illustrated with an unrelated summary.
+      var fields = [record.summary, record.notes,
+        (record.claims || []).map(function (claim) { return claim.text; }).join(' '),
+        (record.sources || []).map(function (source) {
+          return (source.title || '') + ' ' + (source.url || '');
+        }).join(' ')];
+      var source = fields.find(function (value) {
+        return value && wanted.some(function (term) {
+          return value.toLowerCase().indexOf(term) >= 0;
+        });
+      }) || record.summary || record.notes || '';
+      var snippet = excerpt(source, wanted);
       // Send the reader to the first occurrence on the page, not to the top of a long record.
       // The record page reads ?q= and marks and focuses the first match, which works in every
       // browser; with scripting off it lands at the top, as before.
@@ -1044,15 +1058,20 @@ _SEARCH_SCRIPT = """
       list.appendChild(item);
     });
   }
-  function run() {
+  function address() {
+    var params = new URLSearchParams();
+    if (input.value) params.set('q', input.value);
+    if (type.value) params.set('type', type.value);
+    return params.toString() ? '?' + params.toString() : 'search.html';
+  }
+  function render() {
     var query = input.value;
     var wanted = terms(query);
-    var params = new URLSearchParams();
-    if (query) params.set('q', query);
-    history.pushState(null, '', params.toString() ? '?' + params.toString() : 'search.html');
     if (!wanted.length) { list.textContent = ''; status.textContent = 'Enter one or more words.'; return; }
     load().then(function (rows) {
-      var found = rows.filter(function (record) { return matches(record, wanted); });
+      var found = rows.filter(function (record) {
+        return matches(record, wanted) && (!type.value || record.type === type.value);
+      });
       found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
         || (a.title || '').localeCompare(b.title || ''); });
       render(found.slice(0, 100), wanted);
@@ -1063,23 +1082,38 @@ _SEARCH_SCRIPT = """
       status.textContent = 'Search could not load the record list (' + error.message + ').';
     });
   }
+  function run() {
+    history.pushState(null, '', address());
+    render();
+  }
   form.addEventListener('submit', function (event) { event.preventDefault(); run(); });
+  type.addEventListener('change', function () { run(); });
+  // Back and forward restore state; they must not create another history entry.
   window.addEventListener('popstate', function () {
-    input.value = new URLSearchParams(location.search).get('q') || '';
-    if (input.value) run();
+    var params = new URLSearchParams(location.search);
+    input.value = params.get('q') || '';
+    type.value = params.get('type') || '';
+    if (input.value) render();
   });
-  var initial = new URLSearchParams(location.search).get('q');
-  if (initial) { input.value = initial; run(); }
+  var initial = new URLSearchParams(location.search);
+  input.value = initial.get('q') || '';
+  type.value = initial.get('type') || '';
+  if (input.value) render();
 }());
 """
 
 
-def _search(cfg, preview, audience='public'):
+def _search(cfg, preview, audience='public', rows=()):
+    types = sorted({record.get('type') for record in rows if record.get('type')})
+    options = ''.join(f'<option value="{esc(kind)}">{esc(kind)}</option>' for kind in types)
     body = (
         '<h2>Search</h2>'
         '<form id="search-form" role="search" action="search.html" method="get">'
         '<label for="q">Words to look for</label> '
         '<input id="q" name="q" type="search" autocomplete="off"> '
+        '<label for="type">Type</label> '
+        '<select id="type" name="type"><option value="">All types</option>'
+        + options + '</select> '
         '<button type="submit">Search</button>'
         '</form>'
         '<p id="search-status" role="status" aria-live="polite">'
@@ -2117,7 +2151,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _index(cfg, rows, preview, registry, '', events, titles, audience,
                edges=edges, neighborhoods=neighborhoods),
         encoding='utf-8')
-    (out / 'search.html').write_text(_search(cfg, preview, audience), encoding='utf-8')
+    (out / 'search.html').write_text(_search(cfg, preview, audience, rows), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
