@@ -8,13 +8,15 @@
     "health",
     "interoperability",
     "open-source",
-    "digital-public-goods"
+    "digital-public-goods",
+    "open-health-stack",
+    "ai-commons"
   ],
   "visibility": "public",
   "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-02",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "sources": [
     {
       "url": "https://ohs.foundation/",
@@ -247,6 +249,13 @@
       "at": "2026-12-05",
       "by": "Mike Gifford",
       "note": "Checked that both 9 July 2026 posts say 'intent to launch', that the UNICEF 'Digital Public Good' quote is kept as an editorial reading against the expired registry review, and that the AI Commons name collision is stated.",
+      "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-07",
+      "by": "Mike Gifford",
+      "note": "Topic-only update; applied by Claude at the owner's request on 2026-12-07",
       "change": "update"
     }
   ]
