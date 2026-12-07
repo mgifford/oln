@@ -70,10 +70,57 @@ had to be discovered.
 Several changes were reverted rather than merged half-applied. A green tree and an honest note
 are worth more than a broken suite with momentum behind it.
 
+## Follow-up: interface, search and theme
+
+### What worked
+
+- **Porting a proven pattern ended the theme loop.** The popup selector failed in the
+  maintainer's browser across several attempts. The three-button pattern from
+  `mgifford.github.io/occ` — a resolved `data-theme`, `data-theme-mode`, and a dark media query
+  that applies unless Light is explicit — worked on the first try. A sibling project that works
+  in the same browser is stronger evidence than a new design.
+- **Emulating the real preference.** Chromium's `Emulation.setEmulatedMedia` with
+  `prefers-color-scheme: dark`, plus real button clicks, verified System, Light and Dark locally
+  and on the deployed URL. Synthetic `change` events on the old panel had given false confidence.
+- **The search freeze had one cause.** Two `function render` declarations in one scope: the
+  hoisted form handler shadowed the results renderer, so every result re-ran the search. The fix
+  is a rename; the guard is an assertion that the two names stay distinct.
+- **Moving content assertions to record pages** made compact cards possible without weakening
+  coverage.
+- **Before/after screenshots** turned “looks the same” into specific layout work.
+
+### What did not
+
+- **A bespoke control cost more than copying one.** The popup needed open/close, focus, Escape
+  and outside-click handling, and still failed for the person using it.
+- **String assertions cannot catch a runtime loop.** The old test checked script fragments; the
+  page froze. A browser smoke test is still missing.
+- **“Fixed” before deployment is not fixed.** GitHub Pages served the previous HTML for up to ten
+  minutes (`cache-control: max-age=600`); the live check must inspect the deployed
+  `last-modified` and the code, not the local build.
+- **Working on a merged branch repeated the morning's lesson.** PR #117 merged while the theme
+  pattern was still changing; the fix had to go on a new branch (#118). Branch immediately after
+  a merge.
+- **Tests described the old control.** `theme-trigger`, the panel and Escape were replaced; the
+  tests now name the mode, `aria-pressed` and the resolved `data-theme`.
+
+### Rules to carry forward
+
+1. When a sibling project already does the interaction in the same browser, port its pattern and
+   its cascade before designing a new one.
+2. Test preference-dependent UI with an emulated OS preference and real pointer events, on the
+   deployed URL as well as locally.
+3. Add a runtime guard for search-like scripts; string assertions are not enough.
+4. After any merge, branch before the next change.
+5. Check the deployment, not the local build, before saying something is fixed.
+6. Keep interaction tests behavioural: name the mode, the pressed state and the resulting
+   `data-theme`/background, not the old markup.
+
 ## What is still open
 
-Stage E (topic collections, discovery strip); browser checks (contrast, forced colours, zoom);
-the 63 merged local branches, the 6 unmerged ones (including `content/apply-sparked-update`) and
-two stashes; the licence caveats on 13 records are provisional by design. No-JavaScript support
-is no longer a requirement: JavaScript is permitted, and progressive enhancement is preferred
-only where it is cheap (ADR 0002, amended 2026-12-07).
+Stage E (topic collections, discovery strip); Track D (MCP Registry, origin-root `robots.txt`
+and sitemap); an axe scan and a screen-reader pass (contrast, forced colours, zoom); the search
+result cap is not disclosed; the licence caveats on 13 records are provisional by design; 67
+merged local branches, five unmerged branches and two stashes remain to review. No-JavaScript
+support is no longer a requirement: JavaScript is permitted, and progressive enhancement is
+preferred only where it is cheap (ADR 0002, amended 2026-12-07).
