@@ -47,3 +47,19 @@ class TestSearchPage(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestPublishedSearchFeatures(unittest.TestCase):
+    def test_published_page_contains_the_features_we_claim(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='alpha', title='Alpha', review_status='approved')])
+            out = pathlib.Path(d) / 'site'
+            build(root, out=out)
+            page = (out / 'search.html').read_text(encoding='utf-8')
+            self.assertIn('<select id="type" name="type">', page)
+            self.assertIn('type.value', page)
+            self.assertIn('function address()', page)
+            self.assertIn('var quoted = /"', page)
+            self.assertIn('phrases.push(phrase)', page)
+            self.assertIn('var type = document.getElementById(\'type\');', page)
+            self.assertIn('function render()', page)
