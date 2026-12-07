@@ -45,10 +45,6 @@ class TestSearchPage(unittest.TestCase):
         self.assertNotIn('Hidden one', pages['records/index.html'])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class TestPublishedSearchFeatures(unittest.TestCase):
     def test_published_page_contains_the_features_we_claim(self):
         with tempfile.TemporaryDirectory() as d:
@@ -63,3 +59,7 @@ class TestPublishedSearchFeatures(unittest.TestCase):
             self.assertIn('phrases.push(phrase)', page)
             self.assertIn('var type = document.getElementById(\'type\');', page)
             self.assertIn('function render()', page)
+
+
+if __name__ == '__main__':
+    unittest.main()

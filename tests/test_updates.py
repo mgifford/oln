@@ -187,6 +187,39 @@ class TestApplyingUpdates(unittest.TestCase):
             self.assertEqual(len(saved(root)['sources']), 1)
 
 
+    def test_staging_after_an_applied_update_archives_the_finished_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='platform-list', review_status='approved',
+                                   sources=[{'url': 'https://alpha.example/'}])])
+            stage(root, 'platform-list', add_sources=[{'url': 'https://beta.example/'}])
+            self.assertEqual(main(['--root', str(root), 'approve', 'platform-list', '--update',
+                                   '--yes', '--reviewer', 'Test Maintainer']), 0)
+            stage(root, 'platform-list', add_sources=[{'url': 'https://gamma.example/'}])
+
+            archived = sorted((root / 'knowledge/updates/applied').glob('*.json'))
+            self.assertEqual(len(archived), 1)
+            finished = json.loads(archived[0].read_text(encoding='utf-8'))
+            self.assertEqual(finished['status'], 'applied')
+            self.assertEqual([s['url'] for s in finished['add_sources']],
+                             ['https://beta.example/'])
+            current = load_update(root, 'platform-list')
+            self.assertEqual(current['status'], 'pending')
+            self.assertEqual([s['url'] for s in current['add_sources']],
+                             ['https://gamma.example/'])
+
+    def test_staging_after_a_rejected_update_archives_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='platform-list', review_status='approved',
+                                   sources=[{'url': 'https://alpha.example/'}])])
+            stage(root, 'platform-list', add_sources=[{'url': 'https://beta.example/'}])
+            self.assertEqual(main(['--root', str(root), 'reject', 'platform-list', '--update',
+                                   '--yes', '--reviewer', 'Test Maintainer']), 0)
+            stage(root, 'platform-list', add_sources=[{'url': 'https://gamma.example/'}])
+            archived = sorted((root / 'knowledge/updates/applied').glob('*.json'))
+            self.assertEqual([json.loads(p.read_text())['status'] for p in archived],
+                             ['rejected'])
+
+
 class TestSourceTitles(unittest.TestCase):
     def test_labels_become_source_titles(self):
         with tempfile.TemporaryDirectory() as d:

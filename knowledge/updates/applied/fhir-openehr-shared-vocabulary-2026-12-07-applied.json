@@ -1,0 +1,188 @@
+{
+  "record_id": "fhir-openehr-shared-vocabulary",
+  "status": "applied",
+  "base": "bc8a22a2516ec659bb6a07016fa342053b4e77cb2dce019d066edc4395c014d6",
+  "base_status": "approved",
+  "created_at": "2026-12-04",
+  "origin": "add Australia's Sparked/AUCDI approach as a bridge between openEHR and FHIR",
+  "add_sources": [
+    {
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-openehr/",
+      "title": "AUCDI and openEHR",
+      "position": "openEHR archetypes are one of the inputs to Australia's AUCDI and the starting point for most of its data groups; new requirements go to openEHR as change requests.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-fhir-and-au-core/",
+      "title": "AUCDI, FHIR and AU Core",
+      "position": "AUCDI specifies what data is necessary, FHIR how it is exchanged; AU Core represents the core AUCDI data groups as FHIR artefacts.",
+      "revision": "Checked 2026-12-04"
+    },
+    {
+      "url": "https://sparked.csiro.au/wp-content/uploads/2026/11/Sparked_Glossary-2-1.xlsx",
+      "title": "Sparked: Acronyms & Glossary (XLSX)",
+      "position": "About 100 programme terms, defining openEHR archetypes beside AU Base FHIR profiles, SNOMED CT-AU, LOINC and value sets. A list of terms, not a crosswalk.",
+      "revision": "File dated 2026-11; read 2026-12-04"
+    }
+  ],
+  "set_sources": [],
+  "set_fields": {
+    "summary": "No standard dictionary or crosswalk of FHIR and openEHR terms was found. FHIR's comparison appendix covers only HL7's own standards, and its glossary translates FHIR words into other languages. openEHR's terminology is its own internal code sets. The nearest thing is FHIRconnect, an Apache 2.0 mapping language and engine: it pairs a handful of data types and maps 24 archetypes to 15 FHIR profiles. The two standards even use the same word, Composition, for different things. HL7 and openEHR have met twice since 2025 to align their standards; no joint glossary was found. Australia's Sparked programme bridges the two another way: its national clinical data set, AUCDI, starts most data groups from openEHR archetypes, and the AU Core FHIR guide represents them for exchange.",
+    "notes": "Recorded on 4 December 2026 at the maintainer's request. The maintainer's observation: there seems to be no standard dictionary or thesaurus of FHIR and openEHR terms.\n\nWhat was found. Neither standard publishes one. FHIR's comparison appendix is about HL7's own families. Its glossary helps translate FHIR's English words into other languages. openEHR's terminology component holds its internal code sets. The FHIRconnect work comes closest. It defines a mapping language, a mapping library and an engine. Its specification includes a short table pairing data types, but it is a set of mappings, not a dictionary of concepts. HL7 International and openEHR International have met twice, in Amsterdam in 2025 and in Dublin in 2026. They set up joint working groups and report progress on technical alignment, but have not published the five areas or any glossary.\n\nA working list, drawn from the sources above. Editorial reading, not a source claim: it is a starting point, not a standard.\n- Resource (FHIR) and reference model class plus archetype (openEHR). A FHIR resource is a modular structure for a clinical or administrative concept. openEHR splits that role between a generic reference model and community-agreed archetypes.\n- Profile (FHIR) and template (openEHR). Both adapt models to a use case. A FHIR profile constrains a generic resource and can add fields through extensions. An openEHR template constrains maximal archetypes and removes what is not needed.\n- Extension (FHIR) has no direct openEHR counterpart. In openEHR, missing fields are added to archetypes through the international modelling process.\n- Composition is the same word for different things. In openEHR it is the record's primary data container and the unit of change and attestation. In FHIR it is the structure from which documents are built, and on its own it is not a document.\n- Data types: Coding and CODE_PHRASE, CodeableConcept and DV_CODED_TEXT, Quantity and DV_QUANTITY (with DV_ORDINAL and DV_COUNT), string and DV_TEXT, dateTime and DV_DATE_TIME.\n- Where meaning lives. FHIR identifies a concept mainly by an external code, such as SNOMED CT or LOINC (see snomed-ct). openEHR identifies it by its place in an archetype, with optional terminology bindings.\n\nEditorial reading, not a source claim. The missing dictionary matters beyond implementers. WHO's draft reference architecture for digital public infrastructure in health recommends FHIR for exchange and names openEHR for content (see who-dpi-h-reference-architecture). A ministry that follows it will have to work in both vocabularies, and words like Composition, template and profile will mislead people who move between them.\n\nEditorial reading, not a source claim. The available mapping work comes from one side. FHIRconnect's authors include Jordi Piera Jiménez, now openEHR International's chief executive, and its conclusion recommends adopting openEHR directly. That does not make the mappings wrong, but a crosswalk both communities trust would need authors from both, as the joint working groups might provide.\n\nEditorial reading, not a source claim. Translating codes between the standards depends on ConceptMaps. In openFHIR, the built-in terminology service is outside the standard licence. A shared dictionary of terms, and openly licensed maps of codes, are different gaps, and both are open.\n\nA national bridge. Australia's Sparked programme, led by CSIRO, does not map FHIR to openEHR term by term. Its national clinical data set, AUCDI, takes openEHR archetypes as the starting point for most of its data groups and sends new requirements back to openEHR as change requests. The AU Core FHIR implementation guide then represents the core data groups as FHIR artefacts. In Sparked's words, AUCDI specifies 'what' and FHIR fulfils the 'how'. Sparked's glossary defines openEHR's archetype next to FHIR's AU Base profiles, SNOMED CT-AU, LOINC and value sets, but it is a list of programme terms, not a crosswalk. See sparked-csiro.\n\nEditorial reading, not a source claim. Sparked suggests the shared vocabulary may not need to be a dictionary between the two standards. It can be a clinician-governed set of data groups that both standards are made to express. Where meaning lives then moves out of either standard and into the national data set.",
+    "claims": [
+      {
+        "id": "fhir-comparison-hl7-only",
+        "text": "FHIR R5's comparison appendix covers FHIR's relationship to other HL7 standards and does not mention openEHR."
+      },
+      {
+        "id": "composition-two-meanings",
+        "text": "FHIR and openEHR both define a 'Composition' with different scope: in openEHR it is the primary data container and the unit of modification, transmission and attestation of the record; in FHIR it is the basic structure from which documents are built."
+      },
+      {
+        "id": "fhirconnect-scope",
+        "text": "FHIRconnect, an Apache 2.0 mapping language and engine, maps 24 openEHR international archetypes to 15 FHIR profiles and pairs a small set of data types between the standards."
+      },
+      {
+        "id": "openfhir-terminology-licence",
+        "text": "openFHIR's documentation says its terminology translation service, which uses FHIR ConceptMaps, is not included in the standard licence."
+      },
+      {
+        "id": "hl7-openehr-joint-groups",
+        "text": "HL7 International and openEHR International have held joint meetings in 2025 and 2026 with joint working groups on aligning their standards."
+      },
+      {
+        "id": "sparked-openehr-to-fhir",
+        "text": "Australia's AUCDI starts most of its data groups from openEHR archetypes, and the AU Core FHIR implementation guide represents the core data groups as FHIR artefacts."
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://hl7.org/fhir/R5/comparison.html",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "fhir-comparison-hl7-only",
+        "summary": "The appendix lists HL7 v2, v3, CDA and other HL7 standards, with DICOM and IHE noted; openEHR does not appear.",
+        "limitations": "Absence on these pages; individual resource pages carry their own mappings, which were not all checked.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://hl7.org/fhir/R5/comparison-other.html",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "fhir-comparison-hl7-only",
+        "summary": "The 'Other HL7 Standards' page names four HL7 standards and no others.",
+        "limitations": "As above.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specifications.openehr.org/releases/RM/latest/ehr.html",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "composition-two-meanings",
+        "summary": "openEHR's specification defines COMPOSITION as the record's data container and unit of attestation.",
+        "limitations": "The latest release was read; earlier releases were not compared.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://hl7.org/fhir/R5/composition.html",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "composition-two-meanings",
+        "summary": "FHIR's Composition page defines it as the basis of FHIR documents.",
+        "limitations": "FHIR R5; R4 wording was not compared.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://arxiv.org/abs/2511.14618",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "fhirconnect-scope",
+        "summary": "The paper reports the 24 archetypes, 15 profiles and seven domains, and the Apache 2.0 licence.",
+        "limitations": "Written by openEHR researchers and leaders, and its conclusion favours adopting openEHR. The coverage figures are the authors’ own.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://github.com/better-care/fhir-connect-mapping-spec",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "fhirconnect-scope",
+        "summary": "The original specification contains the data types table.",
+        "limitations": "Deprecated in 2024; the current specification site was not read.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://open-fhir.com/documentation/3.0.4/terminology.html",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "openfhir-terminology-licence",
+        "summary": "The documentation page states the licence restriction and the ConceptMap approach.",
+        "limitations": "Documentation of one engine; the terms of its licence options were not read.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://openehr.org/press-release-hl7-fhir-openehr-collaboration/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "hl7-openehr-joint-groups",
+        "summary": "The 2025 release describes the Amsterdam workshop and the joint groups.",
+        "limitations": "openEHR International's release; HL7's own account was not read.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://openehr.org/press-release-converge-collaborate-2026/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "hl7-openehr-joint-groups",
+        "summary": "The 2026 joint statement describes the Dublin meeting and the progress reported.",
+        "limitations": "A joint statement, published on openEHR’s site; no working group outputs were found.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-openehr/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "sparked-openehr-to-fhir",
+        "summary": "Sparked's AUCDI and openEHR page names openEHR archetypes as the starting point for most data groups; its AUCDI, FHIR and AU Core page says AU Core represents the core data groups as FHIR artefacts.",
+        "limitations": "Sparked's own description; AUCDI Release 3 and AU Core were not read, and how many data groups trace to archetypes was not counted.",
+        "visibility": "public",
+        "review_status": "pending"
+      }
+    ],
+    "related": [
+      "health-interoperability",
+      "snomed-ct",
+      "who-dpi-h-reference-architecture",
+      "openehr-indigenous-data-sovereignty-question",
+      "openehr-data-sovereignty-fit",
+      "health-bangladesh-core-fhir",
+      "sparked-csiro"
+    ],
+    "assisted_by": [
+      {
+        "tool": "Claude Code",
+        "model": "Claude",
+        "role": "read the FHIR, openEHR, FHIRconnect, openFHIR and press release pages cited, searched for a joint glossary, and drafted this record and its working list; the maintainer raised the question; did not verify or approve it",
+        "at": "2026-12-04"
+      },
+      {
+        "tool": "Claude Code",
+        "model": "Claude",
+        "role": "read Sparked's AUCDI pages and glossary and staged this addition; did not verify or approve it",
+        "at": "2026-12-04"
+      }
+    ],
+    "verification_note": "Read on 2026-12-04: the FHIR R5 comparison, glossary and Composition pages; openEHR's EHR Information Model and Terminology component; the FHIRconnect paper on arXiv; both FHIR Connect specification READMEs; openFHIR's terminology documentation; and two openEHR press releases. Searches that day for a joint HL7 and openEHR glossary found none. Absence in what was read is not proof that none exists. Added 2026-12-04: Sparked's AUCDI and openEHR, and AUCDI, FHIR and AU Core pages, and its glossary spreadsheet."
+  },
+  "updated_at": "2026-12-04",
+  "applied_at": "2026-12-07",
+  "applied_by": "Mike Gifford"
+}

@@ -222,14 +222,24 @@
       "review_status": "pending"
     },
     {
-      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-openehr/",
       "type": "primary-documentation",
       "stance": "supports",
       "claim": "sparked-openehr-to-fhir",
-      "summary": "Sparked's AUCDI and openEHR page names openEHR archetypes as the starting point for most data groups; its AUCDI, FHIR and AU Core page says AU Core represents the core data groups as FHIR artefacts.",
-      "limitations": "Sparked's own description; AUCDI Release 3 and AU Core were not read, and how many data groups trace to archetypes was not counted.",
       "visibility": "public",
-      "review_status": "pending"
+      "review_status": "pending",
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-openehr/",
+      "summary": "Sparked's AUCDI and openEHR page names openEHR archetypes as one input to AUCDI and the starting point for most data groups; new requirements go to openEHR as change requests.",
+      "limitations": "Sparked's own description; AUCDI Release 3 was not read, and how many data groups trace to archetypes was not counted."
+    },
+    {
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "sparked-openehr-to-fhir",
+      "visibility": "public",
+      "review_status": "pending",
+      "url": "https://sparked.csiro.au/index.php/products-resources/aucdi/aucdi-fhir-and-au-core/",
+      "summary": "Sparked's AUCDI, FHIR and AU Core page says AUCDI specifies what data is needed and AU Core represents the core data groups as FHIR artefacts for exchange.",
+      "limitations": "Sparked's own description; AU Core was not read at source."
     }
   ],
   "related": [
@@ -271,6 +281,13 @@
       "at": "2026-12-07",
       "by": "Mike Gifford",
       "note": "Terminology decisions made on 2026-12-07, so the Sparked/AUCDI update is applied: the shared-vocabulary conclusion now includes the national data set bridge.",
+      "change": "update"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-07",
+      "by": "Mike Gifford",
+      "note": "Split the Sparked evidence into one entry per cited page; citation bookkeeping only, no new claims. The command was run by Claude Code at the maintainer's request; verification stays unverified.",
       "change": "update"
     }
   ]

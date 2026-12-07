@@ -8,22 +8,22 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-05, `50da946` (after pull request 76) |
-| Knowledge records | 87 public and approved; 58 pending candidates unpublished; 1 staged update |
-| Source references / unique URLs | 502 / 461 in approved records (866 / 651 including pending) |
-| Sources with a readable title | 235 of the 461 unique URLs in approved records |
-| Evidence items | 220 across 87 approved records, 91 of them approved (in 23 records) and drawn in the graph |
-| Verification | Approved: 17 partially verified, 70 unverified, 0 verified. Pending: 1 partially verified |
-| Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); 13 of the open ones are pending review |
+| Measured | 2026-12-07, working tree on `docs/lessons-2026-12-07` (base `4b5e147`) |
+| Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
+| Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
+| Sources with a readable title | 296 of the 517 unique URLs in approved records |
+| Evidence items | 279 across 100 approved records, 91 of them approved (in 23 records) and drawn in the graph |
+| Verification | Approved: 17 partially verified, 83 unverified (41 with none recorded), 0 verified. Pending: 1 partially verified, 45 unverified |
+| Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); 12 of the open ones are pending review |
 | Experiments | 2: 1 supported (approved), 1 inconclusive (pending, the GovStack MCP server test) |
 | Explicit relationships | 3: 1 `contextual-difference` (approved), 2 `normative-disagreement` (pending GovStack records) |
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
-| Scopes in use | public 145 (87 approved, 58 pending), team 0, private 0 |
-| Tests | 479, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 130 HTML pages (87 canonical record pages), 0 external asset requests; homepage 660 KB uncompressed / 163 KB gzip; 1,038 B inline JavaScript for the library filter and contribute form |
-| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (125 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
-| MCP | 12 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
+| Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
+| Tests | 519, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Site | static, 149 HTML pages (100 canonical record pages), 0 external asset requests; homepage 199,954 B uncompressed / 53,269 B gzip; 3,586 B inline JavaScript for the theme and browse filter, no external scripts |
+| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (140 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
+| MCP | 14 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
@@ -35,27 +35,27 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Capability | Maturity |
 |---|---|
 | Validation, export allowlist, private/pending exclusion | Implemented and tested |
-| Reviewable updates to published records | Implemented, tested, used (32 applied, 9 staged) |
+| Reviewable updates to published records | Implemented, tested, used (44 applied, 0 staged); a finished update is archived under `knowledge/updates/applied/` before a new staging replaces it |
 | Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |
 | Source monitoring (commit, file, ETag) | Implemented, tested, used (50 sources, 17 reviewed); changed sources and records with no tracked source are listed on `/gaps.html` |
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
 | Link checking | Implemented, tested, weekly |
-| Source titles | Implemented, tested, used (226 unique URLs in approved records) |
-| Verification and evidence | Implemented, tested; verification recorded on 18 records (17 approved), evidence on 86 |
-| Question lifecycle | Implemented and tested, 20 questions (7 approved) |
+| Source titles | Implemented, tested, used (296 unique URLs in approved records) |
+| Verification and evidence | Implemented, tested; verification recorded on 59 approved records (17 partially verified), evidence on 58 approved records |
+| Question lifecycle | Implemented and tested, 20 questions (8 approved) |
 | Experiments | Implemented and tested, 2 experiments (1 approved) |
 | Reflection inventory | Implemented, deterministic, no synthesis; weekly practice in `docs/REFLECTION.md` |
-| Knowledge graph | Derived public graph generated by build, library neighborhoods, connections and gaps pages, MCP graph tools and bounded paths; no accept/reject workflow yet. After generic-topic tuning there were 6 suggestions, all judged useful (5 strong, 1 transitive); with 85 approved records at the 2026-12-04 measurement there were 37 suggestions, not yet judged. Generic topics are marked in `config/topics.json`. `graph/manifest.json` describes each edge type (`edge_types`) |
+| Knowledge graph | Derived public graph generated by build, library neighborhoods, connections and gaps pages, MCP graph tools and bounded paths; no accept/reject workflow yet. After generic-topic tuning there were 6 suggestions, all judged useful (5 strong, 1 transitive); with 85 approved records at the 2026-12-04 measurement there were 37 suggestions, and with 100 approved records at the 2026-12-07 measurement there were 40, none yet judged. Generic topics are marked in `config/topics.json`. `graph/manifest.json` describes each edge type (`edge_types`) |
 | Media attachments and Flickr/OCR import | Prototype, used twice. `attach` strips EXIF, XMP, IPTC and text metadata and refuses images it cannot strip safely; the build copies only images a published record references |
 | Disagreement beyond one record | Implemented: disagreement records and the `/disagreements.html` index; 2 pending GovStack records, not yet approved |
 | Practice evolution / supersession | Data model, validation and rendering implemented (ADR 0015 Phase A); approval policy, roles and notification not |
 | Audience scopes and audience builds | Implemented and tested; no team records yet |
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
-| Claims with attached evidence | Implemented, tested; 155 claims on 37 approved records |
-| Source identity, catalogue and sources page | Implemented and tested; 453 unique sources in the approved graph |
+| Claims with attached evidence | Implemented, tested; 208 claims on 52 approved records |
+| Source identity, catalogue and sources page | Implemented and tested; 520 sources in the approved graph |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` (linked from every page footer; it points AI tools to the MCP server), and a README section on using the node with an AI tool |
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
@@ -65,10 +65,10 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Skill inventory | Implemented and tested: `skill-inventory` reads each approved collection at its pinned revision and writes `reports/skills/<id>.json` (name, "use when" description, licence, version, path, hash). 64 skill files across three collections; 2 without front matter; 9 duplicated names in zivtech. Catalogue, not adoption; network only on demand; reports committed |
 | Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Ten approved projects and three skill records name no typed surface yet; six projects are pending (ADR 0018, 2026-12-04) |
-| Typed relations | Implemented and tested (ADR 0020, proposed): eleven relation types with `documented`, `proposed` or `hypothesis` status, version, date and `drafted_by`; documented relations must name a claim with supporting evidence; an optional subject lets a map record link one upstream identifier to another. Rendered on cards under "not a finding" headings for proposals, exported, and drawn as graph edges. Used only by pending records (2026-12-04): 66 relations, 18 documented, 46 proposed and 2 hypotheses |
+| Typed relations | Implemented and tested (ADR 0020, proposed): eleven relation types with `documented`, `proposed` or `hypothesis` status, version, date and `drafted_by`; documented relations must name a claim with supporting evidence; an optional subject lets a map record link one upstream identifier to another. Rendered on cards under "not a finding" headings for proposals, exported, and drawn as graph edges. Used by 11 approved and 17 pending records (2026-12-07): 66 relations, 18 documented, 46 proposed and 2 hypotheses |
 | Upstream inventories | Implemented and tested (ADR 0021, proposed): `repo-inventory` lists an organisation's public repositories with SPDX licences, an activity band and changes since the last listing; `mcp-probe` lists an MCP server's tools, resources and prompts without calling any. Run once each, for GovStack (81 repositories; one server with four tools, one of which writes upstream). On demand only; reports committed |
 | GovStack knowledge | 32 pending records (2026-12-04): 31 GovStack records, among them 2 disagreements and 12 questions, and a reusable lesson, after pull requests 41 and 43. 2 Git repositories tracked. Pull request 46 (the public compliance list as evidence) is merged. Backlog in `docs/audit/2026-12-04-govstack-backlog.md`; questions for GovStack drafted in `docs/audit/2026-12-04-govstack-questions.md` |
-| Clinical terminology | 13 pending records (2026-12-04, pull request 48): Open Concept Lab as an initiative, a toolkit and a hosted service; SNOMED International, Snowstorm and the Global Patient Set; CIEL; openEHR and EHRbase; the wider terminology ecosystem; content licensing; a terminology server comparison; and Open Care Commons' terminology architecture. Synthesis in `reports/clinical-terminology-interoperability-2026-12-04.md` |
+| Clinical terminology | 13 approved records (2026-12-07, pull request 114): Open Concept Lab as an initiative, a toolkit and a hosted service; SNOMED International, Snowstorm and the Global Patient Set; CIEL; openEHR and EHRbase; the wider terminology ecosystem; content licensing; a terminology server comparison; and Open Care Commons' terminology architecture. Approved with a recorded licence caveat; verification stays unverified. Synthesis in `reports/clinical-terminology-interoperability-2026-12-04.md` |
 | Offline review | Implemented and tested: `offline-pack` saves the sources of records awaiting review into `local/offline/` with an index page; `docs/REVIEW-ON-FLIGHT.md` lists what works offline. Every review and reflection command in it was run with the network cut off (2026-12-04). First run: 17 records, 110 sources, 88 saved, 22 refused by the drafting environment's network. After pull requests 43 and 44: 41 records and 8 updates, 209 sources, 164 saved (45 MB). After PR #48 and the day-three update: 64 items (55 pending records and 9 staged updates), 264 sources, 260 saved (79 MB), 4 refused. The guide's commands were run verbatim in interactive zsh |
 | Link library handoff | `export-bookmarks` writes Netscape bookmarks; no API integration; the library is the inbox, not the publisher |
 | Software synchronisation | Implemented and tested: versioned release, hash-checked, dry-run first, protected paths; release paths outside the shared software are reported and never written |
@@ -94,7 +94,8 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   The earlier 2026-12-04 run covered the then 41 pages in light, dark and emulated forced
   colours, and all 41 fit a 320px viewport. Before body text was set to break long
   words, paths, URNs and bare URLs in record text overflowed by up to 78px. No keyboard walk,
-  screen reader or participant testing. No conformance claim is made. Raw result:
+  screen reader or participant testing. The search page, the landing pages and the 13 record
+  pages added on 2026-12-07 were not scanned. No conformance claim is made. Raw result:
   `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
@@ -102,7 +103,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 - Private notes live outside the repository by convention (`local/`, gitignored), not by
   encryption.
 - The site is English-only and single-voice; independent annotations do not exist.
-- Source-change detection covers the 48 enabled tracked sources, 31 of them not yet checked. 69
+- Source-change detection covers the 49 enabled tracked sources, 32 of them not yet checked. 77
   of the approved records cite no tracked source, so a change to their sources does not open a
   review task; `/gaps.html` calls this a coverage limit, not a defect.
 - Three skill reviews are open human tasks (`docs/HUMAN-TODO.md`). Each needs a person to
@@ -139,9 +140,11 @@ python3 scripts/oln.py graph stats
 
 ## Corpus limitations
 
-- **No approved evidence carries `stance: challenges`.** Every claim in the public
-  library is supported and nothing contradicts it. This is a limitation of the corpus,
-  not a retrieval defect: it needs research and review, not code.
+- **No approved evidence carries `stance: challenges`.** Every claim drawn in the public graph
+  is supported. Three evidence items with `stance: challenges` sit in approved records but are
+  themselves pending review: the CIEL licence conflict, the OCC catalogue gap and OCL's pricing
+  page. This is a limitation of the corpus, not a retrieval defect: it needs research and review,
+  not code.
 - **Licence claims for the 13 terminology records approved on 2026-12-07 are provisional.**
   Each record says the licence was not read at source and must be re-checked before any
   redistribution decision.
