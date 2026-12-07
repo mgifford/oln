@@ -131,9 +131,9 @@ class TestGuides(unittest.TestCase):
             edition_md = (guide / '2026-11.md').read_text(encoding='utf-8')
             self.assertNotIn('Old practice', edition_md)
             self.assertIn('New practice', edition_md)
-            index = (site / 'index.html').read_text(encoding='utf-8')
+            index = (site / 'records/old/index.html').read_text(encoding='utf-8')
             self.assertIn('class="meta superseded"', index)
-            self.assertIn('Supersedes', index)
+            self.assertIn('Superseded</strong>', index)
 
     def test_series_and_supersession_are_validated(self):
         with tempfile.TemporaryDirectory() as d:
@@ -204,7 +204,7 @@ class TestGuides(unittest.TestCase):
             ])
             series_guide(root)
             site = build(root)
-            index = (site / 'index.html').read_text(encoding='utf-8')
+            index = (site / 'records/old/index.html').read_text(encoding='utf-8')
             start = index.index('id="old"')
             article = index[start:index.index('</article>', start)]
             self.assertIn('New one', article)

@@ -66,3 +66,9 @@ def node(directory, records=()):
         (root / 'knowledge' / f'{item["id"]}.json').write_text(
             json.dumps(item, indent=2), encoding='utf-8')
     return root
+
+
+def record_page(root, record_id):
+    """The published page for one record, where its full content belongs."""
+    return (pathlib.Path(root) / 'site' / 'records' / record_id / 'index.html').read_text(
+        encoding='utf-8')

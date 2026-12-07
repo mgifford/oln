@@ -12,7 +12,8 @@ from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
                     source_id, AUDIENCE_RANK, visible_to, ID_RE, approved_month,
                     public_evidence as _public_evidence, paragraphs as _paragraphs)
-from .mdtext import md_escape as _md_escape, md_url as _md_url, md_link as _md_link
+from .mdtext import (markdown_to_html, md_escape as _md_escape, md_url as _md_url,
+                     md_link as _md_link)
 from . import discovery
 from . import skills as skill_sheets
 from .events import load_events, describe
@@ -36,35 +37,190 @@ THEME_JS = ((_KIT / 'theme.js').read_text(encoding='utf-8')
 THEME_CONTROL = ((_KIT / 'theme-control.html').read_text(encoding='utf-8')
                  if (_KIT / 'theme-control.html').exists() else '')
 
-CSS = TOKENS_CSS + (
-    'body{font:1.1rem/1.6 system-ui;max-width:78ch;margin:auto;padding:1rem;'
-    'background:var(--bg);color:var(--text);overflow-wrap:break-word}'
-    'a{overflow-wrap:anywhere;color:var(--accent)}'
-    ':focus-visible{outline:3px solid var(--focus);outline-offset:3px}'
-    'article{border-block-start:1px solid var(--line);padding-block:1rem}'
-    '.meta{font-size:1rem;color:var(--muted)}'
-    '.needs-review{border:2px solid;padding:.5rem .75rem}'
-    'nav ul{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0}'
-    '.site{font-size:1rem}'
-    'nav[aria-label="Breadcrumb"] ol{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}'
-    'nav[aria-label="Breadcrumb"] li+li::before{content:"/";padding-inline-end:.5rem}'
-    '.record-list{list-style:none;padding:0}.record-list li{border-block-start:1px solid;padding-block:1rem}'
-    'table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:.4rem;text-align:start}'
-    'pre{overflow-x:auto;padding:.75rem;border:1px solid var(--line);background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}'
-    'input,select,textarea,button{font:inherit;max-width:100%}'
-    '[hidden]{display:none}'
-    '.theme-control{position:relative}'
-    '.theme-trigger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;'
-    'background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:.4rem;padding:.5rem}'
-    '.theme-trigger svg{width:1.25rem;height:1.25rem}'
-    '.theme-panel{position:absolute;inset-inline-end:0;z-index:10;background:var(--surface);color:var(--text);'
-    'border:1px solid var(--border);border-radius:.5rem;padding:.75rem;margin-block-start:.25rem}'
-    '.theme-panel fieldset{border:0;margin:0;padding:0}'
-    '.theme-option{display:flex;align-items:flex-start;gap:.5rem;padding:.35rem 0}'
-    '.theme-option small{display:block;color:var(--muted)}'
-    '@media print{nav{display:none}article{break-inside:avoid}.theme-control{display:none}}'
-)
+GITHUB_MARK = (
+    '<svg class="repo-mark" viewBox="0 0 16 16" width="20" height="20" '
+    'aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 '
+    '3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>')
 
+CSS = TOKENS_CSS + (
+    '*{box-sizing:border-box}'
+    'html{scroll-padding-block-start:1.5rem}'
+    '[id]{scroll-margin-block-start:1.5rem}'
+    '@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}'
+    '@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}'
+    '*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}'
+    'body{margin:0;min-height:100vh;display:flex;flex-direction:column;'
+    'font:1rem/1.6 system-ui,sans-serif;background:var(--bg);color:var(--text);'
+    'overflow-wrap:break-word;-webkit-font-smoothing:antialiased}'
+    'main{flex:1 0 auto}'
+    '@media (min-width:48rem){body{font-size:1.0625rem}}'
+    '.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1rem,4vw,3.5rem)}'
+    '.skip{position:absolute;left:1rem;top:-6rem;z-index:30;padding:.7rem 1rem;'
+    'border:2px solid var(--accent);border-radius:.5rem;background:var(--surface);'
+    'color:var(--text);text-decoration:none}'
+    '.skip:focus{top:1rem}'
+    'a{overflow-wrap:anywhere;color:var(--accent);text-decoration-thickness:1.5px;'
+    'text-underline-offset:.18em}'
+    'a:hover{text-decoration-thickness:2px}'
+    ':focus-visible{outline:3px solid var(--focus);outline-offset:3px}'
+    'h1,h2,h3,h4{line-height:1.2;letter-spacing:-.015em;text-wrap:balance}'
+    'h1{font-size:clamp(2rem,4.2vw,3rem);margin:0}'
+    'h2{font-size:clamp(1.35rem,2.1vw,1.6rem);margin-block:2.5rem .9rem}'
+    'h3{font-size:1.15rem;margin-block:1.6rem .5rem}'
+    'h4{font-size:1rem;margin-block:1.25rem .4rem}'
+    'p{margin-block:0 1rem}'
+    'code{font-size:.92em;background:var(--soft);padding:.1em .35em;border-radius:.3rem;'
+    'overflow-wrap:anywhere}'
+    'pre{overflow-x:auto;padding:1rem;border:1px solid var(--line);border-radius:.7rem;'
+    'background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}'
+    'pre code{background:none;padding:0}'
+    '.site-header{background:var(--surface);border-block-end:1px solid var(--line)}'
+    '.header-bar{display:grid;grid-template-columns:1fr auto;'
+    'grid-template-areas:"brand theme" "nav nav";align-items:center;gap:.4rem 1rem;'
+    'padding-block:.9rem}'
+    '@media (min-width:56rem){.header-bar{grid-template-columns:auto 1fr auto;'
+    'grid-template-areas:"brand nav theme";gap:1.5rem}}'
+    '.brand{grid-area:brand;display:inline-flex;align-items:center;gap:.65rem;'
+    'color:var(--text);font-weight:650;text-decoration:none;min-width:0;'
+    'overflow-wrap:normal}'
+    '@media (max-width:36rem){.brand-name{position:absolute;width:1px;height:1px;'
+    'overflow:hidden;clip-path:inset(50%);white-space:nowrap}}'
+    '.brand-mark{display:grid;place-items:center;flex:none;white-space:nowrap;'
+    'width:2.3rem;height:2.3rem;'
+    'border-radius:.7rem;background:var(--accent);color:var(--on-accent);font-size:.75rem;'
+    'font-weight:750;letter-spacing:.03em}'
+    '.brand-name{font-size:1.05rem;line-height:1.2}'
+    '.site-nav{grid-area:nav;min-width:0}'
+    '.site-nav ul{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0;padding:0}'
+    '.site-nav a{display:inline-block;padding:.4rem .5rem;border-radius:.5rem;'
+    'color:var(--muted);font-size:.92rem;font-weight:550;text-decoration:none;'
+    'white-space:nowrap}'
+    '.site-nav a:hover{background:var(--soft);color:var(--text)}'
+    '.site-nav a[aria-current="page"]{background:var(--soft);color:var(--accent);'
+    'font-weight:700}'
+    '.header-tools{grid-area:theme;display:flex;align-items:center;gap:.5rem;'
+    'justify-self:end}'
+    '.repo-link{display:inline-grid;place-items:center;width:44px;height:44px;'
+    'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
+    'color:var(--text);text-decoration:none}'
+    '.repo-link:hover{background:var(--soft);color:var(--accent)}'
+    '.repo-mark{display:block}'
+    '.theme-trigger{cursor:pointer}'
+    '.page-head{padding-block:clamp(1.75rem,4vw,3.25rem) clamp(1rem,2.5vw,1.75rem)}'
+    '.page-head h1{max-width:28ch}'
+    '.page-head h1::before{content:"";display:block;width:2.5rem;height:.3rem;'
+    'border-radius:1rem;background:var(--teal);margin-block-end:1rem}'
+    '.lede{font-size:clamp(1.05rem,1.7vw,1.3rem);color:var(--muted);max-width:70ch;'
+    'margin:.85rem 0 0}'
+    '.audience{font-size:.85rem;color:var(--muted);margin:.9rem 0 0}'
+    '.breadcrumb{font-size:.88rem;color:var(--muted);margin:0 0 .75rem}'
+    '.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}'
+    '.breadcrumb li+li::before{content:"/";color:var(--border);padding-inline-end:.4rem}'
+    '.page-body{padding-block-end:clamp(2.5rem,6vw,4.5rem)}'
+    '.page-body p,.page-body ul,.page-body ol,.page-body pre,.page-body blockquote,'
+    '.page-body dl{max-width:74ch}'
+    '.page-body>ul,.page-body>ol{padding-inline-start:1.2rem}'
+    '.page-body ul,.page-body ol{padding-inline-start:1.2rem}'
+    '.stats{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin:0 0 2rem;'
+    'padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;'
+    'background:var(--surface);font-size:.95rem;color:var(--muted)}'
+    '.stats strong{font-size:1.3rem;color:var(--text);margin-inline-end:.25rem}'
+    '.topics{margin-block:2.5rem 0}'
+    '.page-body ul.topic-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;'
+    'padding:0;max-width:none}'
+    '.page-body .topic-chips a{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem;'
+    'border:1px solid var(--line);border-radius:2rem;background:var(--surface);'
+    'color:var(--text);font-size:.92rem;text-decoration:none}'
+    '.topic-chips a:hover{border-color:var(--accent);color:var(--accent)}'
+    '.topic-chips span{color:var(--muted);font-size:.85rem}'
+    'section[data-type]{margin-block-start:2.5rem}'
+    'section[data-type]>h2{display:flex;align-items:center;gap:.7rem}'
+    'section[data-type]>h2::before{content:"";width:.35rem;height:1.1em;border-radius:1rem;'
+    'background:var(--teal);flex:none}'
+    '@media (min-width:48rem){section[data-type]{display:grid;'
+    'grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}'
+    'section[data-type]>h2,section[data-type]>p{grid-column:1/-1}}'
+    '@media (min-width:72rem){section[data-type]{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+    'section[data-type]>article{position:relative;margin:0;padding:1.15rem 1.25rem;'
+    'background:var(--surface);border:1px solid var(--line);border-radius:.9rem;'
+    'box-shadow:0 1px 2px rgb(16 26 38 / .05);min-width:0}'
+    'section[data-type]>article:hover{border-color:var(--border)}'
+    'section[data-type]>article>h3{margin:0 0 .4rem;font-size:1.1rem}'
+    'section[data-type]>article .meta{font-size:.8rem;line-height:1.5}'
+    'section[data-type]>article ul{padding-inline-start:1.1rem;font-size:.92rem}'
+    '.record-layout{display:grid;gap:2rem;align-items:start}'
+    '@media (min-width:60rem){.record-layout{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}'
+    '.record-layout>nav{padding:1rem 1.1rem;background:var(--surface);'
+    'border:1px solid var(--line);border-radius:.9rem;font-size:.92rem}'
+    '.record-layout>nav h2{margin:0 0 .5rem;font-size:.78rem;letter-spacing:.08em;'
+    'text-transform:uppercase;color:var(--muted)}'
+    '.record-layout>nav ol{margin:0;padding-inline-start:1.1rem}'
+    '.record-layout>nav li+li{margin-block-start:.3rem}'
+    '.record-main{max-width:74ch;min-width:0}'
+    '.record-main>article{border:0;padding:0}'
+    '.record-main h2{padding-block-start:1.6rem;border-block-start:1px solid var(--line);'
+    'margin-block-start:2rem}'
+    '.record-main .meta{font-size:.88rem;color:var(--muted)}'
+    '.record-main figure{margin:1.5rem 0}'
+    '.record-main img{max-width:100%;height:auto;border-radius:.7rem}'
+    '.needs-review{border:2px solid var(--warn-text);background:var(--warn);'
+    'color:var(--warn-text);border-radius:.6rem;padding:.7rem .9rem}'
+    '.record-list{list-style:none;margin:0;padding:0}'
+    '.record-list li{padding:1rem 1.1rem;margin-block-start:.75rem;background:var(--surface);'
+    'border:1px solid var(--line);border-radius:.8rem}'
+    '.home-search{display:grid;grid-template-columns:1fr auto;gap:.5rem .75rem;'
+    'align-items:end;margin-block:2rem;padding:clamp(1.1rem,3vw,1.75rem);'
+    'background:var(--surface);border:1px solid var(--border);border-radius:1rem;'
+    'box-shadow:0 2px 10px rgb(16 26 38 / .05)}'
+    '.home-search h2{grid-column:1/-1;margin:0 0 .25rem;font-size:1.3rem}'
+    '.home-search label{grid-column:1/-1;font-weight:650;font-size:.9rem}'
+    '.home-search input{grid-column:1;min-height:var(--target);padding:.6rem .8rem;'
+    'border:1px solid var(--border);border-radius:.6rem;background:var(--bg);'
+    'color:var(--text);font:inherit}'
+    '.home-search button{grid-column:2;min-height:var(--target);padding:.6rem 1.1rem;'
+    'border:1px solid transparent;border-radius:.6rem;background:var(--accent);'
+    'color:var(--on-accent);font:inherit;font-weight:650;cursor:pointer}'
+    '.home-search p{grid-column:1/-1;margin:.25rem 0 0;font-size:.9rem;color:var(--muted)}'
+    '#search-form{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;'
+    'margin-block:0 1.5rem;padding:1rem 1.15rem;background:var(--surface);'
+    'border:1px solid var(--line);border-radius:.9rem}'
+    '#search-form label{font-weight:650;font-size:.9rem}'
+    '#search-form input,#search-form select{min-height:var(--target);padding:.5rem .7rem;'
+    'border:1px solid var(--border);border-radius:.55rem;background:var(--bg);'
+    'color:var(--text);font:inherit}'
+    '#search-form button{min-height:var(--target);padding:.5rem 1.1rem;border:0;'
+    'border-radius:.55rem;background:var(--accent);color:var(--on-accent);font:inherit;'
+    'font-weight:650;cursor:pointer}'
+    '#filters{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;'
+    'margin-block:1.5rem 0;padding:.9rem 1.1rem;background:var(--surface);'
+    'border:1px solid var(--line);border-radius:.8rem}'
+    '#filters label{font-weight:600;font-size:.9rem}'
+    '#filters input,#filters select{min-height:var(--target);padding:.45rem .7rem;'
+    'border:1px solid var(--border);border-radius:.5rem;background:var(--bg);'
+    'color:var(--text);font:inherit}'
+    '#search-status{color:var(--muted);font-size:.92rem}'
+    'table{border-collapse:collapse;width:100%;margin-block:1rem}'
+    'th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:start;vertical-align:top}'
+    'th{background:var(--soft)}'
+    'blockquote{margin:1.5rem 0;padding:.6rem 1rem;border-inline-start:.3rem solid var(--teal);'
+    'color:var(--muted)}'
+    'hr{border:0;border-block-start:1px solid var(--line);margin-block:2rem}'
+    'button{font:inherit;min-height:var(--target);padding:.5rem .9rem;'
+    'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
+    'color:var(--text);cursor:pointer}'
+    'input,select,textarea{font:inherit;max-width:100%}'
+    'input:not([type=checkbox]):not([type=radio]),select,textarea{padding:.5rem .65rem;'
+    'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
+    'color:var(--text)}'
+    '.site-footer{border-block-start:1px solid var(--line);background:var(--surface);'
+    'padding-block:1.75rem;font-size:.9rem;color:var(--muted)}'
+    '.site-footer a{margin-inline-end:1rem}'
+    '.site-footer p{margin-block:0 .5rem}'
+    'mark{background:var(--highlight);color:var(--highlight-text);padding:.05em .2em;'
+    'border-radius:.2rem}'
+    '@media print{.site-header,.site-footer,.theme-control,.skip{display:none}'
+    'body{background:#fff;color:#000}a{color:#000}.page-head,.page-body{padding:0}}'
+)
 
 
 def _landing(cfg, title, lede, links, preview, prefix=''):
@@ -134,7 +290,8 @@ NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Expl
               'Sources': 'Explore', 'Connections': 'Explore', 'Gaps': 'Learning',
               'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
               'Events': 'Learning', 'API and AI access': 'About', 'Contribute': 'Contribute',
-              'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning'}
+              'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning',
+              'Governance': 'Governance'}
 
 def _with_contents(body):
     """Give a record's sections stable ids and, when there are several, an On this page nav."""
@@ -155,29 +312,27 @@ def _with_contents(body):
 
     updated = re.sub(r'<h2>((?:[^<]|<[^/])*?)</h2>', add, body)
     if len(headings) < 3:
-        return body
+        return f'<div class="record-main">{body}</div>'
     items = ''.join(f'<li><a href="#{slug}">{esc(text)}</a></li>' for slug, text in headings)
     toc = (f'<nav aria-labelledby="contents-heading"><h2 id="contents-heading">On this page</h2>'
            f'<ol>{items}</ol></nav>')
-    return toc + updated
+    return (f'<div class="record-layout">{toc}'
+            f'<div class="record-main">{updated}</div></div>')
 
 
 def _nav(cfg, current, preview, prefix=''):
     current = NAV_GROUPS.get(current, current)
-    repo = cfg.get('repository', '')
     items = [('index.html', 'Home'), ('search.html', 'Search'),
              ('explore.html', 'Explore'), ('learning.html', 'Learning'),
-             ('contribute.html', 'Contribute'), ('about.html', 'About')]
-    if repo:
-        items.append((repo + '/blob/main/governance/GOVERNANCE.md', 'Governance'))
-        items.append((repo, 'Repository'))
+             ('contribute.html', 'Contribute'), ('about.html', 'About'),
+             ('governance.html', 'Governance')]
     links = ''.join(
         '<li><a href="{href}"{current}>{label}</a></li>'.format(
             href=esc(href if href.startswith(('http://', 'https://')) else prefix + href),
             label=esc(label),
             current=' aria-current="page"' if label == current else '')
         for href, label in items)
-    return f'<nav aria-label="Main"><ul>{links}</ul></nav>'
+    return f'<nav class="site-nav" aria-label="Main"><ul>{links}</ul></nav>'
 
 
 AUDIENCE_NOTE = {
@@ -190,7 +345,7 @@ AUDIENCE_NOTE = {
 def _page(cfg, title, body, current, preview, prefix='', audience='public',
           description=None, canonical=None, heading=None, jsonld=None,
           page_type='website', published=None, modified=None, alternates=None,
-          noindex=False, lede=None):
+          noindex=False, lede=None, breadcrumb=''):
     """One static page.
 
     Metadata is generated from the same values the page renders.  ``canonical`` is the
@@ -204,12 +359,10 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
     description = description or cfg.get('description', '')
     lede = lede if lede is not None else (description or cfg.get('description', ''))
     canonical = canonical or ''
-    site_link = ''
-    if heading != cfg['name']:
-        site_link = (f'<p class="site"><a href="{prefix}index.html">{esc(cfg["name"])}</a></p>')
     head = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<meta name="color-scheme" content="light dark">',
         f'<meta name="description" content="{esc(description)}">',
         f'<meta name="author" content="{esc(cfg.get("maintainer", {}).get("name", cfg["name"]) if isinstance(cfg.get("maintainer"), dict) else cfg.get("maintainer", cfg["name"]))}">',
         f'<meta name="robots" content="{"noindex,nofollow" if (preview or noindex) else "index,follow"}">',
@@ -258,9 +411,8 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
         for block in blocks:
             payload = json.dumps(block, ensure_ascii=False).replace('</', '<\\/')
             head.append(f'<script type="application/ld+json">{payload}</script>')
-    footer_bits = []
+    footer_bits = [f'<a href="{prefix}governance.html">Governance</a>']
     if repo:
-        footer_bits.append(f'<a href="{repo}/blob/main/governance/GOVERNANCE.md">Governance</a>')
         footer_bits.append(f'<a href="{repo}/blob/main/AGENTS.md">Agent guide</a>')
     if not preview:
         footer_bits += [f'<a href="{prefix}records/index.html">Record index</a>',
@@ -270,7 +422,35 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
                         f'<a href="{prefix}llms.txt">For AI tools</a>']
     footer = ' | '.join(footer_bits)
     licence = f'<p>{note}</p>' if note else ''
-    return f'''<!doctype html><html lang="{language}"><head><script>{THEME_INIT}</script>{''.join(head)}</head><body><a href="#main">Skip to content</a><header>{site_link}<h1>{esc(heading)}</h1><p>{esc(lede)}</p><p>{'Local preview: includes pending candidates. Do not publish.' if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public'])}</p>{_nav(cfg, current, preview, prefix)}{THEME_CONTROL}</header><main id="main" tabindex="-1">{body}</main><footer><p>{footer}</p>{licence}<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></footer><script>{THEME_JS}</script></body></html>'''
+    brand_name = (cfg.get('short_name')
+                  or str(cfg.get('name', '')).split('|')[-1].strip())
+    brand_mark = (f'<img class="brand-mark" src="{prefix}brand/favicon.svg" alt="" '
+                  f'width="40" height="40">' if brand
+                  else '<span class="brand-mark" aria-hidden="true">OLN</span>')
+    audience_note = ('Local preview: includes pending candidates. Do not publish.'
+                     if preview else AUDIENCE_NOTE.get(audience, AUDIENCE_NOTE['public']))
+    repo_link = ''
+    if repo:
+        repo_link = (f'<a class="repo-link" href="{repo}" target="_blank" rel="noopener" '
+                     f'aria-label="Repository on GitHub (external site, opens in a new tab)">'
+                     f'{GITHUB_MARK}</a>')
+    lede_html = f'<p class="lede">{esc(lede)}</p>' if lede else ''
+    return (f'<!doctype html><html lang="{language}"><head><script>{THEME_INIT}</script>'
+            f'{"".join(head)}</head><body>'
+            f'<a class="skip" href="#main">Skip to content</a>'
+            f'<header class="site-header"><div class="wrap header-bar">'
+            f'<a class="brand" href="{prefix}index.html">{brand_mark}'
+            f'<span class="brand-name">{esc(brand_name)}</span></a>'
+            f'{_nav(cfg, current, preview, prefix)}'
+            f'<div class="header-tools">{THEME_CONTROL}{repo_link}</div></div></header>'
+            f'<main id="main" tabindex="-1"><div class="wrap page-head">{breadcrumb}'
+            f'<h1>{esc(heading)}</h1>{lede_html}'
+            f'<p class="audience">{esc(audience_note)}</p></div>'
+            f'<div class="wrap page-body">{body}</div></main>'
+            f'<footer class="site-footer"><div class="wrap">'
+            f'<p class="footer-links">{footer}</p>{licence}'
+            f'<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></div></footer>'
+            f'<script>{THEME_JS}</script></body></html>')
 
 def _neighborhood_html(data, prefix, sub, record_base=None):
     """Render related knowledge derived from the graph; suggestions stay separate."""
@@ -327,7 +507,8 @@ def _record_href(prefix, record_id, record_base=None):
 
 
 def _render_record(r, prefix='', registry=None, events=None, level=3, titles=None,
-                   neighborhood=None, edges=None, record_base=None, include_title=True):
+                   neighborhood=None, edges=None, record_base=None, include_title=True,
+                   compact=False):
 
     head, sub = f'h{level}', f'h{level + 1}'
     verification = r.get('verification', 'unverified')
@@ -386,6 +567,18 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             parts.append(f'<a href="{prefix}topics/{topic_id}.html">'
                          f'{esc(registry.get(topic_id, topic))}</a>')
         topics = '<p>Topics: ' + ', '.join(parts) + '</p>'
+    if compact:
+        href = esc(f'{prefix}records/{r["id"]}/')
+        card_meta = [item for item in meta
+                     if not item.startswith(('Licence:', 'AI-assisted:',
+                                             'Imported from'))]
+        return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
+                f'<{head}><a href="{href}">{esc(r["title"])}</a></{head}>'
+                f'<p class="meta">{". ".join(card_meta)}.</p>'
+                f'{_needs_review_html(r)}'
+                f'<p>{esc(r["summary"])}</p>{topics}'
+                f'<p class="meta"><a href="{href}">Read the record</a></p>'
+                '</article>')
     notes = _paragraphs(r['notes']) if r.get('notes') else ''
     related = ''
     if r.get('related'):
@@ -524,7 +717,8 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             for edge in r['supersedes'] if isinstance(edge, dict))
         if items:
             supersedes_html = f'<{sub}>Supersedes</{sub}><ul>{items}</ul>'
-    title_html = f'<{head}>{esc(r["title"])}</{head}>' if include_title else ''
+    title_html = (f'<{head}><a href="{esc(_record_href(prefix, r["id"], record_base))}">'
+                   f'{esc(r["title"])}</a></{head}>' if include_title else '')
     return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
             f'{title_html}'
             f'<p class="meta">{". ".join(meta)}.</p>'
@@ -651,7 +845,7 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
     article = _render_record(record, prefix, registry, events, 1, titles,
                              neighborhood=neighborhood, edges=edges,
                              record_base='../', include_title=False)
-    crumbs = (f'<nav aria-label="Breadcrumb"><ol>'
+    crumbs = (f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>'
               f'<li><a href="{prefix}index.html">Home</a></li>'
               f'<li><a href="{prefix}records/index.html">Records</a></li>'
               f'<li aria-current="page">{esc(record.get("title", record["id"]))}</li>'
@@ -668,7 +862,7 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
             + (f' · snapshot <code>{esc(snapshot)}</code>' if snapshot else '')
             + '</p><p><a href="index.json">JSON representation</a> · '
               '<a href="index.md">Markdown representation</a></p></section>')
-    body = _with_contents(crumbs + article + cite) + f'<script>{_FIND_SCRIPT}</script>'
+    body = _with_contents(article + cite) + f'<script>{_FIND_SCRIPT}</script>'
     jsonld = discovery.record_jsonld(cfg, record, registry, titles)
     return _page(
         cfg, f'{record.get("title", record["id"])} | {cfg["name"]}', body, 'Records',
@@ -678,7 +872,7 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
         published=record.get('captured_at'), modified=record.get('updated_at'),
         alternates=[(f'index.json', 'application/json', 'JSON representation'),
                     (f'index.md', 'text/markdown', 'Markdown representation')],
-        lede=lede, noindex=preview)
+        lede=lede, noindex=preview, breadcrumb=crumbs)
 
 
 def _records_index(cfg, rows, preview, registry, snapshot=None,
@@ -694,14 +888,15 @@ def _records_index(cfg, rows, preview, registry, snapshot=None,
         label = TYPE_LABELS.get(kind, kind.replace('-', ' ').capitalize() + 's')
         cards = ''.join(
             _render_record(row, '../', registry, events, 3, titles,
-                           neighborhood=(neighborhood or {}).get(row['id']), edges=edges)
+                           neighborhood=(neighborhood or {}).get(row['id']), edges=edges,
+                           compact=True)
             for row in by_type[kind])
         sections.append(f'<section data-type="{esc(kind)}"><h2>{esc(label)}</h2>{cards}</section>')
     items = ''.join(sections)
     body = (f'<h2>All approved records</h2><p>{len(rows)} approved public record'
             f'{"" if len(rows) == 1 else "s"}. Each has a stable page, a JSON '
-            f'representation and a Markdown representation. The knowledge library also '
-            f'keeps <a href="../index.html">the full collection</a>.</p>'
+            f'representation and a Markdown representation. The homepage shows a '
+            f'selection by type.</p>'
             f'<p><a href="index.json">JSON index</a> · <a href="index.md">Markdown index</a>'
             + (f' · snapshot <code>{esc(snapshot)}</code>' if snapshot else '')
             + f'</p>{items}')
@@ -931,8 +1126,7 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
         options.append(f'<option value="{esc(kind)}">{esc(label)}</option>')
         shown = by_type[kind][:3]
         cards = ''.join(_render_record(r, prefix, registry, events, 3, titles,
-                                       neighborhood=(neighborhoods or {}).get(r['id']),
-                                       edges=edges)
+                                       compact=True)
                         for r in shown)
         more = ''
         if len(by_type[kind]) > len(shown):
@@ -942,6 +1136,23 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
 
     total = len(rows)
     count_text = f'{total} record' + ('' if total == 1 else 's')
+    topic_count = len({topic for r in rows for topic in (r.get('topics') or [])})
+    source_count = len({s.get('url') for r in rows for s in (r.get('sources') or [])})
+    stats = (f'<p class="stats"><span><strong>{total}</strong> records</span>'
+             f'<span><strong>{topic_count}</strong> topics</span>'
+             f'<span><strong>{source_count}</strong> sources</span></p>')
+    topic_counts = {}
+    for row in rows:
+        for topic in (row.get('topics') or []):
+            topic_counts[topic] = topic_counts.get(topic, 0) + 1
+    chips = ''.join(
+        f'<li><a href="topics/{esc(slug(topic))}.html">'
+        f'{esc((registry or {}).get(topic, topic.replace("-", " ").capitalize()))}'
+        f'<span>{count}</span></a></li>'
+        for topic, count in sorted(topic_counts.items(), key=lambda item: (-item[1], item[0])))
+    topic_nav = (f'<section class="topics" aria-labelledby="browse-topics">'
+                 f'<h2 id="browse-topics">Browse by topic</h2>'
+                 f'<ul class="topic-chips">{chips}</ul></section>' if chips else '')
     if not rows:
         body_records = (f'<p>No approved knowledge records yet. Contributions are proposed '
                         f'through the <a href="{prefix}contribute.html">contribute page</a> and '
@@ -961,11 +1172,16 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
         f'<button type="submit">Search</button> '
         f'<p><a href="{prefix}records/index.html">Browse all {count_text}</a>, '
         f'or <a href="{prefix}search.html">search by type</a>.</p></form>')
-    body = (_home_intro(cfg, rows, registry or {}) +
+    library = (f'<section class="library" aria-labelledby="library">'
+               f'<h2 id="library">Knowledge library</h2>'
+               f'<p>Every record names its public sources. Positions are recorded per '
+               f'source; they are not merged into a single conclusion.</p>{body_records}'
+               '</section>')
+    body = (stats +
             search_form +
-            f'<h2>Knowledge library</h2>'
-            f'<p>Every record names its public sources. Positions are recorded per source; '
-            f'they are not merged into a single conclusion.</p>{body_records}'
+            topic_nav +
+            library +
+            _home_intro(cfg, rows, registry or {}) +
             f'<script>const q=document.querySelector("#search"),k=document.querySelector("#kind");'
             f'const f=document.querySelector("#filters");if(f)f.hidden=false;'
             f'function apply(){{let n=0;document.querySelectorAll("article").forEach(a=>{{'
@@ -1075,7 +1291,7 @@ _SEARCH_SCRIPT = """
     return { text: (start ? '…' : '') + (value || '').slice(start, at + 150) + '…',
              hit: wanted.find(function (t) { return lower.indexOf(t) === at; }) };
   }
-  function render(rows, wanted) {
+  function showResults(rows, wanted) {
     list.textContent = '';
     rows.forEach(function (record) {
       var item = document.createElement('li');
@@ -1136,7 +1352,7 @@ _SEARCH_SCRIPT = """
       });
       found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
         || (a.title || '').localeCompare(b.title || ''); });
-      render(found.slice(0, 100), wanted);
+      showResults(found.slice(0, 100), wanted);
       status.textContent = found.length + (found.length === 1 ? ' record' : ' records')
         + ' match “' + query + '”.';
       if (!found.length) status.textContent = 'No records match “' + query + '”.';
@@ -1169,7 +1385,6 @@ def _search(cfg, preview, audience='public', rows=()):
     types = sorted({record.get('type') for record in rows if record.get('type')})
     options = ''.join(f'<option value="{esc(kind)}">{esc(kind)}</option>' for kind in types)
     body = (
-        '<h2>Search</h2>'
         '<form id="search-form" role="search" action="search.html" method="get">'
         '<label for="q">Words to look for</label> '
         '<input id="q" name="q" type="search" autocomplete="off"> '
@@ -1185,6 +1400,8 @@ def _search(cfg, preview, audience='public', rows=()):
         '<a href="records/index.html">Browse the full record index</a> instead.</p></noscript>'
         '<script>' + _SEARCH_SCRIPT + '</script>')
     return _page(cfg, 'Search', body, 'Search', preview, audience=audience,
+                 heading='Search', lede='Search the approved records by words, type or '
+                 'topic. Results come from the same public JSON the site publishes.',
                  description='Search the approved public records.')
 
 
@@ -1711,7 +1928,7 @@ def llms_text(cfg, rows, root=ROOT):
               f'- [Agent instructions]({path("agents.md")}) · [API and AI access]({path("api/")})',
               '']
     if repo:
-        lines += [f'- [Repository]({repo}) · [Governance]({repo}/blob/main/governance/GOVERNANCE.md) · '
+        lines += [f'- [Repository]({repo}) · [Governance]({path("governance.html")}) · '
                   f'[Agent guide]({repo}/blob/main/AGENTS.md) · '
                   f'[MCP guide]({repo}/blob/main/docs/MCP.md)',
                   f'- [Fabric interop]({repo}/blob/main/docs/FABRIC.md): try a reviewed '
@@ -2231,15 +2448,36 @@ def build(root=ROOT, preview=False, audience='public', out=None):
          ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
          ('disagreements.html', 'Disagreements', 'where sources differ')],
         preview), encoding='utf-8')
+    repository = esc(cfg.get('repository', ''))
+    governance_file = Path(root) / 'governance' / 'GOVERNANCE.md'
+    if governance_file.is_file():
+        governance_html = markdown_to_html(governance_file.read_text(encoding='utf-8'))
+    else:
+        governance_html = '<p>This node has no governance file.</p>'
+    governance_body = (
+        '<p>This node is currently one person\'s public record of what they have learned; '
+        'the wider network is still aspirational. These are the rules the node holds '
+        'itself to.</p>' + governance_html
+        + (f'<p class="meta">The authoritative source is <a '
+           f'href="{repository}/blob/main/governance/GOVERNANCE.md">'
+           f'governance/GOVERNANCE.md</a> in the repository (external).</p>'
+           if repository else ''))
+    (out / 'governance.html').write_text(_page(
+        cfg, 'Governance', governance_body, 'Governance', preview, '',
+        heading='Governance',
+        lede='How this node decides what to publish, what it will not publish, and how '
+             'review differs from verification.',
+        description='How this node is governed: review, evidence, privacy, licensing and AI.',
+        canonical=None if preview else discovery.site_url(cfg, 'governance.html'),
+        noindex=preview), encoding='utf-8')
     (out / 'about.html').write_text(_landing(
         cfg, 'About', 'What this node is, how it is governed, and how to read or write it.',
         [('api/index.html', 'API and MCP', 'agents and machine access'),
-         (cfg.get('repository', '') + '/blob/main/governance/GOVERNANCE.md', 'Governance',
-          'review rules'),
+         ('governance.html', 'Governance', 'review, evidence and privacy rules'),
          (cfg.get('repository', '') + '/blob/main/docs/FEDERATION.md', 'Federation',
           'how nodes exchange'),
          (cfg.get('repository', '') or 'https://github.com', 'Repository',
-          'the source of this site')],
+          'the source of this site (external)')],
         preview), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
@@ -2395,6 +2633,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'connections.html'), latest),
                    (discovery.site_url(cfg, 'gaps.html'), latest),
                    (discovery.site_url(cfg, 'contribute.html'), latest),
+                   (discovery.site_url(cfg, 'governance.html'), latest),
                    (discovery.site_url(cfg, 'events/'), latest),
                    (discovery.site_url(cfg, 'guides/'), latest),
                    (discovery.site_url(cfg, 'skills/'), latest)]

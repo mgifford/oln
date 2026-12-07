@@ -54,7 +54,7 @@ class TestStaging(unittest.TestCase):
             root, doc = node_with_doc(d)
             apply(root, plan(root, doc))
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = (root / 'site/records/platform-list/index.html').read_text(encoding='utf-8')
             exported = (root / 'site/resources.json').read_text(encoding='utf-8')
             self.assertNotIn('beta.example', html)
             self.assertNotIn('beta.example', exported)
@@ -187,6 +187,39 @@ class TestApplyingUpdates(unittest.TestCase):
             self.assertEqual(len(saved(root)['sources']), 1)
 
 
+    def test_staging_after_an_applied_update_archives_the_finished_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='platform-list', review_status='approved',
+                                   sources=[{'url': 'https://alpha.example/'}])])
+            stage(root, 'platform-list', add_sources=[{'url': 'https://beta.example/'}])
+            self.assertEqual(main(['--root', str(root), 'approve', 'platform-list', '--update',
+                                   '--yes', '--reviewer', 'Test Maintainer']), 0)
+            stage(root, 'platform-list', add_sources=[{'url': 'https://gamma.example/'}])
+
+            archived = sorted((root / 'knowledge/updates/applied').glob('*.json'))
+            self.assertEqual(len(archived), 1)
+            finished = json.loads(archived[0].read_text(encoding='utf-8'))
+            self.assertEqual(finished['status'], 'applied')
+            self.assertEqual([s['url'] for s in finished['add_sources']],
+                             ['https://beta.example/'])
+            current = load_update(root, 'platform-list')
+            self.assertEqual(current['status'], 'pending')
+            self.assertEqual([s['url'] for s in current['add_sources']],
+                             ['https://gamma.example/'])
+
+    def test_staging_after_a_rejected_update_archives_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='platform-list', review_status='approved',
+                                   sources=[{'url': 'https://alpha.example/'}])])
+            stage(root, 'platform-list', add_sources=[{'url': 'https://beta.example/'}])
+            self.assertEqual(main(['--root', str(root), 'reject', 'platform-list', '--update',
+                                   '--yes', '--reviewer', 'Test Maintainer']), 0)
+            stage(root, 'platform-list', add_sources=[{'url': 'https://gamma.example/'}])
+            archived = sorted((root / 'knowledge/updates/applied').glob('*.json'))
+            self.assertEqual([json.loads(p.read_text())['status'] for p in archived],
+                             ['rejected'])
+
+
 class TestSourceTitles(unittest.TestCase):
     def test_labels_become_source_titles(self):
         with tempfile.TemporaryDirectory() as d:
@@ -212,7 +245,7 @@ class TestSourceTitles(unittest.TestCase):
             root = node(d, [record(id='titled', review_status='approved', sources=[
                 {'url': 'https://hl7.org/fhir/', 'title': 'HL7 FHIR', 'position': 'Defines resources.'}])])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = (root / 'site/records/titled/index.html').read_text(encoding='utf-8')
             self.assertIn('>HL7 FHIR</a>', html)
             self.assertIn('href="https://hl7.org/fhir/"', html)
             exported = json.loads((root / 'site/resources.json').read_text())
@@ -223,7 +256,7 @@ class TestSourceTitles(unittest.TestCase):
             root = node(d, [record(id='plain', review_status='approved', sources=[
                 {'url': 'https://example.org/plain'}])])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = (root / 'site/records/plain/index.html').read_text(encoding='utf-8')
             self.assertIn('>https://example.org/plain</a>', html)
 
     def test_placeholder_labels_are_not_titles(self):
@@ -285,8 +318,10 @@ class TestWorkflowText(unittest.TestCase):
             created = saved(root, 'links')
             self.assertNotIn('next_steps', created)
             self.assertEqual(created['summary_status'], 'auto')
+            main(['--root', str(root), 'approve', 'links', '--yes',
+                  '--reviewer', 'Test Maintainer'])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = (root / 'site/records/links/index.html').read_text(encoding='utf-8')
             self.assertNotIn('Edit the auto-generated summary', html)
 
 

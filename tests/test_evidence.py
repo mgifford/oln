@@ -2,7 +2,7 @@ import json, tempfile, unittest
 
 from core.build import build
 from core.validate import validate_record
-from tests.support import node, record
+from tests.support import node, record, record_page
 
 EVIDENCE = {
     'url': 'https://example.org/spec',
@@ -24,7 +24,7 @@ class TestRendering(unittest.TestCase):
                 verification_note='Checked the specification; no deployment was tested.',
                 evidence=[EVIDENCE])])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'checked')
             self.assertIn('Verification: partially verified', html)
             self.assertIn('Checked the specification; no deployment was tested.', html)
             self.assertIn('What supports this', html)
@@ -37,7 +37,7 @@ class TestRendering(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='plain', review_status='approved')])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'plain')
             self.assertIn('Verification: unverified', html)
             self.assertIn('does not mean the claim was tested or verified', html)
 
@@ -50,7 +50,7 @@ class TestRendering(unittest.TestCase):
                                    verification_note='Read the project page.',
                                    evidence=[EVIDENCE, challenge])])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'pair')
             self.assertIn('<strong>Challenges</strong>', html)
             self.assertIn('<strong>Supports</strong>', html)
 
@@ -70,7 +70,7 @@ class TestClaims(unittest.TestCase):
                           evidence=[first, second, loose])
             root = node(d, [rich])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'claims')
             self.assertIn('The first assertion.', html)
             self.assertIn('The second assertion.', html)
             self.assertIn('Supports the first claim.', html)
@@ -107,7 +107,7 @@ class TestClaims(unittest.TestCase):
                                    verification_note='Read the spec.',
                                    evidence=[EVIDENCE])])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'plain')
             self.assertIn('What supports this', html)
             self.assertNotIn('Other evidence', html)
 
@@ -120,7 +120,7 @@ class TestAssistanceDisclosure(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [assisted])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = record_page(root, 'assisted')
             self.assertIn('AI-assisted: DeepSeek Harness (deepseek-flash), drafting', html)
 
 

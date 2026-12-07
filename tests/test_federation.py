@@ -80,7 +80,7 @@ class TestImport(unittest.TestCase):
             self.assertNotIn('Alpha', html)
             main(['--root', str(b), 'approve', 'alpha', '--yes', '--reviewer', 'Test Maintainer'])
             build(b)
-            html = (b / 'site/index.html').read_text(encoding='utf-8')
+            html = (b / 'site/records/alpha/index.html').read_text(encoding='utf-8')
             self.assertIn('Alpha', html)
             self.assertIn('Imported from', html)
             self.assertIn('node-a', html)
@@ -266,7 +266,7 @@ class TestReadingsAndReconciliation(unittest.TestCase):
             rich['reconciliation'] = {'status': 'open', 'note': 'Comparing the two'}
             root = make_node(pathlib.Path(d) / 'b', 'node-b', [rich])
             build(root)
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
+            html = (root / 'site/records/alpha/index.html').read_text(encoding='utf-8')
             self.assertIn('Readings from other nodes', html)
             self.assertIn('A different reading', html)
             self.assertIn('Reconciliation', html)
@@ -309,7 +309,7 @@ class TestAnnotations(unittest.TestCase):
             self.assertEqual(saved['annotations'][0]['by'], 'Node B maintainer')
             main(['--root', str(b), 'approve', 'alpha', '--yes', '--reviewer', 'Test Maintainer'])
             build(b)
-            html = (b / 'site/index.html').read_text(encoding='utf-8')
+            html = (b / 'site/records/alpha/index.html').read_text(encoding='utf-8')
             self.assertIn('Local annotations', html)
             self.assertIn('Relevant here because of X.', html)
 

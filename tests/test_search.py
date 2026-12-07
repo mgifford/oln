@@ -45,10 +45,6 @@ class TestSearchPage(unittest.TestCase):
         self.assertNotIn('Hidden one', pages['records/index.html'])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class TestPublishedSearchFeatures(unittest.TestCase):
     def test_published_page_contains_the_features_we_claim(self):
         with tempfile.TemporaryDirectory() as d:
@@ -63,3 +59,12 @@ class TestPublishedSearchFeatures(unittest.TestCase):
             self.assertIn('phrases.push(phrase)', page)
             self.assertIn('var type = document.getElementById(\'type\');', page)
             self.assertIn('function render()', page)
+            # The results renderer and the form handler must not share a name: a duplicate
+            # function declaration shadows the first one and the page loops forever.
+            self.assertEqual(page.count('function render('), 1)
+            self.assertIn('function showResults(rows, wanted)', page)
+            self.assertIn('showResults(found.slice(0, 100), wanted)', page)
+
+
+if __name__ == '__main__':
+    unittest.main()

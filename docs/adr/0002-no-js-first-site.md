@@ -1,7 +1,7 @@
 # 2. Content without JavaScript; JavaScript only enhances browsing
 
 Date: 2026-11-29
-Status: accepted; amended 2026-12-07 (search becomes a primary function)
+Status: accepted; amended 2026-12-07 (search becomes a primary function; JavaScript permitted)
 
 ## Context
 
@@ -61,3 +61,18 @@ The decision is narrowed, not reversed. Content stays static and complete withou
 - The theme preference is the only client storage the site uses, and it is optional.
 - A regression here is a search that returns nothing, or a page that breaks with JavaScript off.
   Both are tested.
+
+## Amendment, 2026-12-07: JavaScript is permitted
+
+At the maintainer's direction the no-JavaScript-first requirement is narrowed again. The site no
+longer has to remain fully usable without JavaScript: progressive enhancement is preferred where
+it is cheap, not required.
+
+- JavaScript may carry a primary function, as it already does for search and the appearance
+  control.
+- `hidden`-until-script patterns and `<noscript>` notes may stay where they are cheap. They are
+  fallbacks, not acceptance criteria, and a new feature is not blocked for lacking one.
+- The consequences above that promise a no-JavaScript equivalent — "the search UI is absent
+  rather than broken", "a page that breaks with JavaScript off" as a tested regression — are
+  amended to match. The tests that assert a fallback exists may stay; they do not establish a
+  requirement.

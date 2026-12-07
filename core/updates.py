@@ -77,6 +77,26 @@ def _write_json(path, payload):
     os.replace(temporary, path)
 
 
+def _archive_update(root, update):
+    """Keep a finished update's wording before a new staging replaces its file.
+
+    `load_updates()` and the validator read only `knowledge/updates/*.json`, so the archive
+    subdirectory is history, not a queue.
+    """
+    record_id = update.get('record_id') or 'unknown'
+    stamp = update.get('applied_at') or update.get('updated_at') or today()
+    status = update.get('status') or 'replaced'
+    directory = updates_dir(root) / 'applied'
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f'{record_id}-{stamp}-{status}.json'
+    count = 1
+    while path.exists():
+        count += 1
+        path = directory / f'{record_id}-{stamp}-{status}-{count}.json'
+    _write_json(path, update)
+    return path
+
+
 def _merge_sources(existing, additions):
     known = {source.get('url') for source in existing}
     merged = list(existing)
@@ -92,6 +112,8 @@ def stage(root, record_id, add_sources=(), set_fields=None, set_sources=(), orig
 
     Staging is idempotent: staging the same change twice merges rather than duplicating, and
     the original base hash is kept so the update stays pinned to the version it described.
+    A finished update (applied or rejected) is archived under `knowledge/updates/applied/`
+    before a new one replaces its file, so the staged wording is not lost.
     """
     record_path = record_file(root, record_id)
     if record_path is None:
@@ -105,6 +127,8 @@ def stage(root, record_id, add_sources=(), set_fields=None, set_sources=(), orig
     if existing and existing.get('status') == 'pending':
         update = existing
     else:
+        if existing:
+            _archive_update(root, existing)
         update = {
             'record_id': record_id,
             'status': 'pending',

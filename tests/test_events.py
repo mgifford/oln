@@ -161,7 +161,7 @@ class TestEventSummary(unittest.TestCase):
             self.assertIn('What I took away', page)
             self.assertIn('<h3>Records linked to this event</h3>', page)
             self.assertEqual(page.count('What I took away'), 1)
-            self.assertIn('<h4>A talk</h4>', page)
+            self.assertIn('<h4><a href="../records/talk/">A talk</a></h4>', page)
 
     def test_summary_must_belong_to_the_event(self):
         with tempfile.TemporaryDirectory() as d:
@@ -183,8 +183,8 @@ class TestScreenshots(unittest.TestCase):
             self.assertEqual(entry['path'], 'media/shot/shot.png')
             self.assertEqual((entry['width'], entry['height']), (2, 3))
             main(['--root', str(root), 'build'])
-            html = (root / 'site/index.html').read_text(encoding='utf-8')
-            self.assertIn('src="media/shot/shot.png"', html)
+            html = (root / 'site/records/shot/index.html').read_text(encoding='utf-8')
+            self.assertIn('src="../../media/shot/shot.png"', html)
             self.assertIn('alt="Slide with four bullet points"', html)
             self.assertIn('width="2" height="3"', html)
             self.assertIn('<figcaption>Opening slide</figcaption>', html)

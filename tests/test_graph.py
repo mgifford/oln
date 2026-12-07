@@ -212,7 +212,7 @@ class TestNeighborhoods(unittest.TestCase):
                 record(id='c', title='C', review_status='approved', related=['a']),
             ])
             site = build(root)
-            html = (site / 'index.html').read_text(encoding='utf-8')
+            html = (site / 'records/a/index.html').read_text(encoding='utf-8')
             start = html.index('id="a"')
             article = html[start:html.index('</article>', start)]
             self.assertIn('Referenced by', article)
