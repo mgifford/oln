@@ -127,8 +127,10 @@ class TestRecordPages(unittest.TestCase):
 
     def test_records_index_lists_every_approved_record_and_no_pending_one(self):
         text = (self.site / 'records/index.html').read_text(encoding='utf-8')
-        self.assertIn('href="alpha/"', text)
-        self.assertIn('href="beta/"', text)
+        self.assertTrue('href="alpha/"' in text or 'href="../records/alpha/"' in text,
+                        'the record index links each record page')
+        self.assertTrue('href="beta/"' in text or 'href="../records/beta/"' in text,
+                        'the record index links each record page')
         self.assertNotIn('PENDING SECRET', text)
         index = json.loads((self.site / 'records/index.json').read_text(encoding='utf-8'))
         self.assertEqual(index['count'], 2)
