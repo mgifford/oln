@@ -85,6 +85,28 @@ Two or three paragraphs that can stand alone in public.
 The section names match the handoff format you already use in `ai-home` (Context,
 Learnings, Evidence, Open questions), so condensing is a reduction rather than a rewrite.
 
+## Linking projects and licences
+
+A reader should be able to reach a project's own page from the first place it is named. That is
+the rule; the rest is detail.
+
+- **Link the project at first mention** — its website or its repository, not a licence file. A
+  named but unlinked project is a dead end, and obscure projects are the ones that need it most.
+  Later mentions may link again; the first one is mandatory.
+- **A licence source is evidence about licensing, not the project's introduction.** Its label
+  should say so: "GPL-3.0, licence file read" rather than "Tupaia: LICENSE: …". The GPL is the
+  GPL; a reader rarely needs to visit it.
+- **Record when the licence was checked.** Licences change rarely, so the date matters more than
+  the link: put it in `sources[].revision` and repeat it in the `position` that names the licence.
+  "GPL-3.0, checked 2026-12-02" is more useful than a link with no date.
+- **Review a licence claim quarterly at most, annually by default.** More frequent checks add
+  nothing and crowd the queue. A licence change is a reason for an update, not a routine one.
+- **The link may stay** where the licence itself is the subject, or where a reader would
+  reasonably want the terms. It is optional evidence, not the project link.
+
+Two approved records carry this problem most heavily — `gdhf-2026-exhibit-leads` and
+`gdhf-2026-open-source-repositories` — so they are fixed through staged updates, not edits.
+
 ## Where the detail lives
 
 `local/drafts/` is the default. If you keep the fuller version in a private repository such
