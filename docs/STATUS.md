@@ -136,3 +136,12 @@ python3 scripts/oln.py questions
 python3 scripts/oln.py changes --strict
 python3 scripts/oln.py graph stats
 ```
+
+## Corpus limitations
+
+- **No approved evidence carries `stance: challenges`.** Every claim in the public
+  library is supported and nothing contradicts it. This is a limitation of the corpus,
+  not a retrieval defect: it needs research and review, not code.
+- **Licence claims for the 13 terminology records approved on 2026-12-07 are provisional.**
+  Each record says the licence was not read at source and must be re-checked before any
+  redistribution decision.
