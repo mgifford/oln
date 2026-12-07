@@ -159,10 +159,35 @@ live endpoints still returned 404 while the PR was open.
 | `get_graph_metrics` | — | graph counts and content fingerprint |
 | `search_claims` | `query`, `limit` | claims and their evidence, with a canonical `#claim-…` URL |
 | `get_claim_evidence` | `id` | one claim's supporting, challenging and informing evidence |
+| `get_research_bundle` | optional `query`, `topic`, `record`, `limit` (5, at most 10), `depth` (1, at most 2) | one snapshot's records, claims, record-level evidence, questions, experiments, lessons and disagreements, with truncation flags |
+
+The local server and the Worker code load the 15-tool contract. The live Worker still lists 14
+until it is redeployed; `llms.txt` intentionally reflects the deployed list, so
+`get_research_bundle` is not advertised there yet.
 
 Every tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` and
 `openWorldHint: false` in the shared contract, so a client can tell from discovery that a call
 only reads published knowledge.
+
+## Research bundles
+
+`get_research_bundle` assembles one bounded bundle from one snapshot. A `record` seeds it
+directly; otherwise `query` uses the same ranking as `search_records`, `topic` filters the seeds,
+and with no seed argument it takes the most recent records. `limit` caps records at 10 (default
+5) and `depth` adds record-to-record graph neighbours at up to two hops (default 1).
+
+The result contains:
+
+- `snapshot`, `query`, `topic`, `record` and the applied `limits`
+- `records`, each with its canonical URL
+- `claims` for those records, each with its own evidence and review status
+- `record_level_evidence`, which is evidence not attached to a claim
+- `questions`, `experiments`, `lessons` and `disagreements`
+- `counts` and `truncated` flags for records and claims
+
+The bundle never inherits a claim's verification from its parent record, returns no narrative and
+makes no model call. If `claims.json` and the federation manifest name different snapshots, the
+call is refused rather than mixing them.
 
 ## Resources
 

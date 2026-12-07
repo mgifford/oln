@@ -26,7 +26,11 @@
     "changes_default": 20,
     "changes_max": 100,
     "claims_default": 10,
-    "claims_max": 50
+    "claims_max": 50,
+    "bundle_default": 5,
+    "bundle_max": 10,
+    "bundle_depth_default": 1,
+    "bundle_depth_max": 2
   },
   "tools": [
     {
@@ -409,6 +413,49 @@
         "required": [
           "id"
         ]
+      }
+    },
+    {
+      "name": "get_research_bundle",
+      "description": "Assemble one bounded research bundle from one snapshot: records matching a query, topic or record id, their claims and record-level evidence, and the questions, experiments, lessons and disagreements among them. Depth adds record-to-record graph neighbours. The result is structured data, not a narrative.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional text to match, using the same ranking as search_records."
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional topic id, for example interoperability."
+          },
+          "record": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Optional record id to centre the bundle on; when given, it is the only seed."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum records (default 5, at most 10)."
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Record-to-record graph hops to add (default 1, at most 2)."
+          }
+        },
+        "required": []
       }
     }
   ],

@@ -18,7 +18,7 @@ which sequences the evidence-centred retrieval work.
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
 | Site | 150 pages; homepage 68,680 B / 17,292 B gzip; 3,065 B inline JS; 0 external assets |
-| Tests | 530 (528 on `main` at the close-out, plus two search regression tests) |
+| Tests | 534 (528 on `main` at the close-out, plus two search and four research-bundle tests) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
 `stance: challenges`**, and 144 of the 208 claims have no linked evidence in the public graph.
@@ -44,8 +44,8 @@ The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-int
 
 | | Step | State |
 |---|---|---|
-| B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | done: both tools are in the 14-tool Worker `a1ea31fc`, the shared schema and both test suites |
-| B2 | `get_research_bundle`, with snapshot-pin detection | not started |
+| B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | done: both tools are in the shared schema and both servers; the deployed 14-tool Worker `a1ea31fc` served them before B2 |
+| B2 | `get_research_bundle`, with snapshot-pin detection | done: assembled from one snapshot, bounded by record limit and depth; query, topic, record, empty, missing and clamped-limit cases are in the shared fixtures; the deployed Worker needs a redeploy (Track D) before it lists the tool |
 | B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | not started |
 | B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | not started |
 | B5 | Retrieval quality report: 13 representative tasks, calls and response size | not started; C4 measured cost, not answer quality |
@@ -72,6 +72,7 @@ Open:
 
 - Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done.
 - MCP Registry publication: a registry search for `io.github.mgifford/oln` returns no server on 2026-12-07.
+- Redeploy the Worker so the live server lists the 15-tool contract, including `get_research_bundle`; `config/mcp-deployed-tools.json` still records 14.
 - Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.
 
 ## Track E — human-first search and appearance
@@ -91,8 +92,8 @@ Open:
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
 1. **Human review:** A3 (31 GovStack records), then the 15 non-GovStack pending records and A5/issue #45.
-2. **Agent capability work:** B2–B5. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
-3. **Owner:** Track D's keyboard/screen-reader pass and MCP Registry publication.
+2. **Agent capability work:** B3–B5. B2 is done: `get_research_bundle` is in the shared schema and both servers, with snapshot-mismatch refusal and fixtures. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
+3. **Owner:** Track D's keyboard/screen-reader pass, the 15-tool Worker redeploy and MCP Registry publication.
 
 That order follows the 2026-12-07 handover, which put Stage E and Track D first. A3 remains the
 largest publication gate, but it needs a person to read the sources; no agent work can clear it.
