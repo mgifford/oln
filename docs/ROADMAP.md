@@ -17,7 +17,7 @@ which sequences the evidence-centred retrieval work.
 | Validation | 0 errors, 1 accepted warning |
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 150 pages; homepage 66,259 B / 16,681 B gzip; 3,065 B inline JS; 0 external assets |
+| Site | 150 pages; homepage 68,461 B / 17,247 B gzip; 3,065 B inline JS; 0 external assets |
 | Tests | 530 (528 on `main` at the close-out, plus two search regression tests) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
@@ -84,14 +84,14 @@ Open:
 | E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
 | E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | partial: build, search and theme tests exist; there is no browser runtime guard, forced-colours, reflow or zoom pass |
 | E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | partial: homepage size, inline JS and request count are recorded; search payload and query timing are not |
-| E7 | The handover's "Stage E": topic collections and the discovery strip | open: the homepage still uses compact topic chips rather than described topic cards, topic pages are plain listings, and the discovery strip is not defined |
+| E7 | The handover's "Stage E": topic collections and the discovery strip | done: the homepage has a Discover strip including Events, described topic cards, and topic pages now add related subjects and open questions |
 
 ## Order
 
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
 1. **Human review:** A3 (31 GovStack records), then the 15 non-GovStack pending records and A5/issue #45.
-2. **Agent capability work:** E7 (topic collections and discovery strip), then the E5/E6 gaps; B2–B5 are unblocked after B1 but are not sequenced ahead of E7.
+2. **Agent capability work:** finish E5/E6 (browser runtime guard, forced colours, reflow/zoom, search timing), then B2–B5. E7 is done: the homepage has a Discover strip with Events and described topic cards, and topic pages add related subjects and open questions.
 3. **Owner:** Track D's keyboard/screen-reader pass and MCP Registry publication.
 
 That order follows the 2026-12-07 handover, which put Stage E and Track D first. A3 remains the

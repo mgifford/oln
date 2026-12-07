@@ -124,14 +124,30 @@ CSS = TOKENS_CSS + (
     'padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;'
     'background:var(--surface);font-size:.95rem;color:var(--muted)}'
     '.stats strong{font-size:1.3rem;color:var(--text);margin-inline-end:.25rem}'
+    '.discovery-strip{margin-block:2rem 0}'
+    '.page-body ul.discovery-links{display:grid;gap:.6rem;list-style:none;margin:0;padding:0;'
+    'grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));max-width:none}'
+    '.discovery-links a{display:block;height:100%;padding:.8rem .9rem;border:1px solid var(--line);'
+    'border-radius:.8rem;background:var(--surface);text-decoration:none}'
+    '.discovery-links a:hover{border-color:var(--accent)}'
+    '.discovery-links strong{display:block;color:var(--text)}'
+    '.discovery-links a:hover strong{color:var(--accent)}'
+    '.discovery-links span{display:block;color:var(--muted);font-size:.82rem}'
     '.topics{margin-block:2.5rem 0}'
-    '.page-body ul.topic-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;'
-    'padding:0;max-width:none}'
-    '.page-body .topic-chips a{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem;'
-    'border:1px solid var(--line);border-radius:2rem;background:var(--surface);'
-    'color:var(--text);font-size:.92rem;text-decoration:none}'
-    '.topic-chips a:hover{border-color:var(--accent);color:var(--accent)}'
-    '.topic-chips span{color:var(--muted);font-size:.85rem}'
+    '.page-body ul.topic-grid{display:grid;gap:.8rem;list-style:none;margin:0;padding:0;'
+    'grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));max-width:none}'
+    '.topic-card{height:100%;padding:1rem 1.1rem;border:1px solid var(--line);'
+    'border-radius:.9rem;background:var(--surface)}'
+    '.topic-card h3{margin:0 0 .35rem;font-size:1.05rem}'
+    '.topic-card h3 a{text-decoration:none}'
+    '.topic-card h3 a:hover{text-decoration:underline}'
+    '.topic-card p{margin:0 0 .5rem;font-size:.92rem;color:var(--muted)}'
+    '.topic-card .meta{margin:0;font-size:.82rem;color:var(--muted)}'
+    '.page-body ul.related-topics{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;'
+    'margin:0 0 1rem;padding:0;max-width:none}'
+    '.related-topics a{display:inline-block;padding:.35rem .65rem;border:1px solid var(--line);'
+    'border-radius:2rem;background:var(--surface);text-decoration:none;font-size:.9rem}'
+    '.related-topics a:hover{border-color:var(--accent);color:var(--accent)}'
     'section[data-type]{margin-block-start:2.5rem}'
     'section[data-type]>h2{display:flex;align-items:center;gap:.7rem}'
     'section[data-type]>h2::before{content:"";width:.35rem;height:1.1em;border-radius:1rem;'
@@ -173,7 +189,7 @@ CSS = TOKENS_CSS + (
     'box-shadow:0 2px 10px rgb(16 26 38 / .05)}'
     '.home-search h2{grid-column:1/-1;margin:0 0 .25rem;font-size:1.3rem}'
     '.home-search label{grid-column:1/-1;font-weight:650;font-size:.9rem}'
-    '.home-search input{grid-column:1;min-height:var(--target);padding:.6rem .8rem;'
+    '.home-search input{grid-column:1;min-width:0;min-height:var(--target);padding:.6rem .8rem;'
     'border:1px solid var(--border);border-radius:.6rem;background:var(--bg);'
     'color:var(--text);font:inherit}'
     '.home-search button{grid-column:2;min-height:var(--target);padding:.6rem 1.1rem;'
@@ -953,7 +969,8 @@ def _home_intro(cfg, rows, registry):
             f'<li><a href="records/index.html">All records</a>, each with a stable URL, JSON '
             f'and Markdown representation</li>'
             f'<li><a href="topics/index.html">Topics</a>, <a href="sources.html">sources</a>, '
-            f'<a href="connections.html">connections</a> and <a href="gaps.html">gaps</a></li>'
+            f'<a href="connections.html">connections</a>, <a href="events/index.html">events</a> '
+            f'and <a href="gaps.html">gaps</a></li>'
             f'<li><a href="disagreements.html">Disagreements</a> and open research questions</li>'
             f'<li><a href="contribute.html">Contribute a source or a correction</a></li>'
             f'</ul>'
@@ -1111,7 +1128,7 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
 
 
 def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None,
-           audience='public', edges=None, neighborhoods=None):
+           audience='public', edges=None, neighborhoods=None, topic_defs=None):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -1144,14 +1161,42 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
     for row in rows:
         for topic in (row.get('topics') or []):
             topic_counts[topic] = topic_counts.get(topic, 0) + 1
-    chips = ''.join(
-        f'<li><a href="topics/{esc(slug(topic))}.html">'
-        f'{esc((registry or {}).get(topic, topic.replace("-", " ").capitalize()))}'
-        f'<span>{count}</span></a></li>'
-        for topic, count in sorted(topic_counts.items(), key=lambda item: (-item[1], item[0])))
+    topic_cards = []
+    ranked_topics = sorted(topic_counts.items(), key=lambda item: (-item[1], item[0]))
+    for topic, count in ranked_topics[:8]:
+        label = (registry or {}).get(topic, topic.replace('-', ' ').capitalize())
+        description = ((topic_defs or {}).get(topic) or {}).get('description') or ''
+        description = ' '.join(str(description).split())
+        if len(description) > 180:
+            description = description[:180].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
+        topic_cards.append(
+            f'<li><article class="topic-card"><h3>'
+            f'<a href="{prefix}topics/{esc(slug(topic))}.html">{esc(label)}</a></h3>'
+            + (f'<p>{esc(description)}</p>' if description else '')
+            + f'<p class="meta">{_plural(count, "record", "records")}</p></article></li>')
     topic_nav = (f'<section class="topics" aria-labelledby="browse-topics">'
-                 f'<h2 id="browse-topics">Browse by topic</h2>'
-                 f'<ul class="topic-chips">{chips}</ul></section>' if chips else '')
+                 f'<h2 id="browse-topics">Topic collections</h2>'
+                 f'<p>Start with a subject. Each collection gathers approved records across '
+                 f'types.</p><ul class="topic-grid">{"".join(topic_cards)}</ul>'
+                 f'<p><a href="{prefix}topics/index.html">Browse all topics</a></p></section>'
+                 if topic_cards else '')
+    discovery_items = [
+        (f'{prefix}records/index.html', 'Records',
+         _plural(total, 'approved record', 'approved records')),
+        (f'{prefix}topics/index.html', 'Topics', _plural(topic_count, 'subject', 'subjects')),
+        (f'{prefix}sources.html', 'Sources', _plural(source_count, 'cited URL', 'cited URLs')),
+        (f'{prefix}events/index.html', 'Events', _plural(len(events or {}), 'gathering', 'gatherings')),
+        (f'{prefix}connections.html', 'Connections', 'shared sources and relations'),
+        (f'{prefix}gaps.html', 'Gaps', 'where review is needed'),
+        (f'{prefix}disagreements.html', 'Disagreements', 'where sources differ'),
+    ]
+    discovery_strip = (
+        '<nav class="discovery-strip" aria-labelledby="discover-heading">'
+        '<h2 id="discover-heading">Discover</h2><ul class="discovery-links">'
+        + ''.join(f'<li><a href="{href}"><strong>{esc(label)}</strong>'
+                  f'<span>{esc(note)}</span></a></li>'
+                  for href, label, note in discovery_items)
+        + '</ul></nav>')
     if not rows:
         body_records = (f'<p>No approved knowledge records yet. Contributions are proposed '
                         f'through the <a href="{prefix}contribute.html">contribute page</a> and '
@@ -1178,6 +1223,7 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
                '</section>')
     body = (stats +
             search_form +
+            discovery_strip +
             topic_nav +
             library +
             _home_intro(cfg, rows, registry or {}) +
@@ -1560,8 +1606,7 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
-        intro = (f'<p>{esc(description)}</p>' if description else '')
-        intro += f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
+        intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
         listing = '<ul class="record-list">' + ''.join(
             f'<li><a href="../records/{esc(row["id"])}/">'
             f'{esc(row.get("title", row["id"]))}</a> '
@@ -1577,7 +1622,32 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
         listing = (f'<p><a href="../contribute.html">Propose a source or a learning</a> '
                    f'for this topic, or <a href="../index.html">browse the whole '
                    f'knowledge library</a>.</p>')
-    body = f'<h2>Records in {esc(label)}</h2>' + intro + listing
+    related = {}
+    for row in records:
+        for topic in {slug(item) for item in (row.get('topics') or [])}:
+            if topic != topic_id:
+                related[topic] = related.get(topic, 0) + 1
+    related_html = ''
+    if related:
+        links = ''.join(
+            f'<li><a href="{esc(topic)}.html">'
+            f'{esc((registry or {}).get(topic, topic.replace("-", " ").capitalize()))}</a>'
+            f' <span class="meta">({_plural(topic_count, "record", "records")})</span></li>'
+            for topic, topic_count in sorted(
+                related.items(), key=lambda item: (-item[1], item[0]))[:8])
+        related_html = f'<h2>Related subjects</h2><ul class="related-topics">{links}</ul>'
+    questions = [row for row in records
+                 if row.get('type') == 'question'
+                 and row.get('question_status') in ('open', 'testing')]
+    questions_html = ''
+    if questions:
+        questions_html = ('<h2>Open questions</h2><ul>' + ''.join(
+            f'<li><a href="../records/{esc(row["id"])}/">'
+            f'{esc(row.get("title", row["id"]))}</a> '
+            f'<span class="meta">({esc(row.get("question_status"))})</span></li>'
+            for row in questions) + '</ul>')
+    body = (intro + related_html + questions_html
+            + f'<h2>Records in {esc(label)}</h2>' + listing)
     items = [(discovery.record_url(cfg, row['id']), row.get('title', row['id']))
              for row in records]
     jsonld = discovery.collection_jsonld(
@@ -2438,7 +2508,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
 
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience,
-               edges=edges, neighborhoods=neighborhoods),
+               edges=edges, neighborhoods=neighborhoods, topic_defs=topic_defs),
         encoding='utf-8')
     (out / 'search.html').write_text(_search(cfg, preview, audience, rows), encoding='utf-8')
     (out / 'explore.html').write_text(_landing(

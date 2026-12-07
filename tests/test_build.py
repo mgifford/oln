@@ -197,11 +197,15 @@ class TestBuild(unittest.TestCase):
             root = node(d, [
                 record(id='health-one', review_status='approved', topics=['health', 'accessibility'],
                        title='Health record', captured_at='2026-11-29'),
+                record(id='health-question', type='question', review_status='approved',
+                       topics=['health'], question_status='open',
+                       title='How should health data be governed?', captured_at='2026-11-28'),
                 record(id='drupal-one', review_status='approved', topics=['drupal'],
                        title='Drupal record', captured_at='2026-11-20'),
             ])
             (root / 'config/topics.json').write_text(json.dumps({'topics': [
-                {'id': 'health', 'label': 'Health'},
+                {'id': 'health', 'label': 'Health',
+                 'description': 'Health systems and clinical data.'},
                 {'id': 'accessibility', 'label': 'Accessibility'},
                 {'id': 'drupal', 'label': 'Drupal'},
                 {'id': 'procurement', 'label': 'Procurement'}]}))
@@ -211,9 +215,13 @@ class TestBuild(unittest.TestCase):
             self.assertIn('href="topics/index.html"', index)
             self.assertIn('href="topics/health.html"', index)
             self.assertIn('href="topics/accessibility.html"', index)
+            self.assertIn('Health systems and clinical data.', index)
+            self.assertIn('class="topic-grid"', index)
+            self.assertIn('href="events/index.html"', index)
 
             topics_index = (root / 'site/topics/index.html').read_text(encoding='utf-8')
-            self.assertIn('Health</a> (1 record)', topics_index)
+            self.assertIn('Health</a> — Health systems and clinical data. (2 records)',
+                          topics_index)
             self.assertIn('../index.html', topics_index)
 
             health = (root / 'site/topics/health.html').read_text(encoding='utf-8')
@@ -221,6 +229,10 @@ class TestBuild(unittest.TestCase):
             self.assertIn('Health record', health)
             self.assertNotIn('Drupal record', health)
             self.assertIn('href="../index.html"', health)
+            self.assertIn('<h2>Related subjects</h2>', health)
+            self.assertIn('href="accessibility.html">Accessibility</a>', health)
+            self.assertIn('<h2>Open questions</h2>', health)
+            self.assertIn('How should health data be governed?', health)
 
             empty = (root / 'site/topics/procurement.html').read_text(encoding='utf-8')
             self.assertIn('<h2>Records in Procurement</h2>', empty)

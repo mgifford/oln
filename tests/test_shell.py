@@ -32,8 +32,11 @@ class TestShell(unittest.TestCase):
         index = self.build_site()['index.html']
         self.assertIn('class="stats"', index)
         self.assertIn('<strong>1</strong> record', index)
-        self.assertIn('class="topic-chips"', index)
+        self.assertIn('class="topic-grid"', index)
         self.assertIn('href="topics/testing.html"', index)
+        self.assertIn('class="discovery-strip"', index)
+        self.assertIn('href="events/index.html"', index)
+        self.assertIn('>Events<', index)
 
     def test_search_page_names_itself(self):
         search = self.build_site()['search.html']
@@ -41,7 +44,7 @@ class TestShell(unittest.TestCase):
 
     def test_homepage_cards_are_compact_and_link_to_the_record(self):
         index = self.build_site()['index.html']
-        start = index.index('<article')
+        start = index.index('<article id="alpha"')
         article = index[start:index.index('</article>', start)]
         self.assertIn('<h3><a href="records/alpha/">Alpha</a></h3>', article)
         self.assertIn('A sample summary.', article)

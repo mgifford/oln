@@ -8,7 +8,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-07, `main` at `1b84db0` |
+| Measured | 2026-12-07, `feat/topic-collections-discovery-strip` (unmerged; `main` at `1b84db0`) |
 | Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
 | Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
 | Sources with a readable title | 296 of the 517 unique URLs in approved records |
@@ -21,7 +21,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
 | Tests | 528, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 150 HTML pages (100 canonical record pages), 0 external asset requests; homepage 66,259 B uncompressed / 16,681 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
+| Site | static, 150 HTML pages (100 canonical record pages), 0 external asset requests; homepage 68,461 B uncompressed / 17,247 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
 | Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (141 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 14 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
@@ -57,6 +57,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Claims with attached evidence | Implemented, tested; 208 claims on 52 approved records |
 | Source identity, catalogue and sources page | Implemented and tested; 520 sources in the approved graph |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
+| Human-first search and appearance | Implemented and tested: compact homepage, full record index, search page with type filter, phrase and ranking, System/Light/Dark theme, described topic collections and a Discover strip that includes Events; E5/E6 audit gaps remain (browser runtime, forced colours, reflow, search timing) |
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` (linked from every page footer; it points AI tools to the MCP server), and a README section on using the node with an AI tool |
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API. Path search is capped (6 hops, 10 paths) and results are compact JSON. The same tools run remotely at `https://oln-mcp.mike-gifford.workers.dev/mcp` (Cloudflare Workers free plan, reading the published site). `npm run verify` passed against it on 2026-12-02. No screen reader or zoom review has been done of its `/` page |
