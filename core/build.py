@@ -186,6 +186,13 @@ CSS = TOKENS_CSS + (
     '.record-list{list-style:none;margin:0;padding:0}'
     '.record-list li{padding:1rem 1.1rem;margin-block-start:.75rem;background:var(--surface);'
     'border:1px solid var(--line);border-radius:.8rem}'
+    '.claim-evidence{list-style:none;margin:.5rem 0 0;padding:0;max-width:none}'
+    '.claim-evidence li{margin-block-start:.4rem;padding:.55rem .7rem;background:var(--soft);'
+    'border-radius:.5rem}'
+    '.claim-evidence .meta{display:block;font-size:.82rem;color:var(--muted)}'
+    '.record-list dl{margin:.5rem 0 0}'
+    '.record-list dt{font-weight:650;margin-block-start:.5rem}'
+    '.record-list dd{margin:.1rem 0 0;color:var(--muted)}'
     '.home-search{display:grid;grid-template-columns:1fr auto;gap:.5rem .75rem;'
     'align-items:end;margin-block:2rem;padding:clamp(1.1rem,3vw,1.75rem);'
     'background:var(--surface);border:1px solid var(--border);border-radius:1rem;'
@@ -307,7 +314,9 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
 NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Explore',
               'Sources': 'Explore', 'Connections': 'Explore', 'Gaps': 'Learning',
               'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
-              'Events': 'Learning', 'API and AI access': 'About', 'Contribute': 'Contribute',
+              'Events': 'Learning', 'Claims': 'Learning', 'Questions': 'Learning',
+              'Experiments': 'Learning', 'Lessons': 'Learning',
+              'API and AI access': 'About', 'Contribute': 'Contribute',
               'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning',
               'Governance': 'Governance'}
 
@@ -1911,6 +1920,193 @@ def _disagreements(cfg, rows, preview, prefix='', audience='public'):
 
 
 
+def _learning_topics(record, registry):
+    parts = []
+    for topic in record.get('topics') or []:
+        topic_id = slug(topic)
+        parts.append(f'<a href="topics/{esc(topic_id)}.html">'
+                     f'{esc((registry or {}).get(topic_id, topic))}</a>')
+    return f'<p class="meta">Topics: {", ".join(parts)}</p>' if parts else ''
+
+
+def _claims_page(cfg, claims_index, rows, preview, audience='public'):
+    claims = (claims_index or {}).get('claims') or []
+    titles = {record['id']: record.get('title', record['id']) for record in rows}
+    with_evidence = [claim for claim in claims if claim.get('has_public_evidence')]
+    without = [claim for claim in claims if not claim.get('has_public_evidence')]
+    evidence_items = sum(len(claim.get('evidence') or []) for claim in claims)
+
+    def label(value):
+        return str(value or '').replace('-', ' ').capitalize()
+
+    def evidence_list(claim):
+        items = []
+        for item in claim.get('evidence') or []:
+            summary = item.get('summary') or item.get('url') or 'Evidence'
+            items.append(
+                f'<li><a href="{esc(item.get("url", ""))}">{esc(summary)}</a> '
+                f'<span class="meta">{esc(label(item.get("type", "evidence")))} · '
+                f'{esc(label(item.get("stance", "informs")))} · '
+                f'{esc(label(item.get("review_status", "review not recorded")))}</span>'
+                + (f'<span class="meta">Limitation: {esc(item["limitations"])}</span>'
+                   if item.get('limitations') else '')
+                + '</li>')
+        return f'<ul class="claim-evidence">{"".join(items)}</ul>' if items else ''
+
+    def claim_item(claim):
+        record_id = claim.get('record', '')
+        local = claim.get('claim', '')
+        title = titles.get(record_id, record_id)
+        counts = claim.get('evidence_counts') or {}
+        meta = (f'Record: <a href="records/{esc(record_id)}/">{esc(title)}</a> · '
+                f'record verification: {esc(label(claim.get("record_verification", "unverified")))}')
+        if claim.get('has_public_evidence'):
+            meta += (f' · {counts.get("supports", 0)} supporting, '
+                     f'{counts.get("challenges", 0)} challenging, '
+                     f'{counts.get("informs", 0)} informing')
+        else:
+            meta += ' · no public approved evidence attached'
+        reconciliation = claim.get('reconciliation')
+        note = ''
+        if reconciliation:
+            note = (f'<p class="meta">Difference: {esc(reconciliation.get("status", ""))}'
+                    + (f' — {esc(reconciliation["note"])}' if reconciliation.get('note') else '')
+                    + '</p>')
+        return (f'<li><p><a href="records/{esc(record_id)}/#claim-{esc(local)}">'
+                f'{esc(claim.get("text", ""))}</a></p>'
+                f'<p class="meta">{meta}</p>{note}{evidence_list(claim)}</li>')
+
+    stats = (f'<p class="stats"><span><strong>{len(claims)}</strong> claims</span>'
+             f'<span><strong>{len(with_evidence)}</strong> with public evidence</span>'
+             f'<span><strong>{len(without)}</strong> without</span>'
+             f'<span><strong>{evidence_items}</strong> evidence items</span></p>')
+    parts = [
+        '<p>A claim is not verified because the record holding it was approved. Each claim '
+        'names its own public evidence, and a claim without evidence says so. The '
+        '<a href="claims.json">machine-readable claim index</a> has the same entries.</p>',
+        stats,
+    ]
+    if with_evidence:
+        parts.append(f'<h2>Claims with public evidence ({len(with_evidence)})</h2>')
+        parts.append(f'<ul class="record-list">{"".join(claim_item(c) for c in with_evidence)}</ul>')
+    if without:
+        parts.append(f'<h2>Claims without public evidence ({len(without)})</h2>')
+        parts.append('<p>These claims are published but have no approved public evidence '
+                     'attached. That is a gap to review, not a verdict on the claim.</p>')
+        parts.append(f'<ul class="record-list">{"".join(claim_item(c) for c in without)}</ul>')
+    if not claims:
+        parts.append('<p>No claims recorded yet.</p>')
+    return _page(cfg, 'Claims and evidence | ' + cfg['name'], ''.join(parts), 'Claims',
+                 preview, '', audience, heading='Claims and evidence',
+                 description='Every approved public claim, with the evidence attached to it '
+                             'and the claims that still have none.',
+                 canonical=None if preview else discovery.site_url(cfg, 'claims.html'),
+                 noindex=preview)
+
+
+def _questions_page(cfg, rows, registry, preview, audience='public'):
+    questions = [record for record in _sorted_rows(rows)
+                 if record.get('type') == 'question']
+    statuses = (('open', 'Open questions'), ('testing', 'Questions being tested'),
+                ('answered', 'Answered questions'), ('abandoned', 'Abandoned questions'))
+    grouped = {}
+    for record in questions:
+        status = record.get('question_status') or 'open'
+        grouped.setdefault(status, []).append(record)
+    parts = [
+        '<p>Questions are records in their own right. An open question is not a finding, and '
+        'an answered question names the evidence or experiment that settled it.</p>',
+        f'<p class="stats"><span><strong>{len(questions)}</strong> questions</span>'
+        f'<span><strong>{len(grouped.get("open", []))}</strong> open</span>'
+        f'<span><strong>{len(grouped.get("testing", []))}</strong> testing</span></p>',
+    ]
+    known = set()
+    for status, label in statuses:
+        group = grouped.get(status, [])
+        if not group:
+            continue
+        known.add(status)
+        parts.append(f'<h2>{label} ({len(group)})</h2><ul class="record-list">')
+        for record in group:
+            parts.append(
+                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<span class="meta">({esc(status.replace("-", " "))} · '
+                f'{esc(record.get("verification", "unverified").replace("-", " "))})</span>'
+                f'<p>{esc(record.get("summary", ""))}</p>{_learning_topics(record, registry)}</li>')
+        parts.append('</ul>')
+    for status in sorted(set(grouped) - known):
+        group = grouped[status]
+        parts.append(f'<h2>{esc(status)} ({len(group)})</h2><ul class="record-list">')
+        for record in group:
+            parts.append(
+                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<p>{esc(record.get("summary", ""))}</p></li>')
+        parts.append('</ul>')
+    if not questions:
+        parts.append('<p>No questions recorded yet.</p>')
+    return _page(cfg, 'Questions | ' + cfg['name'], ''.join(parts), 'Questions',
+                 preview, '', audience, heading='Questions',
+                 description='Open, testing, answered and abandoned research questions.',
+                 canonical=None if preview else discovery.site_url(cfg, 'questions.html'),
+                 noindex=preview)
+
+
+def _experiments_page(cfg, rows, registry, preview, audience='public'):
+    experiments = [record for record in _sorted_rows(rows)
+                   if record.get('type') == 'experiment']
+    parts = [
+        '<p>An experiment records what was expected before what was observed, and what the '
+        'result does and does not support.</p>',
+    ]
+    if experiments:
+        for record in experiments:
+            fields = []
+            for key, label in (('result', 'Result'), ('hypothesis', 'Hypothesis'),
+                               ('method', 'Method'), ('expected', 'Expected'),
+                               ('observed', 'Observed'), ('limitations', 'Limitations')):
+                if record.get(key):
+                    fields.append(f'<dt>{label}</dt><dd>{esc(record[key])}</dd>')
+            parts.append(
+                f'<article><h3><a href="records/{esc(record["id"])}/">'
+                f'{esc(record.get("title", ""))}</a></h3>'
+                f'<p>{esc(record.get("summary", ""))}</p>'
+                + (f'<dl>{"".join(fields)}</dl>' if fields else '')
+                + _learning_topics(record, registry) + '</article>')
+    else:
+        parts.append('<p>No experiments recorded yet.</p>')
+    return _page(cfg, 'Experiments | ' + cfg['name'], ''.join(parts), 'Experiments',
+                 preview, '', audience, heading='Experiments',
+                 description='Experiments with their hypothesis, method, expected and observed '
+                             'results, limitations and result.',
+                 canonical=None if preview else discovery.site_url(cfg, 'experiments.html'),
+                 noindex=preview)
+
+
+def _lessons_page(cfg, rows, registry, preview, audience='public'):
+    lessons = [record for record in _sorted_rows(rows)
+               if record.get('type') == 'lesson']
+    parts = [
+        '<p>A lesson is a reusable observation from practice. It stays connected to the '
+        'records and sources that taught it.</p>',
+    ]
+    if lessons:
+        parts.append('<ul class="record-list">')
+        for record in lessons:
+            parts.append(
+                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<span class="meta">({esc(record.get("verification", "unverified").replace("-", " "))})'
+                f'</span><p>{esc(record.get("summary", ""))}</p>'
+                f'{_learning_topics(record, registry)}</li>')
+        parts.append('</ul>')
+    else:
+        parts.append('<p>No lessons recorded yet.</p>')
+    return _page(cfg, 'Lessons | ' + cfg['name'], ''.join(parts), 'Lessons',
+                 preview, '', audience, heading='Lessons',
+                 description='Reusable lessons from practice, connected to their evidence.',
+                 canonical=None if preview else discovery.site_url(cfg, 'lessons.html'),
+                 noindex=preview)
+
+
 def source_catalogue(rows):
     """One entry per unique source, with the records that cite it."""
     entries = {}
@@ -2007,8 +2203,11 @@ def llms_text(cfg, rows, root=ROOT):
     lines += ['## Browse', '',
               f'- [Knowledge library]({path("")}) · [Records]({path("records/")}) · '
               f'[Topics]({path("topics/")}) · [Sources]({path("sources.html")})',
-              f'- [Disagreements]({path("disagreements.html")}) · [Gaps]({path("gaps.html")}) · '
-              f'[Connections]({path("connections.html")}) · [Contribute]({path("contribute.html")})',
+              f'- [Disagreements]({path("disagreements.html")}) · '
+              f'[Claims]({path("claims.html")}) · [Questions]({path("questions.html")}) · '
+              f'[Experiments]({path("experiments.html")}) · [Lessons]({path("lessons.html")}) · '
+              f'[Gaps]({path("gaps.html")})',
+              f'- [Connections]({path("connections.html")}) · [Contribute]({path("contribute.html")})',
               f'- [Agent instructions]({path("agents.md")}) · [API and AI access]({path("api/")})',
               '']
     if repo:
@@ -2424,6 +2623,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     version = read_version(root)
     snapshot_id = None
     snapshot_payload = None
+    claims_payload = None
 
     if not preview:
         resources_text = json.dumps(rows, indent=2, ensure_ascii=False) + '\n'
@@ -2514,6 +2714,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _index(cfg, rows, preview, registry, '', events, titles, audience,
                edges=edges, neighborhoods=neighborhoods, topic_defs=topic_defs),
         encoding='utf-8')
+    if claims_payload is None:
+        claims_payload = build_claims(cfg['id'], rows, cfg.get('base_url', ''), snapshot_id)
     (out / 'search.html').write_text(_search(cfg, preview, audience, rows), encoding='utf-8')
     (out / 'explore.html').write_text(_landing(
         cfg, 'Explore', 'Every approved record, the topics that group them, the sources they '
@@ -2524,9 +2726,13 @@ def build(root=ROOT, preview=False, audience='public', out=None):
          ('connections.html', 'Connections', 'records that share sources or relate')],
         preview), encoding='utf-8')
     (out / 'learning.html').write_text(_landing(
-        cfg, 'Learning', 'Guides, skills, events and the places where knowledge is still '
-        'missing or contested.',
-        [('guides/index.html', 'Guides', 'short paths through the material'),
+        cfg, 'Learning', 'Claims, questions, experiments, lessons, guides, skills, events '
+        'and the places where knowledge is still missing or contested.',
+        [('claims.html', 'Claims and evidence', 'what is claimed, and what supports it'),
+         ('questions.html', 'Questions', 'open, testing, answered and abandoned'),
+         ('experiments.html', 'Experiments', 'expected, observed and what it supports'),
+         ('lessons.html', 'Lessons', 'reusable observations from practice'),
+         ('guides/index.html', 'Guides', 'short paths through the material'),
          ('skills/index.html', 'Skills', 'agent skills this node tracks'),
          ('events/index.html', 'Events', 'the events behind the records'),
          ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
@@ -2566,6 +2772,14 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
+    (out / 'claims.html').write_text(
+        _claims_page(cfg, claims_payload, rows, preview, audience), encoding='utf-8')
+    (out / 'questions.html').write_text(
+        _questions_page(cfg, rows, registry, preview, audience), encoding='utf-8')
+    (out / 'experiments.html').write_text(
+        _experiments_page(cfg, rows, registry, preview, audience), encoding='utf-8')
+    (out / 'lessons.html').write_text(
+        _lessons_page(cfg, rows, registry, preview, audience), encoding='utf-8')
     (out / 'connections.html').write_text(
         _connections_page(cfg, graph, preview, audience), encoding='utf-8')
     (out / 'gaps.html').write_text(
@@ -2714,6 +2928,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'topics/'), latest),
                    (discovery.site_url(cfg, 'sources.html'), latest),
                    (discovery.site_url(cfg, 'disagreements.html'), latest),
+                   (discovery.site_url(cfg, 'claims.html'), latest),
+                   (discovery.site_url(cfg, 'questions.html'), latest),
+                   (discovery.site_url(cfg, 'experiments.html'), latest),
+                   (discovery.site_url(cfg, 'lessons.html'), latest),
                    (discovery.site_url(cfg, 'connections.html'), latest),
                    (discovery.site_url(cfg, 'gaps.html'), latest),
                    (discovery.site_url(cfg, 'contribute.html'), latest),

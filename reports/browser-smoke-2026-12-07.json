@@ -7,7 +7,7 @@
       "before": 0,
       "results": 29,
       "status": "29 records match \u201cterminology\u201d.",
-      "elapsed_ms": 10.1,
+      "elapsed_ms": 10,
       "after_back_results": 0,
       "after_back_status": "Enter one or more words.",
       "payload_bytes": 710083
@@ -81,6 +81,26 @@
         },
         {
           "page": "topics/health.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "claims.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "questions.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "experiments.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "lessons.html",
           "scroll_width": 320,
           "offenders": []
         }

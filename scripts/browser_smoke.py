@@ -183,7 +183,8 @@ REFLOW_PROBE = """<!doctype html><meta charset="utf-8"><title>reflow smoke</titl
 <pre id="smoke">pending</pre>
 <script>
 var pages = ['index.html', 'search.html', 'records/occ-terminology-architecture/',
-             'events/gdhf-2026.html', 'topics/health.html'];
+             'events/gdhf-2026.html', 'topics/health.html', 'claims.html',
+             'questions.html', 'experiments.html', 'lessons.html'];
 var index = 0, results = [];
 var f = document.getElementById('f');
 function next() {

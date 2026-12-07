@@ -23,7 +23,8 @@ Snapshot: https://example.org/snapshot.json
 ## Browse
 
 - [Knowledge library](https://example.org/) · [Records](https://example.org/records/) · [Topics](https://example.org/topics/) · [Sources](https://example.org/sources.html)
-- [Disagreements](https://example.org/disagreements.html) · [Gaps](https://example.org/gaps.html) · [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
+- [Disagreements](https://example.org/disagreements.html) · [Claims](https://example.org/claims.html) · [Questions](https://example.org/questions.html) · [Experiments](https://example.org/experiments.html) · [Lessons](https://example.org/lessons.html) · [Gaps](https://example.org/gaps.html)
+- [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
 - [Agent instructions](https://example.org/agents.md) · [API and AI access](https://example.org/api/)
 
 - [Repository](https://example.org/node) · [Governance](https://example.org/governance.html) · [Agent guide](https://example.org/node/blob/main/AGENTS.md) · [MCP guide](https://example.org/node/blob/main/docs/MCP.md)

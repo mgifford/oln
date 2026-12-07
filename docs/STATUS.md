@@ -8,7 +8,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-07, `feat/research-bundle` (unmerged; `main` at `1b84db0`) |
+| Measured | 2026-12-07, `feat/learning-views` (unmerged; `main` at `1b84db0`) |
 | Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
 | Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
 | Sources with a readable title | 296 of the 517 unique URLs in approved records |
@@ -20,9 +20,9 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
-| Tests | 534, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 150 HTML pages (100 canonical record pages), 0 external asset requests; homepage 68,680 B uncompressed / 17,292 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
-| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (141 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
+| Tests | 538, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Site | static, 154 HTML pages (100 canonical record pages), 0 external asset requests; homepage 69,076 B uncompressed / 17,369 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
+| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (145 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 15 tools in the shared contract and 6 resources; local stdio lists all 15; the deployed Worker still lists 14 until it is redeployed; results carry canonical record URLs, citations and snapshot ids; `get_research_bundle` assembles records, claims, evidence, questions, experiments, lessons and disagreements from one snapshot |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -55,6 +55,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
 | Claims with attached evidence | Implemented, tested; 208 claims on 52 approved records |
+| Accessible learning views | Implemented: `/claims.html` lists claims with and without public evidence and links each to its record anchor; `/questions.html` groups by status; `/experiments.html` shows result, hypothesis, method, expected, observed and limitations; `/lessons.html` lists lessons; the Learning page links all four plus disagreements. No axe or screen-reader pass on these pages yet |
 | Source identity, catalogue and sources page | Implemented and tested; 520 sources in the approved graph |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
 | Human-first search and appearance | Implemented and tested: compact homepage, full record index, search page with type filter, phrase and ranking, System/Light/Dark theme, described topic collections and a Discover strip that includes Events; `scripts/browser_smoke.py` covers search/Back, theme, 320px reflow, 200% text and forced colours; keyboard, screen-reader and full-zoom checks remain |
@@ -95,8 +96,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   The earlier 2026-12-04 run covered the then 41 pages in light, dark and emulated forced
   colours, and all 41 fit a 320px viewport. Before body text was set to break long
   words, paths, URNs and bare URLs in record text overflowed by up to 78px. No keyboard walk,
-  screen reader or participant testing. The search page, the landing pages and the 13 record
-  pages added on 2026-12-07 were not scanned. No conformance claim is made. Raw result:
+  screen reader or participant testing. The search page, the landing pages, the 13 record
+  pages and the claims, questions, experiments and lessons pages added on 2026-12-07 were not
+  scanned. No conformance claim is made. Raw result:
   `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
