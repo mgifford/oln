@@ -905,6 +905,7 @@ _SEARCH_SCRIPT = """
 (function () {
   var form = document.getElementById('search-form');
   var input = document.getElementById('q');
+  var type = document.getElementById('type');
   var status = document.getElementById('search-status');
   var list = document.getElementById('search-results');
   var data = null;
@@ -989,10 +990,13 @@ _SEARCH_SCRIPT = """
     var wanted = terms(query);
     var params = new URLSearchParams();
     if (query) params.set('q', query);
+    if (type.value) params.set('type', type.value);
     history.pushState(null, '', params.toString() ? '?' + params.toString() : 'search.html');
     if (!wanted.length) { list.textContent = ''; status.textContent = 'Enter one or more words.'; return; }
     load().then(function (rows) {
-      var found = rows.filter(function (record) { return matches(record, wanted); });
+      var found = rows.filter(function (record) {
+        return matches(record, wanted) && (!type.value || record.type === type.value);
+      });
       found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
         || (a.title || '').localeCompare(b.title || ''); });
       render(found.slice(0, 100), wanted);
@@ -1005,21 +1009,30 @@ _SEARCH_SCRIPT = """
   }
   form.addEventListener('submit', function (event) { event.preventDefault(); run(); });
   window.addEventListener('popstate', function () {
-    input.value = new URLSearchParams(location.search).get('q') || '';
+    var params = new URLSearchParams(location.search);
+    input.value = params.get('q') || '';
+    type.value = params.get('type') || '';
     if (input.value) run();
   });
-  var initial = new URLSearchParams(location.search).get('q');
-  if (initial) { input.value = initial; run(); }
+  var initial = new URLSearchParams(location.search);
+  input.value = initial.get('q') || '';
+  type.value = initial.get('type') || '';
+  if (input.value) run();
 }());
 """
 
 
-def _search(cfg, preview, audience='public'):
+def _search(cfg, preview, audience='public', rows=()):
+    types = sorted({record.get('type') for record in rows if record.get('type')})
+    options = ''.join(f'<option value="{esc(kind)}">{esc(kind)}</option>' for kind in types)
     body = (
         '<h2>Search</h2>'
         '<form id="search-form" role="search" action="search.html" method="get">'
         '<label for="q">Words to look for</label> '
         '<input id="q" name="q" type="search" autocomplete="off"> '
+        '<label for="type">Type</label> '
+        '<select id="type" name="type"><option value="">All types</option>'
+        + options + '</select> '
         '<button type="submit">Search</button>'
         '</form>'
         '<p id="search-status" role="status" aria-live="polite">'
@@ -2057,7 +2070,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _index(cfg, rows, preview, registry, '', events, titles, audience,
                edges=edges, neighborhoods=neighborhoods),
         encoding='utf-8')
-    (out / 'search.html').write_text(_search(cfg, preview, audience), encoding='utf-8')
+    (out / 'search.html').write_text(_search(cfg, preview, audience, rows), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')

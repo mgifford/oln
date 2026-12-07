@@ -24,6 +24,14 @@ class TestSearchPage(unittest.TestCase):
         self.assertIn('records/index.html', page)
         self.assertIn('resources.json', page)
 
+    def test_search_offers_a_type_filter(self):
+        pages = self.build_site([record(id='alpha', title='Alpha', type='resource',
+                                        review_status='approved')])
+        page = pages['search.html']
+        self.assertIn('<select id="type" name="type">', page)
+        self.assertIn('<option value="resource">', page)
+        self.assertIn('All types', page)
+
     def test_search_is_in_the_shared_navigation(self):
         pages = self.build_site([record(id='alpha', title='Alpha',
                                         review_status='approved')])
