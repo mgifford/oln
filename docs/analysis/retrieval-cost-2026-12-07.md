@@ -27,6 +27,31 @@ So **three calls per record** — read it, list its neighbours, list its shared 
 neighbour lists alone are a quarter of the payload. The 185-call report is the same shape at a
 larger term count; it is not doing anything different per record.
 
+## The seven-task run
+
+Seven questions from the retrieval amendment, `--follow=0 --max-records=8`, against the deployed
+server. Five tasks completed cleanly; two were cut short by the server's rate limit (see below).
+
+| Task | S0 calls | S1 calls | S0 KB | S1 KB | S0 ms | S1 ms |
+|---|---|---|---|---|---|---|
+| openEHR + FHIR | 28 | 12 | 167 | 121 | 1,269 | 761 |
+| Indigenous + data governance + interoperability | 31 | 15 | 141 | 119 | 1,365 | 916 |
+| digital public good + open source | 28 | 12 | 232 | 172 | 1,323 | 627 |
+| open health + evaluation | 28 | 13 | 192 | 148 | 1,246 | 649 |
+| disagreement + sources | 66 | 11 | 104 | 65 | 2,154 | 571 |
+| **Total** | **181** | **63** | **836** | **625** | **7,357** | **3,524** |
+
+**Calls −65%, bytes −25%, time −52%.** The lean mode is the strong result; bytes fall less
+because the records themselves dominate, and `get_neighbors` is about 20% of the S0 payload.
+
+### The rate limit is a measurement finding
+
+The deployed server allows 120 calls a minute per client. Two tasks — `GDHF + licence` and
+`accessibility + clinical + forms` — hit it mid-run and their transcripts are unusable: errors
+replaced answers, and in one case the run made *more* calls than S0 because failed calls were
+still counted. A measurement harness must pace itself or run against a local server; the agent
+report's 185 calls may have been shaped by this too.
+
 ## What C4 should measure
 
 1. **A fixed task set.** The seven questions in the retrieval amendment, each with a fixed term
@@ -70,7 +95,16 @@ larger term count; it is not doing anything different per record.
   `get_claim_evidence` cannot be included until Track D redeploys. The leaner claim path may
   change the numbers substantially, which is another reason to run C4 again after the deploy.
 
-## Next action
+## Decision
 
-Add byte accounting to `investigate.mjs`, define the seven tasks, and run S0 and S1 locally and
-remotely. One session of work; no schema or server change.
+The decision rule was: add a batch tool only if it halves calls on the fixed tasks and does not
+increase bytes for a targeted question. **S1 already halves calls without a server change**, so
+the batch tool is not justified yet. Adopt the lean call pattern for ordinary questions, keep the
+full pattern for exhaustive verification, and revisit a bundle only after the redeploy, when the
+claim tools change the shape of the task.
+
+## Remaining for C4
+
+- Re-run the two rate-limited tasks with pacing (or against a local server).
+- Estimate the S2 bundle from these sizes rather than building it.
+- Re-run after Track D's redeploy, when the 14-tool build and the claim tools are live.
