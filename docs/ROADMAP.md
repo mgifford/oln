@@ -52,7 +52,18 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 | C1 | `verify.mjs` identifies the server and fails early on a mismatch | done |
 | C2 | Snapshot diagnostics; document `resources_verified` null/false/true | done |
 | C3 | Source and citation role assessment; uncommon-connection hypotheses | done |
-| C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | not started |
+| C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | in progress: byte accounting and the lean mode measured (67 → 27 calls); the seven-task run and the bundle estimate remain |
+
+## Track E — human-first search and appearance
+
+A specification received 2026-12-07: a prominent search form on the homepage and in the shared
+navigation, a `search.html` page with URL parameters, dependency-free client-side search over
+`resources.json`, and a System/Light/Dark appearance control on every page, to WCAG 2.2 AA.
+
+It is a capability block, not a record change, so ADR 0023's amendment permits it. It touches
+ADR 0002 (no-JS-first site), so it starts with an amendment to that ADR rather than a new one.
+
+Sequenced after C4, which is a measured session rather than a new feature. Not started.
 
 ## Track D — owner and release (not for an agent)
 
