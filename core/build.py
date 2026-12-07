@@ -1,3 +1,4 @@
+import re
 """Static public build.
 
 Rendering only. Record primitives live in core.model; validation in core.validate.
@@ -134,6 +135,31 @@ NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Expl
               'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
               'Events': 'Learning', 'API and AI access': 'About', 'Contribute': 'Contribute',
               'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning'}
+
+def _with_contents(body):
+    """Give a record's sections stable ids and, when there are several, an On this page nav."""
+    used = set()
+    headings = []
+
+    def add(match):
+        inner = match.group(1)
+        plain = re.sub(r'<[^>]+>', '', inner).strip()
+        slug = re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-') or 'section'
+        base, count = slug, 1
+        while slug in used:
+            count += 1
+            slug = f'{base}-{count}'
+        used.add(slug)
+        headings.append((slug, plain))
+        return f'<h2 id="{slug}">{inner}</h2>'
+
+    updated = re.sub(r'<h2>((?:[^<]|<[^/])*?)</h2>', add, body)
+    if len(headings) < 3:
+        return body
+    items = ''.join(f'<li><a href="#{slug}">{esc(text)}</a></li>' for slug, text in headings)
+    toc = (f'<nav aria-labelledby="contents-heading"><h2 id="contents-heading">On this page</h2>'
+           f'<ol>{items}</ol></nav>')
+    return toc + updated
 
 
 def _nav(cfg, current, preview, prefix=''):
@@ -642,7 +668,7 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
             + (f' · snapshot <code>{esc(snapshot)}</code>' if snapshot else '')
             + '</p><p><a href="index.json">JSON representation</a> · '
               '<a href="index.md">Markdown representation</a></p></section>')
-    body = crumbs + article + cite + f'<script>{_FIND_SCRIPT}</script>'
+    body = _with_contents(crumbs + article + cite) + f'<script>{_FIND_SCRIPT}</script>'
     jsonld = discovery.record_jsonld(cfg, record, registry, titles)
     return _page(
         cfg, f'{record.get("title", record["id"])} | {cfg["name"]}', body, 'Records',
