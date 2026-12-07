@@ -1,6 +1,6 @@
-# Handover: 2026-12-04
+# Handover: 2026-12-07
 
-This is the working handover for the next session. It is not a decision record and it does not
+This is the working handover for the next session. The current note is `docs/handover/2026-12-07.md`. It is not a decision record and it does not
 approve anything. Counts in it are accurate as of 2026-12-04 and are not updated on every push;
 run `python3 scripts/oln.py doctor` for current figures. Read `AGENTS.md` first, then this file, then `docs/STATUS.md` (note: `STATUS.md`
 has not yet been refreshed for the pending terminology records).

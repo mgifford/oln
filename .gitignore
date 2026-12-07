@@ -7,3 +7,5 @@ node_modules/
 .wrangler/
 .dev.vars
 workers/mcp/dist/
+
+.DS_Store

@@ -10,7 +10,7 @@
   var media = matchMedia('(prefers-color-scheme: dark)');
   var modes = ['system', 'light', 'dark'];
   var mode = 'system';
-  try { var stored = localStorage.getItem('theme-mode'); if (modes.includes(stored)) mode = stored; } catch (_) {}
+  try { var stored = localStorage.getItem('oln.theme'); if (modes.includes(stored)) mode = stored; } catch (_) {}
   function apply(next, persist) {
     mode = modes.includes(next) ? next : 'system';
     root.dataset.themeMode = mode;
@@ -19,7 +19,7 @@
     root.dataset.resolvedTheme = resolved;
     label.textContent = 'Theme: ' + mode[0].toUpperCase() + mode.slice(1);
     radios.forEach(function (radio) { radio.checked = radio.value === mode; });
-    if (persist) { try { localStorage.setItem('theme-mode', mode); } catch (_) {} }
+    if (persist) { try { localStorage.setItem('oln.theme', mode); } catch (_) {} }
     document.dispatchEvent(new CustomEvent('oln-themechange', { detail: { mode: mode, resolved: resolved } }));
   }
   function close(restore) { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); if (restore) trigger.focus(); }
@@ -30,6 +30,6 @@
   document.addEventListener('click', function (e) { if (!panel.hidden && !control.contains(e.target)) close(false); });
   function systemChanged() { if (mode === 'system') apply(mode, false); }
   if (media.addEventListener) media.addEventListener('change', systemChanged); else if (media.addListener) media.addListener(systemChanged);
-  window.addEventListener('storage', function (e) { if (e.key === 'theme-mode') apply(e.newValue, false); });
+  window.addEventListener('storage', function (e) { if (e.key === 'oln.theme') apply(e.newValue, false); });
   apply(mode, false); control.hidden = false;
 }());
