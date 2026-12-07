@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "limit": 5,
+  "snapshot": "755f3fc83237.8a49ea947cf0",
+  "tasks": [
+    {
+      "id": "fhir-openehr",
+      "question": "How do FHIR and openEHR divide clinical information, and is there a shared vocabulary?",
+      "query": "openEHR FHIR",
+      "anchor": "fhir-openehr-shared-vocabulary",
+      "bundle": {
+        "calls": 1,
+        "bytes": 26740,
+        "ms": 58.5,
+        "records": [
+          "fhir-openehr-shared-vocabulary",
+          "sparked-csiro",
+          "openehr",
+          "health-standards-map",
+          "gdhf-2026-summary"
+        ],
+        "anchor_found": true,
+        "claims": 23,
+        "claims_with_evidence": 2
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 83907,
+        "ms": 25.7,
+        "records": [
+          "fhir-openehr-shared-vocabulary",
+          "sparked-csiro",
+          "openehr",
+          "health-standards-map",
+          "gdhf-2026-summary"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "occ-terminology",
+      "question": "Can OCC's terminology layer be met by OCL, Snowstorm, or both?",
+      "query": "OCC terminology OCL Snowstorm",
+      "anchor": "occ-terminology-architecture",
+      "bundle": {
+        "calls": 1,
+        "bytes": 17771,
+        "ms": 30.2,
+        "records": [
+          "occ-terminology-architecture",
+          "terminology-server-comparison",
+          "ocl-online-services",
+          "snomed-snowstorm",
+          "terminology-content-licensing"
+        ],
+        "anchor_found": true,
+        "claims": 16,
+        "claims_with_evidence": 0
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 37029,
+        "ms": 28.1,
+        "records": [
+          "occ-terminology-architecture",
+          "terminology-server-comparison",
+          "ocl-online-services",
+          "snomed-snowstorm",
+          "terminology-content-licensing"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "indigenous-openehr",
+      "question": "What would Indigenous data sovereignty require of an openEHR-based record?",
+      "query": "Indigenous data sovereignty openEHR",
+      "anchor": "openehr-data-sovereignty-fit",
+      "bundle": {
+        "calls": 1,
+        "bytes": 25236,
+        "ms": 26.8,
+        "records": [
+          "openehr-indigenous-data-sovereignty-question",
+          "openehr-data-sovereignty-fit",
+          "sparked-csiro",
+          "health-standards-map",
+          "gdhf-2026-summary"
+        ],
+        "anchor_found": true,
+        "claims": 19,
+        "claims_with_evidence": 6
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 69792,
+        "ms": 23.4,
+        "records": [
+          "openehr-indigenous-data-sovereignty-question",
+          "openehr-data-sovereignty-fit",
+          "sparked-csiro",
+          "health-standards-map",
+          "gdhf-2026-summary"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "dpg-registry",
+      "question": "What does the DPG registry say about health projects, and where is it incomplete?",
+      "query": "DPG registry health",
+      "anchor": "dpg-registry-health",
+      "bundle": {
+        "calls": 1,
+        "bytes": 35139,
+        "ms": 26.2,
+        "records": [
+          "dpg-registry-health-lesson",
+          "dpg-registry-health",
+          "gdhf-2026-summary",
+          "dpg-maturity-assessment",
+          "health-open-health-stack"
+        ],
+        "anchor_found": true,
+        "claims": 28,
+        "claims_with_evidence": 15
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 90921,
+        "ms": 30.2,
+        "records": [
+          "dpg-registry-health-lesson",
+          "dpg-registry-health",
+          "gdhf-2026-summary",
+          "dpg-maturity-assessment",
+          "health-open-health-stack"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "ai-commons",
+      "question": "What is the AI Commons for Global Health doing on clinical decision support and evaluation?",
+      "query": "AI Commons",
+      "anchor": "gdhf-2026-ai-commons-day-two",
+      "bundle": {
+        "calls": 1,
+        "bytes": 27349,
+        "ms": 34.8,
+        "records": [
+          "gdhf-2026-ai-commons-day-two",
+          "gdhf-2026-policy-dialogue",
+          "people-led-ai-in-health",
+          "who-smart-guidelines",
+          "health-cross-border-data-sharing"
+        ],
+        "anchor_found": true,
+        "claims": 22,
+        "claims_with_evidence": 7
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 92964,
+        "ms": 29.1,
+        "records": [
+          "gdhf-2026-ai-commons-day-two",
+          "gdhf-2026-policy-dialogue",
+          "people-led-ai-in-health",
+          "who-smart-guidelines",
+          "health-cross-border-data-sharing"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "gdhf-open-source",
+      "question": "Which GDHF 2026 poster projects are actually open and registered as digital public goods?",
+      "query": "GDHF poster open source",
+      "anchor": "gdhf-2026-open-source-status",
+      "bundle": {
+        "calls": 1,
+        "bytes": 21335,
+        "ms": 25.6,
+        "records": [
+          "gdhf-2026-open-source-status",
+          "gdhf-2026-poster-leads",
+          "health-community-health-fhir-bangladesh",
+          "health-open-health-stack",
+          "medinfo-2027-call"
+        ],
+        "anchor_found": true,
+        "claims": 14,
+        "claims_with_evidence": 12
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 53309,
+        "ms": 26.7,
+        "records": [
+          "gdhf-2026-open-source-status",
+          "gdhf-2026-poster-leads",
+          "health-community-health-fhir-bangladesh",
+          "health-open-health-stack",
+          "medinfo-2027-call"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "axe-tab",
+      "question": "Why should an axe run be paired with a scripted Tab walk?",
+      "query": "axe Tab walk",
+      "anchor": "practice-pair-axe-with-a-tab-walk",
+      "bundle": {
+        "calls": 1,
+        "bytes": 22957,
+        "ms": 27.2,
+        "records": [
+          "practice-pair-axe-with-a-tab-walk",
+          "thailand-commercial-determinants-of-health",
+          "fhir-openehr-shared-vocabulary",
+          "ohs-foundation-repositories",
+          "sparked-csiro"
+        ],
+        "anchor_found": true,
+        "claims": 22,
+        "claims_with_evidence": 0
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 62995,
+        "ms": 22.4,
+        "records": [
+          "practice-pair-axe-with-a-tab-walk",
+          "thailand-commercial-determinants-of-health",
+          "fhir-openehr-shared-vocabulary",
+          "ohs-foundation-repositories",
+          "sparked-csiro"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "axe-version",
+      "question": "Why does the axe version matter when reporting an accessibility result?",
+      "query": "axe version",
+      "anchor": "practice-version-the-tool",
+      "bundle": {
+        "calls": 1,
+        "bytes": 12706,
+        "ms": 26.1,
+        "records": [
+          "practice-version-the-tool",
+          "ohs-foundation-repositories",
+          "axe",
+          "practice-pair-axe-with-a-tab-walk",
+          "oln-automated-checks-experiment"
+        ],
+        "anchor_found": true,
+        "claims": 10,
+        "claims_with_evidence": 0
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 33778,
+        "ms": 24.7,
+        "records": [
+          "practice-version-the-tool",
+          "ohs-foundation-repositories",
+          "axe",
+          "practice-pair-axe-with-a-tab-walk",
+          "oln-automated-checks-experiment"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "who-smart",
+      "question": "What are the WHO SMART Guidelines layers, and what does the licence allow?",
+      "query": "WHO SMART Guidelines",
+      "anchor": "who-smart-guidelines",
+      "bundle": {
+        "calls": 1,
+        "bytes": 38639,
+        "ms": 36.6,
+        "records": [
+          "who-smart-guidelines",
+          "health-standards-map",
+          "gdhf-2026-exhibit-leads",
+          "who-dpi-h-reference-architecture",
+          "gdhf-2026-open-source-repositories"
+        ],
+        "anchor_found": true,
+        "claims": 37,
+        "claims_with_evidence": 9
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 120965,
+        "ms": 24.9,
+        "records": [
+          "who-smart-guidelines",
+          "health-standards-map",
+          "gdhf-2026-exhibit-leads",
+          "who-dpi-h-reference-architecture",
+          "gdhf-2026-open-source-repositories"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "snomed-gps",
+      "question": "What is in SNOMED CT's Global Patient Set, and what does its licence permit?",
+      "query": "SNOMED Global Patient Set",
+      "anchor": "snomed-global-patient-set",
+      "bundle": {
+        "calls": 1,
+        "bytes": 28828,
+        "ms": 26.2,
+        "records": [
+          "snomed-global-patient-set",
+          "snomed-ct",
+          "gdhf-2026-ai-commons-day-two",
+          "gdhf-2026-india-nha-abdm",
+          "gdhf-2026-exhibit-leads"
+        ],
+        "anchor_found": true,
+        "claims": 27,
+        "claims_with_evidence": 4
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 117619,
+        "ms": 26.2,
+        "records": [
+          "snomed-global-patient-set",
+          "snomed-ct",
+          "gdhf-2026-ai-commons-day-two",
+          "gdhf-2026-india-nha-abdm",
+          "gdhf-2026-exhibit-leads"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "sparked",
+      "question": "How does Sparked connect FHIR and openEHR in Australia?",
+      "query": "Sparked CSIRO",
+      "anchor": "sparked-csiro",
+      "bundle": {
+        "calls": 1,
+        "bytes": 24239,
+        "ms": 26.5,
+        "records": [
+          "sparked-csiro",
+          "fhir-openehr-shared-vocabulary",
+          "beda-mcp-fhir-tools",
+          "health-standards-map",
+          "beda-software"
+        ],
+        "anchor_found": true,
+        "claims": 24,
+        "claims_with_evidence": 0
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 61367,
+        "ms": 29.4,
+        "records": [
+          "sparked-csiro",
+          "fhir-openehr-shared-vocabulary",
+          "beda-mcp-fhir-tools",
+          "health-standards-map",
+          "beda-software"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "bangladesh-fhir",
+      "question": "What does Bangladesh's Core FHIR Implementation Guide cover?",
+      "query": "Bangladesh FHIR",
+      "anchor": "health-bangladesh-core-fhir",
+      "bundle": {
+        "calls": 1,
+        "bytes": 31739,
+        "ms": 28.4,
+        "records": [
+          "health-bangladesh-core-fhir",
+          "health-community-health-fhir-bangladesh",
+          "health-open-health-stack",
+          "snomed-ct",
+          "gdhf-2026-summary"
+        ],
+        "anchor_found": true,
+        "claims": 23,
+        "claims_with_evidence": 18
+      },
+      "search_then_records": {
+        "calls": 6,
+        "bytes": 78718,
+        "ms": 34.1,
+        "records": [
+          "health-bangladesh-core-fhir",
+          "health-community-health-fhir-bangladesh",
+          "health-open-health-stack",
+          "snomed-ct",
+          "gdhf-2026-summary"
+        ],
+        "anchor_found": true
+      }
+    },
+    {
+      "id": "openimis",
+      "question": "What is openIMIS, and how is it licensed and governed?",
+      "query": "openIMIS",
+      "anchor": "openimis",
+      "bundle": {
+        "calls": 1,
+        "bytes": 9640,
+        "ms": 30.4,
+        "records": [
+          "openimis",
+          "dpg-registry-health"
+        ],
+        "anchor_found": true,
+        "claims": 12,
+        "claims_with_evidence": 0
+      },
+      "search_then_records": {
+        "calls": 3,
+        "bytes": 21196,
+        "ms": 26.1,
+        "records": [
+          "openimis",
+          "dpg-registry-health"
+        ],
+        "anchor_found": true
+      }
+    }
+  ],
+  "totals": {
+    "tasks": 13,
+    "bundle_calls": 13,
+    "search_then_records_calls": 75,
+    "bundle_bytes": 322318,
+    "search_then_records_bytes": 924560,
+    "anchors_in_bundle": 13,
+    "anchors_in_search": 13
+  }
+}

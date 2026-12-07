@@ -17,8 +17,8 @@ which sequences the evidence-centred retrieval work.
 | Validation | 0 errors, 1 accepted warning |
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 154 pages; homepage 69,076 B / 17,369 B gzip; 3,065 B inline JS; 0 external assets |
-| Tests | 538 (528 on `main` at the close-out, plus two search, four research-bundle and four learning-view tests) |
+| Site | 155 pages; homepage 69,076 B / 17,369 B gzip; 3,065 B inline JS; 0 external assets |
+| Tests | 542 (528 on `main` at the close-out, plus two search, four research-bundle, four learning-view, three authoring and one retrieval-quality test) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
 `stance: challenges`**, and 144 of the 208 claims have no linked evidence in the public graph.
@@ -47,8 +47,8 @@ The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-int
 | B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | done: both tools are in the shared schema and both servers; the deployed 14-tool Worker `a1ea31fc` served them before B2 |
 | B2 | `get_research_bundle`, with snapshot-pin detection | done: assembled from one snapshot, bounded by record limit and depth; query, topic, record, empty, missing and clamped-limit cases are in the shared fixtures; the deployed Worker needs a redeploy (Track D) before it lists the tool |
 | B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | done: `/claims.html` separates claims with and without public evidence, `/questions.html` groups by status, `/experiments.html` shows expected/observed/result/limitations, `/lessons.html` lists lessons, and the Learning page links all four plus disagreements |
-| B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | not started |
-| B5 | Retrieval quality report: 13 representative tasks, calls and response size | not started; C4 measured cost, not answer quality |
+| B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | done as a draft demonstrator: `/authoring.html` states the question, method, checklist, experiment and limitations; it adds no evidence or claims and needs clinical and accessibility review before it can become a finding |
+| B5 | Retrieval quality report: 13 representative tasks, calls and response size | done: 13 tasks; the bundle took 13 calls / 322,318 bytes versus 75 calls / 924,560 bytes for search plus records; 13/13 expected anchors were found in both paths. `reports/retrieval-quality-2026-12-07.json` and `docs/analysis/retrieval-quality-2026-12-07.md` record it. This is coverage, not a human relevance judgement |
 
 ## Track C — first-amendment leftovers
 
@@ -92,7 +92,7 @@ Open:
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
 1. **Human review:** A3 (31 GovStack records), then the 15 non-GovStack pending records and A5/issue #45.
-2. **Agent capability work:** B4–B5. B3 is done: the Learning page now links claims, questions, experiments, lessons and disagreements. B2 is done: `get_research_bundle` is in the shared schema and both servers, with snapshot-mismatch refusal and fixtures. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
+2. **Agent capability work:** B4 and B5 are done. B4 is a draft demonstrator awaiting clinical and accessibility review; B5 is a deterministic 13-task coverage report, not a human relevance judgement. B3 is done: the Learning page now links claims, questions, experiments, lessons and disagreements. B2 is done: `get_research_bundle` is in the shared schema and both servers, with snapshot-mismatch refusal and fixtures. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
 3. **Owner:** Track D's keyboard/screen-reader pass, the 15-tool Worker redeploy and MCP Registry publication.
 
 That order follows the 2026-12-07 handover, which put Stage E and Track D first. A3 remains the

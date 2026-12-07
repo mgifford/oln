@@ -182,9 +182,7 @@ REFLOW_PROBE = """<!doctype html><meta charset="utf-8"><title>reflow smoke</titl
 <iframe id="f" style="width:320px;height:900px;border:0"></iframe>
 <pre id="smoke">pending</pre>
 <script>
-var pages = ['index.html', 'search.html', 'records/occ-terminology-architecture/',
-             'events/gdhf-2026.html', 'topics/health.html', 'claims.html',
-             'questions.html', 'experiments.html', 'lessons.html'];
+var pages = __PAGES__;
 var index = 0, results = [];
 var f = document.getElementById('f');
 function next() {
@@ -285,6 +283,16 @@ def run(site, chrome, json_out=None):
     server = None
     try:
         for name, body in probes.items():
+            if name == 'reflow':
+                candidates = ['index.html', 'search.html',
+                              'records/occ-terminology-architecture/',
+                              'events/gdhf-2026.html', 'topics/health.html',
+                              'claims.html', 'questions.html', 'experiments.html',
+                              'lessons.html', 'authoring.html']
+                pages = [page for page in candidates
+                         if (site / page).is_file()
+                         or (site / page / 'index.html').is_file()]
+                body = body.replace('__PAGES__', json.dumps(pages))
             path = site / f'{prefix}{name}.html'
             path.write_text(body, encoding='utf-8')
             written.append(path)

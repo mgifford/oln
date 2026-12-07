@@ -561,7 +561,7 @@ def _call(root, name, args):
 def _read_resource(root, uri):
     rows = _rows(root)
     if uri == 'oln://llms.txt':
-        return llms_text(_cfg(root), rows)
+        return llms_text(_cfg(root), rows, root)
     if uri == 'oln://resources.json':
         return _compact(rows)
     if uri == 'oln://sources.json':

@@ -1,0 +1,79 @@
+{
+  "title": "Accessible clinical authoring",
+  "status": "Draft demonstrator. Not a finding, not clinical guidance and not a conformance claim.",
+  "question": "What would accessible clinical authoring require across the FHIR and openEHR standards, terminology and interface evidence this node holds?",
+  "artifact": "A patient-facing clinical intake form represented as a FHIR Questionnaire.",
+  "records": [
+    "health-standards-map",
+    "fhir-openehr-shared-vocabulary",
+    "openehr",
+    "snomed-ct",
+    "who-smart-guidelines",
+    "accessibility-md",
+    "accessibility-skills",
+    "axe",
+    "practice-pair-axe-with-a-tab-walk",
+    "disabled-controls-question",
+    "drupal-accessibility"
+  ],
+  "checklist": [
+    {
+      "id": "labels",
+      "text": "Every field has a persistent visible label, and instructions are available before the field.",
+      "records": ["accessibility-md", "drupal-accessibility"]
+    },
+    {
+      "id": "keyboard",
+      "text": "The form can be completed with a keyboard alone, with visible focus and no keyboard traps.",
+      "records": ["practice-pair-axe-with-a-tab-walk", "disabled-controls-question", "axe"]
+    },
+    {
+      "id": "errors",
+      "text": "Errors are identified in text, associated with the field and announced without moving focus unexpectedly.",
+      "records": ["accessibility-md", "drupal-accessibility"]
+    },
+    {
+      "id": "status",
+      "text": "Saving, submission and validation status are announced politely and are not conveyed by colour alone.",
+      "records": ["accessibility-md"]
+    },
+    {
+      "id": "semantics",
+      "text": "Questions, sections and data types are expressed in a standard clinical model, with a named FHIR profile or openEHR archetype.",
+      "records": ["health-standards-map", "fhir-openehr-shared-vocabulary", "openehr"]
+    },
+    {
+      "id": "terminology",
+      "text": "Coded answers bind to a named terminology version, with the licence and mapping limitation recorded.",
+      "records": ["fhir-openehr-shared-vocabulary", "snomed-ct"]
+    },
+    {
+      "id": "provenance",
+      "text": "The authored artifact records who wrote it, from which source, and what was not verified.",
+      "records": ["health-standards-map", "openehr"]
+    },
+    {
+      "id": "review",
+      "text": "A clinician and an accessibility practitioner review the artifact before it is used with patients.",
+      "records": ["who-smart-guidelines"]
+    }
+  ],
+  "method": [
+    "Choose one small clinical artifact and keep it outside this node; do not publish patient data.",
+    "Derive the checklist before looking for supporting records, so the evidence cannot reshape the question.",
+    "For each item, take only the claims and approved public evidence attached to the named records. A record is not evidence that the item is met.",
+    "Record each item as public evidence present, claims without public evidence, or no linked claim. Keep the gaps visible."
+  ],
+  "experiment": [
+    "Build the artifact and represent it as the named clinical model.",
+    "Run the checklist against the artifact and record the result for every item.",
+    "Record what the sources do not settle, and what a clinician or accessibility practitioner must decide.",
+    "Do not publish a new claim or a supported experiment result until a person has reviewed the artifact, the checklist and the sources."
+  ],
+  "limitations": [
+    "The checklist is a draft by a model, not a validated clinical or accessibility instrument.",
+    "The records were captured for other purposes; a claim linked to a record may not apply to this artifact.",
+    "No user testing, keyboard walk, screen-reader test or clinical review has been done for this demonstrator.",
+    "The node holds no clinical guidance and does not replace professional judgement."
+  ]
+}

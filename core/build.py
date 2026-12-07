@@ -315,7 +315,7 @@ NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Expl
               'Sources': 'Explore', 'Connections': 'Explore', 'Gaps': 'Learning',
               'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
               'Events': 'Learning', 'Claims': 'Learning', 'Questions': 'Learning',
-              'Experiments': 'Learning', 'Lessons': 'Learning',
+              'Experiments': 'Learning', 'Lessons': 'Learning', 'Authoring': 'Learning',
               'API and AI access': 'About', 'Contribute': 'Contribute',
               'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning',
               'Governance': 'Governance'}
@@ -2107,6 +2107,91 @@ def _lessons_page(cfg, rows, registry, preview, audience='public'):
                  noindex=preview)
 
 
+def _authoring_page(cfg, authoring, claims_index, rows, registry, preview,
+                    audience='public'):
+    records_by_id = {record['id']: record for record in rows}
+    selected = [records_by_id[record_id] for record_id in authoring.get('records') or []
+                if record_id in records_by_id]
+    selected_ids = {record['id'] for record in selected}
+    claims_by_record = {}
+    for claim in (claims_index or {}).get('claims') or []:
+        if claim.get('record') in selected_ids:
+            claims_by_record.setdefault(claim['record'], []).append(claim)
+    all_claims = [claim for claims in claims_by_record.values() for claim in claims]
+    with_evidence = [claim for claim in all_claims if claim.get('has_public_evidence')]
+
+    def status_for(claims):
+        if any(claim.get('has_public_evidence') for claim in claims):
+            return 'Public evidence present'
+        if claims:
+            return 'Claims without public evidence'
+        return 'No linked claim'
+
+    checklist_items = []
+    items_with_evidence = 0
+    for item in authoring.get('checklist') or []:
+        linked = [records_by_id[record_id] for record_id in item.get('records') or []
+                  if record_id in records_by_id]
+        linked_claims = [claim for record in linked
+                         for claim in claims_by_record.get(record['id'], [])]
+        evident = [claim for claim in linked_claims if claim.get('has_public_evidence')]
+        if evident:
+            items_with_evidence += 1
+        links = ', '.join(
+            f'<a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a>'
+            for record in linked)
+        checklist_items.append(
+            f'<li><h3>{esc(item.get("text", ""))}</h3>'
+            f'<p class="meta">Records: {links or "None named"}</p>'
+            f'<p class="meta">Claims: {len(linked_claims)} · with public evidence: '
+            f'{len(evident)} · Status: {esc(status_for(linked_claims))}</p></li>')
+
+    def number_list(values):
+        return ('<ol>' + ''.join(f'<li>{esc(value)}</li>' for value in values) + '</ol>'
+                if values else '<p>None recorded.</p>')
+
+    def text_list(values):
+        return ('<ul>' + ''.join(f'<li>{esc(value)}</li>' for value in values) + '</ul>'
+                if values else '<p>None recorded.</p>')
+
+    record_links = ', '.join(
+        f'<a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a>'
+        for record in selected)
+    stats = (f'<p class="stats"><span><strong>{len(selected)}</strong> records</span>'
+             f'<span><strong>{len(all_claims)}</strong> claims</span>'
+             f'<span><strong>{len(with_evidence)}</strong> with public evidence</span>'
+             f'<span><strong>{len(checklist_items)}</strong> checklist items</span>'
+             f'<span><strong>{items_with_evidence}</strong> with linked evidence</span></p>')
+    body = (
+        f'<p class="needs-review"><strong>{esc(authoring.get("status", "Draft demonstrator."))}</strong>'
+        f'</p>'
+        f'<p>{esc(authoring.get("artifact", ""))}</p>'
+        f'{stats}'
+        f'<h2>Records used</h2><p>{record_links or "No approved records named."}</p>'
+        f'<h2>Method</h2>{number_list(authoring.get("method") or [])}'
+        f'<h2>Checklist and linked evidence</h2><p>The counts below say which records hold '
+        f'claims and public evidence. They do not say the checklist item is met.</p>'
+        f'<ul class="record-list">{"".join(checklist_items)}</ul>'
+        f'<h2>Experiment</h2>{number_list(authoring.get("experiment") or [])}'
+        f'<h2>Limitations</h2>{text_list(authoring.get("limitations") or [])}'
+        f'<h2>What would make this a finding</h2><p>A clinician who works with the artifact '
+        f'and an accessibility practitioner would need to review the checklist, the mapping '
+        f'and the sources, then record a question and an experiment as reviewable content. '
+        f'This page is a draft assembled from approved records; it adds no evidence and makes '
+        f'no clinical or conformance claim.</p>'
+        f'<p class="meta">Draft assembled by DeepSeek Harness (deepseek-flash) from approved '
+        f'records. No person has reviewed the clinical checklist or the artifact. This is not '
+        f'clinical guidance.</p>')
+    return _page(cfg, f'{authoring.get("title", "Accessible clinical authoring")} | ' + cfg['name'],
+                 body, 'Authoring', preview, '', audience,
+                 heading=authoring.get('title', 'Accessible clinical authoring'),
+                 lede=authoring.get('question', ''),
+                 description='A draft demonstrator that brings accessible interface practice '
+                             'and clinical authoring evidence into one view. Not a finding.',
+                 canonical=None if preview else discovery.site_url(cfg, 'authoring.html'),
+                 noindex=preview)
+
+
 def source_catalogue(rows):
     """One entry per unique source, with the records that cite it."""
     entries = {}
@@ -2210,6 +2295,9 @@ def llms_text(cfg, rows, root=ROOT):
               f'- [Connections]({path("connections.html")}) · [Contribute]({path("contribute.html")})',
               f'- [Agent instructions]({path("agents.md")}) · [API and AI access]({path("api/")})',
               '']
+    if (Path(root) / 'config/authoring-demonstrator.json').exists():
+        lines.insert(-1, f'- [Accessible clinical authoring]({path("authoring.html")}): a draft '
+                         'demonstrator, not a finding')
     if repo:
         lines += [f'- [Repository]({repo}) · [Governance]({path("governance.html")}) · '
                   f'[Agent guide]({repo}/blob/main/AGENTS.md) · '
@@ -2539,6 +2627,18 @@ def _load_topic_definitions(root):
             and item.get('id')}
 
 
+def _load_authoring(root):
+    """The optional clinical-authoring demonstrator; node-specific, so it may be absent."""
+    path = Path(root) / 'config/authoring-demonstrator.json'
+    if not path.exists():
+        return None
+    try:
+        data = load(path)
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def _mcp_contract(root):
     path = Path(root) / 'schemas/mcp-tools.json'
     if not path.exists():
@@ -2609,6 +2709,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
 
     registry = load_registry(root)
     topic_defs = _load_topic_definitions(root)
+    authoring = _load_authoring(root)
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
     from .graph import build_graph, neighborhoods as graph_neighborhoods, write_graph
@@ -2725,19 +2826,24 @@ def build(root=ROOT, preview=False, audience='public', out=None):
          ('sources.html', 'Sources', 'every cited source and the records that use it'),
          ('connections.html', 'Connections', 'records that share sources or relate')],
         preview), encoding='utf-8')
+    learning_cards = [
+        ('claims.html', 'Claims and evidence', 'what is claimed, and what supports it'),
+        ('questions.html', 'Questions', 'open, testing, answered and abandoned'),
+        ('experiments.html', 'Experiments', 'expected, observed and what it supports'),
+        ('lessons.html', 'Lessons', 'reusable observations from practice'),
+        ('guides/index.html', 'Guides', 'short paths through the material'),
+        ('skills/index.html', 'Skills', 'agent skills this node tracks'),
+        ('events/index.html', 'Events', 'the events behind the records'),
+        ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
+        ('disagreements.html', 'Disagreements', 'where sources differ'),
+    ]
+    if authoring:
+        learning_cards.insert(0, ('authoring.html', 'Accessible clinical authoring',
+                                  'a draft demonstrator, not a finding'))
     (out / 'learning.html').write_text(_landing(
         cfg, 'Learning', 'Claims, questions, experiments, lessons, guides, skills, events '
         'and the places where knowledge is still missing or contested.',
-        [('claims.html', 'Claims and evidence', 'what is claimed, and what supports it'),
-         ('questions.html', 'Questions', 'open, testing, answered and abandoned'),
-         ('experiments.html', 'Experiments', 'expected, observed and what it supports'),
-         ('lessons.html', 'Lessons', 'reusable observations from practice'),
-         ('guides/index.html', 'Guides', 'short paths through the material'),
-         ('skills/index.html', 'Skills', 'agent skills this node tracks'),
-         ('events/index.html', 'Events', 'the events behind the records'),
-         ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
-         ('disagreements.html', 'Disagreements', 'where sources differ')],
-        preview), encoding='utf-8')
+        learning_cards, preview), encoding='utf-8')
     repository = esc(cfg.get('repository', ''))
     governance_file = Path(root) / 'governance' / 'GOVERNANCE.md'
     if governance_file.is_file():
@@ -2780,6 +2886,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         _experiments_page(cfg, rows, registry, preview, audience), encoding='utf-8')
     (out / 'lessons.html').write_text(
         _lessons_page(cfg, rows, registry, preview, audience), encoding='utf-8')
+    if authoring:
+        (out / 'authoring.html').write_text(
+            _authoring_page(cfg, authoring, claims_payload, rows, registry, preview, audience),
+            encoding='utf-8')
     (out / 'connections.html').write_text(
         _connections_page(cfg, graph, preview, audience), encoding='utf-8')
     (out / 'gaps.html').write_text(
@@ -2939,6 +3049,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'events/'), latest),
                    (discovery.site_url(cfg, 'guides/'), latest),
                    (discovery.site_url(cfg, 'skills/'), latest)]
+        if authoring:
+            entries.append((discovery.site_url(cfg, 'authoring.html'), latest))
         entries += [(discovery.record_url(cfg, row['id']),
                      row.get('updated_at') or row.get('captured_at')) for row in rows]
         entries += [(discovery.topic_url(cfg, topic_id), latest) for topic_id in buckets]

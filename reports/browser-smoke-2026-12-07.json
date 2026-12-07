@@ -103,6 +103,11 @@
           "page": "lessons.html",
           "scroll_width": 320,
           "offenders": []
+        },
+        {
+          "page": "authoring.html",
+          "scroll_width": 320,
+          "offenders": []
         }
       ]
     },
