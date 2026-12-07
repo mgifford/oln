@@ -966,8 +966,18 @@ _SEARCH_SCRIPT = """
   var list = document.getElementById('search-results');
   var data = null;
   function terms(value) {
-    // Keep dots and hyphens: GPL-3.0, openEHR, and URLs stay whole instead of splitting.
-    return (value.toLowerCase().match(/[\\p{L}\\p{N}._-]+/gu) || []);
+    // A quoted phrase is one term, spaces included; everything else is split on letters,
+    // numbers, dots and hyphens, so GPL-3.0 and openEHR stay whole.
+    var text = String(value || '').toLowerCase();
+    var phrases = [];
+    var quoted = /"([^"]+)"|'([^']+)'/g;
+    var found;
+    while ((found = quoted.exec(text))) {
+      var phrase = (found[1] || found[2] || '').trim();
+      if (phrase) phrases.push(phrase);
+    }
+    var rest = text.replace(quoted, ' ');
+    return phrases.concat(rest.match(/[\\p{L}\\p{N}._-]+/gu) || []);
   }
   function load() {
     if (data) return Promise.resolve(data);
