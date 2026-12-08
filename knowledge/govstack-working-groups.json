@@ -12,7 +12,7 @@
   "visibility": "public",
   "review_status": "pending",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
   "verification_note": "The Technical Community page, specification-framework repository metadata and chapters, three decision records, architecture version history and specifications repository metadata were fetched on 2026-12-04. GitHub metadata came from the public API. The substance of every working-group charter and the outcome of ARCH-ADR-5 were not obtained. No GovStack official was interviewed.",
   "sources": [
@@ -146,13 +146,19 @@
     "govstack-compliance-evaluation",
     "govstack-standards-feedback-question"
   ],
-  "next_steps": "Ask GovStack for the working-group charters, voting and quorum rules, the status of ARCH-ADR-5, and the 2.2.0 release note. Ask whether a national profile or extension has yet been recognised, and how implementation evidence is recorded against a specification change. On merge, reconcile with the upstream `govstack-specification-governance` record (GovSpecs 2.0 process, registry and authority) and keep only the working-group and decision-rights material that adds to it.",
+  "next_steps": "Ask GovStack for the working-group charters, voting and quorum rules, the status of ARCH-ADR-5, and the 2.2.0 release note. Ask whether a national profile or extension has yet been recognised, and how implementation evidence is recorded against a specification change. Reconcile with the existing `govstack-specification-governance` record (GovSpecs 2.0 process, registry and authority) and keep only the working-group and decision-rights material that adds to it.",
   "assisted_by": [
     {
       "tool": "DeepSeek Harness",
       "model": "deepseek-flash",
       "role": "Read the cited public pages and repository files, drafted the record and distinguished settled from proposed rules; did not verify or approve it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Removed stale branch language during the 2026-12-08 A3 review; did not verify or approve the record",
+      "at": "2026-12-08"
     }
   ],
   "relations": [

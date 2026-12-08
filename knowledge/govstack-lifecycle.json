@@ -13,7 +13,7 @@
   "visibility": "public",
   "review_status": "pending",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
   "verification_note": "The GovStack offerings, homepage, FAQ, simulation, playbook version history, specifications introduction and architecture pages were fetched on 2026-12-04. The eleven-stage lifecycle and the judgement that the feedback loop is weak are OLN interpretations, not claims from GovStack. No country implementation was interviewed and no internal governance document was read.",
   "sources": [
@@ -162,13 +162,19 @@
     "govstack-institutional-readiness",
     "gov-oss-digital-public-goods"
   ],
-  "next_steps": "Read GovStack's published adoption reports and impact stories and test the eleven-stage lifecycle against at least two country experiences. Ask GovStack which working group owns each offering and whether implementation evidence has ever caused a specification change. On merge with origin/main, reconcile this record with the upstream `govstack` project record and `govstack-specification-governance`, which already map GovStack's surfaces; decide whether this is the lifecycle companion or is folded into them.",
+  "next_steps": "Read GovStack's published adoption reports and impact stories and test the eleven-stage lifecycle against at least two country experiences. Ask GovStack which working group owns each offering and whether implementation evidence has ever caused a specification change. Reconcile this record with the upstream `govstack` project record and `govstack-specification-governance`, which already map GovStack's surfaces; decide whether this is the lifecycle companion or is folded into them.",
   "assisted_by": [
     {
       "tool": "DeepSeek Harness",
       "model": "deepseek-flash",
       "role": "Read the cited public pages, drafted the record and interpreted the lifecycle; did not verify or approve it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Removed stale branch language during the 2026-12-08 A3 review; did not verify or approve the record",
+      "at": "2026-12-08"
     }
   ],
   "relations": [

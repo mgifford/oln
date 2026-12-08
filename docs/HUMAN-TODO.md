@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
+Open: **3 skill reviews**, the surface typing in item 4, final approval of the 31 GovStack records in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -153,26 +153,27 @@ records with no `skills` role (an eighth project is pending review). For each on
 
 Done when `surfaces` shows no unexplained gap.
 
-## 5. Review the GovStack records (pending, drafted 2026-12-04)
+## 5. Approve the GovStack records (31, prepared 2026-12-08)
 
-**Records:** `govstack`, `govstack-building-blocks`, `govstack-specification-governance`,
-`govstack-mcp-server-test`, `govstack-ai-skills`, `govstack-health-relationships`,
-`upstream-community-mapping-lesson`. A model drafted all seven and every relation in them.
+**Records:** all 31 GovStack records listed in
+`docs/review/govstack-publication-manifest-2026-12-08.md`. The five editorial decisions are
+resolved in `docs/review/govstack-2026-12-05.md`; the per-record dispositions are in the
+manifest.
 
 **Decide:**
-- Whether the documented relations are supported by the claims and evidence they name, and
-  whether any proposed or hypothesis relation should be removed before publication.
-- Whether relation subjects (`subject_url`, ADR 0020) are acceptable, or whether products should
-  have their own records.
-- Whether the health record keeps Open Care Commons' openEHR foundation as a constraint, as
-  intended, and whether citing OCC (your own project) needs any further disclosure.
-- Whether ADR 0020 and ADR 0021 move from proposed to accepted.
+- Final approval of the 16 publication candidates.
+- Whether the 14 revised records are ready after reading their corrections and uncertainties.
+- Whether any record needs the explicit `needs_review` label; this review does not set it.
+- Whether the unresolved compliance-model mapping, the meaning of the `-1` code and the
+  licences of individual draft repositories are acceptable for publication as stated.
 
-**Read first:** `docs/audit/2026-12-04-govstack-lessons.md` and
-`docs/audit/2026-12-04-govstack-backlog.md`; `reports/repositories/govstack.json` and
-`reports/mcp/specs.govstack.global.json` are the committed inventories the records cite.
+**Read first:** `docs/review/govstack-2026-12-05.md`,
+`docs/review/govstack-publication-manifest-2026-12-08.md`, the record-level
+`verification_note` and `limitations`, and `reports/repositories/govstack.json` and
+`reports/mcp/specs.govstack.global.json` where cited.
 
-An agent must not approve these records or tick this item.
+All 31 remain `pending`. An agent must not approve these records, mark them verified or tick this
+item; the final decision and the reviewer's name belong to a person.
 
 ## 6. Review the Open Contracting Partnership resources for the procurement guide
 

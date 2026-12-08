@@ -14,7 +14,7 @@
   "visibility": "public",
   "review_status": "pending",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
   "verification_note": "The GovStack principles, development cross-functional requirements, FAQ, GovSpecs strategy, procurement evaluation criteria, DPG Standard and DPG self-assessment landing page were read on 2026-12-04. The DPG assessment questions were not read because they are behind a login. The supplier evidence set and the continuing-evidence mechanisms are OLN proposals.",
   "sources": [
@@ -161,13 +161,19 @@
     "govstack-total-cost-question",
     "health-open-health-stack"
   ],
-  "next_steps": "Test the proposed evidence set on a sample of listed projects, using public artefacts only and no vendor names. Ask GovStack whether any procurement has required upstream contribution evidence during performance. Read the DPGA review policy for what a DPG review actually verifies. On merge, cross-link the upstream `govstack-ai-skills` assessment and the repository inventory, which record unlicensed GovStack repositories and the limits of activity data.",
+  "next_steps": "Test the proposed evidence set on a sample of listed projects, using public artefacts only and no vendor names. Ask GovStack whether any procurement has required upstream contribution evidence during performance. Read the DPGA review policy for what a DPG review actually verifies. Cross-link the existing `govstack-ai-skills` assessment and the repository inventory, which record unlicensed GovStack repositories and the limits of activity data.",
   "assisted_by": [
     {
       "tool": "DeepSeek Harness",
       "model": "deepseek-flash",
       "role": "Read the cited GovStack, DPG and procurement sources, drafted the record and the proposed supplier evidence set; did not verify or approve it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Removed stale branch language during the 2026-12-08 A3 review; did not verify or approve the record",
+      "at": "2026-12-08"
     }
   ],
   "relations": [

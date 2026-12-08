@@ -2,8 +2,8 @@
   "id": "govstack-compliance-model-disagreement",
   "type": "disagreement",
   "title": "GovStack's compliance thresholds conflict between the marketplace pages and the 2.x specifications",
-  "summary": "The public 'How is Compliance Measured?' page defines Level 1 at more than 50% of required requirements and Level 2 at more than 90%, with API coverage from at least one to all required APIs. The 2.x specification-use page says a GovMarket listing requires 100% of REQUIRED cross-functional and building-block requirements, with RECOMMENDED coverage reported separately. The software catalogue still filters by Level 1 and Level 2. No page read states which model applies to which specification version or how the levels map to the 100% rule.",
-  "notes": "Position A: the threshold model. The 'How is Compliance Measured?' page evaluates deployment, requirement specification and API services. Requirement specification compliance is Level 1 at more than 50% of required features and requirements and Level 2 at more than 90%. API compliance is marked experimental, with Level 1 at at least one required API and Level 2 at all required APIs. Deployment compliance is about integration effort. A solution reaches Level 1 by meeting minimum thresholds in at least one category and Level 2 by meeting nearly all thresholds. The submission page is consistent with this model: a solution must reach at least Level 1 in the requirement or API categories to be listed.\n\nPosition B: the REQUIRED baseline. The 2.x specification-use page says a solution must comply with 100% of REQUIRED requirements in the cross-functional requirements and 100% of REQUIRED requirements in the building-block specification to appear on GovMarket. RECOMMENDED requirements are used only to show a percentage for additional confidence. The requirements model says a single failed REQUIRED requirement disqualifies a product. ARCH-ADR-7 restates the 100% rule and explains that core and extension modules keep it meaningful for what a solution actually claims.\n\nThe evidence that the conflict is live. The software catalogue still offers Level 1 and Level 2 as compliance filters and labels listings with those levels. The testing site's report list still has columns for deployment, requirement specification and API compliance. No page read says that the catalogue has migrated to the 100% rule, that the 100% rule applies only to new assessments, or that the Level 1 and Level 2 labels have been redefined.\n\nWhy this is not a simple version difference. It could be a migration in progress: the 2.x model applies to 2.x specifications while older building-block specifications and older assessments still use the threshold model. That would be a contextual difference, not a contradiction. But the pages do not state the scope, and the catalogue does not show which model produced each level. A buyer cannot tell whether a Level 2 listing means more than 90% coverage or 100% of REQUIRED requirements.\n\nWhat is unresolved. Which specification versions use each model; whether the marketplace assessments have migrated; how a Level 1 or Level 2 maps to the 100% rule; whether a solution can be listed under the old model while a 2.x specification applies to it; whether a failed REQUIRED requirement is visible in a Level 2 listing; and who decides equivalence.\n\nWhat a procurement team should do. Pin the specification version in the requirement. Ask for the requirement-level report, not only the level. Ask which model and which date produced it. Ask whether any REQUIRED requirement failed. Treat the Level label as a legacy summary unless GovStack confirms otherwise. Do not assume that a Level 2 listing satisfies the 2.x 100% rule.\n\nWhy this record does not reconcile the positions. Reconciling them would require a decision by GovStack about which model is authoritative for which version, and a published mapping. Choosing one here would hide the ambiguity that a buyer needs to see. The record therefore keeps both positions and marks the reconciliation open.",
+  "summary": "The public 'How is Compliance Measured?' page defines Level 1 at more than 50% of required requirements and Level 2 at more than 90%, with API coverage from at least one to all required APIs. The 2.x specification-use page says a GovMarket listing requires 100% of REQUIRED cross-functional and building-block requirements, with RECOMMENDED coverage reported separately. The software catalogue still filters by Level 1 and Level 2. No page read states which model applies to which specification version or how the levels map to the 100% rule. A listed level is a provider self-assessment reviewed for completeness and plausibility; the pages read do not show independent re-testing, certification or procurement acceptance testing.",
+  "notes": "Position A: the threshold model. The 'How is Compliance Measured?' page evaluates deployment, requirement specification and API services. Requirement specification compliance is Level 1 at more than 50% of required features and requirements and Level 2 at more than 90%. API compliance is marked experimental, with Level 1 at at least one required API and Level 2 at all required APIs. Deployment compliance is about integration effort. A solution reaches Level 1 by meeting minimum thresholds in at least one category and Level 2 by meeting nearly all thresholds. The submission page is consistent with this model: a solution must reach at least Level 1 in the requirement or API categories to be listed.\n\nPosition B: the REQUIRED baseline. The 2.x specification-use page says a solution must comply with 100% of REQUIRED requirements in the cross-functional requirements and 100% of REQUIRED requirements in the building-block specification to appear on GovMarket. RECOMMENDED requirements are used only to show a percentage for additional confidence. The requirements model says a single failed REQUIRED requirement disqualifies a product. ARCH-ADR-7 restates the 100% rule and explains that core and extension modules keep it meaningful for what a solution actually claims.\n\nThe evidence that the conflict is live. The software catalogue still offers Level 1 and Level 2 as compliance filters and labels listings with those levels. The testing site's report list still has columns for deployment, requirement specification and API compliance. No page read says that the catalogue has migrated to the 100% rule, that the 100% rule applies only to new assessments, or that the Level 1 and Level 2 labels have been redefined.\n\nWhy this is not a simple version difference. It could be a migration in progress: the 2.x model applies to 2.x specifications while older building-block specifications and older assessments still use the threshold model. That would be a contextual difference, not a contradiction. But the pages do not state the scope, and the catalogue does not show which model produced each level. A buyer cannot tell whether a Level 2 listing means more than 90% coverage or 100% of REQUIRED requirements.\n\nWhat is unresolved. Which specification versions use each model; whether the marketplace assessments have migrated; how a Level 1 or Level 2 maps to the 100% rule; whether a solution can be listed under the old model while a 2.x specification applies to it; whether a failed REQUIRED requirement is visible in a Level 2 listing; and who decides equivalence.\n\nSelf-assessment is not independent verification. The submission page describes a provider self-assessment, with GovStack checking completeness and plausibility. It does not describe a laboratory re-test, a certification body or a procurement acceptance test. A level can therefore be useful evidence for a buyer, but it does not replace due diligence, independent testing or a contractual acceptance process.\n\nWhat a procurement team should do. Pin the specification version in the requirement. Ask for the requirement-level report, not only the level. Ask which model and which date produced it. Ask whether any REQUIRED requirement failed. Treat the Level label as a legacy summary unless GovStack confirms otherwise. Do not assume that a Level 2 listing satisfies the 2.x 100% rule.\n\nWhy this record does not reconcile the positions. Reconciling them would require a decision by GovStack about which model is authoritative for which version, and a published mapping. Choosing one here would hide the ambiguity that a buyer needs to see. The record therefore keeps both positions and marks the reconciliation open.",
   "topics": [
     "evaluation",
     "government",
@@ -13,9 +13,9 @@
   "visibility": "public",
   "review_status": "pending",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
-  "verification_note": "Both compliance models, the submission page, the software catalogue and ARCH-ADR-7 were read on 2026-12-04. No GovStack statement resolving the difference was found. The reading that the catalogue has not migrated is based on the visible Level 1 and Level 2 filters and labels, not on an internal release note.",
+  "verification_note": "Both compliance models, the submission page, the software catalogue and ARCH-ADR-7 were read on 2026-12-04. No GovStack statement resolving the difference was found. The reading that the catalogue has not migrated is based on the visible Level 1 and Level 2 filters and labels, not on an internal release note. On 2026-12-08 the self-assessment/certification distinction was added; no source was found describing independent re-testing or certification.",
   "relationship": "normative-disagreement",
   "reconciliation": {
     "status": "open"
@@ -62,6 +62,10 @@
     {
       "id": "unresolved-mapping",
       "text": "No page read states which model applies to which specification version or how Level 1 and Level 2 map to the 100% REQUIRED rule."
+    },
+    {
+      "id": "self-assessment-limit",
+      "text": "The GovStack submission process is a provider self-assessment reviewed for completeness and plausibility; the sources read do not show independent re-testing, certification or procurement acceptance testing."
     }
   ],
   "evidence": [
@@ -104,6 +108,16 @@
       "limitations": "An ADR is a decision record for specification structure, not a marketplace migration plan.",
       "visibility": "public",
       "review_status": "pending"
+    },
+    {
+      "url": "https://govstack.global/software/how-is-compliance-measured/",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "self-assessment-limit",
+      "summary": "The submission page describes provider self-assessment and a completeness/plausibility review. No independent test, certification or procurement-acceptance step is described.",
+      "limitations": "An absence in the pages read; a separate GovStack process may exist but was not found.",
+      "visibility": "public",
+      "review_status": "pending"
     }
   ],
   "related": [
@@ -120,6 +134,12 @@
       "model": "deepseek-flash",
       "role": "Read both compliance models, the catalogue and the ADR, and drafted the disagreement without reconciling it; did not verify or approve it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Applied the maintainer's 2026-12-08 distinction between self-assessment, certification and procurement acceptance; did not verify or approve the record",
+      "at": "2026-12-08"
     }
   ]
 }
