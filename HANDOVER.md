@@ -6,7 +6,9 @@ page, then [`docs/STATUS.md`](docs/STATUS.md) for measured state.
 
 The 2026-12-07 note remains at [`docs/handover/2026-12-07.md`](docs/handover/2026-12-07.md) and
 its detailed reflection at
-[`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md).
+[`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md). The
+2026-12-08 lessons are in
+[`docs/audit/2026-12-08-lessons-learned.md`](docs/audit/2026-12-08-lessons-learned.md).
 
 Session updated 2026-12-08: pull request #120 was merged into `main` (`bb21928`) and the Pages
 site was deployed. A3 published 30 GovStack records with `needs_review`; the 12 questions remain open and one
@@ -17,7 +19,7 @@ release.
 
 | Item | State |
 |---|---|
-| Branch | `main` at `9de648b`; PR #121 merged and the Pages site deployed |
+| Branch | `main` at `3a138c7`; PRs #121–#123 merged and the Pages site deployed |
 | Records | 146: 130 approved, 16 pending (30 GovStack published with `needs_review`; 1 GovStack framework and 15 other records still pending) |
 | Staged updates | 0 |
 | Tests | 547 |
@@ -28,7 +30,7 @@ release.
 ## Start here
 
 ```sh
-git switch content/a3-govstack-review-2026-12-08
+git switch main
 python3 scripts/oln.py doctor
 python3 -m unittest discover -s tests -b
 python3 scripts/oln.py validate
@@ -43,7 +45,7 @@ python3 scripts/retrieval_quality.py
 1. **A3 — review the published `needs_review` records.** 30 records were published with
    `needs_review` on 2026-12-08; the 12 questions remain open. `govstack-evaluation-framework`
    remains pending. Clearing the labels is a human decision after the remaining checks.
-2. **PR #121 is merged.** Main is `9de648b`; the Pages site is deployed with 130 approved records. PR #120 was already merged.
+2. **PRs #121–#123 are merged.** Main is `3a138c7`; the Pages site is deployed with 130 approved records. The Worker lists 15 tools and the MCP Registry entry is active.
 3. **B4 review.** The owner approved `/authoring.html` as a draft on 2026-12-08; a clinician and
    an accessibility practitioner still need to review it before use with patients. See item 9 in
    `docs/HUMAN-TODO.md`.

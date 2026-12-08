@@ -44,8 +44,8 @@ Existing plans matter:
    `server-card.json`, `discovery.json`, `mcp.json`, `topics.json`, `changes.json`,
    `snapshot.json`, `records/index.json`, `llms.txt` and `agents.md`. No hand-maintained SEO
    copy.
-4. **The discovery artifacts are layered by confidence.** `server.json` is registry-shaped but
-   not published. `server-card.json` is explicitly experimental. `discovery.json` is an OLN
+4. **The discovery artifacts are layered by confidence.** `server.json` is registry-shaped and was published on
+   2026-12-08; the registry is in preview. `server-card.json` is explicitly experimental. `discovery.json` is an OLN
    project convention, not a standard. `llms.txt` is a signpost, not a guarantee.
 5. **No synthesis pages or thin keyword pages.** A synthesis page is editorial content and
    needs the same review as a record. The structured records and topic indexes are the current
@@ -54,7 +54,7 @@ Existing plans matter:
 7. **Priority: this is a P1 enabler, not P0.** The stable-page, citation and search slice
    supports review and research and should ship first. The SEO/AEO metadata, discovery
    manifests and benchmark are P2 and should not displace human review. Root robots/sitemap,
-   GitHub topics and MCP Registry publication are owner actions.
+   GitHub topics remain owner actions; the MCP Registry entry was published on 2026-12-08.
 8. **Owner decisions remain owner decisions.** The homepage still carries full record cards
    (660 KB) for fragment compatibility; replacing them with compact cards changes the reading
    experience and is not decided here. The origin-root `robots.txt` and sitemap belong to the
@@ -91,10 +91,10 @@ Existing plans matter:
 
 ## Limits and open questions
 
-- The live site and remote Worker still serve the previous build until this branch is deployed.
+- The live site and remote Worker were deployed on 2026-12-08.
 - Root `robots.txt`, root sitemap, GitHub topics and Search Console/Bing submission are owner
   actions.
-- MCP Registry publication is pending; `server.json` is not a registration.
+- The MCP Registry entry is active; `server.json` is the published registration.
 - The Server Card is experimental; clients are not required to read it.
 - AI-client benchmark conditions (no URL; agent-led discovery; preconfigured client) were not
   run against real clients. The harness and prompts are provided; results are not claimed.

@@ -1,5 +1,9 @@
 # Retrieval cost: how to take on C4
 
+> **Status update 2026-12-08:** the Worker now lists 15 tools, including
+> `get_research_bundle`. The 14-tool references below describe the 2026-12-07
+> measurement and are retained as history.
+
 C4 asks for a measurement against the 185-call exploration baseline: which calls are needed for
 exhaustive verification versus ordinary question answering, whether a batch tool would reduce
 round trips and context, and what it costs. This is the method and a first data point, not the
