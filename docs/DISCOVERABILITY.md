@@ -127,7 +127,7 @@ Generated from `config/node.json`, `VERSION` and the shared MCP contract:
 
 | File | Purpose | Status |
 |---|---|---|
-| `/server.json` | Official MCP Registry `server.json` shape with name, description, version, repository and remote endpoint | Generated; **not yet published to the registry** (needs namespace authentication) |
+| `/server.json` | Official MCP Registry `server.json` shape with name, description, version, repository and remote endpoint | Generated and published under the configured `discovery.server_name` on 2026-12-08 |
 | `/server-card.json` | MCP Server Card, experimental extension | Generated; experimental, not an accepted MCP standard |
 | `/.well-known/mcp.json` | Server info, endpoint, capabilities and the tools the deployed server listed, in the field names of Cloudflare's published example; the build writes `.nojekyll` so GitHub Pages publishes the dot-directory | Generated; a site convention, not a standard; written from a dated snapshot (`config/mcp-deployed-tools.json`) checked against `reports/mcp/` |
 | `/discovery.json` | OLN project convention linking website, data, MCP, server manifests and snapshot | Project-specific, explicitly not a standard |
@@ -314,11 +314,11 @@ Raw result: `reports/discoverability-benchmark-2026-12-05.json`.
 
 ## Remaining limitations and unresolved decisions
 
-- **Not yet deployed.** The live site and remote Worker still serve the previous build until
-  this branch is merged and deployed.
-- **MCP Registry publication is pending.** `server.json` is ready, but publishing requires
-  namespace authentication and is a separate reviewed action. Do not describe OLN as
-  registered until it is.
+- **Deployed.** The live site and remote Worker serve the current build; the Worker was verified
+  with 15 tools on 2026-12-08.
+- **MCP Registry publication is live but in preview.** The configured `discovery.server_name` is active.
+  The registry verifies namespace ownership, not endpoint health; `npm run verify` covers the
+  endpoint separately. Preview data may change or reset.
 - **Server Card is experimental.** The extension is not an accepted standard; clients are not
   required to read it.
 - **AI Catalog/AI discovery** is not implemented. The experimental server-card repository
