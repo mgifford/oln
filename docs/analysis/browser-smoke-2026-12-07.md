@@ -26,7 +26,7 @@ dependency of the normal test suite.
 
 | Metric | Value |
 |---|---|
-| Homepage | 69,076 B uncompressed / 17,369 B gzip |
+| Homepage | 70,084 B uncompressed / 17,575 B gzip |
 | `resources.json` payload | 710,083 B |
 | Inline JavaScript | 3,065 B |
 | External asset requests | 0 |

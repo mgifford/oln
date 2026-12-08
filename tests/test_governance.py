@@ -43,7 +43,9 @@ class TestGovernancePage(unittest.TestCase):
 
     def test_navigation_links_are_internal_and_the_repository_is_an_icon(self):
         index = (self.site / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('<a href="governance.html">Governance</a>', index)
+        navigation = index.split('<nav class="site-nav"', 1)[1].split('</nav>', 1)[0]
+        self.assertNotIn('Governance', navigation)
+        self.assertIn('Governance and review', index)
         self.assertNotIn('blob/main/governance/GOVERNANCE.md">Governance</a>', index)
         self.assertIn('class="repo-link"', index)
         self.assertIn('aria-label="Repository on GitHub (external site, opens in a new tab)"',
@@ -51,7 +53,8 @@ class TestGovernancePage(unittest.TestCase):
         self.assertIn('href="https://example.org/node"',
                       index[index.index('class="repo-link"'):])
         page = (self.site / 'governance.html').read_text(encoding='utf-8')
-        self.assertIn('<a href="governance.html" aria-current="page">Governance</a>', page)
+        self.assertIn('<a href="governance.html" aria-current="page">Governance and review</a>',
+                      page)
 
     def test_governance_is_in_the_sitemap(self):
         sitemap = (self.site / 'sitemap.xml').read_text(encoding='utf-8')

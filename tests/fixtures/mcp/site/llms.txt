@@ -18,7 +18,7 @@ Snapshot: https://example.org/snapshot.json
 - [Recent changes](https://example.org/changes.json) and [snapshot](https://example.org/snapshot.json).
 - [Federation manifest](https://example.org/federation.json): node identity, counts, snapshot and MCP endpoint.
 - [Knowledge graph](https://example.org/graph/manifest.json): relationships between records, sources, topics and claims. The manifest describes each edge type; `suggestions.json` holds candidates, not findings.
-- [Sitemap](https://example.org/sitemap.xml) for canonical HTML pages.
+- [XML sitemap](https://example.org/sitemap.xml) for canonical HTML pages.
 
 ## Browse
 

@@ -238,9 +238,18 @@ CSS = TOKENS_CSS + (
     'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
     'color:var(--text)}'
     '.site-footer{border-block-start:1px solid var(--line);background:var(--surface);'
-    'padding-block:1.75rem;font-size:.9rem;color:var(--muted)}'
-    '.site-footer a{margin-inline-end:1rem}'
+    'padding-block:2.5rem;font-size:.9rem;color:var(--muted)}'
     '.site-footer p{margin-block:0 .5rem}'
+    '.footer-intro{max-width:70ch;color:var(--text)}'
+    '.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));'
+    'gap:1.5rem;margin-block:1.5rem}'
+    '.footer-group h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;'
+    'color:var(--text);margin:0 0 .5rem}'
+    '.footer-group ul{list-style:none;margin:0;padding:0}'
+    '.footer-group li+li{margin-block-start:.35rem}'
+    '.footer-group a{color:var(--text);text-underline-offset:.15em}'
+    '.footer-group a[aria-current="page"]{font-weight:700;text-decoration:none}'
+    '.footer-data{max-width:74ch}'
     'mark{background:var(--highlight);color:var(--highlight-text);padding:.05em .2em;'
     'border-radius:.2rem}'
     '@media print{.site-header,.site-footer,.theme-control,.skip{display:none}'
@@ -351,8 +360,7 @@ def _nav(cfg, current, preview, prefix=''):
     current = NAV_GROUPS.get(current, current)
     items = [('index.html', 'Home'), ('search.html', 'Search'),
              ('explore.html', 'Explore'), ('learning.html', 'Learning'),
-             ('contribute.html', 'Contribute'), ('about.html', 'About'),
-             ('governance.html', 'Governance')]
+             ('contribute.html', 'Contribute'), ('about.html', 'About')]
     links = ''.join(
         '<li><a href="{href}"{current}>{label}</a></li>'.format(
             href=esc(href if href.startswith(('http://', 'https://')) else prefix + href),
@@ -360,6 +368,42 @@ def _nav(cfg, current, preview, prefix=''):
             current=' aria-current="page"' if label == current else '')
         for href, label in items)
     return f'<nav class="site-nav" aria-label="Main"><ul>{links}</ul></nav>'
+
+
+def _footer(cfg, current, preview, prefix, repo, note):
+    """Secondary navigation and the explanation of the site, not a file dump."""
+    def item(href, label, active=False):
+        current_attr = ' aria-current="page"' if active else ''
+        return f'<li><a href="{esc(href)}"{current_attr}>{esc(label)}</a></li>'
+
+    groups = [
+        ('This site', [
+            (f'{prefix}about.html', 'About', current == 'About'),
+            (f'{prefix}about.html#how-this-site-works', 'How this site works', False),
+            (f'{prefix}about.html#accessibility', 'Accessibility', False),
+            (f'{prefix}governance.html', 'Governance and review', current == 'Governance'),
+            (f'{prefix}contribute.html', 'Contribute', current == 'Contribute'),
+        ]),
+        ('Use the knowledge', [
+            (f'{prefix}api/index.html', 'MCP, API and data access', current == 'API and AI access'),
+        ]),
+    ]
+    if repo:
+        groups.append(('Source', [(repo, 'Source code on GitHub', False)]))
+    nav = ''.join(
+        f'<div class="footer-group"><h2>{esc(title)}</h2><ul>'
+        + ''.join(item(href, label, active) for href, label, active in links)
+        + '</ul></div>'
+        for title, links in groups)
+    licence = f'<p>{note}</p>' if note else ''
+    return (
+        '<p class="footer-intro">An open, review-gated knowledge library. Every approved '
+        'record names its sources; approval is not verification.</p>'
+        f'<nav class="footer-nav" aria-label="Footer">{nav}</nav>'
+        '<p class="footer-data">Read-only MCP tools and files are available for people and '
+        'AI agents. No account and no tracking.</p>'
+        f'{licence}'
+        '<p>Targets WCAG 2.2 AA. No conformance claim is made.</p>')
 
 
 AUDIENCE_NOTE = {
@@ -438,17 +482,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
         for block in blocks:
             payload = json.dumps(block, ensure_ascii=False).replace('</', '<\\/')
             head.append(f'<script type="application/ld+json">{payload}</script>')
-    footer_bits = [f'<a href="{prefix}governance.html">Governance</a>']
-    if repo:
-        footer_bits.append(f'<a href="{repo}/blob/main/AGENTS.md">Agent guide</a>')
-    if not preview:
-        footer_bits += [f'<a href="{prefix}records/index.html">Record index</a>',
-                        f'<a href="{prefix}resources.json">Knowledge JSON</a>',
-                        f'<a href="{prefix}sitemap.xml">Sitemap</a>',
-                        f'<a href="{prefix}api/index.html">API and AI access</a>',
-                        f'<a href="{prefix}llms.txt">For AI tools</a>']
-    footer = ' | '.join(footer_bits)
-    licence = f'<p>{note}</p>' if note else ''
+    footer = _footer(cfg, current, preview, prefix, repo, note)
     brand_name = (cfg.get('short_name')
                   or str(cfg.get('name', '')).split('|')[-1].strip())
     brand_mark = (f'<img class="brand-mark" src="{prefix}brand/favicon.svg" alt="" '
@@ -474,10 +508,63 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
             f'<h1>{esc(heading)}</h1>{lede_html}'
             f'<p class="audience">{esc(audience_note)}</p></div>'
             f'<div class="wrap page-body">{body}</div></main>'
-            f'<footer class="site-footer"><div class="wrap">'
-            f'<p class="footer-links">{footer}</p>{licence}'
-            f'<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></div></footer>'
+            f'<footer class="site-footer"><div class="wrap">{footer}</div></footer>'
             f'<script>{THEME_JS}</script></body></html>')
+
+def _about_page(cfg, preview, audience='public'):
+    repo = esc(cfg.get('repository', ''))
+    about = esc(cfg.get('about') or cfg.get('description', ''))
+    note = esc(cfg.get('licence_note', ''))
+    links = [('api/index.html', 'MCP, API and data access',
+              'read-only tools, JSON and HTML for people and agents'),
+             ('governance.html', 'Governance and review',
+              'review, evidence, privacy and the rules this node holds itself to')]
+    if repo:
+        links += [(f'{repo}/blob/main/docs/FEDERATION.md', 'Federation',
+                   'how independently governed nodes exchange knowledge'),
+                  (repo, 'Source code on GitHub',
+                   'the build, records and code behind this site (external)')]
+    cards = ''.join(
+        f'<li><a href="{esc(href)}">{esc(label)}</a> — {esc(description)}</li>'
+        for href, label, description in links)
+    status = (f'<a href="{repo}/blob/main/docs/STATUS.md">the measured state and limits</a>'
+              if repo else 'the measured state and limits')
+    body = (
+        f'<p>{about}</p>'
+        '<p>This is a static, review-gated knowledge library. Every approved record names '
+        'its public sources and keeps the source positions separate; approval is editorial '
+        'publication, not verification.</p>'
+        '<h2 id="how-this-site-works">How this site works</h2>'
+        '<p>A Python build reads the approved JSON records and writes the HTML, JSON and '
+        'Markdown. There is no database, no server-side application, no tracking and no '
+        'runtime AI. The same approved snapshot powers the pages, the data files and the '
+        'read-only MCP server.</p>'
+        '<ul><li>Pages are static HTML with local assets. Reading records and navigating the '
+        'site do not require JavaScript; search needs it and links to the record index when it '
+        'cannot run. The appearance control is an enhancement.</li>'
+        '<li>An <a href="sitemap.xml">XML sitemap</a> lists canonical pages; '
+        '<a href="llms.txt">llms.txt</a>, <a href="agents.md">agents.md</a> and '
+        '<a href=".well-known/mcp.json">.well-known/mcp.json</a> describe the machine access. '
+        'Agents discover these through the files, not through a human footer.</li>'
+        '<li>Raw records and the graph are available as JSON and Markdown, but the '
+        '<a href="api/index.html">MCP, API and data page</a> is the place to start.</li></ul>'
+        '<h2 id="accessibility">Accessibility</h2>'
+        '<p>The site targets WCAG 2.2 AA. It uses native HTML, visible focus, no required '
+        'JavaScript and no external assets. Automated axe checks have found no violations on '
+        'the pages tested, but that is not a conformance claim; keyboard and screen-reader '
+        f'testing are still needed. See {status}.</p>'
+        '<h2>Start here</h2>'
+        f'<ul class="record-list">{cards}</ul>'
+        '<h2>Licensing</h2>'
+        f'<p>{note}</p>')
+    return _page(cfg, 'About | ' + cfg['name'], body, 'About', preview, '', audience,
+                 heading='About',
+                 lede='What this node is, how it is built, and how to use it.',
+                 description='What this node is, how the static site and MCP access work, '
+                             'and the licences that apply.',
+                 canonical=None if preview else discovery.site_url(cfg, 'about.html'),
+                 noindex=preview)
+
 
 def _neighborhood_html(data, prefix, sub, record_base=None):
     """Render related knowledge derived from the graph; suggestions stay separate."""
@@ -1100,7 +1187,6 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
            if endpoint else '<p>No MCP endpoint is configured, so no MCP discovery files '
            'are generated for this node.</p>')
         + f'<h3>Use without MCP</h3>'
-        f'<h3>Use without MCP</h3>'
         f'<p>MCP is a preferred interface, not a prerequisite. The same approved snapshot is '
         f'available as static files:</p><ul>'
         f'<li><a href="../records/index.html">Record index</a> and '
@@ -1114,6 +1200,7 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
         f'<li><a href="../graph/manifest.json">graph/manifest.json</a> — the knowledge graph '
         f'and its edge types</li>'
         f'<li><a href="../llms.txt">llms.txt</a> and <a href="../agents.md">agents.md</a></li>'
+        f'<li><a href="../sitemap.xml">XML sitemap</a> — canonical HTML pages</li>'
         f'</ul>'
         f'<h3>Citation</h3>'
         f'<p>Cite the record page, not only the MCP response. Every record response includes '
@@ -2278,7 +2365,7 @@ def llms_text(cfg, rows, root=ROOT):
               f'- [Knowledge graph]({path("graph/manifest.json")}): relationships between '
               'records, sources, topics and claims. The manifest describes each edge type; '
               '`suggestions.json` holds candidates, not findings.',
-              f'- [Sitemap]({path("sitemap.xml")}) for canonical HTML pages.',
+              f'- [XML sitemap]({path("sitemap.xml")}) for canonical HTML pages.',
               '']
     if any(row.get('type') == 'skill' for row in rows):
         lines.insert(-1, f'- [Skill guidance]({path("skills/index.json")}): reviewed notes '
@@ -2866,15 +2953,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         description='How this node is governed: review, evidence, privacy, licensing and AI.',
         canonical=None if preview else discovery.site_url(cfg, 'governance.html'),
         noindex=preview), encoding='utf-8')
-    (out / 'about.html').write_text(_landing(
-        cfg, 'About', 'What this node is, how it is governed, and how to read or write it.',
-        [('api/index.html', 'API and MCP', 'agents and machine access'),
-         ('governance.html', 'Governance', 'review, evidence and privacy rules'),
-         (cfg.get('repository', '') + '/blob/main/docs/FEDERATION.md', 'Federation',
-          'how nodes exchange'),
-         (cfg.get('repository', '') or 'https://github.com', 'Repository',
-          'the source of this site (external)')],
-        preview), encoding='utf-8')
+    (out / 'about.html').write_text(_about_page(cfg, preview, audience), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')

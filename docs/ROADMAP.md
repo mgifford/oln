@@ -17,8 +17,8 @@ which sequences the evidence-centred retrieval work.
 | Validation | 0 errors, 1 accepted warning |
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 155 pages; homepage 69,076 B / 17,369 B gzip; 3,065 B inline JS; 0 external assets |
-| Tests | 542 (528 on `main` at the close-out, plus two search, four research-bundle, four learning-view, three authoring and one retrieval-quality test) |
+| Site | 155 pages; homepage 70,084 B / 17,575 B gzip; 3,065 B inline JS; 0 external assets |
+| Tests | 543 (528 on `main` at the close-out, plus two search, four research-bundle, four learning-view, three authoring, one retrieval-quality and one about-page test) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
 `stance: challenges`**, and 144 of the 208 claims have no linked evidence in the public graph.
@@ -84,7 +84,7 @@ Open:
 | E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | done, with known gaps: topic/verification/sort parameters, and verification state on result cards |
 | E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
 | E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | done: `scripts/browser_smoke.py` covers search and Back, the theme buttons, 320px reflow, 200% text and forced colours; keyboard and screen-reader testing remains Track D |
-| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 69,076 B / 17,369 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
+| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 70,084 B / 17,575 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
 | E7 | The handover's "Stage E": topic collections and the discovery strip | done: the homepage has a Discover strip including Events, described topic cards, and topic pages now add related subjects and open questions |
 
 ## Order

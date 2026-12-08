@@ -20,8 +20,8 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
-| Tests | 542, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 155 HTML pages (100 canonical record pages), 0 external asset requests; homepage 69,076 B uncompressed / 17,369 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
+| Tests | 543, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Site | static, 155 HTML pages (100 canonical record pages), 0 external asset requests; homepage 70,084 B uncompressed / 17,575 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
 | Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (146 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 15 tools in the shared contract and 6 resources; local stdio lists all 15; the deployed Worker still lists 14 until it is redeployed; results carry canonical record URLs, citations and snapshot ids; `get_research_bundle` assembles records, claims, evidence, questions, experiments, lessons and disagreements from one snapshot |
 | Software licence | AGPL-3.0-only (`LICENSE`) |

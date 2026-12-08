@@ -88,16 +88,34 @@ class TestBuild(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(root)
 
-    def test_footer_links_llms_txt_on_every_page_depth(self):
+    def test_footer_groups_secondary_links_and_explains_data_access(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', review_status='approved', topics=['testing'])])
             build(root)
             site = root / 'site'
-            self.assertIn('<a href="llms.txt">For AI tools</a>',
-                          (site / 'index.html').read_text(encoding='utf-8'))
-            self.assertIn('<a href="../llms.txt">For AI tools</a>',
-                          (site / 'topics/testing.html').read_text(encoding='utf-8'))
+            page = (site / 'index.html').read_text(encoding='utf-8')
+            footer = page.split('<footer class="site-footer">', 1)[1]
+            self.assertIn('aria-label="Footer"', footer)
+            self.assertIn('How this site works', footer)
+            self.assertIn('MCP, API and data access', footer)
+            self.assertIn('Read-only MCP tools and files', footer)
+            for unwanted in ('For AI tools', 'Knowledge JSON', 'Agent guide',
+                             'resources.json', 'sitemap.xml'):
+                self.assertNotIn(unwanted, footer)
+            topics = (site / 'topics/testing.html').read_text(encoding='utf-8')
+            self.assertIn('href="../api/index.html"', topics)
             self.assertTrue((site / 'llms.txt').is_file())
+
+    def test_about_explains_the_static_site_and_accessibility(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved')])
+            build(root)
+            page = (root / 'site/about.html').read_text(encoding='utf-8')
+            self.assertIn('id="how-this-site-works"', page)
+            self.assertIn('id="accessibility"', page)
+            self.assertIn('no database', page)
+            self.assertIn('read-only MCP server', page)
+            self.assertIn('XML sitemap', page)
 
     def test_rendered_markup(self):
         with tempfile.TemporaryDirectory() as d:
