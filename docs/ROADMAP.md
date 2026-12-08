@@ -1,6 +1,6 @@
 # Roadmap
 
-Originally dated 2026-12-05; refreshed 2026-12-07. This is a working order, not a promise. It
+Originally dated 2026-12-05; refreshed 2026-12-08. This is a working order, not a promise. It
 changes only with a commit, and the counts in it are measurements, not targets — run
 `python3 scripts/oln.py doctor` and `python3 scripts/oln.py graph stats` for current figures.
 
@@ -17,8 +17,8 @@ which sequences the evidence-centred retrieval work.
 | Validation | 0 errors, 1 accepted warning |
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 155 pages; homepage 70,084 B / 17,575 B gzip; 3,065 B inline JS; 0 external assets |
-| Tests | 543 (528 on `main` at the close-out, plus two search, four research-bundle, four learning-view, three authoring, one retrieval-quality and one about-page test) |
+| Site | 156 pages; homepage 70,078 B / 17,570 B gzip; 3,065 B inline JS; 0 external assets |
+| Tests | 547 (528 on `main` at the close-out, plus search, research-bundle, learning-view, authoring, retrieval-quality, about-page, accessibility and collaboration tests) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
 `stance: challenges`**, and 144 of the 208 claims have no linked evidence in the public graph.
@@ -32,9 +32,9 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 |---|---|---|
 | A1 | Decide the seven staged updates | done: the queue is empty; 44 updates have been applied in total |
 | A2 | Terminology block, 13 records | done: approved in pull request 114, with the recorded licence caveat |
-| A3 | GovStack block, 31 records | open and not started; needs named deferrals for what will not be decided |
+| A3 | GovStack block, 31 records | review prepared: packet and per-record manifest; 16 publication candidates, 14 revised before publication, 1 reclassified as an OLN practice; all 31 remain pending; final approval is human |
 | A4 | GDHF/health and the remainder | mostly done: 9 GDHF and 6 other records remain pending; the GDHF event page shows 19 approved records |
-| A5 | Refresh counts, close issue #45 | counts refreshed; issue #45 is still open and still says "58 pending records and 7 staged updates" |
+| A5 | Refresh counts, close issue #45 | counts refreshed; issue #45 was updated on 2026-12-08 to 46 pending and 0 staged, and remains open for human review |
 
 The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-international-patient-summary`,
 `health-kill-the-clipboard`, `language-data-clear-global-common-voice`, `obo-foundry` and
@@ -46,7 +46,7 @@ The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-int
 |---|---|---|
 | B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | done: both tools are in the shared schema and both servers; the deployed 14-tool Worker `a1ea31fc` served them before B2 |
 | B2 | `get_research_bundle`, with snapshot-pin detection | done: assembled from one snapshot, bounded by record limit and depth; query, topic, record, empty, missing and clamped-limit cases are in the shared fixtures; the deployed Worker needs a redeploy (Track D) before it lists the tool |
-| B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | done: `/claims.html` separates claims with and without public evidence, `/questions.html` groups by status, `/experiments.html` shows expected/observed/result/limitations, `/lessons.html` lists lessons, and the Learning page links all four plus disagreements |
+| B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | done: `/claims.html` separates claims with and without public evidence, `/questions.html` groups by status and shows sources, possible next steps, related records and open collaboration, `/experiments.html` shows expected/observed/result/limitations, `/lessons.html` lists lessons, and the Learning page links all four plus disagreements |
 | B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | done as a draft demonstrator: `/authoring.html` states the question, method, checklist, experiment and limitations; it adds no evidence or claims and needs clinical and accessibility review before it can become a finding; see `docs/HUMAN-TODO.md` item 9 |
 | B5 | Retrieval quality report: 13 representative tasks, calls and response size | done: 13 tasks; the bundle took 13 calls / 322,318 bytes versus 75 calls / 924,560 bytes for search plus records; 13/13 expected anchors were found in both paths. `reports/retrieval-quality-2026-12-07.json` and `docs/analysis/retrieval-quality-2026-12-07.md` record it. This is coverage, not a human relevance judgement |
 
@@ -70,7 +70,7 @@ Done:
 
 Open:
 
-- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done. The automated axe scan of the new pages is done in light, dark and forced-colours modes (0 violations on 14 pages in light, dark and forced colours at 1280px and light at 320px, 2026-12-08); keyboard and screen-reader checks remain.
+- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done. The automated axe scan of the new pages is done in light, dark and forced-colours modes (0 violations on 15 pages in light, dark and forced colours at 1280px and light at 320px, 2026-12-08); keyboard and screen-reader checks remain.
 - MCP Registry publication: a registry search for `io.github.mgifford/oln` returns no server on 2026-12-07.
 - Redeploy the Worker so the live server lists the 15-tool contract, including `get_research_bundle`; `config/mcp-deployed-tools.json` still records 14.
 - Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.
@@ -84,7 +84,7 @@ Open:
 | E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | done, with known gaps: topic/verification/sort parameters, and verification state on result cards |
 | E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
 | E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | done: `scripts/browser_smoke.py` covers search and Back, the theme buttons, 320px reflow, 200% text and forced colours; keyboard and screen-reader testing remains Track D |
-| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 70,084 B / 17,575 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
+| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 70,078 B / 17,570 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
 | E7 | The handover's "Stage E": topic collections and the discovery strip | done: the homepage has a Discover strip including Events, described topic cards, and topic pages now add related subjects and open questions |
 
 ## Order

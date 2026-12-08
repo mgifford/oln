@@ -288,7 +288,8 @@ def run(site, chrome, json_out=None):
                               'records/occ-terminology-architecture/',
                               'events/gdhf-2026.html', 'topics/health.html',
                               'claims.html', 'questions.html', 'experiments.html',
-                              'lessons.html', 'authoring.html']
+                              'lessons.html', 'authoring.html',
+                              'learning.html', 'accessibility.html']
                 pages = [page for page in candidates
                          if (site / page).is_file()
                          or (site / page / 'index.html').is_file()]

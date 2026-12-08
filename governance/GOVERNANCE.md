@@ -9,6 +9,15 @@ redistribute source content.
 `config/ownership.json` records which files are shared software and which belong to this
 node. Shared software must not contain this node's identity, domain or opinions.
 
+## Accessibility
+
+Public pages target WCAG 2.2 Level AA and actively pursue applicable Level AAA criteria.
+Accessibility also includes usability, inclusive design, personalisation and research with
+disabled people. Authoring interfaces and content-generating systems should apply ATAG 2.0
+principles, and sustainability work draws on the W3C Web Sustainability Guidelines. WCAG 2.2
+builds on 2.1 and 2.0; they are not competing standards. Automated checks are evidence about
+specific criteria, never a conformance claim. The full policy is in `docs/ACCESSIBILITY.md`; the public page is `/accessibility.html`.
+
 ## Contribution and review
 
 - Contributions arrive through the public issue form. Do not submit private, confidential

@@ -30,6 +30,7 @@ PAGES = (
     'index.html',
     'search.html',
     'learning.html',
+    'accessibility.html',
     'claims.html',
     'questions.html',
     'experiments.html',

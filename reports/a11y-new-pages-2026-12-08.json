@@ -37,9 +37,19 @@
     {
       "url": "/_axe_learning.html",
       "violations": [],
-      "passes": 25,
+      "passes": 26,
       "incomplete": 0,
       "page": "learning.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_accessibility.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "accessibility.html",
       "theme": "light",
       "forced_colours": false,
       "width": "viewport"
@@ -57,7 +67,7 @@
     {
       "url": "/_axe_questions.html",
       "violations": [],
-      "passes": 24,
+      "passes": 25,
       "incomplete": 0,
       "page": "questions.html",
       "theme": "light",
@@ -156,7 +166,7 @@
     }
   ],
   "summary": {
-    "pages": 14,
+    "pages": 15,
     "violations": 0,
     "pages_with_violations": 0
   }
