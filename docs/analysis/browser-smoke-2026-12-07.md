@@ -18,7 +18,7 @@ dependency of the normal test suite.
 | Search | `terminology` returned 29 records; status reached the result count in 10 ms (local headless) |
 | Back | returned to an empty query with 0 results and `Enter one or more words.` |
 | Theme | control revealed; System resolved to dark on the test host; Dark, Light and System each set the resolved theme, `aria-pressed` and `oln.theme` |
-| 320px reflow | `scrollWidth` 320 on the homepage, search, a record, the GDHF event page, a topic page, learning, accessibility and the claims, questions, experiments, lessons and authoring pages; no overflowing element |
+| 320px reflow | `scrollWidth` 320 on the homepage, search, a record, the GDHF event page, a topic page, learning, accessibility, a published GovStack record and the claims, questions, experiments, lessons and authoring pages; no overflowing element |
 | 200% text at 320px | `scrollWidth` 320; no overflowing element after setting the root font size to 32px |
 | Forced colours | active via `--force-high-contrast`; theme control kept a 1px border and the pressed button a 2px outline |
 
@@ -26,11 +26,11 @@ dependency of the normal test suite.
 
 | Metric | Value |
 |---|---|
-| Homepage | 70,078 B uncompressed / 17,570 B gzip |
+| Homepage | 84,107 B uncompressed / 20,548 B gzip |
 | `resources.json` payload | 710,083 B |
 | Inline JavaScript | 3,065 B |
 | External asset requests | 0 |
-| Pages | 156 (100 canonical record pages) |
+| Pages | 187 (130 canonical record pages) |
 
 ## What this does not cover
 

@@ -10,9 +10,9 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "related": [
     "govstack",
     "govstack-specification-governance",
@@ -122,6 +122,16 @@
       "model": "Claude",
       "role": "read the repository as untrusted content, compared it with GovStack's decision records, and drafted the assessment. It did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-08",
+      "by": "Mike Gifford",
+      "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
+      "needs_review": true
     }
   ]
 }

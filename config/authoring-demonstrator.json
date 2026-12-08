@@ -1,6 +1,6 @@
 {
   "title": "Accessible clinical authoring",
-  "status": "Draft demonstrator. Not a finding, not clinical guidance and not a conformance claim.",
+  "status": "Maintainer-approved draft (2026-12-08). Not a finding, not clinical guidance and not a conformance claim. Clinical and accessibility practitioner review is still required before use with patients.",
   "question": "What would accessible clinical authoring require across the FHIR and openEHR standards, terminology and interface evidence this node holds?",
   "artifact": "A patient-facing clinical intake form represented as a FHIR Questionnaire.",
   "records": [
@@ -20,42 +20,66 @@
     {
       "id": "labels",
       "text": "Every field has a persistent visible label, and instructions are available before the field.",
-      "records": ["accessibility-md", "drupal-accessibility"]
+      "records": [
+        "accessibility-md",
+        "drupal-accessibility"
+      ]
     },
     {
       "id": "keyboard",
       "text": "The form can be completed with a keyboard alone, with visible focus and no keyboard traps.",
-      "records": ["practice-pair-axe-with-a-tab-walk", "disabled-controls-question", "axe"]
+      "records": [
+        "practice-pair-axe-with-a-tab-walk",
+        "disabled-controls-question",
+        "axe"
+      ]
     },
     {
       "id": "errors",
       "text": "Errors are identified in text, associated with the field and announced without moving focus unexpectedly.",
-      "records": ["accessibility-md", "drupal-accessibility"]
+      "records": [
+        "accessibility-md",
+        "drupal-accessibility"
+      ]
     },
     {
       "id": "status",
       "text": "Saving, submission and validation status are announced politely and are not conveyed by colour alone.",
-      "records": ["accessibility-md"]
+      "records": [
+        "accessibility-md"
+      ]
     },
     {
       "id": "semantics",
       "text": "Questions, sections and data types are expressed in a standard clinical model, with a named FHIR profile or openEHR archetype.",
-      "records": ["health-standards-map", "fhir-openehr-shared-vocabulary", "openehr"]
+      "records": [
+        "health-standards-map",
+        "fhir-openehr-shared-vocabulary",
+        "openehr"
+      ]
     },
     {
       "id": "terminology",
       "text": "Coded answers bind to a named terminology version, with the licence and mapping limitation recorded.",
-      "records": ["fhir-openehr-shared-vocabulary", "snomed-ct"]
+      "records": [
+        "fhir-openehr-shared-vocabulary",
+        "snomed-ct"
+      ]
     },
     {
       "id": "provenance",
       "text": "The authored artifact records who wrote it, from which source, and what was not verified.",
-      "records": ["health-standards-map", "openehr"]
+      "records": [
+        "health-standards-map",
+        "openehr"
+      ]
     },
     {
       "id": "review",
       "text": "A clinician and an accessibility practitioner review the artifact before it is used with patients.",
-      "records": ["who-smart-guidelines"]
+      "records": [
+        "who-smart-guidelines"
+      ]
     }
   ],
   "method": [
@@ -75,5 +99,13 @@
     "The records were captured for other purposes; a claim linked to a record may not apply to this artifact.",
     "No user testing, keyboard walk, screen-reader test or clinical review has been done for this demonstrator.",
     "The node holds no clinical guidance and does not replace professional judgement."
-  ]
+  ],
+  "review": {
+    "status": "maintainer-approved-as-draft",
+    "reviewed_by": "Mike Gifford",
+    "at": "2026-12-08",
+    "clinical_review": "not recorded",
+    "accessibility_review": "not recorded",
+    "note": "Approved for continued publication as a draft demonstrator; this is not a clinical or accessibility validation."
+  }
 }

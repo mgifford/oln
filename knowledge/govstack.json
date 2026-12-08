@@ -2,7 +2,7 @@
   "id": "govstack",
   "type": "project",
   "title": "GovStack: open specifications for the building blocks of digital government",
-  "summary": "GovStack publishes open, vendor-neutral specifications for reusable components of digital government: fourteen building block specifications, plus architecture and cross-functional requirements. Software from any provider can be listed in its catalogue, which rests on the provider's own assessment against those specifications. This record maps GovStack's public surfaces on 4 December 2026, says which are authoritative, and separates what each advertises from what was tested: the published specifications, an llms.txt index, a GitBook MCP server, a testing service and its compliance data, a sandbox, agent skills and 81 public repositories. Most of the repositories behind the GovSpecs 2.0 drafts had no licence GitHub could detect. Its stated Apache-2.0 policy, the licences GitHub detects in individual repositories and the reuse permission for a particular artefact are three different questions. A missing GitHub licence detection is not proof that no licence exists, and a general policy does not by itself establish permission for every repository or draft.",
+  "summary": "GovStack publishes open, vendor-neutral specifications for reusable components of digital government: fourteen building block specifications, plus architecture and cross-functional requirements. Software from any provider can be listed in its catalogue, which rests on the provider's own assessment against those specifications. This record maps GovStack's public surfaces on 4 December 2026, says which are authoritative, and separates what each advertises from what was tested: the published specifications, an llms.txt index, a GitBook MCP server, a testing service and its compliance data, a sandbox, agent skills and 81 public repositories. A 2026-12-08 scan of eight repositories carrying the GovSpecs 2.0 drafts found no licence file or licence text at their default-branch commits; reuse permission is unclear and must not be assumed. Its stated Apache-2.0 policy, the licences GitHub detects in individual repositories and the reuse permission for a particular artefact are three different questions. A missing GitHub licence detection is not proof that no licence exists, and a general policy does not by itself establish permission for every repository or draft.",
   "topics": [
     "government",
     "digital-public-goods",
@@ -11,7 +11,7 @@
     "ai"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
   "updated_at": "2026-12-08",
   "related": [
@@ -117,6 +117,48 @@
       "role": "skills",
       "revision": "Commit b20e934 (2026-10-28)",
       "position": "Agent skills for working on GovStack specifications, packaged as a Claude Code plugin. No licence file. Assessed in govstack-ai-skills; cited, not copied."
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/govstack-process",
+      "title": "govstack-process (no licence file found)",
+      "position": "Default-branch commit b12ef0ec688a: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "b12ef0ec688a; scanned 2026-12-08"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/specification-framework",
+      "title": "specification-framework (no licence file found)",
+      "position": "Default-branch commit c125e243fbe3: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "c125e243fbe3; scanned 2026-12-08"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/transition-specs",
+      "title": "transition-specs (no licence file found)",
+      "position": "Default-branch commit 4e34c78857d5: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "4e34c78857d5; scanned 2026-12-08"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/govstack-registry",
+      "title": "govstack-registry (no licence file found)",
+      "position": "Default-branch commit 82e665947d55: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "82e665947d55; scanned 2026-12-08"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/cfr-architecture",
+      "title": "cfr-architecture (no licence file found)",
+      "position": "Default-branch commit aed3da486330: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "aed3da486330; scanned 2026-12-08"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/publications-compiler",
+      "title": "publications-compiler (no licence file found)",
+      "position": "Default-branch commit 590a0d9677e2: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "590a0d9677e2; scanned 2026-12-08"
+    },
+    {
+      "url": "https://github.com/GovStackWorkingGroup/ra-trust-framework",
+      "title": "ra-trust-framework (no licence file found)",
+      "position": "Default-branch commit 9ed806a75188: recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. Reuse permission is unclear.",
+      "revision": "9ed806a75188; scanned 2026-12-08"
     }
   ],
   "claims": [
@@ -138,7 +180,7 @@
     },
     {
       "id": "gs-unlicensed-drafts",
-      "text": "None of the repositories carrying the GovSpecs 2.0 drafts and governance had a licence GitHub could detect on 4 December 2026: govstack-process, specification-framework, transition-specs, govstack-registry, cfr-architecture, publications-compiler, ra-trust-framework and govstack-skills."
+      "text": "A 2026-12-08 scan of eight repositories carrying the GovSpecs 2.0 drafts and governance found no LICENSE, COPYING or NOTICE file and no licence text at the recorded default-branch commits: govstack-process, specification-framework, transition-specs, govstack-registry, cfr-architecture, publications-compiler, ra-trust-framework and govstack-skills."
     },
     {
       "id": "gs-agent-surfaces",
@@ -211,12 +253,12 @@
       "review_status": "pending"
     },
     {
-      "url": "https://github.com/GovStackWorkingGroup",
+      "url": "https://github.com/GovStackWorkingGroup/govstack-process",
       "type": "primary-documentation",
       "stance": "supports",
       "claim": "gs-unlicensed-drafts",
-      "summary": "The same listing reports no detected licence for those eight repositories. A clone of each found no licence file at its root.",
-      "limitations": "A licence may be stated elsewhere, for example in a contributor agreement; none was found.",
+      "summary": "A recursive scan of the eight draft repositories at the recorded commits found no licence file or licence text. The scan does not prove that no licence exists outside those files.",
+      "limitations": "A repository scan is not legal advice; a licence may be granted elsewhere.",
       "visibility": "public",
       "review_status": "pending"
     },
@@ -241,10 +283,10 @@
       "review_status": "pending"
     }
   ],
-  "notes": "Why this record. The maintainer asked OLN to add GovStack knowledge by extending what OLN already has, not by building a parallel system. This record is the entry point. Five companion records hold the detail: the building block map (govstack-building-blocks), how GovStack decides what is authoritative (govstack-specification-governance), the MCP server test (govstack-mcp-server-test), the agent skills (govstack-ai-skills) and the links to health standards and software (govstack-health-relationships). All were drafted on 4 December 2026 from public sources. Personal data stayed out: GovStack's pages, version histories and registry name individual authors, working group leads and contributors, and those names are not copied here. Meeting links and calendars were not read.\n\nWhich surface is authoritative for what. The published specification pages are authoritative for the text of a released version. GovStack's GitHub repositories hold the files those pages are built from, plus drafts that are not yet published. Each specification's version-history page says what has been released. GovStack's own governance files (govstack-process and govstack-registry) say who decides, but both are drafts in transition, and the registry's record folders were empty. The catalogue and the testing service say what providers have claimed about their software; they are not certification. The governance record describes the gaps between these surfaces.\n\nAdvertised and tested. Tested on 4 December 2026: the website, the specification pages and their Markdown copies, llms.txt, the MCP server (listing only, plus read-only searches; see the experiment record), the testing service's compliance list, and anonymous clones of 17 repositories. Advertised but not tested: the ask endpoint described at the end of every Markdown page, the sandbox demonstrations, and the GitBook-hosted copies at govstack.gitbook.io, which the drafting environment could not reach. Found but not advertised: the compliance list at api.testing.govstack.global, whose report endpoint returned HTTP 500.\n\nDetecting change before reading. Specification pages send weak ETags. llms.txt and the website send neither ETag nor Last-Modified, so the cheap test is a content hash. Repositories are covered by OLN's repo-inventory command, which records a fingerprint and the changes since the last listing, and the MCP server by mcp-probe. Four GovStack sources are added to OLN's tracked sources, so check-sources reports a change before anyone rereads them: the specifications repository, govstack-process, specification-framework and govstack-skills. Nothing is summarised again unless its fingerprint changes.\n\nLicences. The published specifications repository and most building block repositories are Apache-2.0. The repositories for the GovSpecs 2.0 drafts, the registry, the process, the transition metadata and the agent skills had no licence GitHub could detect. OLN therefore cites those repositories and paraphrases them; it does not copy their text, tables or skills.\n\nEditorial reading, not a source claim. GovStack is unusually ready for agents: an llms.txt index, Markdown for every page, a hosted MCP server, agent skills and an AI readiness guide. But these surfaces mix current, older and development versions without saying which is which, so an agent that reads them naively may cite a superseded or unreleased requirement. Anyone citing GovStack, OLN included, should cite the versioned page and record the version label, and should treat a requirement in a development space as a draft.\n\nLicensing: policy, detection and permission. GovStack describes its specifications as open and Apache-2.0. GitHub detected Apache-2.0 in 51 of 81 organisation repositories, no licence in 24, and other licences in six. The eight repositories carrying GovSpecs 2.0 drafts and governance had no GitHub-detected licence. Those facts establish a detection gap, not necessarily the absence of a licence: a repository can carry a licence file GitHub does not recognise, or a licence in another branch or artefact. Conversely, a general Apache-2.0 statement does not automatically grant reuse permission for every repository, draft, diagram, dataset or third-party contribution. Check the licence of the specific artefact before reuse. Material whose permission remains unclear is recorded as unclear, not assumed to be open.",
+  "notes": "Why this record. The maintainer asked OLN to add GovStack knowledge by extending what OLN already has, not by building a parallel system. This record is the entry point. Five companion records hold the detail: the building block map (govstack-building-blocks), how GovStack decides what is authoritative (govstack-specification-governance), the MCP server test (govstack-mcp-server-test), the agent skills (govstack-ai-skills) and the links to health standards and software (govstack-health-relationships). All were drafted on 4 December 2026 from public sources. Personal data stayed out: GovStack's pages, version histories and registry name individual authors, working group leads and contributors, and those names are not copied here. Meeting links and calendars were not read.\n\nWhich surface is authoritative for what. The published specification pages are authoritative for the text of a released version. GovStack's GitHub repositories hold the files those pages are built from, plus drafts that are not yet published. Each specification's version-history page says what has been released. GovStack's own governance files (govstack-process and govstack-registry) say who decides, but both are drafts in transition, and the registry's record folders were empty. The catalogue and the testing service say what providers have claimed about their software; they are not certification. The governance record describes the gaps between these surfaces.\n\nAdvertised and tested. Tested on 4 December 2026: the website, the specification pages and their Markdown copies, llms.txt, the MCP server (listing only, plus read-only searches; see the experiment record), the testing service's compliance list, and anonymous clones of 17 repositories. Advertised but not tested: the ask endpoint described at the end of every Markdown page, the sandbox demonstrations, and the GitBook-hosted copies at govstack.gitbook.io, which the drafting environment could not reach. Found but not advertised: the compliance list at api.testing.govstack.global, whose report endpoint returned HTTP 500.\n\nDetecting change before reading. Specification pages send weak ETags. llms.txt and the website send neither ETag nor Last-Modified, so the cheap test is a content hash. Repositories are covered by OLN's repo-inventory command, which records a fingerprint and the changes since the last listing, and the MCP server by mcp-probe. Four GovStack sources are added to OLN's tracked sources, so check-sources reports a change before anyone rereads them: the specifications repository, govstack-process, specification-framework and govstack-skills. Nothing is summarised again unless its fingerprint changes.\n\nLicences. The published specifications repository and most building block repositories are Apache-2.0. The repositories for the GovSpecs 2.0 drafts, the registry, the process, the transition metadata and the agent skills had no licence GitHub could detect. OLN therefore cites those repositories and paraphrases them; it does not copy their text, tables or skills.\n\nEditorial reading, not a source claim. GovStack is unusually ready for agents: an llms.txt index, Markdown for every page, a hosted MCP server, agent skills and an AI readiness guide. But these surfaces mix current, older and development versions without saying which is which, so an agent that reads them naively may cite a superseded or unreleased requirement. Anyone citing GovStack, OLN included, should cite the versioned page and record the version label, and should treat a requirement in a development space as a draft.\n\nLicensing: policy, detection and permission. GovStack describes its specifications as open and Apache-2.0. GitHub detected Apache-2.0 in 51 of 81 organisation repositories, no licence in 24, and other licences in six. On 2026-12-08 OLN checked the eight repositories carrying the GovSpecs 2.0 drafts and governance at their default-branch commits (govstack-process b12ef0ec688a, specification-framework c125e243fbe3, transition-specs 4e34c78857d5, govstack-registry 82e665947d55, cfr-architecture aed3da486330, publications-compiler 590a0d9677e2, ra-trust-framework 9ed806a75188, govstack-skills b20e93416970). A recursive scan found no LICENSE, COPYING or NOTICE file and no licence text. That is a finding about those files, not a legal conclusion that no licence can exist elsewhere. A general Apache-2.0 statement does not automatically grant reuse permission for every repository, draft, diagram, dataset or third-party contribution. Check the licence of the specific artefact before reuse. Material whose permission remains unclear is recorded as unclear, not assumed open.",
   "next_steps": "Ask GovStack whether the compliance list is meant to be a public interface and what its status codes mean. Ask about licences for the GovSpecs 2.0 repositories. Read the GovSpecs 2.0 strategy PDF. Try the sandbox with JavaScript and record what works without it. Rerun repo-inventory and mcp-probe monthly, or when check-sources reports a change, and update these records only through staged updates once approved.",
   "verification": "unverified",
-  "verification_note": "Read on 4 December 2026 from the drafting environment, which was allowed to reach govstack.global, specs.govstack.global, sandbox.govstack.global, testing.govstack.global and api.testing.govstack.global for this purpose. GitHub was read through repository search and anonymous clones. Not reachable: govstack.gitbook.io. Counts come from the committed reports in reports/repositories/govstack.json and reports/mcp/specs.govstack.global.json. No GovStack participant has reviewed this record. On 2026-12-08 the licensing-policy/detection/permission distinction was added from the existing repository inventory; no new repository was read.",
+  "verification_note": "Read on 4 December 2026 from the drafting environment, which was allowed to reach govstack.global, specs.govstack.global, sandbox.govstack.global, testing.govstack.global and api.testing.govstack.global for this purpose. GitHub was read through repository search and anonymous clones. Not reachable: govstack.gitbook.io. Counts come from the committed reports in reports/repositories/govstack.json and reports/mcp/specs.govstack.global.json. No GovStack participant has reviewed this record. On 2026-12-08 the licensing-policy/detection/permission distinction was added from the existing repository inventory; no new repository was read. On 2026-12-08 the eight draft repositories were scanned at the recorded commits; no licence file or licence text was found. This is a file-level finding, not legal advice.",
   "assisted_by": [
     {
       "tool": "Claude Code",
@@ -257,6 +299,16 @@
       "model": "deepseek-flash",
       "role": "Applied the maintainer's 2026-12-08 licensing distinction; did not verify or approve the record",
       "at": "2026-12-08"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-08",
+      "by": "Mike Gifford",
+      "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
+      "needs_review": true
     }
   ]
 }

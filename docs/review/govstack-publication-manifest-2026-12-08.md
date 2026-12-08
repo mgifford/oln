@@ -1,19 +1,21 @@
 # GovStack publication manifest — 2026-12-08
 
 This manifest records the review disposition for all 31 GovStack records after the maintainer's
-five editorial decisions. It is a review aid, not an approval. **No record was approved,
-published, verified or marked as verified by this review.** All 31 remain `pending`.
+five editorial decisions. On 2026-12-08 the maintainer directed publication of the 16 candidates
+and the 14 revised records with `needs_review`; 30 are now approved public records carrying that
+label. `govstack-evaluation-framework` remains pending. Publication with `needs_review` is not
+verification, and none of the 30 is marked verified.
 
 The `Checked` column means the public sources named in the record's `verification_note` were
 read on 2026-12-04 as part of the earlier review. On 2026-12-08 the compliance counts were
-recomputed from the saved JSON and the accessibility, health, marketplace and licensing
-wording was revised from those same sources. No source was independently re-fetched for this
-manifest, and no claim below should be read as a fresh verification.
+recomputed from the saved JSON, the testing-webapp source was read for the `-1` code, the eight
+draft repositories were scanned for licence files, and the accessibility, health, marketplace
+and licensing wording was revised. No claim below should be read as a fresh verification of the
+whole record.
 
 ## Publication candidates
 
-These are suitable for the maintainer's final approval after the existing source, licence,
-privacy and editorial checks. The corrections listed in the revise table do not apply to them.
+Published with `needs_review` on 2026-12-08. The reviewer notes below are the pre-publication recommendations; they remain the checks to complete before removing the label.
 
 | Record | Checked | Not independently checked | Corrections and uncertainties | Proposed verification | Reviewer note |
 |---|---|---|---|---|---|
@@ -34,16 +36,18 @@ privacy and editorial checks. The corrections listed in the revise table do not 
 | `govstack-total-cost-question` (question) | Framing and procurement/funding sources | The answer; no cost model | None; open status retained | `unverified` | Publish as an open question; no owner identified |
 | `govstack-upstream-contribution-question` (question) | Framing and open-source/procurement sources | The answer; no supplier evaluation | None; open status retained | `unverified` | Publish as an open question; no owner identified |
 
-## Revise before publication
+## Revised before publication
+
+Published with `needs_review` on 2026-12-08 after the listed corrections. The reviewer notes remain the checks to complete before removing the label.
 
 | Record | Checked | Not independently checked | Corrections and uncertainties | Proposed verification | Reviewer note |
 |---|---|---|---|---|---|
-| `govstack` (project) | Public surfaces, repository inventory, agent surfaces | GovSpecs 2.0 strategy PDF; full sandbox | Licensing policy/detection/permission distinction added. Uncertain: licence of each draft artefact | `unverified` | Hold until the licensing wording is reviewed |
+| `govstack` (project) | Public surfaces, repository inventory, agent surfaces, eight draft repositories at recorded commits | GovSpecs 2.0 strategy PDF; full sandbox | Licensing policy/detection/permission distinction added; recursive scan found no licence file or licence text in the eight draft repositories. Uncertain: permission may exist outside the files | `unverified` | Published with `needs_review`; do not assume reuse permission |
 | `govstack-building-blocks` (resource) | Fourteen version-history pages, transition metadata, compliance list | Every provider; current version of each specification | Two test entries in the shared list noted; they are not products. Uncertain: seven version-label disagreements | `unverified` | Hold until the version labels are checked again |
 | `govstack-specification-framework` (resource) | 2.x requirement model, classifiers, versioning pages | Full versioning proposal; outcome of ARCH-ADR-5 | Obligation levels separated from DRAFT/DEPRECATED lifecycle; stale branch note removed. Uncertain: 2.0 proposals are not current rules | `unverified` | Hold; do not present a proposal as published |
 | `govstack-specification-governance` (resource) | Strategy, registry, draft process/framework, metadata | Strategy PDF; whether any draft was published | No substantive text change; draft/published distinction already explicit. Uncertain: empty registry, inconsistent names | `unverified` | Hold until the draft addresses are rechecked |
-| `govstack-compliance-evaluation` (resource) | Both compliance models, submission/testing pages, saved list JSON, catalogue, ADR | Full report; test harness; meaning of `-1` | Counts corrected: 54 rows, 32 groups, two test entries, 30 named products; `-1` documented as presumed unassessed; self-assessment limit added | `unverified` | Hold; counts are arithmetic, not independent verification |
-| `govstack-compliance-model-disagreement` (disagreement) | Both models, catalogue, ADR, submission page | Any GovStack migration statement | Self-assessment/certification/procurement distinction added. Uncertain: which model governs each version | `unverified` | Hold; keep reconciliation open |
+| `govstack-compliance-evaluation` (resource) | Both compliance models, submission/testing pages, saved list JSON, catalogue, ADR, testing-webapp enum | Full report; test harness; why a particular row is NA | Counts corrected: 54 rows, 32 groups, two test entries, 30 named products; `-1` resolved as `SpecificationComplianceLevel.NA`/N/A, not a failure; self-assessment limit added | `unverified` | Published with `needs_review`; counts are arithmetic, not independent verification |
+| `govstack-compliance-model-disagreement` (disagreement) | Both models, catalogue, ADR, submission page | Any GovStack migration statement | Self-assessment/certification/procurement distinction added; OLN records an accepted divergence because no public mapping was found. Uncertain: GovStack's internal migration | `unverified` | Published with `needs_review`; do not equate legacy levels with the 2.x rule |
 | `govstack-accessibility-requirement-disagreement` (disagreement) | 1.0.0 and 2.x requirements, playbook, procurement guidance, WCAG 2.2 | Building-block specifications; legal advice | Five dimensions separated; WCAG 2.2 builds on 2.1/2.0 and 4.1.1 removed; OLN WCAG 2.2 AA/ATAG/WSG recommendation labelled as OLN's. Uncertain: no single GovStack baseline | `unverified` | Hold; do not weaken the inconsistent-baseline finding |
 | `govstack-health-infrastructure` (resource) | WHO/ITU DPI-H draft, GovStack footnote, OCC public draft | DPI-H Appendix D; a combined implementation | Evidence layers separated; OCC's openEHR/FHIR choice labelled as OCC's, not a WHO/ITU/GovStack mapping. Uncertain: boundaries overlap | `unverified` | Hold; retain proposed-mapping label |
 | `govstack-ai-skills` (skill) | Skills repository at commit `b20e934` on 2026-12-04 | Installing or executing a skill; a licence | None substantive; the record already says OLN cites and does not copy | `unverified` | Hold for the licence question |
@@ -61,13 +65,18 @@ privacy and editorial checks. The corrections listed in the revise table do not 
 
 ## Check-only notes
 
-- **All questions remain open.** No question was answered, closed or assigned an owner. Where no
-  owner exists, the review note should say the question is open for collaboration.
-- **No approvals.** The editorial direction resolves the five policy questions; it does not
-  replace the maintainer's named approval decision.
+- **All 12 research questions remain open.** No question was answered, closed or assigned an
+  owner. Where no owner exists, the record says the question is open for collaboration.
+- **Publication status.** 30 records were published with `needs_review` at the maintainer's
+  direction on 2026-12-08; `govstack-evaluation-framework` remains pending. Publication does not
+  remove the label or establish verification.
 - **Provenance.** The 2026-12-08 edits retain the original `captured_at` dates, add
   `updated_at: 2026-12-08`, and add an `assisted_by` entry for the model-assisted editorial
   changes.
-- **Unresolved source gaps.** The compliance `-1` code, GovStack's migration between the two
-  compliance models, the licences of individual draft repositories, and a combined
-  GovStack/DPI-H implementation remain unconfirmed.
+- **Resolved on 2026-12-08.** `-1` is `SpecificationComplianceLevel.NA`, displayed N/A and not a
+  failure. No public mapping exists between the two compliance models, so OLN records an
+  accepted divergence. The eight draft repositories had no licence file or licence text at the
+  recorded commits; reuse permission is unclear.
+- **Still unresolved.** The reason a particular assessment row is NA; GovStack's internal
+  migration; whether reuse permission exists outside the scanned files; and a combined
+  GovStack/DPI-H implementation.

@@ -125,6 +125,16 @@
       "width": "viewport"
     },
     {
+      "url": "/records/govstack/_axe_index.html",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 0,
+      "page": "records/govstack/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
       "url": "/topics/_axe_health.html",
       "violations": [],
       "passes": 25,
@@ -166,7 +176,7 @@
     }
   ],
   "summary": {
-    "pages": 15,
+    "pages": 16,
     "violations": 0,
     "pages_with_violations": 0
   }

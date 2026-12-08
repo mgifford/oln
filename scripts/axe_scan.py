@@ -38,6 +38,7 @@ PAGES = (
     'authoring.html',
     'records/index.html',
     'records/occ-terminology-architecture/index.html',
+    'records/govstack/index.html',
     'topics/health.html',
     'events/gdhf-2026.html',
     'api/index.html',

@@ -8,21 +8,21 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-08, `content/a3-govstack-review-2026-12-08` (unmerged; `main` at `bb21928`) |
-| Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
-| Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
-| Sources with a readable title | 296 of the 517 unique URLs in approved records |
-| Evidence items | 280 across 100 approved records, 91 of them approved (in 23 records) and drawn in the graph |
-| Verification | Approved: 17 partially verified, 83 unverified (41 with none recorded), 0 verified. Pending: 1 partially verified, 45 unverified |
-| Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); 12 of the open ones are pending review |
-| Experiments | 2: 1 supported (approved), 1 inconclusive (pending, the GovStack MCP server test) |
-| Explicit relationships | 3: 1 `contextual-difference` (approved), 2 `normative-disagreement` (pending GovStack records) |
+| Measured | 2026-12-08, `content/a3-govstack-review-2026-12-08` (PR #121; `main` at `bb21928`) |
+| Knowledge records | 130 public and approved; 16 pending candidates unpublished; 0 staged updates. 45 approved records carry `needs_review`, including the 30 GovStack records published on 2026-12-08 |
+| Source references / unique URLs | 793 / 597 in approved records (894 / 667 including pending) |
+| Sources with a readable title | 374 of the 597 unique URLs in approved records |
+| Evidence items | 394 across 130 approved records, 91 of them approved (in 23 records) and drawn in the graph; 303 evidence items remain pending |
+| Verification | Approved: 18 partially verified, 71 unverified (41 with none recorded), 0 verified. Pending: 16 unverified |
+| Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); all 20 are approved. The 12 GovStack questions remain open |
+| Experiments | 2, both approved: 1 supported, 1 inconclusive (the GovStack MCP server test, carrying `needs_review`) |
+| Explicit relationships | 3, all approved: 2 `contextual-difference`, 1 `normative-disagreement` |
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
 | Tests | 547, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 156 HTML pages (100 canonical record pages), 0 external asset requests; homepage 70,078 B uncompressed / 17,570 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
-| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (147 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
+| Site | static, 187 HTML pages (130 canonical record pages), 0 external asset requests; homepage 84,107 B uncompressed / 20,548 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
+| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (177 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
 | MCP | 15 tools in the shared contract and 6 resources; local stdio lists all 15; the deployed Worker still lists 14 until it is redeployed; results carry canonical record URLs, citations and snapshot ids; `get_research_bundle` assembles records, claims, evidence, questions, experiments, lessons and disagreements from one snapshot |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
@@ -43,24 +43,24 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
 | Link checking | Implemented, tested, weekly |
 | Source titles | Implemented, tested, used (296 unique URLs in approved records) |
-| Verification and evidence | Implemented, tested; verification recorded on 59 approved records (17 partially verified), evidence on 58 approved records |
-| Question lifecycle | Implemented and tested, 20 questions (8 approved) |
-| Experiments | Implemented and tested, 2 experiments (1 approved) |
+| Verification and evidence | Implemented, tested; verification recorded on 89 approved records (18 partially verified), evidence on 77 approved records |
+| Question lifecycle | Implemented and tested, 20 questions (20 approved); the 12 GovStack questions remain open |
+| Experiments | Implemented and tested, 2 experiments (both approved) |
 | Reflection inventory | Implemented, deterministic, no synthesis; weekly practice in `docs/REFLECTION.md` |
 | Knowledge graph | Derived public graph generated by build, library neighborhoods, connections and gaps pages, MCP graph tools and bounded paths; no accept/reject workflow yet. After generic-topic tuning there were 6 suggestions, all judged useful (5 strong, 1 transitive); with 85 approved records at the 2026-12-04 measurement there were 37 suggestions, and with 100 approved records at the 2026-12-07 measurement there were 40, none yet judged. Generic topics are marked in `config/topics.json`. `graph/manifest.json` describes each edge type (`edge_types`) |
 | Media attachments and Flickr/OCR import | Prototype, used twice. `attach` strips EXIF, XMP, IPTC and text metadata and refuses images it cannot strip safely; the build copies only images a published record references |
-| Disagreement beyond one record | Implemented: disagreement records and the `/disagreements.html` index; 2 pending GovStack records, not yet approved |
+| Disagreement beyond one record | Implemented: disagreement records and the `/disagreements.html` index; the 2 GovStack disagreement records are approved with `needs_review` |
 | Practice evolution / supersession | Data model, validation and rendering implemented (ADR 0015 Phase A); approval policy, roles and notification not |
 | Audience scopes and audience builds | Implemented and tested; no team records yet |
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
 | Claims with attached evidence | Implemented, tested; 208 claims on 52 approved records |
-| Accessible learning views | Implemented: `/claims.html` lists claims with and without public evidence and links each to its record anchor; `/questions.html` groups by status and shows sources, possible next steps, related records and open collaboration; `/experiments.html` shows result, hypothesis, method, expected, observed and limitations; `/lessons.html` lists lessons; the Learning page links all four plus disagreements. Axe found 0 violations on 15 pages on 2026-12-08 in light 1280, light 320, dark and forced-colours modes; no screen-reader pass yet |
-| Clinical-authoring demonstrator | Implemented as a draft page: `/authoring.html` brings accessible interface practice and clinical-authoring records into one checklist, shows which items have public evidence, and states what would make it a finding. No new record, evidence or approval; a clinician and an accessibility practitioner still need to review it; axe found 0 violations on 2026-12-08 in light, dark and forced-colours modes; see `docs/HUMAN-TODO.md` item 9 |
+| Accessible learning views | Implemented: `/claims.html` lists claims with and without public evidence and links each to its record anchor; `/questions.html` groups by status and shows sources, possible next steps, related records and open collaboration; `/experiments.html` shows result, hypothesis, method, expected, observed and limitations; `/lessons.html` lists lessons; the Learning page links all four plus disagreements. Axe found 0 violations on 16 pages on 2026-12-08 in light 1280, light 320, dark and forced-colours modes; no screen-reader pass yet |
+| Clinical-authoring demonstrator | Maintainer-approved draft page (2026-12-08): `/authoring.html` brings accessible interface practice and clinical-authoring records into one checklist, shows which items have public evidence, and states what would make it a finding. No new record or evidence; the maintainer approved publication as a draft, but a clinician and an accessibility practitioner still need to review it; axe found 0 violations on 2026-12-08 in light, dark and forced-colours modes; see `docs/HUMAN-TODO.md` item 9 |
 | Retrieval quality | Implemented: `scripts/retrieval_quality.py` runs 13 representative tasks against the local MCP server. The bundle took 13 calls / 322,318 bytes and found 13/13 anchors; search plus records took 75 calls / 924,560 bytes and found the same 13/13. `reports/retrieval-quality-2026-12-07.json` and `docs/analysis/retrieval-quality-2026-12-07.md` record the result; this is coverage, not a human relevance judgement |
 | Source identity, catalogue and sources page | Implemented and tested; 520 sources in the approved graph |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
-| Human-first search and appearance | Implemented and tested: compact homepage, full record index, search page with type filter, phrase and ranking, System/Light/Dark theme, described topic collections and a Discover strip that includes Events; `scripts/browser_smoke.py` covers 12 pages for 320px reflow, 200% text, search/Back, theme and forced colours; keyboard, screen-reader and full-zoom checks remain |
+| Human-first search and appearance | Implemented and tested: compact homepage, full record index, search page with type filter, phrase and ranking, System/Light/Dark theme, described topic collections and a Discover strip that includes Events; `scripts/browser_smoke.py` covers 13 pages for 320px reflow, 200% text, search/Back, theme and forced colours; keyboard, screen-reader and full-zoom checks remain |
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` (linked from every page footer; it points AI tools to the MCP server), and a README section on using the node with an AI tool |
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API. Path search is capped (6 hops, 10 paths) and results are compact JSON. The same tools run remotely at `https://oln-mcp.mike-gifford.workers.dev/mcp` (Cloudflare Workers free plan, reading the published site). `npm run verify` passed against it on 2026-12-02. No screen reader or zoom review has been done of its `/` page |
@@ -71,7 +71,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Seventeen approved projects and three skill records name no typed surface yet; two projects are pending (ADR 0018, 2026-12-04) |
 | Typed relations | Implemented and tested (ADR 0020, proposed): eleven relation types with `documented`, `proposed` or `hypothesis` status, version, date and `drafted_by`; documented relations must name a claim with supporting evidence; an optional subject lets a map record link one upstream identifier to another. Rendered on cards under "not a finding" headings for proposals, exported, and drawn as graph edges. Used by 11 approved and 17 pending records (2026-12-07): 66 relations, 18 documented, 46 proposed and 2 hypotheses |
 | Upstream inventories | Implemented and tested (ADR 0021, proposed): `repo-inventory` lists an organisation's public repositories with SPDX licences, an activity band and changes since the last listing; `mcp-probe` lists an MCP server's tools, resources and prompts without calling any. Run once each, for GovStack (81 repositories; one server with four tools, one of which writes upstream). On demand only; reports committed |
-| GovStack knowledge | 31 pending GovStack records (2026-12-08): 13 resources, 12 questions, 2 disagreements, 1 skill, 1 practice, 1 experiment and 1 project. A3 review packet and per-record manifest prepared; 16 are publication candidates, 14 need revision, and 1 is reclassified as an OLN practice. No record was approved or verified. Pull request 46 (the public compliance list as evidence) is merged. Backlog in `docs/audit/2026-12-04-govstack-backlog.md`; questions for GovStack drafted in `docs/audit/2026-12-04-govstack-questions.md` |
+| GovStack knowledge | 30 GovStack records published with `needs_review` on 2026-12-08: 13 resources, 12 questions, 2 disagreements, 1 skill, 1 experiment and 1 project; `govstack-evaluation-framework` remains pending as an OLN `practice`. The A3 packet and per-record manifest record the five decisions and unresolved limits. No record was verified. Pull request 46 (the public compliance list as evidence) is merged. Backlog in `docs/audit/2026-12-04-govstack-backlog.md`; questions for GovStack drafted in `docs/audit/2026-12-04-govstack-questions.md` |
 | Accessibility policy and page | Implemented: `/accessibility.html` generated from `docs/ACCESSIBILITY.md`; WCAG 2.2 AA baseline, applicable AAA criteria, ATAG for authoring systems, Web Sustainability Guidelines, evidence categories and limits; footer link and sitemap entry; axe found 0 violations in the 2026-12-08 15-page runs |
 | Collaborative learning themes | Implemented: the Learning page shows five data-driven themes from `config/learning-themes.json`, with an HTML list of linked resources and a supplementary SVG map. The SVG is hidden from assistive technology and hidden on narrow screens; the list carries the same information. Theme records resolve from approved public rows; external standards link to their canonical pages. |
 | Cross-project reuse | Documented in `docs/CROSS-PROJECT-REUSE.md`: OCC, the DPG/DPI map, Open Scans and Vital Core reuse records, sources and questions by identifier and snapshot; no automatic propagation or unverified claims. |
@@ -101,11 +101,11 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   The earlier 2026-12-04 run covered the then 41 pages in light, dark and emulated forced
   colours, and all 41 fit a 320px viewport. Before body text was set to break long
   words, paths, URNs and bare URLs in record text overflowed by up to 78px. A second axe-core
-  run on 2026-12-08 covered 15 representative pages, including the new claims, questions,
-  experiments, lessons, authoring, accessibility and learning pages: 0 violations at 1280px in
+  run on 2026-12-08 covered 16 representative pages, including the new claims, questions,
+  experiments, lessons, authoring, accessibility, learning and published GovStack pages: 0 violations at 1280px in
   light, dark and forced-colours modes and at 320px in light mode, WCAG 2.0-2.2 A/AA. The forced-colours run excludes `color-contrast`
   because system colours are not measurable. No keyboard walk, screen reader or participant
-  testing; the new pages were not scanned at 320px in dark or forced-colours modes. No conformance claim is made. Raw result:
+  testing; the newer pages were not scanned at 320px in dark or forced-colours modes. No conformance claim is made. Raw result:
   `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.

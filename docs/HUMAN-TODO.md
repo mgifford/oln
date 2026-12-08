@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, final approval of the 31 GovStack records in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
+Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -153,27 +153,28 @@ records with no `skills` role (an eighth project is pending review). For each on
 
 Done when `surfaces` shows no unexplained gap.
 
-## 5. Approve the GovStack records (31, prepared 2026-12-08)
+## 5. Review the published GovStack records and clear `needs_review`
 
-**Records:** all 31 GovStack records listed in
-`docs/review/govstack-publication-manifest-2026-12-08.md`. The five editorial decisions are
-resolved in `docs/review/govstack-2026-12-05.md`; the per-record dispositions are in the
-manifest.
+**Records:** 30 GovStack records were published with `needs_review` on 2026-12-08 (16 candidates
+and 14 revised records). `govstack-evaluation-framework` remains pending as an OLN `practice`.
+The manifest is `docs/review/govstack-publication-manifest-2026-12-08.md`.
 
 **Decide:**
-- Final approval of the 16 publication candidates.
-- Whether the 14 revised records are ready after reading their corrections and uncertainties.
-- Whether any record needs the explicit `needs_review` label; this review does not set it.
-- Whether the unresolved compliance-model mapping, the meaning of the `-1` code and the
-  licences of individual draft repositories are acceptable for publication as stated.
+- Which of the 30 `needs_review` labels can be removed after the remaining checks.
+- Whether the unresolved items are adequately stated: the reason a particular compliance row is
+  NA, GovStack's internal compliance mapping, and whether reuse permission exists outside the
+  eight scanned draft repositories.
+- Final disposition of `govstack-evaluation-framework`.
+- Whether any record needs further correction before the label is removed.
 
 **Read first:** `docs/review/govstack-2026-12-05.md`,
 `docs/review/govstack-publication-manifest-2026-12-08.md`, the record-level
 `verification_note` and `limitations`, and `reports/repositories/govstack.json` and
 `reports/mcp/specs.govstack.global.json` where cited.
 
-All 31 remain `pending`. An agent must not approve these records, mark them verified or tick this
-item; the final decision and the reviewer's name belong to a person.
+Publication with `needs_review` is not verification. An agent must not remove the label, mark a
+record verified or claim the review happened; that decision and the reviewer's name belong to a
+person.
 
 ## 6. Review the Open Contracting Partnership resources for the procurement guide
 
@@ -292,8 +293,9 @@ choose the field-name migration.
 ## 9. Review the accessible clinical authoring demonstrator
 
 **Page:** `/authoring.html`. **Configuration:** `config/authoring-demonstrator.json`.
-**Status:** draft demonstrator, not a record, finding, clinical guidance or conformance claim. It
-adds no evidence and no claim.
+**Status:** maintainer-approved draft (2026-12-08), not a record, finding, clinical guidance or
+conformance claim. Clinical and accessibility practitioner review is still not recorded. It adds
+no evidence and no claim.
 
 The page brings 11 approved records into an 8-item checklist and reports, for each item, whether
 the named records hold public evidence, claims without public evidence, or no linked claim.

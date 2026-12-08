@@ -11,7 +11,7 @@
     "digital-public-infrastructure"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-04",
   "updated_at": "2026-12-08",
@@ -96,6 +96,16 @@
       "drafted_by": "model",
       "target": "fhir-openehr-shared-vocabulary",
       "note": "The shared-vocabulary question is part of this division."
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-08",
+      "by": "Mike Gifford",
+      "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
+      "needs_review": true
     }
   ]
 }

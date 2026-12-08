@@ -12,12 +12,12 @@ which sequences the evidence-centred retrieval work.
 
 | | |
 |---|---|
-| Records | 146 — 100 approved public, 46 pending (31 GovStack, 9 GDHF, 6 other) |
+| Records | 146 — 130 approved public, 16 pending (1 GovStack practice, 9 GDHF, 6 other) |
 | Staged updates | 0 (44 applied in total) |
 | Validation | 0 errors, 1 accepted warning |
 | Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
 | Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 156 pages; homepage 70,078 B / 17,570 B gzip; 3,065 B inline JS; 0 external assets |
+| Site | 187 pages; homepage 84,107 B / 20,548 B gzip; 3,065 B inline JS; 0 external assets |
 | Tests | 547 (528 on `main` at the close-out, plus search, research-bundle, learning-view, authoring, retrieval-quality, about-page, accessibility and collaboration tests) |
 
 The public library is reviewed, but thin where it matters: **no approved evidence has
@@ -32,9 +32,9 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 |---|---|---|
 | A1 | Decide the seven staged updates | done: the queue is empty; 44 updates have been applied in total |
 | A2 | Terminology block, 13 records | done: approved in pull request 114, with the recorded licence caveat |
-| A3 | GovStack block, 31 records | review prepared: packet and per-record manifest; 16 publication candidates, 14 revised before publication, 1 reclassified as an OLN practice; all 31 remain pending; final approval is human |
+| A3 | GovStack block, 31 records | 30 published with `needs_review` on 2026-12-08 (16 candidates + 14 revised); `govstack-evaluation-framework` remains pending as an OLN practice; the 12 questions remain open |
 | A4 | GDHF/health and the remainder | mostly done: 9 GDHF and 6 other records remain pending; the GDHF event page shows 19 approved records |
-| A5 | Refresh counts, close issue #45 | counts refreshed; issue #45 was updated on 2026-12-08 to 46 pending and 0 staged, and remains open for human review |
+| A5 | Refresh counts, close issue #45 | counts refreshed; issue #45 was updated on 2026-12-08 to 16 pending and 0 staged, and remains open for human review |
 
 The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-international-patient-summary`,
 `health-kill-the-clipboard`, `language-data-clear-global-common-voice`, `obo-foundry` and
@@ -70,7 +70,7 @@ Done:
 
 Open:
 
-- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done. The automated axe scan of the new pages is done in light, dark and forced-colours modes (0 violations on 15 pages in light, dark and forced colours at 1280px and light at 320px, 2026-12-08); keyboard and screen-reader checks remain.
+- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done. The automated axe scan of the new pages is done in light, dark and forced-colours modes (0 violations on 16 pages in light, dark and forced colours at 1280px and light at 320px, 2026-12-08); keyboard and screen-reader checks remain.
 - MCP Registry publication: a registry search for `io.github.mgifford/oln` returns no server on 2026-12-07.
 - Redeploy the Worker so the live server lists the 15-tool contract, including `get_research_bundle`; `config/mcp-deployed-tools.json` still records 14.
 - Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.
@@ -84,14 +84,14 @@ Open:
 | E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | done, with known gaps: topic/verification/sort parameters, and verification state on result cards |
 | E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
 | E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | done: `scripts/browser_smoke.py` covers search and Back, the theme buttons, 320px reflow, 200% text and forced colours; keyboard and screen-reader testing remains Track D |
-| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 70,078 B / 17,570 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
+| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 84,107 B / 20,548 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
 | E7 | The handover's "Stage E": topic collections and the discovery strip | done: the homepage has a Discover strip including Events, described topic cards, and topic pages now add related subjects and open questions |
 
 ## Order
 
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
-1. **Human review:** A3 (31 GovStack records), then the 15 non-GovStack pending records and A5/issue #45.
+1. **Human review:** clear or keep the 30 GovStack `needs_review` labels and decide `govstack-evaluation-framework`, then the 15 non-GovStack pending records and A5/issue #45.
 2. **Agent capability work:** B4 and B5 are done. B4 is a draft demonstrator awaiting clinical and accessibility review; B5 is a deterministic 13-task coverage report, not a human relevance judgement. B3 is done: the Learning page now links claims, questions, experiments, lessons and disagreements. B2 is done: `get_research_bundle` is in the shared schema and both servers, with snapshot-mismatch refusal and fixtures. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
 3. **Owner:** Track D's keyboard/screen-reader pass, the 15-tool Worker redeploy and MCP Registry publication.
 
