@@ -88,16 +88,34 @@ class TestBuild(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(root)
 
-    def test_footer_links_llms_txt_on_every_page_depth(self):
+    def test_footer_groups_secondary_links_and_explains_data_access(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', review_status='approved', topics=['testing'])])
             build(root)
             site = root / 'site'
-            self.assertIn('<a href="llms.txt">For AI tools</a>',
-                          (site / 'index.html').read_text(encoding='utf-8'))
-            self.assertIn('<a href="../llms.txt">For AI tools</a>',
-                          (site / 'topics/testing.html').read_text(encoding='utf-8'))
+            page = (site / 'index.html').read_text(encoding='utf-8')
+            footer = page.split('<footer class="site-footer">', 1)[1]
+            self.assertIn('aria-label="Footer"', footer)
+            self.assertIn('How this site works', footer)
+            self.assertIn('MCP, API and data access', footer)
+            self.assertIn('Read-only MCP tools and files', footer)
+            for unwanted in ('For AI tools', 'Knowledge JSON', 'Agent guide',
+                             'resources.json', 'sitemap.xml'):
+                self.assertNotIn(unwanted, footer)
+            topics = (site / 'topics/testing.html').read_text(encoding='utf-8')
+            self.assertIn('href="../api/index.html"', topics)
             self.assertTrue((site / 'llms.txt').is_file())
+
+    def test_about_explains_the_static_site_and_accessibility(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', review_status='approved')])
+            build(root)
+            page = (root / 'site/about.html').read_text(encoding='utf-8')
+            self.assertIn('id="how-this-site-works"', page)
+            self.assertIn('id="accessibility"', page)
+            self.assertIn('no database', page)
+            self.assertIn('read-only MCP server', page)
+            self.assertIn('XML sitemap', page)
 
     def test_rendered_markup(self):
         with tempfile.TemporaryDirectory() as d:
@@ -197,11 +215,15 @@ class TestBuild(unittest.TestCase):
             root = node(d, [
                 record(id='health-one', review_status='approved', topics=['health', 'accessibility'],
                        title='Health record', captured_at='2026-11-29'),
+                record(id='health-question', type='question', review_status='approved',
+                       topics=['health'], question_status='open',
+                       title='How should health data be governed?', captured_at='2026-11-28'),
                 record(id='drupal-one', review_status='approved', topics=['drupal'],
                        title='Drupal record', captured_at='2026-11-20'),
             ])
             (root / 'config/topics.json').write_text(json.dumps({'topics': [
-                {'id': 'health', 'label': 'Health'},
+                {'id': 'health', 'label': 'Health',
+                 'description': 'Health systems and clinical data.'},
                 {'id': 'accessibility', 'label': 'Accessibility'},
                 {'id': 'drupal', 'label': 'Drupal'},
                 {'id': 'procurement', 'label': 'Procurement'}]}))
@@ -211,9 +233,13 @@ class TestBuild(unittest.TestCase):
             self.assertIn('href="topics/index.html"', index)
             self.assertIn('href="topics/health.html"', index)
             self.assertIn('href="topics/accessibility.html"', index)
+            self.assertIn('Health systems and clinical data.', index)
+            self.assertIn('class="topic-grid"', index)
+            self.assertIn('href="events/index.html"', index)
 
             topics_index = (root / 'site/topics/index.html').read_text(encoding='utf-8')
-            self.assertIn('Health</a> (1 record)', topics_index)
+            self.assertIn('Health</a> — Health systems and clinical data. (2 records)',
+                          topics_index)
             self.assertIn('../index.html', topics_index)
 
             health = (root / 'site/topics/health.html').read_text(encoding='utf-8')
@@ -221,6 +247,10 @@ class TestBuild(unittest.TestCase):
             self.assertIn('Health record', health)
             self.assertNotIn('Drupal record', health)
             self.assertIn('href="../index.html"', health)
+            self.assertIn('<h2>Related subjects</h2>', health)
+            self.assertIn('href="accessibility.html">Accessibility</a>', health)
+            self.assertIn('<h2>Open questions</h2>', health)
+            self.assertIn('How should health data be governed?', health)
 
             empty = (root / 'site/topics/procurement.html').read_text(encoding='utf-8')
             self.assertIn('<h2>Records in Procurement</h2>', empty)

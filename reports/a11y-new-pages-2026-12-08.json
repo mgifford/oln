@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-08",
+  "axe": "4.14.0",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "theme": "light",
+  "forced_colours": false,
+  "width": "viewport",
+  "color_contrast": "enabled",
+  "pages": [
+    {
+      "url": "/_axe_index.html",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 0,
+      "page": "index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_search.html",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 0,
+      "page": "search.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_learning.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "learning.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_claims.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "claims.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_questions.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "questions.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_experiments.html",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 0,
+      "page": "experiments.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_lessons.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "lessons.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_authoring.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "authoring.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/records/_axe_index.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "records/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/records/occ-terminology-architecture/_axe_index.html",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 0,
+      "page": "records/occ-terminology-architecture/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/topics/_axe_health.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "topics/health.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/events/_axe_gdhf-2026.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "events/gdhf-2026.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/api/_axe_index.html",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 0,
+      "page": "api/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/_axe_governance.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "governance.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    }
+  ],
+  "summary": {
+    "pages": 14,
+    "violations": 0,
+    "pages_with_violations": 0
+  }
+}

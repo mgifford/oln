@@ -1,0 +1,127 @@
+{
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "chrome_version": "Google Chrome 158.0.8127.108",
+  "site": "/Users/mgifford/oln/site",
+  "checks": {
+    "search": {
+      "before": 0,
+      "results": 29,
+      "status": "29 records match \u201cterminology\u201d.",
+      "elapsed_ms": 9.9,
+      "after_back_results": 0,
+      "after_back_status": "Enter one or more words.",
+      "payload_bytes": 710083
+    },
+    "theme": {
+      "before": {
+        "hidden": false,
+        "theme": {
+          "mode": "system",
+          "theme": "dark",
+          "pressed": [
+            "system:true",
+            "light:false",
+            "dark:false"
+          ],
+          "stored": null
+        }
+      },
+      "dark": {
+        "mode": "dark",
+        "theme": "dark",
+        "pressed": [
+          "system:false",
+          "light:false",
+          "dark:true"
+        ],
+        "stored": "dark"
+      },
+      "light": {
+        "mode": "light",
+        "theme": "light",
+        "pressed": [
+          "system:false",
+          "light:true",
+          "dark:false"
+        ],
+        "stored": "light"
+      },
+      "system": {
+        "mode": "system",
+        "theme": "dark",
+        "pressed": [
+          "system:true",
+          "light:false",
+          "dark:false"
+        ],
+        "stored": "system"
+      }
+    },
+    "reflow": {
+      "pages": [
+        {
+          "page": "index.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "search.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "records/occ-terminology-architecture/",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "events/gdhf-2026.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "topics/health.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "claims.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "questions.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "experiments.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "lessons.html",
+          "scroll_width": 320,
+          "offenders": []
+        },
+        {
+          "page": "authoring.html",
+          "scroll_width": 320,
+          "offenders": []
+        }
+      ]
+    },
+    "text_resize": {
+      "scroll_width": 320,
+      "offenders": []
+    },
+    "forced_colours": {
+      "forced": true,
+      "contrast": true,
+      "control_border": "1px",
+      "pressed_outline": "solid 2px"
+    }
+  },
+  "failures": [],
+  "ok": true
+}

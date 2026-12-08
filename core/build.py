@@ -99,7 +99,10 @@ CSS = TOKENS_CSS + (
     '.site-nav a[aria-current="page"]{background:var(--soft);color:var(--accent);'
     'font-weight:700}'
     '.header-tools{grid-area:theme;display:flex;align-items:center;gap:.5rem;'
-    'justify-self:end}'
+    'justify-self:end;flex-wrap:wrap}'
+    '.theme-control{flex-wrap:wrap;max-width:100%}'
+    '@media (max-width:36rem){.header-bar{grid-template-columns:1fr;'
+    'grid-template-areas:"brand" "nav" "theme"}.header-tools{justify-self:start}}'
     '.repo-link{display:inline-grid;place-items:center;width:44px;height:44px;'
     'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
     'color:var(--text);text-decoration:none}'
@@ -124,14 +127,30 @@ CSS = TOKENS_CSS + (
     'padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;'
     'background:var(--surface);font-size:.95rem;color:var(--muted)}'
     '.stats strong{font-size:1.3rem;color:var(--text);margin-inline-end:.25rem}'
+    '.discovery-strip{margin-block:2rem 0}'
+    '.page-body ul.discovery-links{display:grid;gap:.6rem;list-style:none;margin:0;padding:0;'
+    'grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));max-width:none}'
+    '.discovery-links a{display:block;height:100%;padding:.8rem .9rem;border:1px solid var(--line);'
+    'border-radius:.8rem;background:var(--surface);text-decoration:none}'
+    '.discovery-links a:hover{border-color:var(--accent)}'
+    '.discovery-links strong{display:block;color:var(--text)}'
+    '.discovery-links a:hover strong{color:var(--accent)}'
+    '.discovery-links span{display:block;color:var(--muted);font-size:.82rem}'
     '.topics{margin-block:2.5rem 0}'
-    '.page-body ul.topic-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;'
-    'padding:0;max-width:none}'
-    '.page-body .topic-chips a{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem;'
-    'border:1px solid var(--line);border-radius:2rem;background:var(--surface);'
-    'color:var(--text);font-size:.92rem;text-decoration:none}'
-    '.topic-chips a:hover{border-color:var(--accent);color:var(--accent)}'
-    '.topic-chips span{color:var(--muted);font-size:.85rem}'
+    '.page-body ul.topic-grid{display:grid;gap:.8rem;list-style:none;margin:0;padding:0;'
+    'grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));max-width:none}'
+    '.topic-card{height:100%;padding:1rem 1.1rem;border:1px solid var(--line);'
+    'border-radius:.9rem;background:var(--surface)}'
+    '.topic-card h3{margin:0 0 .35rem;font-size:1.05rem}'
+    '.topic-card h3 a{text-decoration:none}'
+    '.topic-card h3 a:hover{text-decoration:underline}'
+    '.topic-card p{margin:0 0 .5rem;font-size:.92rem;color:var(--muted)}'
+    '.topic-card .meta{margin:0;font-size:.82rem;color:var(--muted)}'
+    '.page-body ul.related-topics{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;'
+    'margin:0 0 1rem;padding:0;max-width:none}'
+    '.related-topics a{display:inline-block;padding:.35rem .65rem;border:1px solid var(--line);'
+    'border-radius:2rem;background:var(--surface);text-decoration:none;font-size:.9rem}'
+    '.related-topics a:hover{border-color:var(--accent);color:var(--accent)}'
     'section[data-type]{margin-block-start:2.5rem}'
     'section[data-type]>h2{display:flex;align-items:center;gap:.7rem}'
     'section[data-type]>h2::before{content:"";width:.35rem;height:1.1em;border-radius:1rem;'
@@ -167,13 +186,20 @@ CSS = TOKENS_CSS + (
     '.record-list{list-style:none;margin:0;padding:0}'
     '.record-list li{padding:1rem 1.1rem;margin-block-start:.75rem;background:var(--surface);'
     'border:1px solid var(--line);border-radius:.8rem}'
+    '.claim-evidence{list-style:none;margin:.5rem 0 0;padding:0;max-width:none}'
+    '.claim-evidence li{margin-block-start:.4rem;padding:.55rem .7rem;background:var(--soft);'
+    'border-radius:.5rem}'
+    '.claim-evidence .meta{display:block;font-size:.82rem;color:var(--muted)}'
+    '.record-list dl{margin:.5rem 0 0}'
+    '.record-list dt{font-weight:650;margin-block-start:.5rem}'
+    '.record-list dd{margin:.1rem 0 0;color:var(--muted)}'
     '.home-search{display:grid;grid-template-columns:1fr auto;gap:.5rem .75rem;'
     'align-items:end;margin-block:2rem;padding:clamp(1.1rem,3vw,1.75rem);'
     'background:var(--surface);border:1px solid var(--border);border-radius:1rem;'
     'box-shadow:0 2px 10px rgb(16 26 38 / .05)}'
     '.home-search h2{grid-column:1/-1;margin:0 0 .25rem;font-size:1.3rem}'
     '.home-search label{grid-column:1/-1;font-weight:650;font-size:.9rem}'
-    '.home-search input{grid-column:1;min-height:var(--target);padding:.6rem .8rem;'
+    '.home-search input{grid-column:1;min-width:0;min-height:var(--target);padding:.6rem .8rem;'
     'border:1px solid var(--border);border-radius:.6rem;background:var(--bg);'
     'color:var(--text);font:inherit}'
     '.home-search button{grid-column:2;min-height:var(--target);padding:.6rem 1.1rem;'
@@ -212,9 +238,18 @@ CSS = TOKENS_CSS + (
     'border:1px solid var(--border);border-radius:.5rem;background:var(--surface);'
     'color:var(--text)}'
     '.site-footer{border-block-start:1px solid var(--line);background:var(--surface);'
-    'padding-block:1.75rem;font-size:.9rem;color:var(--muted)}'
-    '.site-footer a{margin-inline-end:1rem}'
+    'padding-block:2.5rem;font-size:.9rem;color:var(--muted)}'
     '.site-footer p{margin-block:0 .5rem}'
+    '.footer-intro{max-width:70ch;color:var(--text)}'
+    '.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));'
+    'gap:1.5rem;margin-block:1.5rem}'
+    '.footer-group h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;'
+    'color:var(--text);margin:0 0 .5rem}'
+    '.footer-group ul{list-style:none;margin:0;padding:0}'
+    '.footer-group li+li{margin-block-start:.35rem}'
+    '.footer-group a{color:var(--text);text-underline-offset:.15em}'
+    '.footer-group a[aria-current="page"]{font-weight:700;text-decoration:none}'
+    '.footer-data{max-width:74ch}'
     'mark{background:var(--highlight);color:var(--highlight-text);padding:.05em .2em;'
     'border-radius:.2rem}'
     '@media print{.site-header,.site-footer,.theme-control,.skip{display:none}'
@@ -288,7 +323,9 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
 NAV_GROUPS = {'Knowledge library': 'Home', 'Records': 'Explore', 'Topics': 'Explore',
               'Sources': 'Explore', 'Connections': 'Explore', 'Gaps': 'Learning',
               'Disagreements': 'Learning', 'Guides': 'Learning', 'Skills': 'Learning',
-              'Events': 'Learning', 'API and AI access': 'About', 'Contribute': 'Contribute',
+              'Events': 'Learning', 'Claims': 'Learning', 'Questions': 'Learning',
+              'Experiments': 'Learning', 'Lessons': 'Learning', 'Authoring': 'Learning',
+              'API and AI access': 'About', 'Contribute': 'Contribute',
               'Search': 'Search', 'About': 'About', 'Explore': 'Explore', 'Learning': 'Learning',
               'Governance': 'Governance'}
 
@@ -323,8 +360,7 @@ def _nav(cfg, current, preview, prefix=''):
     current = NAV_GROUPS.get(current, current)
     items = [('index.html', 'Home'), ('search.html', 'Search'),
              ('explore.html', 'Explore'), ('learning.html', 'Learning'),
-             ('contribute.html', 'Contribute'), ('about.html', 'About'),
-             ('governance.html', 'Governance')]
+             ('contribute.html', 'Contribute'), ('about.html', 'About')]
     links = ''.join(
         '<li><a href="{href}"{current}>{label}</a></li>'.format(
             href=esc(href if href.startswith(('http://', 'https://')) else prefix + href),
@@ -332,6 +368,42 @@ def _nav(cfg, current, preview, prefix=''):
             current=' aria-current="page"' if label == current else '')
         for href, label in items)
     return f'<nav class="site-nav" aria-label="Main"><ul>{links}</ul></nav>'
+
+
+def _footer(cfg, current, preview, prefix, repo, note):
+    """Secondary navigation and the explanation of the site, not a file dump."""
+    def item(href, label, active=False):
+        current_attr = ' aria-current="page"' if active else ''
+        return f'<li><a href="{esc(href)}"{current_attr}>{esc(label)}</a></li>'
+
+    groups = [
+        ('This site', [
+            (f'{prefix}about.html', 'About', current == 'About'),
+            (f'{prefix}about.html#how-this-site-works', 'How this site works', False),
+            (f'{prefix}about.html#accessibility', 'Accessibility', False),
+            (f'{prefix}governance.html', 'Governance and review', current == 'Governance'),
+            (f'{prefix}contribute.html', 'Contribute', current == 'Contribute'),
+        ]),
+        ('Use the knowledge', [
+            (f'{prefix}api/index.html', 'MCP, API and data access', current == 'API and AI access'),
+        ]),
+    ]
+    if repo:
+        groups.append(('Source', [(repo, 'Source code on GitHub', False)]))
+    nav = ''.join(
+        f'<div class="footer-group"><h2>{esc(title)}</h2><ul>'
+        + ''.join(item(href, label, active) for href, label, active in links)
+        + '</ul></div>'
+        for title, links in groups)
+    licence = f'<p>{note}</p>' if note else ''
+    return (
+        '<p class="footer-intro">An open, review-gated knowledge library. Every approved '
+        'record names its sources; approval is not verification.</p>'
+        f'<nav class="footer-nav" aria-label="Footer">{nav}</nav>'
+        '<p class="footer-data">Read-only MCP tools and files are available for people and '
+        'AI agents. No account and no tracking.</p>'
+        f'{licence}'
+        '<p>Targets WCAG 2.2 AA. No conformance claim is made.</p>')
 
 
 AUDIENCE_NOTE = {
@@ -410,17 +482,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
         for block in blocks:
             payload = json.dumps(block, ensure_ascii=False).replace('</', '<\\/')
             head.append(f'<script type="application/ld+json">{payload}</script>')
-    footer_bits = [f'<a href="{prefix}governance.html">Governance</a>']
-    if repo:
-        footer_bits.append(f'<a href="{repo}/blob/main/AGENTS.md">Agent guide</a>')
-    if not preview:
-        footer_bits += [f'<a href="{prefix}records/index.html">Record index</a>',
-                        f'<a href="{prefix}resources.json">Knowledge JSON</a>',
-                        f'<a href="{prefix}sitemap.xml">Sitemap</a>',
-                        f'<a href="{prefix}api/index.html">API and AI access</a>',
-                        f'<a href="{prefix}llms.txt">For AI tools</a>']
-    footer = ' | '.join(footer_bits)
-    licence = f'<p>{note}</p>' if note else ''
+    footer = _footer(cfg, current, preview, prefix, repo, note)
     brand_name = (cfg.get('short_name')
                   or str(cfg.get('name', '')).split('|')[-1].strip())
     brand_mark = (f'<img class="brand-mark" src="{prefix}brand/favicon.svg" alt="" '
@@ -446,10 +508,63 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
             f'<h1>{esc(heading)}</h1>{lede_html}'
             f'<p class="audience">{esc(audience_note)}</p></div>'
             f'<div class="wrap page-body">{body}</div></main>'
-            f'<footer class="site-footer"><div class="wrap">'
-            f'<p class="footer-links">{footer}</p>{licence}'
-            f'<p>Targets WCAG 2.2 AA. No conformance claim is made.</p></div></footer>'
+            f'<footer class="site-footer"><div class="wrap">{footer}</div></footer>'
             f'<script>{THEME_JS}</script></body></html>')
+
+def _about_page(cfg, preview, audience='public'):
+    repo = esc(cfg.get('repository', ''))
+    about = esc(cfg.get('about') or cfg.get('description', ''))
+    note = esc(cfg.get('licence_note', ''))
+    links = [('api/index.html', 'MCP, API and data access',
+              'read-only tools, JSON and HTML for people and agents'),
+             ('governance.html', 'Governance and review',
+              'review, evidence, privacy and the rules this node holds itself to')]
+    if repo:
+        links += [(f'{repo}/blob/main/docs/FEDERATION.md', 'Federation',
+                   'how independently governed nodes exchange knowledge'),
+                  (repo, 'Source code on GitHub',
+                   'the build, records and code behind this site (external)')]
+    cards = ''.join(
+        f'<li><a href="{esc(href)}">{esc(label)}</a> — {esc(description)}</li>'
+        for href, label, description in links)
+    status = (f'<a href="{repo}/blob/main/docs/STATUS.md">the measured state and limits</a>'
+              if repo else 'the measured state and limits')
+    body = (
+        f'<p>{about}</p>'
+        '<p>This is a static, review-gated knowledge library. Every approved record names '
+        'its public sources and keeps the source positions separate; approval is editorial '
+        'publication, not verification.</p>'
+        '<h2 id="how-this-site-works">How this site works</h2>'
+        '<p>A Python build reads the approved JSON records and writes the HTML, JSON and '
+        'Markdown. There is no database, no server-side application, no tracking and no '
+        'runtime AI. The same approved snapshot powers the pages, the data files and the '
+        'read-only MCP server.</p>'
+        '<ul><li>Pages are static HTML with local assets. Reading records and navigating the '
+        'site do not require JavaScript; search needs it and links to the record index when it '
+        'cannot run. The appearance control is an enhancement.</li>'
+        '<li>An <a href="sitemap.xml">XML sitemap</a> lists canonical pages; '
+        '<a href="llms.txt">llms.txt</a>, <a href="agents.md">agents.md</a> and '
+        '<a href=".well-known/mcp.json">.well-known/mcp.json</a> describe the machine access. '
+        'Agents discover these through the files, not through a human footer.</li>'
+        '<li>Raw records and the graph are available as JSON and Markdown, but the '
+        '<a href="api/index.html">MCP, API and data page</a> is the place to start.</li></ul>'
+        '<h2 id="accessibility">Accessibility</h2>'
+        '<p>The site targets WCAG 2.2 AA. It uses native HTML, visible focus, no required '
+        'JavaScript and no external assets. Automated axe checks have found no violations on '
+        'the pages tested, but that is not a conformance claim; keyboard and screen-reader '
+        f'testing are still needed. See {status}.</p>'
+        '<h2>Start here</h2>'
+        f'<ul class="record-list">{cards}</ul>'
+        '<h2>Licensing</h2>'
+        f'<p>{note}</p>')
+    return _page(cfg, 'About | ' + cfg['name'], body, 'About', preview, '', audience,
+                 heading='About',
+                 lede='What this node is, how it is built, and how to use it.',
+                 description='What this node is, how the static site and MCP access work, '
+                             'and the licences that apply.',
+                 canonical=None if preview else discovery.site_url(cfg, 'about.html'),
+                 noindex=preview)
+
 
 def _neighborhood_html(data, prefix, sub, record_base=None):
     """Render related knowledge derived from the graph; suggestions stay separate."""
@@ -953,7 +1068,8 @@ def _home_intro(cfg, rows, registry):
             f'<li><a href="records/index.html">All records</a>, each with a stable URL, JSON '
             f'and Markdown representation</li>'
             f'<li><a href="topics/index.html">Topics</a>, <a href="sources.html">sources</a>, '
-            f'<a href="connections.html">connections</a> and <a href="gaps.html">gaps</a></li>'
+            f'<a href="connections.html">connections</a>, <a href="events/index.html">events</a> '
+            f'and <a href="gaps.html">gaps</a></li>'
             f'<li><a href="disagreements.html">Disagreements</a> and open research questions</li>'
             f'<li><a href="contribute.html">Contribute a source or a correction</a></li>'
             f'</ul>'
@@ -1071,7 +1187,6 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
            if endpoint else '<p>No MCP endpoint is configured, so no MCP discovery files '
            'are generated for this node.</p>')
         + f'<h3>Use without MCP</h3>'
-        f'<h3>Use without MCP</h3>'
         f'<p>MCP is a preferred interface, not a prerequisite. The same approved snapshot is '
         f'available as static files:</p><ul>'
         f'<li><a href="../records/index.html">Record index</a> and '
@@ -1085,6 +1200,7 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
         f'<li><a href="../graph/manifest.json">graph/manifest.json</a> — the knowledge graph '
         f'and its edge types</li>'
         f'<li><a href="../llms.txt">llms.txt</a> and <a href="../agents.md">agents.md</a></li>'
+        f'<li><a href="../sitemap.xml">XML sitemap</a> — canonical HTML pages</li>'
         f'</ul>'
         f'<h3>Citation</h3>'
         f'<p>Cite the record page, not only the MCP response. Every record response includes '
@@ -1111,7 +1227,7 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
 
 
 def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None,
-           audience='public', edges=None, neighborhoods=None):
+           audience='public', edges=None, neighborhoods=None, topic_defs=None):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -1144,14 +1260,43 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
     for row in rows:
         for topic in (row.get('topics') or []):
             topic_counts[topic] = topic_counts.get(topic, 0) + 1
-    chips = ''.join(
-        f'<li><a href="topics/{esc(slug(topic))}.html">'
-        f'{esc((registry or {}).get(topic, topic.replace("-", " ").capitalize()))}'
-        f'<span>{count}</span></a></li>'
-        for topic, count in sorted(topic_counts.items(), key=lambda item: (-item[1], item[0])))
+    topic_cards = []
+    ranked_topics = sorted(topic_counts.items(), key=lambda item: (-item[1], item[0]))
+    for topic, count in ranked_topics[:8]:
+        label = (registry or {}).get(topic, topic.replace('-', ' ').capitalize())
+        description = ((topic_defs or {}).get(topic) or {}).get('description') or ''
+        description = ' '.join(str(description).split())
+        if len(description) > 180:
+            description = description[:180].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
+        topic_cards.append(
+            f'<li><article class="topic-card"><h3>'
+            f'<a href="{prefix}topics/{esc(slug(topic))}.html">{esc(label)}</a></h3>'
+            + (f'<p>{esc(description)}</p>' if description else '')
+            + f'<p class="meta">{_plural(count, "record", "records")}</p></article></li>')
     topic_nav = (f'<section class="topics" aria-labelledby="browse-topics">'
-                 f'<h2 id="browse-topics">Browse by topic</h2>'
-                 f'<ul class="topic-chips">{chips}</ul></section>' if chips else '')
+                 f'<h2 id="browse-topics">Topic collections</h2>'
+                 f'<p>Start with a subject. Each collection gathers approved records across '
+                 f'types.</p><ul class="topic-grid">{"".join(topic_cards)}</ul>'
+                 f'<p><a href="{prefix}topics/index.html">Browse all topics</a></p></section>'
+                 if topic_cards else '')
+    discovery_items = [
+        (f'{prefix}records/index.html', 'Records',
+         _plural(total, 'approved record', 'approved records')),
+        (f'{prefix}topics/index.html', 'Topics', _plural(topic_count, 'subject', 'subjects')),
+        (f'{prefix}sources.html', 'Sources', _plural(source_count, 'cited URL', 'cited URLs')),
+        (f'{prefix}events/index.html', 'Events',
+         _plural(len(events or {}), 'gathering', 'gatherings')),
+        (f'{prefix}connections.html', 'Connections', 'shared sources and relations'),
+        (f'{prefix}gaps.html', 'Gaps', 'where review is needed'),
+        (f'{prefix}disagreements.html', 'Disagreements', 'where sources differ'),
+    ]
+    discovery_strip = (
+        '<nav class="discovery-strip" aria-labelledby="discover-heading">'
+        '<h2 id="discover-heading">Discover</h2><ul class="discovery-links">'
+        + ''.join(f'<li><a href="{href}"><strong>{esc(label)}</strong>'
+                  f'<span>{esc(note)}</span></a></li>'
+                  for href, label, note in discovery_items)
+        + '</ul></nav>')
     if not rows:
         body_records = (f'<p>No approved knowledge records yet. Contributions are proposed '
                         f'through the <a href="{prefix}contribute.html">contribute page</a> and '
@@ -1178,6 +1323,7 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
                '</section>')
     body = (stats +
             search_form +
+            discovery_strip +
             topic_nav +
             library +
             _home_intro(cfg, rows, registry or {}) +
@@ -1207,7 +1353,9 @@ _FIND_SCRIPT = """
   var node;
   while ((node = walker.nextNode())) {
     var parent = node.parentElement;
-    if (!parent || parent.closest('script, style, mark')) continue;
+    // Skip chrome and the in-page contents: the breadcrumb repeats the title and the
+    // contents nav repeats the headings, so the first match must not be either of them.
+    if (!parent || parent.closest('script, style, mark, nav')) continue;
     var at = node.nodeValue.toLowerCase().indexOf(lower);
     if (at < 0) continue;
     var range = document.createRange();
@@ -1233,18 +1381,22 @@ _SEARCH_SCRIPT = """
   var list = document.getElementById('search-results');
   var data = null;
   function terms(value) {
-    // A quoted phrase is one term, spaces included; everything else is split on letters,
-    // numbers, dots and hyphens, so GPL-3.0 and openEHR stay whole.
-    var text = String(value || '').toLowerCase();
+    // A double-quoted phrase is one term, spaces included; everything else is split on
+    // letters, numbers, dots, hyphens and apostrophes, so GPL-3.0, openEHR and don't stay
+    // whole. Single quotes are not phrase delimiters because they are common in words.
+    var text = String(value || '').toLowerCase().replace(/[’]/g, "'");
     var phrases = [];
-    var quoted = /"([^"]+)"|'([^']+)'/g;
+    var quoted = /"([^"]+)"/g;
     var found;
     while ((found = quoted.exec(text))) {
-      var phrase = (found[1] || found[2] || '').trim();
+      var phrase = (found[1] || '').trim();
       if (phrase) phrases.push(phrase);
     }
     var rest = text.replace(quoted, ' ');
-    return phrases.concat(rest.match(/[\\p{L}\\p{N}._-]+/gu) || []);
+    var words = (rest.match(/[\\p{L}\\p{N}._'’-]+/gu) || [])
+      .map(function (word) { return word.replace(/^['’-]+|['’-]+$/g, ''); })
+      .filter(Boolean);
+    return phrases.concat(words);
   }
   function load() {
     if (data) return Promise.resolve(data);
@@ -1264,7 +1416,7 @@ _SEARCH_SCRIPT = """
     (record.sources || []).forEach(function (source) {
       parts.push(source.title || '', source.url || '', source.position || '');
     });
-    return parts.join(' ').toLowerCase();
+    return parts.join(' ').toLowerCase().replace(/[’]/g, "'");
   }
   function matches(record, wanted) {
     var body = textOf(record);
@@ -1351,9 +1503,13 @@ _SEARCH_SCRIPT = """
       });
       found.sort(function (a, b) { return fieldScore(b, wanted) - fieldScore(a, wanted)
         || (a.title || '').localeCompare(b.title || ''); });
-      showResults(found.slice(0, 100), wanted);
-      status.textContent = found.length + (found.length === 1 ? ' record' : ' records')
-        + ' match “' + query + '”.';
+      var shown = found.slice(0, 100);
+      showResults(shown, wanted);
+      status.textContent = found.length > shown.length
+        ? 'Showing the first ' + shown.length + ' of ' + found.length
+          + ' records matching “' + query + '”.'
+        : found.length + (found.length === 1 ? ' record' : ' records')
+          + ' match “' + query + '”.';
       if (!found.length) status.textContent = 'No records match “' + query + '”.';
     }).catch(function (error) {
       status.textContent = 'Search could not load the record list (' + error.message + ').';
@@ -1371,6 +1527,7 @@ _SEARCH_SCRIPT = """
     input.value = params.get('q') || '';
     type.value = params.get('type') || '';
     if (input.value) render();
+    else { list.textContent = ''; status.textContent = 'Enter one or more words.'; }
   });
   var initial = new URLSearchParams(location.search);
   input.value = initial.get('q') || '';
@@ -1549,8 +1706,7 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
-        intro = (f'<p>{esc(description)}</p>' if description else '')
-        intro += f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
+        intro = f'<p>{_plural(len(records), "record", "records")} tagged {esc(label)}.</p>'
         listing = '<ul class="record-list">' + ''.join(
             f'<li><a href="../records/{esc(row["id"])}/">'
             f'{esc(row.get("title", row["id"]))}</a> '
@@ -1566,7 +1722,32 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
         listing = (f'<p><a href="../contribute.html">Propose a source or a learning</a> '
                    f'for this topic, or <a href="../index.html">browse the whole '
                    f'knowledge library</a>.</p>')
-    body = f'<h2>Records in {esc(label)}</h2>' + intro + listing
+    related = {}
+    for row in records:
+        for topic in {slug(item) for item in (row.get('topics') or [])}:
+            if topic != topic_id:
+                related[topic] = related.get(topic, 0) + 1
+    related_html = ''
+    if related:
+        links = ''.join(
+            f'<li><a href="{esc(topic)}.html">'
+            f'{esc((registry or {}).get(topic, topic.replace("-", " ").capitalize()))}</a>'
+            f' <span class="meta">({_plural(topic_count, "record", "records")})</span></li>'
+            for topic, topic_count in sorted(
+                related.items(), key=lambda item: (-item[1], item[0]))[:8])
+        related_html = f'<h2>Related subjects</h2><ul class="related-topics">{links}</ul>'
+    questions = [row for row in records
+                 if row.get('type') == 'question'
+                 and row.get('question_status') in ('open', 'testing')]
+    questions_html = ''
+    if questions:
+        questions_html = ('<h2>Open questions</h2><ul>' + ''.join(
+            f'<li><a href="../records/{esc(row["id"])}/">'
+            f'{esc(row.get("title", row["id"]))}</a> '
+            f'<span class="meta">({esc(row.get("question_status"))})</span></li>'
+            for row in questions) + '</ul>')
+    body = (intro + related_html + questions_html
+            + f'<h2>Records in {esc(label)}</h2>' + listing)
     items = [(discovery.record_url(cfg, row['id']), row.get('title', row['id']))
              for row in records]
     jsonld = discovery.collection_jsonld(
@@ -1826,6 +2007,278 @@ def _disagreements(cfg, rows, preview, prefix='', audience='public'):
 
 
 
+def _learning_topics(record, registry):
+    parts = []
+    for topic in record.get('topics') or []:
+        topic_id = slug(topic)
+        parts.append(f'<a href="topics/{esc(topic_id)}.html">'
+                     f'{esc((registry or {}).get(topic_id, topic))}</a>')
+    return f'<p class="meta">Topics: {", ".join(parts)}</p>' if parts else ''
+
+
+def _claims_page(cfg, claims_index, rows, preview, audience='public'):
+    claims = (claims_index or {}).get('claims') or []
+    titles = {record['id']: record.get('title', record['id']) for record in rows}
+    with_evidence = [claim for claim in claims if claim.get('has_public_evidence')]
+    without = [claim for claim in claims if not claim.get('has_public_evidence')]
+    evidence_items = sum(len(claim.get('evidence') or []) for claim in claims)
+
+    def label(value):
+        return str(value or '').replace('-', ' ').capitalize()
+
+    def evidence_list(claim):
+        items = []
+        for item in claim.get('evidence') or []:
+            summary = item.get('summary') or item.get('url') or 'Evidence'
+            items.append(
+                f'<li><a href="{esc(item.get("url", ""))}">{esc(summary)}</a> '
+                f'<span class="meta">{esc(label(item.get("type", "evidence")))} · '
+                f'{esc(label(item.get("stance", "informs")))} · '
+                f'{esc(label(item.get("review_status", "review not recorded")))}</span>'
+                + (f'<span class="meta">Limitation: {esc(item["limitations"])}</span>'
+                   if item.get('limitations') else '')
+                + '</li>')
+        return f'<ul class="claim-evidence">{"".join(items)}</ul>' if items else ''
+
+    def claim_item(claim):
+        record_id = claim.get('record', '')
+        local = claim.get('claim', '')
+        title = titles.get(record_id, record_id)
+        counts = claim.get('evidence_counts') or {}
+        meta = (f'Record: <a href="records/{esc(record_id)}/">{esc(title)}</a> · '
+                f'record verification: {esc(label(claim.get("record_verification", "unverified")))}')
+        if claim.get('has_public_evidence'):
+            meta += (f' · {counts.get("supports", 0)} supporting, '
+                     f'{counts.get("challenges", 0)} challenging, '
+                     f'{counts.get("informs", 0)} informing')
+        else:
+            meta += ' · no public approved evidence attached'
+        reconciliation = claim.get('reconciliation')
+        note = ''
+        if reconciliation:
+            note = (f'<p class="meta">Difference: {esc(reconciliation.get("status", ""))}'
+                    + (f' — {esc(reconciliation["note"])}' if reconciliation.get('note') else '')
+                    + '</p>')
+        return (f'<li><p><a href="records/{esc(record_id)}/#claim-{esc(local)}">'
+                f'{esc(claim.get("text", ""))}</a></p>'
+                f'<p class="meta">{meta}</p>{note}{evidence_list(claim)}</li>')
+
+    stats = (f'<p class="stats"><span><strong>{len(claims)}</strong> claims</span>'
+             f'<span><strong>{len(with_evidence)}</strong> with public evidence</span>'
+             f'<span><strong>{len(without)}</strong> without</span>'
+             f'<span><strong>{evidence_items}</strong> evidence items</span></p>')
+    parts = [
+        '<p>A claim is not verified because the record holding it was approved. Each claim '
+        'names its own public evidence, and a claim without evidence says so. The '
+        '<a href="claims.json">machine-readable claim index</a> has the same entries.</p>',
+        stats,
+    ]
+    if with_evidence:
+        parts.append(f'<h2>Claims with public evidence ({len(with_evidence)})</h2>')
+        parts.append(f'<ul class="record-list">{"".join(claim_item(c) for c in with_evidence)}</ul>')
+    if without:
+        parts.append(f'<h2>Claims without public evidence ({len(without)})</h2>')
+        parts.append('<p>These claims are published but have no approved public evidence '
+                     'attached. That is a gap to review, not a verdict on the claim.</p>')
+        parts.append(f'<ul class="record-list">{"".join(claim_item(c) for c in without)}</ul>')
+    if not claims:
+        parts.append('<p>No claims recorded yet.</p>')
+    return _page(cfg, 'Claims and evidence | ' + cfg['name'], ''.join(parts), 'Claims',
+                 preview, '', audience, heading='Claims and evidence',
+                 description='Every approved public claim, with the evidence attached to it '
+                             'and the claims that still have none.',
+                 canonical=None if preview else discovery.site_url(cfg, 'claims.html'),
+                 noindex=preview)
+
+
+def _questions_page(cfg, rows, registry, preview, audience='public'):
+    questions = [record for record in _sorted_rows(rows)
+                 if record.get('type') == 'question']
+    statuses = (('open', 'Open questions'), ('testing', 'Questions being tested'),
+                ('answered', 'Answered questions'), ('abandoned', 'Abandoned questions'))
+    grouped = {}
+    for record in questions:
+        status = record.get('question_status') or 'open'
+        grouped.setdefault(status, []).append(record)
+    parts = [
+        '<p>Questions are records in their own right. An open question is not a finding, and '
+        'an answered question names the evidence or experiment that settled it.</p>',
+        f'<p class="stats"><span><strong>{len(questions)}</strong> questions</span>'
+        f'<span><strong>{len(grouped.get("open", []))}</strong> open</span>'
+        f'<span><strong>{len(grouped.get("testing", []))}</strong> testing</span></p>',
+    ]
+    known = set()
+    for status, label in statuses:
+        group = grouped.get(status, [])
+        if not group:
+            continue
+        known.add(status)
+        parts.append(f'<h2>{label} ({len(group)})</h2><ul class="record-list">')
+        for record in group:
+            parts.append(
+                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<span class="meta">({esc(status.replace("-", " "))} · '
+                f'{esc(record.get("verification", "unverified").replace("-", " "))})</span>'
+                f'<p>{esc(record.get("summary", ""))}</p>{_learning_topics(record, registry)}</li>')
+        parts.append('</ul>')
+    for status in sorted(set(grouped) - known):
+        group = grouped[status]
+        parts.append(f'<h2>{esc(status)} ({len(group)})</h2><ul class="record-list">')
+        for record in group:
+            parts.append(
+                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<p>{esc(record.get("summary", ""))}</p></li>')
+        parts.append('</ul>')
+    if not questions:
+        parts.append('<p>No questions recorded yet.</p>')
+    return _page(cfg, 'Questions | ' + cfg['name'], ''.join(parts), 'Questions',
+                 preview, '', audience, heading='Questions',
+                 description='Open, testing, answered and abandoned research questions.',
+                 canonical=None if preview else discovery.site_url(cfg, 'questions.html'),
+                 noindex=preview)
+
+
+def _experiments_page(cfg, rows, registry, preview, audience='public'):
+    experiments = [record for record in _sorted_rows(rows)
+                   if record.get('type') == 'experiment']
+    parts = [
+        '<p>An experiment records what was expected before what was observed, and what the '
+        'result does and does not support.</p>',
+    ]
+    if experiments:
+        for record in experiments:
+            fields = []
+            for key, label in (('result', 'Result'), ('hypothesis', 'Hypothesis'),
+                               ('method', 'Method'), ('expected', 'Expected'),
+                               ('observed', 'Observed'), ('limitations', 'Limitations')):
+                if record.get(key):
+                    fields.append(f'<dt>{label}</dt><dd>{esc(record[key])}</dd>')
+            parts.append(
+                f'<article><h3><a href="records/{esc(record["id"])}/">'
+                f'{esc(record.get("title", ""))}</a></h3>'
+                f'<p>{esc(record.get("summary", ""))}</p>'
+                + (f'<dl>{"".join(fields)}</dl>' if fields else '')
+                + _learning_topics(record, registry) + '</article>')
+    else:
+        parts.append('<p>No experiments recorded yet.</p>')
+    return _page(cfg, 'Experiments | ' + cfg['name'], ''.join(parts), 'Experiments',
+                 preview, '', audience, heading='Experiments',
+                 description='Experiments with their hypothesis, method, expected and observed '
+                             'results, limitations and result.',
+                 canonical=None if preview else discovery.site_url(cfg, 'experiments.html'),
+                 noindex=preview)
+
+
+def _lessons_page(cfg, rows, registry, preview, audience='public'):
+    lessons = [record for record in _sorted_rows(rows)
+               if record.get('type') == 'lesson']
+    parts = [
+        '<p>A lesson is a reusable observation from practice. It stays connected to the '
+        'records and sources that taught it.</p>',
+    ]
+    if lessons:
+        parts.append('<ul class="record-list">')
+        for record in lessons:
+            parts.append(
+                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<span class="meta">({esc(record.get("verification", "unverified").replace("-", " "))})'
+                f'</span><p>{esc(record.get("summary", ""))}</p>'
+                f'{_learning_topics(record, registry)}</li>')
+        parts.append('</ul>')
+    else:
+        parts.append('<p>No lessons recorded yet.</p>')
+    return _page(cfg, 'Lessons | ' + cfg['name'], ''.join(parts), 'Lessons',
+                 preview, '', audience, heading='Lessons',
+                 description='Reusable lessons from practice, connected to their evidence.',
+                 canonical=None if preview else discovery.site_url(cfg, 'lessons.html'),
+                 noindex=preview)
+
+
+def _authoring_page(cfg, authoring, claims_index, rows, registry, preview,
+                    audience='public'):
+    records_by_id = {record['id']: record for record in rows}
+    selected = [records_by_id[record_id] for record_id in authoring.get('records') or []
+                if record_id in records_by_id]
+    selected_ids = {record['id'] for record in selected}
+    claims_by_record = {}
+    for claim in (claims_index or {}).get('claims') or []:
+        if claim.get('record') in selected_ids:
+            claims_by_record.setdefault(claim['record'], []).append(claim)
+    all_claims = [claim for claims in claims_by_record.values() for claim in claims]
+    with_evidence = [claim for claim in all_claims if claim.get('has_public_evidence')]
+
+    def status_for(claims):
+        if any(claim.get('has_public_evidence') for claim in claims):
+            return 'Public evidence present'
+        if claims:
+            return 'Claims without public evidence'
+        return 'No linked claim'
+
+    checklist_items = []
+    items_with_evidence = 0
+    for item in authoring.get('checklist') or []:
+        linked = [records_by_id[record_id] for record_id in item.get('records') or []
+                  if record_id in records_by_id]
+        linked_claims = [claim for record in linked
+                         for claim in claims_by_record.get(record['id'], [])]
+        evident = [claim for claim in linked_claims if claim.get('has_public_evidence')]
+        if evident:
+            items_with_evidence += 1
+        links = ', '.join(
+            f'<a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a>'
+            for record in linked)
+        checklist_items.append(
+            f'<li><h3>{esc(item.get("text", ""))}</h3>'
+            f'<p class="meta">Records: {links or "None named"}</p>'
+            f'<p class="meta">Claims: {len(linked_claims)} · with public evidence: '
+            f'{len(evident)} · Status: {esc(status_for(linked_claims))}</p></li>')
+
+    def number_list(values):
+        return ('<ol>' + ''.join(f'<li>{esc(value)}</li>' for value in values) + '</ol>'
+                if values else '<p>None recorded.</p>')
+
+    def text_list(values):
+        return ('<ul>' + ''.join(f'<li>{esc(value)}</li>' for value in values) + '</ul>'
+                if values else '<p>None recorded.</p>')
+
+    record_links = ', '.join(
+        f'<a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a>'
+        for record in selected)
+    stats = (f'<p class="stats"><span><strong>{len(selected)}</strong> records</span>'
+             f'<span><strong>{len(all_claims)}</strong> claims</span>'
+             f'<span><strong>{len(with_evidence)}</strong> with public evidence</span>'
+             f'<span><strong>{len(checklist_items)}</strong> checklist items</span>'
+             f'<span><strong>{items_with_evidence}</strong> with linked evidence</span></p>')
+    body = (
+        f'<p class="needs-review"><strong>{esc(authoring.get("status", "Draft demonstrator."))}</strong>'
+        f'</p>'
+        f'<p>{esc(authoring.get("artifact", ""))}</p>'
+        f'{stats}'
+        f'<h2>Records used</h2><p>{record_links or "No approved records named."}</p>'
+        f'<h2>Method</h2>{number_list(authoring.get("method") or [])}'
+        f'<h2>Checklist and linked evidence</h2><p>The counts below say which records hold '
+        f'claims and public evidence. They do not say the checklist item is met.</p>'
+        f'<ul class="record-list">{"".join(checklist_items)}</ul>'
+        f'<h2>Experiment</h2>{number_list(authoring.get("experiment") or [])}'
+        f'<h2>Limitations</h2>{text_list(authoring.get("limitations") or [])}'
+        f'<h2>What would make this a finding</h2><p>A clinician who works with the artifact '
+        f'and an accessibility practitioner would need to review the checklist, the mapping '
+        f'and the sources, then record a question and an experiment as reviewable content. '
+        f'This page is a draft assembled from approved records; it adds no evidence and makes '
+        f'no clinical or conformance claim.</p>'
+        f'<p class="meta">Draft assembled by DeepSeek Harness (deepseek-flash) from approved '
+        f'records. No person has reviewed the clinical checklist or the artifact. This is not '
+        f'clinical guidance.</p>')
+    return _page(cfg, f'{authoring.get("title", "Accessible clinical authoring")} | ' + cfg['name'],
+                 body, 'Authoring', preview, '', audience,
+                 heading=authoring.get('title', 'Accessible clinical authoring'),
+                 lede=authoring.get('question', ''),
+                 description='A draft demonstrator that brings accessible interface practice '
+                             'and clinical authoring evidence into one view. Not a finding.',
+                 canonical=None if preview else discovery.site_url(cfg, 'authoring.html'),
+                 noindex=preview)
+
+
 def source_catalogue(rows):
     """One entry per unique source, with the records that cite it."""
     entries = {}
@@ -1912,7 +2365,7 @@ def llms_text(cfg, rows, root=ROOT):
               f'- [Knowledge graph]({path("graph/manifest.json")}): relationships between '
               'records, sources, topics and claims. The manifest describes each edge type; '
               '`suggestions.json` holds candidates, not findings.',
-              f'- [Sitemap]({path("sitemap.xml")}) for canonical HTML pages.',
+              f'- [XML sitemap]({path("sitemap.xml")}) for canonical HTML pages.',
               '']
     if any(row.get('type') == 'skill' for row in rows):
         lines.insert(-1, f'- [Skill guidance]({path("skills/index.json")}): reviewed notes '
@@ -1922,10 +2375,16 @@ def llms_text(cfg, rows, root=ROOT):
     lines += ['## Browse', '',
               f'- [Knowledge library]({path("")}) · [Records]({path("records/")}) · '
               f'[Topics]({path("topics/")}) · [Sources]({path("sources.html")})',
-              f'- [Disagreements]({path("disagreements.html")}) · [Gaps]({path("gaps.html")}) · '
-              f'[Connections]({path("connections.html")}) · [Contribute]({path("contribute.html")})',
+              f'- [Disagreements]({path("disagreements.html")}) · '
+              f'[Claims]({path("claims.html")}) · [Questions]({path("questions.html")}) · '
+              f'[Experiments]({path("experiments.html")}) · [Lessons]({path("lessons.html")}) · '
+              f'[Gaps]({path("gaps.html")})',
+              f'- [Connections]({path("connections.html")}) · [Contribute]({path("contribute.html")})',
               f'- [Agent instructions]({path("agents.md")}) · [API and AI access]({path("api/")})',
               '']
+    if (Path(root) / 'config/authoring-demonstrator.json').exists():
+        lines.insert(-1, f'- [Accessible clinical authoring]({path("authoring.html")}): a draft '
+                         'demonstrator, not a finding')
     if repo:
         lines += [f'- [Repository]({repo}) · [Governance]({path("governance.html")}) · '
                   f'[Agent guide]({repo}/blob/main/AGENTS.md) · '
@@ -2255,6 +2714,18 @@ def _load_topic_definitions(root):
             and item.get('id')}
 
 
+def _load_authoring(root):
+    """The optional clinical-authoring demonstrator; node-specific, so it may be absent."""
+    path = Path(root) / 'config/authoring-demonstrator.json'
+    if not path.exists():
+        return None
+    try:
+        data = load(path)
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def _mcp_contract(root):
     path = Path(root) / 'schemas/mcp-tools.json'
     if not path.exists():
@@ -2325,6 +2796,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
 
     registry = load_registry(root)
     topic_defs = _load_topic_definitions(root)
+    authoring = _load_authoring(root)
     events = load_events(root)
     titles = {row['id']: row['title'] for row in rows}
     from .graph import build_graph, neighborhoods as graph_neighborhoods, write_graph
@@ -2339,6 +2811,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     version = read_version(root)
     snapshot_id = None
     snapshot_payload = None
+    claims_payload = None
 
     if not preview:
         resources_text = json.dumps(rows, indent=2, ensure_ascii=False) + '\n'
@@ -2427,8 +2900,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
 
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience,
-               edges=edges, neighborhoods=neighborhoods),
+               edges=edges, neighborhoods=neighborhoods, topic_defs=topic_defs),
         encoding='utf-8')
+    if claims_payload is None:
+        claims_payload = build_claims(cfg['id'], rows, cfg.get('base_url', ''), snapshot_id)
     (out / 'search.html').write_text(_search(cfg, preview, audience, rows), encoding='utf-8')
     (out / 'explore.html').write_text(_landing(
         cfg, 'Explore', 'Every approved record, the topics that group them, the sources they '
@@ -2438,15 +2913,24 @@ def build(root=ROOT, preview=False, audience='public', out=None):
          ('sources.html', 'Sources', 'every cited source and the records that use it'),
          ('connections.html', 'Connections', 'records that share sources or relate')],
         preview), encoding='utf-8')
+    learning_cards = [
+        ('claims.html', 'Claims and evidence', 'what is claimed, and what supports it'),
+        ('questions.html', 'Questions', 'open, testing, answered and abandoned'),
+        ('experiments.html', 'Experiments', 'expected, observed and what it supports'),
+        ('lessons.html', 'Lessons', 'reusable observations from practice'),
+        ('guides/index.html', 'Guides', 'short paths through the material'),
+        ('skills/index.html', 'Skills', 'agent skills this node tracks'),
+        ('events/index.html', 'Events', 'the events behind the records'),
+        ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
+        ('disagreements.html', 'Disagreements', 'where sources differ'),
+    ]
+    if authoring:
+        learning_cards.insert(0, ('authoring.html', 'Accessible clinical authoring',
+                                  'a draft demonstrator, not a finding'))
     (out / 'learning.html').write_text(_landing(
-        cfg, 'Learning', 'Guides, skills, events and the places where knowledge is still '
-        'missing or contested.',
-        [('guides/index.html', 'Guides', 'short paths through the material'),
-         ('skills/index.html', 'Skills', 'agent skills this node tracks'),
-         ('events/index.html', 'Events', 'the events behind the records'),
-         ('gaps.html', 'Knowledge gaps', 'review opportunities in the graph'),
-         ('disagreements.html', 'Disagreements', 'where sources differ')],
-        preview), encoding='utf-8')
+        cfg, 'Learning', 'Claims, questions, experiments, lessons, guides, skills, events '
+        'and the places where knowledge is still missing or contested.',
+        learning_cards, preview), encoding='utf-8')
     repository = esc(cfg.get('repository', ''))
     governance_file = Path(root) / 'governance' / 'GOVERNANCE.md'
     if governance_file.is_file():
@@ -2469,18 +2953,22 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         description='How this node is governed: review, evidence, privacy, licensing and AI.',
         canonical=None if preview else discovery.site_url(cfg, 'governance.html'),
         noindex=preview), encoding='utf-8')
-    (out / 'about.html').write_text(_landing(
-        cfg, 'About', 'What this node is, how it is governed, and how to read or write it.',
-        [('api/index.html', 'API and MCP', 'agents and machine access'),
-         ('governance.html', 'Governance', 'review, evidence and privacy rules'),
-         (cfg.get('repository', '') + '/blob/main/docs/FEDERATION.md', 'Federation',
-          'how nodes exchange'),
-         (cfg.get('repository', '') or 'https://github.com', 'Repository',
-          'the source of this site (external)')],
-        preview), encoding='utf-8')
+    (out / 'about.html').write_text(_about_page(cfg, preview, audience), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
+    (out / 'claims.html').write_text(
+        _claims_page(cfg, claims_payload, rows, preview, audience), encoding='utf-8')
+    (out / 'questions.html').write_text(
+        _questions_page(cfg, rows, registry, preview, audience), encoding='utf-8')
+    (out / 'experiments.html').write_text(
+        _experiments_page(cfg, rows, registry, preview, audience), encoding='utf-8')
+    (out / 'lessons.html').write_text(
+        _lessons_page(cfg, rows, registry, preview, audience), encoding='utf-8')
+    if authoring:
+        (out / 'authoring.html').write_text(
+            _authoring_page(cfg, authoring, claims_payload, rows, registry, preview, audience),
+            encoding='utf-8')
     (out / 'connections.html').write_text(
         _connections_page(cfg, graph, preview, audience), encoding='utf-8')
     (out / 'gaps.html').write_text(
@@ -2629,6 +3117,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'topics/'), latest),
                    (discovery.site_url(cfg, 'sources.html'), latest),
                    (discovery.site_url(cfg, 'disagreements.html'), latest),
+                   (discovery.site_url(cfg, 'claims.html'), latest),
+                   (discovery.site_url(cfg, 'questions.html'), latest),
+                   (discovery.site_url(cfg, 'experiments.html'), latest),
+                   (discovery.site_url(cfg, 'lessons.html'), latest),
                    (discovery.site_url(cfg, 'connections.html'), latest),
                    (discovery.site_url(cfg, 'gaps.html'), latest),
                    (discovery.site_url(cfg, 'contribute.html'), latest),
@@ -2636,6 +3128,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'events/'), latest),
                    (discovery.site_url(cfg, 'guides/'), latest),
                    (discovery.site_url(cfg, 'skills/'), latest)]
+        if authoring:
+            entries.append((discovery.site_url(cfg, 'authoring.html'), latest))
         entries += [(discovery.record_url(cfg, row['id']),
                      row.get('updated_at') or row.get('captured_at')) for row in rows]
         entries += [(discovery.topic_url(cfg, topic_id), latest) for topic_id in buckets]

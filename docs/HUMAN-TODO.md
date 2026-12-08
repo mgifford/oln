@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, and the US spelling policy in item 8. Last written 2026-12-05.
+Open: **3 skill reviews**, the surface typing in item 4, the GovStack records in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -287,6 +287,34 @@ explicit, and the `licence`/`license` field decision is recorded (or a migration
 
 An agent may build the checker and prepare a list, but must not bulk-edit approved records or
 choose the field-name migration.
+
+## 9. Review the accessible clinical authoring demonstrator
+
+**Page:** `/authoring.html`. **Configuration:** `config/authoring-demonstrator.json`.
+**Status:** draft demonstrator, not a record, finding, clinical guidance or conformance claim. It
+adds no evidence and no claim.
+
+The page brings 11 approved records into an 8-item checklist and reports, for each item, whether
+the named records hold public evidence, claims without public evidence, or no linked claim.
+
+**Decide:**
+
+- Is a patient-facing clinical intake form, represented as a FHIR Questionnaire, the right
+  artifact for this demonstration, or is another clinical artifact more useful?
+- Are the eight checklist items the right ones? In particular, is the split between interface
+  accessibility, clinical semantics, terminology and provenance right?
+- Read the sources behind the items marked “public evidence present”. Does the evidence actually
+  support the item, or only a neighbouring point? The page deliberately reports record-level
+  evidence, not item-level proof.
+- What must a clinician and an accessibility practitioner add before the artifact could be used
+  with patients? Record the gaps rather than filling them from memory.
+- Should this become a public question, methodology and experiment record? If yes, that is a
+  separate review with its own evidence; do not publish the draft as a finding.
+
+**Close when:** a clinician and an accessibility practitioner have reviewed the page and either
+recorded the changes they want or recorded that they read it and found nothing to change. An
+agent may apply the wording changes and stage a record, but must not approve it or claim the
+review happened.
 
 ## What is already done, so a reviewer does not redo it
 

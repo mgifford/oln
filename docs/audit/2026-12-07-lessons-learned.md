@@ -94,7 +94,8 @@ are worth more than a broken suite with momentum behind it.
 - **A bespoke control cost more than copying one.** The popup needed open/close, focus, Escape
   and outside-click handling, and still failed for the person using it.
 - **String assertions cannot catch a runtime loop.** The old test checked script fragments; the
-  page froze. A browser smoke test is still missing.
+  page froze. A browser smoke test now exists (`scripts/browser_smoke.py`); it also caught the
+  320px and 200% text overflow that string assertions missed.
 - **“Fixed” before deployment is not fixed.** GitHub Pages served the previous HTML for up to ten
   minutes (`cache-control: max-age=600`); the live check must inspect the deployed
   `last-modified` and the code, not the local build.
@@ -119,8 +120,8 @@ are worth more than a broken suite with momentum behind it.
 ## What is still open
 
 Stage E (topic collections, discovery strip); Track D (MCP Registry, origin-root `robots.txt`
-and sitemap); an axe scan and a screen-reader pass (contrast, forced colours, zoom); the search
-result cap is not disclosed; the licence caveats on 13 records are provisional by design; 67
-merged local branches, five unmerged branches and two stashes remain to review. No-JavaScript
+and sitemap); an axe scan, a full zoom pass and a keyboard/screen-reader pass; the licence
+caveats on 13 records are provisional by design; 63 merged local branches, four unmerged
+branches and two stashes remain to review. No-JavaScript
 support is no longer a requirement: JavaScript is permitted, and progressive enhancement is
 preferred only where it is cheap (ADR 0002, amended 2026-12-07).

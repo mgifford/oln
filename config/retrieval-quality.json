@@ -1,0 +1,83 @@
+{
+  "limit": 5,
+  "tasks": [
+    {
+      "id": "fhir-openehr",
+      "question": "How do FHIR and openEHR divide clinical information, and is there a shared vocabulary?",
+      "query": "openEHR FHIR",
+      "anchor": "fhir-openehr-shared-vocabulary"
+    },
+    {
+      "id": "occ-terminology",
+      "question": "Can OCC's terminology layer be met by OCL, Snowstorm, or both?",
+      "query": "OCC terminology OCL Snowstorm",
+      "anchor": "occ-terminology-architecture"
+    },
+    {
+      "id": "indigenous-openehr",
+      "question": "What would Indigenous data sovereignty require of an openEHR-based record?",
+      "query": "Indigenous data sovereignty openEHR",
+      "anchor": "openehr-data-sovereignty-fit"
+    },
+    {
+      "id": "dpg-registry",
+      "question": "What does the DPG registry say about health projects, and where is it incomplete?",
+      "query": "DPG registry health",
+      "anchor": "dpg-registry-health"
+    },
+    {
+      "id": "ai-commons",
+      "question": "What is the AI Commons for Global Health doing on clinical decision support and evaluation?",
+      "query": "AI Commons",
+      "anchor": "gdhf-2026-ai-commons-day-two"
+    },
+    {
+      "id": "gdhf-open-source",
+      "question": "Which GDHF 2026 poster projects are actually open and registered as digital public goods?",
+      "query": "GDHF poster open source",
+      "anchor": "gdhf-2026-open-source-status"
+    },
+    {
+      "id": "axe-tab",
+      "question": "Why should an axe run be paired with a scripted Tab walk?",
+      "query": "axe Tab walk",
+      "anchor": "practice-pair-axe-with-a-tab-walk"
+    },
+    {
+      "id": "axe-version",
+      "question": "Why does the axe version matter when reporting an accessibility result?",
+      "query": "axe version",
+      "anchor": "practice-version-the-tool"
+    },
+    {
+      "id": "who-smart",
+      "question": "What are the WHO SMART Guidelines layers, and what does the licence allow?",
+      "query": "WHO SMART Guidelines",
+      "anchor": "who-smart-guidelines"
+    },
+    {
+      "id": "snomed-gps",
+      "question": "What is in SNOMED CT's Global Patient Set, and what does its licence permit?",
+      "query": "SNOMED Global Patient Set",
+      "anchor": "snomed-global-patient-set"
+    },
+    {
+      "id": "sparked",
+      "question": "How does Sparked connect FHIR and openEHR in Australia?",
+      "query": "Sparked CSIRO",
+      "anchor": "sparked-csiro"
+    },
+    {
+      "id": "bangladesh-fhir",
+      "question": "What does Bangladesh's Core FHIR Implementation Guide cover?",
+      "query": "Bangladesh FHIR",
+      "anchor": "health-bangladesh-core-fhir"
+    },
+    {
+      "id": "openimis",
+      "question": "What is openIMIS, and how is it licensed and governed?",
+      "query": "openIMIS",
+      "anchor": "openimis"
+    }
+  ]
+}

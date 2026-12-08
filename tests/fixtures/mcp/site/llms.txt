@@ -18,12 +18,13 @@ Snapshot: https://example.org/snapshot.json
 - [Recent changes](https://example.org/changes.json) and [snapshot](https://example.org/snapshot.json).
 - [Federation manifest](https://example.org/federation.json): node identity, counts, snapshot and MCP endpoint.
 - [Knowledge graph](https://example.org/graph/manifest.json): relationships between records, sources, topics and claims. The manifest describes each edge type; `suggestions.json` holds candidates, not findings.
-- [Sitemap](https://example.org/sitemap.xml) for canonical HTML pages.
+- [XML sitemap](https://example.org/sitemap.xml) for canonical HTML pages.
 
 ## Browse
 
 - [Knowledge library](https://example.org/) · [Records](https://example.org/records/) · [Topics](https://example.org/topics/) · [Sources](https://example.org/sources.html)
-- [Disagreements](https://example.org/disagreements.html) · [Gaps](https://example.org/gaps.html) · [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
+- [Disagreements](https://example.org/disagreements.html) · [Claims](https://example.org/claims.html) · [Questions](https://example.org/questions.html) · [Experiments](https://example.org/experiments.html) · [Lessons](https://example.org/lessons.html) · [Gaps](https://example.org/gaps.html)
+- [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
 - [Agent instructions](https://example.org/agents.md) · [API and AI access](https://example.org/api/)
 
 - [Repository](https://example.org/node) · [Governance](https://example.org/governance.html) · [Agent guide](https://example.org/node/blob/main/AGENTS.md) · [MCP guide](https://example.org/node/blob/main/docs/MCP.md)

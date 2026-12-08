@@ -8,11 +8,11 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-07, `main` at `7fcfc34` |
+| Measured | 2026-12-07, `feat/authoring-and-retrieval-quality` (unmerged; `main` at `1b84db0`) |
 | Knowledge records | 100 public and approved; 46 pending candidates unpublished; 0 staged updates |
 | Source references / unique URLs | 602 / 517 in approved records (885 / 664 including pending) |
 | Sources with a readable title | 296 of the 517 unique URLs in approved records |
-| Evidence items | 279 across 100 approved records, 91 of them approved (in 23 records) and drawn in the graph |
+| Evidence items | 280 across 100 approved records, 91 of them approved (in 23 records) and drawn in the graph |
 | Verification | Approved: 17 partially verified, 83 unverified (41 with none recorded), 0 verified. Pending: 1 partially verified, 45 unverified |
 | Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); 12 of the open ones are pending review |
 | Experiments | 2: 1 supported (approved), 1 inconclusive (pending, the GovStack MCP server test) |
@@ -20,10 +20,10 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 146 (100 approved, 46 pending), team 0, private 0 |
-| Tests | 528, passing locally; CI runs 3.9 and 3.12 on every pull request |
-| Site | static, 150 HTML pages (100 canonical record pages), 0 external asset requests; homepage 66,259 B uncompressed / 16,681 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
-| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (141 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
-| MCP | 14 tools and 6 resources; local stdio and remote Streamable HTTP share `schemas/mcp-tools.json`; results carry canonical record URLs, citations and snapshot ids |
+| Tests | 543, passing locally; CI runs 3.9 and 3.12 on every pull request |
+| Site | static, 155 HTML pages (100 canonical record pages), 0 external asset requests; homepage 70,084 B uncompressed / 17,575 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined |
+| Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (146 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `agents.md` |
+| MCP | 15 tools in the shared contract and 6 resources; local stdio lists all 15; the deployed Worker still lists 14 until it is redeployed; results carry canonical record URLs, citations and snapshot ids; `get_research_bundle` assembles records, claims, evidence, questions, experiments, lessons and disagreements from one snapshot |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
@@ -55,8 +55,12 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
 | Claims with attached evidence | Implemented, tested; 208 claims on 52 approved records |
+| Accessible learning views | Implemented: `/claims.html` lists claims with and without public evidence and links each to its record anchor; `/questions.html` groups by status; `/experiments.html` shows result, hypothesis, method, expected, observed and limitations; `/lessons.html` lists lessons; the Learning page links all four plus disagreements. Axe found 0 violations on 14 pages including these on 2026-12-08 in light, dark and forced-colours modes; no screen-reader pass yet |
+| Clinical-authoring demonstrator | Implemented as a draft page: `/authoring.html` brings accessible interface practice and clinical-authoring records into one checklist, shows which items have public evidence, and states what would make it a finding. No new record, evidence or approval; a clinician and an accessibility practitioner still need to review it; axe found 0 violations on 2026-12-08 in light, dark and forced-colours modes; see `docs/HUMAN-TODO.md` item 9 |
+| Retrieval quality | Implemented: `scripts/retrieval_quality.py` runs 13 representative tasks against the local MCP server. The bundle took 13 calls / 322,318 bytes and found 13/13 anchors; search plus records took 75 calls / 924,560 bytes and found the same 13/13. `reports/retrieval-quality-2026-12-07.json` and `docs/analysis/retrieval-quality-2026-12-07.md` record the result; this is coverage, not a human relevance judgement |
 | Source identity, catalogue and sources page | Implemented and tested; 520 sources in the approved graph |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
+| Human-first search and appearance | Implemented and tested: compact homepage, full record index, search page with type filter, phrase and ranking, System/Light/Dark theme, described topic collections and a Discover strip that includes Events; `scripts/browser_smoke.py` covers search/Back, theme, 320px reflow, 200% text and forced colours; keyboard, screen-reader and full-zoom checks remain |
 | Engagement guides | `AGENTS.md`, `docs/ENGAGE.md`, generated `/llms.txt` (linked from every page footer; it points AI tools to the MCP server), and a README section on using the node with an AI tool |
 | Guide editions | Generated from approved records by series, with editions, Markdown and a changelog; implemented and tested. The `working-with-ai` series has 3 practices and a 2026-12 edition |
 | MCP server | Read-only stdio tools over approved public records; no write API. Path search is capped (6 hops, 10 paths) and results are compact JSON. The same tools run remotely at `https://oln-mcp.mike-gifford.workers.dev/mcp` (Cloudflare Workers free plan, reading the published site). `npm run verify` passed against it on 2026-12-02. No screen reader or zoom review has been done of its `/` page |
@@ -64,7 +68,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Skill reviews open | 3, in `docs/HUMAN-TODO.md`. Each needs a person to read the upstream at its pinned revision; no field records a review that found nothing to change |
 | Skill review scaffold | Implemented and tested: `skill-review` writes local, gitignored worksheets that link the upstream at the pinned revision and the tracked skill files at their revisions; staging and applying stay the normal review gate. The reading, the wording and verification remain a person's, and no field records a "read, no change" review yet (`docs/SKILL-REVIEW.md`) |
 | Skill inventory | Implemented and tested: `skill-inventory` reads each approved collection at its pinned revision and writes `reports/skills/<id>.json` (name, "use when" description, licence, version, path, hash). 64 skill files across three collections; 2 without front matter; 9 duplicated names in zivtech. Catalogue, not adoption; network only on demand; reports committed |
-| Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Ten approved projects and three skill records name no typed surface yet; six projects are pending (ADR 0018, 2026-12-04) |
+| Typed sources | Implemented and tested: an optional `sources[].role` (`repository`, `api`, `mcp`, `data`, `documentation`, `skills`), validated, exported and labelled on record cards; `surfaces` reports coverage and gaps. Seventeen approved projects and three skill records name no typed surface yet; two projects are pending (ADR 0018, 2026-12-04) |
 | Typed relations | Implemented and tested (ADR 0020, proposed): eleven relation types with `documented`, `proposed` or `hypothesis` status, version, date and `drafted_by`; documented relations must name a claim with supporting evidence; an optional subject lets a map record link one upstream identifier to another. Rendered on cards under "not a finding" headings for proposals, exported, and drawn as graph edges. Used by 11 approved and 17 pending records (2026-12-07): 66 relations, 18 documented, 46 proposed and 2 hypotheses |
 | Upstream inventories | Implemented and tested (ADR 0021, proposed): `repo-inventory` lists an organisation's public repositories with SPDX licences, an activity band and changes since the last listing; `mcp-probe` lists an MCP server's tools, resources and prompts without calling any. Run once each, for GovStack (81 repositories; one server with four tools, one of which writes upstream). On demand only; reports committed |
 | GovStack knowledge | 32 pending records (2026-12-04): 31 GovStack records, among them 2 disagreements and 12 questions, and a reusable lesson, after pull requests 41 and 43. 2 Git repositories tracked. Pull request 46 (the public compliance list as evidence) is merged. Backlog in `docs/audit/2026-12-04-govstack-backlog.md`; questions for GovStack drafted in `docs/audit/2026-12-04-govstack-questions.md` |
@@ -93,9 +97,12 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   topic and sources) also had 0 violations at 320px, in dark mode and in forced-colours mode.
   The earlier 2026-12-04 run covered the then 41 pages in light, dark and emulated forced
   colours, and all 41 fit a 320px viewport. Before body text was set to break long
-  words, paths, URNs and bare URLs in record text overflowed by up to 78px. No keyboard walk,
-  screen reader or participant testing. The search page, the landing pages and the 13 record
-  pages added on 2026-12-07 were not scanned. No conformance claim is made. Raw result:
+  words, paths, URNs and bare URLs in record text overflowed by up to 78px. A second axe-core
+  run on 2026-12-08 covered 14 representative pages, including the new claims, questions,
+  experiments, lessons, authoring and learning pages: 0 violations at 1280px in light, dark and
+  forced-colours modes and at 320px in light mode, WCAG 2.0-2.2 A/AA. The forced-colours run excludes `color-contrast`
+  because system colours are not measurable. No keyboard walk, screen reader or participant
+  testing; the new pages were not scanned at 320px in dark or forced-colours modes. No conformance claim is made. Raw result:
   `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
@@ -136,6 +143,17 @@ python3 scripts/oln.py sources
 python3 scripts/oln.py questions
 python3 scripts/oln.py changes --strict
 python3 scripts/oln.py graph stats
+```
+
+Optional browser smoke (needs Chrome or Chromium; skipped otherwise):
+
+```sh
+python3 scripts/browser_smoke.py --json reports/browser-smoke-2026-12-07.json
+python3 scripts/retrieval_quality.py
+python3 scripts/axe_scan.py --axe local/axe.min.js
+python3 scripts/axe_scan.py --axe local/axe.min.js --width 320
+python3 scripts/axe_scan.py --axe local/axe.min.js --theme dark
+python3 scripts/axe_scan.py --axe local/axe.min.js --forced-colours
 ```
 
 ## Corpus limitations

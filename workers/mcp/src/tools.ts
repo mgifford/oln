@@ -8,6 +8,7 @@ import {
   INTERNAL_ERROR, INVALID_PARAMS, LIMITS, ToolError, bounded, checkArguments, compact, intArg,
   pyRepr,
 } from './contract.ts';
+import type { Arguments } from './contract.ts';
 import { findPaths, neighbors, resolve, sharedSources } from './graph.ts';
 import type { Graph, GraphEdge, GraphNode } from './graph.ts';
 import type { Upstream } from './upstream.ts';
@@ -234,6 +235,148 @@ function text(payload: unknown): string {
   return bounded(compact(payload));
 }
 
+function bundleItem(federation: Federation, record: PublicRecord): Record<string, unknown> {
+  const item = listItem(federation, record);
+  if (record.result) item.result = record.result;
+  if (record.relationship) item.relationship = record.relationship;
+  return item;
+}
+
+function bundleSeeds(rows: PublicRecord[], args: Arguments, limit: number):
+    { seeds: PublicRecord[]; truncated: boolean } {
+  const recordId = String(args.record ?? '').trim();
+  if (recordId) {
+    const found = rows.find((row) => row.id === recordId);
+    if (!found) throw new ToolError(INVALID_PARAMS, `no approved public record ${pyRepr(recordId)}`);
+    return { seeds: [found], truncated: false };
+  }
+  const topic = String(args.topic ?? '').trim().toLowerCase();
+  let candidates = rows.filter((record) => !topic
+    || (record.topics ?? []).some((value) => String(value).toLowerCase() === topic));
+  const wanted = terms(args.query);
+  if (wanted.length) {
+    const scored: Array<{ score: number; matched: number; record: PublicRecord }> = [];
+    for (const record of candidates) {
+      const value = score(record, wanted);
+      if (value.matched) scored.push({ ...value, record });
+    }
+    scored.sort((left, right) => (right.matched - left.matched)
+      || (right.score - left.score)
+      || compareText(String(left.record.title ?? '').toLowerCase(),
+                     String(right.record.title ?? '').toLowerCase())
+      || compareText(left.record.id, right.record.id));
+    candidates = scored.map((entry) => entry.record);
+  } else {
+    candidates.sort((left, right) => compareText(
+      String(right.updated_at ?? right.captured_at ?? ''),
+      String(left.updated_at ?? left.captured_at ?? '')) || compareText(right.id, left.id));
+  }
+  return { seeds: candidates.slice(0, limit), truncated: candidates.length > limit };
+}
+
+async function bundleRecordIds(upstream: Upstream, seedIds: string[], depth: number,
+                               limit: number, known: Set<string>):
+    Promise<{ ids: string[]; truncated: boolean }> {
+  const selected = [...seedIds];
+  const seen = new Set(selected);
+  if (!depth || !selected.length) return { ids: selected.slice(0, limit), truncated: false };
+  const g = await graph(upstream);
+  let frontier = [...selected];
+  let truncated = false;
+  for (let step = 0; step < depth; step += 1) {
+    const next: string[] = [];
+    let stop = false;
+    for (const recordId of frontier) {
+      for (const item of neighbors(g, resolve(g, recordId), LIMITS.neighbors_max) ?? []) {
+        if (item.type !== 'record') continue;
+        const short = item.id.split(':').pop() ?? '';
+        if (seen.has(short) || !known.has(short)) continue;
+        seen.add(short);
+        selected.push(short);
+        next.push(short);
+        if (selected.length > limit) {
+          truncated = true;
+          stop = true;
+          break;
+        }
+      }
+      if (stop) break;
+    }
+    if (stop) break;
+    frontier = next;
+  }
+  return { ids: selected.slice(0, limit), truncated };
+}
+
+async function researchBundle(upstream: Upstream, args: Arguments): Promise<unknown> {
+  const [rows, federation, index] = await Promise.all([
+    records(upstream), upstream.json<Federation>('federation'),
+    upstream.json<ClaimsIndex>('claims'),
+  ]);
+  const limit = intArg(args, 'limit', LIMITS.bundle_default, LIMITS.bundle_max);
+  const depthValue = args.depth;
+  const depth = depthValue === undefined
+    ? LIMITS.bundle_depth_default
+    : Math.min(Math.max(Number(depthValue), 0), LIMITS.bundle_depth_max);
+  const seeds = bundleSeeds(rows, args, limit);
+  const byId = new Map(rows.map((record) => [record.id, record]));
+  const expanded = await bundleRecordIds(upstream, seeds.seeds.map((record) => record.id),
+    depth, limit, new Set(byId.keys()));
+  const selectedIds = expanded.ids;
+  const selectedRecords = selectedIds.map((id) => byId.get(id) as PublicRecord);
+  const bundleSnapshot = snapshot(federation);
+  const claimSnapshot = index.snapshot_id;
+  if (bundleSnapshot && claimSnapshot && bundleSnapshot !== claimSnapshot) {
+    throw new ToolError(INTERNAL_ERROR,
+      `claims.json snapshot ${claimSnapshot} does not match federation snapshot ${bundleSnapshot}; `
+      + 'rebuild the site');
+  }
+  const selected = new Set(selectedIds);
+  let claims = (index.claims ?? []).filter((entry) => selected.has(entry.record))
+    .sort((left, right) => compareText(left.id, right.id));
+  const claimsTruncated = claims.length > LIMITS.claims_max;
+  claims = claims.slice(0, LIMITS.claims_max);
+  const recordLevel: Record<string, Array<Record<string, unknown>>> = {};
+  for (const id of selectedIds) {
+    const evidence = index.record_level_evidence?.[id];
+    if (evidence && evidence.length) recordLevel[id] = evidence;
+  }
+  const item = (record: PublicRecord) => bundleItem(federation, record);
+  const questions = selectedRecords.filter((record) => record.type === 'question').map(item);
+  const experiments = selectedRecords.filter((record) => record.type === 'experiment').map(item);
+  const lessons = selectedRecords.filter((record) => record.type === 'lesson').map(item);
+  const disagreements = [
+    ...selectedRecords.filter((record) => record.type === 'disagreement'),
+    ...selectedRecords.filter((record) => record.type !== 'disagreement'
+      && record.relationship === 'normative-disagreement'),
+  ].map(item);
+  return {
+    schema_version: 1,
+    snapshot: bundleSnapshot ?? claimSnapshot ?? null,
+    query: String(args.query ?? ''),
+    topic: String(args.topic ?? ''),
+    record: String(args.record ?? ''),
+    limits: { records: limit, depth, claims: LIMITS.claims_max },
+    counts: {
+      records: selectedRecords.length,
+      claims: claims.length,
+      record_level_evidence: Object.values(recordLevel).reduce((sum, items) => sum + items.length, 0),
+      questions: questions.length,
+      experiments: experiments.length,
+      lessons: lessons.length,
+      disagreements: disagreements.length,
+    },
+    truncated: { records: seeds.truncated || expanded.truncated, claims: claimsTruncated },
+    records: selectedRecords.map(item),
+    claims,
+    record_level_evidence: recordLevel,
+    questions,
+    experiments,
+    lessons,
+    disagreements,
+  };
+}
+
 export async function callTool(upstream: Upstream, name: string, rawArgs: unknown): Promise<string> {
   const args = checkArguments(name, rawArgs);
   switch (name) {
@@ -353,6 +496,8 @@ export async function callTool(upstream: Upstream, name: string, rawArgs: unknow
         snapshot: index.snapshot_id,
       });
     }
+    case 'get_research_bundle':
+      return text(await researchBundle(upstream, args));
     case 'get_neighbors': {
       const g = await graph(upstream);
       const found = neighbors(g, resolve(g, String(args.id)),

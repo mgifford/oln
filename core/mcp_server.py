@@ -192,6 +192,144 @@ def _filtered(rows, args):
         yield record
 
 
+def _bundle_item(root, record):
+    item = _list_item(root, record)
+    for key in ('result', 'relationship'):
+        if record.get(key):
+            item[key] = record[key]
+    return item
+
+
+def _bundle_seeds(rows, args, limit):
+    """The seed records: one requested record, or query/topic/recent results."""
+    record_id = str(args.get('record') or '').strip()
+    if record_id:
+        for record in rows:
+            if record['id'] == record_id:
+                return [record], False
+        raise RpcError(INVALID_PARAMS, f'no approved public record {record_id!r}')
+    topic = str(args.get('topic') or '').strip().lower()
+    candidates = [record for record in rows
+                  if not topic or topic in [str(value).lower()
+                                            for value in record.get('topics') or []]]
+    wanted = _terms(args.get('query', ''))
+    if wanted:
+        scored = []
+        for record in candidates:
+            score, matched = _score(record, wanted)
+            if matched:
+                scored.append((matched, score, record))
+        scored.sort(key=lambda item: (-item[0], -item[1],
+                                      item[2].get('title', '').lower(), item[2]['id']))
+        candidates = [record for _matched, _score_value, record in scored]
+    else:
+        candidates.sort(key=lambda record: (record.get('updated_at')
+                                            or record.get('captured_at') or '',
+                                            record['id']), reverse=True)
+    return candidates[:limit], len(candidates) > limit
+
+
+def _bundle_record_ids(root, seed_ids, depth, limit, known):
+    """Breadth-first record-to-record expansion, bounded by depth and limit."""
+    selected = list(seed_ids)
+    seen = set(selected)
+    if not depth or not selected:
+        return selected[:limit], len(selected) > limit
+    graph = _graph(root)
+    frontier = list(selected)
+    truncated = False
+    for _step in range(depth):
+        next_frontier = []
+        stop = False
+        for record_id in frontier:
+            for item in neighbors(graph, _resolve(graph, record_id),
+                                  limit=LIMITS['neighbors_max']) or []:
+                if item.get('type') != 'record':
+                    continue
+                short = item['id'].rsplit(':', 1)[-1]
+                if short in seen or short not in known:
+                    continue
+                seen.add(short)
+                selected.append(short)
+                next_frontier.append(short)
+                if len(selected) > limit:
+                    truncated = True
+                    stop = True
+                    break
+            if stop:
+                break
+        if stop:
+            break
+        frontier = next_frontier
+    return selected[:limit], truncated
+
+
+def _research_bundle(root, args):
+    rows = _rows(root)
+    limit = _int(args, 'limit', LIMITS['bundle_default'], LIMITS['bundle_max'])
+    depth_value = args.get('depth')
+    depth = (LIMITS['bundle_depth_default'] if depth_value is None
+             else min(max(depth_value, 0), LIMITS['bundle_depth_max']))
+    seeds, seeds_truncated = _bundle_seeds(rows, args, limit)
+    by_id = {record['id']: record for record in rows}
+    selected_ids, expansion_truncated = _bundle_record_ids(
+        root, [record['id'] for record in seeds], depth, limit, by_id)
+    selected_records = [by_id[record_id] for record_id in selected_ids]
+    index = _claims(root)
+    snapshot = _snapshot(root)
+    claim_snapshot = index.get('snapshot_id')
+    if snapshot and claim_snapshot and snapshot != claim_snapshot:
+        raise RpcError(INTERNAL_ERROR,
+                       f'claims.json snapshot {claim_snapshot} does not match '
+                       f'federation snapshot {snapshot}; rebuild the site')
+    selected = set(selected_ids)
+    claims = sorted((entry for entry in index.get('claims') or []
+                     if entry.get('record') in selected), key=lambda entry: entry['id'])
+    claims_truncated = len(claims) > LIMITS['claims_max']
+    claims = claims[:LIMITS['claims_max']]
+    record_level = {}
+    for record_id in selected_ids:
+        evidence = (index.get('record_level_evidence') or {}).get(record_id) or []
+        if evidence:
+            record_level[record_id] = evidence
+    groups = {'questions': 'question', 'experiments': 'experiment',
+              'lessons': 'lesson', 'disagreements': 'disagreement'}
+    grouped = {}
+    for key, kind in groups.items():
+        grouped[key] = [_bundle_item(root, record) for record in selected_records
+                        if record.get('type') == kind]
+    disagreements = [_bundle_item(root, record) for record in selected_records
+                     if record.get('type') != 'disagreement'
+                     and record.get('relationship') == 'normative-disagreement']
+    grouped['disagreements'].extend(disagreements)
+    return {
+        'schema_version': 1,
+        'snapshot': snapshot or claim_snapshot,
+        'query': str(args.get('query') or ''),
+        'topic': str(args.get('topic') or ''),
+        'record': str(args.get('record') or ''),
+        'limits': {'records': limit, 'depth': depth, 'claims': LIMITS['claims_max']},
+        'counts': {
+            'records': len(selected_records),
+            'claims': len(claims),
+            'record_level_evidence': sum(len(items) for items in record_level.values()),
+            'questions': len(grouped['questions']),
+            'experiments': len(grouped['experiments']),
+            'lessons': len(grouped['lessons']),
+            'disagreements': len(grouped['disagreements']),
+        },
+        'truncated': {'records': seeds_truncated or expansion_truncated,
+                      'claims': claims_truncated},
+        'records': [_bundle_item(root, record) for record in selected_records],
+        'claims': claims,
+        'record_level_evidence': record_level,
+        'questions': grouped['questions'],
+        'experiments': grouped['experiments'],
+        'lessons': grouped['lessons'],
+        'disagreements': grouped['disagreements'],
+    }
+
+
 def _topics_payload(root):
     cfg = _cfg(root)
     base = (cfg.get('base_url') or '').rstrip('/')
@@ -378,6 +516,8 @@ def _call(root, name, args):
             'record_url': entry['record_url'],
             'snapshot': index.get('snapshot_id'),
         })
+    if name == 'get_research_bundle':
+        return _text_result(_research_bundle(root, args))
     if name == 'get_neighbors':
         graph = _graph(root)
         found = neighbors(graph, _resolve(graph, args['id']),
@@ -421,7 +561,7 @@ def _call(root, name, args):
 def _read_resource(root, uri):
     rows = _rows(root)
     if uri == 'oln://llms.txt':
-        return llms_text(_cfg(root), rows)
+        return llms_text(_cfg(root), rows, root)
     if uri == 'oln://resources.json':
         return _compact(rows)
     if uri == 'oln://sources.json':
