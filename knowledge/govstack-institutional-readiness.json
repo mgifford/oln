@@ -10,9 +10,9 @@
     "evaluation"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
   "verification_note": "The GovLearn, Enable Package and capacity-building pages, the playbook's maturity-assessment page and the DPG self-assessment landing page were read on 2026-12-04. No Enable Package materials, PAERA content or course content were read. The institutional capability set and the transfer analysis are OLN proposals, not validated instruments.",
   "sources": [
@@ -163,6 +163,16 @@
       "drafted_by": "model",
       "target": "gdhf-2026-pacific-digital-health-academy",
       "note": "Regional capacity-building example; pending upstream."
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-08",
+      "by": "Mike Gifford",
+      "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
+      "needs_review": true
     }
   ]
 }

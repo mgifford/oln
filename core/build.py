@@ -42,6 +42,38 @@ GITHUB_MARK = (
     'aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 '
     '3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>')
 
+COLLAB_CSS = (
+    '.collaboration{margin-block:2.5rem 0;border-block-start:1px solid var(--line);'
+    'padding-block-start:2rem}'
+    '.collaboration-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);'
+    'gap:2rem;align-items:start}'
+    '.collaboration-map{margin:0;padding:1rem;border:1px solid var(--line);border-radius:.8rem;'
+    'background:var(--surface)}'
+    '.collaboration-map svg{display:block;width:100%;height:auto}'
+    '.collaboration-map .connector{stroke:var(--border);stroke-width:2;stroke-dasharray:7 7}'
+    '.collaboration-map .theme-box{fill:var(--soft);stroke:var(--border);stroke-width:1}'
+    '.collaboration-map .center{fill:var(--accent);stroke:var(--accent);stroke-width:2}'
+    '.collaboration-map .theme-title{fill:var(--text);font-size:14px;font-weight:700}'
+    '.collaboration-map .theme-resources{fill:var(--muted);font-size:11px}'
+    '.collaboration-map .center-title{fill:var(--on-accent);font-size:12px;font-weight:700}'
+    '.collaboration-map .emerging{fill:none;stroke:var(--border);stroke-width:1.5;'
+    'stroke-dasharray:4 3}'
+    '.collaboration-map .emerging-mark,.collaboration-map .emerging-label{fill:var(--text);'
+    'font-size:11px}'
+    '.collaboration-themes{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}'
+    '.collaboration-themes h3{margin:0 0 .2rem;font-size:1.05rem}'
+    '.collaboration-themes p{margin:.2rem 0 .35rem}'
+    '.collaboration-resources{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}'
+    '@media(max-width:55rem){.collaboration-layout{grid-template-columns:1fr}'
+    '.collaboration-map{display:none}}'
+    '@media(forced-colors:active){.collaboration-map .theme-box,.collaboration-map .center'
+    '{fill:Canvas;stroke:CanvasText}.collaboration-map .theme-title,.collaboration-map'
+    ' .theme-resources,.collaboration-map .center-title,.collaboration-map .emerging-mark,'
+    '.collaboration-map .emerging-label{fill:CanvasText}.collaboration-map .connector,'
+    '.collaboration-map .emerging{stroke:CanvasText}}'
+)
+
+
 CSS = TOKENS_CSS + (
     '*{box-sizing:border-box}'
     'html{scroll-padding-block-start:1.5rem}'
@@ -183,6 +215,9 @@ CSS = TOKENS_CSS + (
     '.record-main img{max-width:100%;height:auto;border-radius:.7rem}'
     '.needs-review{border:2px solid var(--warn-text);background:var(--warn);'
     'color:var(--warn-text);border-radius:.6rem;padding:.7rem .9rem}'
+    '.library,.library *{min-width:0}'
+    '.library,.library h2,.library h3,.library p,.library a,.library li,'
+    '.record-list,.record-list li,.record-list a{overflow-wrap:anywhere}'
     '.record-list{list-style:none;margin:0;padding:0}'
     '.record-list li{padding:1rem 1.1rem;margin-block-start:.75rem;background:var(--surface);'
     'border:1px solid var(--line);border-radius:.8rem}'
@@ -255,6 +290,126 @@ CSS = TOKENS_CSS + (
     '@media print{.site-header,.site-footer,.theme-control,.skip{display:none}'
     'body{background:#fff;color:#000}a{color:#000}.page-head,.page-body{padding:0}}'
 )
+
+
+def _learning_collaboration(root, rows):
+    """Build the collaboration themes from config, resolving record labels from public rows."""
+    path = Path(root) / 'config' / 'learning-themes.json'
+    if not path.is_file():
+        return ''
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return ''
+    themes = data.get('themes') or []
+    if not isinstance(themes, list):
+        return ''
+    records = {record['id']: record for record in rows}
+    resolved = []
+    for theme in themes:
+        if not isinstance(theme, dict) or not theme.get('id') or not theme.get('label'):
+            continue
+        resources = []
+        for item in theme.get('resources') or []:
+            if not isinstance(item, dict):
+                continue
+            if item.get('record'):
+                record = records.get(item['record'])
+                if not record:
+                    continue
+                resources.append((record.get('title') or item['record'],
+                                  f'records/{item["record"]}/index.html',
+                                  item.get('display') or record.get('title') or item['record']))
+            elif item.get('label') and item.get('url'):
+                resources.append((item['label'], item['url'], item['label']))
+        questions = []
+        for question_id in theme.get('questions') or []:
+            question = records.get(question_id)
+            if question and question.get('type') == 'question':
+                questions.append((question.get('title') or question_id,
+                                  f'records/{question_id}/index.html'))
+        resolved.append({'id': theme['id'], 'label': theme['label'],
+                         'description': theme.get('description', ''),
+                         'resources': resources, 'questions': questions})
+    if not resolved:
+        return ''
+
+    positions = [(110, 82), (510, 82), (95, 268), (525, 268), (310, 448)]
+    lines, boxes = [], []
+    for index, theme in enumerate(resolved[:5]):
+        x, y = positions[index]
+        lines.append(f'<line class="connector" x1="310" y1="252" x2="{x}" y2="{y}" />')
+        first = [short for _label, _url, short in theme['resources'][:2]]
+        short = ' · '.join(first)
+        if len(short) > 26:
+            short = short[:23].rstrip() + '…'
+        boxes.append(
+            f'<g><rect class="theme-box" x="{x - 95}" y="{y - 34}" width="190" height="68" rx="12" />'
+            f'<text class="theme-title" x="{x}" y="{y - 10}" text-anchor="middle">{esc(theme["label"])}</text>'
+            f'<text class="theme-resources" x="{x}" y="{y + 12}" text-anchor="middle">{esc(short)}</text></g>')
+    emerging = data.get('emerging') or []
+    emerging_nodes = ''
+    if emerging:
+        emerging_nodes = (
+            '<g><circle class="emerging" cx="42" cy="34" r="12" />'
+            '<text class="emerging-mark" x="42" y="39" text-anchor="middle">+</text>'
+            f'<text class="emerging-label" x="62" y="39">{esc(str(emerging[0]))}</text>'
+            '<circle class="emerging" cx="578" cy="34" r="12" />'
+            '<text class="emerging-mark" x="578" y="39" text-anchor="middle">+</text>'
+            f'<text class="emerging-label" x="558" y="39" text-anchor="end">{esc(str(emerging[-1]))}</text></g>')
+    svg = (
+        '<svg viewBox="0 0 620 500" role="presentation" focusable="false">'
+        + ''.join(lines)
+        + '<circle class="center" cx="310" cy="252" r="58" />'
+        '<text class="center-title" x="310" y="244" text-anchor="middle">OPEN LEARNING</text>'
+        '<text class="center-title" x="310" y="262" text-anchor="middle">NETWORK</text>'
+        + ''.join(boxes) + emerging_nodes + '</svg>')
+
+    items = []
+    for theme in resolved:
+        resource_items = ''.join(
+            f'<li><a href="{esc(url)}">{esc(label)}</a></li>'
+            for label, url, _short in theme['resources'])
+        question_items = ''.join(
+            f'<li><a href="{esc(url)}">{esc(label)}</a></li>'
+            for label, url in theme['questions'])
+        items.append(
+            f'<li id="theme-{esc(theme["id"])}"><h3>{esc(theme["label"])}</h3>'
+            f'<p>{esc(theme["description"])}</p>'
+            + (f'<ul class="collaboration-resources">{resource_items}</ul>' if resource_items else '')
+            + (f'<p class="meta">Related questions</p><ul class="collaboration-resources">'
+               f'{question_items}</ul>' if question_items else '')
+            + '</li>')
+    perspective = data.get('perspective_note') or (
+        'These are initial research interests; they are not a permanent taxonomy or an '
+        'endorsement of every listed resource.')
+    return (
+        '<section class="collaboration" aria-labelledby="collaboration-heading">'
+        '<h2 id="collaboration-heading">Where we could learn together</h2>'
+        '<p>The Open Learning Network helps people discover shared research interests and '
+        'opportunities for collaboration. These initial themes reflect the interests of the '
+        'founding contributor. They will evolve as other people and communities participate.</p>'
+        '<div class="collaboration-layout">'
+        f'<figure class="collaboration-map" aria-hidden="true">{svg}</figure>'
+        f'<ul class="collaboration-themes">{"".join(items)}</ul></div>'
+        f'<p class="meta">{esc(perspective)} The dashed connections are possible collaboration, '
+        'not formal partnerships. <a href="contribute.html">Suggest a question, correction or '
+        'new theme.</a></p></section>')
+
+
+def _learning_page(cfg, rows, cards, preview, root, audience='public'):
+    items = ''.join(
+        f'<li><a href="{esc(href)}">{esc(label)}</a> — {esc(description)}</li>'
+        for href, label, description in cards)
+    body = (_learning_collaboration(root, rows)
+            + '<h2>Learning views</h2>'
+            f'<ul class="record-list">{items}</ul>')
+    return _page(cfg, 'Learning', body, 'Learning', preview, '', audience, heading='Learning',
+                 lede='Claims, questions, experiments, lessons, guides, skills, events and the '
+                      'places where knowledge is still missing or contested.',
+                 description='Learning views, open questions and evolving opportunities for '
+                             'collaboration across the Open Learning Network.',
+                 extra_css=COLLAB_CSS)
 
 
 def _landing(cfg, title, lede, links, preview, prefix=''):
@@ -380,7 +535,7 @@ def _footer(cfg, current, preview, prefix, repo, note):
         ('This site', [
             (f'{prefix}about.html', 'About', current == 'About'),
             (f'{prefix}about.html#how-this-site-works', 'How this site works', False),
-            (f'{prefix}about.html#accessibility', 'Accessibility', False),
+            (f'{prefix}accessibility.html', 'Accessibility', current == 'Accessibility'),
             (f'{prefix}governance.html', 'Governance and review', current == 'Governance'),
             (f'{prefix}contribute.html', 'Contribute', current == 'Contribute'),
         ]),
@@ -416,7 +571,7 @@ AUDIENCE_NOTE = {
 def _page(cfg, title, body, current, preview, prefix='', audience='public',
           description=None, canonical=None, heading=None, jsonld=None,
           page_type='website', published=None, modified=None, alternates=None,
-          noindex=False, lede=None, breadcrumb=''):
+          noindex=False, lede=None, breadcrumb='', extra_css=''):
     """One static page.
 
     Metadata is generated from the same values the page renders.  ``canonical`` is the
@@ -476,7 +631,7 @@ def _page(cfg, title, body, current, preview, prefix='', audience='public',
     if modified:
         head.append(f'<meta property="article:modified_time" content="{esc(modified)}">')
     head.append(f'<title>{esc(title)}</title>')
-    head.append(f'<style>{CSS}</style>')
+    head.append(f'<style>{CSS}{extra_css}</style>')
     if jsonld:
         blocks = jsonld if isinstance(jsonld, list) else [jsonld]
         for block in blocks:
@@ -549,10 +704,10 @@ def _about_page(cfg, preview, audience='public'):
         '<li>Raw records and the graph are available as JSON and Markdown, but the '
         '<a href="api/index.html">MCP, API and data page</a> is the place to start.</li></ul>'
         '<h2 id="accessibility">Accessibility</h2>'
-        '<p>The site targets WCAG 2.2 AA. It uses native HTML, visible focus, no required '
-        'JavaScript and no external assets. Automated axe checks have found no violations on '
-        'the pages tested, but that is not a conformance claim; keyboard and screen-reader '
-        f'testing are still needed. See {status}.</p>'
+        '<p>The site targets WCAG 2.2 AA and pursues applicable Level AAA criteria where '
+        'practical. It uses native HTML, visible focus, no required JavaScript and no '
+        'external assets. Automated checks are not a conformance claim; keyboard and '
+        f'screen-reader testing are still needed. See the <a href="accessibility.html">accessibility policy</a> and {status}.</p>'
         '<h2>Start here</h2>'
         f'<ul class="record-list">{cards}</ul>'
         '<h2>Licensing</h2>'
@@ -2114,12 +2269,30 @@ def _questions_page(cfg, rows, registry, preview, audience='public'):
             continue
         known.add(status)
         parts.append(f'<h2>{label} ({len(group)})</h2><ul class="record-list">')
+        titles = {item['id']: item.get('title', item['id']) for item in rows}
         for record in group:
+            related = [titles[item] for item in record.get('related') or [] if item in titles]
+            related_html = ''
+            if related:
+                related_html = ('<p class="meta">Related: ' + ', '.join(
+                    f'<a href="records/{esc(item)}/">{esc(titles[item])}</a>'
+                    for item in record.get('related') or [] if item in titles) + '</p>')
+            next_step = record.get('next_steps')
+            owner = record.get('owner') or record.get('maintainer')
             parts.append(
-                f'<li><a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
+                f'<li id="question-{esc(record["id"])}">'
+                f'<a href="records/{esc(record["id"])}/">{esc(record.get("title", ""))}</a> '
                 f'<span class="meta">({esc(status.replace("-", " "))} · '
                 f'{esc(record.get("verification", "unverified").replace("-", " "))})</span>'
-                f'<p>{esc(record.get("summary", ""))}</p>{_learning_topics(record, registry)}</li>')
+                f'<p>{esc(record.get("summary", ""))}</p>{_learning_topics(record, registry)}'
+                f'<p class="meta">{len(record.get("sources") or [])} sources · '
+                f'{len(record.get("evidence") or [])} public evidence items · '
+                f'<a href="contribute.html">contribute evidence or a correction</a></p>'
+                + (f'<p><strong>Possible next step:</strong> {esc(next_step)}</p>' if next_step else '')
+                + related_html
+                + ('' if owner else '<p class="meta">Open for collaboration; no responsible '
+                   'contributor is recorded.</p>')
+                + '</li>')
         parts.append('</ul>')
     for status in sorted(set(grouped) - known):
         group = grouped[status]
@@ -2387,6 +2560,7 @@ def llms_text(cfg, rows, root=ROOT):
                          'demonstrator, not a finding')
     if repo:
         lines += [f'- [Repository]({repo}) · [Governance]({path("governance.html")}) · '
+                  f'[Accessibility]({path("accessibility.html")}) · '
                   f'[Agent guide]({repo}/blob/main/AGENTS.md) · '
                   f'[MCP guide]({repo}/blob/main/docs/MCP.md)',
                   f'- [Fabric interop]({repo}/blob/main/docs/FABRIC.md): try a reviewed '
@@ -2927,10 +3101,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     if authoring:
         learning_cards.insert(0, ('authoring.html', 'Accessible clinical authoring',
                                   'a draft demonstrator, not a finding'))
-    (out / 'learning.html').write_text(_landing(
-        cfg, 'Learning', 'Claims, questions, experiments, lessons, guides, skills, events '
-        'and the places where knowledge is still missing or contested.',
-        learning_cards, preview), encoding='utf-8')
+    (out / 'learning.html').write_text(_learning_page(
+        cfg, rows, learning_cards, preview, root, audience), encoding='utf-8')
     repository = esc(cfg.get('repository', ''))
     governance_file = Path(root) / 'governance' / 'GOVERNANCE.md'
     if governance_file.is_file():
@@ -2952,6 +3124,21 @@ def build(root=ROOT, preview=False, audience='public', out=None):
              'review differs from verification.',
         description='How this node is governed: review, evidence, privacy, licensing and AI.',
         canonical=None if preview else discovery.site_url(cfg, 'governance.html'),
+        noindex=preview), encoding='utf-8')
+    accessibility_file = Path(root) / 'docs' / 'ACCESSIBILITY.md'
+    if accessibility_file.is_file():
+        accessibility_html = markdown_to_html(accessibility_file.read_text(encoding='utf-8'))
+    else:
+        accessibility_html = ('<p>This node has no separate accessibility policy yet; it '
+                              'targets WCAG 2.2 AA and makes no conformance claim.</p>')
+    (out / 'accessibility.html').write_text(_page(
+        cfg, 'Accessibility', accessibility_html, 'Accessibility', preview, '',
+        heading='Accessibility',
+        lede='The accessibility target, the criteria pursued beyond it, the evidence we keep '
+             'and the claims we do not make.',
+        description='OLN accessibility policy: WCAG 2.2 AA baseline, applicable AAA criteria, '
+                    'ATAG and sustainability principles, evidence and limits.',
+        canonical=None if preview else discovery.site_url(cfg, 'accessibility.html'),
         noindex=preview), encoding='utf-8')
     (out / 'about.html').write_text(_about_page(cfg, preview, audience), encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
@@ -3125,6 +3312,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                    (discovery.site_url(cfg, 'gaps.html'), latest),
                    (discovery.site_url(cfg, 'contribute.html'), latest),
                    (discovery.site_url(cfg, 'governance.html'), latest),
+                   (discovery.site_url(cfg, 'accessibility.html'), latest),
                    (discovery.site_url(cfg, 'events/'), latest),
                    (discovery.site_url(cfg, 'guides/'), latest),
                    (discovery.site_url(cfg, 'skills/'), latest)]

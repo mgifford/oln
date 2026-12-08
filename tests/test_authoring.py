@@ -36,7 +36,7 @@ class TestAuthoringDemonstrator(unittest.TestCase):
         ])
         page = (root / 'site/authoring.html').read_text(encoding='utf-8')
         self.assertIn('<h1>Accessible clinical authoring</h1>', page)
-        self.assertIn('Draft demonstrator. Not a finding', page)
+        self.assertIn('Maintainer-approved draft', page)
         self.assertIn('Checklist and linked evidence', page)
         self.assertIn('Method', page)
         self.assertIn('Experiment', page)

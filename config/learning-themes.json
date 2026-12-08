@@ -1,0 +1,130 @@
+{
+  "perspective": "founding-contributor",
+  "perspective_note": "These are the founding contributor's current research interests, not a permanent taxonomy, a statement of network-wide priorities or an endorsement of every listed resource.",
+  "relationship": "potential-collaboration",
+  "updated_at": "2026-12-08",
+  "themes": [
+    {
+      "id": "inclusive-infrastructure",
+      "label": "Inclusive infrastructure",
+      "description": "Accessibility, inclusive design and environmental sustainability in public services.",
+      "resources": [
+        {
+          "record": "accessibility-md",
+          "display": "ACCESSIBILITY.md"
+        },
+        {
+          "record": "wsg",
+          "display": "WSG"
+        },
+        {
+          "label": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/"
+        },
+        {
+          "label": "ATAG 2.0",
+          "url": "https://www.w3.org/WAI/standards-guidelines/atag/"
+        }
+      ]
+    },
+    {
+      "id": "conformance-evidence",
+      "label": "Conformance evidence",
+      "description": "Requirements traceability, reproducible test evidence and interoperability testing.",
+      "resources": [
+        {
+          "record": "open-scans",
+          "display": "Open Scans"
+        },
+        {
+          "record": "vital-core",
+          "display": "Vital Core"
+        },
+        {
+          "record": "practice-pair-axe-with-a-tab-walk",
+          "display": "Axe + Tab walk"
+        },
+        {
+          "label": "ACT Rules",
+          "url": "https://www.w3.org/WAI/standards-guidelines/act/"
+        }
+      ],
+      "questions": [
+        "oln-automated-checks-question"
+      ]
+    },
+    {
+      "id": "health-infrastructure",
+      "label": "Health infrastructure",
+      "description": "Where horizontal digital public infrastructure meets clinical standards and health software.",
+      "resources": [
+        {
+          "record": "who-dpi-h-reference-architecture",
+          "display": "WHO/ITU DPI-H"
+        },
+        {
+          "record": "openehr",
+          "display": "openEHR"
+        },
+        {
+          "record": "fhir-openehr-shared-vocabulary",
+          "display": "FHIR + openEHR"
+        },
+        {
+          "record": "who-smart-guidelines",
+          "display": "WHO SMART"
+        }
+      ]
+    },
+    {
+      "id": "responsible-procurement",
+      "label": "Responsible procurement",
+      "description": "Institutional readiness, supplier evaluation, long-term cost and contractual acceptance evidence.",
+      "resources": [
+        {
+          "record": "procurement-ditap",
+          "display": "DITAP"
+        },
+        {
+          "record": "dpg-maturity-assessment",
+          "display": "DPG maturity"
+        },
+        {
+          "record": "procurement-open-practice",
+          "display": "Open procurement"
+        },
+        {
+          "label": "DPG Standard",
+          "url": "https://digitalpublicgoods.net/standard/"
+        }
+      ]
+    },
+    {
+      "id": "open-source-stewardship",
+      "label": "Open source stewardship",
+      "description": "Upstream contribution, shared maintenance, funding and community sustainability.",
+      "resources": [
+        {
+          "record": "gov-oss-governance-funding",
+          "display": "OSS governance"
+        },
+        {
+          "record": "open-source-guides",
+          "display": "OS Guides"
+        },
+        {
+          "record": "openimis",
+          "display": "openIMIS"
+        },
+        {
+          "label": "CHAOSS",
+          "url": "https://chaoss.community/"
+        }
+      ]
+    }
+  ],
+  "emerging": [
+    "New interests",
+    "New contributors"
+  ]
+}

@@ -27,7 +27,7 @@ Snapshot: https://example.org/snapshot.json
 - [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
 - [Agent instructions](https://example.org/agents.md) · [API and AI access](https://example.org/api/)
 
-- [Repository](https://example.org/node) · [Governance](https://example.org/governance.html) · [Agent guide](https://example.org/node/blob/main/AGENTS.md) · [MCP guide](https://example.org/node/blob/main/docs/MCP.md)
+- [Repository](https://example.org/node) · [Governance](https://example.org/governance.html) · [Accessibility](https://example.org/accessibility.html) · [Agent guide](https://example.org/node/blob/main/AGENTS.md) · [MCP guide](https://example.org/node/blob/main/docs/MCP.md)
 - [Fabric interop](https://example.org/node/blob/main/docs/FABRIC.md): try a reviewed guidance sheet as a Fabric pattern, and what is not tested.
 
 ## MCP

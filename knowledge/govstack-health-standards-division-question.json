@@ -11,10 +11,10 @@
     "digital-public-infrastructure"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
   "verification_note": "The cited public sources were read on 2026-12-04. The question is framed by OLN; no interview or experiment was conducted, and no answer is claimed.",
   "sources": [
@@ -57,13 +57,19 @@
     "who-smart-guidelines",
     "health-open-health-stack"
   ],
-  "next_steps": "Draft a responsibility matrix for one health service and mark the authoritative artefact at each seam. Test a consent and identity flow across GovStack, FHIR and a health registry. Ask WHO and GovStack whether a mapping is planned. On merge, compare this question with the upstream `govstack-health-relationships` question and merge or cross-link them so OLN does not carry two versions of the same inquiry.",
+  "next_steps": "Draft a responsibility matrix for one health service and mark the authoritative artefact at each seam. Test a consent and identity flow across GovStack, FHIR and a health registry. Ask WHO and GovStack whether a mapping is planned. Compare this question with the upstream `govstack-health-relationships` question and merge or cross-link them so OLN does not carry two versions of the same inquiry.",
   "assisted_by": [
     {
       "tool": "DeepSeek Harness",
       "model": "deepseek-flash",
       "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Removed stale branch language during the 2026-12-08 A3 review; did not verify or approve the record",
+      "at": "2026-12-08"
     }
   ],
   "relations": [
@@ -90,6 +96,16 @@
       "drafted_by": "model",
       "target": "fhir-openehr-shared-vocabulary",
       "note": "The shared-vocabulary question is part of this division."
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-08",
+      "by": "Mike Gifford",
+      "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
+      "needs_review": true
     }
   ]
 }

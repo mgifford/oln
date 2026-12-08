@@ -285,10 +285,11 @@ def run(site, chrome, json_out=None):
         for name, body in probes.items():
             if name == 'reflow':
                 candidates = ['index.html', 'search.html',
-                              'records/occ-terminology-architecture/',
+                              'records/occ-terminology-architecture/', 'records/govstack/',
                               'events/gdhf-2026.html', 'topics/health.html',
                               'claims.html', 'questions.html', 'experiments.html',
-                              'lessons.html', 'authoring.html']
+                              'lessons.html', 'authoring.html',
+                              'learning.html', 'accessibility.html']
                 pages = [page for page in candidates
                          if (site / page).is_file()
                          or (site / page / 'index.html').is_file()]

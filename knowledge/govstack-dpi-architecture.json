@@ -11,9 +11,9 @@
     "open-source"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "verification": "unverified",
   "verification_note": "The architecture, building-blocks, principles, interoperability and DPI playbook pages were read on 2026-12-04. The building-block list is the 26Q1.3 release list; individual building-block specifications were not read. The horizontal-versus-healthcare distinction is OLN's reading, not a GovStack taxonomy.",
   "sources": [
@@ -137,13 +137,19 @@
     "gov-oss-digital-public-goods",
     "health-open-health-stack"
   ],
-  "next_steps": "Read the Identity, Consent, Information Mediator and Payments building-block specifications to test whether the horizontal-capability list holds in detail. Ask GovStack how a national interoperability framework is expected to adopt the architecture, and find a published example. On merge, relate this record to the upstream `govstack-building-blocks` map with a `complements` relation, and use the 81-repository inventory in `reports/repositories/govstack.json` when checking licences and maintenance.",
+  "next_steps": "Read the Identity, Consent, Information Mediator and Payments building-block specifications to test whether the horizontal-capability list holds in detail. Ask GovStack how a national interoperability framework is expected to adopt the architecture, and find a published example. Relate this record to the upstream `govstack-building-blocks` map with a `complements` relation, and use the 81-repository inventory in `reports/repositories/govstack.json` when checking licences and maintenance.",
   "assisted_by": [
     {
       "tool": "DeepSeek Harness",
       "model": "deepseek-flash",
       "role": "Read the cited architecture, building-block, principle and DPI pages, drafted the record and the horizontal-versus-clinical distinction; did not verify or approve it",
       "at": "2026-12-04"
+    },
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Removed stale branch language during the 2026-12-08 A3 review; did not verify or approve the record",
+      "at": "2026-12-08"
     }
   ],
   "relations": [
@@ -154,6 +160,16 @@
       "drafted_by": "model",
       "target": "govstack-building-blocks",
       "note": "Architecture and scope limits alongside the block map."
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-08",
+      "by": "Mike Gifford",
+      "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
+      "needs_review": true
     }
   ]
 }

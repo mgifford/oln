@@ -37,9 +37,19 @@
     {
       "url": "/_axe_width_learning.html",
       "violations": [],
-      "passes": 25,
+      "passes": 26,
       "incomplete": 0,
       "page": "learning.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": 320
+    },
+    {
+      "url": "/_axe_width_accessibility.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "accessibility.html",
       "theme": "light",
       "forced_colours": false,
       "width": 320
@@ -57,7 +67,7 @@
     {
       "url": "/_axe_width_questions.html",
       "violations": [],
-      "passes": 24,
+      "passes": 25,
       "incomplete": 0,
       "page": "questions.html",
       "theme": "light",
@@ -115,6 +125,16 @@
       "width": 320
     },
     {
+      "url": "/records/govstack/_axe_width_index.html",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 0,
+      "page": "records/govstack/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": 320
+    },
+    {
       "url": "/topics/_axe_width_health.html",
       "violations": [],
       "passes": 25,
@@ -156,7 +176,7 @@
     }
   ],
   "summary": {
-    "pages": 14,
+    "pages": 16,
     "violations": 0,
     "pages_with_violations": 0
   }
