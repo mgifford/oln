@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "mcp-probe",
-  "probed_at": "2026-12-07",
+  "probed_at": "2026-12-08",
   "note": "Lists what the server advertised when probed. No tool was called.",
   "url": "https://oln-mcp.mike-gifford.workers.dev/mcp",
   "transport": "streamable-http",
@@ -27,7 +27,7 @@
     "1900-01-01": "2025-11-25"
   },
   "lists": {
-    "tools": "14 listed",
+    "tools": "15 listed",
     "resources": "6 listed",
     "prompts": "error -32601: Method not found"
   },
@@ -139,6 +139,24 @@
       ],
       "description_length": 149,
       "description_sha256": "sha256:3c3de3338b2428cd7a519d8f54d3a22d28d05b62feec11d609662fb55d230688",
+      "writes": false
+    },
+    {
+      "name": "get_research_bundle",
+      "title": "",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "open_world_hint": false,
+      "arguments": [
+        "depth",
+        "limit",
+        "query",
+        "record",
+        "topic"
+      ],
+      "required": [],
+      "description_length": 305,
+      "description_sha256": "sha256:3e46f69f9d3a69b519d4324310c71bde34cbc4c07d997c02bacf31556132be44",
       "writes": false
     },
     {
@@ -286,5 +304,5 @@
   ],
   "prompts": [],
   "errors": [],
-  "fingerprint": "sha256:c7a571d1bce9b42402a1ee3ba924e7947918c4c3334bf8c897a13292d12e9796"
+  "fingerprint": "sha256:5d43e1c1883456a14d776a62937c81f784f2251f08d1c72d3c2e30f40d823729"
 }

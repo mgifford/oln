@@ -8,7 +8,7 @@ Approved public records can be read over the Model Context Protocol in two ways:
 | Transport | stdio JSON-RPC | Streamable HTTP at `/mcp` |
 | Reads | the repository's records, as the build does | the files the node publishes |
 | Needs | a clone and Python 3.9+, no dependencies | nothing: a URL |
-| Status | in use | deployed; passed `npm run verify` on 2 December 2026 and advertised in `config/node.json` |
+| Status | in use | deployed with 15 tools; passed `npm run verify` on 8 December 2026; published to the MCP Registry under the configured `discovery.server_name` (version 0.7.0) |
 
 Both serve the same tools, resources, limits and answers. The interface is defined once in
 [`schemas/mcp-tools.json`](../schemas/mcp-tools.json), and both servers are tested against the
@@ -28,9 +28,12 @@ same fixtures in `tests/fixtures/mcp/` (see [Keeping them the same](#keeping-the
 - OLN project-specific manifest: `/discovery.json`
 - Minimal client configuration: `/mcp.json`
 
-The Server Card is an experimental extension, not an accepted MCP standard. `server.json` is
-prepared for the official MCP Registry but is **not published** until namespace authentication
-and a reviewed registration are complete. See [NODE-DISCOVERABILITY.md](NODE-DISCOVERABILITY.md) for setup; this node's audit is in `docs/DISCOVERABILITY.md`.
+The Server Card is an experimental extension, not an accepted MCP standard. `server.json` was
+published to the official MCP Registry on 8 December 2026 under the configured
+`discovery.server_name`; the registry is in preview, and publication verifies namespace
+ownership, not that the remote endpoint is healthy. See
+[NODE-DISCOVERABILITY.md](NODE-DISCOVERABILITY.md) for setup; this node's audit is in
+`docs/DISCOVERABILITY.md`.
 
 ## Local server
 
@@ -161,9 +164,8 @@ live endpoints still returned 404 while the PR was open.
 | `get_claim_evidence` | `id` | one claim's supporting, challenging and informing evidence |
 | `get_research_bundle` | optional `query`, `topic`, `record`, `limit` (5, at most 10), `depth` (1, at most 2) | one snapshot's records, claims, record-level evidence, questions, experiments, lessons and disagreements, with truncation flags |
 
-The local server and the Worker code load the 15-tool contract. The live Worker still lists 14
-until it is redeployed; `llms.txt` intentionally reflects the deployed list, so
-`get_research_bundle` is not advertised there yet.
+The local server and the Worker load the 15-tool contract. The deployed Worker and the static
+`llms.txt` both list all 15 tools, including `get_research_bundle`.
 
 Every tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` and
 `openWorldHint: false` in the shared contract, so a client can tell from discovery that a call

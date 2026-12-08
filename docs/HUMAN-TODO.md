@@ -246,7 +246,7 @@ a live count.
 - Update or close issue #45; its "8 staged updates" is now 7.
 - Keyboard walk and at least one screen-reader pass on `/`, `/api/`, a record page and the
   topics index. The axe run is not a conformance claim.
-- Owner actions: origin-root `robots.txt` and sitemap, GitHub repository topics, MCP Registry
+- Owner actions: origin-root `robots.txt` and sitemap, GitHub repository topics; MCP Registry is published
   publication, and the 660 KB homepage decision.
 
 An agent must not tick this item or choose the next milestone for the owner.

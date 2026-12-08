@@ -23,7 +23,7 @@ release.
 | Tests | 547 |
 | Validation | 0 errors, 1 known terminology warning |
 | Site | 187 pages; homepage 84,107 B (20,548 B gzip); sitemap 177 URLs |
-| MCP | 15 tools in the shared contract; local stdio lists 15; the deployed Worker still lists 14 until redeployed |
+| MCP | 15 tools in the shared contract and deployed Worker; MCP Registry `io.github.mgifford/oln@0.7.0` active |
 
 ## Start here
 
@@ -47,9 +47,9 @@ python3 scripts/retrieval_quality.py
 3. **B4 review.** The owner approved `/authoring.html` as a draft on 2026-12-08; a clinician and
    an accessibility practitioner still need to review it before use with patients. See item 9 in
    `docs/HUMAN-TODO.md`.
-4. **Track D — owner release.** Keyboard and screen-reader pass, full 200/400% zoom and a visual
-   forced-colours review; redeploy the 15-tool Worker (Cloudflare authentication is not available
-   in this session); publish to the MCP Registry (namespace authentication is not available).
+4. **Track D — remaining manual review.** The 15-tool Worker is deployed and verified, and the MCP
+   Registry entry is active. Keyboard and screen-reader testing, full 200/400% zoom and a visual
+   forced-colours review still need a person.
 5. **A4/A5 and pruning.** 15 non-GovStack records remain pending. PRs #120 and #121 are merged.
    Review merged local branches and stashes before deleting; the older unmerged branches
    (`backup/local-main-surfaces-20261204`, `content/review-block-2026-12-05`,
@@ -63,7 +63,7 @@ python3 scripts/retrieval_quality.py
 - The claims, questions, experiments, lessons and authoring pages had 0 axe violations on
   2026-12-08 in light, dark and forced-colours modes at 1280px and light at 320px; they have
   not had a screen-reader pass.
-- The live Worker is one contract release behind (14 tools versus 15) until redeployed.
+- The Worker and registry are current at 15 tools; keyboard/screen-reader and full-zoom review remain.
 - A3 has no approvals. The compliance `-1` code, the mapping between the two compliance models
   and the licence of individual GovStack draft repositories remain unresolved.
 - The accessibility policy is a target, not a conformance claim. Keyboard and screen-reader

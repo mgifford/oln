@@ -1,7 +1,7 @@
 {
   "_note": "What the deployed MCP server returned to initialize and tools/list, copied from its replies. The build writes .well-known/mcp.json and the llms.txt tool list from it. This can lag schemas/mcp-tools.json until the Worker is redeployed. After a deploy, run `python3 scripts/oln.py mcp-probe <endpoint>` and copy the new replies here; the tests check every field against that probe report.",
   "endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
-  "observed_at": "2026-12-07",
+  "observed_at": "2026-12-08",
   "probe_report": "reports/mcp/oln-mcp.mike-gifford.workers.dev.json",
   "server": {
     "name": "oln",
@@ -40,6 +40,10 @@
     {
       "name": "get_record",
       "description": "Get one approved public record by id. The result includes the record fields, its canonical public URL, a citation object and the current snapshot id."
+    },
+    {
+      "name": "get_research_bundle",
+      "description": "Assemble one bounded research bundle from one snapshot: records matching a query, topic or record id, their claims and record-level evidence, and the questions, experiments, lessons and disagreements among them. Depth adds record-to-record graph neighbours. The result is structured data, not a narrative."
     },
     {
       "name": "get_source",
