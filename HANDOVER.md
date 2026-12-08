@@ -17,7 +17,7 @@ release.
 
 | Item | State |
 |---|---|
-| Branch | `content/a3-govstack-review-2026-12-08`, based on `main` (`bb21928`); pushed and open as PR #121 |
+| Branch | `main` at `9de648b`; PR #121 merged and the Pages site deployed |
 | Records | 146: 130 approved, 16 pending (30 GovStack published with `needs_review`; 1 GovStack framework and 15 other records still pending) |
 | Staged updates | 0 |
 | Tests | 547 |
@@ -43,17 +43,17 @@ python3 scripts/retrieval_quality.py
 1. **A3 — review the published `needs_review` records.** 30 records were published with
    `needs_review` on 2026-12-08; the 12 questions remain open. `govstack-evaluation-framework`
    remains pending. Clearing the labels is a human decision after the remaining checks.
-2. **PR #121 publishes this work.** Main was `bb21928` before the PR. PR #120 is already merged.
+2. **PR #121 is merged.** Main is `9de648b`; the Pages site is deployed with 130 approved records. PR #120 was already merged.
 3. **B4 review.** The owner approved `/authoring.html` as a draft on 2026-12-08; a clinician and
    an accessibility practitioner still need to review it before use with patients. See item 9 in
    `docs/HUMAN-TODO.md`.
 4. **Track D — owner release.** Keyboard and screen-reader pass, full 200/400% zoom and a visual
    forced-colours review; redeploy the 15-tool Worker (Cloudflare authentication is not available
    in this session); publish to the MCP Registry (namespace authentication is not available).
-5. **A4/A5 and pruning.** 15 non-GovStack records remain pending. The PR #120 branch is merged. Review merged local branches and stashes
-   before deleting; the older unmerged branches (`backup/local-main-surfaces-20261204`,
-   `content/review-block-2026-12-05`, `discoverability/public-record-urls` and
-   `feat/search-page`) still need separate decisions.
+5. **A4/A5 and pruning.** 15 non-GovStack records remain pending. PRs #120 and #121 are merged.
+   Review merged local branches and stashes before deleting; the older unmerged branches
+   (`backup/local-main-surfaces-20261204`, `content/review-block-2026-12-05`,
+   `discoverability/public-record-urls` and `feat/search-page`) still need separate decisions.
 
 ## Limits recorded
 
