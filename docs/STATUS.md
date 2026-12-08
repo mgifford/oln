@@ -100,9 +100,9 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   words, paths, URNs and bare URLs in record text overflowed by up to 78px. A second axe-core
   run on 2026-12-08 covered 14 representative pages, including the new claims, questions,
   experiments, lessons, authoring and learning pages: 0 violations at 1280px in light, dark and
-  forced-colours modes, WCAG 2.0-2.2 A/AA. The forced-colours run excludes `color-contrast`
+  forced-colours modes and at 320px in light mode, WCAG 2.0-2.2 A/AA. The forced-colours run excludes `color-contrast`
   because system colours are not measurable. No keyboard walk, screen reader or participant
-  testing; the new pages were not scanned at 320px with axe. No conformance claim is made. Raw result:
+  testing; the new pages were not scanned at 320px in dark or forced-colours modes. No conformance claim is made. Raw result:
   `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
@@ -151,6 +151,7 @@ Optional browser smoke (needs Chrome or Chromium; skipped otherwise):
 python3 scripts/browser_smoke.py --json reports/browser-smoke-2026-12-07.json
 python3 scripts/retrieval_quality.py
 python3 scripts/axe_scan.py --axe local/axe.min.js
+python3 scripts/axe_scan.py --axe local/axe.min.js --width 320
 python3 scripts/axe_scan.py --axe local/axe.min.js --theme dark
 python3 scripts/axe_scan.py --axe local/axe.min.js --forced-colours
 ```

@@ -7,6 +7,7 @@ axe-core 4.14.0):
     curl -o local/axe.min.js https://unpkg.com/axe-core@4.14.0/axe.min.js
     python3 scripts/oln.py build
     python3 scripts/axe_scan.py --axe local/axe.min.js
+    python3 scripts/axe_scan.py --axe local/axe.min.js --width 320
 
 The scan runs the WCAG 2.0-2.2 A/AA tags. It is an automated check, not a
 conformance claim and not a substitute for keyboard or screen-reader testing.
@@ -84,38 +85,69 @@ def dump_dom(chrome, url, extra=(), budget=20000):
     return result.stdout
 
 
-def scan_page(chrome, base, site, page, axe_source, theme=None, forced=False):
+def scan_page(chrome, base, site, page, axe_source, theme=None, forced=False, width=0):
     target = site / page
-    source = target.read_text(encoding='utf-8')
-    theme_script = ''
-    if theme == 'dark':
-        theme_script = ('<script>document.documentElement.setAttribute("data-theme","dark");'
-                        'document.documentElement.style.colorScheme="dark";</script>')
-    probe = (
-        '<pre id="axe-result">pending</pre>' + theme_script
-        + '<script>' + axe_source.replace('</script', '<\\/script') + '</script>'
-        '<script>(function(){'
-        'function report(result){var violations=result.violations.map(function(v){'
-        'return {id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,'
-        'nodes:v.nodes.map(function(n){return {target:n.target,summary:n.failureSummary};})};});'
-        'document.getElementById("axe-result").textContent=JSON.stringify({'
-        'url:location.pathname,violations:violations,passes:result.passes.length,'
-        'incomplete:result.incomplete.length});}'
-        'var options={runOnly:{type:"tag",values:' + json.dumps(list(TAGS)) + '}};'
-        'if (' + ('true' if forced else 'false') + ') options.rules={'
-        '"color-contrast":{enabled:false}};'
-        'axe.run(document,options)'
-        '.then(report).catch(function(error){'
-        'document.getElementById("axe-result").textContent=JSON.stringify({error:String(error)});});'
-        '}());</script>')
-    probe_path = target.parent / f'_axe_{target.stem}.html'
-    try:
-        probe_path.write_text(source.replace('</body>', probe + '</body>'),
-                              encoding='utf-8')
-        dom = dump_dom(chrome, f'{base}/{probe_path.relative_to(site).as_posix()}',
-                       extra=('--force-high-contrast',) if forced else ())
-    finally:
-        probe_path.unlink(missing_ok=True)
+    if width:
+        wrapper = (
+            '<!doctype html><meta charset="utf-8"><title>axe width</title>'
+            f'<iframe id="f" src="{html.escape(target.name, quote=True)}" '
+            f'style="width:{width}px;height:1000px;border:0"></iframe>'
+            '<pre id="axe-result">pending</pre><script>(function(){'
+            'var f=document.getElementById("f");'
+            'f.addEventListener("load",function(){'
+            'var d=f.contentDocument,w=f.contentWindow;'
+            'var script=d.createElement("script");script.src="/_axe.min.js";'
+            'script.onload=function(){'
+            + ('d.documentElement.setAttribute("data-theme","dark");'
+               'd.documentElement.style.colorScheme="dark";' if theme == 'dark' else '')
+            + 'function report(result){var violations=result.violations.map(function(v){'
+            'return {id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,'
+            'nodes:v.nodes.map(function(n){return {target:n.target,summary:n.failureSummary};})};});'
+            'document.getElementById("axe-result").textContent=JSON.stringify({'
+            'url:location.pathname,violations:violations,passes:result.passes.length,'
+            'incomplete:result.incomplete.length});}'
+            'var options={runOnly:{type:"tag",values:' + json.dumps(list(TAGS)) + '}};'
+            + ('options.rules={"color-contrast":{enabled:false}};' if forced else '')
+            + 'w.axe.run(d,options).then(report).catch(function(error){'
+            'document.getElementById("axe-result").textContent=JSON.stringify({error:String(error)});});'
+            '};d.head.appendChild(script);});}());</script>')
+        probe_path = target.parent / f'_axe_width_{target.stem}.html'
+        try:
+            probe_path.write_text(wrapper, encoding='utf-8')
+            dom = dump_dom(chrome, f'{base}/{probe_path.relative_to(site).as_posix()}',
+                           extra=('--force-high-contrast',) if forced else ())
+        finally:
+            probe_path.unlink(missing_ok=True)
+    else:
+        theme_script = ''
+        if theme == 'dark':
+            theme_script = ('<script>document.documentElement.setAttribute("data-theme","dark");'
+                            'document.documentElement.style.colorScheme="dark";</script>')
+        probe = (
+            '<pre id="axe-result">pending</pre>' + theme_script
+            + '<script>' + axe_source.replace('</script', '<\\/script') + '</script>'
+            '<script>(function(){'
+            'function report(result){var violations=result.violations.map(function(v){'
+            'return {id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,'
+            'nodes:v.nodes.map(function(n){return {target:n.target,summary:n.failureSummary};})};});'
+            'document.getElementById("axe-result").textContent=JSON.stringify({'
+            'url:location.pathname,violations:violations,passes:result.passes.length,'
+            'incomplete:result.incomplete.length});}'
+            'var options={runOnly:{type:"tag",values:' + json.dumps(list(TAGS)) + '}};'
+            'if (' + ('true' if forced else 'false') + ') options.rules={'
+            '"color-contrast":{enabled:false}};'
+            'axe.run(document,options)'
+            '.then(report).catch(function(error){'
+            'document.getElementById("axe-result").textContent=JSON.stringify({error:String(error)});});'
+            '}());</script>')
+        probe_path = target.parent / f'_axe_{target.stem}.html'
+        try:
+            probe_path.write_text(target.read_text(encoding='utf-8').replace(
+                '</body>', probe + '</body>'), encoding='utf-8')
+            dom = dump_dom(chrome, f'{base}/{probe_path.relative_to(site).as_posix()}',
+                           extra=('--force-high-contrast',) if forced else ())
+        finally:
+            probe_path.unlink(missing_ok=True)
     match = re.search(r'<pre id="axe-result">(.*?)</pre>', dom, re.S)
     if not match:
         raise RuntimeError(f'{page}: the browser returned no axe result')
@@ -123,6 +155,7 @@ def scan_page(chrome, base, site, page, axe_source, theme=None, forced=False):
     payload['page'] = page
     payload['theme'] = theme or 'light'
     payload['forced_colours'] = forced
+    payload['width'] = width or 'viewport'
     return payload
 
 
@@ -136,6 +169,7 @@ def main(argv=None):
     parser.add_argument('--pages', nargs='*', default=list(PAGES))
     parser.add_argument('--theme', choices=('light', 'dark'), default='light')
     parser.add_argument('--forced-colours', action='store_true')
+    parser.add_argument('--width', type=int, default=0)
     args = parser.parse_args(argv)
     site = args.site.resolve()
     if not (site / 'index.html').is_file():
@@ -150,12 +184,18 @@ def main(argv=None):
         print('SKIP: no Chrome or Chromium found')
         return 0
     axe_source = args.axe.read_text(encoding='utf-8')
+    width_axe = site / '_axe.min.js'
+    if args.width:
+        shutil.copyfile(args.axe, width_axe)
     server, base = start_server(site)
     try:
         results = [scan_page(chrome, base, site, page, axe_source,
-                             theme=args.theme, forced=args.forced_colours)
+                             theme=args.theme, forced=args.forced_colours,
+                             width=args.width)
                    for page in args.pages]
     finally:
+        if args.width:
+            width_axe.unlink(missing_ok=True)
         server.shutdown()
         server.server_close()
     report = {
@@ -164,6 +204,7 @@ def main(argv=None):
         'tags': list(TAGS),
         'theme': args.theme,
         'forced_colours': args.forced_colours,
+        'width': args.width or 'viewport',
         'color_contrast': ('excluded under forced colours (system colours are not measurable)'
                            if args.forced_colours else 'enabled'),
         'pages': results,
