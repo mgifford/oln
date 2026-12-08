@@ -70,7 +70,7 @@ Done:
 
 Open:
 
-- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done.
+- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done. The automated axe scan of the new pages is done (0 violations on 14 pages, 2026-12-08).
 - MCP Registry publication: a registry search for `io.github.mgifford/oln` returns no server on 2026-12-07.
 - Redeploy the Worker so the live server lists the 15-tool contract, including `get_research_bundle`; `config/mcp-deployed-tools.json` still records 14.
 - Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.

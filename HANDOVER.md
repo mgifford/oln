@@ -58,8 +58,8 @@ python3 scripts/retrieval_quality.py
 - No approved evidence carries `stance: challenges`; three pending challenge items (CIEL licence,
   OCC catalogue, OCL pricing) are not yet reviewed.
 - Licence claims for the 13 terminology records are provisional.
-- The claims, questions, experiments, lessons and authoring pages have not had an axe or
-  screen-reader pass.
+- The claims, questions, experiments, lessons and authoring pages had 0 axe violations on
+  2026-12-08; they have not had a screen-reader pass.
 - The live Worker is one contract release behind (14 tools versus 15) until redeployed.
 - The retrieval-quality report is a coverage proxy, not a human relevance judgement.
 
