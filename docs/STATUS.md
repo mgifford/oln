@@ -8,7 +8,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-08, `content/a3-govstack-review-2026-12-08` (PR #121; `main` at `bb21928`) |
+| Measured | 2026-12-08, `main` at `9de648b` (PR #121 merged) |
 | Knowledge records | 130 public and approved; 16 pending candidates unpublished; 0 staged updates. 45 approved records carry `needs_review`, including the 30 GovStack records published on 2026-12-08 |
 | Source references / unique URLs | 793 / 597 in approved records (894 / 667 including pending) |
 | Sources with a readable title | 374 of the 597 unique URLs in approved records |
