@@ -55,8 +55,8 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Federation exchange | Prototype: bundle export, verified import as pending, provenance, unsubscribe |
 | Annotations, readings and reconciliation | Implemented, tested, demonstrated between two nodes |
 | Claims with attached evidence | Implemented, tested; 208 claims on 52 approved records |
-| Accessible learning views | Implemented: `/claims.html` lists claims with and without public evidence and links each to its record anchor; `/questions.html` groups by status; `/experiments.html` shows result, hypothesis, method, expected, observed and limitations; `/lessons.html` lists lessons; the Learning page links all four plus disagreements. Axe found 0 violations on 14 pages including these on 2026-12-08; no screen-reader pass yet |
-| Clinical-authoring demonstrator | Implemented as a draft page: `/authoring.html` brings accessible interface practice and clinical-authoring records into one checklist, shows which items have public evidence, and states what would make it a finding. No new record, evidence or approval; a clinician and an accessibility practitioner still need to review it; axe found 0 violations on 2026-12-08; see `docs/HUMAN-TODO.md` item 9 |
+| Accessible learning views | Implemented: `/claims.html` lists claims with and without public evidence and links each to its record anchor; `/questions.html` groups by status; `/experiments.html` shows result, hypothesis, method, expected, observed and limitations; `/lessons.html` lists lessons; the Learning page links all four plus disagreements. Axe found 0 violations on 14 pages including these on 2026-12-08 in light, dark and forced-colours modes; no screen-reader pass yet |
+| Clinical-authoring demonstrator | Implemented as a draft page: `/authoring.html` brings accessible interface practice and clinical-authoring records into one checklist, shows which items have public evidence, and states what would make it a finding. No new record, evidence or approval; a clinician and an accessibility practitioner still need to review it; axe found 0 violations on 2026-12-08 in light, dark and forced-colours modes; see `docs/HUMAN-TODO.md` item 9 |
 | Retrieval quality | Implemented: `scripts/retrieval_quality.py` runs 13 representative tasks against the local MCP server. The bundle took 13 calls / 322,318 bytes and found 13/13 anchors; search plus records took 75 calls / 924,560 bytes and found the same 13/13. `reports/retrieval-quality-2026-12-07.json` and `docs/analysis/retrieval-quality-2026-12-07.md` record the result; this is coverage, not a human relevance judgement |
 | Source identity, catalogue and sources page | Implemented and tested; 520 sources in the approved graph |
 | Template export | Implemented and tested; the exported node passes its own suite and builds |
@@ -99,10 +99,10 @@ Maturity only. Architectural alignment, limitations and recommended action are i
   colours, and all 41 fit a 320px viewport. Before body text was set to break long
   words, paths, URNs and bare URLs in record text overflowed by up to 78px. A second axe-core
   run on 2026-12-08 covered 14 representative pages, including the new claims, questions,
-  experiments, lessons, authoring and learning pages: 0 violations at 1280px in light mode,
-  WCAG 2.0-2.2 A/AA (`reports/a11y-new-pages-2026-12-08.json`). No keyboard walk, screen reader
-  or participant testing; the new pages were not scanned at 320px, in dark mode or in
-  forced-colours mode. No conformance claim is made. Raw result:
+  experiments, lessons, authoring and learning pages: 0 violations at 1280px in light, dark and
+  forced-colours modes, WCAG 2.0-2.2 A/AA. The forced-colours run excludes `color-contrast`
+  because system colours are not measurable. No keyboard walk, screen reader or participant
+  testing; the new pages were not scanned at 320px with axe. No conformance claim is made. Raw result:
   `reports/a11y-discoverability-2026-12-05.json`.
 - Verification is a maintainer judgement recorded against evidence, not an independent
   certification.
@@ -151,6 +151,8 @@ Optional browser smoke (needs Chrome or Chromium; skipped otherwise):
 python3 scripts/browser_smoke.py --json reports/browser-smoke-2026-12-07.json
 python3 scripts/retrieval_quality.py
 python3 scripts/axe_scan.py --axe local/axe.min.js
+python3 scripts/axe_scan.py --axe local/axe.min.js --theme dark
+python3 scripts/axe_scan.py --axe local/axe.min.js --forced-colours
 ```
 
 ## Corpus limitations

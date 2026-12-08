@@ -71,12 +71,12 @@ def start_server(site):
     return server, f'http://127.0.0.1:{server.server_address[1]}'
 
 
-def dump_dom(chrome, url, budget=20000):
+def dump_dom(chrome, url, extra=(), budget=20000):
     profile = tempfile.mkdtemp(prefix='oln-axe-')
     command = [chrome, '--headless=new', '--no-sandbox', '--disable-gpu',
                '--disable-crash-reporter', '--no-first-run',
                '--user-data-dir=' + profile,
-               '--virtual-time-budget=' + str(budget), '--dump-dom', url]
+               '--virtual-time-budget=' + str(budget), *extra, '--dump-dom', url]
     try:
         result = subprocess.run(command, capture_output=True, text=True, timeout=120)
     finally:
@@ -84,12 +84,16 @@ def dump_dom(chrome, url, budget=20000):
     return result.stdout
 
 
-def scan_page(chrome, base, site, page, axe_source):
+def scan_page(chrome, base, site, page, axe_source, theme=None, forced=False):
     target = site / page
     source = target.read_text(encoding='utf-8')
+    theme_script = ''
+    if theme == 'dark':
+        theme_script = ('<script>document.documentElement.setAttribute("data-theme","dark");'
+                        'document.documentElement.style.colorScheme="dark";</script>')
     probe = (
-        '<pre id="axe-result">pending</pre>'
-        '<script>' + axe_source.replace('</script', '<\\/script') + '</script>'
+        '<pre id="axe-result">pending</pre>' + theme_script
+        + '<script>' + axe_source.replace('</script', '<\\/script') + '</script>'
         '<script>(function(){'
         'function report(result){var violations=result.violations.map(function(v){'
         'return {id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,'
@@ -97,7 +101,10 @@ def scan_page(chrome, base, site, page, axe_source):
         'document.getElementById("axe-result").textContent=JSON.stringify({'
         'url:location.pathname,violations:violations,passes:result.passes.length,'
         'incomplete:result.incomplete.length});}'
-        'axe.run(document,{runOnly:{type:"tag",values:' + json.dumps(list(TAGS)) + '}})'
+        'var options={runOnly:{type:"tag",values:' + json.dumps(list(TAGS)) + '}};'
+        'if (' + ('true' if forced else 'false') + ') options.rules={'
+        '"color-contrast":{enabled:false}};'
+        'axe.run(document,options)'
         '.then(report).catch(function(error){'
         'document.getElementById("axe-result").textContent=JSON.stringify({error:String(error)});});'
         '}());</script>')
@@ -105,7 +112,8 @@ def scan_page(chrome, base, site, page, axe_source):
     try:
         probe_path.write_text(source.replace('</body>', probe + '</body>'),
                               encoding='utf-8')
-        dom = dump_dom(chrome, f'{base}/{probe_path.relative_to(site).as_posix()}')
+        dom = dump_dom(chrome, f'{base}/{probe_path.relative_to(site).as_posix()}',
+                       extra=('--force-high-contrast',) if forced else ())
     finally:
         probe_path.unlink(missing_ok=True)
     match = re.search(r'<pre id="axe-result">(.*?)</pre>', dom, re.S)
@@ -113,6 +121,8 @@ def scan_page(chrome, base, site, page, axe_source):
         raise RuntimeError(f'{page}: the browser returned no axe result')
     payload = json.loads(html.unescape(re.sub(r'<[^>]+>', '', match.group(1))).strip())
     payload['page'] = page
+    payload['theme'] = theme or 'light'
+    payload['forced_colours'] = forced
     return payload
 
 
@@ -124,6 +134,8 @@ def main(argv=None):
     parser.add_argument('--json', type=pathlib.Path,
                         default=ROOT / 'reports/a11y-new-pages-2026-12-08.json')
     parser.add_argument('--pages', nargs='*', default=list(PAGES))
+    parser.add_argument('--theme', choices=('light', 'dark'), default='light')
+    parser.add_argument('--forced-colours', action='store_true')
     args = parser.parse_args(argv)
     site = args.site.resolve()
     if not (site / 'index.html').is_file():
@@ -140,7 +152,9 @@ def main(argv=None):
     axe_source = args.axe.read_text(encoding='utf-8')
     server, base = start_server(site)
     try:
-        results = [scan_page(chrome, base, site, page, axe_source) for page in args.pages]
+        results = [scan_page(chrome, base, site, page, axe_source,
+                             theme=args.theme, forced=args.forced_colours)
+                   for page in args.pages]
     finally:
         server.shutdown()
         server.server_close()
@@ -148,6 +162,10 @@ def main(argv=None):
         'generated_at': '2026-12-08',
         'axe': '4.14.0',
         'tags': list(TAGS),
+        'theme': args.theme,
+        'forced_colours': args.forced_colours,
+        'color_contrast': ('excluded under forced colours (system colours are not measurable)'
+                           if args.forced_colours else 'enabled'),
         'pages': results,
         'summary': {
             'pages': len(results),

@@ -9,104 +9,135 @@
     "wcag22a",
     "wcag22aa"
   ],
+  "theme": "light",
+  "forced_colours": false,
+  "color_contrast": "enabled",
   "pages": [
     {
       "url": "/_axe_index.html",
       "violations": [],
       "passes": 30,
       "incomplete": 0,
-      "page": "index.html"
+      "page": "index.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_search.html",
       "violations": [],
       "passes": 29,
       "incomplete": 0,
-      "page": "search.html"
+      "page": "search.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_learning.html",
       "violations": [],
       "passes": 25,
       "incomplete": 0,
-      "page": "learning.html"
+      "page": "learning.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_claims.html",
       "violations": [],
       "passes": 25,
       "incomplete": 0,
-      "page": "claims.html"
+      "page": "claims.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_questions.html",
       "violations": [],
       "passes": 24,
       "incomplete": 0,
-      "page": "questions.html"
+      "page": "questions.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_experiments.html",
       "violations": [],
       "passes": 26,
       "incomplete": 0,
-      "page": "experiments.html"
+      "page": "experiments.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_lessons.html",
       "violations": [],
       "passes": 24,
       "incomplete": 0,
-      "page": "lessons.html"
+      "page": "lessons.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_authoring.html",
       "violations": [],
       "passes": 24,
       "incomplete": 0,
-      "page": "authoring.html"
+      "page": "authoring.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/records/_axe_index.html",
       "violations": [],
       "passes": 25,
       "incomplete": 0,
-      "page": "records/index.html"
+      "page": "records/index.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/records/occ-terminology-architecture/_axe_index.html",
       "violations": [],
       "passes": 26,
       "incomplete": 0,
-      "page": "records/occ-terminology-architecture/index.html"
+      "page": "records/occ-terminology-architecture/index.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/topics/_axe_health.html",
       "violations": [],
       "passes": 25,
       "incomplete": 0,
-      "page": "topics/health.html"
+      "page": "topics/health.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/events/_axe_gdhf-2026.html",
       "violations": [],
       "passes": 25,
       "incomplete": 0,
-      "page": "events/gdhf-2026.html"
+      "page": "events/gdhf-2026.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/api/_axe_index.html",
       "violations": [],
       "passes": 27,
       "incomplete": 0,
-      "page": "api/index.html"
+      "page": "api/index.html",
+      "theme": "light",
+      "forced_colours": false
     },
     {
       "url": "/_axe_governance.html",
       "violations": [],
       "passes": 25,
       "incomplete": 0,
-      "page": "governance.html"
+      "page": "governance.html",
+      "theme": "light",
+      "forced_colours": false
     }
   ],
   "summary": {
