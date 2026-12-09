@@ -1,0 +1,85 @@
+{
+  "record_id": "govstack-accessibility-requirement-disagreement",
+  "status": "pending",
+  "base": "017e6ae4da2b1fd1ab60b9fcc11f87989b7d60b8b3c9552571f4ef7d0c3f25d9",
+  "base_status": "approved",
+  "created_at": "2026-12-09",
+  "origin": "Link check 2026-12-09: GovStack 6.4 Quality page moved to /architecture/6-cross-functional-requirements/6.4-quality",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "evidence": [
+      {
+        "url": "https://specs.govstack.global/architecture/1.0.0/architecture-and-nonfunctional-requirements/5-cross-cutting-requirements",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "legacy-absent",
+        "summary": "The page lists 28 cross-cutting requirements and other considerations; a search for WCAG and accessibility returns no match.",
+        "limitations": "A text search can miss a paraphrase; the page was read in full at section-heading level.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "cfr-recommended",
+        "summary": "The requirement heading includes 'RECOMMENDED IMMUTABLE OBSERVABLE' and the text describes WCAG 2.1 AA as a legal baseline and a condition for inclusive services.",
+        "limitations": "RECOMMENDED is optional in the GovStack model; the page does not say why accessibility is not REQUIRED.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/implementation-playbook/implementation/design-service/ensuring-inclusion-and-accessibility-when-designing-e-government-services",
+        "type": "practice-guidance",
+        "stance": "supports",
+        "claim": "playbook-must",
+        "summary": "The page says documents must fulfil WCAG 2.2 AA, use clear language and support screen readers with full keyboard navigation.",
+        "limitations": "Playbook guidance is not a specification requirement and may not bind a GovStack listing.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+        "type": "practice-guidance",
+        "stance": "supports",
+        "claim": "procurement-criterion",
+        "summary": "Criterion 7 asks for accessibility testing results and WCAG compliance, and says inclusive design and user research should be in place.",
+        "limitations": "The page does not say how the evidence is weighed or whether it is mandatory.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "version-scope",
+        "summary": "The requirement cites WCAG 2.1 AA; the playbook cites WCAG 2.2 AA. W3C describes 2.2 as building on 2.1 and 2.0 and records the removal of 4.1.1 Parsing.",
+        "limitations": "The comparison is OLN's reading of the published instruments; no GovStack statement reconciles them.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+        "type": "research",
+        "stance": "supports",
+        "claim": "scope-difference",
+        "summary": "The requirement addresses user-facing applications; the playbook addresses digital documents; the procurement criterion addresses supplier evidence. The pages do not define a shared conformance scope.",
+        "limitations": "The comparison is OLN's reading of the published instruments; no GovStack statement reconciles them.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
+        "type": "research",
+        "stance": "supports",
+        "claim": "inconsistent-baseline",
+        "summary": "Across the three instruments, the object, obligation and evidence differ. No page read supplies a single baseline for software, documents and services.",
+        "limitations": "The comparison is OLN's reading of the published instruments; no GovStack statement reconciles them.",
+        "visibility": "public",
+        "review_status": "pending"
+      }
+    ]
+  },
+  "updated_at": "2026-12-09"
+}

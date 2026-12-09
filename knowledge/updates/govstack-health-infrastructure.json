@@ -1,0 +1,95 @@
+{
+  "record_id": "govstack-health-infrastructure",
+  "status": "pending",
+  "base": "2da5db30447917a64f780297f3cc57d21ece35529645ef6f742db5a694955b49",
+  "base_status": "approved",
+  "created_at": "2026-12-09",
+  "origin": "Link check 2026-12-09: GovStack architecture page moved to /architecture/6-cross-functional-requirements",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "evidence": [
+      {
+        "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "dpi-h-two-layers",
+        "summary": "Section 2.1 describes the two layers: metadata registries and foundational components, and the business services layer.",
+        "limitations": "The document is a draft for public comment, not a final WHO/ITU standard.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "dpi-h-twelve-components",
+        "summary": "Appendix C lists the components by name under the foundational and business services layers.",
+        "limitations": "The appendix describes components; it does not show that any country has implemented all twelve.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "fhir-recommended",
+        "summary": "Section 4.3.3 is headed 'Services and Transactions: FHIR as the Recommended Framework' and the draft refers to FHIR-based approaches as the direction of travel.",
+        "limitations": "The draft qualifies the recommendation by local readiness and allows lighter-weight formats with a progression path.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "clinical-standards",
+        "summary": "The glossary and content sections name openEHR archetypes and templates, IHE profiles and SMART Guidelines, and show a clinical concept published as either a FHIR StructureDefinition or an openEHR archetype.",
+        "limitations": "Naming a standard is not evidence that a deployment uses it correctly.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "single-govstack-citation",
+        "summary": "A full-text search found one 'GovStack' occurrence, footnote 29 on the Information Mediator; no component mapping or implementation example was found.",
+        "limitations": "A text search can miss a paraphrase or an image; the absence finding is limited to the searchable text.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf?sfvrsn=e2735a95_3",
+        "type": "standard",
+        "stance": "supports",
+        "claim": "conformance-three-levels",
+        "summary": "Section 3.7 distinguishes conformance of systems, conformance of the architecture and whether the architecture is achieving its goals, with outcomes traced through capabilities and components.",
+        "limitations": "The draft sets out a model; it does not publish completed assessments.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements",
+        "type": "standard",
+        "stance": "informs",
+        "claim": "mapping-status",
+        "summary": "The DPI-H draft has one GovStack footnote and no component mapping; OLN's comparison is an editorial reading.",
+        "limitations": "An absence in the pages read; a mapping may exist elsewhere.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://mgifford.github.io/occ/",
+        "type": "practice-guidance",
+        "stance": "supports",
+        "claim": "occ-choice",
+        "summary": "OCC's public draft says openEHR is its required clinical information architecture and FHIR provides interoperability.",
+        "limitations": "A discussion draft, not an implementation or conformance claim.",
+        "visibility": "public",
+        "review_status": "pending"
+      }
+    ]
+  },
+  "updated_at": "2026-12-09"
+}
