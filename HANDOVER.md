@@ -1,14 +1,22 @@
 # Handover
 
 The dated note is the record; this page is the entry point. Current note:
-[`docs/handover/2026-12-08.md`](docs/handover/2026-12-08.md). Read `AGENTS.md` first, then this
+[`docs/handover/2026-12-09.md`](docs/handover/2026-12-09.md). Read `AGENTS.md` first, then this
 page, then [`docs/STATUS.md`](docs/STATUS.md) for measured state.
 
 The 2026-12-07 note remains at [`docs/handover/2026-12-07.md`](docs/handover/2026-12-07.md) and
 its detailed reflection at
 [`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md). The
 2026-12-08 lessons are in
-[`docs/audit/2026-12-08-lessons-learned.md`](docs/audit/2026-12-08-lessons-learned.md).
+[`docs/audit/2026-12-08-lessons-learned.md`](docs/audit/2026-12-08-lessons-learned.md); the
+2026-12-09 lessons are in
+[`docs/audit/2026-12-09-lessons-learned.md`](docs/audit/2026-12-09-lessons-learned.md).
+
+Session updated 2026-12-09: PR #127 merged (`90ab4dd`) with three staged source corrections from
+the link-check triage of issue #6. Nothing was approved or excepted, so the updates are still
+pending. The remaining link-check
+work is the four decisions in item 10 of `docs/HUMAN-TODO.md`; the priorities recorded below from
+2026-12-08 are otherwise unchanged. Main is `daf2952` and the site still publishes 130 records.
 
 Session updated 2026-12-08: pull request #120 was merged into `main` (`bb21928`) and the Pages
 site was deployed. A3 published 30 GovStack records with `needs_review`; the 12 questions remain open and one
