@@ -31,8 +31,8 @@ pre-existing `indian` warning in `gdhf-2026-ai-commons-day-two`.
 
 `core/links.py:collect()` walks `knowledge/**/*.json` and reads top-level `sources` and
 `evidence`. A staged update keeps its proposed sources under `set_fields`, so `check-links` does
-not see it. PR #127 therefore removes three failures from the report only once someone applies
-the three updates:
+not see it. PR #127 (merged) therefore removes three failures from the report only once
+someone applies the three updates:
 
 ```sh
 python3 scripts/oln.py approve terminology-server-comparison --update \
@@ -47,7 +47,7 @@ That is why the PR being green is not the same as the issue being closable.
 
 ## The 10 failing URLs, by disposition
 
-### Fixed, waiting on approval — 3 URLs (PR #127)
+### Staged on `main`, waiting on approval — 3 URLs (PR #127, merged)
 
 | URL | Record | What changed |
 |---|---|---|

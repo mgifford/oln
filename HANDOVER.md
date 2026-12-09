@@ -12,8 +12,9 @@ its detailed reflection at
 2026-12-09 lessons are in
 [`docs/audit/2026-12-09-lessons-learned.md`](docs/audit/2026-12-09-lessons-learned.md).
 
-Session updated 2026-12-09: PR #127 is open with three staged source corrections from the
-link-check triage of issue #6. Nothing was approved, merged or excepted. The remaining link-check
+Session updated 2026-12-09: PR #127 merged (`90ab4dd`) with three staged source corrections from
+the link-check triage of issue #6. Nothing was approved or excepted, so the updates are still
+pending. The remaining link-check
 work is the four decisions in item 10 of `docs/HUMAN-TODO.md`; the priorities recorded below from
 2026-12-08 are otherwise unchanged. Main is `daf2952` and the site still publishes 130 records.
 

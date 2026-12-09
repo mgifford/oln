@@ -322,8 +322,8 @@ review happened.
 ## 10. Decide the remaining 2026-12-09 link-check items
 
 Issue #6 stays open until a `check-links` run reports no `broken`, `error` or `unreachable` URL.
-The 2026-12-09 run leaves ten: three are staged in PR #127, three need a licence decision, one
-needs an exception, one needs a recheck, and two are network-relative. The evidence for each is
+The 2026-12-09 run leaves ten: three are staged on `main` (PR #127, merged), three need a
+licence decision, one needs an exception, one needs a recheck, and two are network-relative. The evidence for each is
 in `docs/review/link-check-2026-12-09.md`.
 
 **Staged, waiting on approval** — `terminology-server-comparison`,
