@@ -9,8 +9,12 @@ axe-core 4.14.0):
     python3 scripts/axe_scan.py --axe local/axe.min.js
     python3 scripts/axe_scan.py --axe local/axe.min.js --width 320
 
-The scan runs the WCAG 2.0-2.2 A/AA tags. It is an automated check, not a
-conformance claim and not a substitute for keyboard or screen-reader testing.
+The scan runs the WCAG 2.0-2.2 A/AA tags. It scans the screen rendering only;
+``@media print`` is inactive here. Use ``scripts/axe_print.py`` for the same
+tags under emulated print media.
+
+It is an automated check, not a conformance claim and not a substitute for
+keyboard or screen-reader testing.
 """
 import argparse
 import html

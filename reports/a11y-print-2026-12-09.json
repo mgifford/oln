@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-09",
+  "site": "/Users/mgifford/oln/site",
+  "axe": "from local/axe.min.js",
+  "media": "print",
+  "theme": "dark",
+  "color_contrast": "enabled",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "pages": [
+    {
+      "violations": [],
+      "passes": 28,
+      "incomplete": 0,
+      "page": "index.html",
+      "theme": "dark"
+    },
+    {
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "search.html",
+      "theme": "dark"
+    },
+    {
+      "violations": [],
+      "passes": 19,
+      "incomplete": 0,
+      "page": "learning.html",
+      "theme": "dark"
+    },
+    {
+      "violations": [],
+      "passes": 11,
+      "incomplete": 0,
+      "page": "accessibility.html",
+      "theme": "dark"
+    },
+    {
+      "violations": [],
+      "passes": 12,
+      "incomplete": 0,
+      "page": "records/index.html",
+      "theme": "dark"
+    },
+    {
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "api/index.html",
+      "theme": "dark"
+    }
+  ],
+  "summary": {
+    "pages": 6,
+    "violations": 0,
+    "nodes": 0,
+    "pages_with_violations": 0
+  }
+}

@@ -26,7 +26,12 @@ class TestThemeControl(unittest.TestCase):
         index = self.build_site()['index.html']
         self.assertIn('id="theme-selector"', index)
         self.assertIn('role="group"', index)
-        self.assertIn('aria-label="Colour theme"', index)
+        self.assertIn('aria-labelledby="theme-label"', index)
+        self.assertIn('id="theme-label">Theme</span>', index)
+        self.assertIn('aria-describedby="theme-help"', index)
+        self.assertIn('id="theme-help"', index)
+        self.assertIn('id="theme-status" role="status"', index)
+        self.assertIn('id="theme-warning"', index)
         for value in ('system', 'light', 'dark'):
             self.assertIn(f'data-theme-value="{value}"', index)
         self.assertIn('aria-pressed="false"', index)
@@ -38,16 +43,18 @@ class TestThemeControl(unittest.TestCase):
         head = index.split('</head>', 1)[0]
         self.assertIn("localStorage.getItem('oln.theme')", head)
         self.assertIn('dataset.themeMode', head)
-        self.assertIn('root.dataset.theme = resolved', head)
-        self.assertIn('root.style.colorScheme = resolved', head)
+        self.assertIn("if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;", head)
         self.assertLess(head.index('oln.theme'), head.index('<style>'))
         self.assertIn('name="color-scheme" content="light dark"', index)
         self.assertIn("KEY = 'oln.theme'", index)
         self.assertIn('localStorage.setItem(KEY', index)
-        self.assertIn('root.dataset.theme = resolved', index)
+        self.assertIn("removeAttribute('data-theme')", index)
+        self.assertIn('localStorage.removeItem(KEY)', index)
         self.assertIn("button.addEventListener('click'", index)
         self.assertIn("setAttribute('aria-pressed'", index)
         self.assertIn('selector.hidden = false', index)
+        self.assertIn("querySelector('#theme-status')", index)
+        self.assertIn("querySelector('#theme-warning')", index)
 
 
 if __name__ == '__main__':

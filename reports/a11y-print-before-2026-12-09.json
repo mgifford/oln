@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-12-09",
+  "site": "/private/tmp/oln-review-site",
+  "axe": "from local/axe.min.js",
+  "media": "print",
+  "theme": "dark",
+  "color_contrast": "enabled",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "note": "Pre-fix build from before the 2026-12-09 print token reset. This is a representative sample: the complete report contained 1,412 contrast-failing nodes across 6 pages. The full per-node report is retained locally and is summarized in the implementation note.",
+  "pages": [
+    {
+      "page": "index.html",
+      "theme": "dark",
+      "passes": 29,
+      "incomplete": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "node_count": 212,
+          "nodes": [
+            {
+              "target": [
+                ".lede"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".audience"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "form > h2"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.4 (foreground color: #000000, background color: #192837, font size: 15.6pt (20.8px), font weight: bold). Expected contrast ratio of 3:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "search.html",
+      "theme": "dark",
+      "passes": 26,
+      "incomplete": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "node_count": 5,
+          "nodes": [
+            {
+              "target": [
+                ".lede"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".audience"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "label[for=\"q\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.4 (foreground color: #000000, background color: #192837, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "learning.html",
+      "theme": "dark",
+      "passes": 20,
+      "incomplete": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "node_count": 22,
+          "nodes": [
+            {
+              "target": [
+                ".lede"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".audience"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".record-list > li:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.4 (foreground color: #000000, background color: #192837, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "accessibility.html",
+      "theme": "dark",
+      "passes": 11,
+      "incomplete": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "node_count": 3,
+          "nodes": [
+            {
+              "target": [
+                ".lede"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".audience"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "code"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.73 (foreground color: #000000, background color: #22384c, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "records/index.html",
+      "theme": "dark",
+      "passes": 12,
+      "incomplete": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "node_count": 1139,
+          "nodes": [
+            {
+              "target": [
+                ".lede"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".audience"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "code"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.73 (foreground color: #000000, background color: #22384c, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "api/index.html",
+      "theme": "dark",
+      "passes": 21,
+      "incomplete": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "node_count": 31,
+          "nodes": [
+            {
+              "target": [
+                ".lede"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 12.6pt (16.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".audience"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.67 (foreground color: #b9cadb, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p:nth-child(6) > code"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.73 (foreground color: #000000, background color: #22384c, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pages": 6,
+    "violations": 6,
+    "nodes": 1412,
+    "pages_with_violations": 6
+  }
+}

@@ -33,7 +33,9 @@ The shared styles and templates aim to provide:
 - support for browser zoom, text resizing and 320 CSS pixel reflow;
 - reduced-motion handling, with no decorative animation;
 - native HTML before JavaScript, and progressive enhancement where JavaScript is used;
-- light mode, dark mode, forced-colours support, and no colour-only status;
+- light mode, dark mode and forced-colours support, with no colour-only status;
+- a System/Light/Dark theme control with a visible label, save/reset feedback, and a real
+  reset to the device setting;
 - error prevention and clear recovery where a form can fail.
 
 ## Level AAA criteria we pursue
@@ -55,6 +57,15 @@ some may not apply to this site.
 - **3.3.6 Error Prevention (All):** destructive or irreversible actions are avoided; forms
   provide a way to check and correct input.
 
+## Personalisation
+
+The only site-specific preference is the colour theme: System, Light or Dark. It is saved in
+this browser on this device, is not sent anywhere, and is not used to infer a disability. System
+follows the device setting and removes the saved override, so it is also the reset. The control
+has a visible label, a status message for save, reset and storage failure, and a visible warning
+when the browser refuses to store the choice. Every theme is checked for contrast, focus,
+forced-colours behaviour and print output.
+
 ## Evidence and claims
 
 We keep these categories separate:
@@ -70,6 +81,11 @@ Automated tools such as axe, AccessLint or a browser smoke test are evidence abo
 checks. They are not proof of full WCAG conformance. Manual keyboard, screen-reader, zoom,
 text-resize and forced-colours testing is also required. Testing with disabled people is the
 strongest evidence and is not replaced by any automated run.
+
+A screen-media axe scan does not activate `@media print`, so print is checked separately with
+`scripts/axe_print.py`, which emulates print media through the browser's DevTools Protocol. On
+2026-12-09 that check found no violations on six pages in light, dark and system-dark print,
+after the print token fix; the pre-fix build had 1,412 contrast failures in the same check.
 
 The current test results and known gaps are recorded in `docs/STATUS.md` in the repository. We do not claim
 site-wide AAA conformance, full WCAG conformance, ATAG conformance or Web Sustainability
