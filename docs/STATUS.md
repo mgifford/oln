@@ -8,7 +8,7 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-08, `main` at `9de648b` (PR #121 merged) |
+| Measured | 2026-12-08, `main` at `3a138c7` (PR #123 merged) |
 | Knowledge records | 130 public and approved; 16 pending candidates unpublished; 0 staged updates. 45 approved records carry `needs_review`, including the 30 GovStack records published on 2026-12-08 |
 | Source references / unique URLs | 793 / 597 in approved records (894 / 667 including pending) |
 | Sources with a readable title | 374 of the 597 unique URLs in approved records |
@@ -85,7 +85,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Youth health data sources | 2 records: 7 U.S. general sources, plus the NSCH Indigenous children brief (2022-2024) |
 | Claim-level reconciliation | Implemented and tested |
 | Disagreements index | Implemented; lists open, converged, accepted and contextual differences |
-| Machine-readable discovery (P1 enabler) | Implemented and tested locally: stable record pages and JSON/Markdown, sitemap, JSON-LD, `/api/`, `llms.txt`, `agents.md`, `server.json`, experimental `server-card.json`, `discovery.json`; `scripts/check_discovery.py` and `scripts/discovery_benchmark.py`. Deployed: on 2026-12-05 the live `records/index.json` listed 85 records and `/api/` responded. The MCP Registry entry is published; root robots/sitemap remain owner actions. See `docs/DISCOVERABILITY.md` and [ADR 0022](adr/0022-public-record-urls-and-discovery.md); this is not P0 and does not replace review |
+| Machine-readable discovery (P1 enabler) | Implemented and tested locally: stable record pages and JSON/Markdown, sitemap, JSON-LD, `/api/`, `llms.txt`, `agents.md`, `server.json`, experimental `server-card.json`, `discovery.json`; `scripts/check_discovery.py` and `scripts/discovery_benchmark.py`. Deployed and refreshed on 2026-12-08: the live `records/index.json` lists 130 records, the sitemap has 177 URLs, and `/api/` responds. The MCP Registry entry is published; root robots/sitemap remain owner actions. See `docs/DISCOVERABILITY.md` and [ADR 0022](adr/0022-public-record-urls-and-discovery.md); this is not P0 and does not replace review |
 | AI-assisted drafting | Disclosed per record in `assisted_by`; human review required; no runtime AI provider |
 | AI governance | `docs/AI-GOVERNANCE.md`: local-context precedence, ModelCheck, handoff, provenance, disagreement, the discretionary margin |
 | Team collaboration, mobile, Mastodon, Slack | Not implemented, deferred |
