@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
+Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, and the link-check decisions in item 10. Last written 2026-12-09.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -318,6 +318,43 @@ the named records hold public evidence, claims without public evidence, or no li
 recorded the changes they want or recorded that they read it and found nothing to change. An
 agent may apply the wording changes and stage a record, but must not approve it or claim the
 review happened.
+
+## 10. Decide the remaining 2026-12-09 link-check items
+
+Issue #6 stays open until a `check-links` run reports no `broken`, `error` or `unreachable` URL.
+The 2026-12-09 run leaves ten: three are staged in PR #127, three need a licence decision, one
+needs an exception, one needs a recheck, and two are network-relative. The evidence for each is
+in `docs/review/link-check-2026-12-09.md`.
+
+**Staged, waiting on approval** — `terminology-server-comparison`,
+`govstack-health-infrastructure`, `govstack-accessibility-requirement-disagreement`. Moved URLs,
+same content. Staging alone does not clear the check; applying the update does:
+
+```sh
+python3 scripts/oln.py updates
+python3 scripts/oln.py approve <id> --update --reviewer "You" --note "Why this is right"
+```
+
+**Needs your wording — `gdhf-2026-open-source-repositories`, `gdhf-2026-exhibit-leads`:** the
+Tamanu and Tupaia repositories now return 404 from the GitHub API, and no public licence source
+replaces them. "Tupaia is GPL-3.0 (licence file read)" and the Tamanu GPL-3.0 + BUSL-1.1 note in
+`gdhf-2026-open-source-repositories.notes` no longer have a file anyone can open. Choose between
+dropping the three URLs and rewording the two statements (recommended), keeping the claims with a
+`limitations` note, or finding a citable mirror.
+
+**Needs your decision — one exception:** `specs.govstack.global/~gitbook/mcp` returns 405 to a
+GET and 200 to a POST `initialize`; a GET is not a valid test for a JSON-RPC endpoint.
+
+**Needs a recheck before deciding:** `ospo-alliance.org` fails the TLS handshake from this
+network in Chromium, curl and openssl, but Wayback captured it on 2026-11-19. Try it from another
+network; except it if it stays down.
+
+**No action unless the runner disagrees:** `canada.ca` and `sac-isc.gc.ca` failed only from this
+network, and both behaved differently on the 2026-12-05 recheck.
+
+**Close when:** `python3 scripts/oln.py check-links` exits 0, or the next Monday run is clean and
+closes issue #6 itself. An agent may stage the wording and draft the exception entries, but must
+not approve an update or decide an exception.
 
 ## What is already done, so a reviewer does not redo it
 
