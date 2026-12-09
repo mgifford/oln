@@ -1,6 +1,10 @@
 <!-- Three-state theme control. theme.js reveals it; the head bootstrap sets the theme before paint. -->
-<div class="theme-control" id="theme-selector" role="group" aria-label="Colour theme" hidden>
+<div class="theme-control" id="theme-selector" role="group" aria-labelledby="theme-label" aria-describedby="theme-help" hidden>
+  <span class="theme-label" id="theme-label">Theme</span>
   <button class="theme-mode-btn" type="button" data-theme-value="system" aria-pressed="false">System</button>
   <button class="theme-mode-btn" type="button" data-theme-value="light" aria-pressed="false">Light</button>
   <button class="theme-mode-btn" type="button" data-theme-value="dark" aria-pressed="false">Dark</button>
+  <p class="visually-hidden" id="theme-help">Changes are saved on this device. System follows your device colour setting; choose it to reset.</p>
+  <p class="visually-hidden" id="theme-status" role="status"></p>
+  <p class="theme-warning" id="theme-warning" hidden></p>
 </div>

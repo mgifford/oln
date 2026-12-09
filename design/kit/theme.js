@@ -7,8 +7,8 @@
   var root = document.documentElement;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.theme-mode-btn'));
   var selector = document.querySelector('#theme-selector');
-  var media = window.matchMedia('(prefers-color-scheme: dark)');
-  var current = stored();
+  var status = document.querySelector('#theme-status');
+  var warning = document.querySelector('#theme-warning');
 
   function stored() {
     try {
@@ -16,23 +16,48 @@
       return modes.indexOf(value) !== -1 ? value : 'system';
     } catch (e) { return 'system'; }
   }
-  function resolve(mode) {
-    return mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+
+  function message(text, isWarning) {
+    if (status) status.textContent = text;
+    if (warning) {
+      warning.textContent = isWarning ? text : '';
+      warning.hidden = !isWarning;
+    }
   }
+
   function apply(mode) {
-    current = mode;
-    var theme = resolve(mode);
     root.setAttribute('data-theme-mode', mode);
-    root.setAttribute('data-theme', theme);
-    root.style.colorScheme = theme;
+    // System is the absence of data-theme, so the CSS media query keeps following
+    // the device even if this script fails after the first paint.
+    if (mode === 'system') {
+      root.removeAttribute('data-theme');
+    } else {
+      root.setAttribute('data-theme', mode);
+    }
     for (var i = 0; i < buttons.length; i++) {
       var pressed = buttons[i].getAttribute('data-theme-value') === mode;
       buttons[i].setAttribute('aria-pressed', pressed ? 'true' : 'false');
     }
   }
+
   function save(mode) {
-    try { localStorage.setItem(KEY, mode); } catch (e) {}
+    try {
+      if (mode === 'system') {
+        localStorage.removeItem(KEY);
+        message('Theme reset to follow your device setting.', false);
+      } else {
+        localStorage.setItem(KEY, mode);
+        message('Theme saved on this device.', false);
+      }
+    } catch (e) {
+      if (mode === 'system') {
+        message('Theme reset for this page, but the saved preference could not be cleared.', true);
+      } else {
+        message('Theme applied for this page but could not be saved.', true);
+      }
+    }
   }
+
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       var mode = button.getAttribute('data-theme-value');
@@ -40,14 +65,11 @@
       apply(mode);
     });
   });
-  function systemChanged() {
-    if (current === 'system') apply('system');
-  }
-  if (media.addEventListener) media.addEventListener('change', systemChanged);
-  else if (media.addListener) media.addListener(systemChanged);
+
   window.addEventListener('storage', function (event) {
-    if (event.key === KEY) apply(stored());
+    if (event.key === KEY || event.key === null) apply(stored());
   });
+
   if (selector) selector.hidden = false;
-  apply(current);
+  apply(stored());
 }());

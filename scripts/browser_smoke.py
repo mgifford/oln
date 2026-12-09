@@ -159,10 +159,12 @@ f.addEventListener('load', function () {
         mode: d.documentElement.getAttribute('data-theme-mode'),
         theme: d.documentElement.getAttribute('data-theme'),
         pressed: pressed(),
-        stored: w.localStorage.getItem('oln.theme')
+        stored: w.localStorage.getItem('oln.theme'),
+        status: d.getElementById('theme-status') ? d.getElementById('theme-status').textContent : ''
       };
     }
-    var before = {hidden: control.hidden, theme: state()};
+    var before = {hidden: control.hidden, label: d.getElementById('theme-label').textContent,
+                  theme: state()};
     d.querySelector('[data-theme-value="dark"]').click();
     var dark = state();
     d.querySelector('[data-theme-value="light"]').click();
@@ -288,7 +290,7 @@ def run(site, chrome, json_out=None):
                               'records/occ-terminology-architecture/', 'records/govstack/',
                               'events/gdhf-2026.html', 'topics/health.html',
                               'claims.html', 'questions.html', 'experiments.html',
-                              'lessons.html', 'authoring.html',
+                              'lessons.html', 'authoring.html', 'api/index.html',
                               'learning.html', 'accessibility.html']
                 pages = [page for page in candidates
                          if (site / page).is_file()
@@ -329,12 +331,20 @@ def run(site, chrome, json_out=None):
     theme = checks['theme']
     if theme['before']['hidden']:
         failures.append('theme control stayed hidden')
+    if theme['before']['label'] != 'Theme':
+        failures.append('theme control has no visible label')
     if theme['dark']['theme'] != 'dark' or theme['dark']['stored'] != 'dark':
         failures.append('Dark did not resolve or persist')
+    if theme['dark']['pressed'].count('dark:true') != 1:
+        failures.append('Dark did not update the pressed state')
     if theme['light']['theme'] != 'light' or theme['light']['stored'] != 'light':
         failures.append('Light did not resolve or persist')
-    if theme['system']['mode'] != 'system' or theme['system']['stored'] != 'system':
-        failures.append('System did not persist')
+    if theme['system']['mode'] != 'system' or theme['system']['stored'] is not None:
+        failures.append('System did not clear the site override')
+    if theme['system']['theme'] is not None:
+        failures.append('System should leave data-theme unset so CSS follows the device')
+    if 'reset' not in theme['system']['status'].lower():
+        failures.append('System did not announce the reset')
     for page in checks['reflow']['pages']:
         if page['scroll_width'] > 321:
             failures.append(f"320px reflow overflows on {page['page']}")

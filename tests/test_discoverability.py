@@ -177,6 +177,8 @@ class TestRecordPages(unittest.TestCase):
         text, blocks = markup(self.site / 'api/index.html')
         self.assertIn('<a href="https://mcp.example.org/mcp">', text)
         self.assertIn('search_records', text)
+        self.assertIn('class="table-scroll"', text)
+        self.assertIn('role="region" aria-label="MCP tools table" tabindex="0"', text)
         self.assertIn('server.json', text)
         self.assertIn('server-card.json', text)
         self.assertIn('records/index.json', text)

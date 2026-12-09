@@ -157,6 +157,9 @@ python3 scripts/axe_scan.py --axe local/axe.min.js
 python3 scripts/axe_scan.py --axe local/axe.min.js --width 320
 python3 scripts/axe_scan.py --axe local/axe.min.js --theme dark
 python3 scripts/axe_scan.py --axe local/axe.min.js --forced-colours
+python3 scripts/axe_print.py --axe local/axe.min.js --theme dark
+python3 scripts/axe_print.py --axe local/axe.min.js --theme light
+python3 scripts/axe_print.py --axe local/axe.min.js --theme system-dark
 ```
 
 ## Corpus limitations
