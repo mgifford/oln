@@ -1,0 +1,88 @@
+{
+  "id": "liip-responsible-digital",
+  "type": "resource",
+  "title": "Liip's Responsible Digital checklist and AI sustainability guidelines",
+  "summary": "Liip publishes a public Responsible Digital progress checklist and a November 2025 blog post on sustainability guidelines for AI-enabled products. The checklist covers responsible AI, accessibility, eco-design, hosting, life-cycle analysis, digital wellness and organisational practice. The blog describes a draft set of 38 questions and checks and four essentials: offer model and hosting alternatives, involve UX designers earlier, use impact reporting such as Ecologits, and keep a continuous-improvement roadmap. Liip says the guidelines are being tested in projects and aims to open-source them; the public checklist and the blog are the sources mapped here.",
+  "topics": [
+    "sustainability",
+    "ai",
+    "accessibility",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read on 2026-12-09: the Liip blog post dated 26 November 2025 and the public sust.liip.ch/en checklist. The canonical URLs were checked and contain no tracking parameters. The existence and contents of the pages were checked; the guidelines themselves were not tested, the checklist is a self-assessment, and the accessibility statistics on the checklist page were not independently verified. The blog says the guidelines are an internal draft and that Liip aims to open-source them; no public repository or licence for the guidelines was found.",
+  "notes": "Liip is a Swiss digital agency describing these as its own responsible-digital and AI sustainability work. The checklist page calls the checklist open source, but no repository or licence link was found on the page. The blog is a vendor account of an internal draft, not an independent evaluation. The page's accessibility statistics (about 10% of Swiss residents struggling with digital services and 2% of websites meeting WCAG AA) are reported without a cited source here.",
+  "captured_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "next_steps": "Ask Liip for the public guidelines and the licence or repository when the open-source release happens. Test the Responsible Digital checklist against a real project. Review the accessibility statistics and the Lowwwimpact beta when it is available. Compare the four AI essentials with the Web Sustainability Guidelines and the GovStack sustainability question.",
+  "sources": [
+    {
+      "url": "https://www.liip.ch/en/blog/shaping-ai-for-the-people-and-the-planet",
+      "title": "Shaping AI for the people and the planet",
+      "revision": "Published 26 November 2025; read 2026-12-09",
+      "position": "Liip's account of a cross-team project on AI-powered web products with lower environmental impact. It names energy demand, rebound effects and 'climate shadows' as real costs, and says AI can be shaped to have a lesser impact. It describes the Sustainability Guidelines for AI-enabled products as a functional draft with 38 questions and checks, continuous improvement, and four essentials: LLM and hosting alternatives, earlier UX involvement, impact reporting and performance cards such as Ecologits, and a continuous-improvement roadmap. It says the guidelines are being tested and that Liip aims to open-source them."
+    },
+    {
+      "url": "https://sust.liip.ch/en",
+      "title": "Liip: Responsible Digital Services",
+      "revision": "Read 2026-12-09",
+      "position": "Presents a 'Responsible Digital Progress' checklist, described as an open-source checklist, with categories for responsible AI, communication and content, accessibility, eco-design, training and awareness, web sustainability audit, hosting migration, action plans, life-cycle analysis, strategy simulation, digital wellness, employee commitment, certification, purpose-driven organisation and sustainability in management systems. The accessibility section says about 10% of Swiss residents struggle with digital services and only 2% of websites meet WCAG AA. The page presents the checklist as a self-assessment; no repository or licence link is shown."
+    }
+  ],
+  "claims": [
+    {
+      "id": "liip-checklist",
+      "text": "sust.liip.ch/en publishes a public Responsible Digital progress checklist covering responsible AI, accessibility, eco-design, hosting, life-cycle analysis, digital wellness and organisational practice; the page describes it as an open-source checklist."
+    },
+    {
+      "id": "liip-ai-guidelines",
+      "text": "Liip's 26 November 2025 blog post says it has a draft Sustainability Guidelines for AI-enabled products with 38 questions and checks, continuous improvement, and four essentials: model and hosting alternatives, earlier UX involvement, impact reporting such as Ecologits, and a continuous-improvement roadmap."
+    },
+    {
+      "id": "liip-accessibility",
+      "text": "The Responsible Digital checklist includes accessibility and states that about 10% of Swiss residents struggle with digital services and only 2% of websites meet WCAG AA."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://sust.liip.ch/en",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "liip-checklist",
+      "summary": "The page lists responsible AI, accessibility, eco-design, training, audit, hosting, life-cycle analysis, digital wellness, certification and management-system categories, and calls the checklist open source.",
+      "limitations": "Self-assessment page. No repository or licence link was found for the open-source claim, and the checklist's effectiveness was not tested.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.liip.ch/en/blog/shaping-ai-for-the-people-and-the-planet",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "liip-ai-guidelines",
+      "summary": "The post describes 38 questions and checks, a continuous-improvement approach and the four essentials, and says the guidelines are a draft to test in projects.",
+      "limitations": "Vendor blog describing an internal draft. The guidelines were not public at the time of reading, and no independent evaluation or public licence was found.",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://sust.liip.ch/en",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "liip-accessibility",
+      "summary": "The accessibility section says about 10% of Swiss residents struggle with digital services and only 2% of websites meet WCAG AA.",
+      "limitations": "The page does not cite the source of these statistics, and they were not independently verified.",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the two canonical Liip pages and drafted this pending record and a promotion summary; did not verify or approve it",
+      "at": "2026-12-09"
+    }
+  ]
+}
