@@ -1,0 +1,101 @@
+{
+  "id": "openhim",
+  "type": "project",
+  "title": "OpenHIM (Open Health Information Mediator)",
+  "summary": "Open-source middleware that gives a health information exchange a single, secured entry point: client authentication and authorisation, audit logging of every message, and routing to services or mediators that transform and orchestrate requests. It is licensed MPL-2.0 and developed and maintained by Jembi Health Systems, and is used as the interoperability layer in OpenHIE-style architectures. Its core repository was last changed in April 2026, and its README still lists Node.js 14 and 15 with MongoDB 3.6 to 4.2 as the supported versions.",
+  "notes": "What it is. The core README describes OpenHIM as the single entry point into a health information exchange, providing point-of-service client authentication and authorisation, persistence and audit logging of messages, and routing to orchestrators or service providers. The website describes it as a reverse proxy with an administration console and a mediator framework for transforming and orchestrating requests, published under MPL-2.0, developed and maintained by Jembi Health Systems and first developed with UKZN.\n\nLicence and status. The core repository's LICENSE file is the Mozilla Public License 2.0 text. OpenHIM is not itself listed in the Digital Public Goods registry, though Jembi's JeMPI master patient index is a DPG whose registry record mentions OpenHIM. The Open Care Commons exchange note compares OpenHIE with OpenHIM against X-Road, an API gateway and a message broker, and records OpenHIM as MPL-2.0, which matches the file.\n\nReading notes. The core repository's last commit on the default branch was 15 April 2026, and its README's requirements table still lists Node.js 14 and 15 with MongoDB given as '>= 3.6 || <= 4.2', while its development section asks for Node.js 10 or 12 and package.json allows Node.js from 14.20 up to but not including 22. A buyer should ask Jembi which runtime versions are supported in production and what the maintenance plan is.",
+  "topics": [
+    "health",
+    "open-source",
+    "interoperability",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "MPL-2.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the licence file and README were read from a shallow clone of the default branch, and the licence text was compared with the standard text by its opening and closing lines and length, not line by line. package.json was read for the version (8.5.1) and supported Node.js range. The DPG registry API was searched; OpenHIM appears only inside the JeMPI record. The runtime versions are reported as the README states them; whether those versions are still supported upstream was not checked here.",
+  "sources": [
+    {
+      "url": "https://github.com/jembi/openhim-core-js",
+      "title": "jembi/openhim-core-js",
+      "position": "The OpenHIM core: single entry point, client authentication and authorisation, audit logging and routing. The README lists Node.js 14 and 15 with MongoDB 3.6 to 4.2; package.json gives version 8.5.1 and Node.js from 14.20 up to but not including 22.",
+      "revision": "Commit b62a2e4 (2026-04-15), master; checked 2026-12-10"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jembi/openhim-core-js/master/LICENSE",
+      "title": "openhim-core-js LICENSE",
+      "position": "The Mozilla Public License version 2.0 text.",
+      "revision": "master at commit b62a2e4; checked 2026-12-10"
+    },
+    {
+      "url": "https://openhim.org/",
+      "title": "OpenHIM",
+      "position": "The project's description: middleware to ease interoperability, a reverse proxy with an admin console and mediator framework, MPL-2.0, developed and maintained by Jembi Health Systems, first developed with UKZN.",
+      "revision": "Checked 2026-12-10"
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/api/v1/dpgs",
+      "title": "Digital Public Goods registry API",
+      "position": "Searched on 2026-12-10: no OpenHIM record; OpenHIM is mentioned within the record for Jembi's JeMPI, which is a DPG.",
+      "revision": "259 records; checked 2026-12-10"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/docs/exchange/alternatives.md",
+      "title": "OCC exchange alternatives",
+      "position": "Compares direct FHIR, X-Road, OpenHIE with OpenHIM, an API gateway and a broker, recording OpenHIM as MPL-2.0 and health-oriented, with routing and mediators.",
+      "revision": "Commit 02f6cb3 (2026-12-09); checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "openhim-licence",
+      "text": "The OpenHIM core repository is licensed under the Mozilla Public License 2.0 and is developed and maintained by Jembi Health Systems."
+    },
+    {
+      "id": "openhim-runtime",
+      "text": "As of 2026-12-10 the OpenHIM core README's requirements table lists Node.js 14 and 15 with MongoDB given as '>= 3.6 || <= 4.2', and the repository's last commit on its default branch was on 15 April 2026."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/jembi/openhim-core-js/master/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openhim-licence",
+      "summary": "The LICENSE file is the MPL 2.0 text; the website says OpenHIM is published under MPL-2.0 and developed and maintained by Jembi Health Systems.",
+      "limitations": "Core repository only; mediators and the console were not checked.",
+      "revision": "Commit b62a2e4; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://github.com/jembi/openhim-core-js",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openhim-runtime",
+      "summary": "The README's requirements table lists Node.js 14.2x.x and 15.x, each with MongoDB '>= 3.6 || <= 4.2'; the shallow clone's head commit is dated 2026-04-15.",
+      "limitations": "Read from the default branch; other branches or a newer release line may differ.",
+      "revision": "Commit b62a2e4; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-interoperability",
+    "govstack-health-infrastructure",
+    "health-standards-map",
+    "hapi-fhir"
+  ],
+  "next_steps": "Ask Jembi which Node.js and MongoDB versions are supported in production and what the maintenance plan is, and compare OpenHIM with X-Road using OCC's exchange note.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the licence file and README from a shallow clone, the DPG registry API and page where one exists, and the project home page at the maintainer's request, starting from the Open Care Commons software catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}
