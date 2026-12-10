@@ -134,11 +134,13 @@ Both should pass on the runner. If they fail there, that is new information, not
 
 ## What closes the issue
 
-1. Apply the three staged updates — clears 3.
-2. Decide the Tamanu/Tupaia wording — clears 3.
-3. Add the GovStack MCP exception — clears 1.
-4. Recheck `ospo-alliance.org` from a browser, except it if it stays down — clears 1.
-5. Let the Monday run confirm `canada.ca` and `sac-isc.gc.ca` from the runner.
+Six failures are cleared by the staged updates and the exception; two are network-relative. The
+remaining step is approval:
+
+1. Apply the five staged updates — clears 6. Staging does not clear the check; `approve --update`
+   does. The commands are in `docs/HUMAN-TODO.md` item 10, with the record ids spelled out.
+2. The GovStack MCP endpoint is excepted, and `ospo-alliance.org` resolved on its own.
+3. Let the next runner run confirm `canada.ca` and `sac-isc.gc.ca`.
 
 Before Monday, the same condition the workflow tests:
 

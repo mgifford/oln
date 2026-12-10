@@ -190,6 +190,26 @@ class TestApplyingUpdates(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 main(['--root', str(root), 'updates'])
             self.assertIn('[stale]', out.getvalue())
+    def test_unknown_id_lists_the_staged_updates(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, doc = node_with_doc(d)
+            apply(root, plan(root, doc))
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                status = main(['--root', str(root), 'approve', '128', '--update',
+                               '--yes', '--reviewer', 'Test Maintainer'])
+            self.assertEqual(status, 1)
+            self.assertIn('no staged update', err.getvalue())
+            self.assertIn('platform-list', err.getvalue())
+            self.assertIn('not pull-request numbers', err.getvalue())
+
+    def test_approve_update_with_nothing_staged_checks_the_branch(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, _doc = node_with_doc(d)
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                status = main(['--root', str(root), 'approve', 'platform-list', '--update',
+                               '--yes', '--reviewer', 'Test Maintainer'])
+            self.assertEqual(status, 1)
+            self.assertIn('nothing is staged in this checkout', err.getvalue())
 
     def test_rejecting_an_update_leaves_the_record_unchanged(self):
         with tempfile.TemporaryDirectory() as d:

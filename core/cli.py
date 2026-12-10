@@ -148,10 +148,22 @@ def _reviewer(args):
 
 def cmd_approve(root, args):
     if args.update:
-        from .updates import apply_update
+        from .updates import apply_update, load_update, load_updates
         reviewer = _reviewer(args)
         if not reviewer:
             return 2
+        if load_update(root, args.id) is None:
+            print(f'error: no staged update for {args.id!r}', file=sys.stderr)
+            staged = sorted(u['record_id'] for u in load_updates(root)
+                            if u.get('status') in ('pending', 'stale'))
+            if staged:
+                print('staged updates exist for: ' + ', '.join(staged), file=sys.stderr)
+                print('those are record ids, not pull-request numbers; '
+                      '`python3 scripts/oln.py updates` prints each one', file=sys.stderr)
+            else:
+                print('nothing is staged in this checkout; check that you are on the branch '
+                      'that has them (usually main, after a pull)', file=sys.stderr)
+            return 1
         if not args.yes:
             answer = input(f'Apply the staged update to {args.id}? [yes/no]: ')
             if answer.strip().lower() != 'yes':

@@ -322,13 +322,9 @@ review happened.
 ## 10. Apply the 2026-12-09 link-check updates
 
 Issue #6 stays open until a `check-links` run reports no `broken`, `error` or `unreachable` URL.
-Five updates are staged on `main` and awaiting approval. Staging does not clear the check —
-`core/links.py` reads records, not updates — so applying them is the step that does:
-
-```sh
-python3 scripts/oln.py updates
-python3 scripts/oln.py approve <id> --update --reviewer "You" --note "Why this is right"
-```
+Five updates are staged on `main` (PR #127 and #129) and awaiting approval. Staging does not
+clear the check — `core/links.py` reads records, not updates — so applying them is the step
+that does:
 
 | Record | What the update does |
 |---|---|
@@ -337,6 +333,33 @@ python3 scripts/oln.py approve <id> --update --reviewer "You" --note "Why this i
 | `govstack-accessibility-requirement-disagreement` | 6.4 Quality moved to `/6.4-quality` |
 | `gdhf-2026-open-source-repositories` | Drops the two dead Tamanu URLs, withdraws the dual-licence claim, records why |
 | `gdhf-2026-exhibit-leads` | Drops the dead Tupaia URL, withdraws the GPL-3.0 claim, records why |
+
+```sh
+# Staged updates are committed to main; a feature branch cut before them will not have them.
+git switch main && git pull
+
+# One line per staged update. The first word on the line is the record id.
+python3 scripts/oln.py updates
+```
+
+Then approve each one by its record id — never by a pull-request number:
+
+```sh
+python3 scripts/oln.py approve terminology-server-comparison --update \
+  --reviewer "Mike Gifford" --note "OpenMRS Talk moved to talk.openmrs.org; same topic 45537"
+python3 scripts/oln.py approve govstack-health-infrastructure --update \
+  --reviewer "Mike Gifford" --note "Architecture page moved to /architecture/6-cross-functional-requirements"
+python3 scripts/oln.py approve govstack-accessibility-requirement-disagreement --update \
+  --reviewer "Mike Gifford" --note "6.4 Quality page moved to /6.4-quality"
+python3 scripts/oln.py approve gdhf-2026-open-source-repositories --update \
+  --reviewer "Mike Gifford" --note "BES repositories removed; unverifiable licence claim withdrawn"
+python3 scripts/oln.py approve gdhf-2026-exhibit-leads --update \
+  --reviewer "Mike Gifford" --note "BES repositories removed; unverifiable licence claim withdrawn"
+```
+
+If `updates` prints "No staged updates", you are almost certainly on the wrong branch. Check
+`git status -sb` and `git log --oneline -3`; the updates are on `main`, and a branch cut before
+them will not have them.
 
 The BES wording needs your reading, not just approval. The update withdraws two licence claims
 that were read on 2026-12-02 from repositories that now return 404, and records that BES's own
