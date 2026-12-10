@@ -59,6 +59,11 @@
       "url": "https://www.ihs.gov/newsroom/ihs-blog/october-2026-blogs/path-ehr-go-live-lawton-supports-a-new-phase-of-modernization/",
       "reason": "no response from checks in Thailand or GitHub Actions; likely a network block. Recheck from the United States.",
       "added": "2026-11-30"
+    },
+    {
+      "url": "https://specs.govstack.global/~gitbook/mcp",
+      "reason": "MCP JSON-RPC endpoint: 405 to a GET, 200 to a POST initialize. A GET is not a valid test for this endpoint. The maintainer reproduced the 405 and is reporting it upstream.",
+      "added": "2026-12-09"
     }
   ]
 }

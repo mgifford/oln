@@ -95,10 +95,24 @@ change. "Gone" needs a person to decide between replacing the source, dropping t
 recording why the page is unavailable.
 **Guard:** `core/links.py` never edits a record, which forces that decision into the open.
 
+## A surviving copy records the past, not the present
+
+Two public copies of Tupaia remain (`ainsofs/tupaia`, `software4health/tupaia`) after BES's
+repository disappeared. Both carry the "Tupaia Open Source License" of July 2020 — a custom,
+non-OSI licence — while the record had read GPL-3.0 from the live repository in December 2026.
+Citing the copy would have replaced a current reading with an older, different licence.
+
+**Rule:** a mirror or a fork is evidence of the state it was copied from, not of the project's
+current licence. Date it, and do not cite it for a claim about now.
+**Guard:** none.
+
 ## What remains
 
-- Three staged updates wait for approval; applying them clears 3 of the 10 failures.
-- The Tamanu/Tupaia licence wording is undecided.
-- The GovStack MCP exception and the `ospo-alliance.org` disposition are undecided.
+- Five staged updates wait for approval; applying them clears 6 of the 10 failures.
+- The GovStack MCP endpoint is excepted and `ospo-alliance.org` resolved, so 2 more are settled.
+- Four URLs could not be reached from the maintainer network during the evening check:
+  `canada.ca` and `sac-isc.gc.ca` from the original ten, and `gdhf.digital` and
+  `digitalhealthtraining.org`, which had passed in the morning run. The next runner run decides
+  them.
 - No automated guard stops someone from calling a staged update "fixed" while the link check
   still reports the URL. The review note is the current mitigation, not a test.

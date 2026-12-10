@@ -146,6 +146,32 @@ Before Monday, the same condition the workflow tests:
 python3 scripts/oln.py check-links --workers 12 --timeout 20   # exit 0 means clean
 ```
 
+## Update, later on 2026-12-09
+
+Three things changed after the run above.
+
+- **`ospo-alliance.org` responds again.** It returns 200 to the checker's own method, so the
+  failure was transient and needs no exception.
+- **The GovStack MCP endpoint is excepted.** You reproduced the 405 and are reporting it
+  upstream; the entry in `config/link-check-exceptions.json` records that.
+- **The Tamanu and Tupaia decision is staged.** Both repositories return 404, so the readings
+  taken on 2026-12-02 cannot be checked any more. The two staged updates remove the three dead
+  URLs, withdraw the `tamanu-dual-licence` and `tupaia-gpl` claims with their evidence entries,
+  and record the sequence in `notes` and `verification_note`, including that BES's own page
+  states Tamanu is GPL v3 and does not mention the Business Source License. BES's page is cited
+  as what BES claims, not as validation of the code.
+
+Copies of Tupaia are still public — `ainsofs/tupaia` and `software4health/tupaia` — and both
+carry the "Tupaia Open Source License", version 1 of July 2020: a custom, non-OSI licence. They
+predate any relicensing, so they cannot corroborate the GPL-3.0 reading, and they are not cited.
+
+Five updates are now staged. With all five applied, every URL corrected or removed above passes
+a targeted check. The evening check could not reach `www.canada.ca` (HTTP/2 stream reset),
+`www.gdhf.digital` and `www.digitalhealthtraining.org` (connection refused), or
+`www.sac-isc.gc.ca`. `canada.ca` and `sac-isc.gc.ca` were not in the 2026-12-07 runner's failure
+list, and the other two passed the morning check today, so these are network conditions rather
+than record problems. The next runner check decides the issue.
+
 ## Notes
 
 - The check ran from Canada; the workflow runs on GitHub Actions. "No response" is a property of
