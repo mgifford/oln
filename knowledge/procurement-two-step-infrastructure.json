@@ -1,0 +1,97 @@
+{
+  "id": "procurement-two-step-infrastructure",
+  "type": "resource",
+  "series": "procurement",
+  "title": "Two-step procurement: shortlisting before proposals in infrastructure delivery",
+  "summary": "A Partners for Public Good Quick Read for US state and local governments on when to run an infrastructure procurement in two stages, a Request for Qualifications (RFQ) to shortlist firms and then a Request for Proposals (RFP) from the shortlist, and how to structure each stage. It offers a five-question fit checklist, separates two-step procurement from qualifications-based selection, prequalified benches and progressive delivery, and covers proposer stipends. The full PDF adds an appendix on design-build, CMAR/CM-GC and construction manager multi-prime.",
+  "notes": "The Quick Read argues that the extra stage pays off on complex, high-risk or innovative projects. Screening on qualifications first keeps the competition to teams able to deliver, lets the shortlist prepare detailed, project-specific proposals without imposing that cost on every respondent, and gives evaluators a better-informed choice. For routine projects with a tightly defined scope, it says, a second stage may add time without adding information. Its checklist asks five yes-or-no questions: whether qualifications would help shortlist, whether detailed proposals would distinguish the firms, whether enough market interest would survive shortlisting, whether a wrong choice would be costly enough to justify the effort, and whether staff can run two fair stages. It advises keeping the stages distinct, so that the RFQ asks for no detailed solutions, the RFP does not repeat qualifications and nothing is scored twice, and it gives three to five firms as a planning range for a shortlist. Where second-stage proposals are expensive to prepare, it suggests a proposer stipend.\n\nThis is practice guidance from a nonprofit that works with state and local governments, written for US infrastructure and described by its authors as general guidance, not legal advice. The benefits are argued rather than measured: the Quick Read cites no evaluation of two-step against single-step outcomes. Its two regulatory citations, on stipends for federal-aid design-build and on prequalified lists in federally funded procurement, match the current regulations and are recorded as claims here. The appendix by delivery method appears only in the PDF, which is not a tagged PDF, so its structure is not exposed to assistive technology.\n\nThe source is about construction and public works, not digital services. This node's own reading, not the source's, is that the pattern of shortlisting on capability, asking only the shortlist for costly project-specific work and not scoring the same evidence twice can be compared with how the digital procurement records here evaluate suppliers. That comparison has not been tested.",
+  "topics": [
+    "procurement",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the web page, the full PDF (10 pages, including the appendix), the publisher's About page, and 23 CFR 636.112, 23 CFR 636.113 and 2 CFR 200.319 were read; the regulations were read through the eCFR API, current to 2026-12-08. The Quick Read's benefits are argued, not measured, and no evaluation comparing two-step with single-step outcomes was found or checked. The publisher's impact claims, the other PPG resources it links to, and the ASCE and Volpe Center sources in the PDF's footnotes were not read. No open licence was found: the page and the PDF state copyright 2026 Partners for Public Good.",
+  "sources": [
+    {
+      "url": "https://partnersforpublicgood.org/resources/two-step-procurements-for-infrastructure-delivery/",
+      "title": "Two-Step Procurements for Infrastructure Delivery: When the Extra Step Is Worth It",
+      "position": "Partners for Public Good's Quick Read by Kevyanna Rawls and Zach Wehrli, with contributions from Hope Patterson, Brent Westergren and Adriana Hayes. Practice guidance for US state and local governments: what a two-step procurement is, three claimed benefits, a five-question fit checklist, what each stage should ask for, related approaches it is distinguished from, best practices and proposer stipends. It describes itself as general guidance, not legal advice. Copyright 2026 Partners for Public Good; no open licence was found.",
+      "revision": "Published 2026-11-25 (page metadata); checked 2026-12-10"
+    },
+    {
+      "url": "https://partnersforpublicgood.org/wp-content/uploads/2026/11/PPG-Two-Step-Procurement.pdf",
+      "title": "Two-Step Procurements for Infrastructure Delivery (full Quick Read, PDF)",
+      "position": "The 10-page full version. Its appendix applies the approach to design-build, to CMAR/CM-GC, and to construction manager multi-prime, where trade contractors are typically prequalified through an RFQ and then invited to mini-bids, while the construction manager advisor is procured through an RFQ and RFP. The PDF is not tagged, so its headings and reading order are not exposed to assistive technology. Copyright 2026 Partners for Public Good.",
+      "revision": "PDF modified 2026-11-23 (document metadata); checked 2026-12-10"
+    },
+    {
+      "url": "https://partnersforpublicgood.org/about/",
+      "title": "About Partners for Public Good",
+      "position": "The publisher's own description: a non-partisan, not-for-profit team working with state and local governments, supported by Bloomberg Philanthropies, which began in 2011 as the procurement research initiative of the Harvard Kennedy School's Government Performance Lab. The impact examples on the page are the publisher's own claims and were not checked.",
+      "revision": "Checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "federal-aid-design-build-stipends",
+      "text": "For federal-aid design-build highway procurements, 23 CFR 636.112 and 636.113 allow discretionary stipends to unsuccessful offerors that submitted responsive proposals, give one-third to one-half of estimated proposal-development cost as the usual partial compensation, and require that accepting a stipend be optional."
+    },
+    {
+      "id": "prequalified-lists-open-competition",
+      "text": "Under 2 CFR 200.319(e), prequalified lists used in procurement under a federal award must be current, include enough qualified sources to ensure maximum open competition, and must not stop potential bidders from qualifying during the solicitation period."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.ecfr.gov/current/title-23/section-636.112",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "federal-aid-design-build-stipends",
+      "summary": "Section 636.112 lets the contracting agency pay a stipend, at its discretion, to unsuccessful offerors that submitted responsive proposals, based on estimated proposal-development costs and the expected degree of competition.",
+      "limitations": "Read through the eCFR versioner API; the eCFR web page asks automated clients to request access. Applies to federal-aid highway design-build under 23 CFR Part 636, not to every infrastructure procurement or to state and local rules.",
+      "revision": "eCFR title 23 current to 2026-12-08; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-23/section-636.113",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "federal-aid-design-build-stipends",
+      "summary": "Section 636.113(a) makes stipends eligible for federal-aid participation and describes them as compensating unsuccessful offerors for part of their costs, usually one-third to one-half of estimated proposal-development cost. Section 636.113(b) makes acceptance optional and, unless state law prohibits it, lets the agency keep the right to use ideas from unsuccessful offerors who accept; 636.113(c) requires notice in the RFP before those ideas are used in the same contract.",
+      "limitations": "Read through the eCFR versioner API; the eCFR web page asks automated clients to request access. Applies to federal-aid highway design-build under 23 CFR Part 636.",
+      "revision": "eCFR title 23 current to 2026-12-08; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-2/section-200.319",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "prequalified-lists-open-competition",
+      "summary": "Section 200.319(e) requires recipients and subrecipients to keep prequalified lists current with enough qualified sources for maximum open competition, to consider objective factors that evaluate price and cost when setting or changing them, and not to preclude potential bidders from qualifying during the solicitation period.",
+      "limitations": "Read through the eCFR versioner API; the eCFR web page asks automated clients to request access. Applies to procurement by recipients and subrecipients of federal awards, not to procurements funded only by a state or local government.",
+      "revision": "eCFR title 2 current to 2026-12-08; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "procurement-ditap",
+    "procurement-open-practice",
+    "govstack-procurement"
+  ],
+  "next_steps": "Look for an independent evaluation comparing two-step and single-step procurement outcomes before treating the claimed benefits as established, and read the pre-qualification guide the Quick Read names alongside 2 CFR 200.319(e).",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the page, the full PDF, the publisher's About page and the cited regulations at the maintainer's request, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}
