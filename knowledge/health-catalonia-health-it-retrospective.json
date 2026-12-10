@@ -1,0 +1,83 @@
+{
+  "id": "health-catalonia-health-it-retrospective",
+  "type": "resource",
+  "title": "A 25-Year Retrospective of Health IT Infrastructure Building: The Example of the Catalonia Region",
+  "summary": "A 2024 Viewpoint in the Journal of Medical Internet Research, written by people from the Catalan Health Service, the Catalan Department of Health and Catalan hospitals and research groups, on 25 years of health IT in Catalonia: a region of about 8 million people with universal coverage, one public insurer and many different providers. Because no single clinical system was feasible, Catalonia built shared layers instead: a unique patient identifier, a shared EHR that pools data from 30 local systems and normalises it to HL7 CDA, SNOMED CT and LOINC, a FHIR-based master patient index, federated platforms, a personal health portal and system-wide electronic prescription of patient-reported outcome measures. The authors recommend international standards to avoid vendor lock-in, and say the approach depends on a strong primary care network and a unified model of care.",
+  "notes": "The architecture. Spain introduced the individual health card, with a unique patient identifier, in 2003. Catalonia's shared EHR, established in 2008 under a 2000 Catalan law on patient information and clinical documentation, pools information from 30 electronic medical record systems into a central repository. Local systems record data in different ways; on transfer to the shared record the data are normalised to HL7 CDA, SNOMED CT and LOINC, and the unique identifier links them to a person. Providers consume the record through push-and-pull web services, or through a web viewer if they cannot integrate it. Since 2020 Catalonia has been moving to a master patient index built on FHIR that covers anyone treated in the region, including visitors. The paper also describes a care process management platform, federated platforms, the personal health portal, electronic prescription, remote consultations, claims registries and population health assessment.\n\nPatient-reported outcomes. In November 2022 an ePROM prescription module was added to clinicians' workstations across the system, first piloted with four questionnaires in 11 primary care centres, then scaled to all primary care and later to hospitals, and integrated with the personal health portal and the shared EHR viewer. By 29 February 2024, 6,259 professionals had prescribed 142,979 ePROMs from a set of 29, and patients had completed 112,424, an average response rate of 78.7%.\n\nThe authors' advice. For systems starting out they list a unified care model and political commitment, a phased approach starting from identifiers and basic EHRs, user-centred design, data privacy and security from the outset, international standards for data persistence and exchange to avoid vendor lock-in, change management and continuous evaluation. They also say the fragmentation of data in proprietary systems caused inefficiency and duplicated effort, and that the applicability of most of their solutions depends on a robust primary care network and a unified health care model.\n\nReading notes. This is a Viewpoint by the system's own people, not an independent evaluation, and it reports use, not clinical outcomes. The article's text describes the shared EHR in terms of HL7 CDA, SNOMED CT and LOINC and the patient index in terms of FHIR; this reading found openEHR only among the cited references, not in the description of the architecture. The lead author, Jordi Piera-Jiménez, was later appointed chief executive of openEHR International and is described as a core architect of WHO's DPI-H work; that is context for the reader, not a criticism of the paper. This node's reading is that Catalonia is an example of integrating many vendors' systems through shared identifiers, a normalised shared record and common terminology, rather than replacing them with one system.",
+  "topics": [
+    "health",
+    "interoperability",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "CC-BY-4.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the PubMed record and the full text in PMC (PMC11612585, CC BY 4.0) were read, apart from the multimedia appendix and the figures. The JMIR web page could not be read here: it returned an automated-traffic challenge. The Open Care Commons research catalogue says openEHR was used for Catalonia's ePROMs and reports 789,294 questionnaires from November 2022 to October 2024 with a 78.5% completion rate; those figures are not in this article, which reports 142,979 ePROMs and a 78.7% response rate to 29 February 2024 and does not describe openEHR as part of the ePROM implementation. The catalogue refers to conference abstracts that were not identified or read.",
+  "sources": [
+    {
+      "url": "https://doi.org/10.2196/58933",
+      "title": "A 25-Year Retrospective of Health IT Infrastructure Building: The Example of the Catalonia Region",
+      "position": "Piera-Jiménez J, Carot-Sans G, Ramiro-Pareta M and 24 co-authors from the Catalan Health Service, the Catalan Department of Health, the Catalan Institute of Health and Catalan hospitals, universities and research groups; Journal of Medical Internet Research 2024;26:e58933, published 18 November 2024. A Viewpoint describing Catalonia's health IT architecture and use over 25 years, with lessons for other systems. The authors declare no conflicts. Open access under CC BY 4.0.",
+      "revision": "PMID 39556831, PMC11612585; checked 2026-12-10"
+    },
+    {
+      "url": "https://openehr.org/news-our-new-ceo-dr-jordi-piera-jimenez/",
+      "title": "NEWS: Our new CEO: Dr Jordi Piera-Jiménez",
+      "position": "openEHR International's announcement of 1 April 2026 appointing the lead author as its CEO and describing him as a core architect of WHO's Digital Public Infrastructure for Health initiative. The organisation's own statement; cited for the author's later role, not for the paper's content.",
+      "revision": "Cited as recorded in the node's DPI-H record; openehr.org refused requests from this environment on 2026-12-10, so it was not re-read"
+    }
+  ],
+  "claims": [
+    {
+      "id": "shared-ehr-normalised",
+      "text": "Catalonia's shared EHR pools information from 30 electronic medical record systems into a central repository and normalises it to HL7 CDA, SNOMED CT and LOINC on transfer, linked by a unique patient identifier."
+    },
+    {
+      "id": "eprom-uptake",
+      "text": "By 29 February 2024, 6,259 Catalan health professionals had prescribed 142,979 electronic patient-reported outcome measures, of which patients completed 112,424, an average response rate of 78.7%."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://doi.org/10.2196/58933",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "shared-ehr-normalised",
+      "summary": "The Shared EHR section says the record was built by pooling information from multiple EMRs, 30 in total, into a central repository, normalised to HL7 CDA, SNOMED CT and LOINC when transferred, with the unique patient identifier linking sources to a patient.",
+      "limitations": "Described by the system's own staff; no independent technical audit was read.",
+      "revision": "PMC11612585; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://doi.org/10.2196/58933",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "eprom-uptake",
+      "summary": "The Electronic Prescription of PROMs section reports 142,979 ePROMs prescribed by 6,259 professionals as of 29 February 2024, with 112,424 completed, an average response rate of 78.7%, from a set of 29 ePROMs.",
+      "limitations": "Use figures, not outcomes; how response was defined and which patients were invited were not checked.",
+      "revision": "PMC11612585; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "openehr",
+    "who-dpi-h-reference-architecture",
+    "health-interoperability",
+    "health-terminology-ecosystem",
+    "health-ehr-interoperability-frictions"
+  ],
+  "next_steps": "Find the conference abstracts behind Open Care Commons' openEHR and ePROM figures, or ask the Catalan Health Service directly, before linking Catalonia's ePROMs to openEHR. Read the multimedia appendix for the list of 29 ePROMs.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the PubMed record and the PMC full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}

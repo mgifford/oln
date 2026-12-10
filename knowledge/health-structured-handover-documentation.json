@@ -1,0 +1,59 @@
+{
+  "id": "health-structured-handover-documentation",
+  "type": "resource",
+  "title": "Effectiveness of Nursing Documentation Frameworks (SBAR, SOAP, and PIE) in Enhancing Clinical Handoffs and Patient Safety",
+  "summary": "A 2025 systematic review in Cureus of 15 quasi-experimental, randomised and mixed-methods studies of three structured nursing documentation frameworks in hospital and inpatient care: SBAR (Situation, Background, Assessment, Recommendation), SOAP (Subjective, Objective, Assessment, Plan) and PIE (Problem, Intervention, Evaluation). It reports clearer communication, fewer omissions, more accurate documentation and fewer handoff-related errors, with SBAR most useful in high-acuity settings and SOAP and PIE in routine care. Its own conclusion qualifies this: most included studies were small, single-centre and non-randomised, at moderate risk of bias, and the authors call for larger multi-centre randomised trials with longer follow-up.",
+  "notes": "Method. The review followed PRISMA 2020 and searched PubMed, Web of Science and the Cochrane Library for English-language studies published from January 2005 to May 2025 that involved registered nurses or nursing staff in hospital or inpatient settings. It included only quasi-experimental studies, randomised controlled trials and mixed-methods studies, assessed risk of bias with RoB 2.0, ROBINS-I and the Mixed Methods Appraisal Tool, and synthesised findings thematically rather than by meta-analysis, because designs and outcome measures varied. No protocol registration was mentioned.\n\nFindings and their strength. The abstract describes the included studies as moderate to high in quality and says structured frameworks 'significantly improve' communication clarity, omissions, accuracy and handoff errors. The body is more cautious. Most non-randomised studies had a moderate overall risk of bias, with confounding the most common source, and at least one had a high risk. The conclusion says the evidence came from moderate-quality studies with high heterogeneity, small samples and single centres, and that further validation through randomised studies is needed. Reported barriers in the included studies included resistance to change, time constraints, lack of training and staff shortages. A reader should quote the conclusion's qualified version, not the abstract's.\n\nWhy it is here. Structured handover is where information is most easily lost between clinicians. This node's reading, not the review's claim, is that the same discipline applies to digital records and exchange: a handover template or a structured clinical record helps only if the receiving clinician gets the observations, medicines, results and pending actions in a predictable place. The review does not evaluate electronic templates, interoperability or patient-facing records, and it does not show that any one framework is best everywhere.",
+  "topics": [
+    "health",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "CC-BY-4.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the PubMed abstract and the full text in PMC (PMC12431931, CC BY 4.0) were read, including the methods, risk-of-bias results, the study table and the conclusion. The 15 included studies were not read. The Open Care Commons note that cites this review summarises its limitations accurately, from the conclusion.",
+  "sources": [
+    {
+      "url": "https://doi.org/10.7759/cureus.89957",
+      "title": "Effectiveness of Nursing Documentation Frameworks (SBAR, SOAP, and PIE) in Enhancing Clinical Handoffs and Patient Safety",
+      "position": "Hidalgo Tapia EC, León Yosa J, Olalla García MH, Clavijo Morocho NJ and Sanmartín Calle YA, Universidad de Cuenca and Universidad Estatal de Bolivar, Ecuador; Cureus 2025;17(8):e89957, published 13 August 2025. A PRISMA 2020 systematic review of 15 studies with thematic synthesis. The abstract reports moderate-to-high study quality and significant improvements; the conclusion says the evidence rests on moderate-quality, heterogeneous, small, single-centre studies and calls for multi-centre randomised trials. The authors declare no funding and no conflicts. Open access under CC BY 4.0.",
+      "revision": "PMID 40951245, PMC12431931; checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "structured-handover-qualified-benefit",
+      "text": "A 2025 systematic review of 15 studies reports that SBAR, SOAP and PIE improve handover communication and documentation in hospital nursing, but its authors conclude that the evidence comes from mostly small, single-centre, non-randomised studies of moderate quality and needs validation in larger randomised trials."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://doi.org/10.7759/cureus.89957",
+      "type": "research",
+      "stance": "supports",
+      "claim": "structured-handover-qualified-benefit",
+      "summary": "The conclusion states that the evidence was synthesised from moderate-quality studies, due to high heterogeneity, with small sample sizes and based on single centres, warranting further validation through high-quality randomised studies; the discussion says most included SBAR studies were small, single-centre and non-randomised.",
+      "limitations": "English-language studies only, three databases, no meta-analysis and no registered protocol mentioned; the abstract states the findings more strongly than the conclusion.",
+      "revision": "PMC12431931; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-patient-reported-note-errors",
+    "health-clinical-systems",
+    "openehr"
+  ],
+  "next_steps": "Read the most-cited included studies, such as the quasi-experimental SBAR study by Randmaa and colleagues, before relying on a specific effect, and look for evidence on electronic handover templates rather than paper or verbal frameworks.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the PubMed abstract and the PMC full text at the maintainer's request, starting from an Open Care Commons research note, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}
