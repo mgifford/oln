@@ -319,42 +319,38 @@ recorded the changes they want or recorded that they read it and found nothing t
 agent may apply the wording changes and stage a record, but must not approve it or claim the
 review happened.
 
-## 10. Decide the remaining 2026-12-09 link-check items
+## 10. Apply the 2026-12-09 link-check updates
 
 Issue #6 stays open until a `check-links` run reports no `broken`, `error` or `unreachable` URL.
-The 2026-12-09 run leaves ten: three are staged on `main` (PR #127, merged), three need a
-licence decision, one needs an exception, one needs a recheck, and two are network-relative. The evidence for each is
-in `docs/review/link-check-2026-12-09.md`.
-
-**Staged, waiting on approval** — `terminology-server-comparison`,
-`govstack-health-infrastructure`, `govstack-accessibility-requirement-disagreement`. Moved URLs,
-same content. Staging alone does not clear the check; applying the update does:
+Five updates are staged on `main` and awaiting approval. Staging does not clear the check —
+`core/links.py` reads records, not updates — so applying them is the step that does:
 
 ```sh
 python3 scripts/oln.py updates
 python3 scripts/oln.py approve <id> --update --reviewer "You" --note "Why this is right"
 ```
 
-**Needs your wording — `gdhf-2026-open-source-repositories`, `gdhf-2026-exhibit-leads`:** the
-Tamanu and Tupaia repositories now return 404 from the GitHub API, and no public licence source
-replaces them. "Tupaia is GPL-3.0 (licence file read)" and the Tamanu GPL-3.0 + BUSL-1.1 note in
-`gdhf-2026-open-source-repositories.notes` no longer have a file anyone can open. Choose between
-dropping the three URLs and rewording the two statements (recommended), keeping the claims with a
-`limitations` note, or finding a citable mirror.
+| Record | What the update does |
+|---|---|
+| `terminology-server-comparison` | OpenMRS Talk moved to `talk.openmrs.org` (same topic 45537) |
+| `govstack-health-infrastructure` | GovStack architecture page moved to `/architecture/6-cross-functional-requirements` |
+| `govstack-accessibility-requirement-disagreement` | 6.4 Quality moved to `/6.4-quality` |
+| `gdhf-2026-open-source-repositories` | Drops the two dead Tamanu URLs, withdraws the dual-licence claim, records why |
+| `gdhf-2026-exhibit-leads` | Drops the dead Tupaia URL, withdraws the GPL-3.0 claim, records why |
 
-**Needs your decision — one exception:** `specs.govstack.global/~gitbook/mcp` returns 405 to a
-GET and 200 to a POST `initialize`; a GET is not a valid test for a JSON-RPC endpoint.
+The BES wording needs your reading, not just approval. The update withdraws two licence claims
+that were read on 2026-12-02 from repositories that now return 404, and records that BES's own
+page states Tamanu is GPL v3. Public copies of Tupaia (`ainsofs/tupaia`, `software4health/tupaia`)
+carry the older "Tupaia Open Source License" of July 2020, so they cannot corroborate the GPL-3.0
+reading and are not cited. Details in `docs/review/link-check-2026-12-09.md`.
 
-**Needs a recheck before deciding:** `ospo-alliance.org` fails the TLS handshake from this
-network in Chromium, curl and openssl, but Wayback captured it on 2026-11-19. Try it from another
-network; except it if it stays down.
+The GovStack MCP endpoint is now excepted in `config/link-check-exceptions.json`; you reproduced
+the 405 and are reporting it upstream. `ospo-alliance.org` responds again and needs nothing.
 
-**No action unless the runner disagrees:** `canada.ca` and `sac-isc.gc.ca` failed only from this
-network, and both behaved differently on the 2026-12-05 recheck.
-
-**Close when:** `python3 scripts/oln.py check-links` exits 0, or the next Monday run is clean and
-closes issue #6 itself. An agent may stage the wording and draft the exception entries, but must
-not approve an update or decide an exception.
+**Close when:** all five updates are applied and the next Monday run is clean. `canada.ca`,
+`sac-isc.gc.ca`, `www.gdhf.digital` and `www.digitalhealthtraining.org` did not connect from the
+maintainer network on 2026-12-09 but were fine earlier that day or on the 2026-12-07 runner; the
+runner's run decides those.
 
 ## What is already done, so a reviewer does not redo it
 
