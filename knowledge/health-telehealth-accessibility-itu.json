@@ -1,0 +1,75 @@
+{
+  "id": "health-telehealth-accessibility-itu",
+  "type": "resource",
+  "title": "Recommendation ITU-T F.780.2 (V2) (04/2023): Accessibility of telehealth services",
+  "summary": "A WHO and ITU standard, approved in April 2023 and freely available, that sets 25 accessibility requirements for telehealth platforms, grouped by disability: vision, hearing, speech, mobility, mental health and psychosocial, intellectual and developmental, and learning disabilities. Most requirements are recommendations ('should'), but some are mandatory ('shall'), among them colour contrast and magnification, an accessible telephone route, captions with a monitored chat, text messaging when audio or video fail, no dependence on fine motor control, explaining privacy and security, and calls with more than two participants. It also asks providers to record each patient's communication needs in a standard, visible way when appointments are booked.",
+  "notes": "Who it is for. The Recommendation addresses governments, health care providers and manufacturers of telehealth platforms. It grounds the work in the UN Convention on the Rights of Persons with Disabilities and the growth of telehealth during the COVID-19 pandemic, and says its requirements are based on feedback from civil society on the barriers disabled people meet and on feedback from industry. It was developed by WHO and ITU together and is published as a joint global standard in technically aligned texts. Version 1 was approved on 16 March 2022 and version 2 on 29 April 2023, both by ITU-T Study Group 16.\n\nThe requirements. Requirements 1 to 6 cover vision impairment and blindness, 7 to 11 deaf and hard of hearing people, 12 speech difficulties, 13 to 15 mobility impairments, 16 to 20 mental health conditions and psychosocial disabilities, 21 to 23 developmental and intellectual disabilities, and 24 and 25 learning disabilities. The mandatory requirements, using 'shall', are: colour contrast and screen magnification during virtual visits (2); telephone services accessible to someone who cannot use the digital platform (3); captioning and a monitored chat box with volume control in separate windows (7); text messaging when video or audio fail (8); no explicit requirement for fine motor coordination (14); an explanation of how usage and data are kept safe, private and secure (17); and meetings with more than two participants (22). It also says automated speech recognition shall not be used for mental health assessments, and that AES encryption shall be used. Other requirements, such as screen reader compatibility (1), are recommendations.\n\nPlanning and security. Section 9 asks providers to offer accessible booking by email, SMS and online systems, allow enough time for appointments, and record a person's communication needs in a clear, standardised way that alerts other staff when the record is opened, sharing those needs only with the patient's permission and within information governance rules. Section 10 covers DTLS, SRTP and encryption; Annex A covers electromagnetic compatibility with assistive devices; Appendix I gives background.\n\nReading notes. The normative text points to the W3C Web Content Accessibility Guidelines in general terms. The specific references to WCAG 2.1 and ATAG 2.0 are in the informative Appendix I, about learning management systems and public health information websites, so the Recommendation does not set a WCAG version or conformance level for telehealth platforms. A buyer would need to set that separately. The standard is about the platform and the service around it; it does not measure whether any platform meets it. This node's reading is that requirements 3 and 8, a working telephone route and text fallback, are the same assisted and non-digital routes that the node's procurement and patient-experience records ask for.",
+  "topics": [
+    "health",
+    "accessibility",
+    "assistive-technology"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the ITU Recommendation page and the full English PDF were read, including the summary, history, scope, requirements, planning, security, Annex A and Appendix I. The WHO publication of the same text was not read. No telehealth platform was tested against it. The PDF is freely available from ITU; ITU states copyright with all rights reserved, so the text is summarised here, not reproduced. The Open Care Commons patient-experience note cites the Recommendation for the point that an assisted route must remain; the Recommendation supports that through requirements 3 and 8.",
+  "sources": [
+    {
+      "url": "https://www.itu.int/rec/T-REC-F.780.2-202304-I/en",
+      "title": "F.780.2 : Accessibility of telehealth services",
+      "position": "ITU-T Recommendation F.780.2 (04/23), version 2, approved 29 April 2023 by Study Group 16 and in force; developed collaboratively by WHO and ITU. Sets 25 accessibility requirements for telehealth platforms by disability group, planning-phase requirements for appointments and recorded communication needs, and security requirements. Freely available as PDF in six languages from this page. Copyright ITU, all rights reserved.",
+      "revision": "V2 (04/2023), English PDF posted 2023-06-26; checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "telehealth-mandatory-fallbacks",
+      "text": "ITU-T F.780.2 makes it mandatory ('shall') that telephone-based services be accessible to a person with vision impairment who cannot use the digital platform, and that text messaging be available when video or audio are not working."
+    },
+    {
+      "id": "no-wcag-level-for-platforms",
+      "text": "ITU-T F.780.2 does not set a WCAG version or conformance level for telehealth platforms; its references to WCAG 2.1 and ATAG 2.0 appear in the informative Appendix I."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.itu.int/rec/T-REC-F.780.2-202304-I/en",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "telehealth-mandatory-fallbacks",
+      "summary": "Requirement 3 says services using telephone calls shall be accessible for a person with vision impairment who cannot access the digital platform; Requirement 8 says text messaging shall be included for use when video or audio are not working well.",
+      "limitations": "A standard's requirement, not evidence that platforms meet it.",
+      "revision": "V2 (04/2023); checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.itu.int/rec/T-REC-F.780.2-202304-I/en",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "no-wcag-level-for-platforms",
+      "summary": "In the normative clauses WCAG is cited generally, for contrast ratios and alternative text; the sentences naming WCAG 2.1 and ATAG 2.0 are in Appendix I, for learning management systems and public health information websites.",
+      "limitations": "Based on a text search and reading of the English PDF; the WHO edition was not compared.",
+      "revision": "V2 (04/2023); checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-procurement-accessibility-ai",
+    "health-kill-the-clipboard",
+    "procurement-patient-experience-criteria",
+    "health-caregiver-proxy-access"
+  ],
+  "next_steps": "Read the WHO edition and any implementation guidance WHO and ITU published with it, and test one telehealth platform against the mandatory requirements with disabled users. Decide which WCAG version and level to pair with this standard in a procurement.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the ITU Recommendation page and the full PDF at the maintainer's request, starting from an Open Care Commons research note, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}

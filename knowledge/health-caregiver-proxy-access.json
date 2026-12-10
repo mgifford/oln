@@ -1,0 +1,80 @@
+{
+  "id": "health-caregiver-proxy-access",
+  "type": "resource",
+  "title": "Caregiver proxy access to patient portals: separate accounts, scoped views and shared log-ins",
+  "summary": "Two US sources on caregivers who use a patient's portal. A 2023 ethics paper in the Journal of Medical Ethics argues that health institutions should support separate proxy accounts rather than use of the patient's own account, offer controls that limit what a proxy sees, and keep several channels of communication open so that portals do not widen health inequities. A 2018 qualitative study of 10 older adults with chronic illness found that the patients who had given caregivers portal access had all done so by sharing their own log-in, not through an official proxy account, and that they would be uncomfortable with caregivers learning of a stigmatised condition or, except for spouses, seeing billing information.",
+  "notes": "What the two sources say. Ganta, Appel and Genes write from the US setting of the 21st Century Cures Act, which they expect to increase portal use. Their framework treats caregivers as members of the care team who should be supported, while recognising that a patient may not want everything shared. They draw three institutional duties from that: separate proxy accounts instead of shared use of the patient's account, controls on the scope of information a proxy account displays, and more than one route of communication for people facing socioeconomic barriers to health IT. Latulipe and colleagues interviewed 10 older adults with chronic illness, drawn from a larger study of patients aged 55 or over at a US academic medical centre clinic that serves mainly Medicaid and uninsured patients. All had caregivers. Those who had given a caregiver access had done so by sharing credentials. They generally valued the caregiver's access, but they did not know everything a caregiver could see once logged in as them, and they drew lines around stigmatised conditions and billing. The authors conclude that better portal design could prevent these unwanted disclosures.\n\nHow they fit together. The ethics paper argues for separate, scoped proxy accounts; the interview study shows why the question is practical: when no usable proxy route exists, people share passwords, and the caregiver then sees the whole record. Neither source tests a proxy design or measures how often scoped proxy accounts are used where they exist.\n\nLimits. The ethics paper is normative analysis, not an empirical study, and it is published under BMJ terms that do not permit commercial re-use. The interview study is small, and its authors say the older, low-income population limits how far the findings generalise; the question about a stigmatised condition was hypothetical, asked with screenshots of notional data, not an observed disclosure. The authors also note that it was unclear how many US portal systems offered adult proxy accounts at all. Both are US sources; delegation law, family roles and portal products differ elsewhere.\n\nThis node's reading, not the sources' claim: delegated access is also an accessibility question. Older and disabled people often rely on someone else to complete digital tasks, and a portal that offers no separate, revocable and scoped proxy route pushes them toward sharing credentials. The ASTP/ONC 2024 data brief recorded in this node reports that proxy or caregiver access rose from 24% of US adults in 2020 to 51% in 2024, so the gap these sources describe is not marginal.",
+  "topics": [
+    "health",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the PubMed records and abstracts of both articles were read through NCBI E-utilities, and the full text of the interview study was read from PMC (CC BY 4.0). The full text of the ethics paper was not read; it is behind BMJ's access terms. Neither source was checked against later work, and no portal's proxy feature was tested. The Open Care Commons research catalogue lists both papers as one 2023 item under the PubMed link for the ethics paper; the interview study was published in 2018.",
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35437282/",
+      "title": "Patient portal access for caregivers of adult and geriatric patients: reframing the ethics of digital patient communication",
+      "position": "Ganta T, Appel JM and Genes N, Journal of Medical Ethics 2023;49(3):156-159, published online 18 April 2022, doi 10.1136/medethics-2021-107759. An ethical framework, not an empirical study: institutions should support separate proxy accounts rather than use of the patient's own account, provide controls on the scope of information a proxy sees, and keep multiple streams of patient communication to avoid widening inequities. Copyright the authors or their employers; published by BMJ with no commercial re-use. Only the abstract was read.",
+      "revision": "PMID 35437282; checked 2026-12-10"
+    },
+    {
+      "url": "https://doi.org/10.2196/10524",
+      "title": "Insights Into Older Adult Patient Concerns Around the Caregiver Proxy Portal Use: Qualitative Interview Study",
+      "position": "Latulipe C, Quandt SA, Melius KA, Bertoni A, Miller DP Jr, Smith D and Arcury TA, Journal of Medical Internet Research 2018;20(11):e10524, published 2 November 2018. Semi-structured interviews with 10 older adults with chronic illness, drawn from patients of an academic medical centre clinic serving mainly Medicaid and uninsured patients. Patients who gave caregivers access did so by sharing log-in credentials, not through an official proxy account; they were uncomfortable with caregivers learning of stigmatised conditions and, except spouses, seeing billing. Open access under CC BY 4.0 (PMC6240158).",
+      "revision": "PMID 30389654; checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "separate-scoped-proxy-accounts",
+      "text": "Ganta, Appel and Genes argue that health institutions should support separate proxy accounts for caregivers, rather than use of the patient's own account, with controls that limit the scope of information a proxy account displays."
+    },
+    {
+      "id": "shared-credentials-in-practice",
+      "text": "In a qualitative study of 10 older adults with chronic illness, every patient who had given a caregiver portal access had done so by sharing their own log-in credentials rather than setting up an official proxy account."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35437282/",
+      "type": "professional-assessment",
+      "stance": "supports",
+      "claim": "separate-scoped-proxy-accounts",
+      "summary": "The abstract states that institutions must support the development and use of separate proxy accounts instead of the patient's own account and provide controls for limiting the scope of information displayed in proxy accounts.",
+      "limitations": "A normative argument from three US clinicians; no data. Only the abstract was read.",
+      "revision": "PMID 35437282; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://doi.org/10.2196/10524",
+      "type": "research",
+      "stance": "supports",
+      "claim": "shared-credentials-in-practice",
+      "summary": "The results report that some patients had given caregivers access to their portals, in all cases by sharing log-in credentials rather than by setting up an official proxy account.",
+      "limitations": "Ten participants, older and low-income, from one clinic; qualitative, not a population estimate. The authors name the small sample and the population as limits on generalisation.",
+      "revision": "PMID 30389654, PMC6240158; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-patient-portal-access-2024",
+    "health-kill-the-clipboard",
+    "health-procurement-accessibility-ai",
+    "procurement-patient-experience-criteria"
+  ],
+  "next_steps": "Read the full ethics paper through a library before relying on its recommendations in detail. Look for a study of how often patients use scoped proxy accounts where they exist, and test one portal's proxy set-up and revocation with an older or disabled user and their caregiver.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the PubMed abstracts and the interview study's full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}
