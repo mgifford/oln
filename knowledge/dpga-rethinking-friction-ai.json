@@ -1,0 +1,84 @@
+{
+  "id": "dpga-rethinking-friction-ai",
+  "type": "resource",
+  "title": "Rethinking Friction in the Age of AI",
+  "summary": "A December 2026 Digital Public Goods Alliance blog post by Lea Gimpel arguing that the open movement's goal of removing friction now lets well-resourced AI developers extract open data and content without reciprocity, while maintainers pay the infrastructure costs. Drawing on Elinor Ostrom's work on common-pool resources, it argues that the infrastructure, maintainer time and funding behind a digital commons are finite and need deliberate, positive friction. It quotes the DPG Standard's allowance for non-discriminatory logins, registrations, API keys and throttling, and points to licence experiments such as the Nwulite Obodo Open Data Licence and copyleft data-to-model licences. A companion DPG Defence Playbook (July 2026, CC BY 4.0) sorts more than 20 defensive mechanisms into six layers and rates each against the Open Definition and the DPG Standard.",
+  "notes": "The argument. The post separates two kinds of friction. Friction as transaction cost was what open licences set out to remove, and the 2005 Open Definition optimised for unconstrained downstream sharing. The author calls the resulting tension the paradox of open: unrestricted access both democratises a resource and lets the best-resourced actors harvest it. The post says more than 25 DPG product owners have reported or shown a worrying rise in unsustainable bot traffic, naming Open Food Facts, StoryWeaver, Govdirectory, The Turing Way, AGROVOC, Wikirate and OpenStreetMap, and describes Wikipedia's falling human page views and rising bot traffic, which it says outnumbers human page views in smaller language editions such as Welsh and Kiswahili. Friction as protection is the Ostrom reading: a commons survives through clear boundaries, monitoring and graduated sanctions, and the code may be non-rivalrous but hosting, maintainer time, security patching and funding are not.\n\nWhat it proposes. In the short term, lightweight, non-discriminatory access management, which the DPG Standard's open-licence criterion already permits. Beyond that, positive friction that creates a pause for negotiation and reciprocity: copyleft data-to-model licences such as the Contextual Copyleft AI License from Yale's Digital Ethics Centre; the Nwulite Obodo Open Data Licence (NOODL), developed in consultation with African communities, which sets tiered terms by geography and asks commercial users in high-income countries to negotiate benefit sharing; Creative Commons' CC Signals work; and proposals by the Open Knowledge Foundation and the Wikimedia Foundation to treat open knowledge as critical digital infrastructure with public funding. It treats technical defences such as rate limits, firewalls and CAPTCHAs as a reactive cat-and-mouse game that also imposes costs on human users and limits access for researchers and archivists.\n\nThe playbook. The DPG Defence Playbook groups mechanisms into six layers: macro environment, legal and economic gates, public governance, network and infrastructure, application security and client verification, and data integrity. It rates each as acceptable, a grey area, or failing the Open Definition and the DPG Standard, noting that some failing mechanisms are acceptable when an open route is kept in parallel, as with Wikimedia Enterprise's paid API alongside free access. Its conclusion is that compliance falls as mechanisms move from governance down to infrastructure and data, and that the mechanisms that invite reciprocity are all in the top three layers. NOODL is rated as failing the current Open Definition; CAPTCHAs, Cloudflare Turnstile and proof-of-work challenges are grey areas; data poisoning and canary data fail.\n\nReading notes. Both documents are the DPGA Secretariat's own position and both say generative AI assisted with language and structure. The bot-traffic evidence is reported, not published as data. The post names NOODL's co-creator as Dr Melissa Omina and the playbook as Dr Melissa Omino; the reader should check the spelling against NOODL itself. This node's reading, not the DPGA's, is that client verification is also an accessibility question: neither document discusses how CAPTCHAs and browser challenges affect disabled people or assistive technology. It is also directly relevant to this node's own practice, since many sources for its records are now behind the same bot challenges the post describes, which is one reason records here note when a source could not be read.",
+  "topics": [
+    "digital-public-goods",
+    "ai",
+    "licensing",
+    "data-governance",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the blog post and the full DPG Defence Playbook PDF were read. The DPG Standard text was taken from the quotation in both documents, not from the Standard itself. NOODL, the Contextual Copyleft AI License, the CC Signals posts, the Open Future analysis and the Wikimedia traffic figures the post links to were not read, and the bot-traffic reports from DPG product owners were not checked. No licence statement was found on the blog post; the playbook is CC BY 4.0 for original content.",
+  "sources": [
+    {
+      "url": "https://www.digitalpublicgoods.net/blog/rethinking-friction-in-the-age-of-ai",
+      "title": "Rethinking Friction in the Age of AI",
+      "position": "Lea Gimpel, Director of Policy and AI Lead, DPGA Secretariat, published 1 December 2026. An advocacy post from the organisation that maintains the DPG Standard: openness without friction now favours AI extraction; positive friction, licence innovation and ecosystem-level governance are needed; the DPGA will strengthen how it evaluates open data licensing. The post discloses that generative AI assisted with language refinement and structural feedback and that the author and editorial team reviewed all claims.",
+      "revision": "Published 2026-12-01; checked 2026-12-10"
+    },
+    {
+      "url": "https://content.digitalpublicgoods.net/The_DPG_Defence_Playbook_90d076d138.pdf",
+      "title": "The DPG Defence Playbook: Navigating the Paradox of Open to Mitigate AI Exploitation",
+      "position": "Lea Gimpel and Bolaji Ayodeji, DPGA Secretariat, version 1.0, July 2026, 14 pages, CC BY 4.0. A six-layer 'defence and reciprocity pyramid' of legal, regulatory, governance and technical mechanisms, each rated acceptable, grey area or failing against the Open Definition and the DPG Standard. It says it is not complete and invites corrections. The PDF is not tagged, so its tables are not exposed to assistive technology.",
+      "revision": "Version 1.0, PDF created 2026-07-10; checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dpg-standard-access-management",
+      "text": "The DPG Standard's open-licence criterion, as quoted by the DPGA, allows logins, registrations, API keys and API throttling to prevent abuse, provided they do not discriminate against any user, group, geographical location or field of endeavour."
+    },
+    {
+      "id": "playbook-compliance-gradient",
+      "text": "The DPG Defence Playbook finds that compliance with the Open Definition and the DPG Standard declines as defensive mechanisms move from macro governance to infrastructure, client verification and data alteration, and that mechanisms inviting reciprocity appear only in its top three layers."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.digitalpublicgoods.net/blog/rethinking-friction-in-the-age-of-ai",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dpg-standard-access-management",
+      "summary": "The post quotes the DPG Standard's criteria for open licences: logins, registrations, API keys and API throttling are allowed provided these measures do not discriminate against any users, including by person, group, geographical location or field of endeavour. The playbook quotes the same text.",
+      "limitations": "Quoted by the DPGA; the current text of the DPG Standard itself was not read.",
+      "revision": "Published 2026-12-01; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://content.digitalpublicgoods.net/The_DPG_Defence_Playbook_90d076d138.pdf",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "playbook-compliance-gradient",
+      "summary": "The Compliance Overview states that compliance with the Open Definition and the DPG Standard declines from layers 1 to 3 down to layers 4 to 6, that the most aggressive technical protections violate core tenets of open data, and that positive reciprocity mechanisms are only found in layers 1 to 3.",
+      "limitations": "The DPGA Secretariat's own classification, version 1.0, which it describes as incomplete.",
+      "revision": "Version 1.0, July 2026; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "dpg-registry-health",
+    "dpg-maturity-assessment",
+    "dual-licensing",
+    "gov-oss-licensing",
+    "terminology-content-licensing"
+  ],
+  "next_steps": "Read NOODL and the current DPG Standard text, and check how this node's own link checker and machine endpoints sit against the playbook's layers. Look for evidence on the accessibility of browser challenges and CAPTCHAs to pair with this record.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the blog post and the DPG Defence Playbook at the maintainer's request and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}
