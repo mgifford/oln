@@ -259,6 +259,21 @@ class TestApplyingUpdates(unittest.TestCase):
             self.assertIn('Review debt: 1 published as "Needs review"', out.getvalue())
             self.assertIn('first-record', out.getvalue())
 
+    def test_review_class_is_recorded_and_listed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='first-record', review_status='pending',
+                                   sources=[{'url': 'https://example.org/a',
+                                             'position': 'A.'}])])
+            main(['--root', str(root), 'approve', 'first-record', '--needs-review', '--yes',
+                  '--reviewer', 'Test Maintainer', '--class', 'batch-publication',
+                  '--note', 'OCC batch'])
+            self.assertEqual(saved(root, 'first-record')['review_history'][-1]['class'],
+                             'batch-publication')
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                main(['--root', str(root), 'review-log', '--class', 'batch-publication'])
+            self.assertIn('batch-publication', out.getvalue())
+            self.assertIn('first-record', out.getvalue())
+
     def test_rejecting_an_update_leaves_the_record_unchanged(self):
         with tempfile.TemporaryDirectory() as d:
             root, doc = node_with_doc(d)

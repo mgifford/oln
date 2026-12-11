@@ -10,6 +10,10 @@ from .model import (ROOT, ID_RE, TYPES, iter_records, normalise_url,
 from .events import current_event, load_events, set_current
 from .validate import validate_tree, validate_record
 
+# What kind of review decision was made. Recorded on the review_history entry so that
+# mechanical decisions can be sampled later instead of re-read now.
+REVIEW_CLASSES = ('full', 'mechanical', 'batch-publication', 'editorial')
+
 
 def url_slug(url):
     from urllib.parse import urlsplit
@@ -209,7 +213,8 @@ def _apply_staged(root, ids, args):
             return 1
     failed = 0
     for record_id in ids:
-        summary, errors = apply_update(root, record_id, reviewer=reviewer, note=args.note)
+        summary, errors = apply_update(root, record_id, reviewer=reviewer, note=args.note,
+                                       review_class=getattr(args, 'review_class', '') or '')
         for message in errors:
             print(f'error: {message}', file=sys.stderr)
         if errors:
@@ -261,6 +266,8 @@ def _publish_records(root, ids, args):
         record['review_status'] = 'approved'
         record['updated_at'] = today()
         entry = {'status': 'approved', 'at': today(), 'by': reviewer, 'note': args.note or ''}
+        if getattr(args, 'review_class', None):
+            entry['class'] = args.review_class
         if getattr(args, 'needs_review', False):
             record['needs_review'] = True
             entry['needs_review'] = True
@@ -316,6 +323,51 @@ def cmd_review(root, args):
     if updates:
         print('Apply a staged update with: python3 scripts/oln.py approve <id> --update')
     return 1 if args.strict else 0
+
+
+def cmd_review_log(root, args):
+    """Review decisions by class, so a sample can be read later instead of everything now."""
+    entries = []
+    for _path, record, _event in iter_records(root):
+        if not isinstance(record, dict):
+            continue
+        unread = record.get('needs_review') is True
+        for entry in record.get('review_history') or []:
+            if not isinstance(entry, dict):
+                continue
+            entries.append((str(entry.get('at', '')), record.get('id', ''),
+                            entry.get('class') or 'full', entry.get('by', ''),
+                            entry.get('note', ''), unread))
+    if getattr(args, 'review_class', None):
+        entries = [entry for entry in entries if entry[2] == args.review_class]
+    if args.since:
+        entries = [entry for entry in entries if entry[0] >= args.since]
+    if not entries:
+        print('No review decisions match.')
+        return 0
+    counts = {}
+    unread = set()
+    for entry in entries:
+        counts[entry[2]] = counts.get(entry[2], 0) + 1
+        if entry[5]:
+            unread.add(entry[1])
+    print('Review decisions by class:')
+    for name in REVIEW_CLASSES:
+        if counts.get(name):
+            print(f'  {name:18} {counts[name]}')
+    for name in sorted(set(counts) - set(REVIEW_CLASSES)):
+        print(f'  {name:18} {counts[name]}')
+    if unread:
+        print(f'  {len(unread)} record(s) among these still labelled "Needs review"')
+    entries.sort(reverse=True)
+    shown = entries[:max(args.limit, 0)]
+    print(f'\nMost recent {len(shown)} of {len(entries)}:')
+    for at, record_id, name, by, note, still_unread in shown:
+        print(f'  {at}  {record_id:44} {name:18} {by:16} '
+              f'{"unread" if still_unread else "read"}')
+        if note:
+            print(f'      {note}')
+    return 0
 
 
 def cmd_validate(root, args):
@@ -1691,6 +1743,12 @@ def build_parser():
     review = sub.add_parser('review', help='list public records pending review')
     review.add_argument('--strict', action='store_true', help='exit 1 when anything is pending')
 
+    review_log = sub.add_parser('review-log', help='review decisions by class, for sampling')
+    review_log.add_argument('--class', dest='review_class', choices=REVIEW_CLASSES,
+                            help='only decisions in this class')
+    review_log.add_argument('--since', default='', help='only decisions on or after YYYY-MM-DD')
+    review_log.add_argument('--limit', type=int, default=40, help='rows to show (default 40)')
+
     approve = sub.add_parser('approve', help='approve public records or staged updates')
     approve.add_argument('id', nargs='*',
                          help='record id(s); omit with --staged')
@@ -1704,6 +1762,8 @@ def build_parser():
                               'record is approved again without this flag')
     approve.add_argument('--update', action='store_true',
                          help='apply the staged update instead of approving a record')
+    approve.add_argument('--class', dest='review_class', choices=REVIEW_CLASSES,
+                         help='what kind of decision this is, for later sampling')
 
     reject = sub.add_parser('reject', help='record a rejection, kept in review history')
     reject.add_argument('id')
@@ -1841,6 +1901,7 @@ def main(argv=None):
     handlers = {
         'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
+        'review-log': cmd_review_log,
         'reject': cmd_reject, 'updates': cmd_updates,
         'federate-export': cmd_federate_export, 'federate-import': cmd_federate_import,
         'federate-remove': cmd_federate_remove, 'annotate': cmd_annotate,
