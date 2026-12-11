@@ -1,4 +1,4 @@
-import json, pathlib, tempfile, unittest
+import contextlib, io, json, pathlib, tempfile, unittest
 
 from core.build import build
 from core.cli import main
@@ -176,6 +176,20 @@ class TestApplyingUpdates(unittest.TestCase):
             self.assertEqual(status, 1)
             self.assertEqual(saved(root)['title'], 'Platform list')
             self.assertEqual(saved(root)['review_status'], 'approved')
+
+    def test_updates_marks_a_pending_base_that_no_longer_matches(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, doc = node_with_doc(d)
+            apply(root, plan(root, doc))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                main(['--root', str(root), 'updates'])
+            self.assertIn('[pending]', out.getvalue())
+            edited = saved(root)
+            edited['summary'] = 'Changed after staging.'
+            (root / 'knowledge/platform-list.json').write_text(json.dumps(edited), encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                main(['--root', str(root), 'updates'])
+            self.assertIn('[stale]', out.getvalue())
 
     def test_rejecting_an_update_leaves_the_record_unchanged(self):
         with tempfile.TemporaryDirectory() as d:

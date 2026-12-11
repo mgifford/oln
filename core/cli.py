@@ -881,7 +881,7 @@ def cmd_reject(root, args):
 
 
 def cmd_updates(root, args):
-    from .updates import load_updates, describe
+    from .updates import load_updates, describe, content_hash
     updates = load_updates(root)
     if not args.all:
         updates = [u for u in updates if u.get('status') in ('pending', 'stale')]
@@ -891,7 +891,12 @@ def cmd_updates(root, args):
     for update in updates:
         path = record_file(root, update['record_id'])
         record = json.loads(path.read_text(encoding='utf-8')) if path else {}
-        print(f'{update["record_id"]} [{update.get("status")}] '
+        status = update.get('status')
+        # A pending update whose record moved on is refused at approval. Say so here, where
+        # the list is read, rather than at the prompt.
+        if status == 'pending' and record and content_hash(record) != update.get('base'):
+            status = 'stale'
+        print(f'{update["record_id"]} [{status}] '
               f'from {update.get("origin", "unknown")}, staged {update.get("created_at", "")}')
         for line in describe(update, record):
             print(f'  {line}')
