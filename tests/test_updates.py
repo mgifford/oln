@@ -211,6 +211,54 @@ class TestApplyingUpdates(unittest.TestCase):
             self.assertEqual(status, 1)
             self.assertIn('nothing is staged in this checkout', err.getvalue())
 
+    def test_batch_approve_publishes_several_records(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='first-record', title='First', review_status='pending',
+                       sources=[{'url': 'https://example.org/a', 'position': 'A.'}]),
+                record(id='second-record', title='Second', review_status='pending',
+                       sources=[{'url': 'https://example.org/b', 'position': 'B.'}]),
+            ])
+            status = main(['--root', str(root), 'approve', 'first-record', 'second-record',
+                           '--needs-review', '--yes', '--reviewer', 'Test Maintainer',
+                           '--note', 'Batch: first pass'])
+            self.assertEqual(status, 0)
+            for record_id in ('first-record', 'second-record'):
+                saved_record = saved(root, record_id)
+                self.assertEqual(saved_record['review_status'], 'approved')
+                self.assertTrue(saved_record['needs_review'])
+                self.assertEqual(saved_record['review_history'][-1]['note'],
+                                 'Batch: first pass')
+
+    def test_staged_applies_every_pending_update(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, doc = node_with_doc(d)
+            apply(root, plan(root, doc))
+            second = record(id='second-list', title='Second list', review_status='approved',
+                            summary='Second summary.',
+                            sources=[{'url': 'https://gamma.example/', 'position': 'Gamma.'}])
+            (root / 'knowledge/second-list.json').write_text(json.dumps(second), encoding='utf-8')
+            stage(root, 'second-list',
+                  add_sources=[{'url': 'https://delta.example/', 'position': 'Delta.'}])
+            status = main(['--root', str(root), 'approve', '--staged', '--yes',
+                           '--reviewer', 'Test Maintainer'])
+            self.assertEqual(status, 0)
+            self.assertEqual(load_update(root, 'platform-list')['status'], 'applied')
+            self.assertEqual(load_update(root, 'second-list')['status'], 'applied')
+
+    def test_review_reports_the_debt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='first-record', review_status='pending',
+                                   sources=[{'url': 'https://example.org/a',
+                                             'position': 'A.'}])])
+            main(['--root', str(root), 'approve', 'first-record', '--needs-review', '--yes',
+                  '--reviewer', 'Test Maintainer'])
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                status = main(['--root', str(root), 'review'])
+            self.assertEqual(status, 0)
+            self.assertIn('Review debt: 1 published as "Needs review"', out.getvalue())
+            self.assertIn('first-record', out.getvalue())
+
     def test_rejecting_an_update_leaves_the_record_unchanged(self):
         with tempfile.TemporaryDirectory() as d:
             root, doc = node_with_doc(d)

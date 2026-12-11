@@ -147,76 +147,131 @@ def _reviewer(args):
 
 
 def cmd_approve(root, args):
-    if args.update:
-        from .updates import apply_update, load_update, load_updates
-        reviewer = _reviewer(args)
-        if not reviewer:
-            return 2
-        if load_update(root, args.id) is None:
-            print(f'error: no staged update for {args.id!r}', file=sys.stderr)
-            staged = sorted(u['record_id'] for u in load_updates(root)
-                            if u.get('status') in ('pending', 'stale'))
-            if staged:
-                print('staged updates exist for: ' + ', '.join(staged), file=sys.stderr)
-                print('those are record ids, not pull-request numbers; '
-                      '`python3 scripts/oln.py updates` prints each one', file=sys.stderr)
-            else:
-                print('nothing is staged in this checkout; check that you are on the branch '
-                      'that has them (usually main, after a pull)', file=sys.stderr)
+    ids, is_update = _approve_targets(root, args)
+    if ids is None:
+        return 2
+    if not ids:
+        return 0 if is_update else 2
+    if is_update:
+        return _apply_staged(root, ids, args)
+    return _publish_records(root, ids, args)
+
+
+def _approve_targets(root, args):
+    """(record ids, is_update) for one approve call, or (None, False) on a usage error."""
+    ids = list(getattr(args, 'id', None) or [])
+    if getattr(args, 'staged', False):
+        if ids:
+            print('error: --staged applies every pending update; do not also name ids',
+                  file=sys.stderr)
+            return None, False
+        from .updates import load_updates
+        ids = sorted(u['record_id'] for u in load_updates(root)
+                     if u.get('status') == 'pending')
+        if not ids:
+            print('No staged updates.')
+            return [], True
+        return ids, True
+    if not ids:
+        print('error: name one or more record ids, or use --staged', file=sys.stderr)
+        return None, False
+    return ids, args.update
+
+
+def _apply_staged(root, ids, args):
+    from .updates import apply_update, load_update, load_updates
+    reviewer = _reviewer(args)
+    if not reviewer:
+        return 2
+    for record_id in ids:
+        if load_update(root, record_id) is not None:
+            continue
+        print(f'error: no staged update for {record_id!r}', file=sys.stderr)
+        staged = sorted(u['record_id'] for u in load_updates(root)
+                        if u.get('status') in ('pending', 'stale'))
+        if staged:
+            print('staged updates exist for: ' + ', '.join(staged), file=sys.stderr)
+            print('those are record ids, not pull-request numbers; '
+                  '`python3 scripts/oln.py updates` prints each one', file=sys.stderr)
+        else:
+            print('nothing is staged in this checkout; check that you are on the branch '
+                  'that has them (usually main, after a pull)', file=sys.stderr)
+        return 1
+    if not args.yes:
+        if len(ids) == 1:
+            prompt = f'Apply the staged update to {ids[0]}? [yes/no]: '
+        else:
+            print(f'Applying {len(ids)} staged updates:')
+            for record_id in ids:
+                print(f'  {record_id}')
+            prompt = f'Apply all {len(ids)} staged updates? [yes/no]: '
+        if input(prompt).strip().lower() != 'yes':
             return 1
-        if not args.yes:
-            answer = input(f'Apply the staged update to {args.id}? [yes/no]: ')
-            if answer.strip().lower() != 'yes':
-                return 1
-        summary, errors = apply_update(root, args.id, reviewer=reviewer, note=args.note)
+    failed = 0
+    for record_id in ids:
+        summary, errors = apply_update(root, record_id, reviewer=reviewer, note=args.note)
         for message in errors:
             print(f'error: {message}', file=sys.stderr)
         if errors:
-            return 1
-        print(f'Applied the staged update to {args.id}:')
+            failed += 1
+            continue
+        print(f'Applied the staged update to {record_id}:')
         for line in summary:
             print(f'  {line}')
-        return 0
-    matches = find_record(root, args.id)
-    if len(matches) != 1:
-        print(f'error: expected exactly one record with id {args.id!r}', file=sys.stderr)
-        return 1
-    path, record = matches[0]
-    errors, warnings = validate_record(record)
-    if errors:
-        for message in errors:
-            print(f'error: {message}', file=sys.stderr)
-        return 1
-    if record.get('visibility') != 'public':
-        print('error: only public records can be approved for publication', file=sys.stderr)
-        return 1
-    if not str(record.get('summary', '')).strip():
-        print('error: add a summary describing what this record claims', file=sys.stderr)
-        return 1
+    return 1 if failed else 0
+
+
+def _publish_records(root, ids, args):
+    prepared = []
+    for record_id in ids:
+        matches = find_record(root, record_id)
+        if len(matches) != 1:
+            print(f'error: expected exactly one record with id {record_id!r}', file=sys.stderr)
+            return 1
+        path, record = matches[0]
+        errors, warnings = validate_record(record)
+        if errors:
+            for message in errors:
+                print(f'error: {message}', file=sys.stderr)
+            return 1
+        if record.get('visibility') != 'public':
+            print('error: only public records can be approved for publication', file=sys.stderr)
+            return 1
+        if not str(record.get('summary', '')).strip():
+            print('error: add a summary describing what this record claims', file=sys.stderr)
+            return 1
+        prepared.append((record_id, path, record, warnings))
     reviewer = _reviewer(args)
     if not reviewer:
         return 2
     if not args.yes:
-        prompt = ('Publish before the full review, labelled "Needs review" [yes/no]: '
-                  if getattr(args, 'needs_review', False) else
-                  'Confirm source, accuracy, licensing and public sharing review [yes/no]: ')
-        answer = input(prompt)
-        if answer.strip().lower() != 'yes':
+        if len(ids) == 1:
+            prompt = ('Publish before the full review, labelled "Needs review" [yes/no]: '
+                      if getattr(args, 'needs_review', False) else
+                      'Confirm source, accuracy, licensing and public sharing review [yes/no]: ')
+        else:
+            label = ' as "Needs review"' if getattr(args, 'needs_review', False) else ''
+            print(f'Publishing {len(ids)} records{label}:')
+            for record_id, _path, _record, _warnings in prepared:
+                print(f'  {record_id}')
+            prompt = f'Publish all {len(ids)} records? [yes/no]: '
+        if input(prompt).strip().lower() != 'yes':
             return 1
-    record['review_status'] = 'approved'
-    record['updated_at'] = today()
-    entry = {'status': 'approved', 'at': today(), 'by': reviewer, 'note': args.note or ''}
-    if getattr(args, 'needs_review', False):
-        record['needs_review'] = True
-        entry['needs_review'] = True
-    elif record.pop('needs_review', None):
-        entry['needs_review'] = False
-    record.setdefault('review_history', []).append(entry)
-    write_record(path, record)
-    for message in warnings:
-        print(f'warning: {message}', file=sys.stderr)
-    label = ' (published as needing review)' if record.get('needs_review') else ''
-    print(f'Approved {args.id}{label}.')
+    for record_id, path, record, warnings in prepared:
+        record['review_status'] = 'approved'
+        record['updated_at'] = today()
+        entry = {'status': 'approved', 'at': today(), 'by': reviewer, 'note': args.note or ''}
+        if getattr(args, 'needs_review', False):
+            record['needs_review'] = True
+            entry['needs_review'] = True
+        elif record.pop('needs_review', None):
+            entry['needs_review'] = False
+        record.setdefault('review_history', []).append(entry)
+        write_record(path, record)
+        for message in warnings:
+            print(f'warning: {message}', file=sys.stderr)
+        label = ' (published as needing review)' if record.get('needs_review') else ''
+        print(f'Approved {record_id}{label}.')
     return 0
 
 
@@ -226,9 +281,18 @@ def cmd_review(root, args):
                if isinstance(r, dict) and r.get('visibility') == 'public'
                and r.get('review_status') == 'pending']
     updates = pending_updates(root)
-    if not pending and not updates:
-        print('Nothing is pending review: no unpublished records, no staged updates.')
+    needing = [(p, r) for p, r, _e in iter_records(root)
+               if isinstance(r, dict) and r.get('review_status') == 'approved'
+               and r.get('needs_review') is True]
+    if not pending and not updates and not needing:
+        print('No review debt: nothing unpublished, nothing staged, nothing labelled '
+              '"Needs review".')
         return 0
+    print(f'Review debt: {len(needing)} published as "Needs review", '
+          f'{len(pending)} unpublished, {len(updates)} staged update(s).')
+    if needing:
+        print('Published as needing review:')
+        print('  ' + ', '.join(sorted(str(r.get('id', '')) for _p, r in needing)))
     if pending:
         print(f'{len(pending)} public record(s) pending review:')
         for _path, record in pending:
@@ -1627,8 +1691,11 @@ def build_parser():
     review = sub.add_parser('review', help='list public records pending review')
     review.add_argument('--strict', action='store_true', help='exit 1 when anything is pending')
 
-    approve = sub.add_parser('approve', help='approve one public record')
-    approve.add_argument('id')
+    approve = sub.add_parser('approve', help='approve public records or staged updates')
+    approve.add_argument('id', nargs='*',
+                         help='record id(s); omit with --staged')
+    approve.add_argument('--staged', action='store_true',
+                         help='apply every pending update in one batch, instead of naming ids')
     approve.add_argument('--yes', action='store_true', help='skip the interactive confirmation')
     approve.add_argument('--note', default='', help='review note recorded in history')
     approve.add_argument('--reviewer', default='', help='reviewer name (default: $OLN_REVIEWER)')

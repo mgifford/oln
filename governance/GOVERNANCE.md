@@ -33,6 +33,9 @@ specific criteria, never a conformance claim. The full policy is in `docs/ACCESS
   about review, like `verification`, not a workflow instruction. After the full review,
   approving the record again without the flag clears the label and appends a decision to
   `review_history`; the content does not change.
+- A review decision may cover a batch: one `approve` call can publish several records or apply
+  several staged updates, and the note records what the batch was. Batching does not make
+  `needs_review` mean anything weaker; it still says the checks above are not done.
 - `python3 scripts/oln.py approve` refuses records that fail validation, are not public, or
   have no summary. `approve`, `reject` and `review-source` also refuse to run until
   `--reviewer` or `$OLN_REVIEWER` names the person deciding.
