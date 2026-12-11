@@ -1,6 +1,6 @@
 {
   "record_id": "gdhf-2026-exhibit-leads",
-  "status": "pending",
+  "status": "applied",
   "base": "1bd389649bfc386bb22f4af01fcafd40e1ec021ef695f521635bc2538494ecbb",
   "base_status": "approved",
   "created_at": "2026-12-09",
@@ -297,5 +297,7 @@
     "summary": "Twenty-two leads from the first day of the Global Digital Health Forum 2026: a surgical-video AI session, Transform Health's Roadmap to 2030 progress findings, AeHIN's GAPS framework, Thai standards and informatics bodies, Intelehealth's Ayu 2.0 and eZazi claims, Bluesquare's malaria tools, IASO and OpenHEXA with its MCP server, two Chiang Mai University projects, Prince of Songkla University's OMOP and local-AI work, an Open Health Stack AI evals draft, OpenSRP 3, WHO's five-layer SMART Guidelines with agent skills, BES's Tamanu and Tupaia, Integral Global, Palladium's multi-tenant EMR and sovereignty pitch, FHI 360's applied AI, BeeHyv's AI platforms, a conversation with OpenFn, DHIS2's climate and health building blocks, the Architects of Digital Health game, and Pax's humanitarian supply-chain system. Each is the organisation's own account; sources confirm the organisations, some programmes and five licences, not the reported results. A closing note separates the two meanings of 'accessible' and of 'sustainable' that the materials use.",
     "verification_note": "Content was read from photographs supplied by the maintainer on 2026-12-02. The forum speakers page and the SDSC, Transform Health, AeHIN, MESA, TMI and DIDA pages, the Health Data Governance and OpenFn sites, and the OpenSRP FHIR Core, Tupaia, OpenHEXA, IASO and OpenFn licence files, were read the same day and are linked to the claims they bear on. Not read: the Transform Health progress report, the AeHIN white paper, any Intelehealth study or documentation (its wiki did not load), the Kenyan partogram study (the journal page did not load), the DPGA registry, any THIS page, any other repository or licence file, the WHO SMART site, OpenSRP's, BES's, Integral Global's, Palladium's, FHI 360's, Bluesquare's or BeeHyv's sites (Pax's home page was read), and any public page for the Chiang Mai or Prince of Songkla projects. Contact details in the photographs were deliberately left out. The Tupaia repository returned 404 on 2026-12-09 and its GPL-3.0 claim was withdrawn."
   },
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-11",
+  "applied_at": "2026-12-11",
+  "applied_by": "Mike Gifford"
 }

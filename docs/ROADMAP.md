@@ -1,28 +1,33 @@
 # Roadmap
 
-Originally dated 2026-12-05; refreshed 2026-12-08. This is a working order, not a promise. It
-changes only with a commit, and the counts in it are measurements, not targets — run
-`python3 scripts/oln.py doctor` and `python3 scripts/oln.py graph stats` for current figures.
+Originally dated 2026-12-05; refreshed 2026-12-11 at `main` `9166d6b`. This is a working order,
+not a promise. The counts are measurements, not targets — run `python3 scripts/oln.py doctor`,
+`python3 scripts/oln.py graph stats` and the test suite for current figures.
 
 Two documents govern it: [ADR 0023](adr/0023-review-queue-before-capability.md), which makes the
 review queue the gate for publication, and [ADR 0024](adr/0024-evidence-centred-retrieval.md),
-which sequences the evidence-centred retrieval work.
+which sequences the evidence-centred retrieval work until it is superseded by later evidence.
 
 ## Where the node is
 
 | | |
 |---|---|
-| Records | 146 — 130 approved public, 16 pending (1 GovStack practice, 9 GDHF, 6 other) |
-| Staged updates | 0 (44 applied in total) |
-| Validation | 0 errors, 1 accepted warning |
-| Graph | 850 nodes, 1,638 edges, 40 suggestions, 208 claims, 91 public+approved evidence |
-| Published | `/claims.json` (208 claims) with `#claim-…` anchors on record pages |
-| Site | 187 pages; homepage 84,107 B / 20,548 B gzip; 3,065 B inline JS; 0 external assets |
-| Tests | 547 (528 on `main` at the close-out, plus search, research-bundle, learning-view, authoring, retrieval-quality, about-page, accessibility and collaboration tests) |
+| HEAD | `9166d6b` (PR #133), 2026-12-11 |
+| Records | **172 — 142 approved public, 30 pending** |
+| Needs review | **53 approved records** carry `needs_review` |
+| Staged updates | **5 pending**, 49 applied in total |
+| Validation | 0 errors, 2 terminology warnings |
+| Graph | 1,159 nodes, 2,483 edges, 40 suggestions, 346 claims, 98 public approved evidence items |
+| Evidence | 426 items; 98 approved and public; 328 pending (including 12 on the Research Archive records) |
+| Published | 142 record pages, `/claims.json` with 346 claims and `#claim-…` anchors |
+| Site | 199 pages; homepage 89,339 B / 21,645 B gzip; sitemap 189 URLs; 0 external assets |
+| Tests | 628, passing locally on Python 3.14; CI runs 3.9 and 3.12 |
+| MCP | 15 tools, local protocol `2025-06-18`; remote still serves the older 130-record contract |
 
-The public library is reviewed, but thin where it matters: **no approved evidence has
-`stance: challenges`**, and 250 of the 314 claims have no linked evidence in the public graph.
-The pending queue is now concentrated: GovStack (31), GDHF (9) and six other records.
+The public library is larger but still uneven where it matters: **no approved evidence has
+`stance: challenges`**, and 276 of the 346 claims have no linked evidence in the public graph.
+The pending queue is concentrated in GDHF 2026, OCC/DPGA, health, procurement and the GovStack
+framework record. `needs_review` is no longer a GovStack-only label: it covers 53 approved records.
 
 ## Track A — the publication gate
 
@@ -30,25 +35,28 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 
 | | Step | State |
 |---|---|---|
-| A1 | Decide the seven staged updates | done: the queue is empty; 44 updates have been applied in total |
-| A2 | Terminology block, 13 records | done: approved in pull request 114, with the recorded licence caveat |
-| A3 | GovStack block, 31 records | 30 published with `needs_review` on 2026-12-08 (16 candidates + 14 revised); `govstack-evaluation-framework` remains pending as an OLN practice; the 12 questions remain open |
-| A4 | GDHF/health and the remainder | mostly done: 9 GDHF and 6 other records remain pending; the GDHF event page shows 19 approved records |
-| A5 | Refresh counts, close issue #45 | counts refreshed; issue #45 was updated on 2026-12-08 to 16 pending and 0 staged, and remains open for human review |
+| A1 | Decide the seven staged updates | done at the time; 49 updates have been applied in total |
+| A2 | Terminology block, 13 records | done in PR #114, with the recorded licence caveat |
+| A3 | GovStack block, 31 records | 30 published with `needs_review`; 12 questions remain open; `govstack-evaluation-framework` remains pending. `needs_review` now also covers 23 other approved records |
+| A4 | GDHF/health and the remainder | not done: 30 records remain pending, including 7 GDHF 2026 records, OCC/DPGA/health/procurement records and the GovStack framework. The GDHF event page shows 19 approved records |
+| A5 | Refresh counts, close issue #45 | counts refreshed on 2026-12-11; issue #45 remains open for human review |
 
-The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-international-patient-summary`,
-`health-kill-the-clipboard`, `language-data-clear-global-common-voice`, `obo-foundry` and
-`upstream-community-mapping`.
+The pending queue is not one editorial block. It includes the seven-record GDHF 2026 set, eight OCC
+and DPGA project records, the health and procurement records added after 2026-12-08, and the
+GovStack framework record. Clearing it needs source review, not a new tool.
 
 ## Track B — evidence-centred retrieval (ADR 0024)
 
 | | Step | State |
 |---|---|---|
-| B1 | `search_claims` and `get_claim_evidence`: contract, Python, TypeScript, fixtures | done: both tools are in the shared schema and both servers; the deployed Worker lists all 15 tools after the 2026-12-08 deploy |
-| B2 | `get_research_bundle`, with snapshot-pin detection | done: assembled from one snapshot, bounded by record limit and depth; query, topic, record, empty, missing and clamped-limit cases are in the shared fixtures; the deployed Worker lists the tool after the 2026-12-08 deploy |
-| B3 | Accessible learning views: claims with and without evidence, disagreements, questions, experiments, lessons | done: `/claims.html` separates claims with and without public evidence, `/questions.html` groups by status and shows sources, possible next steps, related records and open collaboration, `/experiments.html` shows expected/observed/result/limitations, `/lessons.html` lists lessons, and the Learning page links all four plus disagreements |
-| B4 | Clinical-authoring demonstrator: the question, its methodology, then the experiment | done as a draft demonstrator: `/authoring.html` states the question, method, checklist, experiment and limitations; it adds no evidence or claims and needs clinical and accessibility review before it can become a finding; see `docs/HUMAN-TODO.md` item 9 |
-| B5 | Retrieval quality report: 13 representative tasks, calls and response size | done: 13 tasks; the bundle took 13 calls / 322,318 bytes versus 75 calls / 924,560 bytes for search plus records; 13/13 expected anchors were found in both paths. `reports/retrieval-quality-2026-12-07.json` and `docs/analysis/retrieval-quality-2026-12-07.md` record it. This is coverage, not a human relevance judgement |
+| B1 | `search_claims` and `get_claim_evidence` | done: both tools in the shared schema, both servers and the fixtures |
+| B2 | `get_research_bundle`, with snapshot-pin detection | done: one snapshot, bounded by record limit and depth; query, topic, record, empty, missing and clamped-limit cases in the shared fixtures |
+| B3 | Accessible learning views | done: `/claims.html`, `/questions.html`, `/experiments.html`, `/lessons.html` and the Learning page links |
+| B4 | Clinical-authoring demonstrator | draft: `/authoring.html` states the question, method, checklist, experiment and limitations; clinical and accessibility review remain (`docs/HUMAN-TODO.md` item 9) |
+| B5 | Retrieval quality report, 13 tasks | done and historical: 13 calls / 322,318 bytes for bundles versus 75 calls / 924,560 bytes for search plus records; 13/13 anchors. This is coverage, not a human relevance judgement |
+
+Track B's implementation is complete. Its evaluation has been extended in Track F; the 13-task
+report remains the historical 2026-12-07 baseline.
 
 ## Track C — first-amendment leftovers
 
@@ -57,52 +65,83 @@ The six non-GovStack, non-GDHF pending records are `dual-licensing`, `health-int
 | C1 | `verify.mjs` identifies the server and fails early on a mismatch | done |
 | C2 | Snapshot diagnostics; document `resources_verified` null/false/true | done |
 | C3 | Source and citation role assessment; uncommon-connection hypotheses | done |
-| C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | done: the post-deploy run and the decision are in `docs/analysis/retrieval-cost-2026-12-07.md`; lean mode took the first task from 67 to 27 calls and the seven-task set from 181 to 63; no batch tool is justified |
+| C4 | Retrieval-efficiency measurement against the 185-call exploration baseline | done in `docs/analysis/retrieval-cost-2026-12-07.md`; no batch tool is justified |
 
-## Track D — owner and release (not for an agent)
+## Track D — owner and release
 
 Done:
 
-- The draft review pull request #75 is merged.
-- The 660 KB homepage decision is resolved: the homepage is 66,259 B.
-- The GitHub repository has topics: accessibility, digital-health, interoperability, knowledge-graph, mcp, open-learning-network and open-source.
-- The origin-root `robots.txt` allows `/oln/`, and the root sitemap includes `https://mgifford.github.io/oln/sitemap.xml`.
+- The draft review PR #75 is merged.
+- The repository has topics and the origin-root `robots.txt` covers `/oln/`.
+- The MCP Registry entry `io.github.mgifford/oln@0.7.0` is active.
+- Automated accessibility: axe found 0 violations on 16 pages in light, dark, 320px and
+  forced-colours modes on 2026-12-11; `scripts/browser_smoke.py` was ok.
 
 Open:
 
-- Keyboard and screen-reader pass over the theme group and search; a full 200/400% browser zoom and a visual forced-colours review have not been done. The automated axe scan of the new pages is done in light, dark and forced-colours modes (0 violations on 16 pages in light, dark and forced colours at 1280px and light at 320px, 2026-12-08); keyboard and screen-reader checks remain.
-- MCP Registry publication: `io.github.mgifford/oln@0.7.0` is active (published 2026-12-08).
-- The Worker redeploy and MCP Registry publication are done (2026-12-08); `config/mcp-deployed-tools.json` now records 15 tools.
-- Project-level `/oln/robots.txt` is still 404; the root `robots.txt` covers `/oln/`, so this is optional.
+- Keyboard and screen-reader pass over the theme group, search and the newer learning pages.
+- Full 200/400% browser zoom and a visual forced-colours review by a person.
+- **Remote MCP is behind the local tree.** The site snapshot is 130 records and the Worker has no
+  `compact` bundle; the local snapshot is 142 records. Deploy the site, redeploy the Worker, run
+  `npm run verify`, then refresh `config/mcp-deployed-tools.json` and the discovery files.
+- Project-level `/oln/robots.txt` is still 404; the root file covers `/oln/`, so this is optional.
 
 ## Track E — human-first search and appearance
 
 | | Step | State |
 |---|---|---|
 | E1 | ADR 0002 amendment and this plan | done |
-| E2 | Homepage becomes a compact overview; `/records/` becomes the full static index; Search in the shared navigation | done |
-| E3 | `search.html`: GET form, URL parameters, client-side search over `resources.json`, deterministic ranking, excerpts with `mark` | done, with known gaps: topic/verification/sort parameters, and verification state on result cards |
-| E4 | Appearance control on every page: System / Light / Dark, early application, no flash | done |
-| E5 | Tests: Python build and structure, deterministic JS search, no-JS fallback, theme persistence, forced colours, reflow | done: `scripts/browser_smoke.py` covers search and Back, the theme buttons, 320px reflow, 200% text and forced colours; keyboard and screen-reader testing remains Track D |
-| E6 | Measurements (homepage size, search payload, init and query time, requests) and documentation | done: homepage 84,107 B / 20,548 B gzip, `resources.json` 710,083 B, local search to results 10 ms, 0 external assets; `docs/analysis/browser-smoke-2026-12-07.md` records the run |
-| E7 | The handover's "Stage E": topic collections and the discovery strip | done: the homepage has a Discover strip including Events, described topic cards, and topic pages now add related subjects and open questions |
+| E2 | Compact homepage; `/records/` as the full static index; Search in the shared navigation | done |
+| E3 | `search.html`: GET form, URL parameters, deterministic ranking, excerpts | done, with known gaps: topic/verification/sort parameters and verification state on result cards |
+| E4 | Appearance control: System / Light / Dark, early application, no flash | done |
+| E5 | Tests and browser checks | done for the covered pages; keyboard and screen-reader testing remains Track D |
+| E6 | Measurements and documentation | the 2026-12-07 figures are historical; the homepage is now 89,339 B / 21,645 B gzip |
+| E7 | Topic collections and the Discover strip | done |
+
+## Track F — attributed learning, MCP evaluation and reciprocal collaboration
+
+This track did not exist in the 2026-12-08 roadmap. It covers the Research Archive and MCP Dojo
+work and should be read with `docs/ATTRIBUTION.md`, `docs/ATTRIBUTED-LEARNING.md`,
+`docs/MCP-DOJO.md` and `docs/MCP-EVALUATION.md`.
+
+| | Step | State |
+|---|---|---|
+| F1 | Research Archive review, attribution, comparison and selective import prototype | done: register, comparison, `import-research-archive`, fixture and tests. The three collaboration records are approved; their 12 evidence items remain pending |
+| F2 | Claim review, evidence revalidation and report checking | done: `claim-review`, `review-packet`, `revalidate`, `check-reports`, schema fields and tests. Reviewer metadata is private by default |
+| F3 | Known-answer retrieval evaluation and compact bundle | done: 11 cases, 1.000 recall, 0.886 MRR, 1.000 unsupported detection; compact context is smaller than the old full bundle |
+| F4 | MCP Dojo attribution, profiles, interoperability and context measurement | done: profile parser validation, local/remote initialize at `2025-06-18`, context report and three deterministic demonstrations. MCP Dojo has no declared licence; no code was copied |
+| F5 | Controlled agent tool-selection and answer-quality experiment | **not executed.** Hosted MCP Dojo is replay-only, live mode needs an Anthropic key, its agent loop is Anthropic-only and its system prompt is DKAN-specific. The design and blocker are recorded in `docs/MCP-EVALUATION.md` |
+| F6 | Remote deploy and contract parity | open: the Worker serves the older 130-record snapshot and no `compact` bundle; `npm run verify` passes but does not check the new contract |
+| F7 | Reciprocal contributions to MCP Dojo | prepared in `docs/UPSTREAM-MCP-DOJO.md`; nothing opened or submitted. A licence or written permission is needed before any code reuse |
+| F8 | Recording adapter or exchange format | investigated but not implemented: OLN transcripts lack the user/model/context/timing events a faithful MCP Dojo log needs, and the format is unlicensed |
+| F9 | Evidence approval on the collaboration records | `mcp-dojo`'s 7 evidence items approved on 2026-12-09; the Research Archive records' 12 items remain pending |
 
 ## Order
 
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
-1. **Human review:** clear or keep the 30 GovStack `needs_review` labels and decide `govstack-evaluation-framework`, then the 15 non-GovStack pending records and A5/issue #45.
-2. **Agent capability work:** B4 and B5 are done. B4 is a draft demonstrator awaiting clinical and accessibility review; B5 is a deterministic 13-task coverage report, not a human relevance judgement. B3 is done: the Learning page now links claims, questions, experiments, lessons and disagreements. B2 is done: `get_research_bundle` is in the shared schema and both servers, with snapshot-mismatch refusal and fixtures. E5/E6 and E7 are done: `scripts/browser_smoke.py` covers the runtime, reflow, text-resize and forced-colours checks, and the measurements are recorded.
-3. **Owner:** Track D's keyboard/screen-reader pass and full zoom/forced-colours review. The 15-tool Worker redeploy and MCP Registry publication are done.
+1. **Human review:** clear or keep the 53 `needs_review` labels; decide the 30 pending records
+   and the 5 staged updates; decide the 12 pending Research Archive evidence items and
+   `govstack-evaluation-framework`; update issue #45.
+2. **Owner:** deploy the site, redeploy the Worker and verify; complete the keyboard,
+   screen-reader, zoom and forced-colours review; decide the MCP Dojo licence question and whether
+   to run the agent experiment.
+3. **Agent, only after those decisions:** if a live MCP Dojo run becomes possible, execute the
+   description/retrieval experiment and record its conditions; otherwise keep the blocker
+   documented. Do not add capability work just to keep the queue moving.
 
-That order follows the 2026-12-07 handover, which put Stage E and Track D first. A3 remains the
-largest publication gate, but it needs a person to read the sources; no agent work can clear it.
+The publication gate is still the largest constraint, and it needs a person to read sources. The
+newest evaluation work is real but does not clear it.
 
 ## Deliberately not on the roadmap
 
 - **A graph database, vector store, embedding service or model in retrieval.** ADR 0024 records
   why. Static files answer the current questions.
 - **Adding evidence with `stance: challenges`.** That is research and review, not a capability.
-  It is the largest gap in the public library and no tool fixes it.
+  It is the largest gap in the public library.
 - **Filling the queue with new records.** A growing pending queue is an editorial choice, not
   progress.
+- **An MCP inspector, replay application, chatbot or agent orchestrator in OLN.** MCP Dojo is the
+  external instrument; OLN remains a read-only knowledge server.
+- **Ingesting raw conversations into `knowledge/`.** Recordings need provenance and a separate
+  publication review, not a new knowledge type.

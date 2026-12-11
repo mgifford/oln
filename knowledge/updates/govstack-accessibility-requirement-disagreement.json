@@ -1,6 +1,6 @@
 {
   "record_id": "govstack-accessibility-requirement-disagreement",
-  "status": "pending",
+  "status": "applied",
   "base": "ea545867d698204bd81955e34e21b65bb305eeabc525bc0e79a230a39008453f",
   "base_status": "approved",
   "created_at": "2026-12-09",
@@ -81,5 +81,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-11",
+  "applied_at": "2026-12-11",
+  "applied_by": "Mike Gifford"
 }

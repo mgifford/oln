@@ -21,28 +21,25 @@ the link-check triage (PRs #127 to #129, whose remaining decisions are item 10 o
 `docs/HUMAN-TODO.md`), pending health and procurement records and a wider procurement scope
 (#130, #131), eight Open Care Commons project records published with `needs_review` (#132), and
 `ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`.
-The Research Archive and MCP Dojo items in `docs/HUMAN-TODO.md` are now 11 to 19. The state
-table below is from 2026-12-09 and predates those merges.
+The Research Archive and MCP Dojo items in `docs/HUMAN-TODO.md` are now 11 to 19.
 
-Session updated 2026-12-09: OLN reviewed Dan Goodwin's Research Archive Template and MCP Dojo,
-recorded the attribution and licensing boundary, adapted the Research Archive practices, added
-claim review and evidence revalidation, measured retrieval and context, connected the local and
-remote MCP surfaces to MCP Dojo profiles, and prepared three deterministic demonstrations. No
-commit, push, merge, deploy or upstream action was made. The `mcp-dojo` record was approved on
-owner direction, and its 7 evidence items were approved on 2026-12-09; its claims remain unreviewed. The private notes for Dan are
+Session updated 2026-12-11: the Research Archive and MCP Dojo work is now merged into `main`
+(PR #133, `9166d6b`), together with newer OCC/DPGA records. The roadmap and status are refreshed
+to that commit. No deploy or upstream action was made. The `mcp-dojo` record and its 7 evidence
+items are approved; its claims remain unreviewed. The private notes for Dan are
 `local/dan-goodwin-collaboration.md` and `local/dan-goodwin-mcp-dojo-collaboration.md`.
 
-## State at 2026-12-09
+## State at 2026-12-11
 
 | Item | State |
 |---|---|
-| Branch | working tree based on `main` at `1543931`; nothing committed |
-| Records | 152: 134 approved, 18 pending (the 4 collaboration records are approved) |
-| Staged updates | 0 |
+| Branch | `main` at `9166d6b` (PR #133); clean working tree |
+| Records | 172: 142 approved, 30 pending; 53 approved carry `needs_review` |
+| Staged updates | 5 pending, 46 applied |
 | Tests | 628 |
-| Validation | 0 errors, 1 known terminology warning |
-| Site | 191 HTML pages, 134 record pages, 181 sitemap URLs |
-| Local MCP | protocol `2025-06-18`; 15/15 tools; compact bundle supported; snapshot `12cd206c4c90.111a131c1b37` (134 records) |
+| Validation | 0 errors, 2 known terminology warnings |
+| Site | 199 HTML pages, 142 record pages, 189 sitemap URLs |
+| Local MCP | protocol `2025-06-18`; 15/15 tools; compact bundle supported; snapshot `719ab27d203e.2632f3f80346` (142 records) |
 | Remote MCP | protocol `2025-06-18`; 15/15 names; old contract and snapshot `a278c6737a73.57d93d106c06` (130 records); needs deploy/redeploy/verify |
 | Retrieval | 11 cases: recall 1.0, MRR 0.886, unsupported detection 1.0; 13-task 2026-12-07 result preserved |
 | Context | 11 cases: 456,095 full-bundle chars / 217,542 compact / 755,237 search+records; estimated tokens 135,728 / 76,090 / 210,514 |
@@ -69,15 +66,17 @@ cd workers/mcp && npm run typecheck && npm test
 
 ## Most important
 
-1. **Decide on the pending evidence.** The 3 Research Archive collaboration records are public, but their 12 evidence items are
-   pending and not exported. The `mcp-dojo` record's 7 evidence items were approved on
-   2026-12-09. A model must not approve evidence. See `docs/HUMAN-TODO.md` item 11.
+1. **Clear the human review queue.** 53 approved records carry `needs_review`, 30 records are
+   pending, and 5 updates are staged. The three Research Archive collaboration records also have
+   12 pending evidence items; `mcp-dojo`'s 7 evidence items are approved. A model must not approve
+   records or evidence. See `docs/ROADMAP.md` Track A and `docs/HUMAN-TODO.md` items 11–19.
 2. **Read and decide on the two notes for Dan.** `local/dan-goodwin-collaboration.md` and
    `local/dan-goodwin-mcp-dojo-collaboration.md` are gitignored. Nothing has been sent or opened.
 3. **Do not reuse MCP Dojo code.** No licence is declared at the reviewed revision. Ask Dan before
    any code, schema or fixture reuse.
 4. **Deploy and verify the remote MCP.** The site, the Worker and `config/mcp-deployed-tools.json`
-   are behind the local contract; the Worker has no `compact` bundle and a 130-record snapshot.
+   are behind the local contract; the Worker has no `compact` bundle and a 130-record snapshot,
+   while the local snapshot has 142 records.
 5. **Run a controlled agent experiment only with a real client and key.** MCP Dojo's hosted mode
    is replay-only; its live agent is Anthropic-only with a DKAN system prompt. The experiment
    design and blocker are in `docs/MCP-EVALUATION.md`.
@@ -95,6 +94,8 @@ cd workers/mcp && npm run typecheck && npm test
 - The recording adapter is not implemented; OLN transcripts lack the required model/context events.
 - No license or permission exists for MCP Dojo reuse.
 - The approved corpus still has no evidence with `stance: challenges`.
+- Two terminology warnings remain: `gdhf-2026-ai-commons-day-two` and
+  `indigenous-virtual-health-goondir`.
 
 ## Safety
 

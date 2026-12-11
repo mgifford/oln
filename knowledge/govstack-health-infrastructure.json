@@ -14,7 +14,7 @@
   "visibility": "public",
   "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-11",
   "verification": "unverified",
   "verification_note": "The WHO/ITU DPI-H Draft V1.0 PDF was downloaded and searched on 2026-12-04; the component appendix, goals section, conformance sections, standards references and the single GovStack footnote were read. FHIR R4, openEHR, OpenHIE and SMART landing pages were read. Individual building-block specifications were not read. The division-of-responsibilities analysis is OLN's, not the draft's. On 2026-12-08 the evidence layers and the OCC choice were separated; the OCC public draft was read. The OLN mapping remains a proposal and no GovStack-DPI-H implementation was found.",
   "sources": [
@@ -157,7 +157,7 @@
       "review_status": "pending"
     },
     {
-      "url": "https://specs.govstack.global/architecture/architecture-and-nonfunctional-requirements/6-cross-functional-requirements/",
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements",
       "type": "standard",
       "stance": "informs",
       "claim": "mapping-status",
@@ -254,6 +254,13 @@
       "by": "Mike Gifford",
       "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
       "needs_review": true
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-11",
+      "by": "Mike Gifford",
+      "note": "GovStack architecture page moved to /architecture/6-cross-functional-requirements",
+      "change": "update"
     }
   ]
 }

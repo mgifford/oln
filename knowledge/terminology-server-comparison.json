@@ -39,7 +39,7 @@
       "position": "Documents lookup, validate-code, subsumes, expand and ConceptMap translate, plus LOINC and ICD-10/CM imports."
     },
     {
-      "url": "https://answers.openmrs.org/t/can-i-set-up-my-own-free-public-terminology-server-for-testing-fhir-compatible-cdss-integration/45537/2",
+      "url": "https://talk.openmrs.org/t/can-i-set-up-my-own-free-public-terminology-server-for-testing-fhir-compatible-cdss-integration/45537/2",
       "title": "OpenMRS Talk: free public terminology server for FHIR CDSS testing",
       "revision": "read 2026-12-04",
       "position": "A community answer says OCL supports much of the FHIR R4B terminology services spec but not SNOMED-specific features such as ECL, while Snowstorm is the SNOMED-focused option."
@@ -165,13 +165,20 @@
     }
   ],
   "verification_note": "Read OCL, Snowstorm and community sources on 2026-12-04. The OCL QA CapabilityStatement was fetched; Snowstorm public endpoints returned HTTP 423, so its operation list comes from its documentation. No live operation was executed. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-11",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-12-07",
       "by": "Mike Gifford",
       "note": "Owner decision 2026-12-07: approve with the licence-uncertainty caveat recorded in the record; not a verified licence finding."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-11",
+      "by": "Mike Gifford",
+      "note": "...",
+      "change": "update"
     }
   ]
 }

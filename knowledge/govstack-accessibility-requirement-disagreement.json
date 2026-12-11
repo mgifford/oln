@@ -13,7 +13,7 @@
   "visibility": "public",
   "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-11",
   "verification": "unverified",
   "verification_note": "The 1.0.0 cross-cutting requirements, the 2.x quality requirements, the playbook inclusion page, the procurement evaluation page and the GovStack principles were read on 2026-12-04. WCAG 2.2 was read for its status. No building-block specification was searched for a stricter accessibility requirement, and no legal advice is given. On 2026-12-08 the record was revised to separate WCAG version, scope, obligation, evidence and object, and to distinguish an OLN recommendation from a GovStack requirement. No new GovStack source was read; the revision is an editorial reading of the same sources.",
   "relationship": "contextual-difference",
@@ -131,7 +131,7 @@
       "review_status": "pending"
     },
     {
-      "url": "https://specs.govstack.global/architecture/architecture-and-nonfunctional-requirements/6-cross-functional-requirements/6-4-quality",
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
       "type": "standard",
       "stance": "supports",
       "claim": "version-scope",
@@ -141,7 +141,7 @@
       "review_status": "pending"
     },
     {
-      "url": "https://specs.govstack.global/architecture/architecture-and-nonfunctional-requirements/6-cross-functional-requirements/6-4-quality",
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
       "type": "research",
       "stance": "supports",
       "claim": "scope-difference",
@@ -151,7 +151,7 @@
       "review_status": "pending"
     },
     {
-      "url": "https://specs.govstack.global/architecture/architecture-and-nonfunctional-requirements/6-cross-functional-requirements/6-4-quality",
+      "url": "https://specs.govstack.global/architecture/6-cross-functional-requirements/6.4-quality",
       "type": "research",
       "stance": "supports",
       "claim": "inconsistent-baseline",
@@ -193,6 +193,13 @@
       "by": "Mike Gifford",
       "note": "Published with needs_review at the maintainer's direction on 2026-12-08. The A3 editorial corrections are applied; source checks and limitations remain as recorded. This is not a verification or a clinical/accessibility validation.",
       "needs_review": true
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-11",
+      "by": "Mike Gifford",
+      "note": "GovStack 6.4 Quality page moved to /6.4-quality",
+      "change": "update"
     }
   ]
 }
