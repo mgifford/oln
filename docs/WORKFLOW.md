@@ -175,6 +175,33 @@ Editing a record by hand is still allowed, but it changes the base hash: any sta
 prepared before the edit becomes stale and has to be re-staged. That is the intended cost of
 keeping the published version usable.
 
+## Reviewing in batches
+
+Reviewing every change one at a time does not scale, and the gate is not there to make each URL
+correction a separate decision. It exists so that publication, licensing and claims are decided
+by a person. `approve` therefore takes more than one target:
+
+```sh
+python3 scripts/oln.py approve --staged --reviewer "You" --note "Five link corrections"
+python3 scripts/oln.py approve record-a record-b record-c --needs-review \
+  --reviewer "You" --note "OCC batch, published before review"
+```
+
+Both forms print the list and ask once. Batching does not change what the decision means: the
+reviewer's name and note go into every `review_history` entry, and a batch note should say what
+the batch was, not imply that every item was read.
+
+What still deserves a per-item read:
+
+- a new claim, or a change to one;
+- a licence statement, or a change to one;
+- anything that names an organisation's policy or conduct.
+
+Everything else can be published with `needs_review` and read later. That label is a statement
+to readers and agents that the checks are not done, not a queue failure. `review` reports the
+debt — how many records are published as needing review, how many are unpublished, and how many
+updates are staged — and `doctor` counts it.
+
 ## Reviewing a skill record
 
 A skill record needs a human read, not just a published summary. The procedure is in
