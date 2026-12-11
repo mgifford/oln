@@ -1,16 +1,28 @@
 # Handover
 
 The dated note is the record; this page is the entry point. Current note:
-[`docs/handover/2026-12-09-mcp-dojo.md`](docs/handover/2026-12-09-mcp-dojo.md). The earlier
-2026-12-09 Research Archive note remains at
-[`docs/handover/2026-12-09.md`](docs/handover/2026-12-09.md). Read `AGENTS.md` first, then this
-page, then [`docs/STATUS.md`](docs/STATUS.md) for measured state.
+[`docs/handover/2026-12-09-mcp-dojo.md`](docs/handover/2026-12-09-mcp-dojo.md). Two earlier
+2026-12-09 notes remain: the Research Archive note at
+[`docs/handover/2026-12-09-research-archive.md`](docs/handover/2026-12-09-research-archive.md)
+and the link-check triage note at [`docs/handover/2026-12-09.md`](docs/handover/2026-12-09.md).
+Read `AGENTS.md` first, then this page, then [`docs/STATUS.md`](docs/STATUS.md) for measured state.
 
 The 2026-12-08 note remains at [`docs/handover/2026-12-08.md`](docs/handover/2026-12-08.md) and
 its lessons at [`docs/audit/2026-12-08-lessons-learned.md`](docs/audit/2026-12-08-lessons-learned.md).
 The 2026-12-07 note and reflection are in
 [`docs/handover/2026-12-07.md`](docs/handover/2026-12-07.md) and
-[`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md).
+[`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md). The
+2026-12-09 link-check lessons are in
+[`docs/audit/2026-12-09-lessons-learned.md`](docs/audit/2026-12-09-lessons-learned.md).
+
+Merged 2026-12-11: the Research Archive and MCP Dojo work below was prepared on a branch from
+`1543931` while `main` moved on, and was merged with `main` at `177b928`. In between, `main` took
+the link-check triage (PRs #127 to #129, whose remaining decisions are item 10 of
+`docs/HUMAN-TODO.md`), pending health and procurement records and a wider procurement scope
+(#130, #131), eight Open Care Commons project records published with `needs_review` (#132), and
+`ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`.
+The Research Archive and MCP Dojo items in `docs/HUMAN-TODO.md` are now 11 to 19. The state
+table below is from 2026-12-09 and predates those merges.
 
 Session updated 2026-12-09: OLN reviewed Dan Goodwin's Research Archive Template and MCP Dojo,
 recorded the attribution and licensing boundary, adapted the Research Archive practices, added
@@ -59,7 +71,7 @@ cd workers/mcp && npm run typecheck && npm test
 
 1. **Decide on the pending evidence.** The 3 Research Archive collaboration records are public, but their 12 evidence items are
    pending and not exported. The `mcp-dojo` record's 7 evidence items were approved on
-   2026-12-09. A model must not approve evidence. See `docs/HUMAN-TODO.md` item 10.
+   2026-12-09. A model must not approve evidence. See `docs/HUMAN-TODO.md` item 11.
 2. **Read and decide on the two notes for Dan.** `local/dan-goodwin-collaboration.md` and
    `local/dan-goodwin-mcp-dojo-collaboration.md` are gitignored. Nothing has been sent or opened.
 3. **Do not reuse MCP Dojo code.** No licence is declared at the reviewed revision. Ask Dan before

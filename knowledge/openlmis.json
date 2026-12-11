@@ -1,0 +1,94 @@
+{
+  "id": "openlmis",
+  "type": "project",
+  "title": "OpenLMIS",
+  "summary": "An open-source electronic logistics management information system for health commodity supply chains in low-resource settings. Its reference distribution, which assembles the published service and UI images with Docker Compose, is licensed AGPL-3.0. Its home page says Gavi and the Global Fund named it a qualified LMIS software solution in 2019. It is not listed in the Digital Public Goods registry.",
+  "notes": "What it is. The home page describes OpenLMIS as an open-source, cloud-based LMIS purpose-built to manage health commodity supply chains, developed through a community-focused initiative for low-resource settings, says it manages the electronic LMIS process at over 10,000 health facilities in 8 geographies across Africa, and gives a Nigerian vaccine logistics example. OpenLMIS v3 is made of separate services and UI modules published as Docker images; the reference distribution repository is the authoritative way to put them together, according to its README.\n\nLicence and status. The reference distribution's LICENSE file is the GNU AGPL version 3 text, and the repository also carries a licence header file. The individual service repositories were not checked. OpenLMIS does not appear in the Digital Public Goods registry API; this node's GDHF repository record also lists it as AGPL-3.0.\n\nReading notes. The 2019 Gavi and Global Fund qualification, the facility count and the Nigeria figures are the project's own statements and were not checked. The reference distribution's last commit was in October 2026.",
+  "topics": [
+    "health",
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "AGPL-3.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the licence file and README were read from a shallow clone of the default branch, and the licence text was compared with the standard text by its opening and closing lines and length, not line by line. Only the reference distribution repository was read; OpenLMIS's service repositories may carry their own licence files. The DPG registry API was searched with no match. The Gavi and Global Fund qualification was not checked against those organisations.",
+  "sources": [
+    {
+      "url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+      "title": "OpenLMIS/openlmis-ref-distro",
+      "position": "The OpenLMIS v3+ reference distribution: Docker Compose files that assemble the published OpenLMIS images into a running application, described as authoritative and as a deployment template.",
+      "revision": "Commit 58fea22 (2026-10-16), master; checked 2026-12-10"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenLMIS/openlmis-ref-distro/master/LICENSE",
+      "title": "openlmis-ref-distro LICENSE",
+      "position": "The GNU Affero General Public License version 3 text, 661 lines.",
+      "revision": "master at commit 58fea22; checked 2026-12-10"
+    },
+    {
+      "url": "https://openlmis.org/",
+      "title": "Home - OpenLMIS",
+      "position": "The project's description: an open-source, cloud-based LMIS for health commodity supply chains in low-resource settings, named a qualified LMIS software solution by Gavi and the Global Fund in 2019 (self-reported).",
+      "revision": "Checked 2026-12-10"
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/api/v1/dpgs",
+      "title": "Digital Public Goods registry API",
+      "position": "Searched on 2026-12-10 by name, alias and source URL: no OpenLMIS record.",
+      "revision": "259 records; checked 2026-12-10"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "Commit 02f6cb3 (2026-12-09); checked 2026-12-10",
+      "position": "Lists OpenLMIS as AGPL-3.0, using the reference distribution repository, as a candidate for the products block with conformance not evaluated. The licence matches the file read here."
+    }
+  ],
+  "claims": [
+    {
+      "id": "openlmis-licence",
+      "text": "The OpenLMIS reference distribution repository is licensed under the GNU AGPL version 3."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/OpenLMIS/openlmis-ref-distro/master/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "openlmis-licence",
+      "summary": "The LICENSE file on master is the AGPL version 3 text.",
+      "limitations": "The reference distribution only; the service repositories were not checked.",
+      "revision": "Commit 58fea22; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "gdhf-2026-open-source-repositories",
+    "health-clinical-systems",
+    "dhis2"
+  ],
+  "next_steps": "Check the licence files of the main OpenLMIS service repositories, and look for an independent account of the 2019 qualification.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the licence file and README from a shallow clone, the DPG registry API and page where one exists, and the project home page at the maintainer's request, starting from the Open Care Commons software catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-10",
+      "by": "Mike Gifford",
+      "note": "",
+      "needs_review": true
+    }
+  ]
+}

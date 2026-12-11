@@ -1,0 +1,89 @@
+{
+  "id": "medplum",
+  "type": "project",
+  "title": "Medplum",
+  "summary": "An open-source developer platform for building healthcare applications on HL7 FHIR: authentication with SMART on FHIR, a FHIR-based clinical data repository and API, SDKs, server-side bots and React components. The repository is licensed Apache-2.0, with copyright and the Medplum trademark held by Orangebot, Inc., whose README describes the codebase as its entire product. It is not listed in the Digital Public Goods registry.",
+  "notes": "What it is. The README lists Medplum Auth (OAuth, OpenID and SMART on FHIR), a clinical data repository, a FHIR-based API, SDKs, a web app, server-side bots and a UI component library, and points to a guide for building with AI coding assistants. It says the codebase is not a typical open-source library but the company's entire product, and welcomes contributions that match its engineering standards, under a Developer Certificate of Origin.\n\nLicence and status. LICENSE.txt is the Apache License 2.0 text. The NOTICE file gives copyright 2020-2025 Orangebot, Inc. and Medplum contributors and says Medplum is a registered trademark of Orangebot, Inc. Medplum does not appear in the Digital Public Goods registry API. This node's OHS Foundation record notes that the OHS Foundation's reference examples include a variant of its Player app wired to Medplum.\n\nReading notes. Medplum is company-led open source: the code is permissively licensed, but the trademark belongs to one company, and the README asks contributors to propose new features in an issue first to check they fit the company's roadmap. That is not a defect, but buyers should weigh it differently from a foundation- or community-governed project. Medplum's website, including any hosted offer, was not read.",
+  "topics": [
+    "health",
+    "open-source",
+    "interoperability",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "Apache-2.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the licence file and README were read from a shallow clone of the default branch, and the licence text was compared with the standard text by its opening and closing lines and length, not line by line. The NOTICE file was read. The DPG registry API was searched with no match. Medplum's website was not read, and no instance was run.",
+  "sources": [
+    {
+      "url": "https://github.com/medplum/medplum",
+      "title": "medplum/medplum",
+      "position": "The Medplum monorepo: auth, clinical data repository, FHIR API, SDKs, app, bots and React components. The README says the codebase is the company's entire product. NOTICE: copyright 2020-2025 Orangebot, Inc. and Medplum contributors; Medplum is a registered trademark of Orangebot, Inc.",
+      "revision": "Commit 447ab40 (2026-12-10), main; checked 2026-12-10"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/medplum/medplum/main/LICENSE.txt",
+      "title": "medplum LICENSE.txt",
+      "position": "The Apache License 2.0 terms, without the appendix.",
+      "revision": "main at commit 447ab40; checked 2026-12-10"
+    },
+    {
+      "url": "https://app.digitalpublicgoods.net/api/v1/dpgs",
+      "title": "Digital Public Goods registry API",
+      "position": "Searched on 2026-12-10 by name, alias and source URL: no Medplum record.",
+      "revision": "259 records; checked 2026-12-10"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "Commit 02f6cb3 (2026-12-09); checked 2026-12-10",
+      "position": "Lists Medplum as Apache-2.0, a FHIR application platform candidate whose self-hosted features and profile coverage need assessment, conformance not evaluated. The licence matches the file read here."
+    }
+  ],
+  "claims": [
+    {
+      "id": "medplum-licence",
+      "text": "Medplum's repository is licensed under the Apache License 2.0, with copyright and the Medplum trademark held by Orangebot, Inc."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/medplum/medplum/main/LICENSE.txt",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "medplum-licence",
+      "summary": "LICENSE.txt is the Apache License 2.0 text; the NOTICE file gives copyright 2020-2025 Orangebot, Inc. and Medplum contributors and the registered trademark.",
+      "limitations": "Licence and notice files only; no reading of trademark policy.",
+      "revision": "Commit 447ab40; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "hapi-fhir",
+    "ohs-foundation-repositories",
+    "health-interoperability"
+  ],
+  "next_steps": "Check what a self-hosted deployment includes, as OCC asks, and whether Medplum publishes a trademark policy.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the licence file and README from a shallow clone, the DPG registry API and page where one exists, and the project home page at the maintainer's request, starting from the Open Care Commons software catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-10",
+      "by": "Mike Gifford",
+      "note": "",
+      "needs_review": true
+    }
+  ]
+}

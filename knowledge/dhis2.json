@@ -1,0 +1,114 @@
+{
+  "id": "dhis2",
+  "type": "project",
+  "title": "DHIS2",
+  "summary": "An open-source platform for collecting, managing, analysing and sharing aggregate and individual data, used mainly for health information systems, developed by the HISP network led by the HISP Centre at the University of Oslo. The core is licensed BSD-3-Clause. The Digital Public Goods registry has listed it as a DPG since November 2020, last evaluated in January 2025, and DHIS2 says it has been adopted in more than 80 countries.",
+  "notes": "What it is. The README describes DHIS2 as a flexible information system for data capture, management, validation, analytics and visualisation, with capture through web browsers, Android devices, Java feature phones and SMS. The home page describes the HISP network, the HISP Centre at the University of Oslo and local HISP groups in Africa, Asia, the Middle East and the Americas, and says DHIS2 has been adopted as a locally owned information system in more than 80 countries; it also covers logistics and education. DHIS2 appears in many of this node's records but had no record of its own until now.\n\nLicence and status. The LICENSE file is the BSD 3-Clause text with copyright 2004-2025 University of Oslo. The DPG registry records BSD-3-Clause, the HISP Centre, University of Oslo as owner, DPG since 30 November 2020 and a decision date of 22 January 2025, with no expiry date shown, and lists 70 deployment countries and open standards including FHIR, ICD-10, ICD-11, LOINC, SNOMED CT, ADX and mCSD. The most recent entry in the page's application log is a first-level review submitted on 15 January 2026. This node's DPG registry record notes that DHIS2 is missing from the registry's Health sector tag, and that it is one of many health DPGs with a blank Date of Expiry although the review policy describes a listing as valid for one year.\n\nReading notes. The country counts differ by source: 70 in the registry and more than 80 on the home page, both self-reported. The registry's standards list records what the steward declared, not tested conformance. The README warns that its Docker Compose file is not for production.",
+  "topics": [
+    "health",
+    "open-source",
+    "digital-public-goods",
+    "licensing",
+    "interoperability"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "BSD-3-Clause",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the licence file and README were read from a shallow clone of the default branch, and the licence text was compared with the standard text by its opening and closing lines and length, not line by line. The DPG registry record was read through the API and its public page. No DHIS2 instance was run and none of the declared standards were tested.",
+  "sources": [
+    {
+      "url": "https://github.com/dhis2/dhis2-core",
+      "title": "dhis2/dhis2-core",
+      "position": "The DHIS2 core repository: data capture through web, Android, feature phones and SMS; documentation, demo and community links; open source under the BSD 3-Clause licence; a development-only Docker Compose file.",
+      "revision": "Commit 29b05cd (2026-12-10), master; checked 2026-12-10"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dhis2/dhis2-core/master/LICENSE",
+      "title": "dhis2-core LICENSE",
+      "position": "The BSD 3-Clause License, copyright 2004-2025 University of Oslo.",
+      "revision": "master at commit 29b05cd; checked 2026-12-10"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/dhis2",
+      "title": "DHIS2 | Digital Public Goods Alliance",
+      "position": "Status DPG; DPG since 30 November 2020; last evaluated 22 January 2025; licence BSD-3-Clause; owner HISP Centre, University of Oslo; 70 deployment countries and declared open standards including FHIR, ICD-10, ICD-11, LOINC, SNOMED CT, ADX and mCSD in the API record; no expiry date shown.",
+      "revision": "Registry page and API record; checked 2026-12-10"
+    },
+    {
+      "url": "https://dhis2.org/",
+      "title": "DHIS2",
+      "position": "The HISP Centre's description: developed by the HISP network; adopted in more than 80 countries (self-reported); used for health, logistics and education data.",
+      "revision": "Checked 2026-12-10"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "Commit 02f6cb3 (2026-12-09); checked 2026-12-10",
+      "position": "Lists DHIS2 as BSD-3-Clause and OCC's initial aggregate-reporting reference, not executed in the OCC environment. The licence matches the file read here."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dhis2-licence",
+      "text": "DHIS2's core repository is licensed under the BSD 3-Clause licence, copyright University of Oslo."
+    },
+    {
+      "id": "dhis2-dpg",
+      "text": "The Digital Public Goods registry lists DHIS2 as a DPG since 30 November 2020, last evaluated 22 January 2025, with no expiry date shown."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/dhis2/dhis2-core/master/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dhis2-licence",
+      "summary": "The LICENSE file is the BSD 3-Clause text, copyright (c) 2004-2025, University of Oslo.",
+      "limitations": "The core repository only; DHIS2's apps and Android client were not checked.",
+      "revision": "Commit 29b05cd; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/dhis2",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "dhis2-dpg",
+      "summary": "The registry shows status DPG, DPG since 30.11.2020, last evaluated 22.01.2025, and an empty expiry field.",
+      "limitations": "Registry data as read on one day. The page's application log shows a first-level review submitted on 15 January 2026.",
+      "revision": "Checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "dpg-registry-health",
+    "health-clinical-systems",
+    "gdhf-2026-open-source-repositories",
+    "who-dpi-h-reference-architecture",
+    "openimis",
+    "ihris"
+  ],
+  "next_steps": "Record which FHIR and ADX capabilities a current DHIS2 release actually implements, and link the many records that mention DHIS2 to this one.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the licence file and README from a shallow clone, the DPG registry API and page where one exists, and the project home page at the maintainer's request, starting from the Open Care Commons software catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-10",
+      "by": "Mike Gifford",
+      "note": "",
+      "needs_review": true
+    }
+  ]
+}

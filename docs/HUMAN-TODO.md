@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, and the accessible clinical authoring demonstrator in item 9. Last written 2026-12-08.
+Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, the link-check decisions in item 10, and the Research Archive and MCP Dojo decisions in items 11 to 19. Last written 2026-12-09; items 11 to 19 were numbered 10 to 18 on their own branch before it was merged with main on 2026-12-11.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -319,7 +319,40 @@ recorded the changes they want or recorded that they read it and found nothing t
 agent may apply the wording changes and stage a record, but must not approve it or claim the
 review happened.
 
-## 10. Review the published Research Archive collaboration records and their evidence
+## 10. Apply the 2026-12-09 link-check updates
+
+Issue #6 stays open until a `check-links` run reports no `broken`, `error` or `unreachable` URL.
+Five updates are staged on `main` and awaiting approval. Staging does not clear the check —
+`core/links.py` reads records, not updates — so applying them is the step that does:
+
+```sh
+python3 scripts/oln.py updates
+python3 scripts/oln.py approve <id> --update --reviewer "You" --note "Why this is right"
+```
+
+| Record | What the update does |
+|---|---|
+| `terminology-server-comparison` | OpenMRS Talk moved to `talk.openmrs.org` (same topic 45537) |
+| `govstack-health-infrastructure` | GovStack architecture page moved to `/architecture/6-cross-functional-requirements` |
+| `govstack-accessibility-requirement-disagreement` | 6.4 Quality moved to `/6.4-quality` |
+| `gdhf-2026-open-source-repositories` | Drops the two dead Tamanu URLs, withdraws the dual-licence claim, records why |
+| `gdhf-2026-exhibit-leads` | Drops the dead Tupaia URL, withdraws the GPL-3.0 claim, records why |
+
+The BES wording needs your reading, not just approval. The update withdraws two licence claims
+that were read on 2026-12-02 from repositories that now return 404, and records that BES's own
+page states Tamanu is GPL v3. Public copies of Tupaia (`ainsofs/tupaia`, `software4health/tupaia`)
+carry the older "Tupaia Open Source License" of July 2020, so they cannot corroborate the GPL-3.0
+reading and are not cited. Details in `docs/review/link-check-2026-12-09.md`.
+
+The GovStack MCP endpoint is now excepted in `config/link-check-exceptions.json`; you reproduced
+the 405 and are reporting it upstream. `ospo-alliance.org` responds again and needs nothing.
+
+**Close when:** all five updates are applied and the next Monday run is clean. `canada.ca`,
+`sac-isc.gc.ca`, `www.gdhf.digital` and `www.digitalhealthtraining.org` did not connect from the
+maintainer network on 2026-12-09 but were fine earlier that day or on the 2026-12-07 runner; the
+runner's run decides those.
+
+## 11. Review the published Research Archive collaboration records and their evidence
 
 **Records:** `research-archive-template` (project), `attributed-learning` (practice),
 `attributed-learning-lesson` (lesson), `mcp-dojo` (project). **Status:** approved public records
@@ -341,55 +374,7 @@ unreviewed. The pages say which claims have no reviewed evidence.
 **Close when:** the evidence is approved or rejected with a note, and the site, search, graph and
 MCP bundle show the project/practice relationship correctly.
 
-## 15. Decide on MCP Dojo licensing and contact
-
-**Finding:** MCP Dojo at `595d0c88f77e027da1ca1b53734164c775d72189` has no `LICENSE` file and no
-`license` field in `package.json`, which sets `"private": true`. Public visibility is not
-permission to copy or adapt.
-
-**Decide:** whether to ask Dan about a licence or written permission before any code reuse, and
-whether to share `local/dan-goodwin-mcp-dojo-collaboration.md`. Do not open an issue or pull
-request without Mike's approval.
-
-**Close when:** Mike has recorded a decision, and the attribution register reflects the answer.
-
-## 16. Run or document the MCP Dojo agent experiment
-
-**Blocker:** hosted MCP Dojo is replay-only; live mode needs `ANTHROPIC_API_KEY`; the agent loop
-is Anthropic-only; `AGENT_SYSTEM_SUMMARY` is DKAN-specific. No experiment was executed.
-
-**Decide:** whether to run Experiment B (current vs alternative bundle description) with a key
-and a per-profile OLN system prompt, or to record the experiment as unexecuted for this cycle.
-The design and metrics are in `docs/MCP-EVALUATION.md`; the alternative text is in
-`docs/analysis/mcp-tool-descriptions-2026-12-09.md`.
-
-**Close when:** either a controlled run is recorded with its conditions, or the decision not to
-run it is recorded with the reason.
-
-## 17. Deploy the site, redeploy the Worker and verify MCP
-
-**Finding:** local and remote initialize with 15/15 tools and protocol `2025-06-18`, but the
-remote serves snapshot `a278c6737a73.57d93d106c06` (130 records) and has no `compact` bundle. The
-local snapshot is `12cd206c4c90.111a131c1b37` (134 records).
-
-**Decide:** deploy the site, redeploy the Worker, run `npm run verify`, then refresh
-`config/mcp-deployed-tools.json` and the discovery files. Do not advertise an endpoint that has
-not passed verification.
-
-**Close when:** the remote serves the current snapshot and contract, and verification passes.
-
-## 18. Decide the first contribution to MCP Dojo
-
-**Candidates:** per-profile agent system instruction; accessible replay/sequence review; empty
-result vs error wording; profile example; recording exchange only if Dan wants it; accessibility
-evaluation. Details in `docs/UPSTREAM-MCP-DOJO.md`.
-
-**Decide:** whether to propose one, and in what form (issue, patch or demonstration). Ask Dan
-first; do not modify his repository.
-
-**Close when:** Mike has chosen one or recorded that none will be proposed this cycle.
-
-## 11. Decide whether to share the note for Dan
+## 12. Decide whether to share the note for Dan
 
 **Document:** `local/dan-goodwin-collaboration.md` (gitignored, not published). It is a working
 note for Mike to share directly with Dan. It records what was learned, what was not adopted, the
@@ -400,7 +385,7 @@ pull request on Dan's repositories, and do not describe the collaboration as agr
 
 **Close when:** Mike has recorded a decision to share, revise or hold the note.
 
-## 12. Run a live evidence revalidation sweep
+## 13. Run a live evidence revalidation sweep
 
 **Command:** `python3 scripts/oln.py revalidate --dry-run`, then a bounded live run. There are 91
 approved public evidence items and no `last_checked` date on most of them, so the first run is
@@ -413,7 +398,7 @@ failure is not a change. The report is a review queue; it never edits a record.
 **Close when:** a bounded run has been made, its report committed or discarded, and the affected
 claims reviewed (or the run recorded as not appropriate for these sources).
 
-## 13. Redeploy and verify the remote MCP server
+## 14. Redeploy and verify the remote MCP server
 
 The shared contract changed: `get_research_bundle` has a `compact` argument, a new description and
 enriched output. The local server and the parity fixtures pass. The deployed Worker still serves
@@ -426,7 +411,7 @@ The tool count remains 15; no new tool was added.
 **Close when:** the Worker is redeployed, `npm run verify` passes, the probe report and
 `config/mcp-deployed-tools.json` are refreshed, and the site is rebuilt.
 
-## 14. Recheck the attribution register at the next review
+## 15. Recheck the attribution register at the next review
 
 **File:** `config/attribution.json`. The upstream is pinned at
 `540083ad27bf6714876650100b4e146f596f823e` (MIT, Dan Goodwin). A test checks the revision, licence,
@@ -438,6 +423,54 @@ without reading the change.
 
 **Close when:** the review is recorded in the register or a new entry explains why no change was
 needed.
+
+## 16. Decide on MCP Dojo licensing and contact
+
+**Finding:** MCP Dojo at `595d0c88f77e027da1ca1b53734164c775d72189` has no `LICENSE` file and no
+`license` field in `package.json`, which sets `"private": true`. Public visibility is not
+permission to copy or adapt.
+
+**Decide:** whether to ask Dan about a licence or written permission before any code reuse, and
+whether to share `local/dan-goodwin-mcp-dojo-collaboration.md`. Do not open an issue or pull
+request without Mike's approval.
+
+**Close when:** Mike has recorded a decision, and the attribution register reflects the answer.
+
+## 17. Run or document the MCP Dojo agent experiment
+
+**Blocker:** hosted MCP Dojo is replay-only; live mode needs `ANTHROPIC_API_KEY`; the agent loop
+is Anthropic-only; `AGENT_SYSTEM_SUMMARY` is DKAN-specific. No experiment was executed.
+
+**Decide:** whether to run Experiment B (current vs alternative bundle description) with a key
+and a per-profile OLN system prompt, or to record the experiment as unexecuted for this cycle.
+The design and metrics are in `docs/MCP-EVALUATION.md`; the alternative text is in
+`docs/analysis/mcp-tool-descriptions-2026-12-09.md`.
+
+**Close when:** either a controlled run is recorded with its conditions, or the decision not to
+run it is recorded with the reason.
+
+## 18. Deploy the site, redeploy the Worker and verify MCP
+
+**Finding:** local and remote initialize with 15/15 tools and protocol `2025-06-18`, but the
+remote serves snapshot `a278c6737a73.57d93d106c06` (130 records) and has no `compact` bundle. The
+local snapshot is `12cd206c4c90.111a131c1b37` (134 records).
+
+**Decide:** deploy the site, redeploy the Worker, run `npm run verify`, then refresh
+`config/mcp-deployed-tools.json` and the discovery files. Do not advertise an endpoint that has
+not passed verification.
+
+**Close when:** the remote serves the current snapshot and contract, and verification passes.
+
+## 19. Decide the first contribution to MCP Dojo
+
+**Candidates:** per-profile agent system instruction; accessible replay/sequence review; empty
+result vs error wording; profile example; recording exchange only if Dan wants it; accessibility
+evaluation. Details in `docs/UPSTREAM-MCP-DOJO.md`.
+
+**Decide:** whether to propose one, and in what form (issue, patch or demonstration). Ask Dan
+first; do not modify his repository.
+
+**Close when:** Mike has chosen one or recorded that none will be proposed this cycle.
 
 ## What is already done, so a reviewer does not redo it
 

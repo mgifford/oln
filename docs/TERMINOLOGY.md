@@ -1,7 +1,9 @@
 # Writing about Indigenous peoples
 
 This node's own voice uses **Indigenous**. Specific names are better than any collective term:
-the Nation, community or people concerned.
+the Nation, community or people concerned. Where a source or community comes from a particular
+country, use the most respectful language of that country, as its peoples and their own
+institutions use it, rather than a term carried over from another country.
 
 Source titles are quoted as their authors wrote them. Our summaries, positions and annotations
 use our wording. A quoted title that uses a term we would not choose is not an endorsement, and
@@ -17,7 +19,8 @@ it is never a reason to rewrite someone else's title.
 | **American Indian, Alaska Native, Native Hawaiian** | In the United States, when a source or community uses these terms or when they name a legal category. Where possible, name the specific Nation or community. |
 | **Tribal** | Standard in US law and policy for Tribal Nations as legal and political entities, as in Tribal sovereignty, Tribal self-determination, or a Tribal Epidemiology Center. Not a general descriptor for Indigenous peoples. |
 | **Indian** | Appears in official names such as the Indian Health Service and Indian Country, and in some people's self-identification. Do not use it generically; keep it inside a proper name or a quotation. |
-| **Aboriginal** | A legal category in Canada. Prefer Indigenous in ordinary prose. |
+| **Aboriginal** (Canada) | A legal category in Canada. Prefer Indigenous, or First Nations, Inuit or Métis, in ordinary prose. |
+| **Aboriginal, Torres Strait Islander** (Australia) | The names of Australia's First Peoples. Use them for Australian sources and communities, as in Aboriginal and Torres Strait Islander peoples, and keep proper names such as Aboriginal Community Controlled Health Organisation. Name the specific Nation or language group where it is known. The reference is the Australian Institute of Aboriginal and Torres Strait Islander Studies (AIATSIS): [First Peoples of Australia](https://aiatsis.gov.au/explore/first-peoples-australia). |
 
 ## Data sovereignty
 

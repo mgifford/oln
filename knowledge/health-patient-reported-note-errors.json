@@ -1,0 +1,74 @@
+{
+  "id": "health-patient-reported-note-errors",
+  "type": "resource",
+  "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+  "summary": "A 2020 survey study in JAMA Network Open of patients at three US health care organisations that share visit notes through their portals. Of 22,889 patients who had read at least one note in the past year and answered the error questions, 21.1% reported a perceived mistake, and 42.3% of those called it serious. Among very serious mistakes, errors about diagnoses were most common, followed by medical history, medications or allergies, and tests, procedures or results; 6.5% described a note reportedly written about the wrong patient. Older and sicker patients were about twice as likely as younger and healthier patients to report a serious error.",
+  "notes": "What was measured. In 2017, 136,815 patients at 79 academic and community ambulatory practices in three organisations with open notes were invited to an online survey; 29,656 (21.7%) responded. The analysis covered 22,889 who had read one or more notes in the past 12 months and completed the error questions. The question excluded misspellings and typographical errors. Of these patients, 4,830 (21.1%) reported a perceived mistake; 2,043 (42.3%) of them rated it somewhat serious (32.4%) or very serious (9.9%). In adjusted analysis, women, more educated patients, sicker patients, patients aged 45 or over and patients who had read more notes were more likely to report a serious mistake. Of 356 categorised very serious mistakes, 27.5% concerned diagnoses, 23.9% medical history, 14.0% medications or allergies and 8.4% tests, procedures or results, and 23 (6.5%) described notes reportedly written about the wrong patient. Of 433 very serious errors, 58.9% included at least one perceived error potentially associated with the diagnostic process.\n\nWhat it cannot show. These are perceived mistakes, not errors confirmed against the record or against outcomes; the authors say so, and they note that patients may have called serious what their clinicians would not. The response rate was low, respondents were predominantly white and educated, and people without internet access, portals or notes are absent, so the authors say the true rate could be higher or lower.\n\nWhy it matters here. The authors argue that inviting patients to report very serious mistakes may improve record accuracy and engage patients in safety. This node's reading, not the study's claim, is that a correction route is a design requirement: a person who finds an error needs an accessible way to report it, a named reviewer, a decision, a version history and a way to see that the correction reached summaries and other systems that copied the original.",
+  "topics": [
+    "health",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "CC-BY-4.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the PubMed record and abstract and the full text from PMC (PMC7284300, CC BY) were read, including the methods, limitations and article information. The figures were not recomputed and later OpenNotes studies were not checked. The Open Care Commons research catalogue dates the article 2020-06-02; the article gives its publication date as 9 June 2020.",
+  "sources": [
+    {
+      "url": "https://doi.org/10.1001/jamanetworkopen.2020.5867",
+      "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+      "position": "Bell SK, Delbanco T, Elmore JG, Fitzgerald PS, Fossa A, Harcourt K, Leveille SG, Payne TH, Stametz RA, Walker J and DesRoches CM, JAMA Network Open 2020;3(6):e205867, published 9 June 2020. A survey study of patients reading open ambulatory notes at three US organisations; reports patient-perceived mistakes, their seriousness and their types, and argues that inviting patients to report serious mistakes may improve accuracy and safety. Open access under CC BY. All authors reported grants from the Robert Wood Johnson Foundation, the Gordon and Betty Moore Foundation, the Peterson Center on Healthcare and the Cambia Health Foundation.",
+      "revision": "PMID 32515797, PMC7284300; checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "one-in-five-perceive-mistake",
+      "text": "Among 22,889 US patients who had read at least one ambulatory visit note online in the past year and answered the error questions, 21.1% reported a perceived mistake and 42.3% of those rated it somewhat or very serious."
+    },
+    {
+      "id": "older-sicker-report-more",
+      "text": "In the same study, sicker patients and patients aged 45 or over were about twice as likely as healthier or younger patients to report a mistake they considered serious."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://doi.org/10.1001/jamanetworkopen.2020.5867",
+      "type": "research",
+      "stance": "supports",
+      "claim": "one-in-five-perceive-mistake",
+      "summary": "Results: of 22,889 patients, 4,830 (21.1%) reported a perceived mistake and 2,043 (42.3%) reported that the mistake was serious (somewhat serious 32.4%, very serious 9.9%).",
+      "limitations": "Perceived, self-reported mistakes not verified against the record; 21.7% response rate; respondents predominantly white and educated.",
+      "revision": "PMC7284300; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://doi.org/10.1001/jamanetworkopen.2020.5867",
+      "type": "research",
+      "stance": "supports",
+      "claim": "older-sicker-report-more",
+      "summary": "Multivariable relative risks for reporting a serious mistake: sicker patients 1.89, aged 45 to 64 years 2.23, aged 65 or over 2.00, against their reference groups; the conclusion says older and sicker patients were twice as likely to report a serious error.",
+      "limitations": "Association in a self-selected sample of note readers; it does not show that older or sicker patients' notes contain more errors.",
+      "revision": "PMC7284300; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-patient-portal-access-2024",
+    "health-structured-handover-documentation",
+    "procurement-patient-experience-criteria"
+  ],
+  "next_steps": "Read the OpenNotes research the Open Care Commons catalogue points to, which could not be fetched here, and look for a study that verified patient-reported errors against the record or followed corrections through to downstream systems.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the PubMed abstract and the PMC full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}

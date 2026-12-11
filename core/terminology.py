@@ -4,7 +4,8 @@ Guidance, not terminology policing: a source's own title is quoted as it is, whi
 summaries and positions use its own wording. These checks flag text for a person to look at.
 
 The default in this node's own voice is "Indigenous". Specific names are better than any
-collective term: the Nation, community or people concerned.
+collective term: the Nation, community or people concerned, in the respectful language of the
+country the source or community comes from.
 """
 import re
 
@@ -16,7 +17,9 @@ TERMS = {
               '(for example Indian Health Service) or where a community uses it',
     'tribal': 'acceptable for US Tribal Nations as legal or political entities '
               '(Tribal sovereignty, self-determination); otherwise use Indigenous',
-    'aboriginal': 'prefer Indigenous; the term is legal in Canada but not a general descriptor',
+    'aboriginal': 'check the country: in Canada a legal category, so prefer Indigenous or the '
+                  'specific people; in Australia use Aboriginal and Torres Strait Islander peoples '
+                  'or the specific Nation (see docs/TERMINOLOGY.md)',
 }
 
 PATTERNS = {term: re.compile(rf'\b{re.escape(term)}\b', re.IGNORECASE) for term in TERMS}

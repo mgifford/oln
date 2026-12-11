@@ -1,0 +1,110 @@
+{
+  "id": "sormas",
+  "type": "project",
+  "title": "SORMAS (Surveillance Outbreak Response Management and Analysis System)",
+  "summary": "An open-source web and mobile system for disease surveillance, outbreak management and epidemiological analysis, maintained and governed by the non-profit SORMAS Foundation. The core repository is licensed GPL-3.0. The Digital Public Goods registry has listed it as a DPG since February 2023, last evaluated in May 2024, with eight deployment countries recorded; the project's own site says health systems in more than 10 countries have used it.",
+  "notes": "What it is. The README describes SORMAS as an open-source eHealth system of separate web and mobile apps for monitoring the spread of infectious diseases and responding to outbreaks, with a demo server and documentation in a wiki. The home page describes indicator- and event-based surveillance, early detection and outbreak management, and quotes public health officials in Nepal, Luxembourg and Ghana on why they use it. Development is active: the default branch, development, had a commit on the day it was read, and the home page announces version 1.105 at the end of 2026.\n\nLicence and status. The LICENSE file is the GNU GPL version 3 text. The DPG registry records GPL-3.0, the SORMAS Foundation as owner, DPG since 20 February 2023 and a decision date of 7 May 2024, with no expiry date shown. The most recent entry in the page's application log is a first-level review submitted on 3 June 2026.\n\nReading notes. The country counts differ by source: eight in the registry record, more than 10 on the home page. Neither was checked. The README says that the public health agency running SORMAS is responsible for data protection and data security, and that in countries subject to the GDPR the Android app should not be used on mobile devices until further notice, though the web application in a mobile browser is acceptable. This record does not assess SORMAS's privacy or security.",
+  "topics": [
+    "health",
+    "open-source",
+    "digital-public-goods",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "licence": "GPL-3.0",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the licence file and README were read from a shallow clone of the default branch, and the licence text was compared with the standard text by its opening and closing lines and length, not line by line. The DPG registry record was read through the API and its public page. No instance was run.",
+  "sources": [
+    {
+      "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+      "title": "SORMAS-Foundation/SORMAS-Project",
+      "position": "The repository: separate web and mobile apps for infectious disease surveillance and outbreak response, a demo server, a wiki and a security policy. The README places responsibility for data protection on the agency running SORMAS and says the Android app should not be used in countries subject to the GDPR until further notice.",
+      "revision": "Commit b3a8e08 (2026-12-10), development; checked 2026-12-10"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SORMAS-Foundation/SORMAS-Project/development/LICENSE",
+      "title": "SORMAS-Project LICENSE",
+      "position": "The GNU General Public License version 3 text, 674 lines.",
+      "revision": "development at commit b3a8e08; checked 2026-12-10"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/surveillance-outbreak-response-management-and-analysis-system",
+      "title": "Surveillance Outbreak Response Management and Analysis System | Digital Public Goods Alliance",
+      "position": "Status DPG; DPG since 20 February 2023; decision date 7 May 2024; licence GPL-3.0; owner SORMAS Foundation; eight deployment countries in the API record; no expiry date shown.",
+      "revision": "Registry page and API record; checked 2026-12-10"
+    },
+    {
+      "url": "https://www.sormas.org/",
+      "title": "SORMAS - Surveillance Outbreak Response Management and Analysis System",
+      "position": "The SORMAS Foundation's description: a non-profit responsible for maintenance and governance; use in more than 10 countries on five continents (self-reported); version 1.105 announced.",
+      "revision": "Checked 2026-12-10"
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "Commit 02f6cb3 (2026-12-09); checked 2026-12-10",
+      "position": "Lists SORMAS as GPL-3.0 with a different scope from OCC's population block, conformance not evaluated. The licence matches the file read here."
+    }
+  ],
+  "claims": [
+    {
+      "id": "sormas-licence",
+      "text": "The SORMAS core repository is licensed under the GNU GPL version 3, and the project is maintained and governed by the non-profit SORMAS Foundation."
+    },
+    {
+      "id": "sormas-dpg",
+      "text": "The Digital Public Goods registry lists SORMAS as a DPG since 20 February 2023, with a decision date of 7 May 2024."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/SORMAS-Foundation/SORMAS-Project/development/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "sormas-licence",
+      "summary": "The LICENSE file on the development branch is the GPL version 3 text; the home page names the SORMAS Foundation as responsible for maintenance and governance.",
+      "limitations": "One repository and the Foundation's own statement.",
+      "revision": "Commit b3a8e08; checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    },
+    {
+      "url": "https://www.digitalpublicgoods.net/r/surveillance-outbreak-response-management-and-analysis-system",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "sormas-dpg",
+      "summary": "The registry API record gives status DPG, dpgSince 2023-02-20 and decisionDate 2024-05-07, with no expiry date.",
+      "limitations": "Registry data as read on one day.",
+      "revision": "Checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "dpg-registry-health",
+    "health-clinical-systems",
+    "gdhf-2026-dpg-presence"
+  ],
+  "next_steps": "Read SORMAS's security policy and the reason for its GDPR advice on the Android app before recommending it, and reconcile the registry's and the Foundation's country counts.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the licence file and README from a shallow clone, the DPG registry API and page where one exists, and the project home page at the maintainer's request, starting from the Open Care Commons software catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-10",
+      "by": "Mike Gifford",
+      "note": "",
+      "needs_review": true
+    }
+  ]
+}

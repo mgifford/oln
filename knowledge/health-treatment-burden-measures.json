@@ -1,0 +1,58 @@
+{
+  "id": "health-treatment-burden-measures",
+  "type": "resource",
+  "title": "Assessing the Burden of Treatment",
+  "summary": "A 2017 Perspective in the Journal of General Internal Medicine on measuring the work that health care asks of patients. Drawing on the Cumulative Complexity Model, it describes treatment burden as healthcare workload weighed against a patient's capacity of time, energy and resources, and presents two general patient-reported measures for people with chronic conditions: the PETS measure (nine scales, 48 items) and the unidimensional Treatment Burden Questionnaire. It argues that clinicians, health systems and policymakers should use such measures, including periodic large-scale assessments, to support minimally disruptive care for patients with complex needs.",
+  "notes": "The argument. Patients with chronic conditions and multimorbidity, and their caregivers, carry the work of fitting treatment into daily life and of dealing with poorly coordinated health systems over many years. The Cumulative Complexity Model holds that using care and self-care need enough capacity to carry the treatment workload; when workload exceeds capacity, the authors say, nonadherence, exhaustion with self-care and poorer outcomes follow, and further intensification of treatment makes the cycle worse. Because burden is experienced by the patient, it has to be reported by the patient; third-party measures such as spending do not capture it. Minimally disruptive medicine is the authors' name for care that advances patients' goals while minimising that burden.\n\nThe measures. The Patient Experience with Treatment and Self-management (PETS) measure has nine multi-item scales, 48 items in all, covering domains such as medical information and limits on role and social activity. The Treatment Burden Questionnaire (TBQ) is unidimensional. The authors report good reliability and construct validity for both, and say they had not yet been used in large nationally representative surveys, apart from an ongoing Swiss study and a large UK cohort. They also say there were limited data on whether either measure detects change over time, and that the measures should be adapted to context: cost items may not apply under universal coverage, and some conditions need condition-specific items.\n\nWhat this record does and does not claim. The article does not discuss digital tools, portals or health information technology. This node's reading, not the authors' claim, is that tasks a digital system hands to patients, such as keeping several portals, re-entering history, chasing referrals or reconciling records, are part of the healthcare workload the model describes, so treatment burden is a reasonable outcome to measure before and after a digital change. That reading has not been tested here.",
+  "topics": [
+    "health",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "verification": "unverified",
+  "verification_note": "On 2026-12-10 the PubMed record and abstract were read through NCBI E-utilities and the article text was read on the publisher's page; the two tables, which are images, and the cited validation studies for PETS and TBQ were not read. PMC's copy is not in the open-access subset, and no open licence was found: the issue copyright is the Society of General Internal Medicine, 2017. The Open Care Commons research catalogue lists this PMC article as 'Burden of Treatment Theory and the Cumulative Complexity Model' by May et al. and Shippee et al. in BMC Medicine and Annals of Family Medicine; the article at that link is this Perspective by Spencer-Bonilla, Quiñones, Montori and colleagues, and it does not make the catalogue's claim that adding digital tasks can increase burden.",
+  "sources": [
+    {
+      "url": "https://doi.org/10.1007/s11606-017-4117-8",
+      "title": "Assessing the Burden of Treatment",
+      "position": "Spencer-Bonilla G, Quiñones AR and Montori VM, for the International Minimally Disruptive Medicine Workgroup, Journal of General Internal Medicine 2017;32(10):1141-1145, published online 11 July 2017; article type Perspective. Describes treatment burden through the Cumulative Complexity Model, presents the PETS and TBQ measures, and argues for using them in clinical care, health system management and periodic large-scale assessment. Copyright Society of General Internal Medicine 2017; not open access.",
+      "revision": "PMID 28699060, PMC5602768; checked 2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "two-general-burden-measures",
+      "text": "Spencer-Bonilla and colleagues identify at least two general patient-reported measures of treatment burden for people with any chronic condition, PETS (nine scales, 48 items) and the unidimensional TBQ, and report limited data on whether either detects change over time."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://doi.org/10.1007/s11606-017-4117-8",
+      "type": "professional-assessment",
+      "stance": "supports",
+      "claim": "two-general-burden-measures",
+      "summary": "The article names PETS and the TBQ as recently developed general self-reported measures, describes PETS as nine multi-item scales with 48 items and the TBQ as unidimensional, and says that because the measures are new there are limited data on their ability to detect change over time.",
+      "limitations": "A 2017 Perspective, not a systematic review; later validation work on either measure was not checked.",
+      "revision": "Journal of General Internal Medicine 32(10); checked 2026-12-10",
+      "visibility": "public",
+      "review_status": "pending"
+    }
+  ],
+  "related": [
+    "health-patient-portal-access-2024",
+    "health-caregiver-proxy-access",
+    "procurement-patient-experience-criteria"
+  ],
+  "next_steps": "Find current validation studies of PETS and the TBQ, including any use before and after a digital service change, and read the May and Shippee papers on Burden of Treatment Theory and the Cumulative Complexity Model directly before citing them.",
+  "assisted_by": [
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "read the PubMed abstract and the publisher's article text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
+      "at": "2026-12-10"
+    }
+  ]
+}
