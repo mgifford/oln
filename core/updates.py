@@ -194,7 +194,7 @@ def describe(update, record=None):
     return parts
 
 
-def apply_update(root, record_id, reviewer='', note=''):
+def apply_update(root, record_id, reviewer='', note='', review_class=''):
     """Apply a staged update to the approved record. Returns (summary, errors)."""
     update = load_update(root, record_id)
     if not update:
@@ -238,11 +238,12 @@ def apply_update(root, record_id, reviewer='', note=''):
 
     proposed['review_status'] = 'approved'
     proposed['updated_at'] = today()
-    proposed.setdefault('review_history', []).append({
-        'status': 'approved', 'at': today(),
-        'by': reviewer or 'unknown', 'note': note or 'Applied a staged update',
-        'change': 'update',
-    })
+    entry = {'status': 'approved', 'at': today(),
+             'by': reviewer or 'unknown', 'note': note or 'Applied a staged update',
+             'change': 'update'}
+    if review_class:
+        entry['class'] = review_class
+    proposed.setdefault('review_history', []).append(entry)
     _write_json(path, proposed)
 
     update['status'] = 'applied'

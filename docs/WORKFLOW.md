@@ -197,6 +197,11 @@ What still deserves a per-item read:
 - a licence statement, or a change to one;
 - anything that names an organisation's policy or conduct.
 
+Record what kind of decision it was with `--class`: `mechanical`, `batch-publication`,
+`editorial` or `full` (the default). Then `python3 scripts/oln.py review-log --class mechanical`
+lists those decisions with the note and whether the record is still labelled "Needs review", so
+a sample can be read later instead of everything now.
+
 Everything else can be published with `needs_review` and read later. That label is a statement
 to readers and agents that the checks are not done, not a queue failure. `review` reports the
 debt — how many records are published as needing review, how many are unpublished, and how many
