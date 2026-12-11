@@ -8,11 +8,38 @@ Approved public records can be read over the Model Context Protocol in two ways:
 | Transport | stdio JSON-RPC | Streamable HTTP at `/mcp` |
 | Reads | the repository's records, as the build does | the files the node publishes |
 | Needs | a clone and Python 3.9+, no dependencies | nothing: a URL |
-| Status | in use | deployed with 15 tools; passed `npm run verify` on 8 December 2026; published to the MCP Registry under the configured `discovery.server_name` (version 0.7.0) |
+| Status | in use | deployed with 15 tools; passed `npm run verify` on 8 December 2026; published to the MCP Registry under the configured `discovery.server_name` (version 0.7.0). The contract changed on 9 December 2026 (`get_research_bundle` `compact` and enriched output), so the Worker needs a redeploy and a new verify before the deployed-tool list is refreshed |
 
 Both serve the same tools, resources, limits and answers. The interface is defined once in
 [`schemas/mcp-tools.json`](../schemas/mcp-tools.json), and both servers are tested against the
 same fixtures in `tests/fixtures/mcp/` (see [Keeping them the same](#keeping-them-the-same)).
+
+## How an interaction works
+
+```mermaid
+sequenceDiagram
+    accTitle: An agent retrieving evidence from OLN
+    accDescr: A person asks an agent a question. The agent selects an MCP tool through its client, the client calls OLN, and OLN returns structured claims, sources and limitations. The agent answers with references, and the person checks the evidence.
+    participant Person
+    participant Agent
+    participant Client as MCP client
+    participant OLN
+
+    Person->>Agent: Ask a research question
+    Agent->>Client: Select a retrieval tool
+    Client->>OLN: Request research context
+    OLN-->>Client: Claims, sources and limitations
+    Client-->>Agent: Retrieved evidence
+    Agent-->>Person: Answer with references
+    Person->>OLN: Review supporting evidence
+```
+
+**Text equivalent.** A person asks an agent a research question. The agent chooses a retrieval
+tool, and its MCP client sends the call to OLN over stdio or Streamable HTTP. OLN returns
+structured records, claims, evidence, sources and limitations; it does not answer the question.
+The client gives that evidence to the agent, the agent writes an answer and should cite the
+canonical record URLs it received, and the person opens those records to check the evidence.
+This is a description of the intended interaction, not a claim that every agent follows it.
 
 ## Client-facing discovery
 
@@ -162,7 +189,7 @@ live endpoints still returned 404 while the PR was open.
 | `get_graph_metrics` | — | graph counts and content fingerprint |
 | `search_claims` | `query`, `limit` | claims and their evidence, with a canonical `#claim-…` URL |
 | `get_claim_evidence` | `id` | one claim's supporting, challenging and informing evidence |
-| `get_research_bundle` | optional `query`, `topic`, `record`, `limit` (5, at most 10), `depth` (1, at most 2) | one snapshot's records, claims, record-level evidence, questions, experiments, lessons and disagreements, with truncation flags |
+| `get_research_bundle` | optional `query`, `topic`, `record`, `limit` (5, at most 10), `depth` (1, at most 2), `compact` | one snapshot's reviewed claims, supporting and challenging evidence, records, source references, verification limits, questions, experiments, lessons and disagreements, with truncation flags |
 
 The local server and the Worker load the 15-tool contract. The deployed Worker and the static
 `llms.txt` both list all 15 tools, including `get_research_bundle`.
@@ -178,18 +205,43 @@ directly; otherwise `query` uses the same ranking as `search_records`, `topic` f
 and with no seed argument it takes the most recent records. `limit` caps records at 10 (default
 5) and `depth` adds record-to-record graph neighbours at up to two hops (default 1).
 
-The result contains:
+The result is ordered by what a reader needs, and `priority` names that order:
 
-- `snapshot`, `query`, `topic`, `record` and the applied `limits`
-- `records`, each with its canonical URL
-- `claims` for those records, each with its own evidence and review status
-- `record_level_evidence`, which is evidence not attached to a claim
-- `questions`, `experiments`, `lessons` and `disagreements`
-- `counts` and `truncated` flags for records and claims
+1. `reviewed_claims` (claim ids whose own review is `confirmed` or `qualified`)
+2. `claims`, each with its evidence, quotations, review status/method and revalidation state
+3. `challenging_evidence`
+4. `records`, each with its canonical URL
+5. `experiments` and `lessons`
+6. `questions` (open or testing)
+7. `sources`, the original source references and revisions
+8. `limitations`, from the record and from the evidence
+9. `related_projects`
+
+Also present: `snapshot`, `query`, `topic`, `record`, `limits`, `verification` (record
+verification counts and claim review counts), `record_level_evidence`, `disagreements`, `counts`
+and `truncated` flags.
+
+`compact: true` trims long summaries, shortens quotations and limitations, and caps the source,
+limitation and related-project lists for a small context window. It keeps stable ids, stances,
+review state and truncation flags. In the 2026-12-09 evaluation the compact bundle was smaller
+than the previous full bundle while finding more expected records.
 
 The bundle never inherits a claim's verification from its parent record, returns no narrative and
-makes no model call. If `claims.json` and the federation manifest name different snapshots, the
-call is refused rather than mixing them.
+makes no model call. Private records, private evidence and unapproved evidence are absent, as are
+reviewer notes unless the review is explicitly public. If `claims.json` and the federation manifest
+name different snapshots, the call is refused rather than mixing them.
+
+## Evaluating an interaction
+
+An MCP call is not an answer. OLN separates protocol correctness, deterministic retrieval,
+retrieval efficiency, agent tool selection, answer quality and human usefulness; see
+[`docs/MCP-EVALUATION.md`](MCP-EVALUATION.md). The local and remote surfaces, MCP Dojo profiles
+and the current execution limits are in [`docs/MCP-DOJO.md`](MCP-DOJO.md). Recording provenance
+and the publication review are in [`docs/MCP-RECORDINGS.md`](MCP-RECORDINGS.md).
+
+MCP Dojo is an external instrument, not a dependency. Its hosted site is replay-only; live mode
+runs locally and needs an Anthropic key. OLN does not add a second event log or ingest raw
+conversations.
 
 ## Resources
 
@@ -209,10 +261,17 @@ Search is deterministic, not semantic:
 1. The query is lower-cased and split into alphanumeric terms.
 2. Common stopwords (“how”, “the”, “and”, …) are removed.
 3. A trailing plural “s” is removed from words longer than four characters.
-4. Every record with at least one matching term is a candidate; a record matching more terms
+4. Acronym and expansion groups in `config/search-synonyms.json` add the alternative form: a
+   query for `FHIR` also matches `Fast Healthcare Interoperability Resources`, and the reverse.
+5. Every record with at least one matching term is a candidate; a record matching more terms
    ranks first.
-5. Within the same number of matched terms, matches weigh title (8), summary (4), topic/type
+6. Within the same number of matched terms, matches weigh title (8), summary (4), topic/type
    (3), notes (2) and id (2).
+
+`get_research_bundle` is stricter than search. For a question with two or more meaningful words,
+a record must match at least two; one incidental word in a record's notes is not enough to make it
+part of the research context. Records that match a query term in the title rank above records that
+match only in the body, with a weight small enough that a record matching more terms still wins.
 6. Ties are broken by title and id, so results are deterministic.
 7. If a query has terms and no record matches any term, the result is empty. `list_records`
    is the way to browse.

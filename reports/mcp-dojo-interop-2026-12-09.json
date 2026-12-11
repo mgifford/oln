@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "purpose": "MCP Dojo profile compatibility and protocol check; not an agent experiment.",
+  "client": {
+    "name": "oln-mcp-dojo-check",
+    "version": "1"
+  },
+  "protocol_requested": "2025-06-18",
+  "local": {
+    "transport": "stdio",
+    "root": "<OLN_ROOT>",
+    "protocol_requested": "2025-06-18",
+    "calls": [
+      {
+        "tool": "get_research_bundle",
+        "latency_ms": 44.4,
+        "result_bytes": 11295,
+        "records": 2,
+        "claims": 6,
+        "snapshot": "12cd206c4c90.111a131c1b37",
+        "is_error": null,
+        "compact": true
+      },
+      {
+        "tool": "search_claims",
+        "latency_ms": 6.4,
+        "result_bytes": 1821,
+        "claims": 2,
+        "is_error": null
+      },
+      {
+        "tool": "not_a_real_tool",
+        "latency_ms": 0.1,
+        "result_bytes": 100,
+        "error": {
+          "code": -32602,
+          "message": "unknown tool 'not_a_real_tool'"
+        }
+      }
+    ],
+    "errors": [],
+    "initialize": {
+      "latency_ms": 73.4,
+      "response_bytes": 758,
+      "protocol_version": "2025-06-18",
+      "server": {
+        "name": "oln",
+        "version": "0.7.0"
+      },
+      "capabilities": [
+        "resources",
+        "tools"
+      ],
+      "instructions_length": 566
+    },
+    "tools": {
+      "count": 15,
+      "names": [
+        "find_paths",
+        "find_shared_sources",
+        "get_claim_evidence",
+        "get_graph_metrics",
+        "get_manifest",
+        "get_neighbors",
+        "get_record",
+        "get_research_bundle",
+        "get_source",
+        "list_records",
+        "list_sources",
+        "list_topics",
+        "recent_changes",
+        "search_claims",
+        "search_records"
+      ],
+      "expected_count": 15,
+      "missing": [],
+      "extra": [],
+      "latency_ms": 0.1,
+      "response_bytes": 9410
+    },
+    "duration_ms": 147.4
+  },
+  "remote": {
+    "transport": "streamable-http",
+    "url": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+    "protocol_requested": "2025-06-18",
+    "calls": [
+      {
+        "tool": "get_research_bundle",
+        "http_status": 200,
+        "latency_ms": 503.6,
+        "result_bytes": 9211,
+        "records": 2,
+        "claims": 6,
+        "snapshot": "a278c6737a73.57d93d106c06",
+        "is_error": null,
+        "compact": null,
+        "error": null
+      },
+      {
+        "tool": "not_a_real_tool",
+        "http_status": 200,
+        "latency_ms": 174.2,
+        "error": {
+          "code": -32602,
+          "message": "unknown tool 'not_a_real_tool'"
+        }
+      }
+    ],
+    "errors": [],
+    "health": {
+      "status": "ok",
+      "snapshot": "a278c6737a73.57d93d106c06",
+      "record_count": 130,
+      "read_only": true
+    },
+    "initialize": {
+      "http_status": 200,
+      "latency_ms": 351.7,
+      "content_type": "text/event-stream",
+      "protocol_version": "2025-06-18",
+      "server": {
+        "name": "oln",
+        "version": "0.7.0"
+      },
+      "capabilities": [
+        "resources",
+        "tools"
+      ]
+    },
+    "tools": {
+      "count": 15,
+      "names": [
+        "find_paths",
+        "find_shared_sources",
+        "get_claim_evidence",
+        "get_graph_metrics",
+        "get_manifest",
+        "get_neighbors",
+        "get_record",
+        "get_research_bundle",
+        "get_source",
+        "list_records",
+        "list_sources",
+        "list_topics",
+        "recent_changes",
+        "search_claims",
+        "search_records"
+      ],
+      "expected_count": 15,
+      "missing": [],
+      "extra": [],
+      "http_status": 200,
+      "latency_ms": 203.4
+    }
+  },
+  "limits": [
+    "A successful initialize or tool call does not show that a model chose the tool, used the evidence, or answered correctly.",
+    "Latency is one in-process or one network observation, not a benchmark.",
+    "The hosted MCP Dojo is replay-only; this check did not run MCP Dojo agent mode."
+  ]
+}

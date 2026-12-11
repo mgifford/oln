@@ -25,7 +25,11 @@ STATUSES = ('pending', 'stale', 'applied', 'rejected')
 # Fields an update may propose. Review metadata is never staged.
 CONTENT_FIELDS = ('type', 'title', 'summary', 'notes', 'topics', 'sources', 'media',
                   'event', 'relationship', 'next_steps', 'related', 'licence',
-                  'language', 'context', 'outcome', 'community', 'maintainer')
+                  'language', 'context', 'outcome', 'community', 'maintainer',
+                  # Claim review and evidence revalidation are content changes: they must be
+                  # reviewable on the staged-update path, never applied to a published record
+                  # by an automated import.
+                  'claims', 'evidence', 'verification', 'verification_note')
 
 
 def content_hash(record):

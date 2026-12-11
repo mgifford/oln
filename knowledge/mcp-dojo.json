@@ -1,0 +1,255 @@
+{
+  "id": "mcp-dojo",
+  "type": "project",
+  "title": "MCP Dojo (Dan Goodwin)",
+  "summary": "An independently maintained MCP teaching and inspection client. It makes tools, resources, prompts, model context and raw JSON-RPC frames visible, and replays append-only event logs. OLN learned from its evaluation framing without copying its code, and can connect to it through a documented profile.",
+  "notes": "MCP Dojo is Dan Goodwin's practice space for the Model Context Protocol. It shows the three primitives, separates user, model, application and server actions, exposes the exact model context and context growth, and replays a validated event log.\n\nOLN used MCP Dojo as an external instrument and as a source of general architectural ideas: actor separation, the log as the rendering source, context visibility, tool descriptions as experimental variables, and error channels. No MCP Dojo code, schema, component, test or documentation was copied. At the reviewed revision there is no LICENSE file and package.json has no licence field and sets \"private\": true; public visibility is not permission to reuse. A later change may reuse code only with a licence or written permission, preserved notices and an attribution-register entry.\n\nThe projects are complementary: OLN supplies reviewed knowledge; MCP Dojo inspects and replays an interaction. They remain independently maintained. This record does not imply CivicActions sponsorship, a partnership or Dan Goodwin's endorsement of OLN.",
+  "topics": [
+    "ai",
+    "evaluation",
+    "open-source",
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "approved",
+  "captured_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "verification": "unverified",
+  "related": [
+    "attributed-learning",
+    "research-archive-template"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "target": "attributed-learning",
+      "status": "proposed",
+      "observed": "2026-12-09",
+      "drafted_by": "model",
+      "note": "MCP Dojo observes an interaction; OLN supplies the reviewed knowledge. This is a proposed complement, not an integration or a partnership."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo",
+      "title": "MCP Dojo repository",
+      "position": "The project README describes the inspection, agent and replay modes.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189",
+      "role": "repository"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/README.md",
+      "title": "MCP Dojo README",
+      "position": "The event log, profile format, context inspector, replay and hosted/local distinction.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/AGENTS.md",
+      "title": "MCP Dojo agent guide",
+      "position": "Invariants, architecture map and verification workflow.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/lib/events.ts",
+      "title": "Event schema v2",
+      "position": "Append-only schema, actors, gapless sequence and non-decreasing time.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/lib/context-meter.ts",
+      "title": "Context growth meter",
+      "position": "One point per context.snapshot with character counts.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/lib/profile-config.ts",
+      "title": "Profile configuration",
+      "position": "Streamable HTTP and stdio profiles, env interpolation, auth rules.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/app/api/mcp/route.ts",
+      "title": "MCP proxy route",
+      "position": "Server-side auth, forwarding and raw frame capture.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/app/api/agent/route.ts",
+      "title": "Agent route",
+      "position": "One Anthropic call per request; requires ANTHROPIC_API_KEY.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/package.json",
+      "title": "Package metadata",
+      "position": "Private package with no license field at this revision.",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189"
+    },
+    {
+      "url": "https://github.com/mgifford/oln/blob/main/docs/MCP-DOJO.md",
+      "title": "OLN MCP Dojo connection guide",
+      "position": "Profiles, hosted/local distinction, executed checks and reciprocal candidates.",
+      "revision": "working tree at 2026-12-09"
+    },
+    {
+      "url": "https://github.com/mgifford/oln/blob/main/docs/MCP-EVALUATION.md",
+      "title": "OLN MCP evaluation levels",
+      "position": "What was measured at each level and why agent behaviour was not executed.",
+      "revision": "working tree at 2026-12-09"
+    }
+  ],
+  "claims": [
+    {
+      "id": "mcp-dojo-purpose",
+      "text": "MCP Dojo is an independently maintained MCP teaching and inspection client by Dan Goodwin."
+    },
+    {
+      "id": "mcp-dojo-log",
+      "text": "Its append-only event log is the source of truth for the timeline, replay, capability diff and raw frames."
+    },
+    {
+      "id": "mcp-dojo-actors",
+      "text": "Its event log separates user, model, application and server actions."
+    },
+    {
+      "id": "mcp-dojo-context",
+      "text": "It exposes system instructions, tool definitions, conversation history, attached resources and per-call context growth."
+    },
+    {
+      "id": "mcp-dojo-replay-only",
+      "text": "The hosted MCP Dojo is replay-only; live mode needs a local install and an Anthropic API key."
+    },
+    {
+      "id": "mcp-dojo-no-licence",
+      "text": "No LICENSE file or package licence field was found at the reviewed revision, so public visibility does not grant permission to reuse its code."
+    },
+    {
+      "id": "oln-independent",
+      "text": "OLN's read-only MCP server, claim-level retrieval and research bundle existed before this review and are not derived from MCP Dojo."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-purpose",
+      "summary": "The README describes the project and its purpose.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "A practice space for the Model Context Protocol — connect to a server, explore its tools, resources, and prompts hands-on, and watch every exchange.",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-log",
+      "summary": "The README names the event log as the single source of truth.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "The append-only **event log is the single source of truth** — timeline, replay, capability diff, and the raw-frames drawer are pure renderings of it.",
+      "locator": "How it works"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/lib/events.ts",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-actors",
+      "summary": "The schema declares exactly four actors.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "export const ActorSchema = z.enum([\"user\", \"model\", \"app\", \"server\"]);",
+      "locator": "ActorSchema"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-context",
+      "summary": "The README describes the visible context parts and the growth meter.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "the exact payload the next model call will send, read live from the agent loop — system prompt (attached data visually delimited), full conversation array, tool definitions, ~token estimates, and a context-growth meter",
+      "locator": "Using it"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-replay-only",
+      "summary": "The README says the hosted experience is replay-only and live mode is local.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "Live mode needs servers you run yourself, so it's local-only.",
+      "locator": "Try it without installing"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/src/app/api/agent/route.ts",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-replay-only",
+      "summary": "The agent route refuses to run without an Anthropic key.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "ANTHROPIC_API_KEY is not set in .env.local — agent mode is disabled.",
+      "locator": "POST"
+    },
+    {
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo/blob/595d0c88f77e027da1ca1b53734164c775d72189/package.json",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "mcp-dojo-no-licence",
+      "summary": "The package is private and declares no licence field.",
+      "visibility": "public",
+      "review_status": "approved",
+      "accessed": "2026-12-09",
+      "retrieval_status": "not-checked",
+      "limitations": "Read at the pinned revision. MCP Dojo has no declared licence at this revision; no code was reused.",
+      "quote": "\"private\": true",
+      "locator": "package.json"
+    }
+  ],
+  "next_steps": "Review the no-licence finding with Dan. If permission or a licence is added, record it before any code reuse. Run a controlled agent experiment when an MCP Dojo live session with an OLN system prompt and a model key is available. Offer the profile example and an accessibility evaluation upstream.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record text from the cited upstream files; a person must review and approve it",
+      "at": "2026-12-09"
+    }
+  ],
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-09",
+      "by": "Mike Gifford",
+      "note": "Owner approved the record for publication on 2026-12-09. Evidence items remain pending and are not exported until separately reviewed."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-09",
+      "by": "Mike Gifford",
+      "note": "Owner approved the seven public evidence items on 2026-12-09. The record remains unverified; approving evidence is not the same as verifying every claim.",
+      "change": "update"
+    }
+  ]
+}

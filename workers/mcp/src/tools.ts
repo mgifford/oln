@@ -117,6 +117,10 @@ interface ClaimEntry {
   evidence: Array<Record<string, unknown>>;
   evidence_counts: Record<string, number>;
   has_public_evidence: boolean;
+  has_challenging_evidence?: boolean;
+  review?: Record<string, unknown>;
+  review_status?: string;
+  review_method?: string;
   snapshot?: string;
 }
 
@@ -138,8 +142,8 @@ function searchClaims(index: ClaimsIndex, query: string, limit: number): ClaimEn
     const body = String(entry.text ?? '').toLowerCase();
     const evidence = (entry.evidence ?? [])
       .map((item) => String(item.summary ?? '').toLowerCase()).join(' ');
-    const textScore = wanted.filter((term) => body.includes(term)).length * 2;
-    const evidenceScore = wanted.filter((term) => evidence.includes(term)).length;
+    const textScore = wanted.filter((term) => containsTerm(body, term)).length * 2;
+    const evidenceScore = wanted.filter((term) => containsTerm(evidence, term)).length;
     if (!textScore && !evidenceScore) continue;
     hits.push([textScore + evidenceScore, textScore, entry.id, entry]);
   }
@@ -171,6 +175,44 @@ function terms(query: unknown): string[] {
   return found;
 }
 
+interface SynonymFile { groups?: string[][] }
+
+/** Alternative terminology published beside the records, so both servers match alike. */
+async function synonymGroups(upstream: Upstream): Promise<string[][]> {
+  try {
+    const data = await upstream.json<SynonymFile>('synonyms');
+    return (data.groups ?? []).filter((group) => Array.isArray(group)
+      && group.every((item) => typeof item === 'string'));
+  } catch {
+    return [];
+  }
+}
+
+/** Query terms plus the acronym or expansion a reader may have typed. */
+function expandedTerms(groups: string[][], query: unknown): string[] {
+  const base = terms(query);
+  const lowered = String(query ?? '').toLowerCase();
+  const extra: string[] = [];
+  for (const group of groups) {
+    const variants = group.map((item) => item.toLowerCase());
+    const hit = variants.some((variant) => !variant.includes(' ')
+      && base.includes(variant))
+      || variants.some((variant) => variant.includes(' ') && lowered.includes(variant));
+    if (!hit) continue;
+    for (const variant of variants) {
+      if (!base.includes(variant) && !extra.includes(variant)) extra.push(variant);
+    }
+  }
+  return [...base, ...extra];
+}
+
+/** Word-start match, so "ai" does not match inside "said". A phrase stays a phrase. */
+function containsTerm(text: string, term: string): boolean {
+  if (!term) return false;
+  if (term.includes(' ')) return text.includes(term);
+  return text.split(/[^a-z0-9]+/).some((word) => word.startsWith(term));
+}
+
 function score(record: PublicRecord, words: string[]): { score: number; matched: number } {
   const title = String(record.title ?? '').toLowerCase();
   const summary = String(record.summary ?? '').toLowerCase();
@@ -181,12 +223,12 @@ function score(record: PublicRecord, words: string[]): { score: number; matched:
   let value = 0;
   let matched = 0;
   for (const word of words) {
-    if (title.includes(word)) { value += 8; matched += 1; }
-    else if (summary.includes(word)) { value += 4; matched += 1; }
-    else if (topics.includes(word)) { value += 3; matched += 1; }
-    else if (kind.includes(word)) { value += 3; matched += 1; }
-    else if (notes.includes(word)) { value += 2; matched += 1; }
-    else if (id.includes(word)) { value += 2; matched += 1; }
+    if (containsTerm(title, word)) { value += 8; matched += 1; }
+    else if (containsTerm(summary, word)) { value += 4; matched += 1; }
+    else if (containsTerm(topics, word)) { value += 3; matched += 1; }
+    else if (containsTerm(kind, word)) { value += 3; matched += 1; }
+    else if (containsTerm(notes, word)) { value += 2; matched += 1; }
+    else if (containsTerm(id, word)) { value += 2; matched += 1; }
   }
   return { score: value, matched };
 }
@@ -242,8 +284,8 @@ function bundleItem(federation: Federation, record: PublicRecord): Record<string
   return item;
 }
 
-function bundleSeeds(rows: PublicRecord[], args: Arguments, limit: number):
-    { seeds: PublicRecord[]; truncated: boolean } {
+function bundleSeeds(rows: PublicRecord[], args: Arguments, limit: number,
+                     groups: string[][]): { seeds: PublicRecord[]; truncated: boolean } {
   const recordId = String(args.record ?? '').trim();
   if (recordId) {
     const found = rows.find((row) => row.id === recordId);
@@ -253,14 +295,22 @@ function bundleSeeds(rows: PublicRecord[], args: Arguments, limit: number):
   const topic = String(args.topic ?? '').trim().toLowerCase();
   let candidates = rows.filter((record) => !topic
     || (record.topics ?? []).some((value) => String(value).toLowerCase() === topic));
-  const wanted = terms(args.query);
+  const raw = terms(args.query);
+  const wanted = expandedTerms(groups, args.query);
   if (wanted.length) {
-    const scored: Array<{ score: number; matched: number; record: PublicRecord }> = [];
+    const scored: Array<{ score: number; matched: number; titleMatches: number;
+                          record: PublicRecord }> = [];
+    const required = Math.min(2, raw.length);
     for (const record of candidates) {
       const value = score(record, wanted);
-      if (value.matched) scored.push({ ...value, record });
+      if (value.matched < required) continue;
+      const title = String(record.title ?? '').toLowerCase();
+      const titleMatches = wanted.filter((term) => containsTerm(title, term)).length;
+      scored.push({ ...value, titleMatches, record });
     }
-    scored.sort((left, right) => (right.matched - left.matched)
+    scored.sort((left, right) => (right.matched + right.titleMatches
+      - (left.matched + left.titleMatches))
+      || (right.matched - left.matched)
       || (right.score - left.score)
       || compareText(String(left.record.title ?? '').toLowerCase(),
                      String(right.record.title ?? '').toLowerCase())
@@ -308,6 +358,77 @@ async function bundleRecordIds(upstream: Upstream, seedIds: string[], depth: num
   return { ids: selected.slice(0, limit), truncated };
 }
 
+function trim(value: unknown, limit: number): string {
+  const text = String(value ?? '');
+  return text.length <= limit ? text : `${text.slice(0, limit).replace(/\s+$/, '')}…`;
+}
+
+/** A smaller bundle for a limited context window. Stable ids and stances stay. */
+function compactBundle(bundle: Record<string, any>): Record<string, unknown> {
+  const claims = (bundle.claims ?? []).map((claim: Record<string, any>) => {
+    const item: Record<string, unknown> = {};
+    for (const key of ['id', 'claim', 'record', 'text', 'url', 'review_status',
+      'has_public_evidence', 'has_challenging_evidence', 'review_method']) {
+      if (key in claim) item[key] = claim[key];
+    }
+    item.text = trim(claim.text, 500);
+    item.evidence = (claim.evidence ?? []).map((evidence: Record<string, any>) => {
+      const entry: Record<string, unknown> = {};
+      for (const key of ['url', 'type', 'stance', 'summary', 'quote', 'limitations',
+        'revalidation', 'review_status']) {
+        if (key in evidence) {
+          entry[key] = ['summary', 'quote', 'limitations'].includes(key)
+            ? trim(evidence[key], 300) : evidence[key];
+        }
+      }
+      return entry;
+    });
+    return item;
+  });
+  const records = (bundle.records ?? []).map((record: Record<string, any>) => {
+    const item: Record<string, unknown> = {};
+    for (const key of ['id', 'title', 'type', 'summary', 'verification', 'review_status',
+      'url', 'question_status', 'result', 'relationship']) {
+      if (key in record) item[key] = record[key];
+    }
+    item.summary = trim(record.summary, 400);
+    return item;
+  });
+  const sources = (bundle.sources ?? []).slice(0, 8).map((source: Record<string, any>) => {
+    const item: Record<string, unknown> = {};
+    for (const key of ['url', 'title', 'revision']) if (key in source) item[key] = source[key];
+    return item;
+  });
+  const limitations = (bundle.limitations ?? []).slice(0, 8).map(
+    (item: Record<string, any>) => ({ ...item, text: trim(item.text, 240) }));
+  const related = (bundle.related_projects ?? []).slice(0, 8).map(
+    (item: Record<string, any>) => ({ id: item.id, title: item.title, type: item.type }));
+  return {
+    schema_version: 1,
+    compact: true,
+    snapshot: bundle.snapshot,
+    query: bundle.query,
+    topic: bundle.topic,
+    record: bundle.record,
+    limits: bundle.limits,
+    counts: bundle.counts,
+    verification: bundle.verification,
+    truncated: bundle.truncated,
+    reviewed_claims: bundle.reviewed_claims,
+    claims,
+    challenging_evidence: (bundle.challenging_evidence ?? []).slice(0, 8),
+    records,
+    experiments: bundle.experiments,
+    lessons: bundle.lessons,
+    questions: bundle.questions,
+    sources,
+    limitations,
+    related_projects: related,
+    disagreements: bundle.disagreements,
+  };
+}
+
+
 async function researchBundle(upstream: Upstream, args: Arguments): Promise<unknown> {
   const [rows, federation, index] = await Promise.all([
     records(upstream), upstream.json<Federation>('federation'),
@@ -318,7 +439,7 @@ async function researchBundle(upstream: Upstream, args: Arguments): Promise<unkn
   const depth = depthValue === undefined
     ? LIMITS.bundle_depth_default
     : Math.min(Math.max(Number(depthValue), 0), LIMITS.bundle_depth_max);
-  const seeds = bundleSeeds(rows, args, limit);
+  const seeds = bundleSeeds(rows, args, limit, await synonymGroups(upstream));
   const byId = new Map(rows.map((record) => [record.id, record]));
   const expanded = await bundleRecordIds(upstream, seeds.seeds.map((record) => record.id),
     depth, limit, new Set(byId.keys()));
@@ -350,31 +471,127 @@ async function researchBundle(upstream: Upstream, args: Arguments): Promise<unkn
     ...selectedRecords.filter((record) => record.type !== 'disagreement'
       && record.relationship === 'normative-disagreement'),
   ].map(item);
-  return {
+
+  const challenging: Array<Record<string, unknown>> = [];
+  for (const claim of claims) {
+    for (const evidence of claim.evidence ?? []) {
+      if (evidence.stance !== 'challenges') continue;
+      challenging.push({ claim: claim.id, record: claim.record, url: evidence.url,
+        summary: evidence.summary, quote: evidence.quote,
+        review_status: evidence.review_status });
+    }
+  }
+  const reviewedClaims = claims
+    .filter((claim) => claim.review_status === 'confirmed' || claim.review_status === 'qualified')
+    .map((claim) => claim.id);
+  const sources: Array<Record<string, unknown>> = [];
+  const seenUrls = new Set<string>();
+  for (const record of selectedRecords) {
+    const list = Array.isArray(record.sources)
+      ? record.sources as Array<Record<string, unknown>> : [];
+    for (const source of list) {
+      const url = source.url;
+      if (typeof url !== 'string' || !url || seenUrls.has(url)) continue;
+      seenUrls.add(url);
+      sources.push({ record: record.id, url, title: source.title ?? null,
+        position: source.position ?? null, revision: source.revision ?? null });
+    }
+  }
+  const limitations: Array<Record<string, unknown>> = [];
+  for (const record of selectedRecords) {
+    if ((record.verification ?? 'unverified') !== 'verified') {
+      for (const key of ['verification_note', 'limitations']) {
+        if (record[key]) limitations.push({ record: record.id, text: record[key] });
+      }
+    }
+  }
+  for (const claim of claims) {
+    const review = claim.review ?? {};
+    if (review.limitations) {
+      limitations.push({ record: claim.record, claim: claim.id, text: review.limitations });
+    }
+    for (const evidence of claim.evidence ?? []) {
+      if (evidence.limitations) {
+        limitations.push({ record: claim.record, claim: claim.id,
+          text: evidence.limitations });
+      }
+    }
+  }
+  const relatedProjects: Array<Record<string, unknown>> = [];
+  const relatedSeen = new Set<string>();
+  for (const record of selectedRecords) {
+    const targets = Array.isArray(record.related) ? [...record.related] as string[] : [];
+    if (Array.isArray(record.relations)) {
+      for (const relation of record.relations as Array<Record<string, unknown>>) {
+        if (typeof relation.target === 'string') targets.push(relation.target);
+      }
+    }
+    for (const target of targets) {
+      if (relatedSeen.has(target) || !byId.has(target)) continue;
+      relatedSeen.add(target);
+      const related = byId.get(target) as PublicRecord;
+      relatedProjects.push({ id: target, title: related.title ?? null,
+        type: related.type ?? null, related_to: record.id });
+    }
+  }
+  const unresolved = questions.filter((entry) =>
+    entry.question_status === 'open' || entry.question_status === 'testing');
+  const verificationCounts: Record<string, number> = {};
+  for (const record of selectedRecords) {
+    const key = String(record.verification ?? 'unverified');
+    verificationCounts[key] = (verificationCounts[key] ?? 0) + 1;
+  }
+  const reviewCounts: Record<string, number> = {};
+  for (const claim of claims) {
+    const key = String(claim.review_status ?? 'unreviewed');
+    reviewCounts[key] = (reviewCounts[key] ?? 0) + 1;
+  }
+  const payload: Record<string, any> = {
     schema_version: 1,
+    compact: false,
     snapshot: bundleSnapshot ?? claimSnapshot ?? null,
     query: String(args.query ?? ''),
     topic: String(args.topic ?? ''),
     record: String(args.record ?? ''),
     limits: { records: limit, depth, claims: LIMITS.claims_max },
+    priority: ['reviewed_claims', 'claims', 'challenging_evidence', 'records',
+      'experiments', 'lessons', 'questions', 'sources', 'limitations', 'related_projects'],
     counts: {
       records: selectedRecords.length,
       claims: claims.length,
+      reviewed_claims: reviewedClaims.length,
+      challenging_evidence: challenging.length,
       record_level_evidence: Object.values(recordLevel).reduce((sum, items) => sum + items.length, 0),
       questions: questions.length,
       experiments: experiments.length,
       lessons: lessons.length,
       disagreements: disagreements.length,
+      sources: sources.length,
+      limitations: limitations.length,
+      related_projects: relatedProjects.length,
     },
-    truncated: { records: seeds.truncated || expanded.truncated, claims: claimsTruncated },
-    records: selectedRecords.map(item),
+    verification: {
+      records: verificationCounts,
+      claims: reviewCounts,
+      claims_without_public_evidence: claims
+        .filter((claim) => !claim.has_public_evidence).length,
+    },
+    truncated: { records: seeds.truncated || expanded.truncated, claims: claimsTruncated,
+      sources: sources.length > 50, limitations: limitations.length > 50 },
+    reviewed_claims: reviewedClaims,
     claims,
-    record_level_evidence: recordLevel,
-    questions,
+    challenging_evidence: challenging.slice(0, LIMITS.claims_max),
+    records: selectedRecords.map(item),
     experiments,
     lessons,
+    questions: unresolved,
+    record_level_evidence: recordLevel,
+    sources: sources.slice(0, 50),
+    limitations: limitations.slice(0, 50),
+    related_projects: relatedProjects.slice(0, 50),
     disagreements,
   };
+  return Boolean(args.compact) ? compactBundle(payload) : payload;
 }
 
 export async function callTool(upstream: Upstream, name: string, rawArgs: unknown): Promise<string> {

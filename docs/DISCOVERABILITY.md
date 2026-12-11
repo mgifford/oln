@@ -188,6 +188,7 @@ fixtures. The Worker typecheck and 96 tests pass locally.
 | Recent changes | `/changes.json` |
 | Snapshot | `/snapshot.json` |
 | Search | `resources.json` / `records/index.json` locally, or the MCP `search_records` tool |
+| Search terminology | `/search-synonyms.json`: the published acronym/expansion groups |
 | Bulk | `/resources.json` |
 
 There is no second database. All representations derive from the approved public rows built

@@ -1,0 +1,51 @@
+{
+  "record_id": "attributed-learning-lesson",
+  "status": "applied",
+  "base": "594461404b2e8f42662de44465abd97566a74394b1c907b60100fd3f6b22e0c9",
+  "base_status": "approved",
+  "created_at": "2026-12-09",
+  "origin": "fix-broken-links",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "sources": [
+      {
+        "url": "https://github.com/mgifford/oln",
+        "title": "Open Learning Network repository",
+        "position": "OLN repository: docs/analysis/retrieval-eval-comparison-2026-12-09.md and docs/analysis/research-archive-comparison-2026-12-09.md (2026-12-09 collaboration change).",
+        "revision": "working tree 2026-12-09 (resolves after merge)"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/mgifford/oln",
+        "type": "experiment",
+        "stance": "supports",
+        "claim": "baseline-first",
+        "summary": "The comparison records the baseline and the after run. The document is in the 2026-12-09 change and resolves after merge.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "locator": "Results",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/mgifford/oln",
+        "type": "professional-assessment",
+        "stance": "supports",
+        "claim": "no-schema-import",
+        "summary": "The comparison lists the schema and tools deliberately not incorporated. The document is in the 2026-12-09 change and resolves after merge.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "locator": "Deliberately not incorporated",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09",
+  "applied_at": "2026-12-09",
+  "applied_by": "Mike Gifford"
+}

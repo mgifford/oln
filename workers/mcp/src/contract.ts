@@ -24,7 +24,7 @@ export interface ToolDefinition {
 }
 
 export interface PropertySchema {
-  type: 'string' | 'integer';
+  type: 'string' | 'integer' | 'boolean';
   maxLength?: number;
   minimum?: number;
   maximum?: number;
@@ -97,7 +97,7 @@ export function isKnownTool(name: string): boolean {
   return SCHEMAS.has(name);
 }
 
-export type Arguments = Record<string, string | number>;
+export type Arguments = Record<string, string | number | boolean>;
 
 /** Check arguments against the shared schema; unknown names are ignored. */
 export function checkArguments(name: string, args: unknown): Arguments {
@@ -124,6 +124,11 @@ export function checkArguments(name: string, args: unknown): Arguments {
       if (spec.maxLength !== undefined && codePointLength(value) > spec.maxLength) {
         throw new ToolError(INVALID_PARAMS,
           `argument ${pyRepr(key)} is longer than ${spec.maxLength} characters`);
+      }
+      checked[key] = value;
+    } else if (spec.type === 'boolean') {
+      if (typeof value !== 'boolean') {
+        throw new ToolError(INVALID_PARAMS, `argument ${pyRepr(key)} must be a boolean`);
       }
       checked[key] = value;
     } else {

@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, and the link-check decisions in item 10. Last written 2026-12-09.
+Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, the link-check decisions in item 10, and the Research Archive and MCP Dojo decisions in items 11 to 19. Last written 2026-12-09; items 11 to 19 were numbered 10 to 18 on their own branch before it was merged with main on 2026-12-11.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -351,6 +351,126 @@ the 405 and are reporting it upstream. `ospo-alliance.org` responds again and ne
 `sac-isc.gc.ca`, `www.gdhf.digital` and `www.digitalhealthtraining.org` did not connect from the
 maintainer network on 2026-12-09 but were fine earlier that day or on the 2026-12-07 runner; the
 runner's run decides those.
+
+## 11. Review the published Research Archive collaboration records and their evidence
+
+**Records:** `research-archive-template` (project), `attributed-learning` (practice),
+`attributed-learning-lesson` (lesson), `mcp-dojo` (project). **Status:** approved public records
+(owner decision, 2026-12-09), unverified. Their 12 Research Archive evidence items are **pending** and therefore not exported; the
+`mcp-dojo` record's 7 evidence items were approved on 2026-12-09, but its claims remain
+unreviewed. The pages say which claims have no reviewed evidence.
+
+**Decide:**
+
+- Approve, qualify or reject each evidence item so the quotations appear. The quotations were read
+  at the pinned upstream revision; a person still has to approve each item, and a model must not.
+- Is the description of Dan Goodwin's project accurate, and is the "independently maintained, no
+  partnership or endorsement" wording right?
+- Are the adaptations attributed correctly, and is anything attributed that OLN designed itself?
+  The register is `config/attribution.json`; the comparison is
+  `docs/analysis/research-archive-comparison-2026-12-09.md`.
+- The records are approved; changes now go through `knowledge/updates/`.
+
+**Close when:** the evidence is approved or rejected with a note, and the site, search, graph and
+MCP bundle show the project/practice relationship correctly.
+
+## 12. Decide whether to share the note for Dan
+
+**Document:** `local/dan-goodwin-collaboration.md` (gitignored, not published). It is a working
+note for Mike to share directly with Dan. It records what was learned, what was not adopted, the
+evaluation, reciprocal candidates, proposed experiments and open questions.
+
+**Decide:** whether to send it, edit it first, or keep it private. Do not open an issue, comment or
+pull request on Dan's repositories, and do not describe the collaboration as agreed.
+
+**Close when:** Mike has recorded a decision to share, revise or hold the note.
+
+## 13. Run a live evidence revalidation sweep
+
+**Command:** `python3 scripts/oln.py revalidate --dry-run`, then a bounded live run. There are 91
+approved public evidence items and no `last_checked` date on most of them, so the first run is
+large.
+
+**Decide:** whether the sources' terms and robots directives permit the requests, and how many to
+run. One conditional request per distinct URL, no retries, no User-Agent changes. A temporary
+failure is not a change. The report is a review queue; it never edits a record.
+
+**Close when:** a bounded run has been made, its report committed or discarded, and the affected
+claims reviewed (or the run recorded as not appropriate for these sources).
+
+## 14. Redeploy and verify the remote MCP server
+
+The shared contract changed: `get_research_bundle` has a `compact` argument, a new description and
+enriched output. The local server and the parity fixtures pass. The deployed Worker still serves
+the 2026-12-08 contract, so the discovery files and `config/mcp-deployed-tools.json` are stale.
+
+**Decide:** when to redeploy the Worker and run `npm run verify` against the endpoint. Do not set
+`mcp_endpoint` or update the deployed-tool list for an endpoint that has not passed verification.
+The tool count remains 15; no new tool was added.
+
+**Close when:** the Worker is redeployed, `npm run verify` passes, the probe report and
+`config/mcp-deployed-tools.json` are refreshed, and the site is rebuilt.
+
+## 15. Recheck the attribution register at the next review
+
+**File:** `config/attribution.json`. The upstream is pinned at
+`540083ad27bf6714876650100b4e146f596f823e` (MIT, Dan Goodwin). A test checks the revision, licence,
+categories and named files, not whether each description is honest.
+
+**Decide:** if Dan's project changes, whether the diff affects an adaptation. Re-read the upstream
+file, update the revision and `verified_at` together, and keep the notice. Do not update a pin
+without reading the change.
+
+**Close when:** the review is recorded in the register or a new entry explains why no change was
+needed.
+
+## 16. Decide on MCP Dojo licensing and contact
+
+**Finding:** MCP Dojo at `595d0c88f77e027da1ca1b53734164c775d72189` has no `LICENSE` file and no
+`license` field in `package.json`, which sets `"private": true`. Public visibility is not
+permission to copy or adapt.
+
+**Decide:** whether to ask Dan about a licence or written permission before any code reuse, and
+whether to share `local/dan-goodwin-mcp-dojo-collaboration.md`. Do not open an issue or pull
+request without Mike's approval.
+
+**Close when:** Mike has recorded a decision, and the attribution register reflects the answer.
+
+## 17. Run or document the MCP Dojo agent experiment
+
+**Blocker:** hosted MCP Dojo is replay-only; live mode needs `ANTHROPIC_API_KEY`; the agent loop
+is Anthropic-only; `AGENT_SYSTEM_SUMMARY` is DKAN-specific. No experiment was executed.
+
+**Decide:** whether to run Experiment B (current vs alternative bundle description) with a key
+and a per-profile OLN system prompt, or to record the experiment as unexecuted for this cycle.
+The design and metrics are in `docs/MCP-EVALUATION.md`; the alternative text is in
+`docs/analysis/mcp-tool-descriptions-2026-12-09.md`.
+
+**Close when:** either a controlled run is recorded with its conditions, or the decision not to
+run it is recorded with the reason.
+
+## 18. Deploy the site, redeploy the Worker and verify MCP
+
+**Finding:** local and remote initialize with 15/15 tools and protocol `2025-06-18`, but the
+remote serves snapshot `a278c6737a73.57d93d106c06` (130 records) and has no `compact` bundle. The
+local snapshot is `12cd206c4c90.111a131c1b37` (134 records).
+
+**Decide:** deploy the site, redeploy the Worker, run `npm run verify`, then refresh
+`config/mcp-deployed-tools.json` and the discovery files. Do not advertise an endpoint that has
+not passed verification.
+
+**Close when:** the remote serves the current snapshot and contract, and verification passes.
+
+## 19. Decide the first contribution to MCP Dojo
+
+**Candidates:** per-profile agent system instruction; accessible replay/sequence review; empty
+result vs error wording; profile example; recording exchange only if Dan wants it; accessibility
+evaluation. Details in `docs/UPSTREAM-MCP-DOJO.md`.
+
+**Decide:** whether to propose one, and in what form (issue, patch or demonstration). Ask Dan
+first; do not modify his repository.
+
+**Close when:** Mike has chosen one or recorded that none will be proposed this cycle.
 
 ## What is already done, so a reviewer does not redo it
 

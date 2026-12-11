@@ -278,6 +278,125 @@ def cmd_sources(root, args):
     return 0
 
 
+def cmd_import_research_archive(root, args):
+    from .ra_import import import_selection, write_import
+    try:
+        report, candidates = import_selection(
+            root, args.directory, sources=args.source, points=args.point,
+            facts=args.fact, questions=args.question, conflicts=args.conflict)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 1
+    if args.dry_run:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        print('Dry run: no record was written.')
+        return 0
+    written = write_import(root, report, candidates)
+    report['created'] = written
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(f"Imported {len(written)} pending proposal(s) from the Research Archive at "
+              f"{report['upstream']['revision'][:12]}.")
+        for identifier in written:
+            print(f'  pending  {identifier}')
+        for identifier in report['duplicates']:
+            print(f'  duplicate {identifier}')
+        for identifier in report['changed']:
+            print(f'  changed   {identifier} (not overwritten)')
+        for message in report['unknown'] + report['skipped']:
+            print(f'  skipped   {message}')
+        print('Nothing is published by this command: every imported record is pending review.')
+    return 0
+
+
+def cmd_check_reports(root, args):
+    from .synthesis import check_path, main_paths, report as summarise
+    problems = main_paths(root, args.paths, skip=('README.md',))
+    result = summarise(problems)
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        for problem in problems:
+            print(f"{problem['path']}:{problem['line']}: {problem['severity']}: "
+                  f"{problem['message']}")
+        print(f"REPORT PROBLEMS: {result['errors']} error(s), "
+              f"{result['warnings']} warning(s)")
+        print('Structural checks only: they do not establish that a report is true.')
+    if result['errors'] or (args.strict and result['warnings']):
+        return 1
+    return 0
+
+
+def cmd_claim_review(root, args):
+    from .claim_review import add_review
+    reviewer = args.reviewer or os.environ.get('OLN_REVIEWER', '')
+    if not reviewer:
+        print('error: name the reviewer with --reviewer or $OLN_REVIEWER; an anonymous review '
+              'cannot be weighed', file=sys.stderr)
+        return 2
+    try:
+        result = add_review(root, args.record, args.claim, args.status, args.method,
+                            reviewer, note=args.note, independent=args.independent,
+                            limitations=args.limitations,
+                            source_revision=args.source_revision,
+                            question=args.question, reason=args.reason,
+                            visibility=args.visibility)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 1
+    where = ('staged as an update to the published record; a person must approve it with '
+             '`approve <id> --update`' if result['staged']
+             else 'recorded on the pending record')
+    print(f"Claim review {result['review']['status']} recorded for "
+          f"{args.record}#{args.claim}; {where}.")
+    if args.method == 'ai-assisted':
+        print('Note: an AI-assisted review is not independent verification of correctness; '
+              'the record says so.')
+    return 0
+
+
+def cmd_review_packet(root, args):
+    from .claim_review import markdown, packet
+    try:
+        pkt = packet(root, args.record, args.claim,
+                     include_private=args.include_private,
+                     include_prior=args.include_prior)
+    except ValueError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 1
+    print(json.dumps(pkt, indent=2, ensure_ascii=False) if args.json else markdown(pkt))
+    return 0
+
+
+def cmd_revalidate(root, args):
+    from .revalidation import collect, run, write_report
+    now = today()
+    if args.dry_run:
+        items, skipped = collect(root, record_id=args.record or None,
+                                 include_pending=args.include_pending,
+                                 only_due=not args.force, now=now)
+        print(f"{len(items)} evidence item(s) would be checked; "
+              f"skipped {skipped['private']} private, {skipped['unapproved']} unapproved, "
+              f"{skipped['not_due']} not due, {skipped['unsafe_url']} with an unsafe URL. "
+              f"No request was made.")
+        return 0
+    report = run(root, record_id=args.record or None,
+                 include_pending=args.include_pending, only_due=not args.force,
+                 now=now, max_items=args.max or None)
+    path = write_report(root, report, args.report or None)
+    print(f"Checked {report['checked']} evidence item(s) from distinct sources.")
+    if report['counts']:
+        for state, count in sorted(report['counts'].items()):
+            print(f"  {state}: {count}")
+    if report['affected_claims']:
+        print(f"{len(report['affected_claims'])} claim(s) now need review; "
+              f"the evidence itself is unchanged in the record.")
+    print(f"Report: {path}")
+    print('A temporary failure is not a change. Review flags; do not rewrite evidence in place.')
+    return 0
+
+
 def cmd_check_sources(root, args):
     from .sources import check, report_text
     try:
@@ -1416,6 +1535,78 @@ def build_parser():
     check_sources.add_argument('--no-diff', action='store_true',
                                help='detect revisions without printing differences')
 
+    revalidate = sub.add_parser(
+        'revalidate', help='check whether cited sources changed and whether recorded passages remain')
+    revalidate.add_argument('--record', default='', help='one record id instead of every record')
+    revalidate.add_argument('--include-pending', action='store_true',
+                            help='include pending public records (never private evidence)')
+    revalidate.add_argument('--force', action='store_true',
+                            help='check items checked recently as well')
+    revalidate.add_argument('--max', type=int, default=0, help='stop after this many evidence items')
+    revalidate.add_argument('--report', default='',
+                            help='report path (default reports/evidence-revalidation-<date>.json)')
+    revalidate.add_argument('--dry-run', action='store_true',
+                            help='count what would be checked without making a request')
+
+    ra_import = sub.add_parser(
+        'import-research-archive',
+        help='selectively import Research Archive records as pending OLN proposals')
+    ra_import.add_argument('directory', help='a Research Archive checkout (read only)')
+    ra_import.add_argument('--source', action='append', default=[],
+                           help='upstream source id (repeatable)')
+    ra_import.add_argument('--point', action='append', default=[],
+                           help='upstream key-point id (repeatable; requires its --source)')
+    ra_import.add_argument('--fact', action='append', default=[],
+                           help='upstream fact id (repeatable; requires one --source)')
+    ra_import.add_argument('--question', action='append', default=[],
+                           help='upstream question id (repeatable)')
+    ra_import.add_argument('--conflict', action='append', default=[],
+                           help='upstream conflict id (repeatable)')
+    ra_import.add_argument('--dry-run', action='store_true')
+    ra_import.add_argument('--json', action='store_true')
+
+    check_reports = sub.add_parser(
+        'check-reports', help='check report citations, numbers and quotations deterministically')
+    check_reports.add_argument('paths', nargs='*', help='Markdown files (default reports/*.md)')
+    check_reports.add_argument('--json', action='store_true')
+    check_reports.add_argument('--strict', action='store_true',
+                               help='exit 1 on warnings as well as errors')
+
+    claim_review = sub.add_parser(
+        'claim-review', help='record an independent review of one claim')
+    claim_review.add_argument('record')
+    claim_review.add_argument('claim')
+    claim_review.add_argument('--status', required=True,
+                              choices=['confirmed', 'qualified', 'challenged', 'rejected'])
+    claim_review.add_argument('--method', required=True,
+                              choices=['person', 'deterministic-software', 'ai-assisted',
+                                       'other'])
+    claim_review.add_argument('--reviewer', default='',
+                              help='reviewer name (default: $OLN_REVIEWER)')
+    claim_review.add_argument('--note', default='', help='what the evidence supports')
+    claim_review.add_argument('--limitations', default='')
+    claim_review.add_argument('--source-revision', default='')
+    claim_review.add_argument('--question', default='', help='question record id')
+    claim_review.add_argument('--visibility', default='private',
+                              choices=['public', 'team', 'private'],
+                              help='visibility of reviewer name, note and limitations '
+                                   '(default private)')
+    claim_review.add_argument('--reason', default='',
+                              help='why an earlier review is replaced')
+    group = claim_review.add_mutually_exclusive_group()
+    group.add_argument('--independent', dest='independent', action='store_true', default=None)
+    group.add_argument('--not-independent', dest='independent', action='store_false')
+
+    review_packet = sub.add_parser(
+        'review-packet', help='brief a reviewer on one claim without the author\'s conclusion')
+    review_packet.add_argument('record')
+    review_packet.add_argument('claim')
+    review_packet.add_argument('--json', action='store_true')
+    review_packet.add_argument('--include-private', action='store_true',
+                               help='include private evidence (authorised reviewer only)')
+    review_packet.add_argument('--include-prior', action='store_true',
+                               help='include an earlier review note')
+
     review = sub.add_parser('review', help='list public records pending review')
     review.add_argument('--strict', action='store_true', help='exit 1 when anything is pending')
 
@@ -1585,6 +1776,10 @@ def main(argv=None):
         'promote': cmd_promote, 'drift': cmd_drift, 'import': cmd_import,
         'check-links': cmd_check_links, 'event': cmd_event, 'attach': cmd_attach,
         'check-sources': cmd_check_sources, 'review-source': cmd_review_source,
+        'revalidate': cmd_revalidate, 'check-reports': cmd_check_reports,
+        'import-research-archive': cmd_import_research_archive,
+        'claim-review': cmd_claim_review,
+        'review-packet': cmd_review_packet,
         'changes': cmd_changes, 'questions': cmd_questions,
         'question-status': cmd_question_status,
         'tag-event': cmd_tag_event, 'photo': cmd_photo,

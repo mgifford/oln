@@ -111,8 +111,14 @@ Examples that inform this work include:
 - [CivicActions AI Runbook](https://github.com/CivicActions/ai-runbook-jh)
 - [Agent Skills open specification](https://agentskills.io/)
 - [Open Source Accessibility Framework](https://github.com/open-source-accessibility/Open-Source-Accessibility-Framework)
+- [Dan Goodwin's Research Archive Template](https://github.com/dcgoodwin2112/research-archive-template) — see the [OLN project record](https://mgifford.github.io/oln/records/research-archive-template/)
+- [Dan Goodwin's MCP Dojo](https://github.com/dcgoodwin2112/mcp-dojo) — see the [OLN project record](https://mgifford.github.io/oln/records/mcp-dojo/)
 
 These projects represent different approaches to developing and sharing guidance for AI-assisted work. OLN seeks to make their relationships, complementary strengths, differences and supporting evidence easier to discover.
+
+The Research Archive Template is the first substantial example of [attributed learning](docs/ATTRIBUTED-LEARNING.md): OLN compared capabilities, adapted a few practices with a pinned revision and an [attribution register](config/attribution.json), measured the result, and recorded what it deliberately did not adopt. The projects remain independently maintained; the record does not imply a partnership or an endorsement.
+
+MCP Dojo is an independent instrument for inspecting and replaying MCP interactions. OLN can connect to it through a documented profile, but does not depend on it. At the reviewed revision MCP Dojo had no declared licence, so OLN has not copied its code, schema or components; see [docs/MCP-DOJO.md](docs/MCP-DOJO.md).
 
 Where improvements are identified, contributing them to the original projects is preferable to creating unnecessary competing copies.
 

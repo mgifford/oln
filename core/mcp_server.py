@@ -109,6 +109,42 @@ how in into is it its of on or should that the their them then there these this 
 were what when where which who why will with would about each other between over under'''.split())
 
 
+SYNONYMS_PATH = 'config/search-synonyms.json'
+
+
+def _synonym_groups(root):
+    """Acronym and expansion groups. A missing file means no expansion, not an error."""
+    path = Path(root) / SYNONYMS_PATH
+    try:
+        import json
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    return [group for group in data.get('groups') or []
+            if isinstance(group, list) and all(isinstance(item, str) for item in group)]
+
+
+def _expanded_terms(root, query):
+    """Query terms plus the alternative forms a reader may have typed.
+
+    Matching is a substring test today, so only single tokens and exact phrases are added: a
+    phrase expansion cannot match every page that merely uses one of its words.
+    """
+    terms = _terms(query)
+    lowered = (query or '').lower()
+    extra = []
+    for group in _synonym_groups(root):
+        variants = [item.lower() for item in group]
+        hit = any(variant in terms for variant in variants if ' ' not in variant)
+        hit = hit or any(variant in lowered for variant in variants if ' ' in variant)
+        if not hit:
+            continue
+        for variant in variants:
+            if variant not in terms and variant not in extra:
+                extra.append(variant)
+    return terms + extra
+
+
 def _terms(query):
     terms = []
     for term in re.findall(r'[a-z0-9]+', (query or '').lower()):
@@ -118,6 +154,19 @@ def _terms(query):
             term = term[:-1]
         terms.append(term)
     return terms
+
+
+def _contains(text, term):
+    """True when a term starts a word, not when it is a substring of another word.
+
+    A short term such as "ai" appears inside "said", "available" and "detail"; substring
+    matching made unrelated records rank for an AI question. An exact phrase is still a phrase.
+    """
+    if not term:
+        return False
+    if ' ' in term:
+        return term in text
+    return any(word.startswith(term) for word in re.split(r'[^a-z0-9]+', text) if word)
 
 
 def _score(record, terms):
@@ -135,22 +184,22 @@ def _score(record, terms):
     score = 0
     matched = 0
     for term in terms:
-        if term in title:
+        if _contains(title, term):
             score += 8
             matched += 1
-        elif term in summary:
+        elif _contains(summary, term):
             score += 4
             matched += 1
-        elif term in topics:
+        elif _contains(topics, term):
             score += 3
             matched += 1
-        elif term in kind:
+        elif _contains(kind, term):
             score += 3
             matched += 1
-        elif term in notes:
+        elif _contains(notes, term):
             score += 2
             matched += 1
-        elif term in rid:
+        elif _contains(rid, term):
             score += 2
             matched += 1
     return score, matched
@@ -200,7 +249,7 @@ def _bundle_item(root, record):
     return item
 
 
-def _bundle_seeds(rows, args, limit):
+def _bundle_seeds(root, rows, args, limit):
     """The seed records: one requested record, or query/topic/recent results."""
     record_id = str(args.get('record') or '').strip()
     if record_id:
@@ -212,16 +261,26 @@ def _bundle_seeds(rows, args, limit):
     candidates = [record for record in rows
                   if not topic or topic in [str(value).lower()
                                             for value in record.get('topics') or []]]
-    wanted = _terms(args.get('query', ''))
+    raw = _terms(args.get('query', ''))
+    wanted = _expanded_terms(root, args.get('query', ''))
     if wanted:
         scored = []
+        # A bundle is a research context, not a search box. When a question has two or more
+        # meaningful words, one incidental word in a record's notes is not enough to make it
+        # part of the context; that is how an unsupported question stops looking answered.
+        required = min(2, len(raw))
         for record in candidates:
             score, matched = _score(record, wanted)
-            if matched:
-                scored.append((matched, score, record))
-        scored.sort(key=lambda item: (-item[0], -item[1],
-                                      item[2].get('title', '').lower(), item[2]['id']))
-        candidates = [record for _matched, _score_value, record in scored]
+            if matched and matched >= required:
+                title = str(record.get('title') or '').lower()
+                title_matches = sum(1 for term in wanted if _contains(title, term))
+                # A word in the title is stronger evidence that a record is about the
+                # question than a word buried in its notes. The weight is small enough that
+                # a record matching more of the question still ranks first.
+                scored.append((matched + title_matches, matched, score, record))
+        scored.sort(key=lambda item: (-item[0], -item[1], -item[2],
+                                      item[3].get('title', '').lower(), item[3]['id']))
+        candidates = [record for _rank, _matched, _score_value, record in scored]
     else:
         candidates.sort(key=lambda record: (record.get('updated_at')
                                             or record.get('captured_at') or '',
@@ -270,7 +329,7 @@ def _research_bundle(root, args):
     depth_value = args.get('depth')
     depth = (LIMITS['bundle_depth_default'] if depth_value is None
              else min(max(depth_value, 0), LIMITS['bundle_depth_max']))
-    seeds, seeds_truncated = _bundle_seeds(rows, args, limit)
+    seeds, seeds_truncated = _bundle_seeds(root, rows, args, limit)
     by_id = {record['id']: record for record in rows}
     selected_ids, expansion_truncated = _bundle_record_ids(
         root, [record['id'] for record in seeds], depth, limit, by_id)
@@ -302,31 +361,178 @@ def _research_bundle(root, args):
                      if record.get('type') != 'disagreement'
                      and record.get('relationship') == 'normative-disagreement']
     grouped['disagreements'].extend(disagreements)
-    return {
+
+    # A bounded context pack answers in the order a reader needs it: what has been reviewed,
+    # what supports or challenges it, then the supporting material and what is still open.
+    challenging = []
+    for claim in claims:
+        for item in claim.get('evidence') or []:
+            if item.get('stance') != 'challenges':
+                continue
+            challenging.append({'claim': claim['id'], 'record': claim['record'],
+                                'url': item.get('url'), 'summary': item.get('summary'),
+                                'quote': item.get('quote'),
+                                'review_status': item.get('review_status')})
+    reviewed_claims = [claim['id'] for claim in claims
+                       if claim.get('review_status') in ('confirmed', 'qualified')]
+    sources, seen_urls = [], set()
+    for record in selected_records:
+        for source in record.get('sources') or []:
+            url = source.get('url')
+            if not url or url in seen_urls:
+                continue
+            seen_urls.add(url)
+            sources.append({'record': record['id'], 'url': url,
+                            'title': source.get('title'),
+                            'position': source.get('position'),
+                            'revision': source.get('revision')})
+    limitations = []
+    for record in selected_records:
+        if record.get('verification') != 'verified':
+            for key in ('verification_note', 'limitations'):
+                if record.get(key):
+                    limitations.append({'record': record['id'], 'text': record[key]})
+    for claim in claims:
+        review = claim.get('review') or {}
+        if review.get('limitations'):
+            limitations.append({'record': claim['record'], 'claim': claim['id'],
+                                'text': review['limitations']})
+        for item in claim.get('evidence') or []:
+            if item.get('limitations'):
+                limitations.append({'record': claim['record'], 'claim': claim['id'],
+                                    'text': item['limitations']})
+    related_projects = []
+    related_seen = set()
+    for record in selected_records:
+        targets = list(record.get('related') or [])
+        for relation in record.get('relations') or []:
+            if isinstance(relation, dict) and relation.get('target'):
+                targets.append(relation['target'])
+        for target in targets:
+            if target in related_seen or target not in by_id:
+                continue
+            related_seen.add(target)
+            related_projects.append({'id': target, 'title': by_id[target].get('title'),
+                                     'type': by_id[target].get('type'),
+                                     'related_to': record['id']})
+    unresolved = [item for item in grouped['questions']
+                  if item.get('question_status') in ('open', 'testing')]
+    verification_counts = {}
+    for record in selected_records:
+        key = record.get('verification') or 'unverified'
+        verification_counts[key] = verification_counts.get(key, 0) + 1
+    review_counts = {}
+    for claim in claims:
+        key = claim.get('review_status') or 'unreviewed'
+        review_counts[key] = review_counts.get(key, 0) + 1
+    payload = {
         'schema_version': 1,
+        'compact': False,
         'snapshot': snapshot or claim_snapshot,
         'query': str(args.get('query') or ''),
         'topic': str(args.get('topic') or ''),
         'record': str(args.get('record') or ''),
         'limits': {'records': limit, 'depth': depth, 'claims': LIMITS['claims_max']},
+        'priority': ['reviewed_claims', 'claims', 'challenging_evidence', 'records',
+                     'experiments', 'lessons', 'questions', 'sources', 'limitations',
+                     'related_projects'],
         'counts': {
             'records': len(selected_records),
             'claims': len(claims),
+            'reviewed_claims': len(reviewed_claims),
+            'challenging_evidence': len(challenging),
             'record_level_evidence': sum(len(items) for items in record_level.values()),
             'questions': len(grouped['questions']),
             'experiments': len(grouped['experiments']),
             'lessons': len(grouped['lessons']),
             'disagreements': len(grouped['disagreements']),
+            'sources': len(sources),
+            'limitations': len(limitations),
+            'related_projects': len(related_projects),
         },
+        'verification': {'records': verification_counts,
+                         'claims': review_counts,
+                         'claims_without_public_evidence': sum(
+                             1 for claim in claims if not claim.get('has_public_evidence'))},
         'truncated': {'records': seeds_truncated or expansion_truncated,
-                      'claims': claims_truncated},
-        'records': [_bundle_item(root, record) for record in selected_records],
+                      'claims': claims_truncated,
+                      'sources': len(sources) > 50,
+                      'limitations': len(limitations) > 50},
+        'reviewed_claims': reviewed_claims,
         'claims': claims,
-        'record_level_evidence': record_level,
-        'questions': grouped['questions'],
+        'challenging_evidence': challenging[:LIMITS['claims_max']],
+        'records': [_bundle_item(root, record) for record in selected_records],
         'experiments': grouped['experiments'],
         'lessons': grouped['lessons'],
+        'questions': unresolved,
+        'record_level_evidence': record_level,
+        'sources': sources[:50],
+        'limitations': limitations[:50],
+        'related_projects': related_projects[:50],
         'disagreements': grouped['disagreements'],
+    }
+    return _compact_bundle(payload) if args.get('compact') else payload
+
+
+
+def _trim(value, limit):
+    text = str(value or '')
+    return text if len(text) <= limit else text[:limit].rstrip() + '…'
+
+
+def _compact_bundle(bundle):
+    """A smaller bundle for a limited context window. Stable ids and stances stay."""
+    claims = []
+    for claim in bundle.get('claims') or []:
+        item = {key: claim[key] for key in
+                ('id', 'claim', 'record', 'text', 'url', 'review_status',
+                 'has_public_evidence', 'has_challenging_evidence', 'review_method')
+                if key in claim}
+        item['text'] = _trim(item.get('text'), 500)
+        item['evidence'] = [
+            {key: (_trim(value, 300) if key in ('summary', 'quote', 'limitations') else value)
+             for key, value in evidence.items()
+             if key in ('url', 'type', 'stance', 'summary', 'quote', 'limitations',
+                        'revalidation', 'review_status')}
+            for evidence in claim.get('evidence') or []
+        ]
+        claims.append(item)
+    records = []
+    for record in bundle.get('records') or []:
+        item = {key: record[key] for key in
+                ('id', 'title', 'type', 'summary', 'verification', 'review_status', 'url',
+                 'question_status', 'result', 'relationship') if key in record}
+        item['summary'] = _trim(item.get('summary'), 400)
+        records.append(item)
+    sources = [{key: source[key] for key in ('url', 'title', 'revision') if key in source}
+               for source in (bundle.get('sources') or [])[:8]]
+    limitations = [{key: (_trim(value, 240) if key == 'text' else value)
+                    for key, value in item.items()}
+                   for item in (bundle.get('limitations') or [])[:8]]
+    related = [{key: item[key] for key in ('id', 'title', 'type') if key in item}
+               for item in (bundle.get('related_projects') or [])[:8]]
+    return {
+        'schema_version': 1,
+        'compact': True,
+        'snapshot': bundle.get('snapshot'),
+        'query': bundle.get('query'),
+        'topic': bundle.get('topic'),
+        'record': bundle.get('record'),
+        'limits': bundle.get('limits'),
+        'counts': bundle.get('counts'),
+        'verification': bundle.get('verification'),
+        'truncated': bundle.get('truncated'),
+        'reviewed_claims': bundle.get('reviewed_claims'),
+        'claims': claims,
+        'challenging_evidence': (bundle.get('challenging_evidence') or [])[:8],
+        'records': records,
+        'experiments': bundle.get('experiments'),
+        'lessons': bundle.get('lessons'),
+        'questions': bundle.get('questions'),
+        'sources': sources,
+        'limitations': limitations,
+        'related_projects': related,
+        'disagreements': bundle.get('disagreements'),
     }
 
 
@@ -395,6 +601,9 @@ def _arguments(name, args):
         elif spec['type'] == 'integer':
             if not isinstance(value, int) or isinstance(value, bool):
                 raise RpcError(INVALID_PARAMS, f'argument {key!r} must be an integer')
+        elif spec['type'] == 'boolean':
+            if not isinstance(value, bool):
+                raise RpcError(INVALID_PARAMS, f'argument {key!r} must be a boolean')
         checked[key] = value
     return checked
 

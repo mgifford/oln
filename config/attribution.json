@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "description": "Machine-readable attribution register. docs/ATTRIBUTION.md explains the policy; this file is the authoritative list. An entry records an idea, method or code relationship with an independently maintained project.",
+  "upstreams": [
+    {
+      "id": "research-archive-template",
+      "name": "Research Archive Template",
+      "author": "Dan Goodwin",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e",
+      "revision_date": "2026-12-08",
+      "license": "MIT",
+      "license_url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/LICENSE",
+      "copyright": "Copyright (c) 2026 Dan Goodwin",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "mcp-dojo",
+      "name": "MCP Dojo",
+      "author": "Dan Goodwin",
+      "url": "https://github.com/dcgoodwin2112/mcp-dojo",
+      "revision": "595d0c88f77e027da1ca1b53734164c775d72189",
+      "revision_date": "2026-10-08",
+      "license": "none-declared",
+      "license_url": "",
+      "copyright": "Dan Goodwin; no LICENSE file and no license field in package.json at the reviewed revision. package.json sets \"private\": true.",
+      "verified_at": "2026-12-09",
+      "note": "Public visibility does not grant permission to copy, adapt or redistribute. OLN uses only documented interfaces and general architectural concepts until a licence or explicit permission is established."
+    }
+  ],
+  "entries": [
+    {
+      "id": "A1",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "tools/recapture.py",
+        "tools/points.py"
+      ],
+      "category": "methodology-adapted",
+      "oln_files": [
+        "core/revalidation.py",
+        "schemas/record.schema.json",
+        "docs/REVALIDATION.md"
+      ],
+      "nature": "The compare-a-new-copy-and-test-each-quotation practice is adapted to OLN's claim-level evidence. OLN uses conditional requests, content hashes, visible-text comparison and review flags; it does not keep per-source saved copies or import the upstream tool.",
+      "code_reused": false,
+      "upstream_contribution": "A small documented export format for capture and revalidation state could let the projects exchange changes without coupling to internal JSONL files."
+    },
+    {
+      "id": "A2",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "tools/check_reports.py"
+      ],
+      "category": "methodology-adapted",
+      "oln_files": [
+        "core/synthesis.py",
+        "docs/REPORT-CHECKING.md"
+      ],
+      "nature": "The mechanical check of report numbers and quotations against cited evidence is adapted to OLN's claims and evidence. OLN checks claim and evidence identifiers, private-evidence leakage and stale or challenging evidence as well; the code is OLN's.",
+      "code_reused": false,
+      "upstream_contribution": "Share the citation and private-evidence checks as an optional report-check module that does not require a facts database."
+    },
+    {
+      "id": "A3",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "tools/eval_search.py",
+        "queries/eval.jsonl"
+      ],
+      "category": "idea",
+      "oln_files": [
+        "scripts/retrieval_quality.py",
+        "config/retrieval-eval-2026-12-09.json"
+      ],
+      "nature": "The known-answer evaluation shape, including an empty expectation for a question with no supported answer, informed an extension of OLN's existing retrieval benchmark. The metrics and report are OLN's.",
+      "code_reused": false,
+      "upstream_contribution": "An upstream eval format that records expected source and point ids plus a category could be reused by other archives."
+    },
+    {
+      "id": "A4",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "METHOD.md",
+        "AGENTS.md",
+        "tools/points.py"
+      ],
+      "category": "methodology-adapted",
+      "oln_files": [
+        "core/claim_review.py",
+        "schemas/record.schema.json",
+        "docs/REVIEW-PACKETS.md"
+      ],
+      "nature": "The independent second-reader practice is adapted as a blind claim-review packet and a claim-level review object with method, independence, source revision and limitations. OLN does not copy the upstream command-line review workflow.",
+      "code_reused": false,
+      "upstream_contribution": "A portable review-packet format, so a reviewer can move between the two projects without learning a new vocabulary."
+    },
+    {
+      "id": "A5",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "METHOD.md"
+      ],
+      "category": "methodology-adapted",
+      "oln_files": [
+        "docs/RESEARCH-ROUNDS.md",
+        "schemas/record.schema.json"
+      ],
+      "nature": "The research-round shape is expressed with OLN's existing question, experiment, lesson and evidence record types and an optional research_round block. No round record type or subsystem is added.",
+      "code_reused": false,
+      "upstream_contribution": "Nothing yet; the existing JSONL notes format is adequate for the archive."
+    },
+    {
+      "id": "A6",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "tools/mcp_server.py"
+      ],
+      "category": "idea",
+      "oln_files": [
+        "core/mcp_server.py",
+        "docs/MCP.md"
+      ],
+      "nature": "The query-first MCP instruction and the explicit warning that saved source text is data, not instructions, informed OLN's tool descriptions and bundle limits. OLN already had a read-only MCP server and a research bundle; no tool was duplicated.",
+      "code_reused": false,
+      "upstream_contribution": "OLN can share its claim-level citation contract and local/remote parity fixtures."
+    },
+    {
+      "id": "A7",
+      "upstream": "research-archive-template",
+      "upstream_files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "category": "idea",
+      "oln_files": [
+        "docs/ATTRIBUTED-LEARNING.md",
+        "knowledge/research-archive-template.json"
+      ],
+      "nature": "The project is recognised as a complementary, independently maintained approach to source capture, claim verification and reproducible synthesis. This is a relationship and attribution entry, not an adaptation.",
+      "code_reused": false,
+      "upstream_contribution": "A reciprocal project record and a documented comparison."
+    },
+    {
+      "id": "I1",
+      "upstream_files": [],
+      "category": "independent",
+      "oln_files": [
+        "docs/adr/0004-evidence-and-verification.md",
+        "docs/adr/0009-claims.md",
+        "docs/adr/0024-evidence-centred-retrieval.md",
+        "core/claims.py",
+        "core/federation.py"
+      ],
+      "nature": "OLN's verification/publication separation, embedded claims, claim permalinks, federation and research bundles were designed before this review. They are not attributed to Research Archive and must not be described as adapted.",
+      "code_reused": false,
+      "upstream_contribution": ""
+    },
+    {
+      "id": "R1",
+      "upstream": "research-archive-template",
+      "upstream_files": [],
+      "category": "reciprocal",
+      "oln_files": [
+        "docs/INTEROPERABILITY-RESEARCH-ARCHIVE.md"
+      ],
+      "nature": "Potential contributions to Research Archive: claim-level permalinks, supporting and challenging evidence, typed relations between investigations, remote read-only MCP access, accessible static publishing and a documented export format.",
+      "code_reused": false,
+      "upstream_contribution": "Candidate work, not agreed work. Nothing has been opened, commented on or submitted upstream."
+    },
+    {
+      "id": "M1",
+      "upstream": "mcp-dojo",
+      "upstream_files": [
+        "README.md",
+        "src/lib/events.ts",
+        "src/lib/replay.ts",
+        "src/lib/context-meter.ts"
+      ],
+      "category": "idea",
+      "oln_files": [
+        "docs/MCP-DOJO.md",
+        "docs/MCP-EVALUATION.md"
+      ],
+      "nature": "The separation of user, model, application and server actions; an append-only interaction log as the basis for inspection and replay; and visible context growth informed the evaluation model and the recording provenance fields. OLN does not implement MCP Dojo or a competing event log.",
+      "code_reused": false,
+      "upstream_contribution": "A small documented recording exchange format and a profile example, offered for Dan to accept or reject."
+    },
+    {
+      "id": "M2",
+      "upstream": "mcp-dojo",
+      "upstream_files": [
+        "README.md",
+        "src/lib/agent.ts"
+      ],
+      "category": "idea",
+      "oln_files": [
+        "docs/analysis/mcp-tool-descriptions-2026-12-09.md",
+        "docs/MCP-EVALUATION.md"
+      ],
+      "nature": "Treating tool descriptions and tool visibility as experimental variables informed a controlled description experiment design. OLN did not copy the inspector UI, components, schemas or tests, and did not run a live experiment because the hosted service is replay-only and no Anthropic key or local model was available.",
+      "code_reused": false,
+      "upstream_contribution": "OLN profile examples and demonstration questions; a per-profile system instruction if Dan wants non-DKAN servers."
+    },
+    {
+      "id": "M3",
+      "upstream": "mcp-dojo",
+      "upstream_files": [
+        "src/lib/context-meter.ts",
+        "README.md"
+      ],
+      "category": "idea",
+      "oln_files": [
+        "scripts/mcp_context_measure.py",
+        "docs/analysis/mcp-context-2026-12-09.md"
+      ],
+      "nature": "The context-growth framing informed a deterministic measurement of system instructions, tool definitions, question and tool-result characters. OLN labels the result as a character estimate, not provider tokens or energy.",
+      "code_reused": false,
+      "upstream_contribution": "A comparison of full and compact OLN bundles that Dan could reuse as a context-efficiency example."
+    },
+    {
+      "id": "I2",
+      "upstream_files": [],
+      "category": "independent",
+      "oln_files": [
+        "core/mcp_server.py",
+        "core/claims.py",
+        "docs/adr/0019-remote-mcp-reader.md",
+        "docs/adr/0024-evidence-centred-retrieval.md"
+      ],
+      "nature": "OLN's read-only MCP server, claim-level retrieval, research bundle, local/remote parity and canonical citations existed before this review. They are not attributed to MCP Dojo.",
+      "code_reused": false,
+      "upstream_contribution": ""
+    },
+    {
+      "id": "R2",
+      "upstream": "mcp-dojo",
+      "upstream_files": [],
+      "category": "reciprocal",
+      "oln_files": [
+        "docs/MCP-DOJO.md"
+      ],
+      "nature": "Candidate contributions to MCP Dojo: OLN and OCC profiles, annotated evidence and provenance demonstrations, conflicting-evidence and insufficient-evidence examples, context-efficiency comparisons, accessibility evaluation, accessible sequence diagrams and replay controls, reduced-motion support and clearer error communication.",
+      "code_reused": false,
+      "upstream_contribution": "Candidate work only. Nothing has been opened, commented on or submitted; no licence or permission exists for code reuse."
+    }
+  ]
+}

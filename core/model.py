@@ -29,6 +29,28 @@ EVIDENCE_TYPES = ('standard', 'research', 'primary-documentation', 'professional
                   'automated-test', 'experiment')
 EVIDENCE_STANCES = ('supports', 'challenges', 'informs')
 
+# A claim's own review is independent of the record's publication approval and of the record's
+# verification. The method is recorded because a second AI model agreeing is not a person
+# checking the evidence.
+CLAIM_REVIEW_STATUSES = ('unreviewed', 'confirmed', 'qualified', 'challenged', 'rejected')
+CLAIM_REVIEW_METHODS = ('person', 'deterministic-software', 'ai-assisted', 'other')
+# Review fields safe to publish. Reviewer name, note and limitations need review.visibility public.
+REVIEW_PUBLIC_FIELDS = ('status', 'method', 'independent', 'at', 'source_revision', 'question')
+REVIEW_METADATA_FIELDS = ('by', 'note', 'limitations')
+
+# What a deterministic comparison can say about a source since the evidence was recorded.
+REVALIDATION_STATES = ('unchanged', 'evidence-intact', 'source-changed', 'passage-changed', 'passage-removed',
+                       'source-unavailable', 'source-gone', 'contradiction-found',
+                       'not-revalidated')
+RETRIEVAL_STATUSES = ('ok', 'temporarily-unavailable', 'permanently-unavailable',
+                      'restricted', 'not-checked')
+
+# Evidence fields that may be published once the record is approved and the evidence itself is
+# public and approved. Internal capture paths and private notes are never in this list.
+EVIDENCE_PUBLIC_FIELDS = ('url', 'type', 'stance', 'summary', 'limitations', 'visibility',
+                          'review_status', 'claim', 'revision', 'quote', 'locator', 'accessed',
+                          'content_hash', 'last_checked', 'retrieval_status', 'revalidation')
+
 # A source is a citation by default. A role marks it as a surface of the project itself:
 # its own code home, an API, an MCP server, data, documentation, or published skills.
 # `repository` means the project's own repository, never a dependency or a cited file.
@@ -54,7 +76,7 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'question_status',
                  'hypothesis', 'method', 'expected', 'observed', 'limitations',
                  'result', 'question', 'series', 'supersedes', 'needs_review',
-                 'relations')
+                 'relations', 'upstream', 'research_round')
 
 # All fields the validator understands. Unknown keys are warnings, not errors.
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {

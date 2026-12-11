@@ -1,0 +1,30 @@
+{
+  "profiles": [
+    {
+      "id": "oln-public",
+      "name": "Open Learning Network - Public",
+      "transport": {
+        "kind": "streamable-http",
+        "url": "${OLN_MCP_URL:-https://oln-mcp.mike-gifford.workers.dev/mcp}"
+      },
+      "protocolVersion": "2025-06-18",
+      "auth": { "type": "none" }
+    },
+    {
+      "id": "oln-local",
+      "name": "Open Learning Network - Local",
+      "transport": {
+        "kind": "stdio",
+        "command": "python3",
+        "args": [
+          "${OLN_ROOT}/scripts/oln_mcp.py",
+          "--root",
+          "${OLN_ROOT}"
+        ],
+        "cwd": "${OLN_ROOT}"
+      },
+      "protocolVersion": "2025-06-18",
+      "auth": { "type": "none" }
+    }
+  ]
+}
