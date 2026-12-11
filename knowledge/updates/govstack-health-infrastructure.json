@@ -1,7 +1,7 @@
 {
   "record_id": "govstack-health-infrastructure",
   "status": "pending",
-  "base": "2da5db30447917a64f780297f3cc57d21ece35529645ef6f742db5a694955b49",
+  "base": "86635d649ad10013c2a8abe939570588ed3064b48f68476809ab74a45d9721e9",
   "base_status": "approved",
   "created_at": "2026-12-09",
   "origin": "Link check 2026-12-09: GovStack architecture page moved to /architecture/6-cross-functional-requirements",
@@ -91,5 +91,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-11"
 }

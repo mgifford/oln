@@ -1,7 +1,7 @@
 {
   "record_id": "terminology-server-comparison",
   "status": "pending",
-  "base": "207f115a5590bdcb7131bcbd7599505fe12f7c9235bad41eaa40b9d27a3fc4c3",
+  "base": "07f2ecd04af96db32197d550f139b6461530be1b447ea5d20f1c15ca88cbaeaf",
   "base_status": "approved",
   "created_at": "2026-12-09",
   "origin": "Link check 2026-12-09: OpenMRS Talk moved from answers.openmrs.org to talk.openmrs.org (same topic, 45537)",
@@ -59,5 +59,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-11"
 }

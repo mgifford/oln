@@ -148,10 +148,22 @@ def _reviewer(args):
 
 def cmd_approve(root, args):
     if args.update:
-        from .updates import apply_update
+        from .updates import apply_update, load_update, load_updates
         reviewer = _reviewer(args)
         if not reviewer:
             return 2
+        if load_update(root, args.id) is None:
+            print(f'error: no staged update for {args.id!r}', file=sys.stderr)
+            staged = sorted(u['record_id'] for u in load_updates(root)
+                            if u.get('status') in ('pending', 'stale'))
+            if staged:
+                print('staged updates exist for: ' + ', '.join(staged), file=sys.stderr)
+                print('those are record ids, not pull-request numbers; '
+                      '`python3 scripts/oln.py updates` prints each one', file=sys.stderr)
+            else:
+                print('nothing is staged in this checkout; check that you are on the branch '
+                      'that has them (usually main, after a pull)', file=sys.stderr)
+            return 1
         if not args.yes:
             answer = input(f'Apply the staged update to {args.id}? [yes/no]: ')
             if answer.strip().lower() != 'yes':
@@ -881,7 +893,7 @@ def cmd_reject(root, args):
 
 
 def cmd_updates(root, args):
-    from .updates import load_updates, describe
+    from .updates import load_updates, describe, content_hash
     updates = load_updates(root)
     if not args.all:
         updates = [u for u in updates if u.get('status') in ('pending', 'stale')]
@@ -891,7 +903,12 @@ def cmd_updates(root, args):
     for update in updates:
         path = record_file(root, update['record_id'])
         record = json.loads(path.read_text(encoding='utf-8')) if path else {}
-        print(f'{update["record_id"]} [{update.get("status")}] '
+        status = update.get('status')
+        # A pending update whose record moved on is refused at approval. Say so here, where
+        # the list is read, rather than at the prompt.
+        if status == 'pending' and record and content_hash(record) != update.get('base'):
+            status = 'stale'
+        print(f'{update["record_id"]} [{status}] '
               f'from {update.get("origin", "unknown")}, staged {update.get("created_at", "")}')
         for line in describe(update, record):
             print(f'  {line}')

@@ -23,6 +23,11 @@ UPDATES_DIR = 'knowledge/updates'
 STATUSES = ('pending', 'stale', 'applied', 'rejected')
 
 # Fields an update may propose. Review metadata is never staged.
+#
+# This list is also the input to content_hash(), so adding a field here changes every
+# record's base hash and makes every already-staged update look stale. Re-baseline the
+# outstanding updates in the same commit; `python3 scripts/oln.py updates` shows which
+# ones no longer match.
 CONTENT_FIELDS = ('type', 'title', 'summary', 'notes', 'topics', 'sources', 'media',
                   'event', 'relationship', 'next_steps', 'related', 'licence',
                   'language', 'context', 'outcome', 'community', 'maintainer',
