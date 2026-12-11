@@ -31,7 +31,7 @@ def claim_url(base_url, record_id, local_id):
 
 
 def _evidence(item):
-    return {
+    entry = {
         'url': item.get('url'),
         'type': item.get('type'),
         'stance': item.get('stance') or 'informs',
@@ -40,7 +40,29 @@ def _evidence(item):
         'revision': item.get('revision'),
         'review_status': item.get('review_status'),
         'visibility': item.get('visibility'),
+        'quote': item.get('quote'),
+        'locator': item.get('locator'),
+        'accessed': item.get('accessed'),
+        'last_checked': item.get('last_checked'),
+        'retrieval_status': item.get('retrieval_status'),
+        'revalidation': item.get('revalidation'),
     }
+    return {key: value for key, value in entry.items() if value is not None}
+
+
+def public_review(review):
+    """Review provenance safe to publish. Reviewer notes need review.visibility public."""
+    if not isinstance(review, dict):
+        return {}
+    visible = {key: review[key] for key in
+               ('status', 'method', 'independent', 'at', 'source_revision', 'question')
+               if key in review}
+    if review.get('visibility') == 'public':
+        visible['visibility'] = 'public'
+        for key in ('by', 'note', 'limitations'):
+            if key in review:
+                visible[key] = review[key]
+    return visible
 
 
 def build_claims(node, records, base_url='', snapshot=None):
@@ -59,6 +81,7 @@ def build_claims(node, records, base_url='', snapshot=None):
             if not local:
                 continue
             evidence = by_claim.get(local, [])
+            review = public_review(claim.get('review'))
             claims.append({
                 'id': claim_id(node, rid, local),
                 'claim': local,
@@ -76,6 +99,15 @@ def build_claims(node, records, base_url='', snapshot=None):
                                                 if item['stance'] == stance)
                                     for stance in STANCES},
                 'has_public_evidence': bool(evidence),
+                'has_challenging_evidence': any(item['stance'] == 'challenges'
+                                                for item in evidence),
+                # The claim's own review, never the record's. An unreviewed claim says so.
+                'review': review,
+                'review_status': review.get('status') or 'unreviewed',
+                'review_method': review.get('method'),
+                'review_independent': review.get('independent'),
+                'review_history': [public_review(entry)
+                                   for entry in claim.get('review_history') or []],
                 'reconciliation': claim.get('reconciliation'),
                 'snapshot': snapshot,
             })
@@ -106,6 +138,15 @@ def terms(query):
     return found
 
 
+def _contains(text, term):
+    """Word-start match, so a short term does not match inside an unrelated word."""
+    if not term:
+        return False
+    if ' ' in term:
+        return term in text
+    return any(word.startswith(term) for word in re.split(r'[^a-z0-9]+', text) if word)
+
+
 def search(claims_index, query, limit=10):
     """Deterministic claim search: claim text first, then evidence summaries.
 
@@ -118,10 +159,13 @@ def search(claims_index, query, limit=10):
     hits = []
     for entry in claims_index.get('claims') or []:
         text = (entry.get('text') or '').lower()
-        evidence_text = ' '.join((item.get('summary') or '').lower()
-                                 for item in entry.get('evidence') or [])
-        text_score = sum(2 for term in wanted if term in text)
-        evidence_score = sum(1 for term in wanted if term in evidence_text)
+        evidence_text = ' '.join(
+            ' '.join(str(item.get(key) or '') for key in ('summary', 'quote'))
+            for item in entry.get('evidence') or []).lower()
+        review_text = str((entry.get('review') or {}).get('note') or '').lower()
+        text_score = sum(2 for term in wanted if _contains(text, term))
+        evidence_score = sum(1 for term in wanted if _contains(evidence_text, term))
+        evidence_score += sum(1 for term in wanted if _contains(review_text, term))
         if not text_score and not evidence_score:
             continue
         hits.append((text_score + evidence_score, text_score, entry['id'], entry))

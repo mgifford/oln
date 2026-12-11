@@ -21,7 +21,6 @@
           "stance": "supports",
           "summary": "The registry lists Alpha.",
           "limitations": "The review has expired.",
-          "revision": null,
           "review_status": "approved",
           "visibility": "public"
         }
@@ -32,6 +31,12 @@
         "informs": 0
       },
       "has_public_evidence": true,
+      "has_challenging_evidence": false,
+      "review": {},
+      "review_status": "unreviewed",
+      "review_method": null,
+      "review_independent": null,
+      "review_history": [],
       "reconciliation": null,
       "snapshot": "6009a4951a01.6d0fcaa68e1c"
     }

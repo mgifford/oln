@@ -1,0 +1,124 @@
+{
+  "name": "known-answer retrieval, 2026-12-09",
+  "description": "Deterministic retrieval cases covering known answers, an unsupported question, a disagreement, multiple sources, acronyms and a claim-level answer. Expected records and claims were chosen by the reviewer from the approved public corpus.",
+  "cases": [
+    {
+      "id": "fhir-openehr",
+      "kind": "known-answer",
+      "question": "How do FHIR and openEHR divide clinical information, and is there a shared vocabulary?",
+      "query": "openEHR FHIR terminology",
+      "expect_records": [
+        "fhir-openehr-shared-vocabulary"
+      ],
+      "expect_claims": [
+        "fhir-openehr-shared-vocabulary#hl7-openehr-joint-groups"
+      ]
+    },
+    {
+      "id": "dpg-registry",
+      "kind": "known-answer",
+      "question": "What does the DPG registry say about health projects, and where is it incomplete?",
+      "query": "DPG registry health",
+      "expect_records": [
+        "dpg-registry-health"
+      ],
+      "expect_claims": [
+        "dpg-registry-health#registry-count"
+      ]
+    },
+    {
+      "id": "occ-terminology",
+      "kind": "known-answer",
+      "question": "Can OCC's terminology layer be met by OCL, Snowstorm, or both?",
+      "query": "OCC terminology OCL Snowstorm",
+      "expect_records": [
+        "occ-terminology-architecture"
+      ],
+      "expect_claims": [
+        "occ-terminology-architecture#occ-ops"
+      ]
+    },
+    {
+      "id": "unsupported-topic",
+      "kind": "unsupported",
+      "question": "What does OLN hold about quantum computing in Antarctic krill fisheries?",
+      "query": "quantum Antarctic krill fishery",
+      "expect_records": [],
+      "expect_claims": [],
+      "expect_none": true
+    },
+    {
+      "id": "unsupported-personal",
+      "kind": "unsupported",
+      "question": "What is the capital of Mongolia?",
+      "query": "capital of Mongolia",
+      "expect_records": [],
+      "expect_claims": [],
+      "expect_none": true
+    },
+    {
+      "id": "disagreement",
+      "kind": "conflicting",
+      "question": "Where do GovStack's compliance thresholds conflict?",
+      "query": "GovStack compliance thresholds conflict marketplace specifications",
+      "expect_records": [
+        "govstack-compliance-model-disagreement"
+      ],
+      "expect_claims": []
+    },
+    {
+      "id": "multi-source",
+      "kind": "multi-source",
+      "question": "Which records connect openEHR, FHIR and shared terminology?",
+      "query": "openEHR FHIR terminology mapping",
+      "expect_records": [
+        "fhir-openehr-shared-vocabulary",
+        "occ-terminology-architecture"
+      ],
+      "expect_claims": []
+    },
+    {
+      "id": "indigenous-openehr",
+      "kind": "multi-source",
+      "question": "What would Indigenous data sovereignty require of an openEHR-based record?",
+      "query": "Indigenous data sovereignty openEHR",
+      "expect_records": [
+        "openehr-data-sovereignty-fit",
+        "openehr-indigenous-data-sovereignty-question"
+      ],
+      "expect_claims": []
+    },
+    {
+      "id": "fhir-expansion",
+      "kind": "acronym",
+      "question": "Which record compares FHIR with openEHR?",
+      "query": "Fast Healthcare Interoperability Resources openEHR",
+      "expect_records": [
+        "fhir-openehr-shared-vocabulary"
+      ],
+      "expect_claims": []
+    },
+    {
+      "id": "wcag-expansion",
+      "kind": "acronym",
+      "question": "Which record covers Drupal and WCAG?",
+      "query": "Web Content Accessibility Guidelines Drupal",
+      "expect_records": [
+        "drupal-accessibility"
+      ],
+      "expect_claims": []
+    },
+    {
+      "id": "claim-known-answer",
+      "kind": "known-answer",
+      "question": "How many DPGs did the registry list on 3 December 2026?",
+      "query": "How many DPGs were listed on 3 December 2026",
+      "expect_records": [
+        "dpg-registry-health"
+      ],
+      "expect_claims": [
+        "dpg-registry-health#registry-count"
+      ]
+    }
+  ]
+}

@@ -7,10 +7,11 @@ config/node.json.
 """
 import hashlib, json, shutil
 from pathlib import Path
-from .claims import build_claims
+from .claims import build_claims, public_review
 from .model import safe_url
 from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slug,
                     source_id, AUDIENCE_RANK, visible_to, ID_RE, approved_month,
+                    EVIDENCE_PUBLIC_FIELDS,
                     public_evidence as _public_evidence, paragraphs as _paragraphs)
 from .mdtext import (markdown_to_html, md_escape as _md_escape, md_url as _md_url,
                      md_link as _md_link)
@@ -454,6 +455,25 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
             raise ValueError(f'duplicate id {r["id"]}')
         ids.add(r['id'])
         item = {k: r[k] for k in PUBLIC_FIELDS if k in r}
+        # Reviewer name, note and limitations are metadata, not the claim. They are exported
+        # only when the review explicitly says it is public; the status, method and date stay.
+        if 'claims' in item:
+            clean_claims = []
+            for claim in item.get('claims') or []:
+                if not isinstance(claim, dict):
+                    continue
+                clean = {key: claim[key] for key in ('id', 'text', 'reconciliation')
+                         if key in claim}
+                review = public_review(claim.get('review'))
+                if review:
+                    clean['review'] = review
+                history = [public_review(entry)
+                           for entry in claim.get('review_history') or []]
+                history = [entry for entry in history if entry]
+                if history:
+                    clean['review_history'] = history
+                clean_claims.append(clean)
+            item['claims'] = clean_claims
         item['sources'] = [
             {'id': source_id(s['url']),
              **{k: s[k] for k in ('url', 'title', 'position', 'revision', 'role')
@@ -467,9 +487,11 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
             if isinstance(m, dict) and isinstance(m.get('path'), str)
             and m['path'].startswith('media/') and '..' not in m['path']
         ]
+        # Evidence is exported only when the record is public, the evidence is public and a
+        # person approved that evidence. Quotes and revalidation state stay attached to the
+        # item so a reader can see what was checked and when.
         item['evidence'] = [
-            {k: e[k] for k in ('url', 'type', 'stance', 'summary', 'limitations',
-                               'visibility', 'review_status', 'claim') if k in e}
+            {k: e[k] for k in EVIDENCE_PUBLIC_FIELDS if k in e}
             for e in r.get('evidence', [])
             if isinstance(e, dict) and safe_url(e.get('url'))
             and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
@@ -892,13 +914,32 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         return str(value or '').replace('-', ' ').capitalize()
 
     def evidence_item(item):
+        revision = (f'<span class="meta">Revision: {esc(item["revision"])}</span>'
+                    if item.get('revision') else '')
+        quote = (f'<blockquote>{esc(item["quote"])}</blockquote>' if item.get('quote') else '')
+        where = ''
+        if item.get('locator'):
+            where = f'<span class="meta">At: {esc(item["locator"])}</span>'
+        checked = ''
+        revalidation = item.get('revalidation') or {}
+        state = revalidation.get('state')
+        if state:
+            checked = (f'<span class="meta">Revalidation: '
+                       f'{esc(label(state))}'
+                       + (f' on {esc(revalidation["checked_at"])}'
+                          if revalidation.get('checked_at') else '')
+                       + '</span>')
+        elif item.get('last_checked'):
+            checked = (f'<span class="meta">Last checked: '
+                       f'{esc(item["last_checked"])}</span>')
         return ('<li><strong>{stance}</strong> — <a href="{url}">{kind}</a>: '
-                '{summary}{limitation}</li>'
+                '{summary}{limitation}{revision}{where}{quote}{checked}</li>'
                 .format(stance=esc(label(item.get('stance', 'informs'))),
                         url=esc(item['url']), kind=esc(label(item.get('type', 'evidence'))),
                         summary=esc(item.get('summary', '')),
                         limitation=(f' <em>Limitation:</em> {esc(item["limitations"])}'
-                                    if item.get('limitations') else '')))
+                                    if item.get('limitations') else ''),
+                        revision=revision, where=where, quote=quote, checked=checked))
 
     claims_html = ''
     evidence_items = ''.join(evidence_item(item) for item in r['evidence'])
@@ -917,9 +958,26 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 note = f' — {esc(state["note"])}' if state.get('note') else ''
                 claim_note = (f'<p class="meta">Difference: {esc(state.get("status", ""))}'
                               f'{note}</p>')
+            review = claim.get('review') if isinstance(claim.get('review'), dict) else {}
+            review_note = ''
+            if review:
+                method = review.get('method', 'review')
+                independent = ('independent' if review.get('independent') is True
+                               else 'not recorded as independent')
+                note = (f' — {esc(review["note"])}'
+                        if review.get('note') and review.get('visibility') == 'public'
+                        else '')
+                review_note = (f'<p class="meta">Claim review: '
+                               f'{esc(label(review.get("status", "unreviewed")))}'
+                               f' by {esc(method)} ({esc(independent)}), '
+                               f'{esc(review.get("at", ""))}{note}</p>')
+            else:
+                review_note = ('<p class="meta">Claim review: not yet independently '
+                               'reviewed.</p>')
             claim_list.append(
                 f'<li id="claim-{esc(claim.get("id", ""))}">'
-                f'<strong>{esc(claim.get("text", ""))}</strong>{claim_note}{body}</li>')
+                f'<strong>{esc(claim.get("text", ""))}</strong>{review_note}'
+                f'{claim_note}{body}</li>')
         unclaimed = [item for item in r['evidence'] if item.get('claim') not in claimed]
         other = (f'<{sub}>Other evidence</{sub}><ul>'
                  f'{"".join(evidence_item(item) for item in unclaimed)}</ul>'
@@ -1073,6 +1131,10 @@ def _record_markdown(cfg, record, snapshot=None):
         evidence = record.get('evidence') or []
         for claim in record['claims']:
             lines.append(f'### {_md_escape(claim.get("text", ""))}')
+            review = claim.get('review') if isinstance(claim.get('review'), dict) else {}
+            lines += ['', f'- Claim review: {_md_escape(review.get("status", "unreviewed"))}'
+                           f' by {_md_escape(str(review.get("method", "none recorded")))}'
+                           f', {_md_escape(str(review.get("at", "not dated")))}']
             attached = [item for item in evidence if item.get('claim') == claim.get('id')]
             if not attached:
                 lines += ['', 'No reviewed evidence yet.', '']
@@ -1082,6 +1144,11 @@ def _record_markdown(cfg, record, snapshot=None):
                              f'{_md_escape(item.get("summary", ""))}')
                 if item.get('limitations'):
                     lines.append(f'  - Limitation: {_md_escape(item["limitations"])}')
+                if item.get('quote'):
+                    lines.append(f'  - Quotation: “{_md_escape(item["quote"])}”')
+                state = (item.get('revalidation') or {}).get('state')
+                if state:
+                    lines.append(f'  - Revalidation: {_md_escape(state)}')
             lines.append('')
     if record.get('sources'):
         lines += ['## Sources and positions', '']
@@ -1313,6 +1380,7 @@ def _agents_markdown(cfg, contract, snapshot):
 
 def _api_page(cfg, contract, rows, topics, snapshot, preview):
     endpoint = cfg.get('mcp_endpoint', '')
+    repo = (cfg.get('repository') or '').rstrip('/')
     tools = contract.get('tools') or []
     resources = contract.get('resources') or []
     tool_rows = ''.join(
@@ -1346,7 +1414,47 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
         f'<th scope="col">Required arguments</th></tr></thead><tbody>{tool_rows}</tbody></table>'
         f'</div>'
         f'<h3>Resources</h3><ul>{resource_items}</ul>'
-        f'<h3>Example questions</h3>'
+        f'<section aria-labelledby="how-a-question-travels">'
+        f'<h3 id="how-a-question-travels">How a question travels</h3>'
+        f'<p>MCP is a way for an agent to ask a server for tools it can call. The OLN website is '
+        f'for people; the MCP server is the same approved knowledge in a form an agent can '
+        f'query. A typical interaction has these steps:</p>'
+        f'<ol>'
+        f'<li>A person asks an agent a research question.</li>'
+        f'<li>The agent reads its instructions and the tool list its client offers.</li>'
+        f'<li>The agent chooses a tool, often <code>get_research_bundle</code> for a '
+        f'multi-source question.</li>'
+        f'<li>The client sends the call to OLN over stdio or Streamable HTTP.</li>'
+        f'<li>OLN reads approved public records and returns structured claims, evidence, '
+        f'sources and limitations.</li>'
+        f'<li>The evidence enters the model context. The model writes an answer and should '
+        f'cite the canonical record URLs it received.</li>'
+        f'<li>The person opens the record pages and checks the evidence independently.</li>'
+        f'</ol>'
+        f'<p>The server never supplies an answer, never runs a model and never changes a record. '
+        f'Approval of a record does not mean every claim in it was verified; each claim carries '
+        f'its own evidence and review state.</p>'
+        f'<h3>Examining the evidence yourself</h3>'
+        f'<p>A reader does not need MCP to check a result. Open the '
+        f'<a href="../records/index.html">record index</a>, read the record and its sources, and '
+        f'compare the claim with the evidence. The <a href="../claims.json">claim index</a> lists '
+        f'claims with and without public evidence. The '
+        f'<a href="../sources.json">source catalogue</a> shows which records cite a source.</p>'
+        f'<h3>What this server does not do</h3>'
+        f'<ul><li>It does not generate answers or summaries.</li>'
+        f'<li>It does not verify a claim because its record was approved.</li>'
+        f'<li>It does not expose pending, private or team-only records.</li>'
+        f'<li>It does not accept writes, approvals or configuration changes.</li>'
+        f'<li>It does not promise that a source still says what it said when the evidence was '
+        f'recorded; check the revalidation state and the source.</li></ul>'
+        + ((f'<p>For a deeper inspection of an MCP interaction, including tool descriptions, '
+            f'model context and raw JSON-RPC frames, see '
+            f'<a href="https://github.com/dcgoodwin2112/mcp-dojo">MCP Dojo</a>. Its hosted '
+            f'version is replay-only; live mode runs locally. OLN does not depend on it. '
+            f'<a href="{esc(repo)}/blob/main/docs/MCP-DOJO.md">How to connect MCP Dojo to '
+            f'OLN</a>.</p>')
+           if repo else '')
+        + f'<h3>Example questions</h3>'
         f'<ul><li>How do openEHR and FHIR complement each other?</li>'
         f'<li>What does this node know about clinical terminology management?</li>'
         f'<li>How could GovStack and DHIS2 work together?</li>'
@@ -2211,9 +2319,15 @@ def _claims_page(cfg, claims_index, rows, preview, audience='public'):
                 f'<li><a href="{esc(item.get("url", ""))}">{esc(summary)}</a> '
                 f'<span class="meta">{esc(label(item.get("type", "evidence")))} · '
                 f'{esc(label(item.get("stance", "informs")))} · '
-                f'{esc(label(item.get("review_status", "review not recorded")))}</span>'
+                f'{esc(label(item.get("review_status", "review not recorded")))}'
+                + (f' · revalidation: {esc(label(item["revalidation"]["state"]))}'
+                   if isinstance(item.get('revalidation'), dict)
+                   and item['revalidation'].get('state') else '')
+                + '</span>'
                 + (f'<span class="meta">Limitation: {esc(item["limitations"])}</span>'
                    if item.get('limitations') else '')
+                + (f'<blockquote>{esc(item["quote"])}</blockquote>'
+                   if item.get('quote') else '')
                 + '</li>')
         return f'<ul class="claim-evidence">{"".join(items)}</ul>' if items else ''
 
@@ -2224,6 +2338,10 @@ def _claims_page(cfg, claims_index, rows, preview, audience='public'):
         counts = claim.get('evidence_counts') or {}
         meta = (f'Record: <a href="records/{esc(record_id)}/">{esc(title)}</a> · '
                 f'record verification: {esc(label(claim.get("record_verification", "unverified")))}')
+        review = claim.get('review') or {}
+        meta += (f' · claim review: {esc(label(claim.get("review_status", "unreviewed")))}'
+                 + (f' ({esc(label(review.get("method", "")))})'
+                    if review.get('method') else ''))
         if claim.get('has_public_evidence'):
             meta += (f' · {counts.get("supports", 0)} supporting, '
                      f'{counts.get("challenges", 0)} challenging, '
@@ -3022,6 +3140,16 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         claims_payload = build_claims(cfg['id'], rows, cfg.get('base_url', ''), snapshot_id)
         (out / 'claims.json').write_text(
             json.dumps(claims_payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        synonyms_path = Path(root) / 'config/search-synonyms.json'
+        synonyms = {'schema_version': 1, 'groups': []}
+        if synonyms_path.exists():
+            try:
+                synonyms['groups'] = json.loads(
+                    synonyms_path.read_text(encoding='utf-8')).get('groups') or []
+            except ValueError:
+                synonyms['groups'] = []
+        (out / 'search-synonyms.json').write_text(
+            json.dumps(synonyms, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         manifest = {
             'schema_version': MANIFEST_VERSION,
             'id': cfg['id'],

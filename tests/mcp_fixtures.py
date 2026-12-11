@@ -31,7 +31,8 @@ FIXTURES = ROOT / 'tests/fixtures/mcp'
 SITE_FILES = ('federation.json', 'resources.json', 'sources.json', 'llms.txt',
               'topics.json', 'snapshot.json', 'records/index.json',
               'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json',
-              'graph/suggestions.json', 'graph/metrics.json', 'claims.json')
+              'graph/suggestions.json', 'graph/metrics.json', 'claims.json',
+              'search-synonyms.json')
 
 REGISTRY = 'https://example.org/registry'
 
@@ -127,11 +128,14 @@ def _cases():
         tool('get_claim_evidence', {'id': 'oln:test-node:claim:alpha:alpha-dpg'}),
         tool('get_claim_evidence', {'id': 'missing-claim'}),
         tool('get_research_bundle', {'query': 'digital public good', 'limit': 2, 'depth': 0}),
+        tool('get_research_bundle', {'query': 'digital public good', 'limit': 2, 'depth': 0,
+                                     'compact': True}),
         tool('get_research_bundle', {'topic': 'health', 'limit': 2, 'depth': 1}),
         tool('get_research_bundle', {'record': 'beta', 'limit': 3, 'depth': 1}),
         tool('get_research_bundle', {'query': 'zzzz', 'limit': 2}),
         tool('get_research_bundle', {'record': 'missing'}),
         tool('get_research_bundle', {'limit': 1000, 'depth': 1000}),
+        tool('get_research_bundle', {'compact': 'yes'}),
         tool('find_shared_sources', {'id': 'alpha'}),
         tool('find_shared_sources', {'id': 'delta'}),
         tool('find_shared_sources', {'id': 'missing'}),

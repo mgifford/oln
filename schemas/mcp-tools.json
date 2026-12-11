@@ -417,7 +417,7 @@
     },
     {
       "name": "get_research_bundle",
-      "description": "Assemble one bounded research bundle from one snapshot: records matching a query, topic or record id, their claims and record-level evidence, and the questions, experiments, lessons and disagreements among them. Depth adds record-to-record graph neighbours. The result is structured data, not a narrative.",
+      "description": "Assemble one bounded research bundle from one snapshot: records matching a query, topic or record id, their claims and record-level evidence, challenging evidence, source references, verification limits and the questions, experiments, lessons and disagreements among them. Depth adds record-to-record graph neighbours. `compact` trims the payload for a small context window. The result is structured data, not a narrative.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -453,6 +453,10 @@
             "minimum": 0,
             "maximum": 2,
             "description": "Record-to-record graph hops to add (default 1, at most 2)."
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "Trim summaries, source lists and limits for a small context window. Default false."
           }
         },
         "required": []

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "upstream": {
+    "project": "MCP Dojo",
+    "revision": "595d0c88f77e027da1ca1b53734164c775d72189",
+    "license": "none-declared"
+  },
+  "parser": "src/lib/profile-config.ts parseProfilesConfig, compiled from the pinned revision with tsx; not modified",
+  "input": "examples/mcp-dojo-profiles.json",
+  "env": {"OLN_ROOT": "<absolute OLN checkout>"},
+  "result": {
+    "ok": true,
+    "ids": ["oln-public", "oln-local"],
+    "transports": ["streamable-http", "stdio"],
+    "protocol_versions": ["2025-06-18", "2025-06-18"],
+    "auth": ["none", "none"],
+    "public_profiles": [
+      {
+        "id": "oln-public",
+        "name": "Open Learning Network - Public",
+        "mcpUrl": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+        "transport": "streamable-http",
+        "authType": "none",
+        "personas": [{"key": "default", "label": "Default"}]
+      },
+      {
+        "id": "oln-local",
+        "name": "Open Learning Network - Local",
+        "mcpUrl": "stdio: python3",
+        "transport": "stdio",
+        "authType": "none",
+        "personas": [{"key": "default", "label": "Default"}]
+      }
+    ]
+  },
+  "limits": [
+    "This validates the profile configuration parser, not a live MCP Dojo session.",
+    "The hosted MCP Dojo is replay-only, so it cannot connect to either profile.",
+    "No MCP Dojo code, schema or fixture was copied into OLN."
+  ]
+}

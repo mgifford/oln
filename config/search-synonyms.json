@@ -1,0 +1,16 @@
+{
+  "description": "Alternative terminology used by the corpus. A query for an acronym also matches its expansion, and a query for the expansion also matches the acronym. Matching stays deterministic: no model, no embeddings.",
+  "groups": [
+    ["fhir", "fast healthcare interoperability resources"],
+    ["wcag", "web content accessibility guidelines"],
+    ["atag", "authoring tool accessibility guidelines"],
+    ["dpg", "digital public good", "digital public goods"],
+    ["dpi", "digital public infrastructure"],
+    ["gps", "global patient set"],
+    ["occ", "open care commons"],
+    ["ocl", "open concept lab"],
+    ["mcp", "model context protocol"],
+    ["ehr", "electronic health record", "electronic health records"],
+    ["snomed", "snomed ct"]
+  ]
+}

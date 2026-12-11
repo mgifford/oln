@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "limit": 5,
+  "suite": "known-answer retrieval, 2026-12-09",
+  "cases": [
+    {
+      "id": "fhir-openehr",
+      "kind": "known-answer",
+      "question": "How do FHIR and openEHR divide clinical information, and is there a shared vocabulary?",
+      "query": "openEHR FHIR terminology",
+      "expect_records": [
+        "fhir-openehr-shared-vocabulary"
+      ],
+      "expect_claims": [
+        "fhir-openehr-shared-vocabulary#hl7-openehr-joint-groups"
+      ],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "fhir-openehr-shared-vocabulary",
+        "openehr",
+        "govstack-health-standards-division-question",
+        "health-terminology-ecosystem",
+        "occ-terminology-architecture"
+      ],
+      "record_hits": [
+        "fhir-openehr-shared-vocabulary"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "fhir-openehr-shared-vocabulary#composition-two-meanings",
+        "fhir-openehr-shared-vocabulary#fhir-comparison-hl7-only",
+        "fhir-openehr-shared-vocabulary#fhirconnect-scope",
+        "fhir-openehr-shared-vocabulary#hl7-openehr-joint-groups",
+        "fhir-openehr-shared-vocabulary#openfhir-terminology-licence",
+        "fhir-openehr-shared-vocabulary#sparked-openehr-to-fhir",
+        "health-terminology-ecosystem#ecosystem-integration",
+        "health-terminology-ecosystem#ecosystem-licences",
+        "health-terminology-ecosystem#ecosystem-roles",
+        "health-terminology-ecosystem#information-terminology-interface",
+        "occ-terminology-architecture#occ-api-auth",
+        "occ-terminology-architecture#occ-both-hypothesis",
+        "occ-terminology-architecture#occ-catalogue-gaps",
+        "occ-terminology-architecture#occ-ops",
+        "openehr#openehr-licence",
+        "openehr#openehr-model"
+      ],
+      "claim_hits": [
+        "fhir-openehr-shared-vocabulary#hl7-openehr-joint-groups"
+      ],
+      "claim_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": true,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 46995,
+      "context_bytes_compact": 19912,
+      "latency_ms": 53.9
+    },
+    {
+      "id": "dpg-registry",
+      "kind": "known-answer",
+      "question": "What does the DPG registry say about health projects, and where is it incomplete?",
+      "query": "DPG registry health",
+      "expect_records": [
+        "dpg-registry-health"
+      ],
+      "expect_claims": [
+        "dpg-registry-health#registry-count"
+      ],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "dpg-registry-health",
+        "dpg-registry-health-lesson",
+        "govstack-open-source-stewardship",
+        "dpg-maturity-assessment",
+        "health-open-health-stack"
+      ],
+      "record_hits": [
+        "dpg-registry-health"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "dpg-maturity-assessment#databricks-governance-maturity",
+        "dpg-maturity-assessment#dpg-maturity-self-assessment-2025",
+        "dpg-maturity-assessment#dpg-maturity-seven-pillars",
+        "dpg-maturity-assessment#dpg-maturity-tool-github-scans",
+        "dpg-maturity-assessment#dpg-standard-nine-indicators",
+        "dpg-maturity-assessment#mmch-six-areas",
+        "dpg-registry-health#api-stale",
+        "dpg-registry-health#dpi-collection",
+        "dpg-registry-health#health-count",
+        "dpg-registry-health#org-hosts-no-health",
+        "dpg-registry-health#registry-count",
+        "dpg-registry-health#renewal-gap",
+        "dpg-registry-health#sector-tag-unreliable",
+        "dpg-registry-health-lesson#facets-disagree",
+        "dpg-registry-health-lesson#listed-not-current",
+        "dpg-registry-health-lesson#mirror-stale",
+        "govstack-open-source-stewardship#dpg-maturity",
+        "govstack-open-source-stewardship#dpg-scope",
+        "govstack-open-source-stewardship#dpga-link",
+        "govstack-open-source-stewardship#govstack-own-licence",
+        "govstack-open-source-stewardship#licence-recommended",
+        "govstack-open-source-stewardship#no-upstream-method",
+        "health-open-health-stack#ohs-ai-commons-status",
+        "health-open-health-stack#ohs-android-maintenance",
+        "health-open-health-stack#ohs-dpg",
+        "health-open-health-stack#ohs-fhir-components",
+        "health-open-health-stack#ohs-governance",
+        "health-open-health-stack#ohs-licence-files",
+        "health-open-health-stack#ohs-supporters-not-members",
+        "health-open-health-stack#ohs-three-pillars"
+      ],
+      "claim_hits": [
+        "dpg-registry-health#registry-count"
+      ],
+      "claim_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": true,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 63714,
+      "context_bytes_compact": 30184,
+      "latency_ms": 59.8
+    },
+    {
+      "id": "occ-terminology",
+      "kind": "known-answer",
+      "question": "Can OCC's terminology layer be met by OCL, Snowstorm, or both?",
+      "query": "OCC terminology OCL Snowstorm",
+      "expect_records": [
+        "occ-terminology-architecture"
+      ],
+      "expect_claims": [
+        "occ-terminology-architecture#occ-ops"
+      ],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "occ-terminology-architecture",
+        "terminology-server-comparison",
+        "ocl-open-concept-lab",
+        "ocl-online-services",
+        "snomed-snowstorm"
+      ],
+      "record_hits": [
+        "occ-terminology-architecture"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "occ-terminology-architecture#occ-api-auth",
+        "occ-terminology-architecture#occ-both-hypothesis",
+        "occ-terminology-architecture#occ-catalogue-gaps",
+        "occ-terminology-architecture#occ-ops",
+        "ocl-online-services#ocl-api-auth",
+        "ocl-online-services#ocl-hosting-terms",
+        "ocl-online-services#ocl-plans",
+        "ocl-open-concept-lab#ocl-dpg",
+        "ocl-open-concept-lab#ocl-paid",
+        "ocl-open-concept-lab#ocl-scale",
+        "snomed-snowstorm#snowstorm-fhir",
+        "snomed-snowstorm#snowstorm-licence",
+        "snomed-snowstorm#snowstorm-mcp",
+        "terminology-server-comparison#comparison-fit",
+        "terminology-server-comparison#comparison-integration",
+        "terminology-server-comparison#comparison-ops"
+      ],
+      "claim_hits": [
+        "occ-terminology-architecture#occ-ops"
+      ],
+      "claim_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": true,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 32248,
+      "context_bytes_compact": 17004,
+      "latency_ms": 67.9
+    },
+    {
+      "id": "unsupported-topic",
+      "kind": "unsupported",
+      "question": "What does OLN hold about quantum computing in Antarctic krill fisheries?",
+      "query": "quantum Antarctic krill fishery",
+      "expect_records": [],
+      "expect_claims": [],
+      "expect_none": true,
+      "expect_challenge": false,
+      "retrieved_records": [],
+      "record_hits": [],
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieved_claims": [],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": null,
+      "expected_citations_resolve": null,
+      "unsupported_detected": true,
+      "contradiction_retrieved": null,
+      "context_bytes": 924,
+      "context_bytes_compact": 744,
+      "latency_ms": 71.3
+    },
+    {
+      "id": "unsupported-personal",
+      "kind": "unsupported",
+      "question": "What is the capital of Mongolia?",
+      "query": "capital of Mongolia",
+      "expect_records": [],
+      "expect_claims": [],
+      "expect_none": true,
+      "expect_challenge": false,
+      "retrieved_records": [],
+      "record_hits": [],
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "retrieved_claims": [],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": null,
+      "expected_citations_resolve": null,
+      "unsupported_detected": true,
+      "contradiction_retrieved": null,
+      "context_bytes": 912,
+      "context_bytes_compact": 732,
+      "latency_ms": 43.8
+    },
+    {
+      "id": "disagreement",
+      "kind": "conflicting",
+      "question": "Where do GovStack's compliance thresholds conflict?",
+      "query": "GovStack compliance thresholds conflict marketplace specifications",
+      "expect_records": [
+        "govstack-compliance-model-disagreement"
+      ],
+      "expect_claims": [],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "govstack-compliance-model-disagreement",
+        "govstack-compliance-evaluation",
+        "govstack-accessibility-requirement-disagreement",
+        "govstack-building-blocks",
+        "govstack-marketplace"
+      ],
+      "record_hits": [
+        "govstack-compliance-model-disagreement"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "govstack-accessibility-requirement-disagreement#cfr-recommended",
+        "govstack-accessibility-requirement-disagreement#inconsistent-baseline",
+        "govstack-accessibility-requirement-disagreement#legacy-absent",
+        "govstack-accessibility-requirement-disagreement#playbook-must",
+        "govstack-accessibility-requirement-disagreement#procurement-criterion",
+        "govstack-accessibility-requirement-disagreement#scope-difference",
+        "govstack-accessibility-requirement-disagreement#version-scope",
+        "govstack-building-blocks#bb-identifiers",
+        "govstack-building-blocks#bb-old-versions",
+        "govstack-building-blocks#bb-self-assessed",
+        "govstack-building-blocks#bb-version-labels",
+        "govstack-compliance-evaluation#adapter-path",
+        "govstack-compliance-evaluation#catalogue-levels",
+        "govstack-compliance-evaluation#compliance-list-2026-12",
+        "govstack-compliance-evaluation#compliance-minus-one",
+        "govstack-compliance-evaluation#compliance-test-entries",
+        "govstack-compliance-evaluation#current-100",
+        "govstack-compliance-evaluation#legacy-thresholds",
+        "govstack-compliance-evaluation#self-assessment",
+        "govstack-compliance-evaluation#version-scope",
+        "govstack-compliance-model-disagreement#catalogue-legacy",
+        "govstack-compliance-model-disagreement#current-model",
+        "govstack-compliance-model-disagreement#legacy-model",
+        "govstack-compliance-model-disagreement#self-assessment-limit",
+        "govstack-compliance-model-disagreement#unresolved-mapping",
+        "govstack-marketplace#catalog-ambiguity",
+        "govstack-marketplace#level1-entry",
+        "govstack-marketplace#no-endorsement",
+        "govstack-marketplace#product-agnostic",
+        "govstack-marketplace#service-ladder",
+        "govstack-marketplace#submission-order"
+      ],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": null,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 57513,
+      "context_bytes_compact": 29335,
+      "latency_ms": 83.2
+    },
+    {
+      "id": "multi-source",
+      "kind": "multi-source",
+      "question": "Which records connect openEHR, FHIR and shared terminology?",
+      "query": "openEHR FHIR terminology mapping",
+      "expect_records": [
+        "fhir-openehr-shared-vocabulary",
+        "occ-terminology-architecture"
+      ],
+      "expect_claims": [],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "fhir-openehr-shared-vocabulary",
+        "govstack-health-standards-division-question",
+        "occ-terminology-architecture",
+        "openehr",
+        "snomed-snowstorm"
+      ],
+      "record_hits": [
+        "fhir-openehr-shared-vocabulary",
+        "occ-terminology-architecture"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "fhir-openehr-shared-vocabulary#composition-two-meanings",
+        "fhir-openehr-shared-vocabulary#fhir-comparison-hl7-only",
+        "fhir-openehr-shared-vocabulary#fhirconnect-scope",
+        "fhir-openehr-shared-vocabulary#hl7-openehr-joint-groups",
+        "fhir-openehr-shared-vocabulary#openfhir-terminology-licence",
+        "fhir-openehr-shared-vocabulary#sparked-openehr-to-fhir",
+        "occ-terminology-architecture#occ-api-auth",
+        "occ-terminology-architecture#occ-both-hypothesis",
+        "occ-terminology-architecture#occ-catalogue-gaps",
+        "occ-terminology-architecture#occ-ops",
+        "openehr#openehr-licence",
+        "openehr#openehr-model",
+        "snomed-snowstorm#snowstorm-fhir",
+        "snomed-snowstorm#snowstorm-licence",
+        "snomed-snowstorm#snowstorm-mcp"
+      ],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": null,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 42574,
+      "context_bytes_compact": 18916,
+      "latency_ms": 61.8
+    },
+    {
+      "id": "indigenous-openehr",
+      "kind": "multi-source",
+      "question": "What would Indigenous data sovereignty require of an openEHR-based record?",
+      "query": "Indigenous data sovereignty openEHR",
+      "expect_records": [
+        "openehr-data-sovereignty-fit",
+        "openehr-indigenous-data-sovereignty-question"
+      ],
+      "expect_claims": [],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "openehr-indigenous-data-sovereignty-question",
+        "openehr-data-sovereignty-fit",
+        "indigenous-data-sovereignty-in-practice",
+        "sparked-csiro",
+        "indigenous-data-governance-standards"
+      ],
+      "record_hits": [
+        "openehr-data-sovereignty-fit",
+        "openehr-indigenous-data-sovereignty-question"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "indigenous-data-sovereignty-in-practice#freezing-effect",
+        "indigenous-data-sovereignty-in-practice#governance-enables-use",
+        "openehr-data-sovereignty-fit#access-is-settings",
+        "openehr-data-sovereignty-fit#collective-authority-unmodelled",
+        "openehr-data-sovereignty-fit#provenance-carried",
+        "openehr-data-sovereignty-fit#secondary-use-is-policy",
+        "sparked-csiro#csiro-default-copyright",
+        "sparked-csiro#sparked-aucdi-fhir",
+        "sparked-csiro#sparked-aucdi-openehr",
+        "sparked-csiro#sparked-scale"
+      ],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": null,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 29919,
+      "context_bytes_compact": 16944,
+      "latency_ms": 57.2
+    },
+    {
+      "id": "fhir-expansion",
+      "kind": "acronym",
+      "question": "Which record compares FHIR with openEHR?",
+      "query": "Fast Healthcare Interoperability Resources openEHR",
+      "expect_records": [
+        "fhir-openehr-shared-vocabulary"
+      ],
+      "expect_claims": [],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "govstack-health-standards-division-question",
+        "fhir-openehr-shared-vocabulary",
+        "govstack-health-infrastructure",
+        "health-standards-map",
+        "gdhf-2026-india-nha-abdm"
+      ],
+      "record_hits": [
+        "fhir-openehr-shared-vocabulary"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "retrieved_claims": [
+        "fhir-openehr-shared-vocabulary#composition-two-meanings",
+        "fhir-openehr-shared-vocabulary#fhir-comparison-hl7-only",
+        "fhir-openehr-shared-vocabulary#fhirconnect-scope",
+        "fhir-openehr-shared-vocabulary#hl7-openehr-joint-groups",
+        "fhir-openehr-shared-vocabulary#openfhir-terminology-licence",
+        "fhir-openehr-shared-vocabulary#sparked-openehr-to-fhir",
+        "gdhf-2026-india-nha-abdm#aarogya-setu-2",
+        "gdhf-2026-india-nha-abdm#abdm-federated-records",
+        "gdhf-2026-india-nha-abdm#abdm-totals-july-2026",
+        "gdhf-2026-india-nha-abdm#pmjay-hackathon",
+        "gdhf-2026-india-nha-abdm#sahi-bodh-launch",
+        "govstack-health-infrastructure#clinical-standards",
+        "govstack-health-infrastructure#conformance-three-levels",
+        "govstack-health-infrastructure#dpi-h-twelve-components",
+        "govstack-health-infrastructure#dpi-h-two-layers",
+        "govstack-health-infrastructure#fhir-recommended",
+        "govstack-health-infrastructure#mapping-status",
+        "govstack-health-infrastructure#occ-choice",
+        "govstack-health-infrastructure#single-govstack-citation",
+        "health-standards-map#dhis2-system-of-record",
+        "health-standards-map#fhir-exchange-scope",
+        "health-standards-map#icd-comparable-statistics",
+        "health-standards-map#ips-unplanned-care",
+        "health-standards-map#madx-aggregate-reporting",
+        "health-standards-map#openehr-lifelong-record",
+        "health-standards-map#smart-immz-cql"
+      ],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": null,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 56781,
+      "context_bytes_compact": 25317,
+      "latency_ms": 70.8
+    },
+    {
+      "id": "wcag-expansion",
+      "kind": "acronym",
+      "question": "Which record covers Drupal and WCAG?",
+      "query": "Web Content Accessibility Guidelines Drupal",
+      "expect_records": [
+        "drupal-accessibility"
+      ],
+      "expect_claims": [],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "govstack-accessibility-requirement-disagreement",
+        "govstack-accessibility-sustainability-question",
+        "who-smart-guidelines",
+        "drupal-accessibility",
+        "who-dpi-h-reference-architecture"
+      ],
+      "record_hits": [
+        "drupal-accessibility"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.25,
+      "retrieved_claims": [
+        "drupal-accessibility#site-not-automatic",
+        "drupal-accessibility#wcag-target",
+        "govstack-accessibility-requirement-disagreement#cfr-recommended",
+        "govstack-accessibility-requirement-disagreement#inconsistent-baseline",
+        "govstack-accessibility-requirement-disagreement#legacy-absent",
+        "govstack-accessibility-requirement-disagreement#playbook-must",
+        "govstack-accessibility-requirement-disagreement#procurement-criterion",
+        "govstack-accessibility-requirement-disagreement#scope-difference",
+        "govstack-accessibility-requirement-disagreement#version-scope",
+        "who-dpi-h-reference-architecture#dpih-accessibility",
+        "who-dpi-h-reference-architecture#dpih-consultation",
+        "who-dpi-h-reference-architecture#dpih-core-contributors",
+        "who-dpi-h-reference-architecture#dpih-fhir",
+        "who-dpi-h-reference-architecture#dpih-hebel-core-architect",
+        "who-dpi-h-reference-architecture#dpih-no-authors",
+        "who-dpi-h-reference-architecture#dpih-no-final",
+        "who-dpi-h-reference-architecture#dpih-open-source-illustrative",
+        "who-dpi-h-reference-architecture#dpih-piera-core-architect",
+        "who-smart-guidelines#anc-dak-nfr-accessibility",
+        "who-smart-guidelines#smart-ai-package",
+        "who-smart-guidelines#smart-available-areas",
+        "who-smart-guidelines#smart-ig-licence",
+        "who-smart-guidelines#smart-skills-scope",
+        "who-smart-guidelines#who-ohs-observer"
+      ],
+      "claim_hits": [],
+      "claim_recall": null,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": null,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 57533,
+      "context_bytes_compact": 29936,
+      "latency_ms": 85.3
+    },
+    {
+      "id": "claim-known-answer",
+      "kind": "known-answer",
+      "question": "How many DPGs did the registry list on 3 December 2026?",
+      "query": "How many DPGs were listed on 3 December 2026",
+      "expect_records": [
+        "dpg-registry-health"
+      ],
+      "expect_claims": [
+        "dpg-registry-health#registry-count"
+      ],
+      "expect_none": false,
+      "expect_challenge": false,
+      "retrieved_records": [
+        "dpg-registry-health",
+        "gdhf-2026-ai-commons-day-two",
+        "gdhf-2026-open-source-repositories",
+        "gdhf-2026-exhibit-leads",
+        "gdhf-2026-summary"
+      ],
+      "record_hits": [
+        "dpg-registry-health"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "retrieved_claims": [
+        "dpg-registry-health#api-stale",
+        "dpg-registry-health#dpi-collection",
+        "dpg-registry-health#health-count",
+        "dpg-registry-health#org-hosts-no-health",
+        "dpg-registry-health#registry-count",
+        "dpg-registry-health#renewal-gap",
+        "dpg-registry-health#sector-tag-unreliable",
+        "gdhf-2026-ai-commons-day-two#ai-commons-day-two-speakers",
+        "gdhf-2026-ai-commons-day-two#ai-commons-evals-active",
+        "gdhf-2026-ai-commons-day-two#ai-commons-four-groups",
+        "gdhf-2026-ai-commons-day-two#ai-commons-plenary",
+        "gdhf-2026-ai-commons-day-two#ai-commons-procurement-own-evaluation",
+        "gdhf-2026-exhibit-leads#aehin-gaps",
+        "gdhf-2026-exhibit-leads#dhis2-climate-licences",
+        "gdhf-2026-exhibit-leads#health-data-governance-principles",
+        "gdhf-2026-exhibit-leads#openfn-gpl",
+        "gdhf-2026-exhibit-leads#openhexa-iaso-licences",
+        "gdhf-2026-exhibit-leads#opensrp-fhircore-apache",
+        "gdhf-2026-exhibit-leads#sdsc-surgical-video",
+        "gdhf-2026-exhibit-leads#snt-toolbox-bluesquare",
+        "gdhf-2026-exhibit-leads#tmi-origin",
+        "gdhf-2026-exhibit-leads#transform-health-roadmap",
+        "gdhf-2026-exhibit-leads#tupaia-gpl",
+        "gdhf-2026-open-source-repositories#dhis2-bsd",
+        "gdhf-2026-open-source-repositories#medtronic-spice-bsd",
+        "gdhf-2026-open-source-repositories#openfn-lightning-lgpl",
+        "gdhf-2026-open-source-repositories#tamanu-dual-licence",
+        "gdhf-2026-summary#gdhf-day-three-programme",
+        "gdhf-2026-summary#gdhf-day-two-programme",
+        "gdhf-2026-summary#gdhf-first-asia",
+        "gdhf-2026-summary#gdhf-tracks"
+      ],
+      "claim_hits": [
+        "dpg-registry-health#registry-count"
+      ],
+      "claim_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "expected_citations_resolve": true,
+      "unsupported_detected": null,
+      "contradiction_retrieved": null,
+      "context_bytes": 67012,
+      "context_bytes_compact": 28664,
+      "latency_ms": 76.8
+    }
+  ],
+  "summary": {
+    "cases": 11,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.382,
+    "mrr": 0.886,
+    "claim_recall": 1.0,
+    "citation_accuracy": 1.0,
+    "unsupported_detection": 1.0,
+    "contradiction_retrieval": null,
+    "context_bytes": 456125,
+    "context_bytes_compact": 217688,
+    "latency_ms": 731.8
+  },
+  "by_kind": {
+    "acronym": {
+      "cases": 2,
+      "recall_at_k": 1.0,
+      "mrr": 0.375
+    },
+    "conflicting": {
+      "cases": 1,
+      "recall_at_k": 1.0,
+      "mrr": 1.0
+    },
+    "known-answer": {
+      "cases": 4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0
+    },
+    "multi-source": {
+      "cases": 2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0
+    },
+    "unsupported": {
+      "cases": 2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "limits": [
+    "Expected records and claims were chosen by a reviewer; a different reviewer could choose others.",
+    "Finding an expected record is a coverage proxy, not proof that the returned evidence answers the question.",
+    "The evaluation is deterministic retrieval only. No model generates or grades an answer.",
+    "The approved corpus has no approved evidence with stance challenges, so contradiction retrieval is not exercised by this suite; a disagreement record and a synthetic bundle test cover the path."
+  ]
+}

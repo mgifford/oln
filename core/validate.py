@@ -11,6 +11,8 @@ from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     VERIFICATIONS, EVIDENCE_TYPES, EVIDENCE_STANCES,
                     QUESTION_STATUSES, EXPERIMENT_RESULTS, EXPERIMENT_FIELDS,
                     RECONCILIATION_STATUSES,
+                    CLAIM_REVIEW_STATUSES, CLAIM_REVIEW_METHODS, REVALIDATION_STATES,
+                    RETRIEVAL_STATUSES, VISIBILITIES,
                     PERMISSIONS, KNOWN_FIELDS, SOURCE_ROLES, is_public, iter_records, slug,
                     contact_hits, banned_host, safe_url)
 from .terminology import term_hits
@@ -185,7 +187,23 @@ def validate_record(record, topic_ids=None):
                     errors.extend(
                         f'claims[{index}]: {message}'
                         for message in _reconciliation_errors(item['reconciliation']))
-                for key in sorted(set(item) - {'id', 'text', 'reconciliation'}):
+                for key in ('review', 'review_history'):
+                    if key in item:
+                        errors.extend(_claim_review_errors(item[key],
+                                                           f'claims[{index}].{key}'))
+                if isinstance(item.get('review'), dict):
+                    review = item['review']
+                    if review.get('status') in ('qualified', 'challenged', 'rejected') \
+                            and not _is_text(review.get('note')):
+                        errors.append(f'claims[{index}].review needs a note when its status is '
+                                      f'{review.get("status")}')
+                    if review.get('method') == 'ai-assisted' \
+                            and review.get('independent') is True:
+                        warnings.append(f'claims[{index}].review: an AI-assisted review is not '
+                                        f'independent by default; record how the reviewer was '
+                                        f'isolated from the original conclusion')
+                for key in sorted(set(item) - {'id', 'text', 'reconciliation', 'review',
+                                               'review_history'}):
                     warnings.append(f'claims[{index}] has unknown field {key!r}')
 
     for index, item in enumerate(record.get('evidence') or [], 1):
@@ -264,6 +282,10 @@ def validate_record(record, topic_ids=None):
                             'version of the skill it describes')
     warnings.extend(_validate_evidence(record.get('evidence')))
     warnings.extend(_validate_history(record.get('review_history')))
+    if 'upstream' in record:
+        errors.extend(_validate_upstream(record['upstream']))
+    if 'research_round' in record:
+        errors.extend(_validate_research_round(record['research_round']))
 
     for key in ('title', 'summary', 'notes'):
         if contact_hits(record.get(key)):
@@ -356,11 +378,120 @@ def _validate_evidence(evidence):
                             f' one of {", ".join(VISIBILITIES)} (evidence is not exported without it)')
         if item.get('review_status') not in REVIEW_STATUSES:
             warnings.append(f'evidence[{index}].review_status is required for export')
+        for key in ('accessed', 'last_checked'):
+            if key in item and not (isinstance(item[key], str)
+                                    and DATE_RE.fullmatch(item[key])):
+                warnings.append(f'evidence[{index}].{key} must be an ISO date (YYYY-MM-DD)')
+        if 'quote' in item and not _is_text(item.get('quote')):
+            warnings.append(f'evidence[{index}].quote must be a non-empty string when present')
+        if item.get('retrieval_status') not in (None, *RETRIEVAL_STATUSES):
+            warnings.append(f'evidence[{index}].retrieval_status must be one of '
+                            f'{", ".join(RETRIEVAL_STATUSES)}')
+        revalidation = item.get('revalidation')
+        if revalidation is not None:
+            if not isinstance(revalidation, dict):
+                warnings.append(f'evidence[{index}].revalidation must be an object')
+            else:
+                if revalidation.get('state') not in REVALIDATION_STATES:
+                    warnings.append(f'evidence[{index}].revalidation.state must be one of '
+                                    f'{", ".join(REVALIDATION_STATES)}')
+                for key in ('checked_at',):
+                    if key in revalidation and not (
+                            isinstance(revalidation[key], str)
+                            and DATE_RE.fullmatch(revalidation[key])):
+                        warnings.append(f'evidence[{index}].revalidation.{key} must be an '
+                                        f'ISO date (YYYY-MM-DD)')
+                for key in sorted(set(revalidation) - {'state', 'checked_at', 'checked_by',
+                                                       'method', 'note',
+                                                       'previous_revision'}):
+                    warnings.append(f'evidence[{index}].revalidation has unknown field {key!r}')
         for key in sorted(set(item) - {'url', 'type', 'stance', 'summary', 'limitations',
                                        'visibility', 'review_status', 'revision',
-                                       'origin', 'claim'}):
+                                       'origin', 'claim', 'quote', 'locator', 'accessed',
+                                       'content_hash', 'last_checked', 'retrieval_status',
+                                       'revalidation'}):
             warnings.append(f'evidence[{index}] has unknown field {key!r}')
     return warnings
+
+
+def _claim_review_errors(review, label):
+    """Validate one claim review or a claim's review history."""
+    errors = []
+    entries = review if isinstance(review, list) else [review]
+    if isinstance(review, list) and not review:
+        return [f'{label} must not be empty when present']
+    for index, entry in enumerate(entries, 1):
+        where = label if not isinstance(review, list) else f'{label}[{index}]'
+        if not isinstance(entry, dict):
+            errors.append(f'{where} must be an object')
+            continue
+        if entry.get('status') not in CLAIM_REVIEW_STATUSES:
+            errors.append(f'{where}.status must be one of '
+                          f'{", ".join(CLAIM_REVIEW_STATUSES)}')
+        if entry.get('method') not in CLAIM_REVIEW_METHODS:
+            errors.append(f'{where}.method must be one of '
+                          f'{", ".join(CLAIM_REVIEW_METHODS)}')
+        if not _is_text(entry.get('by')):
+            errors.append(f'{where}.by is required: a review names who or what reviewed it')
+        if not (isinstance(entry.get('at'), str) and DATE_RE.fullmatch(entry['at'])):
+            errors.append(f'{where}.at must be an ISO date (YYYY-MM-DD)')
+        if 'independent' in entry and not isinstance(entry['independent'], bool):
+            errors.append(f'{where}.independent must be true or false')
+        for key in ('note', 'limitations', 'source_revision', 'question', 'supersedes',
+                    'replaced_at', 'reason'):
+            if key in entry and not isinstance(entry[key], str):
+                errors.append(f'{where}.{key} must be a string')
+        if entry.get('visibility') not in (None, *VISIBILITIES):
+            errors.append(f'{where}.visibility must be one of {", ".join(VISIBILITIES)}')
+        for key in sorted(set(entry) - {'status', 'method', 'independent', 'by', 'at', 'note',
+                                        'limitations', 'source_revision', 'question',
+                                        'supersedes', 'replaced_at', 'reason', 'visibility'}):
+            errors.append(f'{where} has unknown field {key!r}')
+    return errors
+
+
+def _validate_upstream(upstream):
+    errors = []
+    if not isinstance(upstream, dict):
+        return ['upstream must be an object']
+    for key in ('project', 'revision'):
+        if not _is_text(upstream.get(key)):
+            errors.append(f'upstream.{key} is required')
+    ids = upstream.get('ids')
+    if not isinstance(ids, dict) or not ids:
+        errors.append('upstream.ids must be a non-empty object of original identifiers')
+    for key in ('imported_at',):
+        if key in upstream and not (isinstance(upstream[key], str)
+                                    and DATE_RE.fullmatch(upstream[key])):
+            errors.append(f'upstream.{key} must be an ISO date (YYYY-MM-DD)')
+    if upstream.get('url') is not None and not safe_url(upstream.get('url')):
+        errors.append('upstream.url must be an absolute http(s) URL')
+    for key in sorted(set(upstream) - {'project', 'url', 'revision', 'license',
+                                       'license_url', 'ids', 'format', 'imported_at',
+                                       'content_hash', 'note', 'status'}):
+        errors.append(f'upstream has unknown field {key!r}')
+    return errors
+
+
+def _validate_research_round(value):
+    errors = []
+    if not isinstance(value, dict):
+        return ['research_round must be an object']
+    if value.get('status') not in (None, 'open', 'active', 'complete', 'abandoned'):
+        errors.append('research_round.status must be one of open, active, complete, abandoned')
+    for key in ('exclusions', 'existing_knowledge', 'collaborators'):
+        if key in value and (not isinstance(value[key], list)
+                             or not all(isinstance(item, str) for item in value[key])):
+            errors.append(f'research_round.{key} must be a list of strings')
+    for key in ('started', 'ended'):
+        if key in value and not (isinstance(value[key], str)
+                                 and DATE_RE.fullmatch(value[key])):
+            errors.append(f'research_round.{key} must be an ISO date (YYYY-MM-DD)')
+    for key in sorted(set(value) - {'name', 'question', 'scope', 'exclusions',
+                                    'existing_knowledge', 'collaborators', 'status',
+                                    'started', 'ended'}):
+        errors.append(f'research_round has unknown field {key!r}')
+    return errors
 
 
 def _validate_history(history):

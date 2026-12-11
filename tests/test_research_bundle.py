@@ -68,6 +68,56 @@ class TestResearchBundle(unittest.TestCase):
             self.assertEqual(caught.exception.code, mcp_server.INTERNAL_ERROR)
             self.assertIn('does not match', caught.exception.message)
 
+    def test_bundle_surfaces_review_challenge_sources_and_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self.build_site([
+                record(id='alpha', type='project', review_status='approved',
+                       title='Alpha project', summary='A project with claims.',
+                       verification='partially-verified',
+                       verification_note='Only the project page was read.',
+                       related=['gamma'],
+                       sources=[{'url': 'https://example.org/alpha',
+                                 'title': 'Alpha', 'revision': 'abc123'}],
+                       claims=[{'id': 'alpha-claim', 'text': 'Alpha makes a claim.',
+                                'review': {'status': 'confirmed', 'method': 'person',
+                                           'by': 'Reviewer', 'at': '2026-12-09',
+                                           'independent': True}}],
+                       evidence=[{'url': 'https://example.org/support', 'type': 'standard',
+                                  'stance': 'supports', 'claim': 'alpha-claim',
+                                  'summary': 'Supports it.', 'limitations': 'One region only.',
+                                  'visibility': 'public', 'review_status': 'approved'},
+                                 {'url': 'https://example.org/challenge', 'type': 'research',
+                                  'stance': 'challenges', 'claim': 'alpha-claim',
+                                  'summary': 'Challenges it.', 'quote': 'Not everywhere.',
+                                  'visibility': 'public', 'review_status': 'approved'},
+                                 {'url': 'https://example.org/private', 'type': 'research',
+                                  'stance': 'supports', 'claim': 'alpha-claim',
+                                  'summary': 'Private support.', 'visibility': 'private',
+                                  'review_status': 'approved'}]),
+                record(id='gamma', type='lesson', review_status='approved',
+                       title='Gamma lesson', summary='A related lesson.'),
+                record(id='question', type='question', review_status='approved',
+                       title='An open question', summary='Still open.',
+                       question_status='open'),
+                record(id='secret', type='resource', review_status='pending',
+                       title='Secret', summary='Must not appear.'),
+            ])
+            bundle = self.bundle(root, query='Alpha project', limit=5, depth=0)
+            self.assertEqual(bundle['reviewed_claims'],
+                             ['oln:test-node:claim:alpha:alpha-claim'])
+            self.assertEqual(bundle['counts']['challenging_evidence'], 1)
+            self.assertEqual(bundle['challenging_evidence'][0]['url'],
+                             'https://example.org/challenge')
+            self.assertEqual(bundle['verification']['records'],
+                             {'partially-verified': 1})
+            self.assertEqual(bundle['sources'][0]['revision'], 'abc123')
+            self.assertTrue(any('Only the project page was read.' == item['text']
+                                for item in bundle['limitations']))
+            self.assertTrue(any(item['id'] == 'gamma'
+                                for item in bundle['related_projects']))
+            self.assertNotIn('private', json.dumps(bundle))
+            self.assertNotIn('secret', json.dumps(bundle))
+
     def test_limits_are_clamped(self):
         with tempfile.TemporaryDirectory() as d:
             root = self.build_site([

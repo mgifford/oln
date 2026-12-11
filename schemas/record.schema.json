@@ -361,6 +361,87 @@
           "claim": {
             "type": "string",
             "description": "Id of the claim in this record that the evidence bears on."
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The relevant passage copied from the source. A quotation matching its source does not establish that the source is correct."
+          },
+          "locator": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Section heading, page number or other locator for the passage."
+          },
+          "accessed": {
+            "type": "string",
+            "format": "date",
+            "description": "Date the source was accessed for this evidence."
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8,64}$",
+            "description": "SHA-256 (or shorter prefix) of the captured source bytes, when a capture exists."
+          },
+          "last_checked": {
+            "type": "string",
+            "format": "date",
+            "description": "Date the source was last checked for change or availability."
+          },
+          "retrieval_status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "temporarily-unavailable",
+              "permanently-unavailable",
+              "restricted",
+              "not-checked"
+            ],
+            "description": "Current retrieval state. A temporary failure must not invalidate earlier evidence."
+          },
+          "revalidation": {
+            "type": "object",
+            "description": "Most recent deterministic comparison of the source against this evidence.",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "unchanged",
+                  "evidence-intact",
+                  "source-changed",
+                  "passage-changed",
+                  "passage-removed",
+                  "source-unavailable",
+                  "source-gone",
+                  "contradiction-found",
+                  "not-revalidated"
+                ]
+              },
+              "checked_at": {
+                "type": "string",
+                "format": "date"
+              },
+              "checked_by": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "deterministic-software",
+                  "person",
+                  "other"
+                ]
+              },
+              "note": {
+                "type": "string"
+              },
+              "previous_revision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         }
       }
@@ -679,6 +760,146 @@
                 "type": "string"
               }
             }
+          },
+          "review": {
+            "type": "object",
+            "description": "An independent review of this claim. Review is separate from record approval and from the record's verification.",
+            "required": [
+              "status",
+              "method",
+              "at",
+              "by"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "unreviewed",
+                  "confirmed",
+                  "qualified",
+                  "challenged",
+                  "rejected"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "deterministic-software",
+                  "ai-assisted",
+                  "other"
+                ]
+              },
+              "independent": {
+                "type": "boolean",
+                "description": "True only when the reviewer did not extract the claim and worked from the evidence, not the author's conclusion."
+              },
+              "by": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              },
+              "limitations": {
+                "type": "string"
+              },
+              "source_revision": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "description": "Optional record id of the question the review was answering."
+              },
+              "supersedes": {
+                "type": "string",
+                "description": "Optional id of the earlier review entry this one replaces."
+              },
+              "visibility": {
+                "type": "string",
+                "enum": [
+                  "public",
+                  "team",
+                  "private"
+                ],
+                "description": "Visibility of reviewer metadata (by, note, limitations). Status, method, independence and date are always part of the public review record."
+              }
+            },
+            "additionalProperties": false
+          },
+          "review_history": {
+            "type": "array",
+            "description": "Earlier claim reviews, kept when a later review replaces them so a significant revision stays traceable.",
+            "items": {
+              "type": "object",
+              "description": "An independent review of this claim. Review is separate from record approval and from the record's verification.",
+              "required": [
+                "status",
+                "method",
+                "at",
+                "by"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "unreviewed",
+                    "confirmed",
+                    "qualified",
+                    "challenged",
+                    "rejected"
+                  ]
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "deterministic-software",
+                    "ai-assisted",
+                    "other"
+                  ]
+                },
+                "independent": {
+                  "type": "boolean",
+                  "description": "True only when the reviewer did not extract the claim and worked from the evidence, not the author's conclusion."
+                },
+                "by": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "limitations": {
+                  "type": "string"
+                },
+                "source_revision": {
+                  "type": "string"
+                },
+                "question": {
+                  "type": "string",
+                  "description": "Optional record id of the question the review was answering."
+                },
+                "supersedes": {
+                  "type": "string",
+                  "description": "Optional id of the earlier review entry this one replaces."
+                },
+                "replaced_at": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
           }
         }
       }
@@ -706,6 +927,108 @@
           }
         }
       }
+    },
+    "upstream": {
+      "type": "object",
+      "description": "Provenance for material adapted or imported from an independently maintained project. Does not imply endorsement or a partnership.",
+      "required": [
+        "project",
+        "revision",
+        "ids"
+      ],
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "license_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "ids": {
+          "type": "object",
+          "description": "Original identifiers, for example {\"sources\": [\"...\"], \"points\": [\"p001\"]}."
+        },
+        "format": {
+          "type": "string"
+        },
+        "imported_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "content_hash": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "status": {
+          "type": "object",
+          "description": "Original verification, review or capture terminology, preserved verbatim. OLN never translates it into its own review status automatically.",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "research_round": {
+      "type": "object",
+      "description": "Optional structured research-round context. A round uses the existing question, experiment, lesson and evidence records; it is not a separate subsystem.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "existing_knowledge": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collaborators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "active",
+            "complete",
+            "abandoned"
+          ]
+        },
+        "started": {
+          "type": "string",
+          "format": "date"
+        },
+        "ended": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

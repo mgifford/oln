@@ -12,6 +12,7 @@ export const FILES = {
   federation: 'federation.json',
   resources: 'resources.json',
   claims: 'claims.json',
+  synonyms: 'search-synonyms.json',
   sources: 'sources.json',
   topics: 'topics.json',
   snapshot: 'snapshot.json',

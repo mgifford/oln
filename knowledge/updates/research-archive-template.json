@@ -1,0 +1,172 @@
+{
+  "record_id": "research-archive-template",
+  "status": "applied",
+  "base": "060039c1b3eeec8254dc66b2276239a0cb29c3701fbc6eae432e19c690351aed",
+  "base_status": "approved",
+  "created_at": "2026-12-09",
+  "origin": "fix-broken-links",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "sources": [
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template",
+        "title": "Research Archive Template repository",
+        "position": "The project README describes the archive and its tools.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e",
+        "role": "repository"
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/METHOD.md",
+        "title": "Method",
+        "position": "How research is done in the archive and what each file holds.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e"
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/AGENTS.md",
+        "title": "Instructions for AI agents",
+        "position": "The query-first workflow, independent checking rules and untrusted-data boundary.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e"
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/recapture.py",
+        "title": "recapture.py",
+        "position": "Fetches a page again, keeps a changed copy and tests each quotation.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e"
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/check_reports.py",
+        "title": "check_reports.py",
+        "position": "Checks report numbers and quotations against the facts sheet.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e"
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/eval_search.py",
+        "title": "eval_search.py",
+        "position": "Measures search against known-answer questions.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e"
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/LICENSE",
+        "title": "MIT licence",
+        "position": "MIT licence, copyright Dan Goodwin.",
+        "revision": "540083ad27bf6714876650100b4e146f596f823e",
+        "role": "documentation"
+      },
+      {
+        "url": "https://github.com/mgifford/oln",
+        "title": "Open Learning Network repository",
+        "position": "OLN repository: docs/ATTRIBUTION.md, docs/analysis/research-archive-comparison-2026-12-09.md and docs/ATTRIBUTED-LEARNING.md (2026-12-09 collaboration change).",
+        "revision": "working tree 2026-12-09 (resolves after merge)"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/LICENSE",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ra-maintained",
+        "summary": "The upstream licence file names Dan Goodwin and the MIT licence.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "quote": "Copyright (c) 2026 Dan Goodwin",
+        "locator": "LICENSE",
+        "content_hash": "6e37f4315394ff645f944be0621af650500ee4b9f59fcd88ab4267e3f35053fe",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/METHOD.md",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ra-method",
+        "summary": "The method document describes the layers and what each one contains.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "quote": "A summary says what a source is; its points say what it states.",
+        "locator": "Key points",
+        "content_hash": "2e4adb0839523f4977dfed1062fdf3797a6ce19d8dfd1d3add3a0deb728a7ddb",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/AGENTS.md",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ra-independent-check",
+        "summary": "The agent instructions make the checker distinct from the extractor.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "quote": "Do not mark your own points checked: hand the check to a person or to a fresh agent given only the point ids, never to yourself under another name.",
+        "locator": "Check and promote",
+        "content_hash": "77db423b4051a844df60b16bc5f95c4d47ad9d76d7ed880a1d4fb2bacef2f52f",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/recapture.py",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ra-recapture",
+        "summary": "The recapture tool tests every point quotation against the new copy.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "quote": "After a change, each key point of the source is tested against the new copy. Points whose quotation is no longer there are marked stale",
+        "locator": "Module docstring",
+        "content_hash": "1a7c279cd61039c4d694f4dcdf32cd04d63f63676eeb746f1d9506f2a3d742d1",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/check_reports.py",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ra-report-check",
+        "summary": "The report check is mechanical and names the facts it checks against.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "quote": "The check is mechanical. It catches a figure or quotation that is in no fact, or not in the fact cited for it.",
+        "locator": "Module docstring",
+        "content_hash": "61f35be251c57ba07f6bf8bcdfbcce00844c6a62ff2f91a6de4089fd2b3d0099",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/eval_search.py",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ra-eval",
+        "summary": "The evaluation format records expected ids and treats an empty list as no hits.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "quote": "An empty list means the search should return nothing",
+        "locator": "Module docstring",
+        "content_hash": "2b9ec8a7d5cdf997def0701cd31dc59d1f4c9c17237425fd498ad5df47711f68",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      },
+      {
+        "url": "https://github.com/mgifford/oln",
+        "type": "practice-guidance",
+        "stance": "supports",
+        "claim": "oln-adaptation",
+        "summary": "OLN records the upstream revision, licence and nature of each adaptation. The document is in the 2026-12-09 change and resolves after merge.",
+        "visibility": "public",
+        "review_status": "pending",
+        "accessed": "2026-12-09",
+        "retrieval_status": "not-checked",
+        "locator": "Attribution register",
+        "limitations": "Read at the pinned revision; not independently re-read by a second reviewer in OLN."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09",
+  "applied_at": "2026-12-09",
+  "applied_by": "Mike Gifford"
+}

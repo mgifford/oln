@@ -83,7 +83,7 @@ when the record asserts something checkable. `python3 scripts/oln.py validate` m
 - **Stable pages**: every approved record has `/records/<id>/` plus `index.json` and
   `index.md`; `/records/index.json` lists them. `/api/` is the human and agent entry point.
 - **Static files** at the site root: `resources.json` (records), `sources.json` (catalogue),
-  `federation.json` (manifest), `topics.json`, `changes.json`, `snapshot.json`,
+  `federation.json` (manifest), `topics.json`, `changes.json`, `snapshot.json`, `search-synonyms.json`,
   `server.json`, `server-card.json`, `discovery.json`, `llms.txt` and `agents.md`.
 - **MCP**, read-only, stdio: `python3 scripts/oln_mcp.py --root .`. Tools: `search_records`,
   `get_record`, `list_records`, `recent_changes`, `list_topics`, `list_sources`, `get_source`,
