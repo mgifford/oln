@@ -11,7 +11,7 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
   "updated_at": "2026-12-10",
   "licence": "Apache-2.0",
@@ -82,6 +82,16 @@
       "model": "Claude",
       "role": "read the licence file and README from a shallow clone, the DPG registry API and page where one exists, and the project home page at the maintainer's request, starting from the Open Care Commons software catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-10",
+      "by": "Mike Gifford",
+      "note": "",
+      "needs_review": true
     }
   ]
 }
