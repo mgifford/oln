@@ -1,0 +1,1660 @@
+[
+  {
+    "source": "oln:mgifford-oln:record:axe",
+    "target": "oln:mgifford-oln:record:oln-automated-checks-experiment",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 2.45378,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-ffda5b0730",
+        "label": "axe-core",
+        "frequency": 2,
+        "weight": 4.8642,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:accessibility",
+        "label": "Accessibility",
+        "frequency": 31,
+        "weight": 2.4971,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): axe-core"
+  },
+  {
+    "source": "oln:mgifford-oln:record:drupal-accessibility",
+    "target": "oln:mgifford-oln:record:drupal-core-lab",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.840335,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:accessibility",
+        "label": "Accessibility",
+        "frequency": 31,
+        "weight": 2.4971,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:drupal",
+        "label": "Drupal",
+        "frequency": 2,
+        "weight": 4.8642,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Drupal"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-compliance-model-disagreement",
+    "target": "oln:mgifford-oln:record:govstack-interchangeability-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.410523,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-0b45003ecd",
+        "label": "5.5 Specification Use",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-f792a9bbb6",
+        "label": "ARCH-ADR-7: Core and extensions",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.5 Specification Use, ARCH-ADR-7: Core and extensions"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-adapter-conformance-question",
+    "target": "oln:mgifford-oln:record:govstack-requirements-traceability-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.379384,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-c8d164ecfb",
+        "label": "5.3 Requirements Model",
+        "frequency": 4,
+        "weight": 4.3534,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.3 Requirements Model"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-adapter-conformance-question",
+    "target": "oln:mgifford-oln:record:govstack-compliance-model-disagreement",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.345737,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-0b45003ecd",
+        "label": "5.5 Specification Use",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.5 Specification Use"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-data-sovereignty-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.322709,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:medplum",
+    "target": "oln:mgifford-oln:record:openlmis",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.230202,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3a875b7f6c",
+        "label": "Digital Public Goods registry API",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Digital Public Goods registry API, OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.133905,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.7656,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:hapi-fhir",
+    "target": "oln:mgifford-oln:record:openlmis",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.127685,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3a875b7f6c",
+        "label": "Digital Public Goods registry API",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Digital Public Goods registry API, OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ehrbase",
+    "target": "oln:mgifford-oln:record:medplum",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.127344,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-adapter-conformance-question",
+    "target": "oln:mgifford-oln:record:govstack-compliance-evidence-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.077579,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b219a973da",
+        "label": "How to Submit Software",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): How to Submit Software"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ehrbase",
+    "target": "oln:mgifford-oln:record:hapi-fhir",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.024858,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-accessibility-sustainability-question",
+    "target": "oln:mgifford-oln:record:govstack-total-cost-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.023965,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a1266f95b6",
+        "label": "3. Evaluate Software and Service Providers",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 3. Evaluate Software and Service Providers"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-marketplace",
+    "target": "oln:mgifford-oln:record:govstack-total-cost-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.009095,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-19d7662ac1",
+        "label": "2. Collect Market Insights",
+        "frequency": 3,
+        "weight": 4.5766,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 2. Collect Market Insights"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-interchangeability-question",
+    "target": "oln:mgifford-oln:record:govstack-requirements-traceability-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.992024,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-fe9e6b001d",
+        "label": "5.2 Specification Model",
+        "frequency": 3,
+        "weight": 4.5766,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.2 Specification Model"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-governance-standards",
+    "target": "oln:mgifford-oln:record:openehr-data-sovereignty-fit",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.98323,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a12fce471f",
+        "label": "First Nations principles of OCAP®",
+        "frequency": 3,
+        "weight": 4.5766,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-a6f22b8d5a",
+        "label": "CARE Principles for Indigenous Data Governance",
+        "frequency": 2,
+        "weight": 4.8642,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): First Nations principles of OCAP®, CARE Principles for Indigenous Data Governance, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:medplum",
+    "target": "oln:mgifford-oln:record:openhim",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.977119,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3a875b7f6c",
+        "label": "Digital Public Goods registry API",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Digital Public Goods registry API"
+  },
+  {
+    "source": "oln:mgifford-oln:record:community-health-toolkit",
+    "target": "oln:mgifford-oln:record:sormas",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.940003,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 25,
+        "weight": 2.7047,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dhis2",
+    "target": "oln:mgifford-oln:record:ehrbase",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.939454,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ehrbase",
+    "target": "oln:mgifford-oln:record:ihris",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.939454,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dpg-maturity-assessment",
+    "target": "oln:mgifford-oln:record:govstack-upstream-contribution-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.914452,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-1c56a8454b",
+        "label": "DPG maturity self-assessment (DPGA)",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-ccf467d817",
+        "label": "Digital Public Goods Standard",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): DPG maturity self-assessment (DPGA), Digital Public Goods Standard"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-exchange-webinars",
+    "target": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.913751,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.7656,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:openehr",
+    "target": "oln:mgifford-oln:record:terminology-content-licensing",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.913253,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-94144983c7",
+        "label": "openEHR licensing changes policy (community consultation)",
+        "frequency": 2,
+        "weight": 4.8642,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-a97a87410a",
+        "label": "openEHR Specifications",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): openEHR licensing changes policy (community consultation), openEHR Specifications"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-interchangeability-question",
+    "target": "oln:mgifford-oln:record:govstack-standards-feedback-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.911051,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-f792a9bbb6",
+        "label": "ARCH-ADR-7: Core and extensions",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 16,
+        "weight": 3.1296,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ARCH-ADR-7: Core and extensions"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.907124,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.7656,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.893513,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.7656,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  },
+  {
+    "source": "oln:mgifford-oln:record:community-health-toolkit",
+    "target": "oln:mgifford-oln:record:dhis2",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.87286,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 25,
+        "weight": 2.7047,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:community-health-toolkit",
+    "target": "oln:mgifford-oln:record:ihris",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.87286,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 25,
+        "weight": 2.7047,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dhis2",
+    "target": "oln:mgifford-oln:record:sormas",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.87286,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 25,
+        "weight": 2.7047,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihris",
+    "target": "oln:mgifford-oln:record:sormas",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.87286,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-goods",
+        "label": "Digital public goods",
+        "frequency": 25,
+        "weight": 2.7047,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-lifecycle",
+    "target": "oln:mgifford-oln:record:govstack-standards-feedback-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.872272,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-30dc0d47a5",
+        "label": "GovSpecs 2.0 Strategy (2025-2027)",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 16,
+        "weight": 3.1296,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GovSpecs 2.0 Strategy (2025-2027)"
+  },
+  {
+    "source": "oln:mgifford-oln:record:dhis2",
+    "target": "oln:mgifford-oln:record:medplum",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.867188,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihris",
+    "target": "oln:mgifford-oln:record:medplum",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.867188,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ehrbase",
+    "target": "oln:mgifford-oln:record:openlmis",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.865026,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.5649,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 33,
+        "weight": 2.4365,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 59,
+        "weight": 1.8685,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-marketplace",
+    "target": "oln:mgifford-oln:record:govstack-shared-testing-infrastructure-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.85802,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b219a973da",
+        "label": "How to Submit Software",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 16,
+        "weight": 3.1296,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): How to Submit Software"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-accessibility-requirement-disagreement",
+    "target": "oln:mgifford-oln:record:govstack-total-cost-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.835658,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a1266f95b6",
+        "label": "3. Evaluate Software and Service Providers",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 3. Evaluate Software and Service Providers"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-compliance-model-disagreement",
+    "target": "oln:mgifford-oln:record:govstack-standards-feedback-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.832825,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-f792a9bbb6",
+        "label": "ARCH-ADR-7: Core and extensions",
+        "frequency": 5,
+        "weight": 4.1711,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ARCH-ADR-7: Core and extensions"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-accessibility-sustainability-question",
+    "target": "oln:mgifford-oln:record:govstack-upstream-contribution-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.827923,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a1266f95b6",
+        "label": "3. Evaluate Software and Service Providers",
+        "frequency": 6,
+        "weight": 4.0169,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 23,
+        "weight": 2.7848,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 3. Evaluate Software and Service Providers"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.824658,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 8,
+        "weight": 3.7656,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 9,
+        "weight": 3.6603,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-ai-commons-day-two",
+    "target": "oln:mgifford-oln:record:gdhf-2026-india-nha-abdm",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 0.811846,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-65ebb69579",
+        "label": "GDHF 2026 speakers",
+        "frequency": 4,
+        "weight": 4.3534,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-e521f93bbd",
+        "label": "GDHF 2026 programme",
+        "frequency": 4,
+        "weight": 4.3534,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:ai",
+        "label": "AI",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 27,
+        "weight": 2.6306,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 46,
+        "weight": 2.1127,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 74,
+        "weight": 1.6454,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 66,
+        "weight": 1.7582,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF 2026 speakers, GDHF 2026 programme"
+  }
+]

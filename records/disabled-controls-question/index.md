@@ -1,0 +1,31 @@
+# When should unavailable controls remain focusable?
+
+- Record: `disabled-controls-question`
+- Type: question
+- Review status: approved
+- Verification: unverified
+- Updated: 2026-11-30
+- Snapshot: `b33d09149c9b.dbb400aff311`
+
+Canonical page: <https://mgifford.github.io/oln/records/disabled-controls-question/>
+
+## Summary
+
+Compare native disabled controls and focusable aria-disabled controls in specific interaction contexts. This is an open research question, not a verified finding.
+
+## Sources and positions
+
+- [https://github.com/mikemai2awesome/agent-skills/blob/main/skills/frontend-a11y/SKILL.md](<https://github.com/mikemai2awesome/agent-skills/blob/main/skills/frontend-a11y/SKILL.md>)
+  - Prefers focusable unavailable non-submit controls.
+- [https://html.spec.whatwg.org/multipage/form-control-infrastructure.html\#enabling-and-disabling-form-controls:-the-disabled-attribute](<https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute>)
+  - Defines native disabled behavior; does not prescribe a universal design choice.
+
+## Next steps
+
+Compare keyboard navigation, activation prevention and screen reader behavior; seek professional and lived-experience feedback.
+
+## Cite this record
+
+Mike Gifford. "When should unavailable controls remain focusable." Mike Gifford \| Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/disabled-controls-question/
+
+Stable identifier: `disabled-controls-question`

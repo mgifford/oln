@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><head><script>/* Inline this small bootstrap in the shared head before stylesheet/paint. */
+(function () {
+  var mode = 'system';
+  try {
+    var value = localStorage.getItem('oln.theme');
+    if (value === 'light' || value === 'dark') mode = value;
+  } catch (_) {}
+  var root = document.documentElement;
+  root.dataset.themeMode = mode;
+  // System is the absence of data-theme: the CSS media query follows the device.
+  if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+}());
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="How this node is governed: review, evidence, privacy, licensing and AI."><meta name="author" content="Mike Gifford"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="Mike Gifford | Open Learning Network"><meta property="og:title" content="Governance"><meta property="og:description" content="How this node is governed: review, evidence, privacy, licensing and AI."><meta property="og:locale" content="en"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Governance"><meta name="twitter:description" content="How this node is governed: review, evidence, privacy, licensing and AI."><link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="icon" href="brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="brand/apple-touch-icon.png" sizes="180x180"><meta property="og:image" content="https://mgifford.github.io/oln/brand/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Open Learning Network. Connect knowledge. Share evidence. Learn together."><meta name="twitter:image" content="https://mgifford.github.io/oln/brand/social.png"><meta name="twitter:image:alt" content="Open Learning Network. Connect knowledge. Share evidence. Learn together."><link rel="canonical" href="https://mgifford.github.io/oln/governance.html"><meta property="og:url" content="https://mgifford.github.io/oln/governance.html"><link rel="sitemap" type="application/xml" href="sitemap.xml"><title>Governance</title><style>:root {
+  color-scheme: light;
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --soft: #EAF1F8;
+  --text: #182C40;
+  --muted: #3D5166;
+  --accent: #244B80;
+  --on-accent: #FFFFFF;
+  --border: #75879A;
+  --line: #C3D0DC;
+  --focus: #865000;
+  --highlight: #FFE6A0;
+  --highlight-text: #302200;
+  --warn: #FFF4D9;
+  --warn-text: #664200;
+  --teal: #176B60;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --bg: #101A26;
+  --surface: #192837;
+  --soft: #22384C;
+  --text: #EAF1F8;
+  --muted: #B9CADB;
+  --accent: #A8C9F7;
+  --on-accent: #142D4C;
+  --border: #8CA4BA;
+  --line: #43596E;
+  --focus: #FFD17A;
+  --highlight: #765009;
+  --highlight-text: #FFF4D9;
+  --warn: #3C301C;
+  --warn-text: #FFE2A0;
+  --teal: #8DDCCC;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --soft: #EAF1F8;
+  --text: #182C40;
+  --muted: #3D5166;
+  --accent: #244B80;
+  --on-accent: #FFFFFF;
+  --border: #75879A;
+  --line: #C3D0DC;
+  --focus: #865000;
+  --highlight: #FFE6A0;
+  --highlight-text: #302200;
+  --warn: #FFF4D9;
+  --warn-text: #664200;
+  --teal: #176B60;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101A26;
+  --surface: #192837;
+  --soft: #22384C;
+  --text: #EAF1F8;
+  --muted: #B9CADB;
+  --accent: #A8C9F7;
+  --on-accent: #142D4C;
+  --border: #8CA4BA;
+  --line: #43596E;
+  --focus: #FFD17A;
+  --highlight: #765009;
+  --highlight-text: #FFF4D9;
+  --warn: #3C301C;
+  --warn-text: #FFE2A0;
+  --teal: #8DDCCC;
+}
+
+:root { --reading-width: 72ch; --layout-width: 1200px; --radius: .5rem; --target: 44px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button, input, select { font: inherit; }
+button { min-height: var(--target); }
+[hidden] { display: none !important; }
+mark { background: var(--highlight); color: var(--highlight-text); }
+.theme-control { display: inline-flex; align-items: center; gap: .15rem; padding: .2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.theme-label { font-size: .82rem; font-weight: 650; color: var(--muted); padding-inline: .2rem .1rem; }
+.theme-mode-btn { min-width: var(--target); min-height: var(--target); padding: .3rem .55rem; border: 1px solid transparent; border-radius: calc(var(--radius) - .15rem); background: transparent; color: var(--muted); font: inherit; font-size: .82rem; cursor: pointer; }
+.theme-mode-btn:hover { background: var(--soft); color: var(--text); }
+.theme-mode-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.theme-mode-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.theme-warning { flex-basis: 100%; max-width: 14rem; margin: .15rem 0 0; padding: .3rem .45rem; border: 1px solid var(--warn-text); border-radius: .35rem; background: var(--warn); color: var(--warn-text); font-size: .78rem; line-height: 1.3; overflow-wrap: anywhere; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+@media (prefers-contrast: more) { .theme-control { border-width: 2px; } }
+@media (forced-colors: active) { .theme-control { border: 1px solid ButtonText; } .theme-mode-btn[aria-pressed="true"] { outline: 2px solid Highlight; } :focus-visible { outline-color: Highlight; } mark { outline: 1px solid Highlight; } }
+@media print { .theme-control { display: none; } body { background: white; color: black; } a { color: black; } }
+*{box-sizing:border-box}html{scroll-padding-block-start:1.5rem}[id]{scroll-margin-block-start:1.5rem}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:1rem/1.6 system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}main{flex:1 0 auto}@media (min-width:48rem){body{font-size:1.0625rem}}.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1rem,4vw,3.5rem)}.skip{position:absolute;left:1rem;top:-6rem;z-index:30;padding:.7rem 1rem;border:2px solid var(--accent);border-radius:.5rem;background:var(--surface);color:var(--text);text-decoration:none}.skip:focus{top:1rem}a{overflow-wrap:anywhere;color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(2rem,4.2vw,3rem);margin:0}h2{font-size:clamp(1.35rem,2.1vw,1.6rem);margin-block:2.5rem .9rem}h3{font-size:1.15rem;margin-block:1.6rem .5rem}h4{font-size:1rem;margin-block:1.25rem .4rem}p{margin-block:0 1rem}code{font-size:.92em;background:var(--soft);padding:.1em .35em;border-radius:.3rem;overflow-wrap:anywhere}pre{overflow-x:auto;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}.site-header{background:var(--surface);border-block-end:1px solid var(--line)}.header-bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand theme" "nav nav";align-items:center;gap:.4rem 1rem;padding-block:.9rem}@media (min-width:56rem){.header-bar{grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav theme";gap:1.5rem}}.brand{grid-area:brand;display:inline-flex;align-items:center;gap:.65rem;color:var(--text);font-weight:650;text-decoration:none;min-width:0;overflow-wrap:normal}@media (max-width:36rem){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.brand-mark{display:grid;place-items:center;flex:none;white-space:nowrap;width:2.3rem;height:2.3rem;border-radius:.7rem;background:var(--accent);color:var(--on-accent);font-size:.75rem;font-weight:750;letter-spacing:.03em}.brand-name{font-size:1.05rem;line-height:1.2}.site-nav{grid-area:nav;min-width:0}.site-nav ul{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0;padding:0}.site-nav a{display:inline-block;padding:.4rem .5rem;border-radius:.5rem;color:var(--muted);font-size:.92rem;font-weight:550;text-decoration:none;white-space:nowrap}.site-nav a:hover{background:var(--soft);color:var(--text)}.site-nav a[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:700}.header-tools{grid-area:theme;display:flex;align-items:center;gap:.5rem;justify-self:end;flex-wrap:wrap}.theme-control{flex-wrap:wrap;max-width:100%;max-width:min(16rem,100%)}@media (max-width:36rem){.header-bar{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "theme"}.header-tools{justify-self:start}}.repo-link{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);color:var(--text);text-decoration:none}.repo-link:hover{background:var(--soft);color:var(--accent)}.repo-mark{display:block}.page-head{padding-block:clamp(1.75rem,4vw,3.25rem) clamp(1rem,2.5vw,1.75rem)}.page-head h1{max-width:28ch}.page-head h1::before{content:"";display:block;width:2.5rem;height:.3rem;border-radius:1rem;background:var(--teal);margin-block-end:1rem}.lede{font-size:clamp(1.05rem,1.7vw,1.3rem);color:var(--muted);max-width:70ch;margin:.85rem 0 0}.audience{font-size:.85rem;color:var(--muted);margin:.9rem 0 0}.breadcrumb{font-size:.88rem;color:var(--muted);margin:0 0 .75rem}.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}.breadcrumb li+li::before{content:"/";color:var(--border);padding-inline-end:.4rem}.page-body{padding-block-end:clamp(2.5rem,6vw,4.5rem)}.page-body p,.page-body ul,.page-body ol,.page-body pre,.page-body blockquote,.page-body dl{max-width:74ch}.page-body>ul,.page-body>ol{padding-inline-start:1.2rem}.page-body ul,.page-body ol{padding-inline-start:1.2rem}.stats{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin:0 0 2rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);font-size:.95rem;color:var(--muted)}.stats strong{font-size:1.3rem;color:var(--text);margin-inline-end:.25rem}.discovery-strip{margin-block:2rem 0}.page-body ul.discovery-links{display:grid;gap:.6rem;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));max-width:none}.discovery-links a{display:block;height:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);text-decoration:none}.discovery-links a:hover{border-color:var(--accent)}.discovery-links strong{display:block;color:var(--text)}.discovery-links a:hover strong{color:var(--accent)}.discovery-links span{display:block;color:var(--muted);font-size:.82rem}.topics{margin-block:2.5rem 0}.page-body ul.topic-grid{display:grid;gap:.8rem;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));max-width:none}.topic-card{height:100%;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--surface)}.topic-card h3{margin:0 0 .35rem;font-size:1.05rem}.topic-card h3 a{text-decoration:none}.topic-card h3 a:hover{text-decoration:underline}.topic-card p{margin:0 0 .5rem;font-size:.92rem;color:var(--muted)}.topic-card .meta{margin:0;font-size:.82rem;color:var(--muted)}.page-body ul.related-topics{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1rem;padding:0;max-width:none}.related-topics a{display:inline-block;padding:.35rem .65rem;border:1px solid var(--line);border-radius:2rem;background:var(--surface);text-decoration:none;font-size:.9rem}.related-topics a:hover{border-color:var(--accent);color:var(--accent)}section[data-type]{margin-block-start:2.5rem}section[data-type]>h2{display:flex;align-items:center;gap:.7rem}section[data-type]>h2::before{content:"";width:.35rem;height:1.1em;border-radius:1rem;background:var(--teal);flex:none}@media (min-width:48rem){section[data-type]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}section[data-type]>h2,section[data-type]>p{grid-column:1/-1}}@media (min-width:72rem){section[data-type]{grid-template-columns:repeat(3,minmax(0,1fr))}}section[data-type]>article{position:relative;margin:0;padding:1.15rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;box-shadow:0 1px 2px rgb(16 26 38 / .05);min-width:0}section[data-type]>article:hover{border-color:var(--border)}section[data-type]>article>h3{margin:0 0 .4rem;font-size:1.1rem}section[data-type]>article .meta{font-size:.8rem;line-height:1.5}section[data-type]>article ul{padding-inline-start:1.1rem;font-size:.92rem}.record-layout{display:grid;gap:2rem;align-items:start}@media (min-width:60rem){.record-layout{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}.record-layout>nav{padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;font-size:.92rem}.record-layout>nav h2{margin:0 0 .5rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.record-layout>nav ol{margin:0;padding-inline-start:1.1rem}.record-layout>nav li+li{margin-block-start:.3rem}.record-main{max-width:74ch;min-width:0}.record-main>article{border:0;padding:0}.record-main h2{padding-block-start:1.6rem;border-block-start:1px solid var(--line);margin-block-start:2rem}.record-main .meta{font-size:.88rem;color:var(--muted)}.record-main figure{margin:1.5rem 0}.record-main img{max-width:100%;height:auto;border-radius:.7rem}.needs-review{border:2px solid var(--warn-text);background:var(--warn);color:var(--warn-text);border-radius:.6rem;padding:.7rem .9rem}.library,.library *{min-width:0}.library,.library h2,.library h3,.library p,.library a,.library li,.record-list,.record-list li,.record-list a{overflow-wrap:anywhere}.record-list{list-style:none;margin:0;padding:0}.record-list li{padding:1rem 1.1rem;margin-block-start:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem}.claim-evidence{list-style:none;margin:.5rem 0 0;padding:0;max-width:none}.claim-evidence li{margin-block-start:.4rem;padding:.55rem .7rem;background:var(--soft);border-radius:.5rem}.claim-evidence .meta{display:block;font-size:.82rem;color:var(--muted)}.record-list dl{margin:.5rem 0 0}.record-list dt{font-weight:650;margin-block-start:.5rem}.record-list dd{margin:.1rem 0 0;color:var(--muted)}.home-search{display:grid;grid-template-columns:1fr auto;gap:.5rem .75rem;align-items:end;margin-block:2rem;padding:clamp(1.1rem,3vw,1.75rem);background:var(--surface);border:1px solid var(--border);border-radius:1rem;box-shadow:0 2px 10px rgb(16 26 38 / .05)}.home-search h2{grid-column:1/-1;margin:0 0 .25rem;font-size:1.3rem}.home-search label{grid-column:1/-1;font-weight:650;font-size:.9rem}.home-search input{grid-column:1;min-width:0;min-height:var(--target);padding:.6rem .8rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg);color:var(--text);font:inherit}.home-search button{grid-column:2;min-height:var(--target);padding:.6rem 1.1rem;border:1px solid transparent;border-radius:.6rem;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:650;cursor:pointer}.home-search p{grid-column:1/-1;margin:.25rem 0 0;font-size:.9rem;color:var(--muted)}@media (max-width:36rem){.home-search{grid-template-columns:1fr;padding:.8rem}.home-search input,.home-search button{grid-column:1;min-width:0;justify-self:stretch}.home-search button{padding-inline:.8rem}}#search-form{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-block:0 1.5rem;padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem}#search-form label{font-weight:650;font-size:.9rem}#search-form input,#search-form select{min-height:var(--target);padding:.5rem .7rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--text);font:inherit}#search-form button{min-height:var(--target);padding:.5rem 1.1rem;border:0;border-radius:.55rem;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:650;cursor:pointer}#filters{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-block:1.5rem 0;padding:.9rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem}#filters label{font-weight:600;font-size:.9rem}#filters input,#filters select{min-height:var(--target);padding:.45rem .7rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:var(--text);font:inherit}#search-status{color:var(--muted);font-size:.92rem}table{border-collapse:collapse;width:100%;margin-block:1rem}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:3px}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:start;vertical-align:top}@media (max-width:36rem){th,td{padding:.35rem .4rem}}th{background:var(--soft)}blockquote{margin:1.5rem 0;padding:.6rem 1rem;border-inline-start:.3rem solid var(--teal);color:var(--muted)}hr{border:0;border-block-start:1px solid var(--line);margin-block:2rem}button{font:inherit;min-height:var(--target);padding:.5rem .9rem;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);color:var(--text);cursor:pointer}input,select,textarea{font:inherit;max-width:100%}input:not([type=checkbox]):not([type=radio]),select,textarea{padding:.5rem .65rem;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);color:var(--text)}.site-footer{border-block-start:1px solid var(--line);background:var(--surface);padding-block:2.5rem;font-size:.9rem;color:var(--muted)}.site-footer p{margin-block:0 .5rem}.footer-intro{max-width:70ch;color:var(--text)}.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:1.5rem;margin-block:1.5rem}.footer-group h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:0 0 .5rem}.footer-group ul{list-style:none;margin:0;padding:0}.footer-group li+li{margin-block-start:.35rem}.footer-group a{color:var(--text);text-underline-offset:.15em}.footer-group a[aria-current="page"]{font-weight:700;text-decoration:none}.footer-data{max-width:74ch}mark{background:var(--highlight);color:var(--highlight-text);padding:.05em .2em;border-radius:.2rem}@media (forced-colors:active){.site-nav a[aria-current="page"],.footer-group a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px}}@media (prefers-contrast:less){section[data-type]>article,.home-search,.discovery-links a{box-shadow:none}}@media (prefers-contrast:custom){:root,:root[data-theme],:root:not([data-theme="light"]){--bg:Canvas;--surface:Canvas;--soft:Canvas;--text:CanvasText;--muted:CanvasText;--accent:LinkText;--on-accent:Canvas;--border:CanvasText;--line:CanvasText;--focus:Highlight;--highlight:Mark;--highlight-text:MarkText;--warn:Canvas;--warn-text:CanvasText;--teal:CanvasText}}@media print{:root,:root[data-theme],:root:not([data-theme="light"]){color-scheme:light!important;--bg:#fff;--surface:#fff;--soft:#f2f2f2;--text:#000;--muted:#333;--accent:#000;--on-accent:#fff;--border:#000;--line:#999;--focus:#000;--highlight:#FFE6A0;--highlight-text:#302200;--warn:#FFF4D9;--warn-text:#664200;--teal:#176B60}.site-header,.site-footer,.theme-control,.skip{display:none}body{background:#fff;color:#000}a{color:#000}.page-head,.page-body{padding:0}}</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="index.html"><img class="brand-mark" src="brand/favicon.svg" alt="" width="40" height="40"><span class="brand-name">Open Learning Network</span></a><nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="search.html">Search</a></li><li><a href="explore.html">Explore</a></li><li><a href="learning.html">Learning</a></li><li><a href="contribute.html">Contribute</a></li><li><a href="about.html">About</a></li></ul></nav><div class="header-tools"><!-- Three-state theme control. theme.js reveals it; the head bootstrap sets the theme before paint. -->
+<div class="theme-control" id="theme-selector" role="group" aria-labelledby="theme-label" aria-describedby="theme-help" hidden>
+  <span class="theme-label" id="theme-label">Theme</span>
+  <button class="theme-mode-btn" type="button" data-theme-value="system" aria-pressed="false">System</button>
+  <button class="theme-mode-btn" type="button" data-theme-value="light" aria-pressed="false">Light</button>
+  <button class="theme-mode-btn" type="button" data-theme-value="dark" aria-pressed="false">Dark</button>
+  <p class="visually-hidden" id="theme-help">Changes are saved on this device. System follows your device colour setting; choose it to reset.</p>
+  <p class="visually-hidden" id="theme-status" role="status"></p>
+  <p class="theme-warning" id="theme-warning" hidden></p>
+</div>
+<a class="repo-link" href="https://github.com/mgifford/oln" target="_blank" rel="noopener" aria-label="Repository on GitHub (external site, opens in a new tab)"><svg class="repo-mark" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div></div></header><main id="main" tabindex="-1"><div class="wrap page-head"><h1>Governance</h1><p class="lede">How this node decides what to publish, what it will not publish, and how review differs from verification.</p><p class="audience">Reviewed public knowledge. Open questions are not established findings.</p></div><div class="wrap page-body"><p>This node is currently one person's public record of what they have learned; the wider network is still aspirational. These are the rules the node holds itself to.</p><p>This node owns its knowledge and chooses its peers independently. Contributions are proposals until a maintainer reviews them: public availability does not imply permission to redistribute source content.</p>
+<h2>Ownership</h2>
+<p><code>config/ownership.json</code> records which files are shared software and which belong to this node. Shared software must not contain this node's identity, domain or opinions.</p>
+<h2>Accessibility</h2>
+<p>Public pages target WCAG 2.2 Level AA and actively pursue applicable Level AAA criteria. Accessibility also includes usability, inclusive design, personalisation and research with disabled people. Authoring interfaces and content-generating systems should apply ATAG 2.0 principles, and sustainability work draws on the W3C Web Sustainability Guidelines. WCAG 2.2 builds on 2.1 and 2.0; they are not competing standards. Automated checks are evidence about specific criteria, never a conformance claim. The full policy is in <code>docs/ACCESSIBILITY.md</code>; the public page is <code>/accessibility.html</code>.</p>
+<h2>Contribution and review</h2>
+<ul><li>Contributions arrive through the public issue form. Do not submit private, confidential or personal information; issues are public.</li><li>A record is published only when <code>visibility</code> is <code>public</code> and <code>review_status</code> is <code>approved</code>. The reviewer records the decision in <code>review_history</code>, naming themselves.</li><li>Before approving, the reviewer checks the source is real and reachable, the summary matches what the source says, the licence and redistribution position are known, the AI processing permission is known, and nothing private is included.</li><li>A maintainer may publish a record before that review with <code>approve &lt;id&gt; --needs-review</code>. The page then says "Needs review" and the exported record carries <code>needs_review: true</code>, so readers and agents can see the checks above are not done. This is a statement to readers about review, like <code>verification</code>, not a workflow instruction. After the full review, approving the record again without the flag clears the label and appends a decision to <code>review_history</code>; the content does not change.</li><li>A review decision may cover a batch: one <code>approve</code> call can publish several records or apply several staged updates, and the note records what the batch was. Batching does not make <code>needs_review</code> mean anything weaker; it still says the checks above are not done.</li><li><code>python3 scripts/oln.py approve</code> refuses records that fail validation, are not public, or have no summary. <code>approve</code>, <code>reject</code> and <code>review-source</code> also refuse to run until <code>--reviewer</code> or <code>$OLN_REVIEWER</code> names the person deciding.</li></ul>
+<h2>Published content is immutable between reviews</h2>
+<p>An approved record is the published version. It is not rewritten by an import, a draft or a script: a change is staged in <code>knowledge/updates/</code>, reviewed, and applied as a decision that appends to <code>review_history</code>. A staged update that no longer matches the record it was prepared against returns to review rather than being applied.</p>
+<p>Editorial workflow state — "edit the auto-generated summary", "needs a rewrite" — is not public content. It belongs in the review queue or the <code>summary_status</code> field, never in <code>next_steps</code> or <code>summary</code>.</p>
+<h2>Evidence</h2>
+<ul><li>Publication approval is not verification. <code>review_status</code> records that a person allowed the text to be published; <code>verification</code> records how far the claim was checked. Never describe a record as verified because it was approved.</li><li>A record above <code>unverified</code> needs evidence and a note stating what was and was not checked. Name the limitation even when it weakens the record.</li><li>Evidence types are a closed list. Do not invent a type to avoid deciding what kind of evidence you have.</li><li>Keep each source's position separate. Do not merge positions into a single conclusion.</li><li>Never fabricate evidence, dates, authors, licences or verification status. Absent metadata is recorded as absent.</li><li>Automated tool output is candidate evidence, never a conformance verdict. Record tool and version when reporting an experiment.</li><li>Lived experience is recorded as lived experience. Professional assessment is recorded as professional assessment. Neither is simulated.</li></ul>
+<h2>Questions, experiments and reflection</h2>
+<ul><li>A question's <code>question_status</code> is a claim about the question, not about the certainty of any answer. Answering one requires an experiment or evidence, not a change of label.</li><li>An experiment records what was expected before what was observed, and states its limitations. A result of <code>supported</code> means the observation matched the hypothesis under the recorded method; it does not mean the wider claim is true.</li><li>Reflection is an inventory. Do not present a reflection digest as a finding, and do not let activity — records added, sources checked — stand in for learning.</li></ul>
+<h2>Disagreement</h2>
+<p>Preserve disagreement rather than manufacturing consensus. Use the <code>relationship</code> field to say whether a record agrees, extends, increases specificity, varies by context, contradicts or is unresolved. An unresolved question may be published as a question; it must not be dressed as a finding.</p>
+<h2>Not a sales channel</h2>
+<p>This node shares learning, not business development material.</p>
+<ul><li>Records cite independent, open or standards sources. Do not link vendor sales pages, product demos, pricing, or company marketing blogs.</li><li>Commercial and proprietary systems may be referenced only through independent evidence: oversight reports, audits, peer-reviewed research or public procurement notices.</li><li>Never record contacts, customer or prospect names, relationship history, pipeline, pricing, bids, or RFP/RFI response material. Those belong in private business systems, not here.</li><li>A link to an open-source project's own site is fine. A link to a company selling the product is not.</li><li>This node does not link to X (Twitter), Grok or Grokipedia. The validator rejects a record containing one, the importer skips it, and <code>promote</code> refuses a draft whose sources include one. The ban is a validation rule, not a matter of remembering.</li></ul>
+<p>Automated checks warn about email addresses and phone numbers in public fields, and <code>promote</code> refuses a draft whose public text contains them. Those checks catch accidents, not judgement: the reviewer is responsible for the rule above.</p>
+<h2>Audiences</h2>
+<p>Scopes are <code>public</code>, <code>team</code> and <code>private</code>, and the build includes a record only in an audience at or above its scope. Only the public build writes to <code>site/</code> and produces a federation manifest. A team or private build belongs in <code>local/build/</code>, never in this repository's published directory.</p>
+<p>A non-public record must not be committed to this public repository, because the repository is the boundary and the build filter is not. A team node keeps its knowledge in a private repository and runs the same code there.</p>
+<h2>Privacy</h2>
+<p>This repository is public. Private collections belong in a separate repository or in <code>local/</code>, which is gitignored. Public-export filtering is an additional safeguard, not a confidentiality boundary: anything committed here should be assumed publishable. Do not publish participant identities or identifiable data without documented consent.</p>
+<h2>Screenshots and images</h2>
+<ul><li>A screenshot must have alt text that says what it shows, not "screenshot". <code>attach</code> refuses an image without it.</li><li>Never publish identifiable patients, clients, participants or colleagues without documented consent. Crop, blur or do not publish.</li><li>Conference slides are usually the speaker's copyright. Photograph or attach only what you have permission to share, and credit the source in the caption.</li><li>Review every image for incidental personal data before approval: names in a header bar, a browser profile, a notification, a patient banner.</li><li>Images live in <code>media/</code>, are served from the node's own site, and are never fetched from a third party at page load. The build copies only images that a published record references.</li><li><code>attach</code> removes EXIF, XMP, IPTC and text metadata (location, device, capture time) from JPEG and PNG before the file is stored. It refuses a JPEG that EXIF rotates and a WebP carrying metadata: save a clean copy and attach that. Visible content still needs review.</li><li>Text recognised from a photograph is a draft, not a quotation. Check it against the slide before repeating it, and treat any name it picked up as personal data.</li></ul>
+<h2>Licensing</h2>
+<p>Software is AGPL-3.0-only; records, annotations and compiled descriptions are CC-BY-SA-4.0. The content licence covers original text only. Linked sources keep their own licences, and the licence grants no right to copy or quote their content.</p>
+<p>Publish links and original annotations by default. Do not copy source content whose licence does not permit redistribution. A record's <code>licence</code> field describes the described content, not this repository.</p>
+<h2>AI processing</h2>
+<p>There is no AI provider yet. <code>ai_processing</code> records whether a record may be sent to one. When a provider is added, <code>deny</code> must be enforced before any request, and generated text must be labelled as generated. AI output never approves, publishes or settles a disagreement.</p>
+<h2>Tracked sources</h2>
+<p>A registered source is not automatically trusted or endorsed. Detecting a new revision is not the same as reviewing it: the reviewed revision is recorded separately, and a change creates a review task rather than a record. Nothing is imported, quoted or summarised automatically, and a source's licence is recorded at review time rather than assumed.</p>
+<h2>AI assistance</h2>
+<ul><li>A model may draft a record, a summary or an analysis. A person reviews and approves it.</li><li>Disclose the assistance in <code>assisted_by</code> on the record: tool, model and role. The page shows it as "AI-assisted".</li><li>A model must not supply evidence, invent a source, claim verification, or approve a record.</li><li>Approval still means a person published the text; it does not mean the text is verified.</li><li><code>ai_processing</code> on a record remains a permission for future runtime use. No runtime AI is configured (<code>ai.provider: none</code>).</li></ul>
+<h2>Terminology</h2>
+<ul><li>Use <strong>Indigenous</strong> in this node's own words. Name the specific Nation or community when known.</li><li>Never use "Eskimo"; use Inuit, and Inuktut or Inuktitut for the language.</li><li>"Tribal" is acceptable for US Tribal Nations as legal or political entities, not as a general descriptor. "Indian" stays inside official names and quotations.</li><li>Quote a source's title as its author wrote it, and write positions in our own words. See <code>docs/TERMINOLOGY.md</code>.</li></ul>
+<h2>Federation</h2>
+<ul><li>Import is a proposal. A received record is pending until a maintainer here approves it; a peer's approval does not transfer.</li><li>Provenance is recorded and never overwritten: peer, record id, revision and import date.</li><li>Annotations are local. Do not edit the originating node's text, and do not import its annotations as if they were ours; they arrive as readings attributed to that node.</li><li>A difference between readings is tracked with <code>reconciliation</code>: <code>open</code> while it is being worked through, then <code>converged</code> or <code>accepted-divergence</code> with a note. Do not leave a difference open indefinitely merely because it is uncomfortable, and do not mark one converged without saying what changed.</li><li>A bundle's hash detects corruption, not a malicious sender; review what you import.</li><li>Unsubscribing removes only that peer's records. It does not touch local knowledge.</li></ul>
+<p>Peers are opt-in and independently chosen. Nothing is inherited from an upstream template. A registered source or peer is not automatically trusted or endorsed. Imported material keeps its provenance, and a peer's annotation never overwrites another community's.</p>
+<h2>Retention</h2>
+<p><code>review_history</code> is append-only. Corrections are recorded as new entries rather than by editing past decisions. Removing a published record is a governance decision, not a cleanup task.</p>
+<h2>Upstream</h2>
+<p>Prefer contributing an improvement to the original project over a private workaround. Where this node diverges deliberately, record why and what would remove the divergence.</p><p class="meta">The authoritative source is <a href="https://github.com/mgifford/oln/blob/main/governance/GOVERNANCE.md">governance/GOVERNANCE.md</a> in the repository (external).</p></div></main><footer class="site-footer"><div class="wrap"><p class="footer-intro">An open, review-gated knowledge library. Every approved record names its sources; approval is not verification.</p><nav class="footer-nav" aria-label="Footer"><div class="footer-group"><h2>This site</h2><ul><li><a href="about.html">About</a></li><li><a href="about.html#how-this-site-works">How this site works</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="governance.html" aria-current="page">Governance and review</a></li><li><a href="contribute.html">Contribute</a></li></ul></div><div class="footer-group"><h2>Use the knowledge</h2><ul><li><a href="api/index.html">MCP, API and data access</a></li></ul></div><div class="footer-group"><h2>Source</h2><ul><li><a href="https://github.com/mgifford/oln">Source code on GitHub</a></li></ul></div></nav><p class="footer-data">Read-only MCP tools and files are available for people and AI agents. No account and no tracking.</p><p>Software is AGPL-3.0-only. Records, annotations and the compiled descriptions are CC BY-SA 4.0. Linked third-party sources keep their own licences; see the governance page.</p><p>Targets WCAG 2.2 AA. No conformance claim is made.</p></div></footer><script>'use strict';
+// Three-state theme control, following the OCC pattern: the inline head script sets
+// the theme before paint; this file wires the group of buttons.
+(function () {
+  var KEY = 'oln.theme';
+  var modes = ['system', 'light', 'dark'];
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.theme-mode-btn'));
+  var selector = document.querySelector('#theme-selector');
+  var status = document.querySelector('#theme-status');
+  var warning = document.querySelector('#theme-warning');
+
+  function stored() {
+    try {
+      var value = localStorage.getItem(KEY);
+      return modes.indexOf(value) !== -1 ? value : 'system';
+    } catch (e) { return 'system'; }
+  }
+
+  function message(text, isWarning) {
+    if (status) status.textContent = text;
+    if (warning) {
+      warning.textContent = isWarning ? text : '';
+      warning.hidden = !isWarning;
+    }
+  }
+
+  function apply(mode) {
+    root.setAttribute('data-theme-mode', mode);
+    // System is the absence of data-theme, so the CSS media query keeps following
+    // the device even if this script fails after the first paint.
+    if (mode === 'system') {
+      root.removeAttribute('data-theme');
+    } else {
+      root.setAttribute('data-theme', mode);
+    }
+    for (var i = 0; i < buttons.length; i++) {
+      var pressed = buttons[i].getAttribute('data-theme-value') === mode;
+      buttons[i].setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === 'system') {
+        localStorage.removeItem(KEY);
+        message('Theme reset to follow your device setting.', false);
+      } else {
+        localStorage.setItem(KEY, mode);
+        message('Theme saved on this device.', false);
+      }
+    } catch (e) {
+      if (mode === 'system') {
+        message('Theme reset for this page, but the saved preference could not be cleared.', true);
+      } else {
+        message('Theme applied for this page but could not be saved.', true);
+      }
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var mode = button.getAttribute('data-theme-value');
+      save(mode);
+      apply(mode);
+    });
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === KEY || event.key === null) apply(stored());
+  });
+
+  if (selector) selector.hidden = false;
+  apply(stored());
+}());
+</script></body></html>

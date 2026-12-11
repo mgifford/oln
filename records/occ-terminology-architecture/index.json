@@ -1,0 +1,145 @@
+{
+  "id": "occ-terminology-architecture",
+  "type": "question",
+  "title": "Can OCC's terminology layer be met by OCL, Snowstorm, or both?",
+  "summary": "OCC's terminology block requires a FHIR terminology service with $lookup, $validate-code and $expand, and lists OCL and Snowstorm as candidates. OCL meets those plus $translate but lacks $subsumes and ECL; Snowstorm meets those plus $subsumes and ECL but is SNOMED-centric. OCC's catalogue does not list CIEL, OpenMRS, OpenSRP or OpenHIE, and OCL's hosted API now requires authentication. The claim that both servers are required is an architectural hypothesis, not an evaluated finding.",
+  "notes": "The OCC assumption is a division of labour: openEHR for the record, FHIR for exchange, SNOMED CT for meaning, OCL for terminology management and Snowstorm for specialised SNOMED services. The division is plausible, but the evidence for requiring both servers is thin.\n\nWhat the evidence supports:\n- OCL is the stronger collaborative dictionary and mapping tool, and it is the natural home for CIEL/OpenMRS-style content.\n- Snowstorm is the stronger SNOMED CT server for ECL, subsumption and authoring.\n- OCL's FHIR Core is beta/R4B and lacks $subsumes; Snowstorm has $subsumes and ECL but is not a general dictionary manager.\n- OCL Online is no longer an anonymous public API; an OCC deployment must plan for accounts, quotas or self-hosting.\n\nWhat challenges OCC:\n- The catalogue omits CIEL, OpenMRS, OpenSRP and OpenHIE, which are central to the LMIC/HIE contexts OCC claims to serve.\n- \"Both OCL and Snowstorm\" doubles the operational footprint (PostgreSQL/Elasticsearch for OCL; Java/Elasticsearch for Snowstorm) without a demonstrated workflow that needs both.\n- Content licences, not server licences, decide whether a country can use SNOMED CT, GPS or CIEL. OCC should make that a first-class adoption constraint.\n\nRecommended framing: treat OCL and Snowstorm as alternative or complementary candidates, not a required pair. Start with the operations the clinical workflow actually needs; add the second server only when a named workflow cannot be met.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "digital-public-infrastructure",
+    "evaluation"
+  ],
+  "next_steps": "Run the OCC terminology block against both candidates with the same five FHIR operations. Add CIEL/OpenMRS/OpenHIE to the OCC catalogue or explain their exclusion. Measure the operational cost of one versus two servers. Ask OCC maintainers which clinical workflow requires both.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-07",
+  "related": [
+    "ocl-open-concept-lab",
+    "ocl-terminology-toolkit",
+    "ocl-online-services",
+    "snomed-snowstorm",
+    "snomed-ct",
+    "ciel",
+    "ehrbase",
+    "terminology-server-comparison",
+    "terminology-content-licensing",
+    "health-terminology-ecosystem",
+    "govstack-lifecycle",
+    "health-interoperability"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read OCC's README, blocks, software catalogue and the OCL/Snowstorm/CIEL/OpenHIE sources on 2026-12-04. OCC is a discussion draft; no OCC deployment was tested. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
+  "claims": [
+    {
+      "id": "occ-ops",
+      "text": "OCC's terminology block requires $lookup, $validate-code and $expand. OCL supports those plus $translate; Snowstorm supports those plus $subsumes and ECL. Neither has full parity with the other."
+    },
+    {
+      "id": "occ-catalogue-gaps",
+      "text": "OCC's software catalogue lists OCL and Snowstorm but not CIEL, OpenMRS, OpenSRP or OpenHIE, which are material to LMIC, EMR and HIE contexts."
+    },
+    {
+      "id": "occ-both-hypothesis",
+      "text": "The claim that OCC needs both OCL and Snowstorm is an unverified architectural hypothesis; the operational cost and functional overlap have not been measured."
+    },
+    {
+      "id": "occ-api-auth",
+      "text": "OCL's hosted API requires authentication and paid plans, so an OCC assumption of a free public OCL endpoint is not supported."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "question_status": "open",
+  "relations": [
+    {
+      "type": "depends-on",
+      "status": "proposed",
+      "target": "ehrbase",
+      "note": "OCC makes openEHR/EHRbase the clinical foundation; terminology bindings must reach that layer."
+    },
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "terminology-server-comparison",
+      "note": "The comparison supplies the operation-level evidence this question needs."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-60217d22a3",
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons",
+      "position": "OCC is a discussion draft v0.3. It makes openEHR the required clinical information foundation, uses FHIR for exchange, and treats OCL and Snowstorm as candidate terminology services. It says it is not an official initiative of any referenced organisation.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-7205931212",
+      "url": "https://github.com/mgifford/occ/blob/main/data/blocks.json",
+      "title": "OCC building blocks",
+      "position": "The terminology block requires FHIR $lookup, $validate-code and $expand, pinned SNOMED CT editions and extensions, and content licensing. It lists OCL and Snowstorm as software.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-3cba13ccbb",
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "position": "OCC lists OCL (MPL-2.0) and Snowstorm (Apache-2.0) as candidate terminology services with no conformance evaluation. It lists EHRbase, DHIS2 and other components, but not CIEL, OpenMRS, OpenSRP or OpenHIE.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-139605cda0",
+      "url": "https://openconceptlab.org/blog/ocl-fhir-core-beta",
+      "title": "Announcing the OCL FHIR Core (beta)",
+      "position": "OCL supports $lookup, $validate-code, $expand and $translate; no $subsumes or ECL.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-93a7ef06ee",
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "title": "IHTSDO/snowstorm",
+      "position": "Snowstorm supports FHIR R4 terminology, ECL v2.0, $subsumes and ConceptMap translate.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-f867aa7729",
+      "url": "https://openconceptlab.org/pricing",
+      "title": "Pricing | Open Concept Lab",
+      "position": "OCL Online plans and API limits; the API is authenticated and paid plans add capacity.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-0fcd7fa128",
+      "url": "https://app.digitalpublicgoods.net/a/11053",
+      "title": "CIEL terminology | Digital Public Goods Alliance",
+      "position": "CIEL is a CC BY 4.0 dictionary used by OpenMRS and LMIC implementations, absent from OCC's catalogue.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-657343eea8",
+      "url": "https://ohie.org/practice-area/clinical-terminology/",
+      "title": "OpenHIE Clinical Terminology Services",
+      "position": "OpenHIE has a clinical terminology practice area and terminology service workflows, but OCC's catalogue does not list OpenHIE.",
+      "revision": "read 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/occ-terminology-architecture/",
+  "json_url": "https://mgifford.github.io/oln/records/occ-terminology-architecture/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/occ-terminology-architecture/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Can OCC's terminology layer be met by OCL, Snowstorm, or both.\" Mike Gifford | Open Learning Network, 2026-12-07. https://mgifford.github.io/oln/records/occ-terminology-architecture/",
+    "url": "https://mgifford.github.io/oln/records/occ-terminology-architecture/",
+    "identifier": "occ-terminology-architecture",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

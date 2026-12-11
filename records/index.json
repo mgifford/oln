@@ -1,0 +1,2584 @@
+{
+  "schema_version": 1,
+  "count": 142,
+  "records": [
+    {
+      "id": "health-standards-map",
+      "title": "A map of health standards: what each is strongest at, and why the starting point matters",
+      "type": "question",
+      "summary": "A draft map of health data standards, grouped by where they start. openEHR, FHIR, the International Patient Summary and SNOMED CT start from a person and their care team. DHIS2, IHE's aggregate data profiles, ICD and OMOP start from a programme or a population. WHO's SMART guidelines and FHIR's MeasureReport bridge the two. The editorial reading is that FHIR is strongest at exchange, and that starting from a disease programme rather than a person changes what a system can see. James C. Scott's Seeing Like a State is used as a lens.",
+      "topics": [
+        "health",
+        "interoperability",
+        "data-governance",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/health-standards-map/",
+      "json": "https://mgifford.github.io/oln/records/health-standards-map/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-standards-map/index.md"
+    },
+    {
+      "id": "govstack-accessibility-requirement-disagreement",
+      "title": "Accessibility in GovStack: different WCAG versions, obligations and scopes across software requirements and document guidance",
+      "type": "disagreement",
+      "summary": "GovStack's 2.x quality cross-functional requirement #3 classifies WCAG 2.1 AA as RECOMMENDED for user-facing applications, so a software solution can be GovStack compliant without meeting it. The Implementation Playbook uses mandatory wording for WCAG 2.2 AA for government documents, and the procurement guidance asks buyers to check accessibility testing evidence. The 1.0.0 cross-cutting requirements contained no accessibility requirement. These statements use different objects, scopes, versions, obligations and evidence demands, so they are not necessarily a direct contradiction. Together they show that GovStack's published instruments do not establish one accessibility baseline across software, documents and implemented services. WCAG 2.2 builds on 2.1 and 2.0, with Success Criterion 4.1.1 Parsing removed; they are not competing standards. OLN recommends that GovStack make WCAG 2.2 AA mandatory for applicable web interfaces and content, with a defined conformance scope, versioned requirements, testable acceptance criteria and evidence. That is an OLN recommendation, not an existing GovStack requirement.",
+      "topics": [
+        "accessibility",
+        "evaluation",
+        "government",
+        "procurement"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-11",
+      "url": "https://mgifford.github.io/oln/records/govstack-accessibility-requirement-disagreement/",
+      "json": "https://mgifford.github.io/oln/records/govstack-accessibility-requirement-disagreement/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-accessibility-requirement-disagreement/index.md"
+    },
+    {
+      "id": "accessibility-skills",
+      "title": "Accessibility Skills",
+      "type": "skill",
+      "summary": "Topic-specific agent skills with reviewed upstream synchronization.",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/accessibility-skills/",
+      "json": "https://mgifford.github.io/oln/records/accessibility-skills/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/accessibility-skills/index.md"
+    },
+    {
+      "id": "accessibility-md",
+      "title": "ACCESSIBILITY.md",
+      "type": "practice",
+      "summary": "Project governance, implementation guidance and trusted sources.",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/accessibility-md/",
+      "json": "https://mgifford.github.io/oln/records/accessibility-md/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/accessibility-md/index.md"
+    },
+    {
+      "id": "attributed-learning-lesson",
+      "title": "Adapting a method beats importing a schema, but only with a baseline",
+      "type": "lesson",
+      "summary": "The Research Archive collaboration produced a stronger evidence model, but the useful outcome came from comparing capabilities first, adapting a few practices and measuring retrieval. Importing the archive schema or copying its tools would have duplicated OLN functionality and obscured what was actually learned.",
+      "topics": [
+        "open-source",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "url": "https://mgifford.github.io/oln/records/attributed-learning-lesson/",
+      "json": "https://mgifford.github.io/oln/records/attributed-learning-lesson/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/attributed-learning-lesson/index.md"
+    },
+    {
+      "id": "attributed-learning",
+      "title": "Attributed learning from independently maintained projects",
+      "type": "practice",
+      "summary": "A repeatable way to learn from another project: discover it, compare capabilities, adapt only what is needed with attribution, evaluate against a baseline, record lessons and limits, share reviewed findings, and offer improvements upstream. It uses OLN existing records, not a collaboration subsystem.",
+      "topics": [
+        "open-source",
+        "evaluation",
+        "ai"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "url": "https://mgifford.github.io/oln/records/attributed-learning/",
+      "json": "https://mgifford.github.io/oln/records/attributed-learning/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/attributed-learning/index.md"
+    },
+    {
+      "id": "oln-automated-checks-experiment",
+      "title": "Automated checks on the generated site",
+      "type": "experiment",
+      "summary": "axe-core reported no violations on four generated pages on 2026-11-29, with the core content present and the skip link working without JavaScript.",
+      "topics": [
+        "accessibility",
+        "testing"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/",
+      "json": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/oln-automated-checks-experiment/index.md"
+    },
+    {
+      "id": "axe",
+      "title": "axe-core",
+      "type": "resource",
+      "summary": "Automated accessibility rule testing.",
+      "topics": [
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/axe/",
+      "json": "https://mgifford.github.io/oln/records/axe/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/axe/index.md"
+    },
+    {
+      "id": "health-bangladesh-core-fhir",
+      "title": "Bangladesh Core FHIR Implementation Guide",
+      "type": "resource",
+      "summary": "Bangladesh's Directorate General of Health Services publishes a national Core FHIR implementation guide, version 0.5.0, with national profiles, value sets, terminology bindings and an ICD-11 section. It is marked informative at maturity level 1 and based on FHIR R4, so it is a starting point for exchange, not a mature or mandatory standard.",
+      "topics": [
+        "health",
+        "interoperability",
+        "government"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/",
+      "json": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/index.md"
+    },
+    {
+      "id": "beda-software",
+      "title": "Beda Software",
+      "type": "project",
+      "summary": "Beda Software is a software organization whose public GitHub account publishes FHIR tooling, including an EMR (fhir-emr), a Python FHIR client (fhir-py), a FHIRPath implementation (fhirpath-py), Structured Data Capture tooling (fhir-sdc) and a set of MCP tools for FHIR. Its GitHub organization dates from 2014 and listed 202 public repositories on 5 December 2026. The checked repositories use MIT licences; the MCP FHIR tools use Apache-2.0.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/beda-software/",
+      "json": "https://mgifford.github.io/oln/records/beda-software/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/beda-software/index.md"
+    },
+    {
+      "id": "govstack-compliance-evidence-question",
+      "title": "Can a GovStack compliance report be reproduced by a third party and used as contractual acceptance evidence?",
+      "type": "question",
+      "summary": "A compliance report is useful as contractual acceptance evidence only if a third party can reproduce the result. GovStack's public process is a self-assessment reviewed for completeness and plausibility, with an API test harness and a report link, but no published fixtures, environment description or test logs were found. This question asks what would make a report reproducible and what would remain a judgement.",
+      "topics": [
+        "evaluation",
+        "testing",
+        "procurement",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-compliance-evidence-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-compliance-evidence-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-compliance-evidence-question/index.md"
+    },
+    {
+      "id": "govstack-requirements-traceability-question",
+      "title": "Can a procurement requirement be traced to a versioned GovStack requirement identifier, and back?",
+      "type": "question",
+      "summary": "GovStack publishes stable requirement identifiers and versions specifications as whole documents, so a procurement requirement could in principle cite a versioned identifier. The pages read do not show a machine-readable requirement registry, an identifier resolver, or a published Software Requirements Specification that preserves the identifiers end to end. This question asks what would be needed to trace a contract clause to a requirement and back.",
+      "topics": [
+        "procurement",
+        "government",
+        "interoperability",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/index.md"
+    },
+    {
+      "id": "occ-terminology-architecture",
+      "title": "Can OCC's terminology layer be met by OCL, Snowstorm, or both?",
+      "type": "question",
+      "summary": "OCC's terminology block requires a FHIR terminology service with $lookup, $validate-code and $expand, and lists OCL and Snowstorm as candidates. OCL meets those plus $translate but lacks $subsumes and ECL; Snowstorm meets those plus $subsumes and ECL but is SNOMED-centric. OCC's catalogue does not list CIEL, OpenMRS, OpenSRP or OpenHIE, and OCL's hosted API now requires authentication. The claim that both servers are required is an architectural hypothesis, not an evaluated finding.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "digital-public-infrastructure",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/occ-terminology-architecture/",
+      "json": "https://mgifford.github.io/oln/records/occ-terminology-architecture/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/occ-terminology-architecture/index.md"
+    },
+    {
+      "id": "govstack-shared-testing-infrastructure-question",
+      "title": "Can public procurement fund shared conformance testing infrastructure for DPI?",
+      "type": "question",
+      "summary": "GovStack runs a compliance testing site, and the DPI-H draft proposes an openly available interoperability test bed with validators, simulators and test-management tooling. Both are shared infrastructure that many governments and vendors depend on. This question asks whether public procurement can fund, govern and maintain shared conformance testing infrastructure without creating a single point of vendor capture.",
+      "topics": [
+        "evaluation",
+        "testing",
+        "procurement",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-shared-testing-infrastructure-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-shared-testing-infrastructure-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-shared-testing-infrastructure-question/index.md"
+    },
+    {
+      "id": "practice-check-the-live-url",
+      "title": "Check the live URL, not just the build",
+      "type": "practice",
+      "summary": "My accessibility script claimed 19 pages, but the splash page it named was never scanned: the root URL redirects to /en/. I now assert the landed path and check live URLs, because a page count can hide a page that was never visited.",
+      "topics": [
+        "accessibility",
+        "testing"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "url": "https://mgifford.github.io/oln/records/practice-check-the-live-url/",
+      "json": "https://mgifford.github.io/oln/records/practice-check-the-live-url/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/practice-check-the-live-url/index.md"
+    },
+    {
+      "id": "ciel",
+      "title": "CIEL: a CC BY 4.0 clinical concept dictionary, now managed in OCL",
+      "type": "resource",
+      "summary": "CIEL (Columbia International eHealth Laboratory) is a clinical interface terminology of more than 55,000 concepts used mainly in low- and middle-income countries and OpenMRS. It is licensed CC BY 4.0, with third-party lexical codes excluded, and is distributed monthly. Since October 2026 it has been managed entirely in OCL; it is a Digital Public Good. It maps to ICD, SNOMED CT and LOINC but is not itself a standard or a terminology server.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing",
+        "digital-public-goods"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/ciel/",
+      "json": "https://mgifford.github.io/oln/records/ciel/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ciel/index.md"
+    },
+    {
+      "id": "health-clinical-systems",
+      "title": "Clinical systems and public health platforms",
+      "type": "resource",
+      "summary": "Open-source and public health platforms for clinical care, aggregate reporting and supply chains. Compare an open standard, an open-source implementation and a vendor offering separately.",
+      "topics": [
+        "health",
+        "open-source"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-clinical-systems/",
+      "json": "https://mgifford.github.io/oln/records/health-clinical-systems/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-clinical-systems/index.md"
+    },
+    {
+      "id": "health-community-care",
+      "title": "Community care",
+      "type": "resource",
+      "summary": "Community and nurse-led care models that shape what health software must document and coordinate outside hospitals.",
+      "topics": [
+        "health"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-community-care/",
+      "json": "https://mgifford.github.io/oln/records/health-community-care/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-community-care/index.md"
+    },
+    {
+      "id": "community-health-toolkit",
+      "title": "Community Health Toolkit (CHT)",
+      "type": "project",
+      "summary": "An open-source toolkit, stewarded by Medic, for building digital tools for community health workers in hard-to-reach areas. Its Core Framework supports team-based care, with health workers submitting data by SMS or mobile app, and handles health system roles and reporting hierarchies. The core repository is licensed AGPL-3.0, and the Digital Public Goods registry has listed the CHT as a DPG since December 2022, last evaluated in November 2024, with 18 deployment countries recorded.",
+      "topics": [
+        "health",
+        "open-source",
+        "digital-public-goods",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/community-health-toolkit/",
+      "json": "https://mgifford.github.io/oln/records/community-health-toolkit/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/community-health-toolkit/index.md"
+    },
+    {
+      "id": "health-community-health-fhir-bangladesh",
+      "title": "Community health work on FHIR in Bangladesh",
+      "type": "project",
+      "summary": "BRAC's national community health worker programme upgraded its mHealth platform to a FHIR-compliant stack, using Ona's OpenSRP FHIR app built on the Android FHIR SDK, with mPower working alongside Open Health Stack and Ona on performance. The published account documents scale and engineering work, not the AI chatbot described on a 2026 GDHF poster.",
+      "topics": [
+        "health",
+        "open-source",
+        "interoperability"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/",
+      "json": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/index.md"
+    },
+    {
+      "id": "gov-oss-conference-reports",
+      "title": "Conference reports, slides, and recordings",
+      "type": "resource",
+      "summary": "Conference proceedings and recordings on public-sector open source, funding models and digital commons.",
+      "topics": [
+        "open-source",
+        "government"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-conference-reports/index.md"
+    },
+    {
+      "id": "govstack-open-source-stewardship",
+      "title": "Conformance, licensing, DPG status and community health are four different tests",
+      "type": "resource",
+      "summary": "GovStack compliance does not require open source: the architecture principles recommend it to avoid lock-in, and the development cross-functional requirement for an OSI-approved licence is RECOMMENDED rather than REQUIRED. Digital Public Good recognition is a separate assessment of a solution's design against nine indicators, and the DPG maturity self-assessment is a product-owner exercise across seven pillars. None of these establishes that a supplier maintains the upstream project, contributes fixes, or can sustain the software after the contract ends.",
+      "topics": [
+        "open-source",
+        "procurement",
+        "digital-public-goods",
+        "sustainability",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-open-source-stewardship/",
+      "json": "https://mgifford.github.io/oln/records/govstack-open-source-stewardship/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-open-source-stewardship/index.md"
+    },
+    {
+      "id": "dpg-registry-health-lesson",
+      "title": "Counting health DPGs: a registry's filters are not its contents",
+      "type": "lesson",
+      "summary": "Answering \"which digital public goods are health-related\" took three sources that disagreed: the live registry API, the DPGA's own GitHub mirror of it, and the sector and SDG fields inside the records. The count held only after defining health explicitly and reading every detail page, and the exercise showed that a listing date says nothing about whether a review is current.",
+      "topics": [
+        "digital-public-goods",
+        "health",
+        "data-governance",
+        "open-source"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/dpg-registry-health-lesson/",
+      "json": "https://mgifford.github.io/oln/records/dpg-registry-health-lesson/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/dpg-registry-health-lesson/index.md"
+    },
+    {
+      "id": "health-cross-border-data-sharing",
+      "title": "Cross-border health data sharing: positions on standards, sovereignty and trust",
+      "type": "resource",
+      "summary": "Six sources on sharing health data across borders, gathered after the GDHF 2026 policy dialogue. WHO's contribution to the UN CSTD stresses that mobile and marginalised people are least visible in data and may fear its use; the South Centre defends developing countries' right to regulate cross-border flows, including localisation, and cites DHIS2 as open, government-owned infrastructure; HITLAB argues for regional cooperation on common standards and model agreements; a consultancy explains WHO's strategy and GIDH. WHO's draft 2028-2033 strategy is noted but not summarised because it asks not to be cited.",
+      "topics": [
+        "health",
+        "interoperability",
+        "data-governance",
+        "government",
+        "digital-public-goods"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/health-cross-border-data-sharing/",
+      "json": "https://mgifford.github.io/oln/records/health-cross-border-data-sharing/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-cross-border-data-sharing/index.md"
+    },
+    {
+      "id": "dhis2",
+      "title": "DHIS2",
+      "type": "project",
+      "summary": "An open-source platform for collecting, managing, analysing and sharing aggregate and individual data, used mainly for health information systems, developed by the HISP network led by the HISP Centre at the University of Oslo. The core is licensed BSD-3-Clause. The Digital Public Goods registry has listed it as a DPG since November 2020, last evaluated in January 2025, and DHIS2 says it has been adopted in more than 80 countries.",
+      "topics": [
+        "health",
+        "open-source",
+        "digital-public-goods",
+        "licensing",
+        "interoperability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/dhis2/",
+      "json": "https://mgifford.github.io/oln/records/dhis2/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/dhis2/index.md"
+    },
+    {
+      "id": "dpg-registry-health",
+      "title": "Digital Public Goods registry: the health subset, December 2026",
+      "type": "resource",
+      "summary": "On 3 December 2026 the Digital Public Goods registry listed 259 DPGs, of which 60 are health or healthcare products; 27 carry the registry's Health sector tag, 89 list SDG 3, and only 9 of the 60 have a review expiry still in the future. The registry's own health facet is unreliable in both directions, and the public API dump on GitHub is three years stale.",
+      "topics": [
+        "health",
+        "digital-public-goods",
+        "open-source"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "url": "https://mgifford.github.io/oln/records/dpg-registry-health/",
+      "json": "https://mgifford.github.io/oln/records/dpg-registry-health/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/dpg-registry-health/index.md"
+    },
+    {
+      "id": "gov-oss-digital-public-goods",
+      "title": "Digital public goods, infrastructure, and commons",
+      "type": "resource",
+      "summary": "Definitions, registries, governance and financing for digital public goods and digital public infrastructure, including the UN Global Digital Compact context.",
+      "topics": [
+        "open-source",
+        "digital-public-goods",
+        "government"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/index.md"
+    },
+    {
+      "id": "procurement-ditap",
+      "title": "DITAP: an open curriculum for digital IT acquisition",
+      "type": "resource",
+      "summary": "The U.S. Digital IT Acquisition Professional (DITAP) curriculum has been refreshed as an open, public-domain course for acquisition professionals. The repository holds the core curriculum, adaptation curricula, facilitator and vendor materials, and consortium governance, while the USDS programme page describes how the programme is delivered.",
+      "topics": [
+        "procurement",
+        "government",
+        "open-source"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/procurement-ditap/",
+      "json": "https://mgifford.github.io/oln/records/procurement-ditap/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/procurement-ditap/index.md"
+    },
+    {
+      "id": "oln-automated-checks-question",
+      "title": "Do this node's own pages pass automated accessibility checks?",
+      "type": "question",
+      "summary": "Whether the generated pages produce axe-core violations under the configured rule set, treated as a baseline for this node rather than a conformance claim.",
+      "topics": [
+        "accessibility",
+        "testing"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/oln-automated-checks-question/",
+      "json": "https://mgifford.github.io/oln/records/oln-automated-checks-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/oln-automated-checks-question/index.md"
+    },
+    {
+      "id": "drupal-accessibility",
+      "title": "Drupal accessibility",
+      "type": "practice",
+      "summary": "Drupal core targets WCAG 2.2 AA for public and administrative interfaces, and the community uses ATAG 2.0 for authoring. A finished site is not automatically accessible: configuration, content, contributed modules and themes still determine the result.",
+      "topics": [
+        "drupal",
+        "accessibility"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/drupal-accessibility/",
+      "json": "https://mgifford.github.io/oln/records/drupal-accessibility/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/drupal-accessibility/index.md"
+    },
+    {
+      "id": "drupal-core-lab",
+      "title": "Drupal Core Lab",
+      "type": "project",
+      "summary": "Before-and-after comparisons for Drupal core changes.",
+      "topics": [
+        "drupal",
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/drupal-core-lab/",
+      "json": "https://mgifford.github.io/oln/records/drupal-core-lab/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/drupal-core-lab/index.md"
+    },
+    {
+      "id": "ehrbase",
+      "title": "EHRbase: an Apache-2.0 openEHR clinical data repository",
+      "type": "project",
+      "summary": "EHRbase is an Apache-2.0 open-source openEHR clinical data repository with REST and AQL interfaces. OCC lists it as the reference implementation for its required lifelong health record and reports a live smoke test on version 2.39.0, but no formal conformance assessment. It is a data repository, not a terminology server.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/ehrbase/",
+      "json": "https://mgifford.github.io/oln/records/ehrbase/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ehrbase/index.md"
+    },
+    {
+      "id": "ehrcon26-summary",
+      "title": "EHRcon26: what the conference covered",
+      "type": "lesson",
+      "summary": "The openEHR International conference in Amsterdam, 22-23 September 2026, brought together clinicians, modellers, developers and vendors around interoperability, patient-centred records, sustainability, the European Health Data Space and agentic AI. This page collects the published recap, the programme and the node's related health records.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/ehrcon26-summary/",
+      "json": "https://mgifford.github.io/oln/records/ehrcon26-summary/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ehrcon26-summary/index.md"
+    },
+    {
+      "id": "indigenous-data-sovereignty-in-practice",
+      "title": "From commitment to practice: Indigenous data sovereignty in a Canadian health system",
+      "type": "resource",
+      "summary": "A peer-reviewed practice article on turning commitments to First Nations, Inuit and Métis data sovereignty into practice. It names a 'freezing effect' - data collected but under-analysed, under-reported or avoided for fear of misuse - and describes how Providence Health Care in British Columbia used Indigenous-led governance, data stewardship and better self-identification to monitor inequities and improve care.",
+      "topics": [
+        "indigenous",
+        "indigenous-health",
+        "data-governance",
+        "health"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-sovereignty-in-practice/",
+      "json": "https://mgifford.github.io/oln/records/indigenous-data-sovereignty-in-practice/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/indigenous-data-sovereignty-in-practice/index.md"
+    },
+    {
+      "id": "gdhf-2026-ai-commons-day-two",
+      "title": "GDHF 2026 day two: inside the AI Commons for Global Health, on clinical decision support, AI evals, procurement and data sharing",
+      "type": "resource",
+      "summary": "The plenary 'Inside the AI Commons: What We Have Built and What Comes Next' on 3 December 2026. Amarynth Sichel (CHAI) explained why the clinical decision support group moved from a reference architecture to a few shared building blocks. Shubs Upadhyay and Fred Hersch set out a four-phase AI evaluation lifecycle and a white paper due in January 2027. Aman Dalmia (The Agency Fund) argued that governments should build their own evaluations before issuing a request for proposals. In the panel, audience members asked about the cost of AI against training health workers, whether federated learning really protects patient data, and supply chains. A panellist said a working group on AI cost-effectiveness is forming. The record draws on photographed slides and a machine transcript of the panel. The forum's agenda data, CHAI's launch post and an earlier workshop deck confirm the session, its planned speakers and the four working groups, but not the plans.",
+      "topics": [
+        "health",
+        "ai",
+        "open-source",
+        "interoperability",
+        "procurement",
+        "government",
+        "data-governance",
+        "ai-commons",
+        "open-health-stack"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-ai-commons-day-two/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-ai-commons-day-two/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-ai-commons-day-two/index.md"
+    },
+    {
+      "id": "gdhf-2026-open-models-panel",
+      "title": "GDHF 2026: 'From Black Box to Open Weights: Empowering Global Health Innovation with Open Models'",
+      "type": "resource",
+      "summary": "A spotlight panel sponsored by Google Health on 3 December 2026 about open models in global health. Richa Tiwari (Google) moderated. The panellists were Sunny Virmani (Google), Dr Paisan Ruamviboonsuk (Rajavithi), Dr Rachel Sibande (Gates Foundation), Neeraja Reddy Karna (Intelehealth) and Benjamin Mulyungi (Jacaranda Health). The session description names Google's MedGemma and calls open models 'the foundation for sovereign AI'. MedGemma's weights are published under Google's Health AI Developer Foundations terms. Those terms restrict use and require the restrictions to pass to anyone who receives the model or a derivative; only the accompanying code is Apache 2.0. Only the title slide was photographed, so what was said is not recorded.",
+      "topics": [
+        "health",
+        "ai",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-open-models-panel/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-open-models-panel/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-open-models-panel/index.md"
+    },
+    {
+      "id": "gdhf-2026-ohs-foundation-session",
+      "title": "GDHF 2026: 'Introducing the Open Health Stack Software Foundation: Shaping the Future of Standards-Based Global Digital Health Innovation Together'",
+      "type": "resource",
+      "summary": "A sponsored breakout on 4 December 2026 introducing the Open Health Stack Software Foundation, announced by the Linux Foundation in July 2026 with Google, Anthropic, Endless Health and WHO (as observer). The slides set out three Apache 2.0 pillars: Kotlin Multiplatform FHIR libraries, the OHS Player reference stack, and AI Commons, whose gHBench benchmark is led by PATH, MLCommons and CHAI. They also showed membership tiers from $100k a year to no cost, and a road to official launch at the World Health Assembly in May 2027. None of the slides mentioned accessibility.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "ai",
+        "accessibility",
+        "open-health-stack",
+        "ai-commons"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-ohs-foundation-session/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-ohs-foundation-session/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-ohs-foundation-session/index.md"
+    },
+    {
+      "id": "gdhf-2026-policy-dialogue",
+      "title": "GDHF 2026: 'What Governments Must Get Right Before 2030' and Thailand's proposed WHA80 resolution",
+      "type": "resource",
+      "summary": "A high-level policy dialogue on day one of the Global Digital Health Forum 2026, moderated by WHO with ministries of health from Thailand, Lao PDR, Malaysia and Malawi, CSIRO, the World Bank, HL7 International, Vital Strategies and BIMSTEC. Thailand's Minister of Public Health presented a path from his WHA79 statement to a Bangkok Statement 2026 and a resolution proposed for WHA80 in 2027 on health data interoperability for continuity of care within and across borders. The proposed resolution was under discussion on stage. No public text of the statement or resolution was found.",
+      "topics": [
+        "health",
+        "interoperability",
+        "government",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-policy-dialogue/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-policy-dialogue/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-policy-dialogue/index.md"
+    },
+    {
+      "id": "gdhf-2026-india-nha-abdm",
+      "title": "GDHF 2026: India's National Health Authority on ABDM, health AI and governed data access",
+      "type": "resource",
+      "summary": "A main-stage talk at the Global Digital Health Forum 2026, with National Health Authority slides, set out ABDM at national scale and five related initiatives: the SAHI strategy and BODH platform for health AI, a Secure Data Environment for researchers, a voice scribe for outpatient notes, and Aarogya Setu 2.0. Government sources from mid-2026 confirm SAHI, BODH, Aarogya Setu 2.0 and the claims hackathon, and give lower ABDM totals than the slides; the research environment and voice scribe have no public documentation yet.",
+      "topics": [
+        "health",
+        "interoperability",
+        "ai",
+        "data-governance",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-india-nha-abdm/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-india-nha-abdm/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-india-nha-abdm/index.md"
+    },
+    {
+      "id": "gdhf-2026-open-source-repositories",
+      "title": "GDHF 2026: public code repositories and licences for the projects raised",
+      "type": "resource",
+      "summary": "An inventory of public GitHub repositories for projects raised at the Global Digital Health Forum 2026, with GitHub's licence detection and, for seven, the licence files read. DHIS2 is BSD-3-Clause, Open Health Stack and OpenSRP Apache-2.0, Bluesquare's IASO and OpenHEXA MIT, OpenFn Lightning LGPL-3.0 and Intelehealth MPL-2.0; WHO SMART guides are CC BY-NC-SA 3.0 IGO. Several projects, including Ayu 2.0, eZazi and the SNT Toolbox, have no repository found. BES's Tamanu and Tupaia repositories returned 404 on 2026-12-09; their licence readings are withdrawn because they can no longer be checked.",
+      "topics": [
+        "health",
+        "open-source",
+        "licensing",
+        "interoperability",
+        "digital-public-goods"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-11",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-repositories/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-repositories/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-repositories/index.md"
+    },
+    {
+      "id": "gdhf-2026-exhibit-leads",
+      "title": "Global Digital Health Forum 2026: exhibit, handout, session and conversation leads from day one",
+      "type": "resource",
+      "summary": "Twenty-two leads from the first day of the Global Digital Health Forum 2026: a surgical-video AI session, Transform Health's Roadmap to 2030 progress findings, AeHIN's GAPS framework, Thai standards and informatics bodies, Intelehealth's Ayu 2.0 and eZazi claims, Bluesquare's malaria tools, IASO and OpenHEXA with its MCP server, two Chiang Mai University projects, Prince of Songkla University's OMOP and local-AI work, an Open Health Stack AI evals draft, OpenSRP 3, WHO's five-layer SMART Guidelines with agent skills, BES's Tamanu and Tupaia, Integral Global, Palladium's multi-tenant EMR and sovereignty pitch, FHI 360's applied AI, BeeHyv's AI platforms, a conversation with OpenFn, DHIS2's climate and health building blocks, the Architects of Digital Health game, and Pax's humanitarian supply-chain system. Each is the organisation's own account; sources confirm the organisations, some programmes and five licences, not the reported results. A closing note separates the two meanings of 'accessible' and of 'sustainable' that the materials use.",
+      "topics": [
+        "health",
+        "ai",
+        "interoperability",
+        "data-governance",
+        "open-source",
+        "accessibility",
+        "sustainability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-11",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-exhibit-leads/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-exhibit-leads/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-exhibit-leads/index.md"
+    },
+    {
+      "id": "gdhf-2026-poster-leads",
+      "title": "Global Digital Health Forum 2026: poster and banner leads",
+      "type": "resource",
+      "summary": "Fifteen poster and banner leads photographed at the Global Digital Health Forum 2026 in Bangkok, recorded with their organisations, geography, reported finding and the gap that remains. Every entry is the poster author's claim, read from a photograph; none has a public poster or abstract page, and none was independently checked.",
+      "topics": [
+        "health",
+        "interoperability",
+        "ai",
+        "open-source",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-poster-leads/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-poster-leads/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-poster-leads/index.md"
+    },
+    {
+      "id": "gdhf-2026-summary",
+      "title": "Global Digital Health Forum 2026: what the forum covered",
+      "type": "lesson",
+      "summary": "The Global Digital Health Forum's first Asia convening, in Bangkok on 2-4 December 2026, organised its programme around governance at scale, interoperability and digital public infrastructure, AI for health, resilience, workforce, financing and climate. The fifteen poster and banner leads photographed there are all self-reported work, several explicitly simulated or early-stage, and the strongest public documentation is at component level rather than for whole services. The second day's records cover the AI Commons plenary on shared clinical decision support building blocks, AI evaluation and procurement, and a Google Health panel on open-weight models. The third day's records cover the Open Health Stack Software Foundation, AI-assisted qualitative data in KoboToolbox, a proposed Pacific Digital Health Academy, a four-level framework for evaluating health AI, and a Pacific clinical data agreement between openEHR and FHIR.",
+      "topics": [
+        "health",
+        "interoperability",
+        "ai",
+        "data-governance"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-summary/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-summary/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-summary/index.md"
+    },
+    {
+      "id": "gov-oss-governance-funding",
+      "title": "Governance, stewardship, and funding",
+      "type": "resource",
+      "summary": "How open-source programmes are governed and paid for: open source program offices, foundations, endowments, fiscal sponsorship and public funding programmes.",
+      "topics": [
+        "open-source",
+        "government",
+        "sustainability"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-governance-funding/index.md"
+    },
+    {
+      "id": "govstack-marketplace",
+      "title": "GovMarket: a discovery catalogue that is not an endorsement or a procurement",
+      "type": "resource",
+      "summary": "GovMarket lists building-block software, service companies and freelancers. Software listings are ordered by submission date, include open-source and proprietary products, and point to a compliance report; GovStack says it does not endorse any product. Service companies are placed on a four-level Novice-to-Ambassador ladder based on documented GovStack contribution or implementation time, with references. Neither listing establishes fitness for a particular government, and the software catalogue still uses the Level 1 and Level 2 labels of the earlier compliance model. A listing is not independent certification, endorsement, procurement suitability, production readiness, accessibility conformance, environmental sustainability, long-term community health, interchangeability or proof of supplier competence. The software implementation, upstream open source project, supplier and delivered service are different objects and should not be collapsed into one assessment.",
+      "topics": [
+        "procurement",
+        "government",
+        "open-source",
+        "digital-public-infrastructure",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-marketplace/",
+      "json": "https://mgifford.github.io/oln/records/govstack-marketplace/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-marketplace/index.md"
+    },
+    {
+      "id": "govstack-health-infrastructure",
+      "title": "GovStack and health DPI: shared horizontal capabilities, separate clinical standards",
+      "type": "resource",
+      "summary": "WHO and ITU's draft DPI for Health reference architecture sets out two layers and twelve components organised around seven health goals, recommends FHIR for exchange and names openEHR archetypes, IHE profiles and WHO SMART Guidelines for clinical content and conformance. It cites GovStack once, in a footnote about the Information Mediator, and no implementation evidence of a GovStack-DPI-H integration was found. The two frameworks overlap on horizontal capabilities such as identity, consent, registries, messaging and workflow, while clinical information models, terminology and longitudinal records remain healthcare-specific. Open Care Commons, a separate draft, chooses openEHR as its clinical information foundation and FHIR as an interoperability mechanism. Those are OCC's architectural choices, not GovStack, WHO or ITU mappings, and they do not establish interoperability or endorsement.",
+      "topics": [
+        "health",
+        "interoperability",
+        "digital-public-infrastructure",
+        "data-governance",
+        "procurement"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-11",
+      "url": "https://mgifford.github.io/oln/records/govstack-health-infrastructure/",
+      "json": "https://mgifford.github.io/oln/records/govstack-health-infrastructure/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-health-infrastructure/index.md"
+    },
+    {
+      "id": "govstack-building-blocks",
+      "title": "GovStack building blocks: specifications, versions and self-assessed software (December 2026)",
+      "type": "resource",
+      "summary": "A map of GovStack's fourteen building block specifications on 4 December 2026: each one's upstream identifier, owning working group, current version and repository, and the software providers have self-assessed against it. Specifications and software are kept apart, and a product listed against a specification was assessed by its own provider, which is not certification. Most assessments are against 2023 versions. The current version of a specification is not always clear: for seven building blocks GovStack's own metadata and its published version-history pages label the latest version differently. The underlying compliance list also contains two apparent test entries, \"Test Entry\" and \"Test Software\"; this map does not treat them as software products, so the number of groups in the raw list is not the number of named products.",
+      "topics": [
+        "government",
+        "digital-public-goods",
+        "interoperability",
+        "open-source"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-building-blocks/",
+      "json": "https://mgifford.github.io/oln/records/govstack-building-blocks/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-building-blocks/index.md"
+    },
+    {
+      "id": "govstack-working-groups",
+      "title": "GovStack working groups, participation roles and decision rights",
+      "type": "resource",
+      "summary": "GovStack's working groups own the specifications, and the Technical Community page defines observer, contributor, working member and chair roles, with some groups inactive. The authority question is covered by govstack-specification-governance; this record adds the group structure, ARCH-ADR-5 and ARCH-ADR-7, the 1.0/2.0/2.1 history and the 2.2.0 gap.",
+      "topics": [
+        "government",
+        "interoperability",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-working-groups/",
+      "json": "https://mgifford.github.io/oln/records/govstack-working-groups/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-working-groups/index.md"
+    },
+    {
+      "id": "govstack-ai-skills",
+      "title": "GovStack's agent skills: a knowledge and procedure split worth learning from, not copying",
+      "type": "skill",
+      "summary": "GovStack keeps two agent skills for people writing its specifications, packaged as a Claude Code plugin: one explains the domain, the other covers how a specification repository is laid out and released. Shared reference files hold anything both need, a corpus map says which copies are stale, and files under revision carry a warning. The design is sound and OLN can learn from it. But on 4 December 2026 the repository had no licence, its paths assumed a particular computer, it described a decision as proposed after the decision record was closed, and the companion repository for context profiles held only a README. OLN cites the skills and does not copy them.",
+      "topics": [
+        "ai",
+        "government",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-ai-skills/",
+      "json": "https://mgifford.github.io/oln/records/govstack-ai-skills/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-ai-skills/index.md"
+    },
+    {
+      "id": "govstack-compliance-model-disagreement",
+      "title": "GovStack's compliance thresholds conflict between the marketplace pages and the 2.x specifications",
+      "type": "disagreement",
+      "summary": "The public 'How is Compliance Measured?' page defines Level 1 at more than 50% of required requirements and Level 2 at more than 90%, with API coverage from at least one to all required APIs. The 2.x specification-use page says a GovMarket listing requires 100% of REQUIRED cross-functional and building-block requirements, with RECOMMENDED coverage reported separately. The software catalogue still filters by Level 1 and Level 2. No page read states which model applies to which specification version or how the levels map to the 100% rule. A listed level is a provider self-assessment reviewed for completeness and plausibility; the pages read do not show independent re-testing, certification or procurement acceptance testing. OLN resolves the handling, not GovStack's internal mapping: because no public statement maps the models, readers must not equate a Level 1 or Level 2 label with the 2.x 100% rule. Use the requirement-level report for the specification version being procured. This is recorded as an accepted divergence.",
+      "topics": [
+        "evaluation",
+        "government",
+        "interoperability",
+        "procurement"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-compliance-model-disagreement/",
+      "json": "https://mgifford.github.io/oln/records/govstack-compliance-model-disagreement/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-compliance-model-disagreement/index.md"
+    },
+    {
+      "id": "govstack-lifecycle",
+      "title": "GovStack's lifecycle and feedback loop: an OLN interpretation",
+      "type": "resource",
+      "summary": "An OLN interpretation of how GovStack's four offerings connect, from identifying reusable capabilities to procurement and feedback. The entry point for GovStack itself is the govstack record; this record adds an eleven-stage sequence, distinguishes documented process from interpretation, and argues that the feedback loop from implementation evidence to standards is not demonstrated.",
+      "topics": [
+        "government",
+        "interoperability",
+        "digital-public-infrastructure",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-lifecycle/",
+      "json": "https://mgifford.github.io/oln/records/govstack-lifecycle/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-lifecycle/index.md"
+    },
+    {
+      "id": "govstack-dpi-architecture",
+      "title": "GovStack's modular DPI architecture: building blocks, interoperability layers and the limits of its scope",
+      "type": "resource",
+      "summary": "GovStack defines building blocks as independently deployable software modules that expose REST APIs and can be composed into government services. Its architecture document sets out nine principles, an interoperability model with governance and legal as cross-cutting layers plus organisational, semantic, technical and infrastructure layers, and cross-functional requirements that every building block inherits. GovStack says it is not an interoperability framework, that open source is recommended rather than required, and that it does not supply physical connectivity, an inter-institutional payment platform or private-sector integration governance.",
+      "topics": [
+        "digital-public-infrastructure",
+        "government",
+        "interoperability",
+        "open-source"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-dpi-architecture/",
+      "json": "https://mgifford.github.io/oln/records/govstack-dpi-architecture/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-dpi-architecture/index.md"
+    },
+    {
+      "id": "govstack-sandbox-simulation",
+      "title": "GovStack's sandbox and simulation: demonstration environments, not conformance evidence",
+      "type": "resource",
+      "summary": "GovStack's use-case simulation is an interactive prototype built around a fictional government and an unconditional social cash transfer scenario; the page says the building blocks it shows are exemplary and contain no logic. The sandbox and simulation sites are client-side applications, and their content could not be read or verified from static pages. GovStack's specification template separately recommends a mock or example implementation so third parties can test clients, and requires a testing section that maps every REQUIRED requirement to a verification item, but the public pages read do not publish reproducible scenarios, fixtures or test results. The inability to retrieve a reproducible scenario is not evidence that no scenario exists; it is a limit on what this record can establish.",
+      "topics": [
+        "evaluation",
+        "testing",
+        "interoperability",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-sandbox-simulation/",
+      "json": "https://mgifford.github.io/oln/records/govstack-sandbox-simulation/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-sandbox-simulation/index.md"
+    },
+    {
+      "id": "govstack",
+      "title": "GovStack: open specifications for the building blocks of digital government",
+      "type": "project",
+      "summary": "GovStack publishes open, vendor-neutral specifications for reusable components of digital government: fourteen building block specifications, plus architecture and cross-functional requirements. Software from any provider can be listed in its catalogue, which rests on the provider's own assessment against those specifications. This record maps GovStack's public surfaces on 4 December 2026, says which are authoritative, and separates what each advertises from what was tested: the published specifications, an llms.txt index, a GitBook MCP server, a testing service and its compliance data, a sandbox, agent skills and 81 public repositories. A 2026-12-08 scan of eight repositories carrying the GovSpecs 2.0 drafts found no licence file or licence text at their default-branch commits; reuse permission is unclear and must not be assumed. Its stated Apache-2.0 policy, the licences GitHub detects in individual repositories and the reuse permission for a particular artefact are three different questions. A missing GitHub licence detection is not proof that no licence exists, and a general policy does not by itself establish permission for every repository or draft.",
+      "topics": [
+        "government",
+        "digital-public-goods",
+        "interoperability",
+        "open-source",
+        "ai"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack/",
+      "json": "https://mgifford.github.io/oln/records/govstack/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack/index.md"
+    },
+    {
+      "id": "guidepup",
+      "title": "Guidepup",
+      "type": "resource",
+      "summary": "Screen reader automation for reproducible testing.",
+      "topics": [
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/guidepup/",
+      "json": "https://mgifford.github.io/oln/records/guidepup/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/guidepup/index.md"
+    },
+    {
+      "id": "hapi-fhir",
+      "title": "HAPI FHIR",
+      "type": "project",
+      "summary": "An open-source Java implementation of the HL7 FHIR standard: client and server libraries and a reference server, licensed Apache-2.0. The home page says it is a product of Smile Digital Health, which offers commercial support. It is not listed in the Digital Public Goods registry, though WHO's DPI-H draft names it among illustrative tools and the OHS Foundation's reference examples use it.",
+      "topics": [
+        "health",
+        "open-source",
+        "interoperability",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/hapi-fhir/",
+      "json": "https://mgifford.github.io/oln/records/hapi-fhir/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/hapi-fhir/index.md"
+    },
+    {
+      "id": "ihs-health-information-systems",
+      "title": "Health information systems and modernization",
+      "type": "resource",
+      "summary": "The information systems behind U.S. Indigenous health care: RPMS clinical applications, the Central Interoperability Suite, and the PATH electronic health record modernization, including its first go-live as a single service-unit account.",
+      "topics": [
+        "indigenous",
+        "indigenous-health",
+        "health",
+        "government"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/",
+      "json": "https://mgifford.github.io/oln/records/ihs-health-information-systems/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ihs-health-information-systems/index.md"
+    },
+    {
+      "id": "govstack-accessibility-sustainability-question",
+      "title": "How can accessibility and environmental sustainability become meaningful infrastructure requirements?",
+      "type": "question",
+      "summary": "GovStack classifies WCAG 2.1 AA as RECOMMENDED in its quality requirements, while its playbook uses mandatory wording for WCAG 2.2 AA for government documents and its procurement guidance asks for accessibility evidence. Environmental sustainability appears in procurement criteria but not in the cross-functional requirements. OLN's position is that WCAG 2.2 AA should be the baseline for applicable web interfaces and content, with applicable AAA criteria pursued where practical, ATAG principles for authoring systems and the W3C Web Sustainability Guidelines for environmental work. This question asks what would make accessibility and environmental sustainability meaningful, testable infrastructure requirements rather than optional qualities.",
+      "topics": [
+        "accessibility",
+        "sustainability",
+        "evaluation",
+        "procurement",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-accessibility-sustainability-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-accessibility-sustainability-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-accessibility-sustainability-question/index.md"
+    },
+    {
+      "id": "govstack-health-standards-division-question",
+      "title": "How can FHIR, openEHR and GovStack specifications be used together without duplicating responsibilities?",
+      "type": "question",
+      "summary": "FHIR, openEHR, WHO SMART Guidelines and GovStack address different layers of a health DPI: exchange, clinical information models, computable guidance and horizontal government services. The DPI-H draft names all of them but does not map them to GovStack. This question asks how a government can assign responsibilities across them without duplicating clinical content or interface contracts.",
+      "topics": [
+        "health",
+        "interoperability",
+        "data-governance",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-health-standards-division-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-health-standards-division-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-health-standards-division-question/index.md"
+    },
+    {
+      "id": "govstack-standards-feedback-question",
+      "title": "How can implementation evidence feed back into GovStack specifications, and what happens to conformance when upstream changes?",
+      "type": "question",
+      "summary": "GovStack has public feedback channels: working groups, GitHub repositories, decision records and a playbook issue backlog. It also versions specifications and, in a draft proposal, would deprecate requirements before retiring them. What is not documented is how operational evidence from a government deployment is collected, weighed and turned into a specification change, or what happens to a conformance claim when upstream software or a specification changes.",
+      "topics": [
+        "government",
+        "interoperability",
+        "evaluation",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-standards-feedback-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-standards-feedback-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-standards-feedback-question/index.md"
+    },
+    {
+      "id": "govstack-specification-governance",
+      "title": "How GovStack decides what is authoritative: publication tracks, the registry and the move to GovSpecs 2.0",
+      "type": "resource",
+      "summary": "GovStack is moving its specifications to a new model, GovSpecs 2.0, under a 2025-2027 strategy. The rules for that move are drafts: a process with five publication stages from proposal to obsolete, a registry of identifiers and decisions, a specification framework with three decision records, and a temporary repository of per-specification metadata. On 4 December 2026 the registry's decision folders were empty, the draft process and framework were not yet at the published addresses their metadata gives, and GovStack's own files disagreed on the registry's name, the process repository's name and a decision's status. This record sets out which source is authoritative for what while that is settled.",
+      "topics": [
+        "government",
+        "digital-public-goods",
+        "interoperability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-specification-governance/",
+      "json": "https://mgifford.github.io/oln/records/govstack-specification-governance/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-specification-governance/index.md"
+    },
+    {
+      "id": "govstack-interchangeability-question",
+      "title": "How independently interchangeable are two implementations of the same GovStack building block?",
+      "type": "question",
+      "summary": "Two implementations of the same building block can expose the same API and still differ in data model, edge-case behaviour, performance and migration path. GovStack's API contracts and core-and-extension model define a common interface but not a substitution test. This question asks what evidence would show that one implementation can replace another without losing data or essential capabilities.",
+      "topics": [
+        "interoperability",
+        "procurement",
+        "digital-public-infrastructure",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-interchangeability-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-interchangeability-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-interchangeability-question/index.md"
+    },
+    {
+      "id": "govstack-upstream-contribution-question",
+      "title": "How should a government evaluate a supplier's ongoing contribution to the upstream software it depends on?",
+      "type": "question",
+      "summary": "GovStack's service-company ladder measures GovStack-specific contribution and implementation time, and the DPG maturity self-assessment measures a product and its community. Neither tells a government whether a particular supplier will maintain the upstream project, contribute fixes and plan for succession. This question asks how to evaluate ongoing upstream contribution during contract performance without reducing it to commit counts or stars.",
+      "topics": [
+        "open-source",
+        "procurement",
+        "evaluation",
+        "sustainability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-upstream-contribution-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-upstream-contribution-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-upstream-contribution-question/index.md"
+    },
+    {
+      "id": "indigenous-health-data-evaluation-question",
+      "title": "How should a health data system be assessed for Indigenous authority?",
+      "type": "question",
+      "summary": "Six questions for assessing a health data system from the perspective of Indigenous authority: who decides, how referrals are tracked, who can use the service, how provenance travels, how continuity survives a transition, and who authorises secondary use.",
+      "topics": [
+        "indigenous-health",
+        "data-governance"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/indigenous-health-data-evaluation-question/",
+      "json": "https://mgifford.github.io/oln/records/indigenous-health-data-evaluation-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/indigenous-health-data-evaluation-question/index.md"
+    },
+    {
+      "id": "govstack-total-cost-question",
+      "title": "How should governments measure the total cost of ownership of shared digital infrastructure, including upstream maintenance?",
+      "type": "question",
+      "summary": "GovStack's procurement guidance asks about financial stability and long-term maintenance but does not publish a total-cost-of-ownership method. A government comparing a product, an implementation service and an investment in the shared commons needs a multi-year view that includes integration, testing, security, accessibility, training, maintenance, upstream contribution and exit. This question asks how to measure that cost without reducing it to the lowest bid.",
+      "topics": [
+        "procurement",
+        "evaluation",
+        "sustainability",
+        "open-source",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-total-cost-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-total-cost-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-total-cost-question/index.md"
+    },
+    {
+      "id": "ihris",
+      "title": "iHRIS",
+      "type": "project",
+      "summary": "Open-source health workforce information system software, developed by IntraHealth International since 2005 with USAID support, used to plan, manage, regulate and train the health workforce. The current version, iHRIS 5, is built on HL7 FHIR and is licensed LGPL-3.0. The Digital Public Goods registry lists it as a DPG from January 2023 with an expiry date of 13 January 2027. The website the registry gives for iHRIS failed TLS certificate checks when read.",
+      "topics": [
+        "health",
+        "open-source",
+        "digital-public-goods",
+        "licensing",
+        "interoperability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/ihris/",
+      "json": "https://mgifford.github.io/oln/records/ihris/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ihris/index.md"
+    },
+    {
+      "id": "nsch-aian-childrens-health-2022-2024",
+      "title": "Indigenous children's health in the U.S.: NSCH data brief, 2022-2024",
+      "type": "resource",
+      "summary": "The 2022-2024 National Survey of Children's Health brief on Indigenous children in the U.S. finds similar family and community strengths to other children - family meals, caregiver reading, trusted adult mentors - but more adverse experiences, more barriers to care, and lower school safety and engagement. About 3% of U.S. children, an estimated 2.2 million.",
+      "topics": [
+        "indigenous",
+        "indigenous-health",
+        "indigenous-youth",
+        "youth",
+        "health"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/",
+      "json": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/index.md"
+    },
+    {
+      "id": "indigenous-data-exchange-webinars",
+      "title": "Indigenous Data Exchange webinar recordings (2026)",
+      "type": "resource",
+      "summary": "Recorded sessions from the 2026 Indigenous Data Exchange, including AI and Indigenous interests and IEEE 2890-2025 on the provenance of Indigenous peoples' data.",
+      "topics": [
+        "indigenous",
+        "data-governance",
+        "ai"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-exchange-webinars/",
+      "json": "https://mgifford.github.io/oln/records/indigenous-data-exchange-webinars/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/indigenous-data-exchange-webinars/index.md"
+    },
+    {
+      "id": "health-indigenous-data-governance",
+      "title": "Indigenous data governance and health systems",
+      "type": "resource",
+      "summary": "Data governance resources for Indigenous health systems. Authority over how data is collected, held, accessed and reused rests with the Nation or community whose data it is, and must be enforceable in contracts, software and analytics.",
+      "topics": [
+        "health",
+        "data-governance"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-indigenous-data-governance/",
+      "json": "https://mgifford.github.io/oln/records/health-indigenous-data-governance/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-indigenous-data-governance/index.md"
+    },
+    {
+      "id": "indigenous-data-governance-standards",
+      "title": "Indigenous data governance and provenance",
+      "type": "resource",
+      "summary": "Standards and tools for Indigenous authority over data: the CARE principles, U.S. Indigenous data sovereignty resources, a provenance standard (IEEE 2890-2025), and Local Contexts labels and notices that carry community protocols into metadata.",
+      "topics": [
+        "indigenous",
+        "indigenous-health",
+        "data-governance"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/",
+      "json": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/index.md"
+    },
+    {
+      "id": "indigenous-data-rights-foundations",
+      "title": "Indigenous data rights: the foundation and its limits",
+      "type": "resource",
+      "summary": "UNDRIP Article 31 grounds Indigenous data sovereignty in cultural heritage and self-determination. CARE and OCAP turn that into practice; in the United States, Indigenous nations exercise sovereignty through legal authority, data use agreements and Indigenous epidemiology centres.",
+      "topics": [
+        "indigenous",
+        "data-governance",
+        "health",
+        "indigenous-health"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-data-rights-foundations/",
+      "json": "https://mgifford.github.io/oln/records/indigenous-data-rights-foundations/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/indigenous-data-rights-foundations/index.md"
+    },
+    {
+      "id": "govstack-institutional-readiness",
+      "title": "Institutional readiness for GovStack: learning offerings, a five-day enablement package and borrowed maturity models",
+      "type": "resource",
+      "summary": "GovStack supports government capability through GovLearn (e-learning on atingi, the Public Administration Ecosystem Reference Architecture, the Implementation Playbook and communities of practice), a five-day Enable Package, and a playbook chapter on capacity building. Its maturity assessment page surveys external models such as UNDP's Digital Maturity Assessment, the World Bank's GovTech Maturity Index, OECD's Digital Government Index and the EU's IMAPS rather than defining a GovStack readiness instrument. The Digital Public Goods maturity self-assessment measures a product and its community, not a government institution.",
+      "topics": [
+        "government",
+        "digital-public-infrastructure",
+        "evaluation"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-institutional-readiness/",
+      "json": "https://mgifford.github.io/oln/records/govstack-institutional-readiness/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-institutional-readiness/index.md"
+    },
+    {
+      "id": "health-interoperability",
+      "title": "Interoperability, terminology, and analytics",
+      "type": "resource",
+      "summary": "Standards, terminology and analytics resources for exchanging and understanding health data. Verify mappings, versions and profiles for each deployment rather than trusting a general claim of support.",
+      "topics": [
+        "health",
+        "interoperability"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/health-interoperability/",
+      "json": "https://mgifford.github.io/oln/records/health-interoperability/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-interoperability/index.md"
+    },
+    {
+      "id": "wai-users",
+      "title": "Involving users in evaluating accessibility",
+      "type": "resource",
+      "summary": "W3C guidance on involving people with disabilities in evaluation.",
+      "topics": [
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/wai-users/",
+      "json": "https://mgifford.github.io/oln/records/wai-users/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/wai-users/index.md"
+    },
+    {
+      "id": "fhir-openehr-shared-vocabulary",
+      "title": "Is there a shared dictionary of FHIR and openEHR terms, and what would one need?",
+      "type": "question",
+      "summary": "No standard dictionary or crosswalk of FHIR and openEHR terms was found. FHIR's comparison appendix covers only HL7's own standards, and its glossary translates FHIR words into other languages. openEHR's terminology is its own internal code sets. The nearest thing is FHIRconnect, an Apache 2.0 mapping language and engine: it pairs a handful of data types and maps 24 archetypes to 15 FHIR profiles. The two standards even use the same word, Composition, for different things. HL7 and openEHR have met twice since 2025 to align their standards; no joint glossary was found. Australia's Sparked programme bridges the two another way: its national clinical data set, AUCDI, starts most data groups from openEHR archetypes, and the AU Core FHIR guide represents them for exchange.",
+      "topics": [
+        "health",
+        "interoperability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/",
+      "json": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/index.md"
+    },
+    {
+      "id": "gov-oss-licensing",
+      "title": "Licensing and compliance",
+      "type": "resource",
+      "summary": "The Open Source Definition, the OSI licence list and practical licence-compliance guidance for organisations that distribute open-source software.",
+      "topics": [
+        "open-source",
+        "licensing"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-licensing/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-licensing/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-licensing/index.md"
+    },
+    {
+      "id": "mcp-dojo",
+      "title": "MCP Dojo (Dan Goodwin)",
+      "type": "project",
+      "summary": "An independently maintained MCP teaching and inspection client. It makes tools, resources, prompts, model context and raw JSON-RPC frames visible, and replays append-only event logs. OLN learned from its evaluation framing without copying its code, and can connect to it through a documented profile.",
+      "topics": [
+        "ai",
+        "evaluation",
+        "open-source",
+        "accessibility"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "url": "https://mgifford.github.io/oln/records/mcp-dojo/",
+      "json": "https://mgifford.github.io/oln/records/mcp-dojo/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/mcp-dojo/index.md"
+    },
+    {
+      "id": "beda-mcp-fhir-tools",
+      "title": "MCP FHIR Tools (Beda Software)",
+      "type": "project",
+      "summary": "MCP FHIR Tools is an Apache-2.0 collection of Model Context Protocol servers for FHIR data, published under Beda Software with a CSIRO copyright notice. It contains three packages: fhir-tools for resource validation and UUID generation, au-fhir-tools for fictional Australian healthcare identifiers, and tx-tools for FHIR terminology code lookup. The README documents stdio and SSE modes.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "ai",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/",
+      "json": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/index.md"
+    },
+    {
+      "id": "dpg-maturity-assessment",
+      "title": "Measuring maturity: the DPG Standard, the DPG maturity self-assessment, and an enterprise data governance blueprint",
+      "type": "resource",
+      "summary": "The Digital Public Goods Standard decides whether a product is recognised as a digital public good. In 2025 the Digital Public Goods Alliance (DPGA), with UNICEF, FAO, Digital Square at PATH and GitHub, launched a maturity self-assessment to sit alongside it. The self-assessment site, read on 5 December 2026, names seven pillars and nine indicators; its questions sit behind a login, so this record also uses the published code and indicator repositories and the DPGA's 2025 ecosystem report. A Databricks blog post on data governance architecture is kept beside them as a contrast: it measures the maturity of an organisation's data governance, not of a software product. None of the sources read names accessibility as an indicator.",
+      "topics": [
+        "digital-public-goods",
+        "open-source",
+        "data-governance",
+        "accessibility",
+        "sustainability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/dpg-maturity-assessment/",
+      "json": "https://mgifford.github.io/oln/records/dpg-maturity-assessment/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/dpg-maturity-assessment/index.md"
+    },
+    {
+      "id": "open-health-models",
+      "title": "MedGemma 2 and the alternatives: how open are health AI models?",
+      "type": "resource",
+      "summary": "Google calls MedGemma 2 its 'most capable open model for health AI developers'. It is built on Gemma 4, which is Apache 2.0, but MedGemma 2 itself is gated under Google's Health AI Developer Foundations terms, so it is open weights, not open source. Non-Google health models declared Apache 2.0 or MIT on Hugging Face include BioMistral-7B, Baichuan-M2-32B, II-Medical-8B, HuatuoGPT-o1-72B and Microsoft's MediPhi-Instruct. Meditron, Med42, OpenBioLLM, Aloe and JSL-MedLlama carry Llama or non-commercial licences. Licences were checked; quality and safety were not.",
+      "topics": [
+        "ai",
+        "health",
+        "licensing",
+        "open-source"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/open-health-models/",
+      "json": "https://mgifford.github.io/oln/records/open-health-models/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/open-health-models/index.md"
+    },
+    {
+      "id": "medinfo-2027-call",
+      "title": "MEDINFO 2027: call for submissions and scientific tracks",
+      "type": "resource",
+      "summary": "MEDINFO 2027 meets in Dubai from 29 August to 2 September 2027, in hybrid format, with a call for submissions open since 10 November 2026. Papers, posters, panels and workshops are due on 31 January 2027, and the spotlight track on emerging and agentic AI on 2 April 2027. Its six tracks include information standards and interoperability, quality and safety, health data science and AI, human and social aspects, global and public health informatics, and emerging and agentic AI.",
+      "topics": [
+        "health",
+        "ai",
+        "interoperability",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/medinfo-2027-call/",
+      "json": "https://mgifford.github.io/oln/records/medinfo-2027-call/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/medinfo-2027-call/index.md"
+    },
+    {
+      "id": "medplum",
+      "title": "Medplum",
+      "type": "project",
+      "summary": "An open-source developer platform for building healthcare applications on HL7 FHIR: authentication with SMART on FHIR, a FHIR-based clinical data repository and API, SDKs, server-side bots and React components. The repository is licensed Apache-2.0, with copyright and the Medplum trademark held by Orangebot, Inc., whose README describes the codebase as its entire product. It is not listed in the Digital Public Goods registry.",
+      "topics": [
+        "health",
+        "open-source",
+        "interoperability",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/medplum/",
+      "json": "https://mgifford.github.io/oln/records/medplum/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/medplum/index.md"
+    },
+    {
+      "id": "mai-skills",
+      "title": "Mike Mai’s Agent Skills",
+      "type": "skill",
+      "summary": "Native-first frontend and platform-specific coding guidance; adapt to project context.",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/mai-skills/",
+      "json": "https://mgifford.github.io/oln/records/mai-skills/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/mai-skills/index.md"
+    },
+    {
+      "id": "terminology-server-comparison",
+      "title": "OCL and Snowstorm: complementary terminology servers, not interchangeable",
+      "type": "resource",
+      "summary": "OCL and Snowstorm are complementary, not interchangeable. OCL is a general collaborative dictionary and mapping platform with FHIR R4B operations ($lookup, $validate-code, $expand, $translate) but no SNOMED ECL or $subsumes. Snowstorm is SNOMED-native, with FHIR R4 terminology, ECL v2.0, $subsumes and ConceptMap translate, multiple editions and authoring support. Both are open source. No evidence was found of a direct OCL-Snowstorm production integration, though a community report says Bahmni has used both separately.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-11",
+      "url": "https://mgifford.github.io/oln/records/terminology-server-comparison/",
+      "json": "https://mgifford.github.io/oln/records/terminology-server-comparison/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/terminology-server-comparison/index.md"
+    },
+    {
+      "id": "ocl-online-services",
+      "title": "OCL Online: free public terminology, an authenticated API and paid plans",
+      "type": "resource",
+      "summary": "OCL Online is the hosted instance of the OCL toolkit. Public terminology browsing and publishing are free, but the API now requires an account and plan: an anonymous request to the CIEL organisation returned HTTP 403. A free Community plan covers public terminology; paid Pro, Team and Enterprise plans add quotas, private repositories, the FHIR terminology service and MCP access. Content is owned by its publishers and governed by each repository licence; paid OCL services are proprietary.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing",
+        "digital-public-goods"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/ocl-online-services/",
+      "json": "https://mgifford.github.io/oln/records/ocl-online-services/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ocl-online-services/index.md"
+    },
+    {
+      "id": "ocl-terminology-toolkit",
+      "title": "OCL's open-source toolkit: API, TermBrowser and Mapper under MPL-2.0",
+      "type": "project",
+      "summary": "The OCL toolkit is the oclapi2 REST and FHIR terminology service, the oclweb2 and oclweb3 TermBrowser, the oclmap Mapper, CLI and documentation. The DPG repositories are MPL-2.0 with the OCL Healthcare Disclaimer, and the documentation is CC BY 4.0. The current FHIR IG is R4B, while the QA CapabilityStatement declares FHIR 4.0.1. FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD plus $lookup, $validate-code, $expand and $translate, but not $subsumes.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/",
+      "json": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/index.md"
+    },
+    {
+      "id": "ocl-open-concept-lab",
+      "title": "Open Concept Lab: a Digital Public Good for collaborative terminology, now with paid hosting",
+      "type": "project",
+      "summary": "Open Concept Lab (OCL) is an open-source terminology platform and community, verified as a Digital Public Good in January 2025. It reports 380+ organisations, 30+ countries, 2.3 million concepts and 2.7 million mappings. Since November 2026 it has sold OCL Online plans while keeping public terminology browsing and publishing free. OCL software is MPL-2.0; hosted paid services and some AI features are proprietary.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "digital-public-goods",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/",
+      "json": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/index.md"
+    },
+    {
+      "id": "health-digital-ehrs",
+      "title": "Open digital health and electronic health records",
+      "type": "practice",
+      "summary": "A curated map of open digital health and EHR resources, separated by purpose: clinical systems, interoperability standards, national programmes, oversight, and data governance. The resources are not interchangeable and should be assessed separately.",
+      "topics": [
+        "health",
+        "open-source",
+        "interoperability"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-digital-ehrs/",
+      "json": "https://mgifford.github.io/oln/records/health-digital-ehrs/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-digital-ehrs/index.md"
+    },
+    {
+      "id": "ohs-foundation-repositories",
+      "title": "Open Health Stack Software Foundation: repositories, interfaces and how to follow them",
+      "type": "resource",
+      "summary": "A map of the Open Health Stack Software Foundation's 27 public GitHub repositories on 4 December 2026, by pillar, with maturity, latest releases and recent activity. It covers the interfaces offered: libraries on Maven Central, standard FHIR HTTP services, and agent skills, with MCP so far only planned. It lists the public channels for following the foundation (blog feed, events endpoint, release tags, the members data file) and notes accessibility practice in the code: axe tests in the web portal and accessibility gates in the docs, while the Player leaves rendering, and so most accessibility decisions, to each app.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "ai",
+        "accessibility",
+        "open-health-stack"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/ohs-foundation-repositories/",
+      "json": "https://mgifford.github.io/oln/records/ohs-foundation-repositories/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/ohs-foundation-repositories/index.md"
+    },
+    {
+      "id": "health-open-health-stack",
+      "title": "Open Health Stack: FHIR building blocks under a foundation",
+      "type": "project",
+      "summary": "Open Health Stack is a Linux Foundation-hosted foundation for FHIR-native health software, organised in three pillars: FHIR Foundations (Kotlin libraries, client SDKs and back-end services), OHS Player (a reference runtime and starter apps) and AI Commons. Its FHIR libraries are Apache-2.0 where checked, but the Digital Public Goods registration describes the Google-owned suite rather than the current foundation, its review expired in January 2026, and projects built on the stack are not covered.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "digital-public-goods",
+        "open-health-stack",
+        "ai-commons"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/health-open-health-stack/",
+      "json": "https://mgifford.github.io/oln/records/health-open-health-stack/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-open-health-stack/index.md"
+    },
+    {
+      "id": "procurement-open-practice",
+      "title": "Open practices and reusable procurement language",
+      "type": "resource",
+      "summary": "CivicActions' Open Practice repository collects reusable requirements and open working methods for public-sector digital procurement, including Section 508 language for website maintenance, an open-source procurement checklist and FAQ, a modernised procurement discovery brief, and an OpenACR example. The repository is licensed CC BY-SA 4.0.",
+      "topics": [
+        "procurement",
+        "open-source",
+        "government",
+        "accessibility"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "url": "https://mgifford.github.io/oln/records/procurement-open-practice/",
+      "json": "https://mgifford.github.io/oln/records/procurement-open-practice/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/procurement-open-practice/index.md"
+    },
+    {
+      "id": "open-scans",
+      "title": "Open Scans",
+      "type": "project",
+      "summary": "Compare accessibility scanning approaches and investigate coverage.",
+      "topics": [
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/open-scans/",
+      "json": "https://mgifford.github.io/oln/records/open-scans/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/open-scans/index.md"
+    },
+    {
+      "id": "open-source-guides",
+      "title": "Open Source Guides",
+      "type": "resource",
+      "summary": "Community guides covering how to launch, grow and sustain an open source project, including maintainer health, governance and contribution workflows.",
+      "topics": [
+        "open-source"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/open-source-guides/",
+      "json": "https://mgifford.github.io/oln/records/open-source-guides/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/open-source-guides/index.md"
+    },
+    {
+      "id": "openehr-data-sovereignty-fit",
+      "title": "openEHR as a substrate for Indigenous data authority: a first fit test",
+      "type": "resource",
+      "summary": "openEHR provides strong provenance and versioning: imported data can carry a feeder audit, committed changes carry audit details and contributions, and objects are versioned. It models access control as an EHR-wide settings object, but the rules and consent it contains are supplied by the implementation. Collective authority and benefit are governance requirements the specification does not model.",
+      "topics": [
+        "health",
+        "indigenous-health",
+        "data-governance",
+        "interoperability"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/",
+      "json": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/index.md"
+    },
+    {
+      "id": "openehr-indigenous-lineage",
+      "title": "openEHR's Australian lineage and Indigenous health records",
+      "type": "resource",
+      "summary": "openEHR's specification grew from the EU-funded GEHR project and Australian informatics collaboration. Its architects' work in Indigenous community-controlled health shaped later priorities, and the first openEHR system for remote Indigenous patients was built in the Northern Territory in 2010.",
+      "topics": [
+        "health",
+        "interoperability",
+        "indigenous",
+        "data-governance"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/",
+      "json": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/index.md"
+    },
+    {
+      "id": "openehr",
+      "title": "openEHR: an open clinical information model, separate from exchange and terminology",
+      "type": "resource",
+      "summary": "openEHR is an open specification for a lifelong, person-centred clinical information model, built from archetypes and templates and implemented by repositories such as EHRbase. It is a model, not an exchange format or a terminology: FHIR handles exchange and SNOMED CT/LOINC/ICD supply meanings. openEHR specifications are CC BY-ND 3.0 and archetypes CC BY-SA, so the model is open to use but not to modified redistribution as an openEHR specification.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/openehr/",
+      "json": "https://mgifford.github.io/oln/records/openehr/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openehr/index.md"
+    },
+    {
+      "id": "openhim",
+      "title": "OpenHIM (Open Health Information Mediator)",
+      "type": "project",
+      "summary": "Open-source middleware that gives a health information exchange a single, secured entry point: client authentication and authorisation, audit logging of every message, and routing to services or mediators that transform and orchestrate requests. It is licensed MPL-2.0 and developed and maintained by Jembi Health Systems, and is used as the interoperability layer in OpenHIE-style architectures. Its core repository was last changed in April 2026, and its README still lists Node.js 14 and 15 with MongoDB 3.6 to 4.2 as the supported versions.",
+      "topics": [
+        "health",
+        "open-source",
+        "interoperability",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/openhim/",
+      "json": "https://mgifford.github.io/oln/records/openhim/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openhim/index.md"
+    },
+    {
+      "id": "openimis",
+      "title": "openIMIS",
+      "type": "project",
+      "summary": "Open-source software for running health insurance, cash transfer and other social protection schemes, begun in Tanzania in 2012 and governed by an initiative funded by Germany, Switzerland and the European Union. Its core is licensed AGPL-3.0 with an added Swiss-law clause, it reports use in 14 countries, and its digital public good listing, last evaluated in March 2024, has had a renewal under review since August 2025.",
+      "topics": [
+        "health",
+        "open-source",
+        "digital-public-goods",
+        "licensing",
+        "interoperability",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/openimis/",
+      "json": "https://mgifford.github.io/oln/records/openimis/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openimis/index.md"
+    },
+    {
+      "id": "openlmis",
+      "title": "OpenLMIS",
+      "type": "project",
+      "summary": "An open-source electronic logistics management information system for health commodity supply chains in low-resource settings. Its reference distribution, which assembles the published service and UI images with Docker Compose, is licensed AGPL-3.0. Its home page says Gavi and the Global Fund named it a qualified LMIS software solution in 2019. It is not listed in the Digital Public Goods registry.",
+      "topics": [
+        "health",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/openlmis/",
+      "json": "https://mgifford.github.io/oln/records/openlmis/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openlmis/index.md"
+    },
+    {
+      "id": "practice-pair-axe-with-a-tab-walk",
+      "title": "Pair axe with a scripted Tab walk",
+      "type": "practice",
+      "summary": "Axe reported zero violations on the html2sign-language demo while none of its 24 word triggers could be focused. I now pair an axe run with a scripted Tab walk, because automation and a keyboard pass find different barriers.",
+      "topics": [
+        "accessibility",
+        "testing"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "url": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/",
+      "json": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/index.md"
+    },
+    {
+      "id": "people-led-ai-in-health",
+      "title": "People-Led AI for Health (PLAIH): a conference to launch a Digital Health Rights Charter (New Delhi, February 2026)",
+      "type": "resource",
+      "summary": "The People-Led AI for Health (PLAIH) conference was held in New Delhi on 7 February 2026 to launch a 'Digital Health Rights Charter 2026'. It is the Raxa Foundation's flagship initiative. The foundation argues for on-device edge AI, so that each person keeps control of their own health data. IT for Change, a participant, describes the aim as a collaborative charter on the ethical and consensual use of health data in health AI. It says its own input pushed the other way, towards collective, public-health uses of data. No published charter was found. Dr Surajit Nundy, a Raxa Foundation director, is a GDHF 2026 speaker, and the conference was raised with the maintainer at the forum.",
+      "topics": [
+        "health",
+        "ai",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/people-led-ai-in-health/",
+      "json": "https://mgifford.github.io/oln/records/people-led-ai-in-health/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/people-led-ai-in-health/index.md"
+    },
+    {
+      "id": "playwright-mcp",
+      "title": "Playwright MCP",
+      "type": "resource",
+      "summary": "AI-assisted browser exploration; verify repeatability with committed tests.",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/playwright-mcp/",
+      "json": "https://mgifford.github.io/oln/records/playwright-mcp/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/playwright-mcp/index.md"
+    },
+    {
+      "id": "procurement-posterity-global",
+      "title": "Posterity Global: digital-era procurement practice",
+      "type": "resource",
+      "summary": "Posterity Global is a consultancy that publishes its approach to modernising public procurement: agile procurement, AI procurement standards, a Digital Commercial Lifecycle with guiding principles, digital commercial principles, training and an AI procurement community of interest. The material describes a method; it does not report independent results.",
+      "topics": [
+        "procurement",
+        "government",
+        "ai"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-03",
+      "updated_at": "2026-12-03",
+      "url": "https://mgifford.github.io/oln/records/procurement-posterity-global/",
+      "json": "https://mgifford.github.io/oln/records/procurement-posterity-global/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/procurement-posterity-global/index.md"
+    },
+    {
+      "id": "govstack-procurement",
+      "title": "Procurement with GovStack: from service design to a requirement-by-requirement SRS",
+      "type": "resource",
+      "summary": "GovStack's Implementation Playbook describes a five-step procurement sequence: design the service, design the architecture, adapt GovSpecs to local needs, collect market insights, then evaluate software and service providers. The output is a Software Requirements Specification used as a procurement annex, with bidders answering each requirement and providing evidence. The playbook treats GovSpecs as a reference to adapt rather than a fixed standard, and it explicitly separates evaluation of the software from evaluation of the provider.",
+      "topics": [
+        "procurement",
+        "government",
+        "digital-public-infrastructure",
+        "open-source"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-procurement/",
+      "json": "https://mgifford.github.io/oln/records/govstack-procurement/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-procurement/index.md"
+    },
+    {
+      "id": "health-procurement-accessibility-ai",
+      "title": "Procurement, accessibility, and AI",
+      "type": "resource",
+      "summary": "Procurement, accessibility and AI resources for health systems, including WCAG 2.2 for patient portals and clinical interfaces, and medical device guidance for AI-enabled systems.",
+      "topics": [
+        "health",
+        "procurement",
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-procurement-accessibility-ai/",
+      "json": "https://mgifford.github.io/oln/records/health-procurement-accessibility-ai/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-procurement-accessibility-ai/index.md"
+    },
+    {
+      "id": "gov-oss-procurement",
+      "title": "Procurement, reuse, and public policy",
+      "type": "resource",
+      "summary": "Guidance, statutes and procurement frameworks for buying, reusing and publishing government software, drawn from the UK, the EU, the Netherlands, Germany, Canada and the United States.",
+      "topics": [
+        "open-source",
+        "government",
+        "procurement"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-procurement/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-procurement/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-procurement/index.md"
+    },
+    {
+      "id": "health-prompts-ulizallama",
+      "title": "PROMPTS and UlizaLlama: maternal health messaging in Kenya",
+      "type": "project",
+      "summary": "PROMPTS is Jacaranda Health's two-way SMS service for pregnant and postpartum women, with an AI-assisted helpdesk that triages questions and triggers referral. Jacaranda says it open-sourced the language model behind the service as UlizaLlama, which is published on Hugging Face without a declared licence; the service itself is not shown to be open source.",
+      "topics": [
+        "health",
+        "ai",
+        "licensing"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/health-prompts-ulizallama/",
+      "json": "https://mgifford.github.io/oln/records/health-prompts-ulizallama/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-prompts-ulizallama/index.md"
+    },
+    {
+      "id": "health-public-implementations",
+      "title": "Public implementations and national programs",
+      "type": "resource",
+      "summary": "National and regional digital health programmes worth following for rollout evidence, architecture and policy, including Europe, the UK, Australia, Japan and Ukraine.",
+      "topics": [
+        "health",
+        "government"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-public-implementations/",
+      "json": "https://mgifford.github.io/oln/records/health-public-implementations/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-public-implementations/index.md"
+    },
+    {
+      "id": "gov-oss-implementations",
+      "title": "Public-sector implementations and shared infrastructure",
+      "type": "resource",
+      "summary": "Published government source code and shared services to study: benefits administration, tax filing, grants, notifications and workplace suites.",
+      "topics": [
+        "open-source",
+        "government"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-implementations/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-implementations/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-implementations/index.md"
+    },
+    {
+      "id": "practice-version-the-tool",
+      "title": "Put the tool version in the evidence",
+      "type": "practice",
+      "summary": "A result without the tool version is not evidence. My axe notes cited 4.10.2 and 4.13.0 while the current release was 4.14.1, so I re-ran the same suite at 4.14.1 and kept the practice rather than rewriting it.",
+      "topics": [
+        "accessibility",
+        "testing"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "url": "https://mgifford.github.io/oln/records/practice-version-the-tool/",
+      "json": "https://mgifford.github.io/oln/records/practice-version-the-tool/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/practice-version-the-tool/index.md"
+    },
+    {
+      "id": "health-comparison-questions",
+      "title": "Questions for comparing systems",
+      "type": "practice",
+      "summary": "Six questions for comparing health systems: scope, interoperability, portability, maintenance, governance and accessibility, and modernization.",
+      "topics": [
+        "health",
+        "procurement"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/health-comparison-questions/",
+      "json": "https://mgifford.github.io/oln/records/health-comparison-questions/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-comparison-questions/index.md"
+    },
+    {
+      "id": "gov-oss-evaluation-questions",
+      "title": "Questions for evaluating an open-source approach",
+      "type": "practice",
+      "summary": "Six questions for evaluating an open-source approach: what can be reused, who can build and operate it, who decides, who pays, what evidence exists that people can complete tasks, and which records can be public.",
+      "topics": [
+        "open-source",
+        "procurement"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-evaluation-questions/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-evaluation-questions/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-evaluation-questions/index.md"
+    },
+    {
+      "id": "goose-sighting",
+      "title": "Record a Goose Sighting",
+      "type": "project",
+      "summary": "Known-defect playground for investigating accessibility testing gaps.",
+      "topics": [
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/goose-sighting/",
+      "json": "https://mgifford.github.io/oln/records/goose-sighting/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/goose-sighting/index.md"
+    },
+    {
+      "id": "who-dpi-h-reference-architecture",
+      "title": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector (DPI-H), Draft V1.0 for public comment",
+      "type": "resource",
+      "summary": "A WHO and ITU draft, released for comment from July to September 2026, that sets out a two-layer reference architecture for national digital health: foundational digital public infrastructure shared across sectors, and a health layer of twelve components organised around seven health goals. It recommends FHIR for exchange, names openEHR, IHE and SMART Guidelines for content and conformance, and treats AI as depending on governed data. On 3 December 2026 no final version had been found. The draft names no authors, but WHO's companion implementation guide lists eight contributors to the core architecture, among them Jordi Piera-Jiménez and Umer Nisar.",
+      "topics": [
+        "health",
+        "interoperability",
+        "government",
+        "data-governance",
+        "digital-public-goods"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/who-dpi-h-reference-architecture/",
+      "json": "https://mgifford.github.io/oln/records/who-dpi-h-reference-architecture/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/who-dpi-h-reference-architecture/index.md"
+    },
+    {
+      "id": "research-archive-template",
+      "title": "Research Archive Template (Dan Goodwin)",
+      "type": "project",
+      "summary": "An independently maintained MIT-licensed research archive that captures sources, extracts quoted key points, has a second reader check them, promotes checked points to facts and validates reports against those facts. OLN adapted several of its practices with attribution; the projects remain independent.",
+      "topics": [
+        "open-source",
+        "evaluation",
+        "ai",
+        "interoperability"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "url": "https://mgifford.github.io/oln/records/research-archive-template/",
+      "json": "https://mgifford.github.io/oln/records/research-archive-template/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/research-archive-template/index.md"
+    },
+    {
+      "id": "snomed-global-patient-set",
+      "title": "SNOMED CT Global Patient Set: free worldwide identifiers under CC BY-ND 4.0",
+      "type": "resource",
+      "summary": "The SNOMED CT Global Patient Set (GPS) is a free, worldwide distribution of SNOMED CT identifiers, fully specified names, preferred terms and active status. It is licensed CC BY-ND 4.0, needs neither membership nor an affiliate licence, and since March 2026 covers all International Edition content, but it excludes relationships, hierarchies, translations, maps, reference sets and extensions. It is intended for cross-border and low-resource use as opaque codes, not as a substitute for full SNOMED CT.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/snomed-global-patient-set/",
+      "json": "https://mgifford.github.io/oln/records/snomed-global-patient-set/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/snomed-global-patient-set/index.md"
+    },
+    {
+      "id": "snomed-ct",
+      "title": "SNOMED CT: licensing, the free Global Patient Set, and its place beside FHIR",
+      "type": "resource",
+      "summary": "SNOMED CT is the clinical terminology maintained by SNOMED International, which says it is used in more than 80 countries. Use outside member countries needs an annual licence, with a published fee of 0 USD for hospitals and practices in low-income territories and waivers for research and humanitarian use. The Global Patient Set gives free worldwide access to every SNOMED CT identifier and its English names under CC BY-ND 4.0, but without the relationships and hierarchies. HL7 International and SNOMED International are working towards renewing their formal collaboration.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/snomed-ct/",
+      "json": "https://mgifford.github.io/oln/records/snomed-ct/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/snomed-ct/index.md"
+    },
+    {
+      "id": "snomed-international",
+      "title": "SNOMED International: 54 members, 50,000 affiliate licences and a members-first governance",
+      "type": "project",
+      "summary": "SNOMED International (trading name of IHTSDO) is the standards body that maintains SNOMED CT. It reports 54 members and more than 50,000 affiliate licences; the nine founding members were Australia, Canada, Denmark, Lithuania, Sweden, the Netherlands, New Zealand, the United Kingdom and the United States. Members approve budget and strategy through the General Assembly; a Management Board and Member Forum complete the governance. Non-member users need an annual licence.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/snomed-international/",
+      "json": "https://mgifford.github.io/oln/records/snomed-international/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/snomed-international/index.md"
+    },
+    {
+      "id": "snomed-snowstorm",
+      "title": "Snowstorm: an Apache-2.0 SNOMED CT terminology server with FHIR R4 and ECL",
+      "type": "project",
+      "summary": "Snowstorm is SNOMED International's open-source terminology server, built on Elasticsearch. It exposes an HL7 FHIR R4 terminology API and a specialist SNOMED CT API, supports ECL v2.0, multiple extensions and languages, and powers the SNOMED Browser and Authoring Platform. It is Apache-2.0 and has no commercial support from SNOMED International; support is community-based. A separate Apache-2.0 MCP server exposes lookup, validation, expansion and subsumption tools.",
+      "topics": [
+        "health",
+        "interoperability",
+        "open-source",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/snomed-snowstorm/",
+      "json": "https://mgifford.github.io/oln/records/snomed-snowstorm/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/snomed-snowstorm/index.md"
+    },
+    {
+      "id": "sormas",
+      "title": "SORMAS (Surveillance Outbreak Response Management and Analysis System)",
+      "type": "project",
+      "summary": "An open-source web and mobile system for disease surveillance, outbreak management and epidemiological analysis, maintained and governed by the non-profit SORMAS Foundation. The core repository is licensed GPL-3.0. The Digital Public Goods registry has listed it as a DPG since February 2023, last evaluated in May 2024, with eight deployment countries recorded; the project's own site says health systems in more than 10 countries have used it.",
+      "topics": [
+        "health",
+        "open-source",
+        "digital-public-goods",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "url": "https://mgifford.github.io/oln/records/sormas/",
+      "json": "https://mgifford.github.io/oln/records/sormas/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/sormas/index.md"
+    },
+    {
+      "id": "sparked-csiro",
+      "title": "Sparked (CSIRO): Australia's FHIR accelerator, built on openEHR archetypes",
+      "type": "project",
+      "summary": "Sparked is Australia's national FHIR accelerator. It is led by CSIRO's Australian e-Health Research Centre with the Department of Health, Disability and Ageing, the Australian Digital Health Agency and HL7 Australia. Its clinical data set, AUCDI, takes most of its data groups from openEHR archetypes, and the AU Core FHIR implementation guide represents those groups for exchange. In Sparked's words, AUCDI says what data is needed and FHIR says how it is exchanged. Kate Ebrill, the Sparked Lead, spoke at GDHF 2026. CSIRO reports more than 1,500 members and over 30,000 volunteer hours.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/sparked-csiro/",
+      "json": "https://mgifford.github.io/oln/records/sparked-csiro/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/sparked-csiro/index.md"
+    },
+    {
+      "id": "terminology-content-licensing",
+      "title": "Terminology licensing: open software does not open the content",
+      "type": "resource",
+      "summary": "Open-source terminology servers do not make their content open. OCL software is MPL-2.0, but OCL Online content follows each publisher's licence and paid services are proprietary. Snowstorm is Apache-2.0, but SNOMED CT content needs a member or non-member licence; the GPS is CC BY-ND 4.0. CIEL is CC BY 4.0; LOINC and UCUM have custom free-but-restrictive licences; ICD-11 is CC BY-ND 3.0 IGO; openEHR specifications are CC BY-ND 3.0 and archetypes CC BY-SA. NoDerivatives terms constrain translations, extensions and modified redistribution.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing",
+        "digital-public-goods",
+        "data-governance"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/terminology-content-licensing/",
+      "json": "https://mgifford.github.io/oln/records/terminology-content-licensing/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/terminology-content-licensing/index.md"
+    },
+    {
+      "id": "govstack-mcp-server-test",
+      "title": "Testing GovStack's documentation MCP server: what it advertises and what it does",
+      "type": "experiment",
+      "summary": "GovStack's specification site advertises an MCP server. On 4 December 2026 it initialised over Streamable HTTP without authentication, accepted four protocol versions and listed four tools: search, get a page, ask a question, and send feedback. It listed no resources or prompts. The feedback tool writes to GovStack, is not marked read-only, and its description tells agents to use it whenever they find a problem; it was not called. Search worked but mixed current, older and development versions with no way to choose one. The ask tool answered a version question correctly. The server is useful for finding text and needs version-aware citation before an agent relies on it. This is a dated observation of one server on 4 December 2026, not a guarantee of its future tools, behaviour or availability.",
+      "topics": [
+        "ai",
+        "government",
+        "interoperability",
+        "testing"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-mcp-server-test/",
+      "json": "https://mgifford.github.io/oln/records/govstack-mcp-server-test/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-mcp-server-test/index.md"
+    },
+    {
+      "id": "thailand-commercial-determinants-of-health",
+      "title": "Thailand advances action on the commercial determinants of health",
+      "type": "resource",
+      "summary": "WHO Thailand reports Thailand's 2026 national conference on the commercial determinants of health, organised by ThaiHealth with the Ministry of Public Health. Noncommunicable diseases cause 74% of deaths in Thailand; WHO points to food-system drivers of diet, health taxes on tobacco, alcohol and sugary drinks, and earmarked tobacco taxes, as in ThaiHealth's model, as a predictable way to fund prevention, with safeguards against conflicts of interest.",
+      "topics": [
+        "health",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-04",
+      "url": "https://mgifford.github.io/oln/records/thailand-commercial-determinants-of-health/",
+      "json": "https://mgifford.github.io/oln/records/thailand-commercial-determinants-of-health/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/thailand-commercial-determinants-of-health/index.md"
+    },
+    {
+      "id": "health-terminology-ecosystem",
+      "title": "The clinical terminology ecosystem: standards, servers and platforms",
+      "type": "resource",
+      "summary": "The terminology ecosystem separates meanings, models, exchange and applications. LOINC covers laboratory tests and observations; ICD classifies disease for reporting; UCUM defines units; openEHR models clinical data; FHIR exchanges it; OpenHIE specifies HIE components; OpenMRS, DHIS2 and OpenSRP are applications; GovStack supplies reusable government building blocks; the DPGA recognises digital public goods. Their licences differ, and documented integration is uneven.",
+      "topics": [
+        "health",
+        "interoperability",
+        "licensing",
+        "digital-public-goods",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/",
+      "json": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/index.md"
+    },
+    {
+      "id": "govstack-specification-framework",
+      "title": "The GovStack requirement model: identifiers, classifiers, versioning and what it borrows from other standards",
+      "type": "resource",
+      "summary": "GovStack's 2.x requirement model gives each requirement a stable identifier, a level (REQUIRED or RECOMMENDED), an observability classifier (OBSERVABLE or AUDITABLE) and a mutability classifier (IMMUTABLE, EXTENSIBLE, REPLACEABLE or INAPPLICABLE), with defaults for each. Versioning applies to the specification as a whole, not to individual requirements. A draft proposal would guarantee that the set of REQUIRED obligations does not change within a major version, but that guarantee is not yet decided. The model borrows explicitly from FHIR profiling and XBRL extensions, and it differs from FHIR, openEHR, WCAG, ACT and OpenACR in what is versioned and what counts as evidence. DRAFT and DEPRECATED are lifecycle statuses, not additional obligation levels: they should be kept separate from REQUIRED and RECOMMENDED when reading a requirement or a conformance claim.",
+      "topics": [
+        "interoperability",
+        "government",
+        "digital-public-infrastructure",
+        "testing"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-specification-framework/",
+      "json": "https://mgifford.github.io/oln/records/govstack-specification-framework/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-specification-framework/index.md"
+    },
+    {
+      "id": "health-us-federal-ehr",
+      "title": "U.S. federal EHR modernization",
+      "type": "resource",
+      "summary": "U.S. federal electronic health record modernization and its independent oversight. Compare agency announcements with GAO and Inspector General findings rather than relying on either alone.",
+      "topics": [
+        "health",
+        "government",
+        "procurement"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/health-us-federal-ehr/",
+      "json": "https://mgifford.github.io/oln/records/health-us-federal-ehr/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/health-us-federal-ehr/index.md"
+    },
+    {
+      "id": "indigenous-health-service-delivery",
+      "title": "U.S. Indigenous health service delivery and referrals",
+      "type": "resource",
+      "summary": "How U.S. Indigenous health services are delivered beyond a single facility: self-governance compacts, urban Indigenous health organizations, and Purchased/Referred Care, including eligibility and the limits of an outside referral.",
+      "topics": [
+        "indigenous",
+        "indigenous-health",
+        "health",
+        "government"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/indigenous-health-service-delivery/",
+      "json": "https://mgifford.github.io/oln/records/indigenous-health-service-delivery/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/indigenous-health-service-delivery/index.md"
+    },
+    {
+      "id": "us-youth-health-data-sources",
+      "title": "U.S. youth health data sources",
+      "type": "resource",
+      "summary": "A starting set of U.S. sources for youth health data: national surveys, state comparisons and data centres. They provide context, denominators and comparison, but these seven are general youth sources rather than Indigenous-specific ones. The NSCH page links an Indigenous-specific children's health brief, recorded separately here. One entry is trade press summarising a commercial ranking.",
+      "topics": [
+        "youth",
+        "health",
+        "indigenous-youth"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/us-youth-health-data-sources/",
+      "json": "https://mgifford.github.io/oln/records/us-youth-health-data-sources/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/us-youth-health-data-sources/index.md"
+    },
+    {
+      "id": "umn-webdev-list",
+      "title": "University of Minnesota Webdev list and Web Design Update",
+      "type": "resource",
+      "summary": "A long-running mailing list for web designers and developers, with an archive of the Web Design Update newsletter that collects accessibility and web-development references.",
+      "topics": [
+        "accessibility",
+        "html"
+      ],
+      "verification": "partially-verified",
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/umn-webdev-list/",
+      "json": "https://mgifford.github.io/oln/records/umn-webdev-list/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/umn-webdev-list/index.md"
+    },
+    {
+      "id": "gov-oss-usability-sustainability-sovereignty",
+      "title": "Usability, sustainability, and digital sovereignty",
+      "type": "resource",
+      "summary": "Research and policy on usability in open-source software, sustainable maintenance, digital sovereignty and software citation.",
+      "topics": [
+        "open-source",
+        "sustainability",
+        "accessibility"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/gov-oss-usability-sustainability-sovereignty/",
+      "json": "https://mgifford.github.io/oln/records/gov-oss-usability-sustainability-sovereignty/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gov-oss-usability-sustainability-sovereignty/index.md"
+    },
+    {
+      "id": "vital-core",
+      "title": "Vital Core",
+      "type": "project",
+      "summary": "Longitudinal website accessibility monitoring.",
+      "topics": [
+        "accessibility",
+        "government"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-11-29",
+      "url": "https://mgifford.github.io/oln/records/vital-core/",
+      "json": "https://mgifford.github.io/oln/records/vital-core/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/vital-core/index.md"
+    },
+    {
+      "id": "wsg",
+      "title": "Web Sustainability Guidelines",
+      "type": "resource",
+      "summary": "W3C guidance for web sustainability.",
+      "topics": [
+        "sustainability"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-12-05",
+      "url": "https://mgifford.github.io/oln/records/wsg/",
+      "json": "https://mgifford.github.io/oln/records/wsg/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/wsg/index.md"
+    },
+    {
+      "id": "govstack-compliance-evaluation",
+      "title": "What a GovStack compliance claim establishes: two models, self-assessment and unresolved migration",
+      "type": "resource",
+      "summary": "GovStack's public compliance pages describe two different models. The marketplace pages define three categories (deployment, requirements and API) with Level 1 at more than 50% requirement coverage and Level 2 at more than 90%, while the 2.x specification pages require 100% of REQUIRED cross-functional and building-block requirements for a GovMarket listing and report RECOMMENDED coverage as a percentage. The testing site calls its form a self-assessment, and submission review checks completeness and plausibility rather than re-testing. The catalogue still displays Level 1 and Level 2, and no public page read explains how the two models map. The public list contains 54 assessment rows across 32 product groups, but two of those groups are the test entries \"Test Entry\" and \"Test Software\", leaving 30 named software products. The testing webapp defines -1 as SpecificationComplianceLevel.NA, displayed as N/A and used as the default when no level is selected; the data cannot distinguish not applicable from not assessed. Rows, product groups and unique products are therefore three different counts.",
+      "topics": [
+        "evaluation",
+        "testing",
+        "government",
+        "interoperability",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-compliance-evaluation/",
+      "json": "https://mgifford.github.io/oln/records/govstack-compliance-evaluation/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-compliance-evaluation/index.md"
+    },
+    {
+      "id": "govstack-adapter-conformance-question",
+      "title": "What evidence distinguishes an API-compatible adapter from a natively conforming implementation?",
+      "type": "question",
+      "summary": "GovStack allows an adapter to satisfy a specification contract when the underlying source cannot be changed, provided the adapter meets the cross-functional requirements, and calls the adapter a transitional measure. The pages read do not say whether a listing must disclose an adapter or how an assessor distinguishes adapter-mediated conformance from native conformance. This question asks what evidence would make the difference visible.",
+      "topics": [
+        "interoperability",
+        "evaluation",
+        "procurement",
+        "government"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/index.md"
+    },
+    {
+      "id": "gdhf-2026-open-source-status",
+      "title": "What is actually open, and registered as a digital public good, in the GDHF 2026 poster projects?",
+      "type": "question",
+      "summary": "For each project presented at the Global Digital Health Forum 2026, ask which components are published, under which licence, whether a matching Digital Public Goods Alliance entry exists with a URL and date, and whether the reported evaluation was simulation, retrospective analysis or field use. Using FHIR, or depending on an open component, does not make a whole service open source.",
+      "topics": [
+        "open-source",
+        "digital-public-goods",
+        "licensing",
+        "health"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-status/",
+      "json": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-status/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/gdhf-2026-open-source-status/index.md"
+    },
+    {
+      "id": "openehr-indigenous-data-sovereignty-question",
+      "title": "What would Indigenous data sovereignty require of an openEHR-based shared health record?",
+      "type": "question",
+      "summary": "Whether openEHR's archetype and provenance design can support community authority, patient-controlled sharing and records that follow the person rather than the institution, and what governance and procurement would still be required.",
+      "topics": [
+        "indigenous-health",
+        "data-governance",
+        "health",
+        "interoperability"
+      ],
+      "review_status": "approved",
+      "captured_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/",
+      "json": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/index.md"
+    },
+    {
+      "id": "disabled-controls-question",
+      "title": "When should unavailable controls remain focusable?",
+      "type": "question",
+      "summary": "Compare native disabled controls and focusable aria-disabled controls in specific interaction contexts. This is an open research question, not a verified finding.",
+      "topics": [
+        "accessibility",
+        "HTML"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "updated_at": "2026-11-30",
+      "url": "https://mgifford.github.io/oln/records/disabled-controls-question/",
+      "json": "https://mgifford.github.io/oln/records/disabled-controls-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/disabled-controls-question/index.md"
+    },
+    {
+      "id": "govstack-health-relationships",
+      "title": "Where do GovStack building blocks meet health standards and health software? Preliminary relationships",
+      "type": "question",
+      "summary": "Preliminary, and marked as such: how GovStack's building block specifications relate to the health standards and software OLN already tracks. Four links are documented by a source. GovStack's data requirements recommend domain standards such as HL7 FHIR for health. WHO's draft reference architecture for digital public infrastructure for health cites GovStack's Information Mediator as the exchange layer, and keeps clinical meaning out of it. Open Care Commons keeps openEHR as its clinical foundation, with FHIR at the boundary and GovStack upstream. EHRbase is OCC's openEHR reference implementation. Everything else here is a proposal or a hypothesis for investigation. Nothing here suggests replacing a clinical data foundation with a generic registry or exchange layer.",
+      "topics": [
+        "health",
+        "interoperability",
+        "government",
+        "digital-public-goods"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-health-relationships/",
+      "json": "https://mgifford.github.io/oln/records/govstack-health-relationships/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-health-relationships/index.md"
+    },
+    {
+      "id": "govstack-dpg-readiness-transfer-question",
+      "title": "Which Digital Public Goods maturity indicators can be transferred to government institutional readiness, and which cannot?",
+      "type": "question",
+      "summary": "The DPG maturity self-assessment covers seven product and community pillars and is completed by a product owner. Government institutional readiness concerns mandates, budgets, procurement, accountability and service ownership. Some indicators may transfer; others may not. This question asks which DPG indicators can be adapted to government institutions, and what validation an adaptation would need.",
+      "topics": [
+        "digital-public-goods",
+        "government",
+        "evaluation",
+        "digital-public-infrastructure"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-04",
+      "updated_at": "2026-12-08",
+      "url": "https://mgifford.github.io/oln/records/govstack-dpg-readiness-transfer-question/",
+      "json": "https://mgifford.github.io/oln/records/govstack-dpg-readiness-transfer-question/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/govstack-dpg-readiness-transfer-question/index.md"
+    },
+    {
+      "id": "who-smart-guidelines",
+      "title": "WHO SMART Guidelines: five layers, licensing and an AI authoring package",
+      "type": "project",
+      "summary": "WHO SMART Guidelines turn WHO recommendations into five layers, from narrative guidance to machine-readable FHIR implementation guides and agent skills. The implementation guides are published under CC BY-NC-SA 3.0 IGO. WHO's CC0 smart-skills repository holds only draft conformance checks, and the WHO-specific AI skills are 30 authoring aids on an unmerged branch of the starter kit, most of them placeholders. Neither the authoring procedures, those skills, nor the 69 non-functional requirements in WHO's antenatal care adaptation kit mention accessibility for disabled users. WHO is a non-voting observer on the Open Health Stack foundation's board.",
+      "topics": [
+        "health",
+        "interoperability",
+        "ai",
+        "open-source",
+        "licensing",
+        "accessibility",
+        "open-health-stack"
+      ],
+      "verification": "unverified",
+      "review_status": "approved",
+      "captured_at": "2026-12-02",
+      "updated_at": "2026-12-07",
+      "url": "https://mgifford.github.io/oln/records/who-smart-guidelines/",
+      "json": "https://mgifford.github.io/oln/records/who-smart-guidelines/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/who-smart-guidelines/index.md"
+    },
+    {
+      "id": "zivtech-skills",
+      "title": "Zivtech Accessibility Skills",
+      "type": "skill",
+      "summary": "Accessibility planning, testing, critique and evaluation benchmarks.",
+      "topics": [
+        "accessibility",
+        "ai"
+      ],
+      "review_status": "approved",
+      "updated_at": "2026-12-02",
+      "url": "https://mgifford.github.io/oln/records/zivtech-skills/",
+      "json": "https://mgifford.github.io/oln/records/zivtech-skills/index.json",
+      "markdown": "https://mgifford.github.io/oln/records/zivtech-skills/index.md"
+    }
+  ]
+}

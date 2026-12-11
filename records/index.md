@@ -1,0 +1,146 @@
+# Mike Gifford \| Open Learning Network records
+
+142 approved public records. Each has a stable page and JSON representation.
+
+- [A map of health standards: what each is strongest at, and why the starting point matters](<https://mgifford.github.io/oln/records/health-standards-map/>) — question, unverified
+- [Accessibility in GovStack: different WCAG versions, obligations and scopes across software requirements and document guidance](<https://mgifford.github.io/oln/records/govstack-accessibility-requirement-disagreement/>) — disagreement, unverified
+- [Accessibility Skills](<https://mgifford.github.io/oln/records/accessibility-skills/>) — skill, unverified
+- [ACCESSIBILITY.md](<https://mgifford.github.io/oln/records/accessibility-md/>) — practice, unverified
+- [Adapting a method beats importing a schema, but only with a baseline](<https://mgifford.github.io/oln/records/attributed-learning-lesson/>) — lesson, unverified
+- [Attributed learning from independently maintained projects](<https://mgifford.github.io/oln/records/attributed-learning/>) — practice, unverified
+- [Automated checks on the generated site](<https://mgifford.github.io/oln/records/oln-automated-checks-experiment/>) — experiment, partially-verified
+- [axe-core](<https://mgifford.github.io/oln/records/axe/>) — resource, unverified
+- [Bangladesh Core FHIR Implementation Guide](<https://mgifford.github.io/oln/records/health-bangladesh-core-fhir/>) — resource, partially-verified
+- [Beda Software](<https://mgifford.github.io/oln/records/beda-software/>) — project, unverified
+- [Can a GovStack compliance report be reproduced by a third party and used as contractual acceptance evidence?](<https://mgifford.github.io/oln/records/govstack-compliance-evidence-question/>) — question, unverified
+- [Can a procurement requirement be traced to a versioned GovStack requirement identifier, and back?](<https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/>) — question, unverified
+- [Can OCC's terminology layer be met by OCL, Snowstorm, or both?](<https://mgifford.github.io/oln/records/occ-terminology-architecture/>) — question, unverified
+- [Can public procurement fund shared conformance testing infrastructure for DPI?](<https://mgifford.github.io/oln/records/govstack-shared-testing-infrastructure-question/>) — question, unverified
+- [Check the live URL, not just the build](<https://mgifford.github.io/oln/records/practice-check-the-live-url/>) — practice, partially-verified
+- [CIEL: a CC BY 4.0 clinical concept dictionary, now managed in OCL](<https://mgifford.github.io/oln/records/ciel/>) — resource, unverified
+- [Clinical systems and public health platforms](<https://mgifford.github.io/oln/records/health-clinical-systems/>) — resource, unverified
+- [Community care](<https://mgifford.github.io/oln/records/health-community-care/>) — resource, unverified
+- [Community Health Toolkit (CHT)](<https://mgifford.github.io/oln/records/community-health-toolkit/>) — project, unverified
+- [Community health work on FHIR in Bangladesh](<https://mgifford.github.io/oln/records/health-community-health-fhir-bangladesh/>) — project, partially-verified
+- [Conference reports, slides, and recordings](<https://mgifford.github.io/oln/records/gov-oss-conference-reports/>) — resource, unverified
+- [Conformance, licensing, DPG status and community health are four different tests](<https://mgifford.github.io/oln/records/govstack-open-source-stewardship/>) — resource, unverified
+- [Counting health DPGs: a registry's filters are not its contents](<https://mgifford.github.io/oln/records/dpg-registry-health-lesson/>) — lesson, unverified
+- [Cross-border health data sharing: positions on standards, sovereignty and trust](<https://mgifford.github.io/oln/records/health-cross-border-data-sharing/>) — resource, unverified
+- [DHIS2](<https://mgifford.github.io/oln/records/dhis2/>) — project, unverified
+- [Digital Public Goods registry: the health subset, December 2026](<https://mgifford.github.io/oln/records/dpg-registry-health/>) — resource, unverified
+- [Digital public goods, infrastructure, and commons](<https://mgifford.github.io/oln/records/gov-oss-digital-public-goods/>) — resource, unverified
+- [DITAP: an open curriculum for digital IT acquisition](<https://mgifford.github.io/oln/records/procurement-ditap/>) — resource, unverified
+- [Do this node's own pages pass automated accessibility checks?](<https://mgifford.github.io/oln/records/oln-automated-checks-question/>) — question, unverified
+- [Drupal accessibility](<https://mgifford.github.io/oln/records/drupal-accessibility/>) — practice, partially-verified
+- [Drupal Core Lab](<https://mgifford.github.io/oln/records/drupal-core-lab/>) — project, unverified
+- [EHRbase: an Apache-2.0 openEHR clinical data repository](<https://mgifford.github.io/oln/records/ehrbase/>) — project, unverified
+- [EHRcon26: what the conference covered](<https://mgifford.github.io/oln/records/ehrcon26-summary/>) — lesson, unverified
+- [From commitment to practice: Indigenous data sovereignty in a Canadian health system](<https://mgifford.github.io/oln/records/indigenous-data-sovereignty-in-practice/>) — resource, partially-verified
+- [GDHF 2026 day two: inside the AI Commons for Global Health, on clinical decision support, AI evals, procurement and data sharing](<https://mgifford.github.io/oln/records/gdhf-2026-ai-commons-day-two/>) — resource, unverified
+- [GDHF 2026: 'From Black Box to Open Weights: Empowering Global Health Innovation with Open Models'](<https://mgifford.github.io/oln/records/gdhf-2026-open-models-panel/>) — resource, unverified
+- [GDHF 2026: 'Introducing the Open Health Stack Software Foundation: Shaping the Future of Standards-Based Global Digital Health Innovation Together'](<https://mgifford.github.io/oln/records/gdhf-2026-ohs-foundation-session/>) — resource, unverified
+- [GDHF 2026: 'What Governments Must Get Right Before 2030' and Thailand's proposed WHA80 resolution](<https://mgifford.github.io/oln/records/gdhf-2026-policy-dialogue/>) — resource, unverified
+- [GDHF 2026: India's National Health Authority on ABDM, health AI and governed data access](<https://mgifford.github.io/oln/records/gdhf-2026-india-nha-abdm/>) — resource, unverified
+- [GDHF 2026: public code repositories and licences for the projects raised](<https://mgifford.github.io/oln/records/gdhf-2026-open-source-repositories/>) — resource, unverified
+- [Global Digital Health Forum 2026: exhibit, handout, session and conversation leads from day one](<https://mgifford.github.io/oln/records/gdhf-2026-exhibit-leads/>) — resource, unverified
+- [Global Digital Health Forum 2026: poster and banner leads](<https://mgifford.github.io/oln/records/gdhf-2026-poster-leads/>) — resource, unverified
+- [Global Digital Health Forum 2026: what the forum covered](<https://mgifford.github.io/oln/records/gdhf-2026-summary/>) — lesson, partially-verified
+- [Governance, stewardship, and funding](<https://mgifford.github.io/oln/records/gov-oss-governance-funding/>) — resource, unverified
+- [GovMarket: a discovery catalogue that is not an endorsement or a procurement](<https://mgifford.github.io/oln/records/govstack-marketplace/>) — resource, unverified
+- [GovStack and health DPI: shared horizontal capabilities, separate clinical standards](<https://mgifford.github.io/oln/records/govstack-health-infrastructure/>) — resource, unverified
+- [GovStack building blocks: specifications, versions and self-assessed software (December 2026)](<https://mgifford.github.io/oln/records/govstack-building-blocks/>) — resource, unverified
+- [GovStack working groups, participation roles and decision rights](<https://mgifford.github.io/oln/records/govstack-working-groups/>) — resource, unverified
+- [GovStack's agent skills: a knowledge and procedure split worth learning from, not copying](<https://mgifford.github.io/oln/records/govstack-ai-skills/>) — skill, unverified
+- [GovStack's compliance thresholds conflict between the marketplace pages and the 2.x specifications](<https://mgifford.github.io/oln/records/govstack-compliance-model-disagreement/>) — disagreement, unverified
+- [GovStack's lifecycle and feedback loop: an OLN interpretation](<https://mgifford.github.io/oln/records/govstack-lifecycle/>) — resource, unverified
+- [GovStack's modular DPI architecture: building blocks, interoperability layers and the limits of its scope](<https://mgifford.github.io/oln/records/govstack-dpi-architecture/>) — resource, unverified
+- [GovStack's sandbox and simulation: demonstration environments, not conformance evidence](<https://mgifford.github.io/oln/records/govstack-sandbox-simulation/>) — resource, unverified
+- [GovStack: open specifications for the building blocks of digital government](<https://mgifford.github.io/oln/records/govstack/>) — project, unverified
+- [Guidepup](<https://mgifford.github.io/oln/records/guidepup/>) — resource, unverified
+- [HAPI FHIR](<https://mgifford.github.io/oln/records/hapi-fhir/>) — project, unverified
+- [Health information systems and modernization](<https://mgifford.github.io/oln/records/ihs-health-information-systems/>) — resource, unverified
+- [How can accessibility and environmental sustainability become meaningful infrastructure requirements?](<https://mgifford.github.io/oln/records/govstack-accessibility-sustainability-question/>) — question, unverified
+- [How can FHIR, openEHR and GovStack specifications be used together without duplicating responsibilities?](<https://mgifford.github.io/oln/records/govstack-health-standards-division-question/>) — question, unverified
+- [How can implementation evidence feed back into GovStack specifications, and what happens to conformance when upstream changes?](<https://mgifford.github.io/oln/records/govstack-standards-feedback-question/>) — question, unverified
+- [How GovStack decides what is authoritative: publication tracks, the registry and the move to GovSpecs 2.0](<https://mgifford.github.io/oln/records/govstack-specification-governance/>) — resource, unverified
+- [How independently interchangeable are two implementations of the same GovStack building block?](<https://mgifford.github.io/oln/records/govstack-interchangeability-question/>) — question, unverified
+- [How should a government evaluate a supplier's ongoing contribution to the upstream software it depends on?](<https://mgifford.github.io/oln/records/govstack-upstream-contribution-question/>) — question, unverified
+- [How should a health data system be assessed for Indigenous authority?](<https://mgifford.github.io/oln/records/indigenous-health-data-evaluation-question/>) — question, unverified
+- [How should governments measure the total cost of ownership of shared digital infrastructure, including upstream maintenance?](<https://mgifford.github.io/oln/records/govstack-total-cost-question/>) — question, unverified
+- [iHRIS](<https://mgifford.github.io/oln/records/ihris/>) — project, unverified
+- [Indigenous children's health in the U.S.: NSCH data brief, 2022-2024](<https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/>) — resource, partially-verified
+- [Indigenous Data Exchange webinar recordings (2026)](<https://mgifford.github.io/oln/records/indigenous-data-exchange-webinars/>) — resource, unverified
+- [Indigenous data governance and health systems](<https://mgifford.github.io/oln/records/health-indigenous-data-governance/>) — resource, unverified
+- [Indigenous data governance and provenance](<https://mgifford.github.io/oln/records/indigenous-data-governance-standards/>) — resource, unverified
+- [Indigenous data rights: the foundation and its limits](<https://mgifford.github.io/oln/records/indigenous-data-rights-foundations/>) — resource, partially-verified
+- [Institutional readiness for GovStack: learning offerings, a five-day enablement package and borrowed maturity models](<https://mgifford.github.io/oln/records/govstack-institutional-readiness/>) — resource, unverified
+- [Interoperability, terminology, and analytics](<https://mgifford.github.io/oln/records/health-interoperability/>) — resource, partially-verified
+- [Involving users in evaluating accessibility](<https://mgifford.github.io/oln/records/wai-users/>) — resource, unverified
+- [Is there a shared dictionary of FHIR and openEHR terms, and what would one need?](<https://mgifford.github.io/oln/records/fhir-openehr-shared-vocabulary/>) — question, unverified
+- [Licensing and compliance](<https://mgifford.github.io/oln/records/gov-oss-licensing/>) — resource, unverified
+- [MCP Dojo (Dan Goodwin)](<https://mgifford.github.io/oln/records/mcp-dojo/>) — project, unverified
+- [MCP FHIR Tools (Beda Software)](<https://mgifford.github.io/oln/records/beda-mcp-fhir-tools/>) — project, unverified
+- [Measuring maturity: the DPG Standard, the DPG maturity self-assessment, and an enterprise data governance blueprint](<https://mgifford.github.io/oln/records/dpg-maturity-assessment/>) — resource, unverified
+- [MedGemma 2 and the alternatives: how open are health AI models?](<https://mgifford.github.io/oln/records/open-health-models/>) — resource, unverified
+- [MEDINFO 2027: call for submissions and scientific tracks](<https://mgifford.github.io/oln/records/medinfo-2027-call/>) — resource, unverified
+- [Medplum](<https://mgifford.github.io/oln/records/medplum/>) — project, unverified
+- [Mike Mai’s Agent Skills](<https://mgifford.github.io/oln/records/mai-skills/>) — skill, unverified
+- [OCL and Snowstorm: complementary terminology servers, not interchangeable](<https://mgifford.github.io/oln/records/terminology-server-comparison/>) — resource, unverified
+- [OCL Online: free public terminology, an authenticated API and paid plans](<https://mgifford.github.io/oln/records/ocl-online-services/>) — resource, unverified
+- [OCL's open-source toolkit: API, TermBrowser and Mapper under MPL-2.0](<https://mgifford.github.io/oln/records/ocl-terminology-toolkit/>) — project, unverified
+- [Open Concept Lab: a Digital Public Good for collaborative terminology, now with paid hosting](<https://mgifford.github.io/oln/records/ocl-open-concept-lab/>) — project, unverified
+- [Open digital health and electronic health records](<https://mgifford.github.io/oln/records/health-digital-ehrs/>) — practice, unverified
+- [Open Health Stack Software Foundation: repositories, interfaces and how to follow them](<https://mgifford.github.io/oln/records/ohs-foundation-repositories/>) — resource, unverified
+- [Open Health Stack: FHIR building blocks under a foundation](<https://mgifford.github.io/oln/records/health-open-health-stack/>) — project, partially-verified
+- [Open practices and reusable procurement language](<https://mgifford.github.io/oln/records/procurement-open-practice/>) — resource, unverified
+- [Open Scans](<https://mgifford.github.io/oln/records/open-scans/>) — project, unverified
+- [Open Source Guides](<https://mgifford.github.io/oln/records/open-source-guides/>) — resource, unverified
+- [openEHR as a substrate for Indigenous data authority: a first fit test](<https://mgifford.github.io/oln/records/openehr-data-sovereignty-fit/>) — resource, partially-verified
+- [openEHR's Australian lineage and Indigenous health records](<https://mgifford.github.io/oln/records/openehr-indigenous-lineage/>) — resource, partially-verified
+- [openEHR: an open clinical information model, separate from exchange and terminology](<https://mgifford.github.io/oln/records/openehr/>) — resource, unverified
+- [OpenHIM (Open Health Information Mediator)](<https://mgifford.github.io/oln/records/openhim/>) — project, unverified
+- [openIMIS](<https://mgifford.github.io/oln/records/openimis/>) — project, unverified
+- [OpenLMIS](<https://mgifford.github.io/oln/records/openlmis/>) — project, unverified
+- [Pair axe with a scripted Tab walk](<https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/>) — practice, partially-verified
+- [People-Led AI for Health (PLAIH): a conference to launch a Digital Health Rights Charter (New Delhi, February 2026)](<https://mgifford.github.io/oln/records/people-led-ai-in-health/>) — resource, unverified
+- [Playwright MCP](<https://mgifford.github.io/oln/records/playwright-mcp/>) — resource, unverified
+- [Posterity Global: digital-era procurement practice](<https://mgifford.github.io/oln/records/procurement-posterity-global/>) — resource, unverified
+- [Procurement with GovStack: from service design to a requirement-by-requirement SRS](<https://mgifford.github.io/oln/records/govstack-procurement/>) — resource, unverified
+- [Procurement, accessibility, and AI](<https://mgifford.github.io/oln/records/health-procurement-accessibility-ai/>) — resource, unverified
+- [Procurement, reuse, and public policy](<https://mgifford.github.io/oln/records/gov-oss-procurement/>) — resource, unverified
+- [PROMPTS and UlizaLlama: maternal health messaging in Kenya](<https://mgifford.github.io/oln/records/health-prompts-ulizallama/>) — project, partially-verified
+- [Public implementations and national programs](<https://mgifford.github.io/oln/records/health-public-implementations/>) — resource, unverified
+- [Public-sector implementations and shared infrastructure](<https://mgifford.github.io/oln/records/gov-oss-implementations/>) — resource, unverified
+- [Put the tool version in the evidence](<https://mgifford.github.io/oln/records/practice-version-the-tool/>) — practice, partially-verified
+- [Questions for comparing systems](<https://mgifford.github.io/oln/records/health-comparison-questions/>) — practice, unverified
+- [Questions for evaluating an open-source approach](<https://mgifford.github.io/oln/records/gov-oss-evaluation-questions/>) — practice, unverified
+- [Record a Goose Sighting](<https://mgifford.github.io/oln/records/goose-sighting/>) — project, unverified
+- [Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector (DPI-H), Draft V1.0 for public comment](<https://mgifford.github.io/oln/records/who-dpi-h-reference-architecture/>) — resource, unverified
+- [Research Archive Template (Dan Goodwin)](<https://mgifford.github.io/oln/records/research-archive-template/>) — project, unverified
+- [SNOMED CT Global Patient Set: free worldwide identifiers under CC BY-ND 4.0](<https://mgifford.github.io/oln/records/snomed-global-patient-set/>) — resource, unverified
+- [SNOMED CT: licensing, the free Global Patient Set, and its place beside FHIR](<https://mgifford.github.io/oln/records/snomed-ct/>) — resource, unverified
+- [SNOMED International: 54 members, 50,000 affiliate licences and a members-first governance](<https://mgifford.github.io/oln/records/snomed-international/>) — project, unverified
+- [Snowstorm: an Apache-2.0 SNOMED CT terminology server with FHIR R4 and ECL](<https://mgifford.github.io/oln/records/snomed-snowstorm/>) — project, unverified
+- [SORMAS (Surveillance Outbreak Response Management and Analysis System)](<https://mgifford.github.io/oln/records/sormas/>) — project, unverified
+- [Sparked (CSIRO): Australia's FHIR accelerator, built on openEHR archetypes](<https://mgifford.github.io/oln/records/sparked-csiro/>) — project, unverified
+- [Terminology licensing: open software does not open the content](<https://mgifford.github.io/oln/records/terminology-content-licensing/>) — resource, unverified
+- [Testing GovStack's documentation MCP server: what it advertises and what it does](<https://mgifford.github.io/oln/records/govstack-mcp-server-test/>) — experiment, partially-verified
+- [Thailand advances action on the commercial determinants of health](<https://mgifford.github.io/oln/records/thailand-commercial-determinants-of-health/>) — resource, unverified
+- [The clinical terminology ecosystem: standards, servers and platforms](<https://mgifford.github.io/oln/records/health-terminology-ecosystem/>) — resource, unverified
+- [The GovStack requirement model: identifiers, classifiers, versioning and what it borrows from other standards](<https://mgifford.github.io/oln/records/govstack-specification-framework/>) — resource, unverified
+- [U.S. federal EHR modernization](<https://mgifford.github.io/oln/records/health-us-federal-ehr/>) — resource, unverified
+- [U.S. Indigenous health service delivery and referrals](<https://mgifford.github.io/oln/records/indigenous-health-service-delivery/>) — resource, unverified
+- [U.S. youth health data sources](<https://mgifford.github.io/oln/records/us-youth-health-data-sources/>) — resource, unverified
+- [University of Minnesota Webdev list and Web Design Update](<https://mgifford.github.io/oln/records/umn-webdev-list/>) — resource, partially-verified
+- [Usability, sustainability, and digital sovereignty](<https://mgifford.github.io/oln/records/gov-oss-usability-sustainability-sovereignty/>) — resource, unverified
+- [Vital Core](<https://mgifford.github.io/oln/records/vital-core/>) — project, unverified
+- [Web Sustainability Guidelines](<https://mgifford.github.io/oln/records/wsg/>) — resource, unverified
+- [What a GovStack compliance claim establishes: two models, self-assessment and unresolved migration](<https://mgifford.github.io/oln/records/govstack-compliance-evaluation/>) — resource, unverified
+- [What evidence distinguishes an API-compatible adapter from a natively conforming implementation?](<https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/>) — question, unverified
+- [What is actually open, and registered as a digital public good, in the GDHF 2026 poster projects?](<https://mgifford.github.io/oln/records/gdhf-2026-open-source-status/>) — question, unverified
+- [What would Indigenous data sovereignty require of an openEHR-based shared health record?](<https://mgifford.github.io/oln/records/openehr-indigenous-data-sovereignty-question/>) — question, unverified
+- [When should unavailable controls remain focusable?](<https://mgifford.github.io/oln/records/disabled-controls-question/>) — question, unverified
+- [Where do GovStack building blocks meet health standards and health software? Preliminary relationships](<https://mgifford.github.io/oln/records/govstack-health-relationships/>) — question, unverified
+- [Which Digital Public Goods maturity indicators can be transferred to government institutional readiness, and which cannot?](<https://mgifford.github.io/oln/records/govstack-dpg-readiness-transfer-question/>) — question, unverified
+- [WHO SMART Guidelines: five layers, licensing and an AI authoring package](<https://mgifford.github.io/oln/records/who-smart-guidelines/>) — project, unverified
+- [Zivtech Accessibility Skills](<https://mgifford.github.io/oln/records/zivtech-skills/>) — skill, unverified

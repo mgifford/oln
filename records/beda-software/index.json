@@ -1,0 +1,108 @@
+{
+  "id": "beda-software",
+  "type": "project",
+  "title": "Beda Software",
+  "summary": "Beda Software is a software organization whose public GitHub account publishes FHIR tooling, including an EMR (fhir-emr), a Python FHIR client (fhir-py), a FHIRPath implementation (fhirpath-py), Structured Data Capture tooling (fhir-sdc) and a set of MCP tools for FHIR. Its GitHub organization dates from 2014 and listed 202 public repositories on 5 December 2026. The checked repositories use MIT licences; the MCP FHIR tools use Apache-2.0.",
+  "notes": "Why this record. The maintainer reported a conversation at the Global Digital Health Forum 2026 in Bangkok on Thursday 3 December 2026 with Beda Software's founder, together with Jordi Piera Jiménez and Kate Ebrill. Only the fact of the conversation is recorded here; what was said is not. No founder name, contact details or personal data are recorded.\n\nThe public GitHub organization. The organization page gives the name beda.software and the website http://beda.software/; its description is empty. GitHub's API reported 202 public repositories and a creation date of 4 December 2014 when read on 5 December 2026. The organization page and repository metadata were read; no repository was cloned and the website was not read.\n\nThe FHIR work visible in public repositories. fhir-emr is described as an EMR based on FHIR and is MIT-licensed. fhir-py is a FHIR client for Python, fhirpath-py is a FHIRPath implementation in Python, and fhir-sdc is a Structured Data Capture implementation in Python; all three are MIT-licensed. beda-mcp-fhir-tools is a separate Apache-2.0 collection of MCP tools for FHIR, described in its own record. The presence of these repositories does not establish production use, clinical deployment, maintenance commitments or support arrangements. One repository, mcp-fhir-tools, carries a CSIRO copyright notice, so the relationship between Beda Software and CSIRO/Sparked should be asked about rather than inferred.\n\nEditorial reading, not a source claim. The combination is relevant to the Pacific CDI discussion because it includes both an EMR and tooling for FHIR validation, identifiers and terminology lookup. Reading the repositories is not the same as testing them; the record is a lead for review, not an endorsement.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "licensing"
+  ],
+  "next_steps": "Ask the founder which Beda repositories are used in production, under what support model, and how the CSIRO copyright on mcp-fhir-tools relates to Sparked. Read the README and licence of each repository before citing it. Test fhir-emr or the MCP tools only in a safe environment, and record the method and result.",
+  "review_status": "approved",
+  "licence": "MIT for fhir-emr, fhir-py, fhirpath-py and fhir-sdc; Apache-2.0 for mcp-fhir-tools; other repositories vary.",
+  "captured_at": "2026-12-05",
+  "updated_at": "2026-12-05",
+  "related": [
+    "gdhf-2026-summary",
+    "beda-mcp-fhir-tools",
+    "health-interoperability",
+    "health-standards-map",
+    "sparked-csiro",
+    "openehr",
+    "snomed-ct"
+  ],
+  "event": "gdhf-2026",
+  "verification": "unverified",
+  "verification_note": "Read the public GitHub organization page and repository metadata on 5 December 2026. No repository was cloned, no README was read for this record and the website was not read. The conversation is the maintainer's report; its date and participants are as reported.",
+  "claims": [
+    {
+      "id": "beda-fhir-repositories",
+      "text": "Beda Software publishes public repositories for a FHIR-based EMR, a Python FHIR client, a FHIRPath implementation, Structured Data Capture and MCP tools for FHIR."
+    },
+    {
+      "id": "beda-licences",
+      "text": "fhir-emr, fhir-py, fhirpath-py and fhir-sdc are MIT-licensed; mcp-fhir-tools is Apache-2.0."
+    },
+    {
+      "id": "beda-scale",
+      "text": "The Beda Software GitHub organization was created in December 2014 and listed 202 public repositories on 5 December 2026."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the public GitHub organization and repository metadata and drafted this pending record; the maintainer reported the conversation",
+      "at": "2026-12-05"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-98fea30c16",
+      "url": "https://github.com/beda-software",
+      "title": "Beda Software on GitHub",
+      "position": "Organization page: name beda.software, website http://beda.software/, 202 public repositories and creation date 4 December 2014 as reported by the GitHub API on 5 December 2026. The description is empty.",
+      "revision": "read 2026-12-05"
+    },
+    {
+      "id": "src-63cdb7c4f9",
+      "url": "https://github.com/beda-software/fhir-emr",
+      "title": "beda-software/fhir-emr",
+      "position": "Repository description: 'EMR based on FHIR'; MIT licence; last updated 25 November 2026.",
+      "revision": "metadata read 2026-12-05"
+    },
+    {
+      "id": "src-7a89f2f381",
+      "url": "https://github.com/beda-software/fhir-py",
+      "title": "beda-software/fhir-py",
+      "position": "Repository description: 'FHIR Client for python'; MIT licence; last updated 30 November 2026.",
+      "revision": "metadata read 2026-12-05"
+    },
+    {
+      "id": "src-e51792da58",
+      "url": "https://github.com/beda-software/fhirpath-py",
+      "title": "beda-software/fhirpath-py",
+      "position": "Repository description: 'FHIRPath implementation in Python.'; MIT licence; last updated 23 October 2026.",
+      "revision": "metadata read 2026-12-05"
+    },
+    {
+      "id": "src-b943f9bd20",
+      "url": "https://github.com/beda-software/fhir-sdc",
+      "title": "beda-software/fhir-sdc",
+      "position": "Repository description: 'http://hl7.org/fhir/uv/sdc/ implementation with python'; MIT licence; last updated 27 October 2026.",
+      "revision": "metadata read 2026-12-05"
+    },
+    {
+      "id": "src-4b7807b3ad",
+      "url": "https://github.com/beda-software/mcp-fhir-tools",
+      "title": "beda-software/mcp-fhir-tools",
+      "position": "Repository description: 'A collection of tools for working with FHIR data, designed to be used with Large Language Models via the Model Context Protocol'; Apache-2.0; created 3 October 2025; last pushed 23 November 2026.",
+      "revision": "metadata read 2026-12-05"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/beda-software/",
+  "json_url": "https://mgifford.github.io/oln/records/beda-software/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/beda-software/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Beda Software.\" Mike Gifford | Open Learning Network, 2026-12-05. https://mgifford.github.io/oln/records/beda-software/",
+    "url": "https://mgifford.github.io/oln/records/beda-software/",
+    "identifier": "beda-software",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

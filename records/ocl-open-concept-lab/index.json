@@ -1,0 +1,107 @@
+{
+  "id": "ocl-open-concept-lab",
+  "type": "project",
+  "title": "Open Concept Lab: a Digital Public Good for collaborative terminology, now with paid hosting",
+  "summary": "Open Concept Lab (OCL) is an open-source terminology platform and community, verified as a Digital Public Good in January 2025. It reports 380+ organisations, 30+ countries, 2.3 million concepts and 2.7 million mappings. Since November 2026 it has sold OCL Online plans while keeping public terminology browsing and publishing free. OCL software is MPL-2.0; hosted paid services and some AI features are proprietary.",
+  "notes": "OCL is three different things that are easy to conflate: an initiative and community, an open-source software toolkit, and a hosted service with paid plans. This record covers the initiative. The software and hosting records are separate.\n\nWhat changed in 2026. OCL moved from a free hosted service to a plan-based service. The letter and pricing page say public terminology browsing, searching and publishing remain free, and every plan can export its own content. Paid plans add private repositories, higher limits, the FHIR terminology service beyond preview, the Mapper and AI Assistant, and the MCP server. The DPG rule is explicit that the open product must work without OCL Online.\n\nWhy it matters. A Digital Public Good badge covers the software, not the hosted service or the terminologies published on it. A country or project that needs a hosted service now has to check plan terms, API access and data export, not only the MPL-2.0 licence.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "digital-public-goods",
+    "licensing"
+  ],
+  "next_steps": "Check whether the OCL MCP server is part of the DPG or only a hosted paid service. Ask OCL for the plan terms that apply to ministries and NGOs. Verify the DPG registry entry and renewal date.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-07",
+  "related": [
+    "ocl-terminology-toolkit",
+    "ocl-online-services",
+    "ciel",
+    "snomed-ct",
+    "health-terminology-ecosystem",
+    "gov-oss-digital-public-goods"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read OCL's home, pricing, community letter, terms and DPG rule on 2026-12-04. The DPG registry entry was not fetched; the figures are OCL's own. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
+  "claims": [
+    {
+      "id": "ocl-dpg",
+      "text": "OCL has been a verified Digital Public Good since January 2025; its DPG is nine repositories (code under MPL-2.0 with the OCL Healthcare Disclaimer, documentation under CC BY 4.0), and OCL Online paid services are excluded."
+    },
+    {
+      "id": "ocl-paid",
+      "text": "OCL introduced paid OCL Online plans in November 2026; public terminology browsing and publishing remain free, while paid services such as the AI Assistant are proprietary."
+    },
+    {
+      "id": "ocl-scale",
+      "text": "OCL reports 380+ organisations, 30+ countries, 2.3 million concepts and 2.7 million mappings, with CIEL now managed entirely in OCL."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "snomed-ct",
+      "note": "OCL can manage and map content that uses SNOMED CT, but it is not a SNOMED CT terminology server."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-9cab1deba6",
+      "url": "https://openconceptlab.org/",
+      "title": "Open Concept Lab",
+      "position": "OCL calls itself \"a FHIR-enabled open-source platform to collaboratively use, manage and publish terminology\". The home page reports 380+ organisations, 30+ countries, 2.3M concepts and 2.7M mappings, and says CIEL is now managed entirely in OCL.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-e57c2f586d",
+      "url": "https://openconceptlab.org/blog/letter-to-the-ocl-community",
+      "title": "A letter to the OCL community",
+      "position": "The director describes 15 years of work, 30+ countries and 380+ organisations, says nearly three-quarters of OCL content is community-built, and announces paid OCL Online plans while promising that public terminology browsing, searching and publishing stay free and the core remains open source.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-f867aa7729",
+      "url": "https://openconceptlab.org/pricing",
+      "title": "Pricing | Open Concept Lab",
+      "position": "OCL Online plans: Community (free), Pro (20 USD/month), Team (79 USD/month) and Enterprise. Public terminology browsing and publishing are free; the FHIR terminology service is a preview on Community and included on paid plans. The page also lists an OCL MCP server and an AI Assistant.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-6865fa96de",
+      "url": "https://github.com/OpenConceptLab/.github/blob/main/DIGITAL-PUBLIC-GOOD.md",
+      "title": "The OCL Digital Public Good",
+      "position": "OCL has been a verified DPG since January 2025 (registry ID GID0091038). The DPG is nine repositories under MPL-2.0 with the OCL Healthcare Disclaimer, plus CC BY 4.0 documentation. OCL Online paid services, including the AI Assistant, are proprietary. The rule says each DPG repository must build and run without OCL Online.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-00006f6b2f",
+      "url": "https://openconceptlab.org/terms-of-use",
+      "title": "OCL Terms of Use",
+      "position": "OCL is a hosting platform. Content is owned by its publishers and governed by the licence each repository states; if none is stated, users should not assume permission. API requests and plan limits are governed by the terms.",
+      "revision": "read 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/",
+  "json_url": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Open Concept Lab: a Digital Public Good for collaborative terminology, now with paid hosting.\" Mike Gifford | Open Learning Network, 2026-12-07. https://mgifford.github.io/oln/records/ocl-open-concept-lab/",
+    "url": "https://mgifford.github.io/oln/records/ocl-open-concept-lab/",
+    "identifier": "ocl-open-concept-lab",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

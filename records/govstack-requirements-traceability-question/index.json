@@ -1,0 +1,78 @@
+{
+  "id": "govstack-requirements-traceability-question",
+  "type": "question",
+  "title": "Can a procurement requirement be traced to a versioned GovStack requirement identifier, and back?",
+  "summary": "GovStack publishes stable requirement identifiers and versions specifications as whole documents, so a procurement requirement could in principle cite a versioned identifier. The pages read do not show a machine-readable requirement registry, an identifier resolver, or a published Software Requirements Specification that preserves the identifiers end to end. This question asks what would be needed to trace a contract clause to a requirement and back.",
+  "notes": "What exists. A specification is named and versioned, and a requirement has an identifier such as `govstack-bb-wallet-fr#req-7`; a versioned citation adds the specification version. The 2.x requirements model says a requirement number is never reused and a deprecated requirement keeps its number. The specification-use page says a Software Requirements Specification can be adapted from GovSpecs and used as a procurement annex.\n\nWhat is missing. No public registry was found that lists requirements with their classifiers, versions and test mappings in a machine-readable form. The published docs use dash-form identifiers; the draft framework uses a colon form. No published SRS was found that shows how a national requirement was mapped to a GovStack requirement and preserved through evaluation and acceptance.\n\nWhy it matters. Traceability is what lets a government check a bidder response against a requirement, decide whether a change order affects conformance, audit a past award, and know whether a new specification version changes an obligation. Without it, a contract clause and a specification requirement can drift apart.\n\nWhat evidence would answer it. A published SRS with identifiers and versions; a resolver or registry; a documented mapping from national requirements to GovStack requirements; a change-control example showing a specification update flowing into a contract; and an audit example that traced an acceptance decision back to a numbered requirement. The answer may be that this is technically possible but not yet practised.",
+  "topics": [
+    "procurement",
+    "government",
+    "interoperability",
+    "evaluation"
+  ],
+  "next_steps": "Look for a published SRS or tender using GovStack requirements. Ask GovStack whether a requirement registry or resolver exists, and which identifier form is canonical. Test a trace from one national requirement to a numbered GovStack requirement and back.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-08",
+  "related": [
+    "govstack-specification-framework",
+    "govstack-procurement",
+    "govstack-compliance-evaluation",
+    "govstack-working-groups",
+    "procurement-ditap"
+  ],
+  "verification": "unverified",
+  "verification_note": "The cited public sources were read on 2026-12-04. The question is framed by OLN; no interview or experiment was conducted, and no answer is claimed.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-fe9e6b001d",
+      "url": "https://specs.govstack.global/architecture/5-specification-framework/5.2-specification-model",
+      "title": "Specification Model",
+      "position": "Gives the naming schema for specifications, versions and requirement identifiers, with examples.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "id": "src-c8d164ecfb",
+      "url": "https://specs.govstack.global/architecture/5-specification-framework/5.3-requirements-model",
+      "title": "Requirements Model",
+      "position": "Defines unique requirement identifiers and says numbers are never reused.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "id": "src-f95a9be33f",
+      "url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/chapters/requirements.md",
+      "title": "Specification Framework: Requirements",
+      "position": "Uses the colon-form identifier and says a requirement number is permanent and never renumbered.",
+      "revision": "development branch; checked 2026-12-04"
+    },
+    {
+      "id": "src-20769b3338",
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/1.-adapt-govspecs-to-local-needs",
+      "title": "1. Adapt GovSpecs to Local Needs",
+      "position": "Says the adapted requirements become a Software Requirements Specification used as a procurement annex.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/",
+  "json_url": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Can a procurement requirement be traced to a versioned GovStack requirement identifier, and back.\" Mike Gifford | Open Learning Network, 2026-12-08. https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/",
+    "url": "https://mgifford.github.io/oln/records/govstack-requirements-traceability-question/",
+    "identifier": "govstack-requirements-traceability-question",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

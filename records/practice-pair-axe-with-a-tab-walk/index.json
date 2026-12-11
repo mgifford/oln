@@ -1,0 +1,63 @@
+{
+  "id": "practice-pair-axe-with-a-tab-walk",
+  "type": "practice",
+  "title": "Pair axe with a scripted Tab walk",
+  "summary": "Axe reported zero violations on the html2sign-language demo while none of its 24 word triggers could be focused. I now pair an axe run with a scripted Tab walk, because automation and a keyboard pass find different barriers.",
+  "notes": "Before this review I read a green axe result as a statement about the page. On the state review I replayed every demo trigger and also tabbed the page with a script. The replay passed 24 of 24. Axe 4.13.0 reported 0 violations on the index and review pages at 1280 and 375 CSS pixels. The Tab walk found 0 of 24 word triggers focusable, because they are click-only spans.\n\nThe two checks answer different questions. Axe asked whether the markup it can see has rule violations. The Tab walk asked whether a keyboard user can reach the demo at all. The second answer was no, and no automated rule in that run could have said so.",
+  "topics": [
+    "accessibility",
+    "testing"
+  ],
+  "next_steps": "Give the triggers real button semantics and a tab stop, then keep the Tab walk in the same script as the axe run so a green axe result cannot stand on its own again.",
+  "review_status": "approved",
+  "captured_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "verification": "partially-verified",
+  "verification_note": "The commit and repository resolve. The axe version and the 0 of 24 focusable result are the owner's recorded observations from 2026-11-12; neither suite was re-run in this session.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Drafted from the owner's reflection; URLs checked; evidence quotes the owner's recorded results."
+    }
+  ],
+  "series": "working-with-ai",
+  "sources": [
+    {
+      "id": "src-9398537295",
+      "url": "https://github.com/mgifford/html2sign-language/commit/64994249e87b699de62f430789adb3065f9f21e6",
+      "title": "html2sign-language commit 6499424",
+      "position": "The reviewed state of the repository at the 2026-11-12 state review.",
+      "revision": "6499424"
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://github.com/mgifford/html2sign-language/commit/64994249e87b699de62f430789adb3065f9f21e6",
+      "type": "automated-test",
+      "stance": "supports",
+      "summary": "At commit 6499424, axe-core 4.13.0 reported 0 violations on the index and review pages at 1280 and 375 px.",
+      "visibility": "public",
+      "review_status": "approved"
+    },
+    {
+      "url": "https://github.com/mgifford/html2sign-language",
+      "type": "manual-at-test",
+      "stance": "supports",
+      "summary": "Scripted Tab walk: 0 of 24 demo word triggers were focusable; the replay passed 24 of 24.",
+      "visibility": "public",
+      "review_status": "approved"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/",
+  "json_url": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Pair axe with a scripted Tab walk.\" Mike Gifford | Open Learning Network, 2026-12-01. https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/",
+    "url": "https://mgifford.github.io/oln/records/practice-pair-axe-with-a-tab-walk/",
+    "identifier": "practice-pair-axe-with-a-tab-walk",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

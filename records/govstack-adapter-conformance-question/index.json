@@ -1,0 +1,71 @@
+{
+  "id": "govstack-adapter-conformance-question",
+  "type": "question",
+  "title": "What evidence distinguishes an API-compatible adapter from a natively conforming implementation?",
+  "summary": "GovStack allows an adapter to satisfy a specification contract when the underlying source cannot be changed, provided the adapter meets the cross-functional requirements, and calls the adapter a transitional measure. The pages read do not say whether a listing must disclose an adapter or how an assessor distinguishes adapter-mediated conformance from native conformance. This question asks what evidence would make the difference visible.",
+  "notes": "What exists. The specification-use page describes the adapter path for software whose source cannot be modified because of vendor restrictions, contractual limitations or end-of-life status. The adapter translates URLs, payloads and data formats; the combination of original software and adapter is said to satisfy the contract; the adapter must comply with cross-functional requirements; and teams should plan for native compliance where feasible.\n\nWhat is missing. A disclosure rule for listings and reports; a test that separates adapter behaviour from product behaviour; an assessment of the adapter's maintenance, performance and security burden; and a rule for what happens when the underlying product or the specification changes.\n\nWhy it matters. An adapter can make a legacy product appear conformant while leaving the government dependent on a thin translation layer that the supplier may not maintain. A procurement team needs to know whether it is buying native capability or a wrapper.\n\nWhat evidence would answer it. A required disclosure field; an architecture review of the adapter; performance and failure-mode tests through the adapter; a maintenance plan for the adapter; and a published example where an adapter-based listing was distinguished from a native one.",
+  "topics": [
+    "interoperability",
+    "evaluation",
+    "procurement",
+    "government"
+  ],
+  "next_steps": "Ask GovStack whether any listing is adapter-based and whether the report discloses it. Draft a disclosure question for a procurement SRS. Test the adapter's failure behaviour when the underlying API changes.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-08",
+  "related": [
+    "govstack-compliance-evaluation",
+    "govstack-interchangeability-question",
+    "govstack-marketplace",
+    "govstack-working-groups",
+    "govstack-procurement"
+  ],
+  "verification": "unverified",
+  "verification_note": "The cited public sources were read on 2026-12-04. The question is framed by OLN; no interview or experiment was conducted, and no answer is claimed.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-0b45003ecd",
+      "url": "https://specs.govstack.global/architecture/5-specification-framework/5.5-specification-use",
+      "title": "5.5 Specification Use",
+      "position": "Describes the adapter path, the requirement that the adapter comply with cross-functional requirements, and the advice to treat it as transitional.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "id": "src-c8d164ecfb",
+      "url": "https://specs.govstack.global/architecture/5-specification-framework/5.3-requirements-model",
+      "title": "5.3 Requirements Model",
+      "position": "Defines the requirements an adapter and its host would be assessed against.",
+      "revision": "Architecture 2.2.0; checked 2026-12-04"
+    },
+    {
+      "id": "src-b219a973da",
+      "url": "https://govstack.global/how-to-submit-software/",
+      "title": "How to Submit Software",
+      "position": "Describes the submission categories but does not mention adapter disclosure.",
+      "revision": "Checked 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/",
+  "json_url": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"What evidence distinguishes an API-compatible adapter from a natively conforming implementation.\" Mike Gifford | Open Learning Network, 2026-12-08. https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/",
+    "url": "https://mgifford.github.io/oln/records/govstack-adapter-conformance-question/",
+    "identifier": "govstack-adapter-conformance-question",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

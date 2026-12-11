@@ -1,0 +1,98 @@
+{
+  "id": "snomed-global-patient-set",
+  "type": "resource",
+  "title": "SNOMED CT Global Patient Set: free worldwide identifiers under CC BY-ND 4.0",
+  "summary": "The SNOMED CT Global Patient Set (GPS) is a free, worldwide distribution of SNOMED CT identifiers, fully specified names, preferred terms and active status. It is licensed CC BY-ND 4.0, needs neither membership nor an affiliate licence, and since March 2026 covers all International Edition content, but it excludes relationships, hierarchies, translations, maps, reference sets and extensions. It is intended for cross-border and low-resource use as opaque codes, not as a substitute for full SNOMED CT.",
+  "notes": "The GPS is the most misunderstood SNOMED artefact. It is free and worldwide, but it is not \"SNOMED CT without the fee\": it strips the relationships and hierarchies that make SNOMED CT a terminology rather than a list. It is useful for cross-border patient summaries and simple coding, where an identifier and a display name are enough.\n\nThe NoDerivatives term is a real constraint. A country cannot take the GPS, add translations or relationships, and redistribute the result as its own GPS-derived product without approval. That is different from CIEL's CC BY 4.0, which allows adaptation with attribution.\n\nOCL Online preloads SNOMED-GPS, which is one reason a project can evaluate SNOMED-coded content without a full SNOMED licence. That does not change the GPS terms.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing"
+  ],
+  "next_steps": "Download the current GPS release and check the actual file format, identifier coverage and update cadence. Test whether a FHIR ValueSet can be built from GPS codes without relationships. Check SNOMED International's approval process for translations.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-07",
+  "related": [
+    "snomed-ct",
+    "snomed-international",
+    "terminology-content-licensing",
+    "ocl-online-services",
+    "health-terminology-ecosystem"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the GPS page, expansion news, implementation guide and licensing page on 2026-12-04. The release files were not downloaded. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
+  "claims": [
+    {
+      "id": "gps-scope",
+      "text": "The GPS gives free worldwide access to every SNOMED CT identifier, fully specified name, preferred term and active status under CC BY-ND 4.0, without relationships, hierarchies, translations, maps, reference sets or extensions."
+    },
+    {
+      "id": "gps-access",
+      "text": "The GPS needs no SNOMED CT membership or affiliate licence, and since March 2026 covers all International Edition content."
+    },
+    {
+      "id": "gps-limits",
+      "text": "The GPS is not a substitute for full SNOMED CT: it lacks the semantic structure needed for ECL, subsumption and many decision-support uses."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "governed-by",
+      "status": "documented",
+      "target": "snomed-international",
+      "claim": "gps-scope",
+      "note": "SNOMED International publishes and licenses the GPS."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-20f756f8d9",
+      "url": "https://www.snomed.org/gps",
+      "title": "GPS | SNOMED International",
+      "position": "The GPS is an open, freely accessible collection of SNOMED CT terms: every identifier, fully specified name, preferred term in international English and active/inactive status. It does not include relationships, hierarchies or remaining descriptions. It is CC BY-ND 4.0; modified material may not be distributed without prior approval.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-3a1e466485",
+      "url": "https://www.snomed.org/news/snomed-international-significantly-expands-the-scope-of-the-global-patient-set",
+      "title": "SNOMED International significantly expands the scope of the Global Patient Set",
+      "position": "The GPS, first released in 2019, now covers all content in the SNOMED CT International Edition. It excludes the full semantic structure and derivatives including reference sets, maps, extensions and translations. It is designed to complement FHIR and the European Health Data Space.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-e6a051b0ff",
+      "url": "https://docs.snomed.org/implementation-guides/gps-implementation-guide/technical-application",
+      "title": "GPS implementation guide: technical application",
+      "position": "The GPS can be downloaded without SNOMED CT membership or an affiliate licence; it is CC BY-ND 4.0 and is accessed through the GPS site.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-fa331c6c89",
+      "url": "https://www.snomed.org/licensing",
+      "title": "Licensing | SNOMED",
+      "position": "Full SNOMED CT in a non-member territory needs an annual licence; the GPS is the free alternative for the limited identifier set.",
+      "revision": "read 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/snomed-global-patient-set/",
+  "json_url": "https://mgifford.github.io/oln/records/snomed-global-patient-set/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/snomed-global-patient-set/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"SNOMED CT Global Patient Set: free worldwide identifiers under CC BY-ND 4.0.\" Mike Gifford | Open Learning Network, 2026-12-07. https://mgifford.github.io/oln/records/snomed-global-patient-set/",
+    "url": "https://mgifford.github.io/oln/records/snomed-global-patient-set/",
+    "identifier": "snomed-global-patient-set",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

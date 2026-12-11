@@ -1,0 +1,142 @@
+{
+  "id": "research-archive-template",
+  "type": "project",
+  "title": "Research Archive Template (Dan Goodwin)",
+  "summary": "An independently maintained MIT-licensed research archive that captures sources, extracts quoted key points, has a second reader check them, promotes checked points to facts and validates reports against those facts. OLN adapted several of its practices with attribution; the projects remain independent.",
+  "notes": "The Research Archive Template is a working archive for one sustained research effort. It keeps saved source copies, a facts sheet and a small command-line toolkit, then publishes a static site and a read-only MCP server.\n\nOLN drew on its revalidation comparison, report-checking approach, known-answer evaluation shape, blind second-reader practice and research-round shape. OLN did not adopt the archive schema, the facts database, the saved-copy store, the site generator or the MCP implementation. See docs/ATTRIBUTION.md and docs/analysis/research-archive-comparison-2026-12-09.md.\n\nThis is a related project, not a partnership, sponsorship or endorsement. Dan Goodwin and Mike Gifford are colleagues at CivicActions working on complementary approaches; the projects remain independently maintained.",
+  "topics": [
+    "open-source",
+    "evaluation",
+    "ai",
+    "interoperability"
+  ],
+  "next_steps": "Review the attribution and comparison with Dan; run the selective import against a public example; agree whether a small export format is worth maintaining upstream.",
+  "review_status": "approved",
+  "licence": "MIT (upstream software); each cited source keeps its own licence.",
+  "captured_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "related": [
+    "attributed-learning"
+  ],
+  "verification": "unverified",
+  "claims": [
+    {
+      "id": "ra-maintained",
+      "text": "Dan Goodwin maintains the Research Archive Template and licenses it under MIT."
+    },
+    {
+      "id": "ra-method",
+      "text": "The template separates a source, its extracted key points and the facts a checked point can support."
+    },
+    {
+      "id": "ra-independent-check",
+      "text": "Its method requires a different reader to check each point and forbids checking your own points under another name."
+    },
+    {
+      "id": "ra-recapture",
+      "text": "Its recapture tool compares a new copy with the copy held and marks points whose quotation is gone as stale."
+    },
+    {
+      "id": "ra-report-check",
+      "text": "Its report check compares report numbers and quotations against a facts sheet."
+    },
+    {
+      "id": "ra-eval",
+      "text": "Its search evaluation uses known-answer questions, and an empty expectation means the search should return nothing."
+    },
+    {
+      "id": "oln-adaptation",
+      "text": "OLN adapted the revalidation, report-checking, known-answer evaluation and blind-review practices, and records each adaptation in its attribution register."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record text from the cited upstream files; a person must review and approve it",
+      "at": "2026-12-09"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "target": "attributed-learning",
+      "status": "proposed",
+      "observed": "2026-12-09",
+      "drafted_by": "model",
+      "note": "OLN proposes that sustained archive research and federated collective learning are complementary concerns. This is not an agreed integration."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-17db4c524c",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template",
+      "title": "Research Archive Template repository",
+      "position": "The project README describes the archive and its tools.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e",
+      "role": "repository"
+    },
+    {
+      "id": "src-836c907c06",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/METHOD.md",
+      "title": "Method",
+      "position": "How research is done in the archive and what each file holds.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e"
+    },
+    {
+      "id": "src-91bfd152ca",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/AGENTS.md",
+      "title": "Instructions for AI agents",
+      "position": "The query-first workflow, independent checking rules and untrusted-data boundary.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e"
+    },
+    {
+      "id": "src-1300f4968a",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/recapture.py",
+      "title": "recapture.py",
+      "position": "Fetches a page again, keeps a changed copy and tests each quotation.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e"
+    },
+    {
+      "id": "src-531fec0643",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/check_reports.py",
+      "title": "check_reports.py",
+      "position": "Checks report numbers and quotations against the facts sheet.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e"
+    },
+    {
+      "id": "src-d7f07f8dbc",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/tools/eval_search.py",
+      "title": "eval_search.py",
+      "position": "Measures search against known-answer questions.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e"
+    },
+    {
+      "id": "src-e6aeb3a49b",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/LICENSE",
+      "title": "MIT licence",
+      "position": "MIT licence, copyright Dan Goodwin.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e",
+      "role": "documentation"
+    },
+    {
+      "id": "src-f926b5ab25",
+      "url": "https://github.com/mgifford/oln",
+      "title": "Open Learning Network repository",
+      "position": "OLN repository: docs/ATTRIBUTION.md, docs/analysis/research-archive-comparison-2026-12-09.md and docs/ATTRIBUTED-LEARNING.md (2026-12-09 collaboration change).",
+      "revision": "working tree 2026-12-09 (resolves after merge)"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/research-archive-template/",
+  "json_url": "https://mgifford.github.io/oln/records/research-archive-template/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/research-archive-template/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Research Archive Template (Dan Goodwin).\" Mike Gifford | Open Learning Network, 2026-12-09. https://mgifford.github.io/oln/records/research-archive-template/",
+    "url": "https://mgifford.github.io/oln/records/research-archive-template/",
+    "identifier": "research-archive-template",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

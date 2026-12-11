@@ -1,0 +1,34 @@
+{
+  "id": "zivtech-skills",
+  "type": "skill",
+  "title": "Zivtech Accessibility Skills",
+  "summary": "Accessibility planning, testing, critique and evaluation benchmarks.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "next_steps": "Review source and record relevant changes or learning.",
+  "review_status": "approved",
+  "updated_at": "2026-12-02",
+  "sources": [
+    {
+      "id": "src-f372cd238d",
+      "url": "https://github.com/zivtech/accessibility-skills",
+      "title": "zivtech/accessibility-skills",
+      "position": "Source reference; description requires maintainer review.",
+      "revision": "f3493f7"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/zivtech-skills/",
+  "json_url": "https://mgifford.github.io/oln/records/zivtech-skills/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/zivtech-skills/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Zivtech Accessibility Skills.\" Mike Gifford | Open Learning Network, 2026-12-02. https://mgifford.github.io/oln/records/zivtech-skills/",
+    "url": "https://mgifford.github.io/oln/records/zivtech-skills/",
+    "identifier": "zivtech-skills",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

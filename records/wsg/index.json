@@ -1,0 +1,34 @@
+{
+  "id": "wsg",
+  "type": "resource",
+  "title": "Web Sustainability Guidelines",
+  "summary": "W3C guidance for web sustainability.",
+  "topics": [
+    "sustainability"
+  ],
+  "next_steps": "Review source and record relevant changes or learning.",
+  "review_status": "approved",
+  "updated_at": "2026-12-05",
+  "related": [
+    "govstack-accessibility-sustainability-question"
+  ],
+  "sources": [
+    {
+      "id": "src-d6ed2a1c36",
+      "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/wsg/",
+  "json_url": "https://mgifford.github.io/oln/records/wsg/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/wsg/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Web Sustainability Guidelines.\" Mike Gifford | Open Learning Network, 2026-12-05. https://mgifford.github.io/oln/records/wsg/",
+    "url": "https://mgifford.github.io/oln/records/wsg/",
+    "identifier": "wsg",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

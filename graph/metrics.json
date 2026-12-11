@@ -1,0 +1,61 @@
+{
+  "records": 142,
+  "nodes": 1155,
+  "edges": 2479,
+  "suggestions": 40,
+  "direct_record_relationships": 625,
+  "typed_relations": {
+    "documented": 16,
+    "proposed": 31,
+    "hypothesis": 2
+  },
+  "broad_topic_edges": 84,
+  "cross_topic_record_relationships": 4,
+  "claims_without_linked_evidence": 274,
+  "source_specificity": {
+    "shared-two-or-three": 93,
+    "single-record": 524,
+    "widely-cited": 25
+  },
+  "evidence_by_type": {
+    "automated-test": 4,
+    "manual-at-test": 2,
+    "practice-guidance": 3,
+    "primary-documentation": 65,
+    "professional-assessment": 3,
+    "research": 8,
+    "standard": 13
+  },
+  "nodes_by_type": {
+    "claim": 344,
+    "record": 142,
+    "source": 647,
+    "topic": 22
+  },
+  "edges_by_type": {
+    "aligns-with": 2,
+    "asserts": 344,
+    "cites": 860,
+    "complements": 30,
+    "depends-on": 6,
+    "evidence-informs": 5,
+    "evidence-supports": 93,
+    "governed-by": 1,
+    "has-topic": 503,
+    "implements": 3,
+    "investigates": 1,
+    "overlaps": 3,
+    "partially-implements": 1,
+    "references": 624,
+    "tested-against": 3
+  },
+  "claims": 344,
+  "evidence": 98,
+  "questions": 20,
+  "experiments": 2,
+  "topics": 22,
+  "shared_sources": 116,
+  "records_without_shared_features": 0,
+  "records_without_record_edges": 14,
+  "record_components": 16
+}

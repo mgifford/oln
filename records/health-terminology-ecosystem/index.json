@@ -1,0 +1,207 @@
+{
+  "id": "health-terminology-ecosystem",
+  "type": "resource",
+  "title": "The clinical terminology ecosystem: standards, servers and platforms",
+  "summary": "The terminology ecosystem separates meanings, models, exchange and applications. LOINC covers laboratory tests and observations; ICD classifies disease for reporting; UCUM defines units; openEHR models clinical data; FHIR exchanges it; OpenHIE specifies HIE components; OpenMRS, DHIS2 and OpenSRP are applications; GovStack supplies reusable government building blocks; the DPGA recognises digital public goods. Their licences differ, and documented integration is uneven.",
+  "notes": "This is a map, not a taxonomy. The useful distinction is by job:\n\n- Meaning: SNOMED CT (clinical concepts), LOINC (observations), ICD (classification/reporting), UCUM (units), CIEL (interface dictionary). Open biomedical ontologies from the OBO Foundry, such as the Human Disease Ontology and Mondo, also carry meaning (see obo-foundry).\n- Model: openEHR archetypes/templates; FHIR resources/profiles.\n- Exchange: FHIR; OpenHIE architecture and IHE profiles.\n- Application: OpenMRS (EMR), DHIS2 (HMIS), OpenSRP (frontline).\n- Reusable government infrastructure: GovStack building blocks.\n- Recognition: DPGA.\n\nLicences are not uniform. LOINC and UCUM are free but restrictive; ICD-11 is CC BY-ND; openEHR specifications are CC BY-ND and archetypes CC BY-SA; OpenMRS is MPL-2.0; DHIS2 is BSD-3; OpenSRP is Apache-2.0. Most active OBO Foundry ontologies are CC BY or CC0. A \"global health stack\" that mixes them needs a licence matrix, not a single open-source label.\n\nIntegration evidence is uneven. OpenMRS/OCL/CIEL is the strongest documented chain. DHIS2 and OpenHIE have terminology and interoperability documentation. OpenSRP is FHIR-native, but no OCL/SNOMED integration was found. Do not infer integration from architectural compatibility.\n\nWhere the boundaries fall. A 2001 paper by A.L. Rector argues that information models, terminologies and inference models overlap, that principled criteria are needed to decide which of them holds each item of information, and that those choices, with their mutual constraints, form an interface that lets work on each proceed independently. The paper outlines criteria and a possible notation for recording the choices. Only its abstract was read.\n\nEditorial reading, not a source claim. This map's split between meaning and model is the interface Rector describes, and it is still not settled: FHIR places meaning mainly in external codes, openEHR in archetype paths with terminology bindings (see fhir-openehr-shared-vocabulary). A licence matrix tells an implementer what they may use; an agreed boundary tells them where each piece of meaning should live.",
+  "topics": [
+    "health",
+    "interoperability",
+    "licensing",
+    "digital-public-goods",
+    "government"
+  ],
+  "next_steps": "Add a licence and integration column to the OCC catalogue for each entity. Verify OpenMRS's current OCL module and CIEL release. Check OpenSRP's FHIR terminology use. Check whether OpenHIE's terminology service has a reference implementation. Read Rector (2001) in full for its criteria and notation, and decide whether OBO health ontologies belong on this map as a peer of the clinical terminologies.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-07",
+  "related": [
+    "snomed-ct",
+    "snomed-global-patient-set",
+    "ciel",
+    "openehr",
+    "ehrbase",
+    "ocl-open-concept-lab",
+    "terminology-content-licensing",
+    "occ-terminology-architecture",
+    "govstack-lifecycle",
+    "health-interoperability",
+    "health-standards-map",
+    "fhir-openehr-shared-vocabulary"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the official pages and licences on 2026-12-04. Some licence PDFs and the full OpenHIE guide were not read. Integration claims are limited to what the sources state. On 2026-12-05 the abstract of Rector (2001) was read through NCBI's E-utilities and the OBO Foundry pages directly (see obo-foundry). Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
+  "claims": [
+    {
+      "id": "ecosystem-roles",
+      "text": "LOINC covers laboratory/observations, ICD classifies disease for reporting, UCUM defines units, openEHR models clinical data, FHIR exchanges it, OpenHIE specifies HIE components, OpenMRS/DHIS2/OpenSRP are applications, GovStack provides government building blocks, and DPGA recognises digital public goods."
+    },
+    {
+      "id": "ecosystem-licences",
+      "text": "LOINC and UCUM use custom free-but-restrictive licences; ICD-11 is CC BY-ND 3.0 IGO; openEHR specifications are CC BY-ND 3.0 and archetypes CC BY-SA; OpenMRS is MPL-2.0; DHIS2 is BSD-3-Clause; OpenSRP is Apache-2.0."
+    },
+    {
+      "id": "ecosystem-integration",
+      "text": "Documented integration varies: OpenMRS-OCL-CIEL and DHIS2/OpenHIE terminology links are documented; OpenSRP is FHIR-native but no evidence was found that it uses OCL or SNOMED CT."
+    },
+    {
+      "id": "information-terminology-interface",
+      "text": "Rector (2001) argued that information, terminology and inference models overlap and need principled criteria for allocating information among them, forming an interface that lets work on each proceed independently."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    },
+    {
+      "tool": "Claude Code",
+      "model": "Claude",
+      "role": "added Rector (2001) and the OBO Foundry at the maintainer's request and drafted the additions; did not verify or approve them",
+      "at": "2026-12-05"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "status": "proposed",
+      "target": "health-standards-map",
+      "note": "The standards map starts from where each standard starts; this record starts from the terminology/server/application layers."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-0d7890fa8d",
+      "url": "https://loinc.org/kb/license/",
+      "title": "LOINC License",
+      "position": "LOINC is free to use, copy and distribute with attribution; it forbids changing LOINC content or creating another vocabulary standard from it.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-2594e7991e",
+      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "title": "ICD-11 License",
+      "position": "ICD-11 is CC BY-ND 3.0 IGO.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-00f8429731",
+      "url": "https://ucum.org/license",
+      "title": "UCUM License",
+      "position": "UCUM is free of charge but forbids derivatives and modification; attribution is required.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-657343eea8",
+      "url": "https://ohie.org/practice-area/clinical-terminology/",
+      "title": "OpenHIE Clinical Terminology Services",
+      "position": "OpenHIE has a clinical terminology practice area, terminology service workflows and a Terminology Clearinghouse; the site is CC BY 4.0.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-f553863caf",
+      "url": "https://ohie.org/architecture-specification/",
+      "title": "OpenHIE Architecture Specification",
+      "position": "OpenHIE specifies a terminology service alongside client, facility and health worker registries, an interoperability layer and a shared health record.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-a406895b2e",
+      "url": "https://openmrs.org/",
+      "title": "OpenMRS",
+      "position": "OpenMRS is a global community building electronic medical records; its core is MPL-2.0 and it uses concept dictionaries such as CIEL.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-c634e25fa4",
+      "url": "https://dhis2.org/",
+      "title": "DHIS2",
+      "position": "DHIS2 is a health information management platform for collection, validation, analysis and reporting; its core is BSD-3-Clause.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-7bfbb5afba",
+      "url": "https://opensrp.io/",
+      "title": "OpenSRP",
+      "position": "OpenSRP describes itself as an open-source, FHIR-native platform for frontline health workers; the server core is Apache-2.0.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-a97a87410a",
+      "url": "https://specifications.openehr.org/",
+      "title": "openEHR specifications",
+      "position": "openEHR specifications are CC BY-ND 3.0; archetypes are CC BY-SA.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-7053af3163",
+      "url": "https://github.com/ehrbase/ehrbase",
+      "title": "ehrbase/ehrbase",
+      "position": "EHRbase is an Apache-2.0 openEHR server.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-d1c8de53b5",
+      "url": "https://govstack.global/",
+      "title": "GovStack",
+      "position": "GovStack develops reusable digital government building blocks and specifications.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-362abb1048",
+      "url": "https://www.digitalpublicgoods.net/",
+      "title": "Digital Public Goods Alliance",
+      "position": "The DPGA maintains the DPG Standard and registry.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-d012f2620d",
+      "url": "https://github.com/openmrs/openmrs-core",
+      "title": "openmrs/openmrs-core",
+      "position": "GitHub reports the OpenMRS core under the Mozilla Public License 2.0 and active development in December 2026.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-10bb269f53",
+      "url": "https://github.com/dhis2/dhis2-core",
+      "title": "dhis2/dhis2-core",
+      "position": "GitHub reports the DHIS2 core under BSD-3-Clause and active development in December 2026.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-77030c25fb",
+      "url": "https://github.com/opensrp/opensrp-server-core",
+      "title": "opensrp/opensrp-server-core",
+      "position": "The OpenSRP server core LICENSE is Apache-2.0.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-effffcfcfd",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11604742/",
+      "title": "The interface between information, terminology, and inference models",
+      "position": "Argues that information, terminology and inference models overlap and need principled criteria for allocating information among them, the resulting choices forming an interface that lets each be developed independently. Supplied by the maintainer; the PubMed page showed a browser check, so the abstract was read through NCBI's E-utilities. The full text was not read.",
+      "revision": "Rector AL, Studies in Health Technology and Informatics 84(Pt 1):246-50, 2001; abstract read 2026-12-05"
+    },
+    {
+      "id": "src-ee19c94f73",
+      "url": "https://obofoundry.org/",
+      "title": "The OBO Foundry",
+      "position": "A community developing interoperable, openly licensed ontologies for biology and biomedicine; recorded in obo-foundry.",
+      "revision": "read 2026-12-05"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/",
+  "json_url": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"The clinical terminology ecosystem: standards, servers and platforms.\" Mike Gifford | Open Learning Network, 2026-12-07. https://mgifford.github.io/oln/records/health-terminology-ecosystem/",
+    "url": "https://mgifford.github.io/oln/records/health-terminology-ecosystem/",
+    "identifier": "health-terminology-ecosystem",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

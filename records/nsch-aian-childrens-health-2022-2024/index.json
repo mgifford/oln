@@ -1,0 +1,96 @@
+{
+  "id": "nsch-aian-childrens-health-2022-2024",
+  "type": "resource",
+  "title": "Indigenous children's health in the U.S.: NSCH data brief, 2022-2024",
+  "summary": "The 2022-2024 National Survey of Children's Health brief on Indigenous children in the U.S. finds similar family and community strengths to other children - family meals, caregiver reading, trusted adult mentors - but more adverse experiences, more barriers to care, and lower school safety and engagement. About 3% of U.S. children, an estimated 2.2 million.",
+  "notes": "The brief notes oversamples in Minnesota, New Mexico and Oregon, where more Indigenous children live. It frames strengths first: cultural traditions, intergenerational knowledge, and children as valued contributors.",
+  "topics": [
+    "indigenous",
+    "indigenous-health",
+    "indigenous-youth",
+    "youth",
+    "health"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-11-30",
+  "updated_at": "2026-11-30",
+  "related": [
+    "us-youth-health-data-sources",
+    "indigenous-data-rights-foundations"
+  ],
+  "verification": "partially-verified",
+  "verification_note": "Read the four-page brief in full through a text-rendering proxy after direct fetches were blocked. Figures are the brief's own; they were not independently re-analysed.",
+  "claims": [
+    {
+      "id": "strengths-similar",
+      "text": "Indigenous children in the U.S. have similar rates of family meals, caregiver reading and trusted adult mentors as other children."
+    },
+    {
+      "id": "hardships-higher",
+      "text": "Indigenous children in the U.S. are more likely to face adverse childhood experiences and barriers to care, and less likely to live in safe, supportive neighborhoods or to be engaged in school."
+    },
+    {
+      "id": "population-share",
+      "text": "About 3% of U.S. children, an estimated 2.2 million, are American Indian or Alaska Native alone or in combination."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafting",
+      "at": "2026-11-30"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-c9bfd5996c",
+      "url": "https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-aian-data-brief.pdf",
+      "title": "NSCH American Indian and Alaska Native Children's Health, 2022-2024 Data Brief",
+      "position": "A four-page HRSA/MCHB data brief from the 2022-2024 NSCH, covering 4,489 children reported as American Indian or Alaska Native alone or in combination. Developed with the Indian Health Service and four Tribal Epidemiology Centers."
+    }
+  ],
+  "media": [],
+  "evidence": [
+    {
+      "url": "https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-aian-data-brief.pdf",
+      "type": "research",
+      "stance": "supports",
+      "summary": "Family meals 75.2% vs 73.2%, caregiver reading/singing 72.4% vs 75.2%, and a trusted adult mentor 86.3% vs 87.7% - differences not significant.",
+      "limitations": "Parent or caregiver report; 2022-2024 pooled data.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "strengths-similar"
+    },
+    {
+      "url": "https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-aian-data-brief.pdf",
+      "type": "research",
+      "stance": "supports",
+      "summary": "Supportive neighborhoods 46.8% vs 56.6%, safe neighborhoods 55.0% vs 66.8%, school engagement 77.8% vs 81.1%, school safety 62.8% vs 67.9%, organized activities 69.8% vs 75.6%. The brief also reports more adverse experiences and barriers to care.",
+      "limitations": "Parent or caregiver report; comparisons are descriptive, and the brief does not attribute causes.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "hardships-higher"
+    },
+    {
+      "url": "https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-aian-data-brief.pdf",
+      "type": "research",
+      "stance": "supports",
+      "summary": "4,489 children, about 3.0% of U.S. children or 2.2 million.",
+      "limitations": "Survey-weighted estimate for 2022-2024.",
+      "visibility": "public",
+      "review_status": "approved",
+      "claim": "population-share"
+    }
+  ],
+  "url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/",
+  "json_url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Indigenous children's health in the U.S.: NSCH data brief, 2022-2024.\" Mike Gifford | Open Learning Network, 2026-11-30. https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/",
+    "url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/",
+    "identifier": "nsch-aian-childrens-health-2022-2024",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

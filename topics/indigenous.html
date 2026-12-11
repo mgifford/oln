@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><script>/* Inline this small bootstrap in the shared head before stylesheet/paint. */
+(function () {
+  var mode = 'system';
+  try {
+    var value = localStorage.getItem('oln.theme');
+    if (value === 'light' || value === 'dark') mode = value;
+  } catch (_) {}
+  var root = document.documentElement;
+  root.dataset.themeMode = mode;
+  // System is the absence of data-theme: the CSS media query follows the device.
+  if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+}());
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Indigenous knowledge, rights, terminology and data sovereignty."><meta name="author" content="Mike Gifford"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="Mike Gifford | Open Learning Network"><meta property="og:title" content="Indigenous | Mike Gifford | Open Learning Network"><meta property="og:description" content="Indigenous knowledge, rights, terminology and data sovereignty."><meta property="og:locale" content="en"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Indigenous | Mike Gifford | Open Learning Network"><meta name="twitter:description" content="Indigenous knowledge, rights, terminology and data sovereignty."><link rel="icon" href="../brand/favicon.ico" sizes="any"><link rel="icon" href="../brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="../brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="../brand/apple-touch-icon.png" sizes="180x180"><meta property="og:image" content="https://mgifford.github.io/oln/brand/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Open Learning Network. Connect knowledge. Share evidence. Learn together."><meta name="twitter:image" content="https://mgifford.github.io/oln/brand/social.png"><meta name="twitter:image:alt" content="Open Learning Network. Connect knowledge. Share evidence. Learn together."><link rel="canonical" href="https://mgifford.github.io/oln/topics/indigenous.html"><meta property="og:url" content="https://mgifford.github.io/oln/topics/indigenous.html"><link rel="sitemap" type="application/xml" href="../sitemap.xml"><title>Indigenous | Mike Gifford | Open Learning Network</title><style>:root {
+  color-scheme: light;
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --soft: #EAF1F8;
+  --text: #182C40;
+  --muted: #3D5166;
+  --accent: #244B80;
+  --on-accent: #FFFFFF;
+  --border: #75879A;
+  --line: #C3D0DC;
+  --focus: #865000;
+  --highlight: #FFE6A0;
+  --highlight-text: #302200;
+  --warn: #FFF4D9;
+  --warn-text: #664200;
+  --teal: #176B60;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --bg: #101A26;
+  --surface: #192837;
+  --soft: #22384C;
+  --text: #EAF1F8;
+  --muted: #B9CADB;
+  --accent: #A8C9F7;
+  --on-accent: #142D4C;
+  --border: #8CA4BA;
+  --line: #43596E;
+  --focus: #FFD17A;
+  --highlight: #765009;
+  --highlight-text: #FFF4D9;
+  --warn: #3C301C;
+  --warn-text: #FFE2A0;
+  --teal: #8DDCCC;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --soft: #EAF1F8;
+  --text: #182C40;
+  --muted: #3D5166;
+  --accent: #244B80;
+  --on-accent: #FFFFFF;
+  --border: #75879A;
+  --line: #C3D0DC;
+  --focus: #865000;
+  --highlight: #FFE6A0;
+  --highlight-text: #302200;
+  --warn: #FFF4D9;
+  --warn-text: #664200;
+  --teal: #176B60;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101A26;
+  --surface: #192837;
+  --soft: #22384C;
+  --text: #EAF1F8;
+  --muted: #B9CADB;
+  --accent: #A8C9F7;
+  --on-accent: #142D4C;
+  --border: #8CA4BA;
+  --line: #43596E;
+  --focus: #FFD17A;
+  --highlight: #765009;
+  --highlight-text: #FFF4D9;
+  --warn: #3C301C;
+  --warn-text: #FFE2A0;
+  --teal: #8DDCCC;
+}
+
+:root { --reading-width: 72ch; --layout-width: 1200px; --radius: .5rem; --target: 44px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button, input, select { font: inherit; }
+button { min-height: var(--target); }
+[hidden] { display: none !important; }
+mark { background: var(--highlight); color: var(--highlight-text); }
+.theme-control { display: inline-flex; align-items: center; gap: .15rem; padding: .2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.theme-label { font-size: .82rem; font-weight: 650; color: var(--muted); padding-inline: .2rem .1rem; }
+.theme-mode-btn { min-width: var(--target); min-height: var(--target); padding: .3rem .55rem; border: 1px solid transparent; border-radius: calc(var(--radius) - .15rem); background: transparent; color: var(--muted); font: inherit; font-size: .82rem; cursor: pointer; }
+.theme-mode-btn:hover { background: var(--soft); color: var(--text); }
+.theme-mode-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.theme-mode-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.theme-warning { flex-basis: 100%; max-width: 14rem; margin: .15rem 0 0; padding: .3rem .45rem; border: 1px solid var(--warn-text); border-radius: .35rem; background: var(--warn); color: var(--warn-text); font-size: .78rem; line-height: 1.3; overflow-wrap: anywhere; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+@media (prefers-contrast: more) { .theme-control { border-width: 2px; } }
+@media (forced-colors: active) { .theme-control { border: 1px solid ButtonText; } .theme-mode-btn[aria-pressed="true"] { outline: 2px solid Highlight; } :focus-visible { outline-color: Highlight; } mark { outline: 1px solid Highlight; } }
+@media print { .theme-control { display: none; } body { background: white; color: black; } a { color: black; } }
+*{box-sizing:border-box}html{scroll-padding-block-start:1.5rem}[id]{scroll-margin-block-start:1.5rem}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:1rem/1.6 system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}main{flex:1 0 auto}@media (min-width:48rem){body{font-size:1.0625rem}}.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1rem,4vw,3.5rem)}.skip{position:absolute;left:1rem;top:-6rem;z-index:30;padding:.7rem 1rem;border:2px solid var(--accent);border-radius:.5rem;background:var(--surface);color:var(--text);text-decoration:none}.skip:focus{top:1rem}a{overflow-wrap:anywhere;color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(2rem,4.2vw,3rem);margin:0}h2{font-size:clamp(1.35rem,2.1vw,1.6rem);margin-block:2.5rem .9rem}h3{font-size:1.15rem;margin-block:1.6rem .5rem}h4{font-size:1rem;margin-block:1.25rem .4rem}p{margin-block:0 1rem}code{font-size:.92em;background:var(--soft);padding:.1em .35em;border-radius:.3rem;overflow-wrap:anywhere}pre{overflow-x:auto;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}.site-header{background:var(--surface);border-block-end:1px solid var(--line)}.header-bar{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand theme" "nav nav";align-items:center;gap:.4rem 1rem;padding-block:.9rem}@media (min-width:56rem){.header-bar{grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav theme";gap:1.5rem}}.brand{grid-area:brand;display:inline-flex;align-items:center;gap:.65rem;color:var(--text);font-weight:650;text-decoration:none;min-width:0;overflow-wrap:normal}@media (max-width:36rem){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.brand-mark{display:grid;place-items:center;flex:none;white-space:nowrap;width:2.3rem;height:2.3rem;border-radius:.7rem;background:var(--accent);color:var(--on-accent);font-size:.75rem;font-weight:750;letter-spacing:.03em}.brand-name{font-size:1.05rem;line-height:1.2}.site-nav{grid-area:nav;min-width:0}.site-nav ul{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0;padding:0}.site-nav a{display:inline-block;padding:.4rem .5rem;border-radius:.5rem;color:var(--muted);font-size:.92rem;font-weight:550;text-decoration:none;white-space:nowrap}.site-nav a:hover{background:var(--soft);color:var(--text)}.site-nav a[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:700}.header-tools{grid-area:theme;display:flex;align-items:center;gap:.5rem;justify-self:end;flex-wrap:wrap}.theme-control{flex-wrap:wrap;max-width:100%;max-width:min(16rem,100%)}@media (max-width:36rem){.header-bar{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "theme"}.header-tools{justify-self:start}}.repo-link{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);color:var(--text);text-decoration:none}.repo-link:hover{background:var(--soft);color:var(--accent)}.repo-mark{display:block}.page-head{padding-block:clamp(1.75rem,4vw,3.25rem) clamp(1rem,2.5vw,1.75rem)}.page-head h1{max-width:28ch}.page-head h1::before{content:"";display:block;width:2.5rem;height:.3rem;border-radius:1rem;background:var(--teal);margin-block-end:1rem}.lede{font-size:clamp(1.05rem,1.7vw,1.3rem);color:var(--muted);max-width:70ch;margin:.85rem 0 0}.audience{font-size:.85rem;color:var(--muted);margin:.9rem 0 0}.breadcrumb{font-size:.88rem;color:var(--muted);margin:0 0 .75rem}.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}.breadcrumb li+li::before{content:"/";color:var(--border);padding-inline-end:.4rem}.page-body{padding-block-end:clamp(2.5rem,6vw,4.5rem)}.page-body p,.page-body ul,.page-body ol,.page-body pre,.page-body blockquote,.page-body dl{max-width:74ch}.page-body>ul,.page-body>ol{padding-inline-start:1.2rem}.page-body ul,.page-body ol{padding-inline-start:1.2rem}.stats{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin:0 0 2rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);font-size:.95rem;color:var(--muted)}.stats strong{font-size:1.3rem;color:var(--text);margin-inline-end:.25rem}.discovery-strip{margin-block:2rem 0}.page-body ul.discovery-links{display:grid;gap:.6rem;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));max-width:none}.discovery-links a{display:block;height:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);text-decoration:none}.discovery-links a:hover{border-color:var(--accent)}.discovery-links strong{display:block;color:var(--text)}.discovery-links a:hover strong{color:var(--accent)}.discovery-links span{display:block;color:var(--muted);font-size:.82rem}.topics{margin-block:2.5rem 0}.page-body ul.topic-grid{display:grid;gap:.8rem;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));max-width:none}.topic-card{height:100%;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--surface)}.topic-card h3{margin:0 0 .35rem;font-size:1.05rem}.topic-card h3 a{text-decoration:none}.topic-card h3 a:hover{text-decoration:underline}.topic-card p{margin:0 0 .5rem;font-size:.92rem;color:var(--muted)}.topic-card .meta{margin:0;font-size:.82rem;color:var(--muted)}.page-body ul.related-topics{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1rem;padding:0;max-width:none}.related-topics a{display:inline-block;padding:.35rem .65rem;border:1px solid var(--line);border-radius:2rem;background:var(--surface);text-decoration:none;font-size:.9rem}.related-topics a:hover{border-color:var(--accent);color:var(--accent)}section[data-type]{margin-block-start:2.5rem}section[data-type]>h2{display:flex;align-items:center;gap:.7rem}section[data-type]>h2::before{content:"";width:.35rem;height:1.1em;border-radius:1rem;background:var(--teal);flex:none}@media (min-width:48rem){section[data-type]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}section[data-type]>h2,section[data-type]>p{grid-column:1/-1}}@media (min-width:72rem){section[data-type]{grid-template-columns:repeat(3,minmax(0,1fr))}}section[data-type]>article{position:relative;margin:0;padding:1.15rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;box-shadow:0 1px 2px rgb(16 26 38 / .05);min-width:0}section[data-type]>article:hover{border-color:var(--border)}section[data-type]>article>h3{margin:0 0 .4rem;font-size:1.1rem}section[data-type]>article .meta{font-size:.8rem;line-height:1.5}section[data-type]>article ul{padding-inline-start:1.1rem;font-size:.92rem}.record-layout{display:grid;gap:2rem;align-items:start}@media (min-width:60rem){.record-layout{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}.record-layout>nav{padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;font-size:.92rem}.record-layout>nav h2{margin:0 0 .5rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.record-layout>nav ol{margin:0;padding-inline-start:1.1rem}.record-layout>nav li+li{margin-block-start:.3rem}.record-main{max-width:74ch;min-width:0}.record-main>article{border:0;padding:0}.record-main h2{padding-block-start:1.6rem;border-block-start:1px solid var(--line);margin-block-start:2rem}.record-main .meta{font-size:.88rem;color:var(--muted)}.record-main figure{margin:1.5rem 0}.record-main img{max-width:100%;height:auto;border-radius:.7rem}.needs-review{border:2px solid var(--warn-text);background:var(--warn);color:var(--warn-text);border-radius:.6rem;padding:.7rem .9rem}.library,.library *{min-width:0}.library,.library h2,.library h3,.library p,.library a,.library li,.record-list,.record-list li,.record-list a{overflow-wrap:anywhere}.record-list{list-style:none;margin:0;padding:0}.record-list li{padding:1rem 1.1rem;margin-block-start:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem}.claim-evidence{list-style:none;margin:.5rem 0 0;padding:0;max-width:none}.claim-evidence li{margin-block-start:.4rem;padding:.55rem .7rem;background:var(--soft);border-radius:.5rem}.claim-evidence .meta{display:block;font-size:.82rem;color:var(--muted)}.record-list dl{margin:.5rem 0 0}.record-list dt{font-weight:650;margin-block-start:.5rem}.record-list dd{margin:.1rem 0 0;color:var(--muted)}.home-search{display:grid;grid-template-columns:1fr auto;gap:.5rem .75rem;align-items:end;margin-block:2rem;padding:clamp(1.1rem,3vw,1.75rem);background:var(--surface);border:1px solid var(--border);border-radius:1rem;box-shadow:0 2px 10px rgb(16 26 38 / .05)}.home-search h2{grid-column:1/-1;margin:0 0 .25rem;font-size:1.3rem}.home-search label{grid-column:1/-1;font-weight:650;font-size:.9rem}.home-search input{grid-column:1;min-width:0;min-height:var(--target);padding:.6rem .8rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg);color:var(--text);font:inherit}.home-search button{grid-column:2;min-height:var(--target);padding:.6rem 1.1rem;border:1px solid transparent;border-radius:.6rem;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:650;cursor:pointer}.home-search p{grid-column:1/-1;margin:.25rem 0 0;font-size:.9rem;color:var(--muted)}@media (max-width:36rem){.home-search{grid-template-columns:1fr;padding:.8rem}.home-search input,.home-search button{grid-column:1;min-width:0;justify-self:stretch}.home-search button{padding-inline:.8rem}}#search-form{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-block:0 1.5rem;padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem}#search-form label{font-weight:650;font-size:.9rem}#search-form input,#search-form select{min-height:var(--target);padding:.5rem .7rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--text);font:inherit}#search-form button{min-height:var(--target);padding:.5rem 1.1rem;border:0;border-radius:.55rem;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:650;cursor:pointer}#filters{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-block:1.5rem 0;padding:.9rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem}#filters label{font-weight:600;font-size:.9rem}#filters input,#filters select{min-height:var(--target);padding:.45rem .7rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:var(--text);font:inherit}#search-status{color:var(--muted);font-size:.92rem}table{border-collapse:collapse;width:100%;margin-block:1rem}.table-scroll{max-width:100%;overflow-x:auto}.table-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:3px}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:start;vertical-align:top}@media (max-width:36rem){th,td{padding:.35rem .4rem}}th{background:var(--soft)}blockquote{margin:1.5rem 0;padding:.6rem 1rem;border-inline-start:.3rem solid var(--teal);color:var(--muted)}hr{border:0;border-block-start:1px solid var(--line);margin-block:2rem}button{font:inherit;min-height:var(--target);padding:.5rem .9rem;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);color:var(--text);cursor:pointer}input,select,textarea{font:inherit;max-width:100%}input:not([type=checkbox]):not([type=radio]),select,textarea{padding:.5rem .65rem;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);color:var(--text)}.site-footer{border-block-start:1px solid var(--line);background:var(--surface);padding-block:2.5rem;font-size:.9rem;color:var(--muted)}.site-footer p{margin-block:0 .5rem}.footer-intro{max-width:70ch;color:var(--text)}.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:1.5rem;margin-block:1.5rem}.footer-group h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:0 0 .5rem}.footer-group ul{list-style:none;margin:0;padding:0}.footer-group li+li{margin-block-start:.35rem}.footer-group a{color:var(--text);text-underline-offset:.15em}.footer-group a[aria-current="page"]{font-weight:700;text-decoration:none}.footer-data{max-width:74ch}mark{background:var(--highlight);color:var(--highlight-text);padding:.05em .2em;border-radius:.2rem}@media (forced-colors:active){.site-nav a[aria-current="page"],.footer-group a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px}}@media (prefers-contrast:less){section[data-type]>article,.home-search,.discovery-links a{box-shadow:none}}@media (prefers-contrast:custom){:root,:root[data-theme],:root:not([data-theme="light"]){--bg:Canvas;--surface:Canvas;--soft:Canvas;--text:CanvasText;--muted:CanvasText;--accent:LinkText;--on-accent:Canvas;--border:CanvasText;--line:CanvasText;--focus:Highlight;--highlight:Mark;--highlight-text:MarkText;--warn:Canvas;--warn-text:CanvasText;--teal:CanvasText}}@media print{:root,:root[data-theme],:root:not([data-theme="light"]){color-scheme:light!important;--bg:#fff;--surface:#fff;--soft:#f2f2f2;--text:#000;--muted:#333;--accent:#000;--on-accent:#fff;--border:#000;--line:#999;--focus:#000;--highlight:#FFE6A0;--highlight-text:#302200;--warn:#FFF4D9;--warn-text:#664200;--teal:#176B60}.site-header,.site-footer,.theme-control,.skip{display:none}body{background:#fff;color:#000}a{color:#000}.page-head,.page-body{padding:0}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://mgifford.github.io/oln/topics/indigenous.html#collection", "url": "https://mgifford.github.io/oln/topics/indigenous.html", "name": "Indigenous", "description": "Indigenous knowledge, rights, terminology and data sovereignty.", "inLanguage": "en", "isPartOf": {"@id": "https://mgifford.github.io/oln/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 8, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://mgifford.github.io/oln/records/indigenous-data-sovereignty-in-practice/", "name": "From commitment to practice: Indigenous data sovereignty in a Canadian health system"}, {"@type": "ListItem", "position": 2, "url": "https://mgifford.github.io/oln/records/ihs-health-information-systems/", "name": "Health information systems and modernization"}, {"@type": "ListItem", "position": 3, "url": "https://mgifford.github.io/oln/records/nsch-aian-childrens-health-2022-2024/", "name": "Indigenous children's health in the U.S.: NSCH data brief, 2022-2024"}, {"@type": "ListItem", "position": 4, "url": "https://mgifford.github.io/oln/records/indigenous-data-exchange-webinars/", "name": "Indigenous Data Exchange webinar recordings (2026)"}, {"@type": "ListItem", "position": 5, "url": "https://mgifford.github.io/oln/records/indigenous-data-governance-standards/", "name": "Indigenous data governance and provenance"}, {"@type": "ListItem", "position": 6, "url": "https://mgifford.github.io/oln/records/indigenous-data-rights-foundations/", "name": "Indigenous data rights: the foundation and its limits"}, {"@type": "ListItem", "position": 7, "url": "https://mgifford.github.io/oln/records/openehr-indigenous-lineage/", "name": "openEHR's Australian lineage and Indigenous health records"}, {"@type": "ListItem", "position": 8, "url": "https://mgifford.github.io/oln/records/indigenous-health-service-delivery/", "name": "U.S. Indigenous health service delivery and referrals"}]}, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "about": [{"@type": "DefinedTerm", "termCode": "indigenous", "name": "Indigenous"}]}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="../index.html"><img class="brand-mark" src="../brand/favicon.svg" alt="" width="40" height="40"><span class="brand-name">Open Learning Network</span></a><nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../search.html">Search</a></li><li><a href="../explore.html" aria-current="page">Explore</a></li><li><a href="../learning.html">Learning</a></li><li><a href="../contribute.html">Contribute</a></li><li><a href="../about.html">About</a></li></ul></nav><div class="header-tools"><!-- Three-state theme control. theme.js reveals it; the head bootstrap sets the theme before paint. -->
+<div class="theme-control" id="theme-selector" role="group" aria-labelledby="theme-label" aria-describedby="theme-help" hidden>
+  <span class="theme-label" id="theme-label">Theme</span>
+  <button class="theme-mode-btn" type="button" data-theme-value="system" aria-pressed="false">System</button>
+  <button class="theme-mode-btn" type="button" data-theme-value="light" aria-pressed="false">Light</button>
+  <button class="theme-mode-btn" type="button" data-theme-value="dark" aria-pressed="false">Dark</button>
+  <p class="visually-hidden" id="theme-help">Changes are saved on this device. System follows your device colour setting; choose it to reset.</p>
+  <p class="visually-hidden" id="theme-status" role="status"></p>
+  <p class="theme-warning" id="theme-warning" hidden></p>
+</div>
+<a class="repo-link" href="https://github.com/mgifford/oln" target="_blank" rel="noopener" aria-label="Repository on GitHub (external site, opens in a new tab)"><svg class="repo-mark" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div></div></header><main id="main" tabindex="-1"><div class="wrap page-head"><h1>Indigenous</h1><p class="lede">Indigenous knowledge, rights, terminology and data sovereignty.</p><p class="audience">Reviewed public knowledge. Open questions are not established findings.</p></div><div class="wrap page-body"><p>8 records tagged Indigenous.</p><h2>Related subjects</h2><ul class="related-topics"><li><a href="health.html">Health</a> <span class="meta">(6 records)</span></li><li><a href="indigenous-health.html">Indigenous health</a> <span class="meta">(6 records)</span></li><li><a href="data-governance.html">Data governance</a> <span class="meta">(5 records)</span></li><li><a href="government.html">Government</a> <span class="meta">(2 records)</span></li><li><a href="ai.html">AI</a> <span class="meta">(1 record)</span></li><li><a href="indigenous-youth.html">Indigenous youth</a> <span class="meta">(1 record)</span></li><li><a href="interoperability.html">Interoperability</a> <span class="meta">(1 record)</span></li><li><a href="youth.html">Youth</a> <span class="meta">(1 record)</span></li></ul><h2>Records in Indigenous</h2><ul class="record-list"><li><a href="../records/indigenous-data-sovereignty-in-practice/">From commitment to practice: Indigenous data sovereignty in a Canadian health system</a> <span class="meta">(resource · partially verified · updated 2026-11-30)</span><p>A peer-reviewed practice article on turning commitments to First Nations, Inuit and Métis data sovereignty into practice. It names a &#x27;freezing effect&#x27; - data collected but under-analysed, under-reported or avoided for fear of misuse - and describes how Providence Health Care in British Columbia used Indigenous-led governance, data stewardship and better self-identification to monitor inequities and improve care.</p></li><li><a href="../records/ihs-health-information-systems/">Health information systems and modernization</a> <span class="meta">(resource · unverified · updated 2026-11-30)</span><p>The information systems behind U.S. Indigenous health care: RPMS clinical applications, the Central Interoperability Suite, and the PATH electronic health record modernization, including its first go-live as a single service-unit account.</p></li><li><a href="../records/nsch-aian-childrens-health-2022-2024/">Indigenous children&#x27;s health in the U.S.: NSCH data brief, 2022-2024</a> <span class="meta">(resource · partially verified · updated 2026-11-30)</span><p>The 2022-2024 National Survey of Children&#x27;s Health brief on Indigenous children in the U.S. finds similar family and community strengths to other children - family meals, caregiver reading, trusted adult mentors - but more adverse experiences, more barriers to care, and lower school safety and engagement. About 3% of U.S. children, an estimated 2.2 million.</p></li><li><a href="../records/indigenous-data-exchange-webinars/">Indigenous Data Exchange webinar recordings (2026)</a> <span class="meta">(resource · unverified · updated 2026-11-30)</span><p>Recorded sessions from the 2026 Indigenous Data Exchange, including AI and Indigenous interests and IEEE 2890-2025 on the provenance of Indigenous peoples&#x27; data.</p></li><li><a href="../records/indigenous-data-governance-standards/">Indigenous data governance and provenance</a> <span class="meta">(resource · unverified · updated 2026-11-30)</span><p>Standards and tools for Indigenous authority over data: the CARE principles, U.S. Indigenous data sovereignty resources, a provenance standard (IEEE 2890-2025), and Local Contexts labels and notices that carry community protocols into metadata.</p></li><li><a href="../records/indigenous-data-rights-foundations/">Indigenous data rights: the foundation and its limits</a> <span class="meta">(resource · partially verified · updated 2026-11-30)</span><p>UNDRIP Article 31 grounds Indigenous data sovereignty in cultural heritage and self-determination. CARE and OCAP turn that into practice; in the United States, Indigenous nations exercise sovereignty through legal authority, data use agreements and Indigenous epidemiology centres.</p></li><li><a href="../records/openehr-indigenous-lineage/">openEHR&#x27;s Australian lineage and Indigenous health records</a> <span class="meta">(resource · partially verified · updated 2026-11-30)</span><p>openEHR&#x27;s specification grew from the EU-funded GEHR project and Australian informatics collaboration. Its architects&#x27; work in Indigenous community-controlled health shaped later priorities, and the first openEHR system for remote Indigenous patients was built in the Northern Territory in 2010.</p></li><li><a href="../records/indigenous-health-service-delivery/">U.S. Indigenous health service delivery and referrals</a> <span class="meta">(resource · unverified · updated 2026-11-30)</span><p>How U.S. Indigenous health services are delivered beyond a single facility: self-governance compacts, urban Indigenous health organizations, and Purchased/Referred Care, including eligibility and the limits of an outside referral.</p></li></ul></div></main><footer class="site-footer"><div class="wrap"><p class="footer-intro">An open, review-gated knowledge library. Every approved record names its sources; approval is not verification.</p><nav class="footer-nav" aria-label="Footer"><div class="footer-group"><h2>This site</h2><ul><li><a href="../about.html">About</a></li><li><a href="../about.html#how-this-site-works">How this site works</a></li><li><a href="../accessibility.html">Accessibility</a></li><li><a href="../governance.html">Governance and review</a></li><li><a href="../contribute.html">Contribute</a></li></ul></div><div class="footer-group"><h2>Use the knowledge</h2><ul><li><a href="../api/index.html">MCP, API and data access</a></li></ul></div><div class="footer-group"><h2>Source</h2><ul><li><a href="https://github.com/mgifford/oln">Source code on GitHub</a></li></ul></div></nav><p class="footer-data">Read-only MCP tools and files are available for people and AI agents. No account and no tracking.</p><p>Software is AGPL-3.0-only. Records, annotations and the compiled descriptions are CC BY-SA 4.0. Linked third-party sources keep their own licences; see the governance page.</p><p>Targets WCAG 2.2 AA. No conformance claim is made.</p></div></footer><script>'use strict';
+// Three-state theme control, following the OCC pattern: the inline head script sets
+// the theme before paint; this file wires the group of buttons.
+(function () {
+  var KEY = 'oln.theme';
+  var modes = ['system', 'light', 'dark'];
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.theme-mode-btn'));
+  var selector = document.querySelector('#theme-selector');
+  var status = document.querySelector('#theme-status');
+  var warning = document.querySelector('#theme-warning');
+
+  function stored() {
+    try {
+      var value = localStorage.getItem(KEY);
+      return modes.indexOf(value) !== -1 ? value : 'system';
+    } catch (e) { return 'system'; }
+  }
+
+  function message(text, isWarning) {
+    if (status) status.textContent = text;
+    if (warning) {
+      warning.textContent = isWarning ? text : '';
+      warning.hidden = !isWarning;
+    }
+  }
+
+  function apply(mode) {
+    root.setAttribute('data-theme-mode', mode);
+    // System is the absence of data-theme, so the CSS media query keeps following
+    // the device even if this script fails after the first paint.
+    if (mode === 'system') {
+      root.removeAttribute('data-theme');
+    } else {
+      root.setAttribute('data-theme', mode);
+    }
+    for (var i = 0; i < buttons.length; i++) {
+      var pressed = buttons[i].getAttribute('data-theme-value') === mode;
+      buttons[i].setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    }
+  }
+
+  function save(mode) {
+    try {
+      if (mode === 'system') {
+        localStorage.removeItem(KEY);
+        message('Theme reset to follow your device setting.', false);
+      } else {
+        localStorage.setItem(KEY, mode);
+        message('Theme saved on this device.', false);
+      }
+    } catch (e) {
+      if (mode === 'system') {
+        message('Theme reset for this page, but the saved preference could not be cleared.', true);
+      } else {
+        message('Theme applied for this page but could not be saved.', true);
+      }
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var mode = button.getAttribute('data-theme-value');
+      save(mode);
+      apply(mode);
+    });
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === KEY || event.key === null) apply(stored());
+  });
+
+  if (selector) selector.hidden = false;
+  apply(stored());
+}());
+</script></body></html>

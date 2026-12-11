@@ -1,0 +1,127 @@
+{
+  "id": "ocl-terminology-toolkit",
+  "type": "project",
+  "title": "OCL's open-source toolkit: API, TermBrowser and Mapper under MPL-2.0",
+  "summary": "The OCL toolkit is the oclapi2 REST and FHIR terminology service, the oclweb2 and oclweb3 TermBrowser, the oclmap Mapper, CLI and documentation. The DPG repositories are MPL-2.0 with the OCL Healthcare Disclaimer, and the documentation is CC BY 4.0. The current FHIR IG is R4B, while the QA CapabilityStatement declares FHIR 4.0.1. FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD plus $lookup, $validate-code, $expand and $translate, but not $subsumes.",
+  "notes": "What the toolkit is. oclapi2 is the Django REST API and FHIR service; oclweb2 and oclweb3 are the TermBrowser generations; oclmap is the Mapper; ocl-cli and ocldev are clients; ocl_omrs imports OpenMRS dictionaries; ocl-docs and ocl-design-system support the product. The DPG list is the authoritative boundary between the open product and OCL Online paid services.\n\nFHIR support. The 2023 launch post is the clearest public statement of operations: CRUD for CodeSystem, ValueSet and ConceptMap, and $lookup, $validate-code, $expand and $translate. It does not claim $subsumes or ECL. The current IG is R4B, while the 2023 post says R4; this is a version-label inconsistency to check with OCL, not a reason to assume R5.\n\nOperational shape. The API is Dockerised and needs PostgreSQL and Elasticsearch; the README documents Docker Compose and index rebuilds. That is a real operational footprint, not a single container.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "licensing"
+  ],
+  "next_steps": "Confirm whether the MCP server is in the DPG or only the paid service. Check the OCL FHIR CapabilityStatement for the exact R4B operations and gaps. Test a local OCL install with a small CIEL/LOINC subset and record the deployment effort.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-07",
+  "related": [
+    "ocl-open-concept-lab",
+    "ocl-online-services",
+    "terminology-server-comparison",
+    "health-terminology-ecosystem"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read repository metadata and OCL pages on 2026-12-04. The OCL QA CapabilityStatement was fetched; the repository was not cloned. The IG says R4B, while the QA server declares FHIR 4.0.1. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
+  "claims": [
+    {
+      "id": "ocl-toolkit-licence",
+      "text": "The OCL DPG repositories are MPL-2.0 with the OCL Healthcare Disclaimer, and their documentation is CC BY 4.0."
+    },
+    {
+      "id": "ocl-fhir-ops",
+      "text": "OCL FHIR Core supports CodeSystem, ValueSet and ConceptMap CRUD and the $lookup, $validate-code, $expand and $translate operations; the QA CapabilityStatement declares FHIR 4.0.1 while the current IG is R4B, and $subsumes is not declared."
+    },
+    {
+      "id": "ocl-mcp-licence",
+      "text": "An OCL MCP server is bundled in the ocl-mcp-client repository, which GitHub reports as having no licence; its reuse terms are therefore unclear."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "partially-implements",
+      "status": "documented",
+      "target_url": "https://hl7.org/fhir/R4B/",
+      "target_label": "HL7 FHIR R4B",
+      "claim": "ocl-fhir-ops",
+      "note": "FHIR Core is R4B and beta; it supports four terminology operations but not the whole terminology module."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-dde4a5e98d",
+      "url": "https://github.com/OpenConceptLab/oclapi2",
+      "title": "OpenConceptLab/oclapi2",
+      "position": "OCL Terminology Service v2 in Python/Django. GitHub reports MPL-2.0 and recent activity in December 2026. It is the API and FHIR terminology service on the OCL DPG list.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-59afd32d09",
+      "url": "https://github.com/OpenConceptLab/oclweb3",
+      "title": "OpenConceptLab/oclweb3",
+      "position": "OCL TermBrowser v3. GitHub reports MPL-2.0 and says \"not released!\" in the description, while OCL says v3 is the default TermBrowser.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-a357d0e7b7",
+      "url": "https://github.com/OpenConceptLab/oclmap",
+      "title": "OpenConceptLab/oclmap",
+      "position": "OCL Mapper (beta), an AI-supported terminology mapping tool. MPL-2.0.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-6865fa96de",
+      "url": "https://github.com/OpenConceptLab/.github/blob/main/DIGITAL-PUBLIC-GOOD.md",
+      "title": "The OCL Digital Public Good",
+      "position": "Lists oclapi2, oclweb2, oclweb3, oclmap, ocl-cli, ocldev, ocl_omrs, ocl-docs and ocl-design-system as the DPG, with MPL-2.0 for code and CC BY 4.0 for documentation.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-139605cda0",
+      "url": "https://openconceptlab.org/blog/ocl-fhir-core-beta",
+      "title": "Announcing the OCL FHIR Core (beta)",
+      "position": "The 2023 post says the FHIR Core integrates R4 terminology capabilities into OCL, supports CodeSystem/ValueSet/ConceptMap CRUD and $lookup, $validate-code, $expand and $translate, and is not fully FHIR R4 or IHE SVCM compliant.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-0146f0c217",
+      "url": "https://openconceptlab.github.io/ocl-fhir-ig/",
+      "title": "OCL FHIR implementation guide",
+      "position": "The current IG identifies itself as R4B.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-1db1d5b520",
+      "url": "https://github.com/OpenConceptLab/ocl-mcp-client",
+      "title": "OpenConceptLab/ocl-mcp-client",
+      "position": "A bundle of the OCL MCP server and a client UI. GitHub reports no detected licence; the README describes an installable ocl_mcp package, OCL API token support and Docker deployment.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-8aaa2681d6",
+      "url": "https://fhir.qa.openconceptlab.org/fhir/metadata",
+      "title": "OCL FHIR CapabilityStatement (QA)",
+      "position": "The QA CapabilityStatement, dated 2026-12-04 and reporting OCL API 2.3.281, declares FHIR 4.0.1 and the operations CodeSystem lookup/validate-code, ValueSet validate-code/expand and ConceptMap translate. It does not declare subsumes. The metadata is public; CodeSystem and ValueSet requests returned HTTP 403 anonymously.",
+      "revision": "read 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/",
+  "json_url": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"OCL's open-source toolkit: API, TermBrowser and Mapper under MPL-2.0.\" Mike Gifford | Open Learning Network, 2026-12-07. https://mgifford.github.io/oln/records/ocl-terminology-toolkit/",
+    "url": "https://mgifford.github.io/oln/records/ocl-terminology-toolkit/",
+    "identifier": "ocl-terminology-toolkit",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

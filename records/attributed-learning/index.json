@@ -1,0 +1,82 @@
+{
+  "id": "attributed-learning",
+  "type": "practice",
+  "title": "Attributed learning from independently maintained projects",
+  "summary": "A repeatable way to learn from another project: discover it, compare capabilities, adapt only what is needed with attribution, evaluate against a baseline, record lessons and limits, share reviewed findings, and offer improvements upstream. It uses OLN existing records, not a collaboration subsystem.",
+  "notes": "The practice is a cycle, not a new record type. A project record anchors the discovery; claims carry what was read; a comparison report says what OLN already has; the attribution register records the pin, licence and nature of each adaptation; an experiment or benchmark carries the evaluation; a lesson carries what was learned; reciprocal entries name candidate contributions.\n\nThe Research Archive Template is the first substantial example. The cycle is discoverable through the project record, the practice record and their proposed relation, as well as search, the graph and the MCP research bundle.",
+  "topics": [
+    "open-source",
+    "evaluation",
+    "ai"
+  ],
+  "next_steps": "Use the cycle on one more external project. Record whether the comparison changes the adaptation decision. Ask Dan which reciprocity item would be useful before proposing any upstream change.",
+  "review_status": "approved",
+  "captured_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "related": [
+    "research-archive-template",
+    "attributed-learning-lesson"
+  ],
+  "verification": "unverified",
+  "claims": [
+    {
+      "id": "cycle",
+      "text": "The practice uses existing project, practice, evidence, experiment, lesson, question and relationship records for its eight steps."
+    },
+    {
+      "id": "no-subsystem",
+      "text": "The practice adds no collaboration record type, service or database."
+    },
+    {
+      "id": "no-translation",
+      "text": "An upstream verification status is preserved in its original words and is not translated into an OLN status automatically."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record text from the cited upstream files; a person must review and approve it",
+      "at": "2026-12-09"
+    }
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "target": "research-archive-template",
+      "status": "proposed",
+      "observed": "2026-12-09",
+      "drafted_by": "model",
+      "note": "Sustained research and federated collective learning are complementary, not the same workflow."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-f926b5ab25",
+      "url": "https://github.com/mgifford/oln",
+      "title": "Open Learning Network repository",
+      "position": "OLN repository: docs/ATTRIBUTED-LEARNING.md, config/attribution.json and docs/adr/0025-attributed-learning.md (2026-12-09 collaboration change).",
+      "revision": "working tree 2026-12-09 (resolves after merge)"
+    },
+    {
+      "id": "src-17db4c524c",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template",
+      "title": "Research Archive Template",
+      "position": "The first substantial example; a complementary approach to source capture and claim verification.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e",
+      "role": "repository"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/attributed-learning/",
+  "json_url": "https://mgifford.github.io/oln/records/attributed-learning/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/attributed-learning/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Attributed learning from independently maintained projects.\" Mike Gifford | Open Learning Network, 2026-12-09. https://mgifford.github.io/oln/records/attributed-learning/",
+    "url": "https://mgifford.github.io/oln/records/attributed-learning/",
+    "identifier": "attributed-learning",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

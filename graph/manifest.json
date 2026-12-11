@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "node": "mgifford-oln",
+  "audience": "public",
+  "record_count": 142,
+  "node_count": 1155,
+  "edge_count": 2479,
+  "suggestion_count": 40,
+  "fingerprint": "dbb400aff3116bca817773e171341f1b559c2daee380332f039b6ff952c3afce",
+  "files": [
+    "nodes.json",
+    "edges.json",
+    "suggestions.json",
+    "metrics.json"
+  ],
+  "edge_types": {
+    "asserts": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "claim"
+      ],
+      "field": "claims",
+      "description": "The record states this claim."
+    },
+    "has-topic": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "topic"
+      ],
+      "field": "topics",
+      "description": "The record is filed under this topic."
+    },
+    "cites": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "source"
+      ],
+      "field": "sources",
+      "description": "The record cites this source. Each source's own position stays in the record, not in the graph. Also links a record to the subject_url of a relation it holds."
+    },
+    "evidence-supports": {
+      "from": [
+        "source"
+      ],
+      "to": [
+        "claim",
+        "record"
+      ],
+      "field": "evidence",
+      "description": "Evidence from this source supports the claim it names, or the record when it names no claim."
+    },
+    "evidence-challenges": {
+      "from": [
+        "source"
+      ],
+      "to": [
+        "claim",
+        "record"
+      ],
+      "field": "evidence",
+      "description": "Evidence from this source challenges the claim it names, or the record when it names no claim."
+    },
+    "evidence-informs": {
+      "from": [
+        "source"
+      ],
+      "to": [
+        "claim",
+        "record"
+      ],
+      "field": "evidence",
+      "description": "Evidence from this source informs the claim it names, or the record when it names no claim, without supporting or challenging it."
+    },
+    "references": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "record"
+      ],
+      "field": "related",
+      "description": "The record lists the other record as related. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "investigates": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "record"
+      ],
+      "field": "question",
+      "description": "The experiment record investigates this question record. The field is meant for experiments; on other record types the validator warns. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "supersedes": {
+      "from": [
+        "record"
+      ],
+      "to": [
+        "record"
+      ],
+      "field": "supersedes",
+      "description": "The record replaces this older record, which is not edited. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "implements": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Software that implements the target specification. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "partially-implements": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Software that meets some, not all, of the target specification. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "tested-against": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Software that was assessed against the target specification. Name the assessment and its result in the claim. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "deployed-in": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Software used in the target deployment or programme. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "depends-on": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "A component or specification that needs the target to work. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "extends": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "A specification or profile that adds to the target without replacing it. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "governed-by": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "A resource whose decisions are made by the target body or process. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "complements": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Covers a different concern from the target, and the two are used together. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "overlaps": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Covers some of the same concern as the target; the boundary needs a decision. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "conflicts-with": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "Requirements or approaches that cannot both hold. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    },
+    "aligns-with": {
+      "from": [
+        "record",
+        "source"
+      ],
+      "to": [
+        "record",
+        "source"
+      ],
+      "field": "relations",
+      "description": "May fit with the target. Use with proposed or hypothesis status for a potential alignment that merits investigation. A typed relation (ADR 0020); the edge origin is its status: documented, proposed or hypothesis. Only documented relations rest on evidence. A target_url becomes a source node. With a subject_url the edge starts at that source node, which the holding record also cites. Dropped, with a manifest warning, when that record is not in the public export."
+    }
+  },
+  "generic_topics": [
+    "oln:mgifford-oln:topic:digital-public-infrastructure",
+    "oln:mgifford-oln:topic:evaluation",
+    "oln:mgifford-oln:topic:html",
+    "oln:mgifford-oln:topic:procurement",
+    "oln:mgifford-oln:topic:sustainability",
+    "oln:mgifford-oln:topic:testing"
+  ],
+  "warnings": [
+    "beda-mcp-fhir-tools: a related target is not in the public export",
+    "beda-software: a related target is not in the public export",
+    "community-health-toolkit: a related target is not in the public export",
+    "gdhf-2026-open-source-repositories: a related target is not in the public export",
+    "gdhf-2026-summary: a related target is not in the public export",
+    "govstack-accessibility-requirement-disagreement: a related target is not in the public export",
+    "govstack-accessibility-sustainability-question: a related target is not in the public export",
+    "govstack-compliance-evaluation: a related target is not in the public export",
+    "govstack-institutional-readiness: a related target is not in the public export",
+    "govstack-institutional-readiness: a relation target is not in the public export",
+    "govstack-sandbox-simulation: a related target is not in the public export",
+    "health-terminology-ecosystem: a related target is not in the public export",
+    "sormas: a related target is not in the public export",
+    "wsg: a related target is not in the public export"
+  ]
+}

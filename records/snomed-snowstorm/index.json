@@ -1,0 +1,101 @@
+{
+  "id": "snomed-snowstorm",
+  "type": "project",
+  "title": "Snowstorm: an Apache-2.0 SNOMED CT terminology server with FHIR R4 and ECL",
+  "summary": "Snowstorm is SNOMED International's open-source terminology server, built on Elasticsearch. It exposes an HL7 FHIR R4 terminology API and a specialist SNOMED CT API, supports ECL v2.0, multiple extensions and languages, and powers the SNOMED Browser and Authoring Platform. It is Apache-2.0 and has no commercial support from SNOMED International; support is community-based. A separate Apache-2.0 MCP server exposes lookup, validation, expansion and subsumption tools.",
+  "notes": "Snowstorm is not a general dictionary manager. Its centre is SNOMED CT: branches, RF2 imports, ECL, extensions and authoring. It can host LOINC and ICD-10/CM, but it is not a collaborative mapping workbench in the way OCL is.\n\nFHIR and MCP. The FHIR API is the recommended integration path and implements R4 terminology. The MCP server is a separate project, Apache-2.0, and exposes a subset of tools; its tool list includes $subsumes but not $translate. That is a server-level difference, not proof that the FHIR API lacks translate: the FHIR docs include ConceptMap translate.\n\nDeployment. Snowstorm needs Elasticsearch and Java; it is a heavier operational component than a simple REST service. The README points to Docker and configuration guides. No performance or cost test was run.",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "licensing"
+  ],
+  "next_steps": "Fetch a Snowstorm CapabilityStatement from a public instance and compare the exact operations. Test ECL and $subsumes against a small SNOMED edition. Check the licence and content terms needed to load a national extension.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-07",
+  "related": [
+    "snomed-ct",
+    "snomed-international",
+    "snomed-global-patient-set",
+    "terminology-server-comparison",
+    "occ-terminology-architecture",
+    "health-terminology-ecosystem"
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the Snowstorm README, LICENSE.md, FHIR API docs and MCP README on 2026-12-04. Public Snowstorm instances returned HTTP 423, so no CapabilityStatement was fetched and no server was run. Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
+  "claims": [
+    {
+      "id": "snowstorm-licence",
+      "text": "Snowstorm is Apache-2.0; SNOMED International does not offer commercial support for it and directs users to community support."
+    },
+    {
+      "id": "snowstorm-fhir",
+      "text": "Snowstorm implements the HL7 FHIR R4 terminology module and a specialist SNOMED CT API, supports ECL v2.0, multiple extensions and national editions, and can import LOINC, ICD-10 and ICD-10-CM."
+    },
+    {
+      "id": "snowstorm-mcp",
+      "text": "The separate Snowstorm MCP server is Apache-2.0 and exposes lookup, validate-code, expand and subsumes tools; no translate tool is listed."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited sources and drafted this record; did not verify, approve or publish it",
+      "at": "2026-12-04"
+    }
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "status": "documented",
+      "target_url": "https://hl7.org/fhir/R4/terminology-service.html",
+      "target_label": "HL7 FHIR R4 Terminology Service",
+      "claim": "snowstorm-fhir",
+      "note": "FHIR R4 terminology module; a CapabilityStatement was not fetched."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-93a7ef06ee",
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "title": "IHTSDO/snowstorm",
+      "position": "Snowstorm is \"an open source terminology server with special support for SNOMED CT\", built on Elasticsearch. It has a FHIR API implementing the Terminology Module and a specialist SNOMED CT API. It powers the SNOMED Browser (International Edition and around 14 national editions) and the Authoring Platform. Apache-2.0; no commercial support.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-4b6d49031d",
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/LICENSE.md",
+      "title": "Snowstorm LICENSE.md",
+      "position": "The repository licence is the Apache License 2.0.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-16f7e73f4b",
+      "url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md",
+      "title": "Using the Snowstorm FHIR API",
+      "position": "The FHIR API implements the terminology module, R4. It supports CodeSystem lookup, validate-code, subsumes, ValueSet expand/validate-code and ConceptMap translate, and can import LOINC, ICD-10 and ICD-10-CM.",
+      "revision": "read 2026-12-04"
+    },
+    {
+      "id": "src-2c052050d2",
+      "url": "https://github.com/IHTSDO/snowstorm-mcp-server",
+      "title": "IHTSDO/snowstorm-mcp-server",
+      "position": "An Apache-2.0 MCP server for querying SNOMED CT through Snowstorm or Snowstorm Lite. Tools include snomed_expand, snomed_lookup, snomed_validate_code and snomed_subsumes.",
+      "revision": "read 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/snomed-snowstorm/",
+  "json_url": "https://mgifford.github.io/oln/records/snomed-snowstorm/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/snomed-snowstorm/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Snowstorm: an Apache-2.0 SNOMED CT terminology server with FHIR R4 and ECL.\" Mike Gifford | Open Learning Network, 2026-12-07. https://mgifford.github.io/oln/records/snomed-snowstorm/",
+    "url": "https://mgifford.github.io/oln/records/snomed-snowstorm/",
+    "identifier": "snomed-snowstorm",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

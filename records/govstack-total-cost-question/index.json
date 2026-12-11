@@ -1,0 +1,72 @@
+{
+  "id": "govstack-total-cost-question",
+  "type": "question",
+  "title": "How should governments measure the total cost of ownership of shared digital infrastructure, including upstream maintenance?",
+  "summary": "GovStack's procurement guidance asks about financial stability and long-term maintenance but does not publish a total-cost-of-ownership method. A government comparing a product, an implementation service and an investment in the shared commons needs a multi-year view that includes integration, testing, security, accessibility, training, maintenance, upstream contribution and exit. This question asks how to measure that cost without reducing it to the lowest bid.",
+  "notes": "What exists. The procurement chapter asks for financial and organisational reliability, long-term viability and maintenance capacity. It asks for licensing and update policies and for knowledge transfer. It does not give a cost model, a discount rate, a risk adjustment or a way to compare a product licence with an implementation service and with a contribution to a shared project.\n\nThe cost categories. Acquisition; integration; configuration and customization; testing and conformance evidence; security assessment; accessibility remediation and testing; training and change management; hosting and operations; maintenance and support; upstream contribution and maintainer funding; periodic re-assessment; exit, data migration and transition.\n\nWhy it matters. A low bid can shift cost into customization, lock-in, security incidents or a later migration. A shared component can look expensive in year one and cheaper across several agencies over five years. Without a multi-year view, procurement rewards the wrong option.\n\nWhat evidence would answer it. A published cost model with categories, assumptions and sensitivity analysis; a comparison of at least two delivery models; and a contract example that included upstream maintenance. Until then, the honest position is that the playbook gives qualitative criteria, not a TCO method.",
+  "topics": [
+    "procurement",
+    "evaluation",
+    "sustainability",
+    "open-source",
+    "government"
+  ],
+  "next_steps": "Build a cost model for one service across five years and test it against two delivery options. Ask a procurement officer and a finance officer to critique the categories. Look for a published TCO example in any government.",
+  "review_status": "approved",
+  "captured_at": "2026-12-04",
+  "updated_at": "2026-12-08",
+  "related": [
+    "govstack-procurement",
+    "govstack-open-source-stewardship",
+    "govstack-upstream-contribution-question",
+    "govstack-interchangeability-question",
+    "gov-oss-governance-funding"
+  ],
+  "verification": "unverified",
+  "verification_note": "The cited public sources were read on 2026-12-04. The question is framed by OLN; no interview or experiment was conducted, and no answer is claimed.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the cited public sources, drafted the question record; did not verify or approve it",
+      "at": "2026-12-04"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-a1266f95b6",
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/3.-evaluate-software-and-service-providers",
+      "title": "3. Evaluate Software and Service Providers",
+      "position": "Asks for financial stability, long-term viability and maintenance capacity without a cost model.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    },
+    {
+      "id": "src-19d7662ac1",
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services/2.-collect-market-insights",
+      "title": "2. Collect Market Insights",
+      "position": "Suggests analysing realistic cost structures and licensing models during market research.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    },
+    {
+      "id": "src-95b695e383",
+      "url": "https://specs.govstack.global/implementation-playbook/implementation/procure-and-launch-services/procure-software-and-services",
+      "title": "Procure Software and Services",
+      "position": "Sets out the five-step procurement process within which a cost model would be used.",
+      "revision": "Playbook 1.0.2; checked 2026-12-04"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/govstack-total-cost-question/",
+  "json_url": "https://mgifford.github.io/oln/records/govstack-total-cost-question/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/govstack-total-cost-question/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"How should governments measure the total cost of ownership of shared digital infrastructure, including upstream maintenance.\" Mike Gifford | Open Learning Network, 2026-12-08. https://mgifford.github.io/oln/records/govstack-total-cost-question/",
+    "url": "https://mgifford.github.io/oln/records/govstack-total-cost-question/",
+    "identifier": "govstack-total-cost-question",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

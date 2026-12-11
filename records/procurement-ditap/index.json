@@ -1,0 +1,73 @@
+{
+  "id": "procurement-ditap",
+  "type": "resource",
+  "title": "DITAP: an open curriculum for digital IT acquisition",
+  "summary": "The U.S. Digital IT Acquisition Professional (DITAP) curriculum has been refreshed as an open, public-domain course for acquisition professionals. The repository holds the core curriculum, adaptation curricula, facilitator and vendor materials, and consortium governance, while the USDS programme page describes how the programme is delivered.",
+  "notes": "DITAP is a training programme for the people who buy technology, not a guide to any one procurement. The refreshed curriculum is organised into an about section, a consortium section and the curriculum itself: a core curriculum, two adaptation curricula, and supporting facilitator and learner materials. It is hosted in GitHub and rendered with LiaScript.\n\nThe repository is explicit that providers should check for the most recent materials before each delivery, and the consortium section documents how changes are governed. That governance material is the part to read before treating any single module as current. Because the curriculum is public domain, agencies and training providers can reuse and adapt it; the record here is a pointer to the material, not an endorsement of the programme's outcomes.",
+  "topics": [
+    "procurement",
+    "government",
+    "open-source"
+  ],
+  "next_steps": "Read the core curriculum and the consortium governance documents, and check whether any agency has published results from the refreshed programme.",
+  "review_status": "approved",
+  "captured_at": "2026-12-03",
+  "updated_at": "2026-12-05",
+  "related": [
+    "gov-oss-procurement",
+    "gov-oss-evaluation-questions",
+    "govstack-procurement"
+  ],
+  "verification": "unverified",
+  "verification_note": "README, licence, repository structure and the USDS programme page were fetched on 2026-12-03. The curriculum modules themselves were not read, and no claim is made about the programme's results.",
+  "claims": [
+    {
+      "id": "ditap-cc0",
+      "text": "The DITAP curriculum repository is public domain in the United States and released worldwide under CC0 1.0."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Read the repository README, licence, structure and programme page, and drafted the record; did not verify or approve it",
+      "at": "2026-12-03"
+    }
+  ],
+  "series": "procurement",
+  "sources": [
+    {
+      "id": "src-f4ecc63c92",
+      "url": "https://github.com/usds/ditap-curriculum-update",
+      "title": "DITAP Curriculum Update",
+      "position": "The open curriculum repository: core and adaptation curricula, vendor materials, and consortium governance. The repository states public domain and CC0 1.0.",
+      "revision": "main branch; checked 2026-12-03"
+    },
+    {
+      "id": "src-26d8aa149c",
+      "url": "https://raw.githubusercontent.com/usds/ditap-curriculum-update/main/LICENSE.md",
+      "title": "DITAP curriculum licence",
+      "position": "States that the work is in the public domain in the United States and released worldwide under CC0 1.0.",
+      "revision": "main branch; checked 2026-12-03"
+    },
+    {
+      "id": "src-9257aed31f",
+      "url": "https://techfarhub.usds.gov/get-started/ditap/",
+      "title": "Digital IT Acquisition Professional Training Program (DITAP)",
+      "position": "The USDS programme page describing DITAP and how it is delivered.",
+      "revision": "Checked 2026-12-03"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/procurement-ditap/",
+  "json_url": "https://mgifford.github.io/oln/records/procurement-ditap/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/procurement-ditap/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"DITAP: an open curriculum for digital IT acquisition.\" Mike Gifford | Open Learning Network, 2026-12-05. https://mgifford.github.io/oln/records/procurement-ditap/",
+    "url": "https://mgifford.github.io/oln/records/procurement-ditap/",
+    "identifier": "procurement-ditap",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}

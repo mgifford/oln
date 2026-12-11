@@ -1,0 +1,32 @@
+{
+  "id": "accessibility-md",
+  "type": "practice",
+  "title": "ACCESSIBILITY.md",
+  "summary": "Project governance, implementation guidance and trusted sources.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "next_steps": "Review source and record relevant changes or learning.",
+  "review_status": "approved",
+  "updated_at": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-607ab7d272",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+      "position": "Source reference; description requires maintainer review."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/accessibility-md/",
+  "json_url": "https://mgifford.github.io/oln/records/accessibility-md/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/accessibility-md/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"ACCESSIBILITY.md.\" Mike Gifford | Open Learning Network, 2026-11-29. https://mgifford.github.io/oln/records/accessibility-md/",
+    "url": "https://mgifford.github.io/oln/records/accessibility-md/",
+    "identifier": "accessibility-md",
+    "snapshot": "b33d09149c9b.dbb400aff311"
+  },
+  "snapshot": "b33d09149c9b.dbb400aff311"
+}
