@@ -64,6 +64,21 @@
       "url": "https://specs.govstack.global/~gitbook/mcp",
       "reason": "MCP JSON-RPC endpoint: 405 to a GET, 200 to a POST initialize. A GET is not a valid test for this endpoint. The maintainer reproduced the 405 and is reporting it upstream.",
       "added": "2026-12-09"
+    },
+    {
+      "url": "https://www.akd.eu/insights/european-health-data-space-regulation-cross-border-access-to-health-data/",
+      "reason": "resolves from the maintainer network in curl and in a browser (200 on 2026-12-12), but no response from GitHub Actions runners; likely a runner network block. Recheck in a browser.",
+      "added": "2026-12-12"
+    },
+    {
+      "url": "https://www.canada.ca/en/government/system/digital-government/guideline-service-digital.html",
+      "reason": "loads in a browser (checked 2026-12-12), but curl returns no response from both the maintainer network and GitHub Actions runners; a client or CDN block, not a dead page. Recheck in a browser.",
+      "added": "2026-12-12"
+    },
+    {
+      "url": "https://www.ihs.gov/diabetes/files/?fileName=6831_Handout_Tribal_Data",
+      "reason": "resolves from the maintainer network in curl (200 on 2026-12-12), but no response from GitHub Actions runners; likely a runner network block. Recheck from the United States.",
+      "added": "2026-12-12"
     }
   ]
 }
