@@ -45,6 +45,9 @@ def classify(status):
 
 
 TRANSIENT = (None, 429, 500, 502, 503, 504)
+# A slow host can look unreachable at the normal timeout. sparked.csiro.au answers in
+# 18-35 seconds when it answers at all, which read as dead at the workflow's 20 seconds.
+SLOW_RETRY_TIMEOUT = 45
 EXCEPTIONS_PATH = 'config/link-check-exceptions.json'
 
 
@@ -165,7 +168,9 @@ def check(root, record_id=None, timeout=15, workers=8, fetcher=None, retry_delay
         if retry_delay:
             time.sleep(retry_delay)
         for url in retry:
-            status, final_url, error = fetcher(url, timeout)
+            second = (max(timeout * 3, SLOW_RETRY_TIMEOUT)
+                      if results[url]['result'] == 'unreachable' else timeout)
+            status, final_url, error = fetcher(url, second)
             info = {'status': status, 'final_url': final_url, 'error': error,
                     'result': classify(status)}
             if info['result'] == 'ok':
