@@ -79,6 +79,11 @@
       "url": "https://www.ihs.gov/diabetes/files/?fileName=6831_Handout_Tribal_Data",
       "reason": "resolves from the maintainer network in curl (200 on 2026-12-12), but no response from GitHub Actions runners; likely a runner network block. Recheck from the United States.",
       "added": "2026-12-12"
+    },
+    {
+      "url": "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles",
+      "reason": "Live for people and for curl from the maintainer network (200 on 2026-12-12, checked in a browser and with both user agents), but 404 to GitHub Actions runners; a WAF or IP block, not a dead page. Recheck in a browser if this entry is revisited.",
+      "added": "2026-12-12"
     }
   ]
 }
