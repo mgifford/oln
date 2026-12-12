@@ -156,6 +156,21 @@ class TestCheck(unittest.TestCase):
             self.assertEqual(result['counts'].get('ok'), 1)
             self.assertEqual(failures(result), {})
 
+    def test_a_slow_host_gets_a_longer_second_attempt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='one', sources=[{'url': 'https://example.org/slow'}])])
+            seen = []
+
+            def slow(url, timeout):
+                seen.append(timeout)
+                if timeout < 45:
+                    return None, url, 'timeout'
+                return 200, url, None
+
+            result = check(root, retry_delay=0, fetcher=slow)
+            self.assertEqual(result['counts'].get('ok'), 1)
+            self.assertGreaterEqual(max(seen), 45)
+
     def test_unreachable_is_classified(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='one', sources=[{'url': 'https://example.org/x'}])])
