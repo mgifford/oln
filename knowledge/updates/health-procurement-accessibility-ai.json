@@ -1,6 +1,6 @@
 {
   "record_id": "health-procurement-accessibility-ai",
-  "status": "pending",
+  "status": "applied",
   "base": "a280d3bc759e41b111627021fa6e79f6e00dbdcf8738e4177d1328ac61a37216",
   "base_status": "approved",
   "created_at": "2026-12-12",
@@ -43,5 +43,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-12",
+  "applied_at": "2026-12-12",
+  "applied_by": "Mike Gifford"
 }

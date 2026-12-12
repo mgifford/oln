@@ -37,7 +37,7 @@
       "position": "A web accessibility standard applicable to patient portals and web-based clinical interfaces. Assess key workflows with disabled users and assistive technologies."
     },
     {
-      "url": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles",
+      "url": "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles",
       "position": "Guidance for medical device development. Start by identifying an AI system's intended use and where it sits in a clinical workflow."
     },
     {
@@ -47,13 +47,20 @@
   ],
   "evidence": [],
   "next_steps": "Review the listed sources before relying on the comparison, and record which ones were actually checked.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-12",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-11-29",
       "by": "Mike Gifford",
       "note": "Maintainer instruction 2026-11-29. Link check the same day: 77 ok, 5 blocked (401/403/429), 4 unreachable from this network, 0 not-found. Summaries were drafted from the compiled source document for this import. Blocked here: cdt.org PDF (403)."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "FDA renamed the AI medical devices section; the old URL 301s to the new path",
+      "change": "update"
     }
   ],
   "event": "ehrcon26"
