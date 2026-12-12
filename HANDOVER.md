@@ -24,7 +24,7 @@ the link-check triage (PRs #127 to #129, whose remaining decisions are item 10 o
 The Research Archive and MCP Dojo items in `docs/HUMAN-TODO.md` are now 11 to 19.
 
 Session updated 2026-12-11: the Research Archive and MCP Dojo work is now merged into `main`
-(PR #133, `9166d6b`), together with newer OCC/DPGA records. The roadmap and status are refreshed
+(PR #134, `2e18fb6`), together with newer OCC/DPGA records and the five source updates. The roadmap and status are refreshed
 to that commit. No deploy or upstream action was made. The `mcp-dojo` record and its 7 evidence
 items are approved; its claims remain unreviewed. The private notes for Dan are
 `local/dan-goodwin-collaboration.md` and `local/dan-goodwin-mcp-dojo-collaboration.md`.
@@ -33,13 +33,13 @@ items are approved; its claims remain unreviewed. The private notes for Dan are
 
 | Item | State |
 |---|---|
-| Branch | `main` at `9166d6b` (PR #133); clean working tree |
+| Branch | `main` at `2e18fb6` (PR #134); clean working tree before the documentation refresh |
 | Records | 172: 142 approved, 30 pending; 53 approved carry `needs_review` |
-| Staged updates | 5 pending, 46 applied |
-| Tests | 628 |
+| Staged updates | 0 pending, 51 applied |
+| Tests | 631 |
 | Validation | 0 errors, 2 known terminology warnings |
 | Site | 199 HTML pages, 142 record pages, 189 sitemap URLs |
-| Local MCP | protocol `2025-06-18`; 15/15 tools; compact bundle supported; snapshot `719ab27d203e.2632f3f80346` (142 records) |
+| Local MCP | protocol `2025-06-18`; 15/15 tools; compact bundle supported; snapshot `b33d09149c9b.dbb400aff311` (142 records) |
 | Remote MCP | protocol `2025-06-18`; 15/15 names; old contract and snapshot `a278c6737a73.57d93d106c06` (130 records); needs deploy/redeploy/verify |
 | Retrieval | 11 cases: recall 1.0, MRR 0.886, unsupported detection 1.0; 13-task 2026-12-07 result preserved |
 | Context | 11 cases: 456,095 full-bundle chars / 217,542 compact / 755,237 search+records; estimated tokens 135,728 / 76,090 / 210,514 |
@@ -66,8 +66,8 @@ cd workers/mcp && npm run typecheck && npm test
 
 ## Most important
 
-1. **Clear the human review queue.** 53 approved records carry `needs_review`, 30 records are
-   pending, and 5 updates are staged. The three Research Archive collaboration records also have
+1. **Clear the human review queue.** 53 approved records carry `needs_review` and 30 records are
+   pending. The three Research Archive collaboration records also have
    12 pending evidence items; `mcp-dojo`'s 7 evidence items are approved. A model must not approve
    records or evidence. See `docs/ROADMAP.md` Track A and `docs/HUMAN-TODO.md` items 11–19.
 2. **Read and decide on the two notes for Dan.** `local/dan-goodwin-collaboration.md` and

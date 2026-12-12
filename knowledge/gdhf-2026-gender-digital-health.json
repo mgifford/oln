@@ -10,10 +10,10 @@
     "data-governance"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-12",
   "sources": [
     {
       "url": "https://www.gdhf.digital/js/agenda-2026.js",
@@ -114,6 +114,17 @@
       "model": "Claude",
       "role": "searched the repository, the agenda data and WHO's strategy, checked the slide's point against WHO's text, and drafted the record. It did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

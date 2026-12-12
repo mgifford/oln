@@ -12,9 +12,9 @@
     "open-source"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the blog post and the full DPG Defence Playbook PDF were read. The DPG Standard text was taken from the quotation in both documents, not from the Standard itself. NOODL, the Contextual Copyleft AI License, the CC Signals posts, the Open Future analysis and the Wikimedia traffic figures the post links to were not read, and the bot-traffic reports from DPG product owners were not checked. No licence statement was found on the blog post; the playbook is CC BY 4.0 for original content.",
   "sources": [
@@ -79,6 +79,17 @@
       "model": "Claude",
       "role": "read the blog post and the DPG Defence Playbook at the maintainer's request and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

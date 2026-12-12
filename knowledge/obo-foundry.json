@@ -9,7 +9,7 @@
     "licensing"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "verification": "unverified",
   "captured_at": "2026-12-05",
   "sources": [
@@ -101,6 +101,18 @@
       "model": "Claude",
       "role": "read the OBO Foundry pages and registry at the maintainer's request, counted the registry and drafted this record; did not verify or approve it",
       "at": "2026-12-05"
+    }
+  ],
+  "updated_at": "2026-12-12",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

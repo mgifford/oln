@@ -1,6 +1,6 @@
 # Roadmap
 
-Originally dated 2026-12-05; refreshed 2026-12-11 at `main` `9166d6b`. This is a working order,
+Originally dated 2026-12-05; refreshed 2026-12-11 at `main` `2e18fb6`. This is a working order,
 not a promise. The counts are measurements, not targets — run `python3 scripts/oln.py doctor`,
 `python3 scripts/oln.py graph stats` and the test suite for current figures.
 
@@ -12,20 +12,20 @@ which sequences the evidence-centred retrieval work until it is superseded by la
 
 | | |
 |---|---|
-| HEAD | `9166d6b` (PR #133), 2026-12-11 |
+| HEAD | `2e18fb6` (after PRs #133–#134), 2026-12-11 |
 | Records | **172 — 142 approved public, 30 pending** |
 | Needs review | **53 approved records** carry `needs_review` |
-| Staged updates | **5 pending**, 49 applied in total |
+| Staged updates | **0 pending**, 51 applied in total |
 | Validation | 0 errors, 2 terminology warnings |
-| Graph | 1,159 nodes, 2,483 edges, 40 suggestions, 346 claims, 98 public approved evidence items |
-| Evidence | 426 items; 98 approved and public; 328 pending (including 12 on the Research Archive records) |
-| Published | 142 record pages, `/claims.json` with 346 claims and `#claim-…` anchors |
+| Graph | 1,155 nodes, 2,479 edges, 40 suggestions, 344 claims, 98 public approved evidence items |
+| Evidence | 424 items; 98 approved and public; 326 pending (including 12 on the Research Archive records) |
+| Published | 142 record pages, `/claims.json` with 344 claims and `#claim-…` anchors |
 | Site | 199 pages; homepage 89,339 B / 21,645 B gzip; sitemap 189 URLs; 0 external assets |
-| Tests | 628, passing locally on Python 3.14; CI runs 3.9 and 3.12 |
+| Tests | 631, passing locally on Python 3.14; CI runs 3.9 and 3.12 |
 | MCP | 15 tools, local protocol `2025-06-18`; remote still serves the older 130-record contract |
 
 The public library is larger but still uneven where it matters: **no approved evidence has
-`stance: challenges`**, and 276 of the 346 claims have no linked evidence in the public graph.
+`stance: challenges`**, and 274 of the 344 claims have no linked evidence in the public graph.
 The pending queue is concentrated in GDHF 2026, OCC/DPGA, health, procurement and the GovStack
 framework record. `needs_review` is no longer a GovStack-only label: it covers 53 approved records.
 
@@ -35,7 +35,7 @@ The queue is the constraint on what a reader sees. Every step needs a person to 
 
 | | Step | State |
 |---|---|---|
-| A1 | Decide the seven staged updates | done at the time; 49 updates have been applied in total |
+| A1 | Decide the seven staged updates | done at the time; 51 updates have been applied in total |
 | A2 | Terminology block, 13 records | done in PR #114, with the recorded licence caveat |
 | A3 | GovStack block, 31 records | 30 published with `needs_review`; 12 questions remain open; `govstack-evaluation-framework` remains pending. `needs_review` now also covers 23 other approved records |
 | A4 | GDHF/health and the remainder | not done: 30 records remain pending, including 7 GDHF 2026 records, OCC/DPGA/health/procurement records and the GovStack framework. The GDHF event page shows 19 approved records |
@@ -121,7 +121,7 @@ work and should be read with `docs/ATTRIBUTION.md`, `docs/ATTRIBUTED-LEARNING.md
 The old `A1 → B1 → A2` sequence is complete. The remaining work divides by who can do it:
 
 1. **Human review:** clear or keep the 53 `needs_review` labels; decide the 30 pending records
-   and the 5 staged updates; decide the 12 pending Research Archive evidence items and
+   and the pending records; decide the 12 pending Research Archive evidence items and
    `govstack-evaluation-framework`; update issue #45.
 2. **Owner:** deploy the site, redeploy the Worker and verify; complete the keyboard,
    screen-reader, zoom and forced-colours review; decide the MCP Dojo licence question and whether

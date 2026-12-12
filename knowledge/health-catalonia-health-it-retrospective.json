@@ -10,9 +10,9 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "licence": "CC-BY-4.0",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PubMed record and the full text in PMC (PMC11612585, CC BY 4.0) were read, apart from the multimedia appendix and the figures. The JMIR web page could not be read here: it returned an automated-traffic challenge. The Open Care Commons research catalogue says openEHR was used for Catalonia's ePROMs and reports 789,294 questionnaires from November 2022 to October 2024 with a 78.5% completion rate; those figures are not in this article, which reports 142,979 ePROMs and a 78.7% response rate to 29 February 2024 and does not describe openEHR as part of the ePROM implementation. The catalogue refers to conference abstracts that were not identified or read.",
@@ -78,6 +78,17 @@
       "model": "Claude",
       "role": "read the PubMed record and the PMC full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

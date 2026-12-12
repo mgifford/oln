@@ -9,10 +9,10 @@
     "open-source"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-12",
   "sources": [
     {
       "url": "https://openconceptlab.org/",
@@ -136,6 +136,17 @@
       "model": "deepseek-flash",
       "role": "added Beda Software and its MCP FHIR tools from the maintainer's report and public GitHub metadata",
       "at": "2026-12-05"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

@@ -8,11 +8,11 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 
 | | |
 |---|---|
-| Measured | 2026-12-11, `main` at `9166d6b` (PR #133) |
-| Knowledge records | 142 public and approved; 30 pending candidates unpublished; 5 staged updates. 53 approved records carry `needs_review`, including the 30 GovStack records published on 2026-12-08 and newer OCC/DPGA records |
-| Source references / unique URLs | 854 / 641 in approved records (including the collaboration records) |
-| Sources with a readable title | 416 of the 641 unique URLs in approved records |
-| Evidence items | 426 across 142 approved records, 98 of them approved (in 24 records) and drawn in the graph; 328 evidence items remain pending. The 3 Research Archive collaboration records add 12 pending evidence items; `mcp-dojo` has 7 approved evidence items. Its claims remain unreviewed and the record is unverified |
+| Measured | 2026-12-11, `main` at `2e18fb6` (PR #134) |
+| Knowledge records | 142 public and approved; 30 pending candidates unpublished; 0 staged updates. 53 approved records carry `needs_review`, including the 30 GovStack records published on 2026-12-08 and newer OCC/DPGA records |
+| Source references / unique URLs | 852 / 639 in approved records (including the collaboration records) |
+| Sources with a readable title | 414 of the 639 unique URLs in approved records |
+| Evidence items | 424 across 142 approved records, 98 of them approved (in 24 records) and drawn in the graph; 326 evidence items remain pending. The 3 Research Archive collaboration records add 12 pending evidence items; `mcp-dojo` has 7 approved evidence items. Its claims remain unreviewed and the record is unverified |
 | Verification | Approved: 18 partially verified, 124 unverified (41 with none recorded), 0 verified. Pending: 30 unverified |
 | Research questions | 20 (18 open, 1 testing, 1 answered, 0 without a status); all 20 are approved. The 12 GovStack questions remain open |
 | Experiments | 2, both approved: 1 supported, 1 inconclusive (the GovStack MCP server test, carrying `needs_review`) |
@@ -20,10 +20,10 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Tracked sources / reviewed | 50 / 17 (32 enabled not yet checked; 1 disabled) |
 | Federation peers / connections | 0 / 0 (prototype tested between local nodes) |
 | Scopes in use | public 172 (142 approved, 30 pending), team 0, private 0 |
-| Tests | 628, passing locally on Python 3.14; CI runs 3.9 and 3.12 on every pull request |
+| Tests | 631, passing locally on Python 3.14; CI runs 3.9 and 3.12 on every pull request |
 | Site | static, 199 HTML pages (142 canonical record pages), 0 external asset requests; homepage 89,339 B uncompressed / 21,645 B gzip; 3,065 B inline JavaScript, no external scripts; the design kit's tokens and theme scripts are inlined. `/api/` explains how an MCP question travels, with a text alternative and a link to MCP Dojo |
 | Record URLs and discovery | Implemented: `/records/<id>/`, JSON and Markdown per record, `records/index.json`, canonical links, sitemap (189 URLs), JSON-LD, `/api/`, `server.json`, experimental `server-card.json`, `discovery.json`, `topics.json`, `changes.json`, `snapshot.json`, `search-synonyms.json`, `agents.md` |
-| MCP | 15 tools in the shared contract and 6 resources; local stdio lists all 15. The deployed Worker initialized with 15/15 tool names but serves the older 130-record snapshot `a278c6737a73.57d93d106c06` and no `compact` bundle; the existing `npm run verify` passes but does not check the new contract. Local snapshot `719ab27d203e.2632f3f80346` (142 records). Registry `io.github.mgifford/oln@0.7.0` is active |
+| MCP | 15 tools in the shared contract and 6 resources; local stdio lists all 15. The deployed Worker initialized with 15/15 tool names but serves the older 130-record snapshot `a278c6737a73.57d93d106c06` and no `compact` bundle; the existing `npm run verify` passes but does not check the new contract. Local snapshot `b33d09149c9b.dbb400aff311` (142 records). Registry `io.github.mgifford/oln@0.7.0` is active |
 | Software licence | AGPL-3.0-only (`LICENSE`) |
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
@@ -35,7 +35,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Capability | Maturity |
 |---|---|
 | Validation, export allowlist, private/pending exclusion | Implemented and tested |
-| Reviewable updates to published records | Implemented, tested, used (46 applied, 5 staged); a finished update is archived under `knowledge/updates/applied/` before a new staging replaces it |
+| Reviewable updates to published records | Implemented, tested, used (51 applied, 0 staged); a finished update is archived under `knowledge/updates/applied/` before a new staging replaces it |
 | Import with reconciliation and persistent exclusions | Implemented, tested, used |
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |

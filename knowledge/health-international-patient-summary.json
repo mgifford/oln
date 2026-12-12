@@ -11,9 +11,9 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-12",
   "verification": "unverified",
   "verification_note": "The HL7 FHIR IPS continuous build, the IPS coordination website, the EU FprEN 17269:2019 PDF, the Canadian CHIEF white paper and the QR case report were read on 2026-12-04. The published EN 17269:2019 and the published HL7 IG release were not obtained; the build and the final draft are identified as such. No implementation was tested and no clinician or patient was interviewed.",
   "sources": [
@@ -223,6 +223,17 @@
       "model": "deepseek-flash",
       "role": "Read the four requested sources, the HL7 IG, the FHIR R4 specification and the QR case report, and drafted the record; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

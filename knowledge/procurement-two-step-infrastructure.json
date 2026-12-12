@@ -10,9 +10,9 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the web page, the full PDF (10 pages, including the appendix), the publisher's About page, and 23 CFR 636.112, 23 CFR 636.113 and 2 CFR 200.319 were read; the regulations were read through the eCFR API, current to 2026-12-08. The Quick Read's benefits are argued, not measured, and no evaluation comparing two-step with single-step outcomes was found or checked. The publisher's impact claims, the other PPG resources it links to, and the ASCE and Volpe Center sources in the PDF's footnotes were not read. No open licence was found: the page and the PDF state copyright 2026 Partners for Public Good.",
   "sources": [
@@ -92,6 +92,17 @@
       "model": "Claude",
       "role": "read the page, the full PDF, the publisher's About page and the cited regulations at the maintainer's request, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

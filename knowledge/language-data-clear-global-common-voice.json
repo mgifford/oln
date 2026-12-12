@@ -10,9 +10,9 @@
     "health"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-12",
   "sources": [
     {
       "url": "https://clearglobal.org/",
@@ -143,6 +143,17 @@
       "model": "Claude",
       "role": "read the pages, guide and statistics, computed the Common Voice figures and drafted the record; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

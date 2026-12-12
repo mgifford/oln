@@ -10,12 +10,12 @@
     "evaluation"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "verification": "unverified",
   "verification_note": "Read on 2026-12-09: the Liip blog post dated 26 November 2025 and the public sust.liip.ch/en checklist. The canonical URLs were checked and contain no tracking parameters. The existence and contents of the pages were checked; the guidelines themselves were not tested, the checklist is a self-assessment, and the accessibility statistics on the checklist page were not independently verified. The blog says the guidelines are an internal draft and that Liip aims to open-source them; no public repository or licence for the guidelines was found.",
   "notes": "Liip is a Swiss digital agency describing these as its own responsible-digital and AI sustainability work. The checklist page calls the checklist open source, but no repository or licence link was found on the page. The blog is a vendor account of an internal draft, not an independent evaluation. The page's accessibility statistics (about 10% of Swiss residents struggling with digital services and 2% of websites meeting WCAG AA) are reported without a cited source here.",
   "captured_at": "2026-12-09",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-12",
   "next_steps": "Ask Liip for the public guidelines and the licence or repository when the open-source release happens. Test the Responsible Digital checklist against a real project. Review the accessibility statistics and the Lowwwimpact beta when it is available. Compare the four AI essentials with the Web Sustainability Guidelines and the GovStack sustainability question.",
   "sources": [
     {
@@ -83,6 +83,17 @@
       "model": "deepseek-flash",
       "role": "read the two canonical Liip pages and drafted this pending record and a promotion summary; did not verify or approve it",
       "at": "2026-12-09"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

@@ -9,9 +9,9 @@
     "data-governance"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PubMed records and abstracts of both articles were read through NCBI E-utilities, and the full text of the interview study was read from PMC (CC BY 4.0). The full text of the ethics paper was not read; it is behind BMJ's access terms. Neither source was checked against later work, and no portal's proxy feature was tested. The Open Care Commons research catalogue lists both papers as one 2023 item under the PubMed link for the ethics paper; the interview study was published in 2018.",
   "sources": [
@@ -75,6 +75,17 @@
       "model": "Claude",
       "role": "read the PubMed abstracts and the interview study's full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-12",
+      "by": "Mike Gifford",
+      "note": "First pass, published before review: descriptive records with 2+ sources and all claims evidenced",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }
