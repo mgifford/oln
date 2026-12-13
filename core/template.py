@@ -90,7 +90,7 @@ documentation from a working node, with that node's knowledge removed.
 
 ## Start
 
-Python 3.10+; from the repository root:
+Python 3.9+; from the repository root:
 
 ```sh
 python3 -m unittest discover -s tests -b
