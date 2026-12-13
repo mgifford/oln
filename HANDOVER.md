@@ -1,49 +1,32 @@
 # Handover
 
-The dated note is the record; this page is the entry point. Current note:
-[`docs/handover/2026-12-09-mcp-dojo.md`](docs/handover/2026-12-09-mcp-dojo.md). Two earlier
-2026-12-09 notes remain: the Research Archive note at
-[`docs/handover/2026-12-09-research-archive.md`](docs/handover/2026-12-09-research-archive.md)
-and the link-check triage note at [`docs/handover/2026-12-09.md`](docs/handover/2026-12-09.md).
-Read `AGENTS.md` first, then this page, then [`docs/STATUS.md`](docs/STATUS.md) for measured state.
+The dated note is the record; this page is the entry point. The project is at rest since
+2026-12-13. Current note: [`docs/handover/2026-12-13.md`](docs/handover/2026-12-13.md). Lessons
+from the whole active phase: [`docs/audit/2026-12-13-wind-down-lessons.md`](docs/audit/2026-12-13-wind-down-lessons.md).
 
-The 2026-12-08 note remains at [`docs/handover/2026-12-08.md`](docs/handover/2026-12-08.md) and
-its lessons at [`docs/audit/2026-12-08-lessons-learned.md`](docs/audit/2026-12-08-lessons-learned.md).
-The 2026-12-07 note and reflection are in
-[`docs/handover/2026-12-07.md`](docs/handover/2026-12-07.md) and
-[`docs/audit/2026-12-07-lessons-learned.md`](docs/audit/2026-12-07-lessons-learned.md). The
-2026-12-09 link-check lessons are in
-[`docs/audit/2026-12-09-lessons-learned.md`](docs/audit/2026-12-09-lessons-learned.md).
+Read `AGENTS.md` first, then this page, then the current note, then
+[`docs/HUMAN-TODO.md`](docs/HUMAN-TODO.md). [`docs/STATUS.md`](docs/STATUS.md) holds the measured
+maturity table; it was last fully measured at `2e18fb6` on 2026-12-11, and the current note has
+newer figures where they differ.
 
-Merged 2026-12-11: the Research Archive and MCP Dojo work below was prepared on a branch from
-`1543931` while `main` moved on, and was merged with `main` at `177b928`. In between, `main` took
-the link-check triage (PRs #127 to #129, whose remaining decisions are item 10 of
-`docs/HUMAN-TODO.md`), pending health and procurement records and a wider procurement scope
-(#130, #131), eight Open Care Commons project records published with `needs_review` (#132), and
-`ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`.
-The Research Archive and MCP Dojo items in `docs/HUMAN-TODO.md` are now 11 to 19.
-
-Session updated 2026-12-11: the Research Archive and MCP Dojo work is now merged into `main`
-(PR #134, `2e18fb6`), together with newer OCC/DPGA records and the five source updates. The roadmap and status are refreshed
-to that commit. No deploy or upstream action was made. The `mcp-dojo` record and its 7 evidence
-items are approved; its claims remain unreviewed. The private notes for Dan are
-`local/dan-goodwin-collaboration.md` and `local/dan-goodwin-mcp-dojo-collaboration.md`.
-
-## State at 2026-12-11
+## At rest
 
 | Item | State |
 |---|---|
-| Branch | `main` at `2e18fb6` (PR #134); clean working tree before the documentation refresh |
-| Records | 172: 142 approved, 30 pending; 53 approved carry `needs_review` |
-| Staged updates | 0 pending, 51 applied |
-| Tests | 631 |
-| Validation | 0 errors, 2 known terminology warnings |
-| Site | 199 HTML pages, 142 record pages, 189 sitemap URLs |
-| Local MCP | protocol `2025-06-18`; 15/15 tools; compact bundle supported; snapshot `b33d09149c9b.dbb400aff311` (142 records) |
-| Remote MCP | protocol `2025-06-18`; 15/15 names; old contract and snapshot `a278c6737a73.57d93d106c06` (130 records); needs deploy/redeploy/verify |
-| Retrieval | 11 cases: recall 1.0, MRR 0.886, unsupported detection 1.0; 13-task 2026-12-07 result preserved |
-| Context | 11 cases: 456,095 full-bundle chars / 217,542 compact / 755,237 search+records; estimated tokens 135,728 / 76,090 / 210,514 |
-| MCP Dojo agent run | **Not executed** (hosted replay-only; live needs an Anthropic key and a per-profile prompt) |
+| Branch | `main` at `7bc06d1`; no open pull requests |
+| Records | 172: 155 approved, 17 pending; 66 approved carry `needs_review` |
+| Tests | 636 |
+| Published site and remote MCP | both serve snapshot `6babe5d6df3a.e70db27fb7d7`; the Worker code lacks the `compact` bundle |
+| Open issues | #45 (human review queue), #7 (rolling source check) |
+| Scheduled checks | link check and source check, Mondays; GitHub stops them after 60 days without repository activity |
+
+## Most important
+
+1. **Clear the human review queue.** A model must not approve records or evidence, or tick a
+   human task. See the current note and `docs/HUMAN-TODO.md`.
+2. **Redeploy and verify the Worker** so it serves the current contract.
+3. **Decide the clean-up** listed in the current note: merged branches, worktrees, and private
+   note paths in public docs.
 
 ## Start here
 
@@ -64,38 +47,19 @@ python3 scripts/mcp_dojo_check.py --local-root . \
 cd workers/mcp && npm run typecheck && npm test
 ```
 
-## Most important
+## Dated notes
 
-1. **Clear the human review queue.** 53 approved records carry `needs_review` and 30 records are
-   pending. The three Research Archive collaboration records also have
-   12 pending evidence items; `mcp-dojo`'s 7 evidence items are approved. A model must not approve
-   records or evidence. See `docs/ROADMAP.md` Track A and `docs/HUMAN-TODO.md` items 11–19.
-2. **Read and decide on the two notes for Dan.** `local/dan-goodwin-collaboration.md` and
-   `local/dan-goodwin-mcp-dojo-collaboration.md` are gitignored. Nothing has been sent or opened.
-3. **Do not reuse MCP Dojo code.** No licence is declared at the reviewed revision. Ask Dan before
-   any code, schema or fixture reuse.
-4. **Deploy and verify the remote MCP.** The site, the Worker and `config/mcp-deployed-tools.json`
-   are behind the local contract; the Worker has no `compact` bundle and a 130-record snapshot,
-   while the local snapshot has 142 records.
-5. **Run a controlled agent experiment only with a real client and key.** MCP Dojo's hosted mode
-   is replay-only; its live agent is Anthropic-only with a DKAN system prompt. The experiment
-   design and blocker are in `docs/MCP-EVALUATION.md`.
-6. **Carry the older work forward.** GovStack `needs_review`, the remaining pending records, the
-   clinical authoring review and the manual accessibility checks are unchanged.
-
-## Limits recorded
-
-- No agent experiment, answer-quality evaluation or human comprehension study was executed.
-- The remote MCP content and contract lag; no deploy or `npm run verify` was done.
-- The three demonstrations are deterministic retrieval calls, not recordings or replays.
-- Context figures are characters and estimates; provider tokens, energy and carbon are not
-  measured.
-- MCP Dojo accessibility observations are code-level and unverified in a browser or with AT.
-- The recording adapter is not implemented; OLN transcripts lack the required model/context events.
-- No license or permission exists for MCP Dojo reuse.
-- The approved corpus still has no evidence with `stance: challenges`.
-- Two terminology warnings remain: `gdhf-2026-ai-commons-day-two` and
-  `indigenous-virtual-health-goondir`.
+| Date | Handover | Lessons |
+|---|---|---|
+| 2026-12-13 | [resting state](docs/handover/2026-12-13.md) | [wind-down](docs/audit/2026-12-13-wind-down-lessons.md) |
+| 2026-12-11 | [2026-12-11](docs/handover/2026-12-11.md) | |
+| 2026-12-09 | [link check](docs/handover/2026-12-09.md), [Research Archive](docs/handover/2026-12-09-research-archive.md), [MCP Dojo](docs/handover/2026-12-09-mcp-dojo.md) | [2026-12-09](docs/audit/2026-12-09-lessons-learned.md) |
+| 2026-12-08 | [2026-12-08](docs/handover/2026-12-08.md) | [2026-12-08](docs/audit/2026-12-08-lessons-learned.md) |
+| 2026-12-07 | [2026-12-07](docs/handover/2026-12-07.md) | [2026-12-07](docs/audit/2026-12-07-lessons-learned.md) |
+| 2026-12-05 | [2026-12-05](docs/handover/2026-12-05.md) | [2026-12-05](docs/audit/2026-12-05-lessons-learned.md) |
+| 2026-12-04 | [2026-12-04](docs/handover/2026-12-04.md) | [GovStack](docs/audit/2026-12-04-govstack-lessons.md), [terminology](docs/audit/2026-12-04-terminology-lessons.md) |
+| 2026-12-02 | | [2026-12-02](docs/audit/2026-12-02-lessons-learned.md) |
+| 2026-12-01 | [2026-12-01](docs/handover/2026-12-01.md) | [graph and deploy](docs/audit/2026-12-01-lessons-learned.md), [review fixes](docs/audit/2026-12-01-review-fixes-lessons.md) |
 
 ## Safety
 
