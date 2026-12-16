@@ -28,7 +28,7 @@ export function fakeUpstream(overrides: Record<string, string> = {}): FakeUpstre
   const files = new Map<string, string>();
   for (const name of ['federation.json', 'resources.json', 'sources.json', 'claims.json',
     'llms.txt',
-    'topics.json', 'snapshot.json',
+    'topics.json', 'snapshot.json', 'collections.json',
     'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json', 'graph/suggestions.json',
     'graph/metrics.json']) {
     files.set(name, fixtureText('site/' + name));

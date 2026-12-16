@@ -318,7 +318,8 @@
               "practice-guidance",
               "manual-at-test",
               "automated-test",
-              "experiment"
+              "experiment",
+              "conference-summary"
             ]
           },
           "summary": {
@@ -484,6 +485,15 @@
     "event": {
       "type": "string",
       "description": "Event id from config/events.json, so the idea can be traced to where it was heard."
+    },
+    "collections": {
+      "type": "array",
+      "description": "External knowledge collections this record belongs to. Ids come from config/collections.json. Membership can also be inherited from a collection's events.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "uniqueItems": true
     },
     "media": {
       "type": "array",
@@ -975,6 +985,15 @@
           "type": "object",
           "description": "Original verification, review or capture terminology, preserved verbatim. OLN never translates it into its own review status automatically.",
           "additionalProperties": true
+        },
+        "ai_involved": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "description": "Whether AI was involved in producing the upstream summary or capture, when known. Absent means not recorded."
         }
       },
       "additionalProperties": false

@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-08",
+  "axe": "4.14.0",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "theme": "light",
+  "forced_colours": true,
+  "width": "viewport",
+  "color_contrast": "excluded under forced colours (system colours are not measurable)",
+  "pages": [
+    {
+      "url": "/collections/_axe_index.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 0,
+      "page": "collections/index.html",
+      "theme": "light",
+      "forced_colours": true,
+      "width": "viewport"
+    },
+    {
+      "url": "/collections/_axe_gdhf-knowledge-hub.html",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 0,
+      "page": "collections/gdhf-knowledge-hub.html",
+      "theme": "light",
+      "forced_colours": true,
+      "width": "viewport"
+    }
+  ],
+  "summary": {
+    "pages": 2,
+    "violations": 0,
+    "pages_with_violations": 0
+  }
+}

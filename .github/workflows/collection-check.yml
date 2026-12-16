@@ -1,0 +1,81 @@
+name: External collection discovery
+
+on:
+  schedule:
+    - cron: '47 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: collection-check
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Discover new or changed collection entries
+        id: discover
+        run: |
+          set +e
+          python3 scripts/oln.py discover-collection > collection-check.txt 2>&1
+          status=$?
+          set -e
+          cat collection-check.txt
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Report changes as one issue
+        if: steps.discover.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "Weekly external collection discovery on $(date -u +%Y-%m-%d)."
+            echo
+            echo "A collection has new or changed entries, or a source could not be read."
+            echo "Nothing was imported or published: review the report, then add or update records through the normal review gate."
+            echo
+            echo '```'
+            head -n 220 collection-check.txt
+            echo '```'
+            echo
+            echo "Review and register a collection with: \`python3 scripts/oln.py collections\`"
+            echo "Discovery state and reports are written under \`reports/collections/\` in the workflow workspace and attached below; commit them only with a reviewed change."
+          } > body.md
+
+          existing=$(gh issue list --state open \
+            --search 'in:title "External collections: discovery needs review"' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file body.md
+          else
+            gh issue create --title "External collections: discovery needs review" --body-file body.md
+          fi
+
+      - name: Close the issue when nothing substantive changed
+        if: steps.discover.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open \
+            --search 'in:title "External collections: discovery needs review"' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" \
+              --comment "Weekly external collection discovery: no substantive change needs review."
+          fi
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collection-check
+          path: |
+            collection-check.txt
+            reports/collections/
+          if-no-files-found: warn

@@ -29,7 +29,7 @@ from tests.support import node, record  # noqa: E402
 
 FIXTURES = ROOT / 'tests/fixtures/mcp'
 SITE_FILES = ('federation.json', 'resources.json', 'sources.json', 'llms.txt',
-              'topics.json', 'snapshot.json', 'records/index.json',
+              'topics.json', 'snapshot.json', 'collections.json', 'records/index.json',
               'graph/manifest.json', 'graph/nodes.json', 'graph/edges.json',
               'graph/suggestions.json', 'graph/metrics.json', 'claims.json',
               'search-synonyms.json')
@@ -100,6 +100,12 @@ def _cases():
         tool('list_records', {'type': 'resource', 'limit': 2}),
         tool('list_records', {'topic': 'health', 'sort': 'title', 'limit': 1}),
         tool('list_records', {'verification': 'partially-verified'}),
+        tool('list_collections', {}),
+        tool('search_records', {'query': '', 'collection': 'test-collection'}),
+        tool('list_records', {'collection': 'test-collection'}),
+        tool('list_records', {'collection': 'unknown'}),
+        tool('get_research_bundle', {'collection': 'test-collection', 'limit': 2, 'depth': 0}),
+        tool('search_records', {'query': 'x', 'collection': 'x' * 65}),
         tool('recent_changes', {'limit': 2}),
         tool('recent_changes', {'since': '2026-01-01'}),
         tool('get_record', {'id': 'alpha'}),
@@ -153,6 +159,7 @@ def _cases():
         ('resources/read', {'uri': 'oln://resources.json'}),
         ('resources/read', {'uri': 'oln://sources.json'}),
         ('resources/read', {'uri': 'oln://topics.json'}),
+        ('resources/read', {'uri': 'oln://collections.json'}),
         ('resources/read', {'uri': 'oln://snapshot.json'}),
         ('resources/read', {'uri': 'oln://federation.json'}),
         ('resources/read', {'uri': 'oln://../../config/node.json'}),
@@ -194,6 +201,30 @@ def generate(out):
     out = Path(out)
     with tempfile.TemporaryDirectory() as directory:
         root = node(directory, _records())
+        (root / 'config/collections.json').write_text(json.dumps({
+            'schema_version': 1,
+            'collections': [{
+                'id': 'test-collection', 'name': 'Test collection',
+                'type': 'external-knowledge-collection',
+                'url': 'https://example.org/collection',
+                'publisher': {'name': 'Example publisher'},
+                'description': 'A fixture collection.',
+                'topics': ['testing'], 'languages': ['en'], 'events': ['event-one'],
+                'access': {'public': True, 'discovery_method': 'manual',
+                           'api_status': 'none-published', 'mcp_status': 'none-published'},
+                'reuse': {'metadata': 'index', 'content': 'reference', 'transcript': 'link',
+                          'licence_status': 'unverified'},
+                'refresh': {'interval': 'weekly', 'review_required': True},
+                'review_status': 'pending', 'limitations': ['Fixture only.'],
+                'discovery': {'adapter': 'manual'},
+            }],
+        }, indent=2), encoding='utf-8')
+        (root / 'reports/collections').mkdir(parents=True, exist_ok=True)
+        (root / 'reports/collections/test-collection.json').write_text(json.dumps({
+            'schema_version': 1, 'collection': 'test-collection',
+            'last_attempt': '2026-01-01', 'last_success': '2026-01-01',
+            'last_change': '2026-01-01', 'last_error': None, 'entries': {}, 'bytes': 0,
+        }, indent=2), encoding='utf-8')
         shutil.copyfile(ROOT / 'VERSION', root / 'VERSION')
         build(root, out=root / 'site')
         site = out / 'site'

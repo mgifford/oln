@@ -16,6 +16,7 @@ from .model import (ROOT, esc, load, iter_records, is_public, PUBLIC_FIELDS, slu
 from .mdtext import (markdown_to_html, md_escape as _md_escape, md_url as _md_url,
                      md_link as _md_link)
 from . import discovery
+from . import collections as external_collections
 from . import skills as skill_sheets
 from .events import load_events, describe
 from .federation import MANIFEST_VERSION
@@ -497,6 +498,17 @@ def records(root, preview=False, audience='public', filter_unpublished=True):
             and e.get('visibility') == 'public' and e.get('review_status') == 'approved'
         ]
         result.append(item)
+    # External collection membership: an explicit id or an event named by the collection.
+    # This is derived at read time so approved records never need editing to join a collection.
+    try:
+        collection_entries = external_collections.load_registry(root)
+    except (OSError, ValueError):
+        collection_entries = []
+    if collection_entries:
+        for item in result:
+            effective = external_collections.record_collections(item, collection_entries)
+            if effective:
+                item['collections'] = effective
     # A public export must not link to a record that is not public. Approved records can
     # legitimately name pending or private records while work is in progress; those names are
     # removed from the public representation rather than rendered as broken links.
@@ -857,6 +869,12 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         events = events or {}
         label = events.get(r['event'], {}).get('name', r['event'])
         meta.append(f'Event: <a href="{prefix}events/{esc(r["event"])}.html">{esc(label)}</a>')
+    if r.get('collections'):
+        links = ', '.join(
+            f'<a href="{prefix}collections/{esc(collection_id)}.html">'
+            f'{esc(collection_id)}</a>'
+            for collection_id in r['collections'])
+        meta.append(f'External collection: {links}')
 
     registry = registry or {}
     figures = ''.join(
@@ -891,6 +909,27 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
                 f'<p class="meta"><a href="{href}">Read the record</a></p>'
                 '</article>')
     notes = _paragraphs(r['notes']) if r.get('notes') else ''
+    provenance = ''
+    upstream = r.get('upstream')
+    if isinstance(upstream, dict) and upstream:
+        pieces = []
+        project = upstream.get('project') or ''
+        if upstream.get('url'):
+            project = f'<a href="{esc(upstream["url"])}">{esc(project)}</a>'
+        if project:
+            pieces.append(f'from {project}')
+        if upstream.get('revision'):
+            pieces.append(f'revision {esc(upstream["revision"])}')
+        if upstream.get('format'):
+            pieces.append(esc(upstream['format']))
+        if upstream.get('ids'):
+            pieces.append('original ids ' + esc(json.dumps(upstream['ids'], ensure_ascii=False)))
+        if upstream.get('ai_involved'):
+            pieces.append('AI involvement: ' + esc(upstream['ai_involved']))
+        if upstream.get('note'):
+            pieces.append(esc(upstream['note']))
+        if pieces:
+            provenance = '<p class="meta">Provenance: ' + '; '.join(pieces) + '.</p>'
     related = ''
     if r.get('related'):
         links = ', '.join(
@@ -1072,7 +1111,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             + (f'<p class="meta"><a href="{prefix}records/{esc(r["id"])}/">Permanent page</a></p>'
                if record_base is None else '')
             + f'{superseded}{_needs_review_html(r)}'
-            f'<p>{esc(r["summary"])}</p>{notes}{figures}{topics}{related}{supersedes_html}'
+            f'<p>{esc(r["summary"])}</p>{notes}{provenance}{figures}{topics}{related}{supersedes_html}'
             f'{_neighborhood_html(neighborhood, prefix, sub, record_base=record_base)}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
             f'{annotations}{readings}{reconciliation_html}{experiment_html}'
@@ -2045,6 +2084,161 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
 
 
 
+def _collection_detail_html(collection, rows):
+    details = ['<dl>']
+    details.append(f'<dt>Canonical collection</dt><dd>'
+                   f'<a href="{esc(collection.get("url", ""))}">'
+                   f'{esc(collection.get("url", ""))}</a></dd>')
+    publisher = collection.get('publisher')
+    if isinstance(publisher, dict) and publisher:
+        name = esc(publisher.get('name', ''))
+        if publisher.get('url'):
+            name = f'<a href="{esc(publisher["url"])}">{name}</a>'
+        note = (f' — {esc(publisher["note"])}' if publisher.get('note') else '')
+        details.append(f'<dt>Publisher</dt><dd>{name}{note}</dd>')
+    elif publisher:
+        details.append(f'<dt>Publisher</dt><dd>{esc(publisher)}</dd>')
+    details.append(f'<dt>Description</dt><dd>{esc(collection.get("description", ""))}</dd>')
+    if collection.get('topics'):
+        topics = ', '.join(
+            f'<a href="../topics/{slug(topic)}.html">{esc(topic)}</a>'
+            for topic in collection['topics'])
+        details.append(f'<dt>Topics</dt><dd>{topics}</dd>')
+    if collection.get('languages'):
+        details.append('<dt>Languages</dt><dd>' + esc(', '.join(collection['languages']))
+                       + '</dd>')
+    if collection.get('events'):
+        events = ', '.join(
+            f'<a href="../events/{esc(event_id)}.html">{esc(event_id)}</a>'
+            for event_id in collection['events'])
+        details.append(f'<dt>Related events</dt><dd>{events}</dd>')
+    access = collection.get('access') or {}
+    details.append(
+        '<dt>Access</dt><dd>discovery: '
+        + esc(str(access.get('discovery_method', 'unknown')))
+        + '; API: ' + esc(str(access.get('api_status', 'unverified')))
+        + '; MCP: ' + esc(str(access.get('mcp_status', 'unverified')))
+        + '</dd>')
+    if access.get('documentation_url') or access.get('robots_url'):
+        links = []
+        if access.get('documentation_url'):
+            links.append(f'<a href="{esc(access["documentation_url"])}">documentation</a>')
+        if access.get('robots_url'):
+            links.append(f'<a href="{esc(access["robots_url"])}">robots.txt</a>')
+        details.append(f'<dt>Discovery documents</dt><dd>{" · ".join(links)}</dd>')
+    reuse = collection.get('reuse') or {}
+    details.append(
+        '<dt>Reuse</dt><dd>metadata: ' + esc(str(reuse.get('metadata', 'unknown')))
+        + '; content: ' + esc(str(reuse.get('content', 'unknown')))
+        + '; transcript: ' + esc(str(reuse.get('transcript', 'unknown')))
+        + '; licence: ' + esc(str(reuse.get('licence_status', 'unverified')))
+        + '</dd>')
+    if reuse.get('licence_note'):
+        details.append(f'<dt>Licence note</dt><dd>{esc(reuse["licence_note"])}</dd>')
+    freshness = collection.get('freshness') or {}
+    details.append(
+        '<dt>Freshness</dt><dd>last successful discovery: '
+        + esc(str(freshness.get('last_success') or 'never'))
+        + '; last attempt: ' + esc(str(freshness.get('last_attempt') or 'never'))
+        + '; last substantive change: ' + esc(str(freshness.get('last_change') or 'never'))
+        + '</dd>')
+    if freshness.get('last_error'):
+        details.append(f'<dt>Last discovery error</dt><dd>{esc(freshness["last_error"])}</dd>')
+    coverage = collection.get('coverage') or {}
+    details.append(
+        '<dt>Coverage</dt><dd>upstream entries observed: '
+        + esc(str(coverage.get('upstream_entries', 0)))
+        + '; OLN records associated: ' + esc(str(collection.get('record_count', len(rows))))
+        + '</dd>')
+    details.append('</dl>')
+    return ''.join(details)
+
+
+def _collections_index(cfg, payload, preview, audience='public'):
+    collections = payload.get('collections', [])
+    items = []
+    for collection in collections:
+        name = collection.get('name', collection.get('id', ''))
+        state = collection.get('review_status', 'pending')
+        items.append(
+            f'<li><a href="{esc(collection["id"])}.html">{esc(name)}</a>'
+            f' — {esc(collection.get("description", ""))}'
+            f'<span class="meta"> Published at '
+            f'<a href="{esc(collection.get("url", ""))}">{esc(collection.get("url", ""))}</a>. '
+            f'OLN records: {collection.get("record_count", 0)}. '
+            f'Metadata review: {esc(state)}. '
+            f'Last successful discovery: '
+            f'{esc(str((collection.get("freshness") or {}).get("last_success") or "never"))}.'
+            f'</span></li>')
+    body = (
+        '<h2>External knowledge collections</h2>'
+        '<p>Collections that are independently maintained by another publisher. OLN links to '
+        'the publisher, records limited metadata, and connects relevant OLN records. The '
+        'publisher remains the authoritative source. A discovery result is a proposal, not '
+        'a finding about accuracy or licensing.</p>'
+        + (f'<ul>{"".join(items)}</ul>' if items else
+           '<p>No external collections are registered yet.</p>')
+        + ('<p>How collections are registered, discovered and reviewed is in the '
+           '<a href="' + esc(cfg.get('repository', '')) + '/blob/main/docs/EXTERNAL-COLLECTIONS.md">'
+           'repository guide</a>.</p>'
+           if cfg.get('repository') else
+           '<p>How collections are registered, discovered and reviewed is described in '
+           'the repository guide.</p>'))
+    jsonld = discovery.collection_jsonld(
+        cfg, discovery.site_url(cfg, 'collections/'), cfg['name'] + ' external collections',
+        'Independently maintained knowledge collections that OLN connects to.',
+        [(discovery.site_url(cfg, f'collections/{item["id"]}.html'),
+          item.get('name', item.get('id', ''))) for item in collections])
+    return _page(cfg, 'Collections | ' + cfg['name'], body, 'Collections', preview, '../',
+                 audience, heading='External collections',
+                 description=('Independently maintained knowledge collections that OLN links '
+                              'to and connects with its own records.'),
+                 canonical=None if preview else discovery.site_url(cfg, 'collections/'),
+                 jsonld=jsonld, noindex=preview)
+
+
+def _collection_page(cfg, collection, records, preview, registry, events, titles=None,
+                     audience='public', edges=None, neighborhoods=None):
+    name = collection.get('name', collection.get('id', ''))
+    ordered = _sorted_rows(records)
+    detail = _collection_detail_html(collection, ordered)
+    warning = ''
+    if collection.get('review_status') != 'approved':
+        warning = ('<p class="needs-review"><strong>Needs review.</strong> A person has not '
+                   'yet reviewed this collection metadata. Its values were checked against '
+                   'the publisher on '
+                   + esc(str(collection.get('verified_at') or 'an unrecorded date'))
+                   + '.</p>')
+    limitations = ''
+    if collection.get('limitations'):
+        limitations = ('<h3>Known limitations</h3><ul>'
+                       + ''.join(f'<li>{esc(item)}</li>'
+                                 for item in collection['limitations'])
+                       + '</ul>')
+    if ordered:
+        records_html = ''.join(
+            _render_record(record, '../', registry, events, 4, titles,
+                           neighborhood=(neighborhoods or {}).get(record['id']),
+                           edges=edges, record_base='../records/')
+            for record in ordered)
+    else:
+        records_html = ('<p>No approved OLN records are associated with this collection '
+                        'yet. New records start pending and appear here after review.</p>')
+    body = (
+        f'{warning}<p>{esc(collection.get("description", ""))}</p>'
+        f'{detail}{limitations}'
+        f'<h3>OLN records associated with this collection</h3>'
+        f'<p>{len(ordered)} reviewed public record(s). Records inherit membership from the '
+        f'collection events or name it explicitly; approved records are not edited to join a '
+        f'collection.</p>{records_html}')
+    return _page(cfg, f'{name} | {cfg["name"]}', body, 'Collections', preview, '../', audience,
+                 heading=name,
+                 description=f'External collection: {name}. OLN records and provenance.',
+                 canonical=None if preview else discovery.site_url(
+                     cfg, f'collections/{collection["id"]}.html'),
+                 noindex=preview)
+
+
 def _events_index(cfg, rows, events, preview, audience='public'):
     by_event = {}
     for record in rows:
@@ -2075,7 +2269,7 @@ def _events_index(cfg, rows, events, preview, audience='public'):
 
 
 def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None,
-                audience='public', edges=None, neighborhoods=None):
+                audience='public', edges=None, neighborhoods=None, collections_payload=None):
     name = event.get('name', event_id) if event else event_id
     details = []
     if event:
@@ -2091,6 +2285,14 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
     summary = [r for r in ordered if r['id'] == summary_id]
     rest = [r for r in ordered if r['id'] != summary_id]
     parts = [f'<h2>{esc(name)}</h2>{intro}']
+    linked_collections = [item for item in (collections_payload or {}).get('collections', [])
+                          if event_id in (item.get('events') or [])]
+    if linked_collections:
+        links = ', '.join(
+            f'<a href="../collections/{esc(item["id"])}.html">{esc(item.get("name", item["id"]))}</a>'
+            for item in linked_collections)
+        parts.append(f'<p>External collection: {links}. The collection publisher remains the '
+                     f'authoritative source for its entries.</p>')
     if summary:
         parts.append('<h3>Summary</h3>')
         parts.append(''.join(_render_record(r, '../', registry, events, 4, titles,
@@ -2664,6 +2866,16 @@ def llms_text(cfg, rows, root=ROOT):
                   f'API and AI access: {path("api/")}',
                   f'Server Card (experimental): {path("server-card.json")}',
                   f'Registry manifest: {path("server.json")}', '']
+    try:
+        collection_count = len(external_collections.load_registry(root))
+    except (OSError, ValueError):
+        collection_count = 0
+    if collection_count:
+        lines += ['## External collections', '',
+                  f'- [Collections]({path("collections/")}) and '
+                  f'[collections.json]({path("collections.json")}): independently maintained '
+                  'collections that OLN links to and connects with its own records. '
+                  'OLN indexes limited metadata; the publisher remains authoritative.', '']
     lines += ['## Read first', '',
               f'- [Record index]({path("records/index.json")}): every approved record with id, '
               'title, summary, topic, verification, canonical URL, JSON and Markdown links.',
@@ -2687,7 +2899,8 @@ def llms_text(cfg, rows, root=ROOT):
                          'Nothing there is installable.')
     lines += ['## Browse', '',
               f'- [Knowledge library]({path("")}) · [Records]({path("records/")}) · '
-              f'[Topics]({path("topics/")}) · [Sources]({path("sources.html")})',
+              f'[Topics]({path("topics/")}) · [Sources]({path("sources.html")}) · '
+              f'[Collections]({path("collections/")})',
               f'- [Disagreements]({path("disagreements.html")}) · '
               f'[Claims]({path("claims.html")}) · [Questions]({path("questions.html")}) · '
               f'[Experiments]({path("experiments.html")}) · [Lessons]({path("lessons.html")}) · '
@@ -3092,6 +3305,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
             cfg['_visual_identity'] = brand
 
     rows = records(root, preview, audience)
+    collections_payload = external_collections.published_payload(root, rows, cfg)
     if out is not None:
         out = Path(out)
     elif audience == 'public':
@@ -3134,6 +3348,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         (out / 'sources.json').write_text(
             json.dumps({'schema_version': 1, 'sources': catalogue},
                        indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        discovery.write_json(out / 'collections.json', collections_payload)
         snapshot_payload = discovery.snapshot_json(
             cfg, rows, catalogue, resources_sha256, graph['manifest']['fingerprint'], version)
         snapshot_id = snapshot_payload['id']
@@ -3235,6 +3450,8 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         [('records/index.html', 'All records', 'the full collection, grouped by type'),
          ('topics/index.html', 'Topics', 'browse by subject'),
          ('sources.html', 'Sources', 'every cited source and the records that use it'),
+         ('collections/index.html', 'External collections',
+          'independently maintained collections that OLN connects to'),
          ('connections.html', 'Connections', 'records that share sources or relate')],
         preview), encoding='utf-8')
     learning_cards = [
@@ -3385,7 +3602,19 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         (events_dir / f'{event_id}.html').write_text(
             _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
                         registry, events, preview, titles, audience,
-                        edges=edges),
+                        edges=edges, collections_payload=collections_payload),
+            encoding='utf-8')
+
+    collections_dir = out / 'collections'
+    collections_dir.mkdir()
+    (collections_dir / 'index.html').write_text(
+        _collections_index(cfg, collections_payload, preview, audience), encoding='utf-8')
+    for collection in collections_payload.get('collections', []):
+        member_ids = set(collection.get('records') or [])
+        member_rows = [row for row in rows if row['id'] in member_ids]
+        (collections_dir / f'{collection["id"]}.html').write_text(
+            _collection_page(cfg, collection, member_rows, preview, registry, events,
+                             titles, audience, edges=edges, neighborhoods=neighborhoods),
             encoding='utf-8')
 
     guides = load_guides(root)
@@ -3473,6 +3702,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         entries += [(discovery.topic_url(cfg, topic_id), latest) for topic_id in buckets]
         entries += [(discovery.site_url(cfg, f'events/{event_id}.html'), latest)
                     for event_id in sorted(set(by_event) | set(events))]
+        entries += [(discovery.site_url(cfg, 'collections/'), latest)]
+        entries += [(discovery.site_url(cfg, f'collections/{item["id"]}.html'), latest)
+                    for item in collections_payload.get('collections', [])]
         entries += [(discovery.site_url(cfg, f'guides/{guide["series"]}/index.html'), latest)
                     for guide in guides]
         (out / 'sitemap.xml').write_text(discovery.sitemap_xml(entries), encoding='utf-8')

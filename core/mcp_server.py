@@ -18,6 +18,7 @@ from .claims import build_claims, by_id as claim_by_id, search as search_claim_i
 from .graph import build_graph, find_paths, neighborhoods, neighbors
 from .model import load
 from .version import read_version
+from . import collections as external_collections
 
 CONTRACT_PATH = Path(__file__).resolve().parent.parent / 'schemas/mcp-tools.json'
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding='utf-8'))
@@ -221,6 +222,8 @@ def _list_item(root, record):
             'updated_at': record.get('updated_at'), 'url': _url(root, record['id'])}
     if record.get('question_status'):
         item['question_status'] = record['question_status']
+    if record.get('collections'):
+        item['collections'] = record['collections']
     return item
 
 
@@ -229,10 +232,14 @@ def _filtered(rows, args):
     topic = str(args.get('topic') or '').strip().lower()
     verification = str(args.get('verification') or '').strip().lower()
     question = str(args.get('question_status') or '').strip().lower()
+    collection = str(args.get('collection') or '').strip().lower()
     for record in rows:
         if kind and str(record.get('type', '')).lower() != kind:
             continue
         if topic and topic not in [str(value).lower() for value in record.get('topics') or []]:
+            continue
+        if collection and collection not in [
+                str(value).lower() for value in record.get('collections') or []]:
             continue
         if verification and str(record.get('verification', '')).lower() != verification:
             continue
@@ -258,9 +265,12 @@ def _bundle_seeds(root, rows, args, limit):
                 return [record], False
         raise RpcError(INVALID_PARAMS, f'no approved public record {record_id!r}')
     topic = str(args.get('topic') or '').strip().lower()
+    collection = str(args.get('collection') or '').strip().lower()
     candidates = [record for record in rows
-                  if not topic or topic in [str(value).lower()
-                                            for value in record.get('topics') or []]]
+                  if (not topic or topic in [str(value).lower()
+                                             for value in record.get('topics') or []])
+                  and (not collection or collection in [
+                      str(value).lower() for value in record.get('collections') or []])]
     raw = _terms(args.get('query', ''))
     wanted = _expanded_terms(root, args.get('query', ''))
     if wanted:
@@ -431,6 +441,7 @@ def _research_bundle(root, args):
         'snapshot': snapshot or claim_snapshot,
         'query': str(args.get('query') or ''),
         'topic': str(args.get('topic') or ''),
+        'collection': str(args.get('collection') or ''),
         'record': str(args.get('record') or ''),
         'limits': {'records': limit, 'depth': depth, 'claims': LIMITS['claims_max']},
         'priority': ['reviewed_claims', 'claims', 'challenging_evidence', 'records',
@@ -517,6 +528,7 @@ def _compact_bundle(bundle):
         'snapshot': bundle.get('snapshot'),
         'query': bundle.get('query'),
         'topic': bundle.get('topic'),
+        'collection': bundle.get('collection'),
         'record': bundle.get('record'),
         'limits': bundle.get('limits'),
         'counts': bundle.get('counts'),
@@ -534,6 +546,17 @@ def _compact_bundle(bundle):
         'related_projects': related,
         'disagreements': bundle.get('disagreements'),
     }
+
+
+def _collections_payload(root):
+    path = Path(root) / 'site/collections.json'
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            pass
+    cfg = _cfg(root)
+    return external_collections.published_payload(root, _rows(root), cfg)
 
 
 def _topics_payload(root):
@@ -696,6 +719,8 @@ def _call(root, name, args):
         raise RpcError(INVALID_PARAMS, f"no approved public record {args['id']!r}")
     if name == 'list_topics':
         return _text_result(_topics_payload(root))
+    if name == 'list_collections':
+        return _text_result(_collections_payload(root))
     if name in ('list_sources', 'get_source'):
         catalogue = source_catalogue(_rows(root))
         if name == 'list_sources':
@@ -782,6 +807,8 @@ def _read_resource(root, uri):
         return json.dumps({'record_count': len(rows)}, indent=2)
     if uri == 'oln://topics.json':
         return _compact({'schema_version': 1, 'topics': _topics_payload(root)})
+    if uri == 'oln://collections.json':
+        return _compact(_collections_payload(root))
     if uri == 'oln://snapshot.json':
         path = Path(root) / 'site/snapshot.json'
         if path.exists():

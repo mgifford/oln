@@ -122,6 +122,16 @@ MCP Dojo is an independent instrument for inspecting and replaying MCP interacti
 
 Where improvements are identified, contributing them to the original projects is preferable to creating unnecessary competing copies.
 
+## External knowledge collections
+
+OLN can connect to a knowledge collection that someone else maintains without copying it. The
+collection has a canonical publisher, a discovery mechanism, reuse and access status, freshness
+and known limits. OLN links to the publisher's entries, records limited metadata, associates its
+own reviewed records with the collection and can filter retrieval by it. GDHF's Knowledge Hub is
+the first substantial example; the mechanism is domain-independent. The integration guide is
+[docs/EXTERNAL-COLLECTIONS.md](docs/EXTERNAL-COLLECTIONS.md), and the verified GDHF observations
+are in [docs/audit/2026-12-16-external-knowledge-collections-audit.md](docs/audit/2026-12-16-external-knowledge-collections-audit.md).
+
 ## Skills as a first-class capability
 
 | Capability | Intended purpose |
@@ -169,6 +179,7 @@ An agent that can read the web needs nothing installed. The published site has p
 - [`server.json`](https://mgifford.github.io/oln/server.json): the MCP Registry-shaped service manifest
 - [`discovery.json`](https://mgifford.github.io/oln/discovery.json): an OLN-specific manifest, not a standard
 - [`sources.json`](https://mgifford.github.io/oln/sources.json): the source catalogue
+- [`collections.json`](https://mgifford.github.io/oln/collections.json): external knowledge collections, freshness, limits and associated records, with [`/collections/`](https://mgifford.github.io/oln/collections/) for people
 - [`graph/manifest.json`](https://mgifford.github.io/oln/graph/manifest.json): the knowledge graph files, with a description of each relationship (edge) type
 - [`skills/index.json`](https://mgifford.github.io/oln/skills/index.json): reviewed notes about externally maintained skills, with the upstream revision each was read at. Nothing there is installable
 

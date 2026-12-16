@@ -1,0 +1,3384 @@
+{
+  "bytes": 401304,
+  "collection": "gdhf-knowledge-hub",
+  "content_sha256": "b60fbe2023be77145b13f4b02cf882ea06ce24455da5b8ea0852875b91f6f0b5",
+  "content_signal": "search=yes, ai-input=yes, ai-train=no",
+  "entries": {
+    "abstract-7350": {
+      "content_hash": "d3df76cf754a04ec617da60186012a62027cf6f5fc2103c5a823c2bc0071a11e",
+      "date": "Thu 3 Dec 2026 · 18:40–18:45",
+      "field_hashes": {
+        "date": "34bda8f089a670cef452babd1f1b104ced2226c9b4ba58531eee7316a25ac469",
+        "questions": "daac6d62871be26d2af9c3b9b76b549dc9f17841958226e29f838a6ac31c1c70",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "e82c3106688b5382068f3721b4b89e8fc7bd9babbffe9aa4c3d5a5672aef8f31",
+        "summary": "45e56a120407e89488b18a38b61b035f5e64d3761b18f9ed48a803373bf592b4",
+        "takeaways": "eec66151d7202d682cd42fa1c8b4c0ca28d8038bc7a75c978b84eaa66d48c51a",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "afaae50ff5bee7cd1a01deb54319bbaffbb623ad18a11c2a52d81bcf2e955b0f",
+        "topics": "db9335921dff3dbb16253cffad292fcbe314bcef9959a12d14d86c884be46701",
+        "transcript": "613c644071ee1fe2250ffb41d31cb5088280ae0d83f6eb99b66e09c979562267"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7350",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "Artificial Intelligence-Based Prediction of Opportunistic Infections Among Patients on Antiretroviral Therapy in Resource-Constrained Settings",
+      "topics": [
+        "Disease programmes & surveillance",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/artificial-intelligence-based-prediction-of-opportunistic-infections-a.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7350"
+    },
+    "abstract-7410": {
+      "content_hash": "49a45e50243eb588be590383bed711fa9ff296298c3df1adf40d1075e1f1d95d",
+      "date": "Wed 2 Dec 2026 · 17:00–17:05",
+      "field_hashes": {
+        "date": "abfb15f7e8804f7e0aabf0056490e08fe9d796ef41aee8afa56ce01bd3fbc67f",
+        "questions": "fa14f6f2fa46c4977510e09817eb7e185d6f8757f94f1cd6f0adcafd59d9de1a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "9cd917ea45ca5f128d34afff0e42ff058e3524f0c98fd63c8dd0ca5f6fad16a5",
+        "summary": "f368ee132d79ae2e2a64345d1eef0892e5bb9f301d8ff15f5b59e179a60acbcf",
+        "takeaways": "bbfdfa4686e93f5e14b61883ffe68c494e1cc237df54815c7f8534a5d1a58c48",
+        "themes": "29129256f31955c9fecf4925efc03b75fdbcc16d7e06466960ec6e0e46b6d4b5",
+        "title": "d976c3ccc8d5d223c1aaf45b6c1c5120490c8c4844708c29ca805f8b5aa262eb",
+        "topics": "7fc92922b3ebf9b8317413128accd2a3338ed5da3d46c4fce428456aee4e6fc9",
+        "transcript": "b2bed808a095cf50b1e4be061dedc2db3fb3e031961267beaad756e355bb5e58"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7410",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Financing for Sustainability"
+      ],
+      "title": "Orchestrating High-Volume Health Financing Analytics in Indonesia via DHIS2 and BAO Analytics Platform",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/orchestrating-high-volume-health-financing-analytics-in-indonesia-via.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7410"
+    },
+    "abstract-7472": {
+      "content_hash": "d82cd88939e4e9f19ee2597da76bf5c794250a1806624bb8eb534495a31e34e0",
+      "date": "Wed 2 Dec 2026 · 20:05–20:10",
+      "field_hashes": {
+        "date": "4ec44c243c7cacf9ad7fb4cca73320eb4d3dc2d98439032ad751c1c7a681c83a",
+        "questions": "05fa86892564b38d7f10bd784ab0c2dcf68868729995830d24c0497375706a87",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "99d1dfe3245c422b6bca26d1d2b3b9cc9cf1a5f2632117d1af5eb1f519a88c11",
+        "speakers": "b9deb3631534329267a0de18e4202a0ad9066854b6437a428caadaee2d96a893",
+        "summary": "a5b089ffcfe8bcb5f895de5241d4814e44d72acb0a7eb745854722b72ae83c24",
+        "takeaways": "ff9b476c81352cf58c15e24e185b276c56239fb65a21e0438b3fe8133fd499bb",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "f93ccf8ce30ddfec650cdff5ddfcb09abdee857147443dbe007af0f27e187a0e",
+        "topics": "bfeafdc40cffdc33590b4cc40cdbc2c3aaa9d38459d9c497d7c24bae9038344f",
+        "transcript": "da61179189ae8e770dd6bfa82b9f901bc28b263acad0b458389bcc21906780d3"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7472",
+      "recording_url": "",
+      "regions": [
+        "Middle East & Central Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "A lightweight safety check for clinical AI in small hospitals: hematology triage thresholds as a digital health governance signal",
+      "topics": [
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/a-lightweight-safety-check-for-clinical-ai-in-small-hospitals-hematolo.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7472"
+    },
+    "abstract-7480": {
+      "content_hash": "f938ebec0854e06434f6150515236eec9ef279702de282df6bbe0674bd18fe69",
+      "date": "Wed 2 Dec 2026 · 20:40–20:45",
+      "field_hashes": {
+        "date": "9dbd20e3a3945b693256eaf3af7c70af972e6fc58e5fe8843ce372cdbb1c1e3c",
+        "questions": "654de7f251ddc588102f28563c03a21c490a1f733a945b0864259982e5fcd5bc",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "65593f0c4d9f9722c5ff546c328935179ced56137c8a1d477b73830ef40d50ea",
+        "speakers": "7c72fa10dba8adcf6624380a7d45be4626f407f1ab43c1cdc28c05b2352d57e2",
+        "summary": "6fbd3dbbb226689fd2c63b5e98192cee006b2c8c26f552e4e37b8fc11b7aab52",
+        "takeaways": "8d61b9a71d7598d2524b6e474e07999005a917c8c746e46850cd37427505d23c",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "135b37ce09635830e9017b7953fbaeb4fba7adb884186cb02637532106ac4177",
+        "topics": "844a0772cc39af5e7b871de5e040ae9deda85db6f3087564f7be5e8aaae8f2c7",
+        "transcript": "7f647fdc067a773f87876b8f4857b7e41ab5b8e732f3bfa58ff9653a776743cf"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7480",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Beyond Accuracy: The Novel P3-EQ Framework for Evaluating Consumer-Facing Artificial Intelligence in Assessing Geographically Diverse Risks",
+      "topics": [
+        "AI safety & evaluation",
+        "Chatbots & generative AI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/beyond-accuracy-the-novel-p3-eq-framework-for-evaluating-consumer-faci.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7480"
+    },
+    "abstract-7488": {
+      "content_hash": "2145184ba9d694e6f4363d3c8d547f09073b8eda8314a509bd547eb64dce75d6",
+      "date": "Wed 2 Dec 2026 · 17:10–17:15",
+      "field_hashes": {
+        "date": "abefca7402a61d9f9ce1fde458e5f802983f63bf22576c61c2963bfdc0adbdbe",
+        "questions": "c97c29c547b7d6ebf044a44763d329d85bd6f263e4aa7fec66f58d37e6eba6b6",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "cd2812234ec4a11dfa9fa39b8168ee6d8e4570f283091cbe820101d6221f591e",
+        "summary": "429f2e098524c5770243f3b1da047983e05a4167d52cfe8dfe6d0b2210e8c246",
+        "takeaways": "98607bc5407e254227d7c9d72ca61d68bcde2a958fe286fbf98d7e4cd82f6124",
+        "themes": "914a03b0247585ea2c638822299c8d20eee322880edd83fd8de29e591bbdc430",
+        "title": "e3b820c7cc9ed135da44fcdfd0e12e3bb25dc618738843143bfbdbc407b290a6",
+        "topics": "1aa19f093bec06ea11df67f665747ab7fa944b64d83be32be8d9a3682227ada5",
+        "transcript": "0ff6c3331f68d86c2b8c34eee867fb16cc016a521b0476ed8519e093b5ec50cb"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7488",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Interdisciplinary teaching experience of technology application and digital health transformation for undergraduate medical students",
+      "topics": [
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/interdisciplinary-teaching-experience-of-technology-application-and-di.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7488"
+    },
+    "abstract-7520": {
+      "content_hash": "3d3241e1288ba704284032bbebc3bae0ef598335caef5a3245f29073f5c99c08",
+      "date": "Thu 3 Dec 2026 · 22:15–22:20",
+      "field_hashes": {
+        "date": "830d34fc8fa0cb831ba5ed0109937ba68167639d9e2a56aa0c00db31d6c9f4f1",
+        "questions": "7f1e24a3e9fff08d122251ff5fa94866230d9b9b4a60dd57f371aa6eca115049",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "b14b61c4956cefc814f846405421e97ea2036c916e3b800c8001ccc5979b495d",
+        "summary": "6b33ba1c0666fa7807259d9d463b6bda82629cf8b237651ebfec9efd7a46cdb8",
+        "takeaways": "f143db6af42c241df685526f360be8bb1b3415d9187aaed994f5ff34d45c5b6c",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "a211fede5c9fc83b8c1de546a25ce60ead5d28daaf2744ae087bb44ad2ed314f",
+        "topics": "9e9ae3d1aae2957ce4360e5d287771e6c57abd5cffcb2fa8235c82eb8793763d",
+        "transcript": "710410f1fa7092355b0f88da054b7b4a294a8c52b8298269902d39a332384ff6"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7520",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Designing for Silence: Building Beep Health for a Country Where Mental Health Isn't Discussed",
+      "topics": [
+        "Mental health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/designing-for-silence-building-beep-health-for-a-country-where-mental.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7520"
+    },
+    "abstract-7536": {
+      "content_hash": "6a9a8228d90f6eab1aeac578c2ab2bd27d4beee5d62f92f0f25ec43f0b154129",
+      "date": "Thu 3 Dec 2026 · 20:30–20:35",
+      "field_hashes": {
+        "date": "ad0b2bbd8e2c978108ccbbd9b87a53db9151d68a0d203324abbf11549647ebc2",
+        "questions": "5dfb439a3e77deb91cb1d6e4ed27f9ed44c33c764d354de623edae09dd02ac21",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "2b5b3eb28bf3974067e6dae4eb4651592015b175cc77f3d30a135511e93da56d",
+        "summary": "6903460fab9593efa5d18eb092d5a99ca04d1cda48f39ae256f19bf7d89db032",
+        "takeaways": "2899546d9f19fdcb9fb0bb8224cc7d42559bb54aa114a8ef1b4bb2c153095f76",
+        "themes": "63d3d7d4fbfebc750e7d2a36a7d2945ec28781e16fe6443fcfe2876b40be2373",
+        "title": "887f7746e7f3c97babae95b78eaa91ecf965719c5ae1586a88dc4e7b20b5d50b",
+        "topics": "91044ecf1886b959fd0a26aa7fa52d1b819182a08c721bac444add8e9998de26",
+        "transcript": "7589b028d793e05e1042593a51bcdcea7424b54e362cf25477a36b451aac94be"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7536",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 2,
+      "themes": [
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "FRONTLINE AI",
+      "topics": [
+        "Chatbots & generative AI",
+        "Primary & community care",
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/frontline-ai.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7536"
+    },
+    "abstract-7564": {
+      "content_hash": "9bbc7b7bbf8c585484e5200ca1471ee38e4dbe62d9f172d94194cbb58f15911f",
+      "date": "Wed 2 Dec 2026 · 22:05–22:10",
+      "field_hashes": {
+        "date": "f8e1b79092dcb0834e2b15d086ccd50bab6c2d1aa7f2f023eccce884d67fb050",
+        "questions": "4d7fc947050ef123b8d4f7ec8541ed9504907042a6b963c99f8724111d5b9804",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "4178aacbd0386512eedc965122eae58598783861a4a0ce6f03695e5cbe2aac1f",
+        "summary": "15a9df6ae93949429e5037e4d07920ddf97c3eddc3ae2d9479c7f8311c920b8f",
+        "takeaways": "80428453dca8789a9898442d7e75dd03b33d6ad05544016b5b329fa7e2da4cad",
+        "themes": "ff725854792523e811b46ea9d834327b86f6250f3d20ef11832366492473d325",
+        "title": "fa09793f7cd028ecb1639b472de3063024bfd91b65d0ba52d8d3d4442411c08f",
+        "topics": "90d0f82ad05feb800ef811c37f0b25c68958a16e2acde5878b111cb4f4712dae",
+        "transcript": "7d6dc7a0ced2cc536cb6adeb41fce056fa537d6cfc2c53e402836b0bc95149be"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7564",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Financing for Sustainability"
+      ],
+      "title": "The Price of Representativeness: Costing Nationally Representative Mobile Phone Surveys in Six Countries",
+      "topics": [
+        "Disease programmes & surveillance",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/the-price-of-representativeness-costing-nationally-representative-mobi.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7564"
+    },
+    "abstract-7599": {
+      "content_hash": "23422a475abd11f8459eb189de5fc22c9073ed67c98453a1703ad06e7725eb51",
+      "date": "Wed 2 Dec 2026 · 22:10–22:15",
+      "field_hashes": {
+        "date": "7c3356b610285a8e3ed93d136f48ca6f2d712a6cce5b54c696211d2ffa73d036",
+        "questions": "9378b1e70e578ed4096d459be8d5b344a11e93aec35e8bf8148de0d7c9622600",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "c8ad5011f85c9fba494ea7d7087fa2fdcfc8ec1ee8abb77c2344efe7e674cbc0",
+        "summary": "b9fa063721811beb5c03433dcac10b811d8c8848b54fbca6bbdfc3212816498a",
+        "takeaways": "a7bddde95b2f1c7d7beb909aa7a63553bb747bd8f049d1b890bfc4d440670391",
+        "themes": "ff725854792523e811b46ea9d834327b86f6250f3d20ef11832366492473d325",
+        "title": "8b06c18ce59d9f147bcfccc7d12687653b5fba1765aea95b58aa9b49c64f81b7",
+        "topics": "1c2c4f95db05ecbebf2bf912eeae9f1f95429ce07986ccbef9c19e1869e9300b",
+        "transcript": "a0e2ba762f7ca58ef36c404db10a840174432e094795a1a7a1e5e3ac8b59fee0"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7599",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Financing for Sustainability"
+      ],
+      "title": "Strengthening Supply Chain Resilience Through Sustainable Financing of Digital Supply Chain Information Systems",
+      "topics": [
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/strengthening-supply-chain-resilience-through-sustainable-financing-of.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7599"
+    },
+    "abstract-7608": {
+      "content_hash": "16a892de0c80a40b6c1c2841fd3d5ad7a6fb3c36e1b732287c14da1da8122773",
+      "date": "Thu 3 Dec 2026 · 22:20–22:25",
+      "field_hashes": {
+        "date": "08b6e9e6646fdf6ebb56db8f0624b748a90242c2985e0da4e1fc716e3e02a684",
+        "questions": "f790a2fbd41e50798ba430bb1115cc1f9890f52261916878b4f9c08e13a10954",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "e8e8335554798430cedc7b7c415e94ab604ba1b3511a8d6d22c2a25a3d03e56e",
+        "summary": "092c3c7d15ba5cb0da62c03e532d8f5cd22a7fcb05be489ce1356a69a75dcaad",
+        "takeaways": "20ea18a0c9b529d9e823d1eb9fde1136b02542b533d162bbac309df2978fadf0",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "6f2840377543a59ccbb2df6deb2ac82a3fa7a4d705d169bb6635ad651fda0fa6",
+        "topics": "c4aec8aece98433badfe6cea57be863172a532465966913ca91a80ec1a787eb9",
+        "transcript": "753a36147b90b759a22828d049edda81f076a3a655f00623315cb64c1244d79d"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7608",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Integrating an AI-powered Clinical Interaction Platform in a resource-constrained setting: patients’ perceptions and concerns",
+      "topics": [
+        "Chatbots & generative AI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/integrating-an-ai-powered-clinical-interaction-platform-in-a-resource.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7608"
+    },
+    "abstract-7642": {
+      "content_hash": "74761237aa9e535969c412a674e9edea1b98d53845cdc93860357a3ed006ae41",
+      "date": "Thu 3 Dec 2026 · 22:05–22:10",
+      "field_hashes": {
+        "date": "09abfd24dd908d75b5b612f0de21adea7da32b6d6d6ea3d9148312194480651f",
+        "questions": "7ce9be7d72a18a35cd66ec395331abba8178b69c12e41c050442bc9c15b49fa7",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "5bb7ed6198d4cf0926ce6ceaf760396fbc1b51c4353a6559403c7b0ba28b8560",
+        "speakers": "74413f8a821bcdfa143bc0d4df624096d0deb57ddc78768f577d267b04cab04a",
+        "summary": "599fc590df804b9b58c357b182831b90515ca8c1492a552fca3e1c32779052b4",
+        "takeaways": "e9c3920a5de02ff3cee47355517444c9d4cbaa87b89d97455a26a04f04c6da8e",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "58d6b8d6f109671576d91e92249292407fc4f27621185451877e8c484e3f1607",
+        "topics": "477243a3a0dd653f1327b330cc9cf129de692964027ae306ab946467f3ab618d",
+        "transcript": "b6203ea8778b4755261ac2f42b9bf81af3946e70c2f77d7acf2b919b5c190487"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7642",
+      "recording_url": "",
+      "regions": [
+        "Americas"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "ENTERA: An Equity-Centered Digital Health Framework for Bilingual Breast Cancer Education and AI-Enabled Navigation Among Latina Women in Washington, D.C.",
+      "topics": [
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/entera-an-equity-centered-digital-health-framework-for-bilingual-breas.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7642"
+    },
+    "abstract-7668": {
+      "content_hash": "c1133e09cfdbe2670726c31934da88dd6cfeb8942a8471d57b594192fb9565b1",
+      "date": "Thu 3 Dec 2026 · 18:50–19:00",
+      "field_hashes": {
+        "date": "13ed6d15de5cfd7f51bb043f2d52f04ee804cbbb40d064743e2d3766e4427f5f",
+        "questions": "ada4720bacfd97aa79bf85eecf501b0be19e04d9be7e03a102365cfa79bf030d",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "99937202c6f33b0d032e7b5563aea86c5c1db38eeb9b65bb5ba9f9563e146ca5",
+        "summary": "025a267b0538667fd854f96b79490f25fee9dd6988105dbd7e5d524c275b436c",
+        "takeaways": "6d1e767cab87ddaeb021fb6ea847ed642e40735758090ea61030646920eebcaa",
+        "themes": "fbd6db1417de0a77758d263511225ee9c0ddeaf24d49054fce673ba57c8b5563",
+        "title": "ebcd0c2ab1a3ff47b708bee05f5dafc3ddce3949ed1a1fb40715ede4d338d24a",
+        "topics": "27100442dc0c606d29d3c2b0cd5dec6fd55e16b3762ed776cc2c41a9d57b1caa",
+        "transcript": "5bdfed95f4c600af039935266f0e2b0629eba7739fec75e9817235009bd86872"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7668",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Climate and Health"
+      ],
+      "title": "From Policy Gaps to Digital Solutions: Using AI and Culturally Tailored Tools to Strengthen Maternal Heat Adaptation in India",
+      "topics": [
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-policy-gaps-to-digital-solutions-using-ai-and-culturally-tailored.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7668"
+    },
+    "abstract-7738": {
+      "content_hash": "50234f106dbca725daa9c9b2dd00bc06fd456893b595dc1da88c9d4d9498bca9",
+      "date": "Thu 3 Dec 2026 · 20:55–21:00",
+      "field_hashes": {
+        "date": "fc1980b93b9f8e5c6c868c227c3b53b1343aac3f7ebeefef3cb0188ac595f0b0",
+        "questions": "f69a899821757778731430e7aa0d12f9fbac1b7553727d7301efe5ca25f8bddb",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "35db059ac0313246ff0efa5eae680086342bfb27473d8e854338f8bd9b8cd5aa",
+        "summary": "d435008450932ce4d7556d162a67c22bb190ba36d42d44cb0c84a462b52a7fb0",
+        "takeaways": "3c7d955cb0c9bb03108b61c6baeaf7e3cf3aff908228ccc4813456bd4036b202",
+        "themes": "29129256f31955c9fecf4925efc03b75fdbcc16d7e06466960ec6e0e46b6d4b5",
+        "title": "e7331415413a84eec3179cf81094afb2063181e1703194464db9aabd429b1af3",
+        "topics": "7fc92922b3ebf9b8317413128accd2a3338ed5da3d46c4fce428456aee4e6fc9",
+        "transcript": "de6616b8412785623e969add2f5718396104427e58f7fb6c125a706800f85a09"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7738",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Financing for Sustainability"
+      ],
+      "title": "Sustainable Internet Connectivity to Reach Last-Mile Communities: How the Digital Health Impact Accelerator (DHIA) is Supporting Country-Led Digital Health Transformation in Zambia",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/sustainable-internet-connectivity-to-reach-last-mile-communities-how-t.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7738"
+    },
+    "abstract-7747": {
+      "content_hash": "5e700c52d8c232a8d8227beb6f652ee322e76e0a61732bcc4c2c1516074a5a05",
+      "date": "Thu 3 Dec 2026 · 20:00–20:05",
+      "field_hashes": {
+        "date": "716275e1a83db4db2fc8d6f248025801478d9bb8ffb36bd54bd310b578626808",
+        "questions": "a2b105c1462df2fe8c8e5fa5c8231f021131edcb5964054618c873faa767bb51",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "136bc9cc8ba85513be84ddfc847753960f4ae657708bf02cf32c5be6b6a9f31b",
+        "summary": "94f5599f0f9d61529655486c3d2889fa5c185198d470fa9c5ddda53e6b586a64",
+        "takeaways": "46df3c5d45e9d48a431fc2773d43d8dd81476025756a42b62f1d856429dbdc4c",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "de510d8e17d17e82a4d494e4b59f85df0033d8d50a4c6dfb0507087564d95ab1",
+        "topics": "8ed33d9ca834a85b8a4eea4a4f68c4e47fdcbeb823469eefe0befcc8c8de9758",
+        "transcript": "3c0f755e45636f40da257d0be6035b52842e4b54157869c70b7c53b9693ec049"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7747",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "MaHealthBiasAudit: A Framework for Detecting, Attributing, and Mitigating Cross-Lingual Bias in Maternal-Health for Global South",
+      "topics": [
+        "AI safety & evaluation",
+        "Chatbots & generative AI",
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/mahealthbiasaudit-a-framework-for-detecting-attributing-and-mitigating.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7747"
+    },
+    "abstract-7755": {
+      "content_hash": "8c58585bda4f115d38bcc60b0f42b5b41e8e277f02b850fe0c1d745c1d203cb0",
+      "date": "Wed 2 Dec 2026 · 22:00–22:05",
+      "field_hashes": {
+        "date": "79e79a607f8dbfa7dd7a3a05dda1bc4da2ba40143c028312b5cb153c00aea922",
+        "questions": "2efa7f1c496090405d29a863b345837d5d3b4996edc7cc57a86fdd54359c101b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "604fcb18d535e451252e75933a09d2eb53a8bb7d09adc5b996019c9e08bb985a",
+        "summary": "c833e07d0cdb2321c391ad708765f0a843b6520959c2ebbe31675c9b8b490b12",
+        "takeaways": "f3ed004d9e0ede9fbcb2ae54bae56ca10345267e7433c8d9ac77178bd88a6af8",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "47f8945f0a33a21fe9fcc4eb9d31b62a07f742f51803991652f30c41b013aff5",
+        "topics": "ecc45c14f2224bf9f5a2e9ed8c489d581481bd804259abdf414e75ea038117ce",
+        "transcript": "3312019f5e5550f44c128013b95ced9be1e34e1cc1bc947b67cc024a532f29d8"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7755",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Reimagining Mental Health Support Through AI-Based Digital Platforms: User Experience and Effectiveness",
+      "topics": [
+        "Mental health",
+        "Chatbots & generative AI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/reimagining-mental-health-support-through-ai-based-digital-platforms-u.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7755"
+    },
+    "abstract-7808": {
+      "content_hash": "c9e5dd11c6fa8c5e2d4a9726b423f0219ac2412516ff83485ddc50f5e6e74d70",
+      "date": "Thu 3 Dec 2026 · 18:30–18:35",
+      "field_hashes": {
+        "date": "5b07005782f8a9a9b44dfa8d3a2640a89e132c014159645f611bca82a0847d68",
+        "questions": "f1f8d8e758a0e4300585e76d48fee49ebd38f9331b35074ca660b381af412d3b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "d9c84d4a3a01682b12a618369f668b7eaf40f30a62a14870515d6fe7dad741df",
+        "summary": "900e4ea00c52521688adf9baea78d3cbf38e07a51207f9e066ab659290421a25",
+        "takeaways": "607a8705525224df36fbe1c0eb823c85d6e2d9c85d3ad297c4040e49854fd6c5",
+        "themes": "99c5f2ac77966c144a8788384be3becdfc6dbbc662849d84ece01f9b76b2cc8f",
+        "title": "7c920a113adafd6f01571d7149272023e3e6134d52fe33161c64eb49400913a9",
+        "topics": "8158f04675f27780a93b055a3a708ca06a5eb9e1be80beef3e4b1ed05285b808",
+        "transcript": "b4eb66fb88002bb563a2fc6e58debc54be5e388c68409f97b6dee1cc6ea290f3"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7808",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Financing for Sustainability",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Does clinical decision-support change facility-level resource use? Evidence from Burkina Faso and implications for financing sustainability",
+      "topics": [
+        "Financing & sustainability",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/does-clinical-decision-support-change-facility-level-resource-use-evid.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7808"
+    },
+    "abstract-7810": {
+      "content_hash": "58529d692bcce2398a9133d2c7fd585e7142124b7a7aeab687368bbc84dbec7e",
+      "date": "Wed 2 Dec 2026 · 17:25–17:30",
+      "field_hashes": {
+        "date": "86f7aa6fbb72c92675ded502d8875ad18df0423ac1c2e24a92a2e43908aded06",
+        "questions": "b08642495ce620af28655893b227c621ab58bef703fdd8efafc57430524bc0da",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "15f821820721f7a6344dc155be422e80a1731da8bada9fbfeaf65b213b93ed71",
+        "summary": "65d8291579ee50e4979c35bd9c3a080d839502a8fc479a8af32e08632acb7747",
+        "takeaways": "9a788d5a87de13102f99eff0d41feda5f698855eb8cd342cb0ce7c66408371e6",
+        "themes": "8c9af4e934845bb964d60b512269b6c79e1e5fa52e34c70f7c9a9ac7aa3c7592",
+        "title": "7d539547ddeb75d3ce625a79ea223b3f24a3c9b385bf90c38db437c479f6befc",
+        "topics": "a15b24400850b82affcfc547994fd33e1ba37bd8f97344de622cb693ebbaef37",
+        "transcript": "13bf45446def02c9b91dd2176ed7be771ace0738107a962e7e8ca221763dfd11"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7810",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Health Providers' Attitudes Towards AI-Enabled Health Innovations and Their Influence on Scaling Beyond Pilot Implementation in LMICs: A Rapid Systematic Review",
+      "topics": [
+        "AI safety & evaluation",
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/health-providers-attitudes-towards-ai-enabled-health-innovations-and-t.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7810"
+    },
+    "abstract-7822": {
+      "content_hash": "98979f1676c3d154b81b6f35602dbf02da69ab8bbdb4523d2dea59b4f6e8c9be",
+      "date": "Thu 3 Dec 2026 · 22:00–22:05",
+      "field_hashes": {
+        "date": "554c57e97e7d6d6c8982f5b055b34adb198c617d5f772a97c887442b6ac97b01",
+        "questions": "65b18ec9ace4cb4958932a90dad6f0c66024b6037c1314b34ef40ace388ce782",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "5bb7ed6198d4cf0926ce6ceaf760396fbc1b51c4353a6559403c7b0ba28b8560",
+        "speakers": "3859210da4bb24d3b39e1cf3eb3a78ab9e436fddf56a4f716c9a10c418b9d3db",
+        "summary": "ceee285591eb1e9d71b6d6b0e7712b881fd3ffd0a42cfdc2c5fcd027276806be",
+        "takeaways": "7604c8df942d11d7a39ec16653647304bad5b0aa144f2d6d4b5574b82b418112",
+        "themes": "dc5b9220a6a64d5c30907da2b7a27825f0d229cd227d0d315e5924647e23a450",
+        "title": "4211f351003cc8efbc059eec4d947820fd99b84a2611ad3a0e2433de99156438",
+        "topics": "2623d5dbe14690eb9b4f48ac5b58e041a45828752715609de8fc3d10793ac43d",
+        "transcript": "21d3dcce36ab957ec667c139faa894c961063cb17ac8155a3d2135337037f98a"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7822",
+      "recording_url": "",
+      "regions": [
+        "Americas"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Integration of ICD-11 into Electronic Health Records: Results of the Chilean National Pilot Scheme",
+      "topics": [
+        "Interoperability & standards"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/integration-of-icd-11-into-electronic-health-records-results-of-the-ch.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7822"
+    },
+    "abstract-7856": {
+      "content_hash": "40da77baa041e127b31823f9d4275a706054d2ac98dc95c2ac624d4fc13556cf",
+      "date": "Wed 2 Dec 2026 · 22:15–22:20",
+      "field_hashes": {
+        "date": "489feb3d01b28d2da9b7f46b90194bc558f0ab7c8a9b4091d273d4aad637ec6b",
+        "questions": "6f4eb9ee3c4c5743c3e0dc97f3fab1ef698f6baa21c2e518c3f2b83a47255e96",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "662cd81eab027027c5d756672ae8df3fae96d2d1b3e56b06199fd17b61e22b6f",
+        "summary": "80d43f19201cb3398bee97ff6c53fd71ad6f7cd097377d4a5c6f236e8975adbc",
+        "takeaways": "b87db046a15b7e790dc20f87a0a3eae3e89af0ff10922daaae95463fde865a43",
+        "themes": "dc5b9220a6a64d5c30907da2b7a27825f0d229cd227d0d315e5924647e23a450",
+        "title": "2c89b4ebab8d3289ad34c84a68ec24223b933c4a4db4073e8b526db02c186c40",
+        "topics": "6757464aa013c6a7913ae1a8003d91f5646754eb101154d0659baabb6bf3039f",
+        "transcript": "0b1638d4372312b8f392e64ea96d5ffc008a69051f4ba44166aa2e159015c127"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7856",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 2,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "From Fragmented to Unified: Leveraging Free and Open-Source Tools to Standardize AMR Data for National Surveillance in WHONET",
+      "topics": [
+        "Disease programmes & surveillance",
+        "Interoperability & standards"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-fragmented-to-unified-leveraging-free-and-open-source-tools-to-st.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7856"
+    },
+    "abstract-7869": {
+      "content_hash": "c901cdc4679b57064a92c92b1b9fed349aacf2bd3239911f87c981a48c6df98e",
+      "date": "Wed 2 Dec 2026 · 20:15–20:20",
+      "field_hashes": {
+        "date": "8e977265fbef929a19ba896dd23dfb9a34dcc066460a0df30265c5d5bd6a0841",
+        "questions": "c8322f1d83657bef8d2cc6f51cd7019520b11c0b41a456003e77d43f591019c9",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "d0f69e5fdb86c9e6ed756a3e882b0332f0b52f06af7bfc357139db21bffa3b5b",
+        "summary": "902cb9279ff26e212e60b800f7c8df0ad303ab78c38e1d84cb67baf253e5688e",
+        "takeaways": "e8aa14b3a954f4c08be87ebb6dd462303bb7c7c98fb425ad6db480ffcec3faf2",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "463873e7cff0f1ec5c62bc968954a309c4e27b6f29e2d04b413a99d9e0c74613",
+        "topics": "5e3a31327f24a92984a34354b4a1f83a0de9f2d1e96ab8cdf31ecfb27175f3d6",
+        "transcript": "219773d511ee9ffbbf412211d13849706bc93eada29844532627466bc4d73fe5"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7869",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "Evaluating AI-Driven Decision-Support Systems for Outbreak Surveillance Under Resource Constraints",
+      "topics": [
+        "AI safety & evaluation",
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/evaluating-ai-driven-decision-support-systems-for-outbreak-surveillanc.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7869"
+    },
+    "abstract-7961": {
+      "content_hash": "1374b28cefc2c919eae129f41e8008196d47c74087258c04c1d370f750aa72b5",
+      "date": "Thu 3 Dec 2026 · 17:05–17:10",
+      "field_hashes": {
+        "date": "6d66111413381c1732f03bc33c4543c4487ba6c29b6888692cc8dbafb818cc29",
+        "questions": "2d02ea53304ed2f7b3f48d1325824b3fb93718452337eb7270fcb76aa550959d",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "34a231587c3d5892483c4d93dd8d598603782cbc7a56d726bdf5997955eaefb1",
+        "summary": "39f2db458d067349c84a67bac4aa2cfd0c3e1adaf9873f59ea7575240b7c209b",
+        "takeaways": "2275c1b00a70a35d76cb971b9f2d7f6fc113c8860da6d9349ae4db7bf114f760",
+        "themes": "6b0cbeaf3c57de00a8600f15905d6745b469627a1d70d34ff57a632586f6a9b8",
+        "title": "2e77734ccba309311847a357af3b7018dc79bb0aa77336cf584551cafab43178",
+        "topics": "7881ab92b765c3ad7c46a394806cb13aa6a858e6b39c08d23a835d2a648891ae",
+        "transcript": "0a0a97387337bd58293c5e98081cbe2621069cac36767cdfb7d1047dc24f4ea7"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7961",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Effectiveness of automated reminders and follow-up messages on post-discharge neonatal follow-up by community health workers",
+      "topics": [
+        "Maternal, child & youth health",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/effectiveness-of-automated-reminders-and-follow-up-messages-on-post-di.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7961"
+    },
+    "abstract-7990": {
+      "content_hash": "5c7b7e6823ec7e5a361bcfe39b16f9542be95d0eeb7100e667808e768049a824",
+      "date": "Thu 3 Dec 2026 · 17:10–17:15",
+      "field_hashes": {
+        "date": "a94cee535f63652ffb6edf974cccfa3cf90c06a1d019ea850ee5a538e22a23ec",
+        "questions": "4bdc51c9545bc3fe7335ad486fcbd51e9444c733bac7ca592bde6d79a71a07c4",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "7abc74facef03685285b88286722eb758a07f56df6dd7c04f6d2597b874eade0",
+        "summary": "623e0be2e65bf7ec6c9400bd9e068b0f104c542984dee74b55b3b21b20711825",
+        "takeaways": "6b9b39230d5379c7a446ccb313a5261856d2d281defeef5c0c0573e3ad51d9a1",
+        "themes": "dc5b9220a6a64d5c30907da2b7a27825f0d229cd227d0d315e5924647e23a450",
+        "title": "0241c2653fe7c394f0991db3c78906d1bb45000551b8dfe4208704ed57b0cc15",
+        "topics": "2b48ba18593923b8f5a8401b554321ee4c622ce5bbae58c001bd23cbd3f8d4a4",
+        "transcript": "814d7e93a679e8cdb53c0a09295803a98e118c47e134e513b69cff8668b09197"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7990",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "A Production-Ready FHIR Interoperability Architecture for Integrating Community-Based Immunization Records into Indonesia's National Health Platform",
+      "topics": [
+        "Interoperability & standards",
+        "Primary & community care",
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/a-production-ready-fhir-interoperability-architecture-for-integrating.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7990"
+    },
+    "abstract-7995": {
+      "content_hash": "58248c32847ef0a6783978b7dfa6cc3fa8342685a28d792bd28189b4c9958f75",
+      "date": "Wed 2 Dec 2026 · 20:00–20:05",
+      "field_hashes": {
+        "date": "a2c7b7e18905074de2a5d18d6b0f2d7687bd8f7d54490158023ee4a9ee1a1d15",
+        "questions": "ed88a02108cf9ed6b7befa2c6f0d4a56d38efab690b334fdd536bc5d0afc089a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "befe8e9ce9db410ad2a597407135f474d6c2dfa97fe83c2df1fcde544b016877",
+        "summary": "852a6b73146d63d6fbfacd68d976171a294dfc2258ea7c5bfb6024905b27f1f2",
+        "takeaways": "70be3eee99a606778753375a6f487c5990c036bc68cd73dfdd7f890b1622735b",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "63fa032f3fc998141205948eb83730d812e904b3d0afedc4580150d4ca0380e9",
+        "topics": "9e9ae3d1aae2957ce4360e5d287771e6c57abd5cffcb2fa8235c82eb8793763d",
+        "transcript": "64d98e5260352dd653e065ee509dd282f85be2feb39ce0e7c7a1adf4731bdb25"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-7995",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "What Does Mental Health Care Look Like When There Are No Mental Health Services?",
+      "topics": [
+        "Mental health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/what-does-mental-health-care-look-like-when-there-are-no-mental-health.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-7995"
+    },
+    "abstract-8033": {
+      "content_hash": "e1edf36f8d6557eb68d9c9792e1eec39f8d2e088fe1c2abfc0da49965b2628cc",
+      "date": "Wed 2 Dec 2026 · 20:45–20:50",
+      "field_hashes": {
+        "date": "5a5c1d879704e04f1b49fff5fce2711cc39257c9dc8e2e66106917a4533cbc9c",
+        "questions": "ea0c45e5af431de625e9703945230c87443763c175b6087c61b037b800410efe",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "b6546505456c73ac17ed1c789c7192affe6ebdaba1dc53f75f1ccb3e36daed31",
+        "summary": "a570af53e3581deedebf148d14df9f68070d5f0b30ffc0efaa9ed0041d16422a",
+        "takeaways": "1d7efbd6b958c09ac09922a1efc552837367ffb7d15cb937842c55bf05bf1865",
+        "themes": "b5559868aa17e2fe63e9d4de7940a282b497b2cb3936e24d2ca4f249984ba44f",
+        "title": "ccd7d1ef2d403a7ac742d5d064de81b0dd30e92cc67861f5b03dc68de038bca9",
+        "topics": "75b14f01ee0cd45600793925343795fcb732e9703dd9d8ba5bd5f771eaa929ec",
+        "transcript": "26577e79aaa17099474791420cca172488b210eb007476a0cd0429a0fcfef62a"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8033",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Financing for Sustainability",
+        "Climate and Health"
+      ],
+      "title": "Funding Environmental AMR Mitigation through Digital MRV and Carbon Markets in LMICs",
+      "topics": [
+        "Financing & sustainability",
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/funding-environmental-amr-mitigation-through-digital-mrv-and-carbon-ma.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8033"
+    },
+    "abstract-8039": {
+      "content_hash": "9f08f704c0358565aa4302d989411d4829651c35f6c48bebdf428bce51e0c0fb",
+      "date": "Thu 3 Dec 2026 · 22:10–22:15",
+      "field_hashes": {
+        "date": "0384fab597fb9d9343ecbf91c9bd740095dc630f9aa0ff5d5b38e12170894564",
+        "questions": "61dac8b40df628b0d0b8f72b93664c09f1006ee91142b9df0b4e838f68094d8b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "3ca8bd85d65892231d38531aafe5b989c5f04921e00abe787f4fe94e21856c71",
+        "summary": "066c654e501674ded6ef96e682abf06006e781f2ac7c43ac56ac2d9c6c7c09d5",
+        "takeaways": "34f22e2e1db14b2da81662848a89982eb2f6c29fe33dd90da7f388f160cf8f45",
+        "themes": "6b0cbeaf3c57de00a8600f15905d6745b469627a1d70d34ff57a632586f6a9b8",
+        "title": "df73c7c96270ccbe6ca088299d29e122213d13778273b2f422c477c7027a0b0c",
+        "topics": "09ff53776aaf5011eeedefa4535a600bec4f7a7fcdf2cb52212f0b6ee8933acb",
+        "transcript": "d68ea537d7396253e45eb9f1118df31227a8dad6915218665c299241b1a9f0fe"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8039",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Why Digital Health in Primary Care Starts With People, Not Platforms",
+      "topics": [
+        "Primary & community care",
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/why-digital-health-in-primary-care-starts-with-people-not-platforms.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8039"
+    },
+    "abstract-8095": {
+      "content_hash": "c0d29cbb3947d14fde062c5cc81abb84ec30dced81b5787b67a96f4e17b2d29b",
+      "date": "Wed 2 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "f7992713edd511e1682486e8764186b919d0c50bd0712889da45eefa6273eeda",
+        "questions": "15267c7f6f2ab73a14bd7ef4ba84d67204e370ed42dd096ed35bd972a43faf55",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "da7b110e3cf120d972cb72595d2379495014023161f6129fed31bc46b560c603",
+        "summary": "0dfac4fd4d8dd0111e8e6974e313d73a045220b4bdae365052e16c2f7c082f1d",
+        "takeaways": "bb9bfe62b94df4dc2c7db1f60138df6e5a823e277c65650ccad0f624459c7434",
+        "themes": "dc5b9220a6a64d5c30907da2b7a27825f0d229cd227d0d315e5924647e23a450",
+        "title": "f266f901b42e271d50a4454d01cfc51ce793555446aeadb3544d4af3cacde1cc",
+        "topics": "6ad318e3244ba5732e974cf9c0c36ba0ff2f0c3679614ffc151ba91bb4bd3eff",
+        "transcript": "78b7b4df4abe86ea05abc1a091f6e49b4a05106b24a6a4f2bac1df751e24afda"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8095",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Mitigating System Paralysis and Data Cleansing Risks in Legacy HIS Modernization: A Hybrid openEHR and HL7 FHIR Implementation via 5-Pillars-by-Design",
+      "topics": [
+        "Interoperability & standards",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/mitigating-system-paralysis-and-data-cleansing-risks-in-legacy-his-mod.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8095"
+    },
+    "abstract-8118": {
+      "content_hash": "ab1627e2ca187d3333ce4941c43699cbc634b297fe16874e21bb2cfa446fd116",
+      "date": "Wed 2 Dec 2026 · 20:25–20:30",
+      "field_hashes": {
+        "date": "762402d4fb7e312aad66fd245947be20337c9f3217cf70ce858017217f7c0540",
+        "questions": "b2e266ba0ace22dfd68d0e4eb6d6658f2339c4c4ed75265005f71897939349e9",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "367ab5ce419f27e1b367659d770628871b8a09d951ba86f00b8a9d37fea73fc0",
+        "summary": "a1ef0abf30e1211805161bac39deeec8793f3a264798f47182547feec88ca7d2",
+        "takeaways": "3e5c2737294cde98ed3f8cf20982783e36980b0af8985b0cd4ffa2a360130b5b",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "199cc4cc5bdec6ee1a6b46d6792d292797b11663484b59504d2d814f4a6b333e",
+        "topics": "19b0f26cf8fa4be11c978becebcee04af0e7a2a269ae1e5cb9ff77d092b4fb3f",
+        "transcript": "17148935d0489ba99286d669e9d99a596097a5b38846f534b7e6533fc7d9e7cf"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8118",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "Mamawell AI: Embedding Crisis Safeguards into a Generative AI Mental Health Companion on WhatsApp",
+      "topics": [
+        "Chatbots & generative AI",
+        "Mental health",
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/mamawell-ai-embedding-crisis-safeguards-into-a-generative-ai-mental-he.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8118"
+    },
+    "abstract-8146": {
+      "content_hash": "f6940a39393d97c18b022c43aa1b954bfd8d0b50be78bf67387eac55af2b4506",
+      "date": "Wed 2 Dec 2026 · 18:45–18:50",
+      "field_hashes": {
+        "date": "94df53c5f37ec1b1197ccbf128923f11d381642373627c6849ad228fae308cbf",
+        "questions": "61c8b79280a2fe088bdbcc7bab84dae86246ae256d3a1496fd4e6274d7b5f6b3",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "5bb7ed6198d4cf0926ce6ceaf760396fbc1b51c4353a6559403c7b0ba28b8560",
+        "speakers": "63b6cb6ac7d0616f53d5ec43734dad4b314692a791cd0edbe0f94f3aabc515aa",
+        "summary": "faa7e475e5ff466ea2be6c32657eb131571f314ed9f13c2b65fe8fef32fed039",
+        "takeaways": "28790530b8839047985f7ec6286922b94128228201b221721ca73ae218330ae3",
+        "themes": "914a03b0247585ea2c638822299c8d20eee322880edd83fd8de29e591bbdc430",
+        "title": "579238586c30da6f23b4feb7ddebbe31a4fab2f3921a652086690c4415ce5c08",
+        "topics": "45620d12cf45681a97364ee5cfbca82eec5bbdadc1724609e2422bd7d00205fb",
+        "transcript": "05413ed9e8b5da7b055f99f1af6fe67eaf5fbaa5e5290b09ffbb2a4bd32fcbd7"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8146",
+      "recording_url": "",
+      "regions": [
+        "Americas"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "From community to action: empowering community health workers through digital learning",
+      "topics": [
+        "Health workforce & training",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-community-to-action-empowering-community-health-workers-through-d.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8146"
+    },
+    "abstract-8192": {
+      "content_hash": "74f3be3f34a0ed10b807fd066e3b72f301fa1313dceb0192169f6c9456a864c7",
+      "date": "Wed 2 Dec 2026 · 17:05–17:10",
+      "field_hashes": {
+        "date": "1657f38486d11ffc4efa8ca950315783619bd74e8169091f29e16e97855929ed",
+        "questions": "a1627e25d099d520937b352b17c627a3031f96294a2906d735ac23e9e9bd413c",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "d191040c90aadd4e00d3cc7ef62c8aaabb354e217df679db33a6d7e4de413659",
+        "summary": "0afa44bfb055b7332f95fba79616f215c4c7b318b74dc846895a350ad0b8971b",
+        "takeaways": "8790ac697ef81ce76578387c3e054f19295506e5951ed06ed1f624dde849cbc2",
+        "themes": "96ad2c9003eda7661e625f2d1c868e6dae89a79706e6b9814f92d7418eca0edb",
+        "title": "1cf14ff913f44059985a59f2f0a3924a67ccc9d705244c6840e90c1ba8b5a61e",
+        "topics": "5bc53714d4823f38365789c2abdd7672b60a50b7f55c45897b975f740070d67c",
+        "transcript": "7c642ed541c811e70ad55dcfef1e59c1a8b07c7dd565b7092bf27ecb291670dc"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8192",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Beyond the Sketch Map: Using GIS Analysis to Strengthen Immunization Microplanning in Indonesia",
+      "topics": [
+        "Maternal, child & youth health",
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/beyond-the-sketch-map-using-gis-analysis-to-strengthen-immunization-mi.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8192"
+    },
+    "abstract-8201": {
+      "content_hash": "f5fb8caac240d6722f727645acef68ea10d3d520c410af76e4845f28cb35a7e2",
+      "date": "Wed 2 Dec 2026 · 18:35–18:40",
+      "field_hashes": {
+        "date": "410bccac802849a1f9ecf67605acb59d6d14e0a5c56b258af4f7c256805b78c1",
+        "questions": "09adf87542e8457f4116e17386747abf3827f71d9b4e7ecd1b2abb63d64812d8",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "24da5be45f203f97adb5887084faa2cd2679f7b750f43e2df82f8a70a8070174",
+        "summary": "bd6c4106675ac322162c105c004d8ddf2e493e3046014062477d87211ea96910",
+        "takeaways": "5b3f80c488cd6634edf5c90649c15c72b72c32d7a003addbf22b276a4090afe7",
+        "themes": "cf061456e80c5c36f00cd033bf81f52fca4e010cfbeb2011e1f45096bca3a878",
+        "title": "bff84a0347492219451201faf808236efaaf994052a4f75a4fbeaa40c27482f9",
+        "topics": "6ba33f26543dcbfc5f1435681c148acf3b6152985cafa7fe84818c83fc32a024",
+        "transcript": "368dda7cf176f69e3f1c59216dc0b408d21fe574b2033a7a80e6af37ecfbcb01"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8201",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Lessons Learnt from Designing Digital Health Intervention for Low and Middle Income Countries - A Case Study of EHR Deployment in 102 Primary Healthcare Centres in Lagos State, Nigeria",
+      "topics": [
+        "National platforms, data & DPI",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/lessons-learnt-from-designing-digital-health-intervention-for-low-and.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8201"
+    },
+    "abstract-8214": {
+      "content_hash": "64b328e910f8b3a32fc72c69363d569088959342cd1380997935eafc5831262b",
+      "date": "Wed 2 Dec 2026 · 22:20–22:25",
+      "field_hashes": {
+        "date": "8898ac388f446f3e9aaac56a299784960b8c03ee7d3a461a70063c5ba108cf5b",
+        "questions": "147aa486aabc107b06fde93095adf14aebbeae3faabcba717a39907ba6e74000",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "5bb7ed6198d4cf0926ce6ceaf760396fbc1b51c4353a6559403c7b0ba28b8560",
+        "speakers": "6e001a9952245772e8f1554777684ba24e9d854ff173114196296416ad7721e8",
+        "summary": "b6e3eb308a46cd047b22b061f538eb78fd664d557e749b491d8a41c735b449d3",
+        "takeaways": "2119ce9ba5c8c0533d733dfe97becae215555121f6fb0cc7af95f1537b511793",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "d5d6781ac9b7155eba077bc03f573a79f277d550e4ee88c2557733ea7ae2cf91",
+        "topics": "477243a3a0dd653f1327b330cc9cf129de692964027ae306ab946467f3ab618d",
+        "transcript": "a2d08f3ffeebe93658364ff94f706e9656d018802ddd8ba3a9b0cc82aa8dc35e"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8214",
+      "recording_url": "",
+      "regions": [
+        "Americas"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "Gastric Cancer Pathway Adherence in a Regional Program in Southwestern Colombia: A Cohort-Scale Implementation Study",
+      "topics": [
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/gastric-cancer-pathway-adherence-in-a-regional-program-in-southwestern.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8214"
+    },
+    "abstract-8219": {
+      "content_hash": "965722b8797201740f692a990f0a3ff1626994ed20631f2b3027bf162ca4d50f",
+      "date": "Thu 3 Dec 2026 · 20:15–20:20",
+      "field_hashes": {
+        "date": "78aef3437ed2bcea57089f4529bda14614ca0df8e0aeb4d9095d874e314bdb63",
+        "questions": "4138a33e945e8e96c965ed5e54f1db81974abb152cbd56a8989dc5dd2180757d",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "4beb7c1a7ca6472f4f68489831dc86574afed5a57fa2bf0e008c4daeed5bb0a8",
+        "summary": "55edb553904921a29e8d9cab7cc1882b6918b6ba64599479a66f3f10dceeee00",
+        "takeaways": "63f4db18ee35553e9616668996f4399dc33890095a8ade91f1c4c340a0900959",
+        "themes": "96ad2c9003eda7661e625f2d1c868e6dae89a79706e6b9814f92d7418eca0edb",
+        "title": "53fae4c0fc1f1ca709e596bb91620240f235c29f904c48fa55a788fbaa99e7f2",
+        "topics": "df0437e5a306ba9a9c558a799f5aac4a25c9f6c16c2f7225865dd1acb69b9302",
+        "transcript": "103bf215171fdb4b4b9e88b5c659bba8b9af39ea9bfa3bc6f67e1e4983ff83c6"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8219",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Quantifying Data Invisibility in the Global Digital Health Monitor 2023: Geographic Distribution, Socioeconomic Correlates, and Contextual Validity of Maturity Assessments in Africa",
+      "topics": [
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/quantifying-data-invisibility-in-the-global-digital-health-monitor-202.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8219"
+    },
+    "abstract-8235": {
+      "content_hash": "47bc17a749fc6ff42b7c5f10783a62c873774147914e94f1374e16de370ad7b4",
+      "date": "Wed 2 Dec 2026 · 20:20–20:25",
+      "field_hashes": {
+        "date": "a0440a7e7fb6c203c386b351fb62767a9f3e42ba743d8353f2c7f49315d1afc1",
+        "questions": "5bf7e12cb3413e73c7a839f2a5e8c2219e4f646b625f5e821be9219498c17f41",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "ab7321b8c809f46d950bb6f75ca32a302345fc4db1f4926da88b5576fb6b47ac",
+        "summary": "762f429b64709ee737a03947f0728bfdcd1a86ced0d03e2ed6244c4d7558be00",
+        "takeaways": "69b174f1f094a59ff3ab2f254d654155d102c2651627a478acc52e656aad28e7",
+        "themes": "e7ac97333b4ad449680fd36a8c278191d78529e6a63fef690f6ebf3d28c0ddbe",
+        "title": "b529858bd78811077d49296179e4811d08dd33fce482ce041e3f6754fc432e17",
+        "topics": "1aa19f093bec06ea11df67f665747ab7fa944b64d83be32be8d9a3682227ada5",
+        "transcript": "88b6ff5c279f7b2d99d1f24055e82a885e9f3e8241819e9bc47180c089831fd8"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8235",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "From Global Evidence to a Co-Designed Competency-Based Curriculum: Strengthening Health Workforce Capacity for Responsible AI in Health in Low-Resource Settings",
+      "topics": [
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-global-evidence-to-a-co-designed-competency-based-curriculum-stre.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8235"
+    },
+    "abstract-8259": {
+      "content_hash": "6a034429bf99042f773d25871bc35d91a518f471da93038c2b125bd1f130a863",
+      "date": "Wed 2 Dec 2026 · 17:15–17:20",
+      "field_hashes": {
+        "date": "6c7ba84e4438d487d88bb188b10ed55bd7c864015be597fb36980ebe90a69213",
+        "questions": "081aa476fa6755fdd26cb558b144cbfb2a9c427a1cc45704679463dcc8848b7b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "3e7ae8bcd3f68fcc2adc9487123b3185d398731dd57f10c41af024538ad7fb90",
+        "summary": "f8963db3077e7390ddd220f13072b27f5974d6ccfa1ed4bbd7df812000695d6a",
+        "takeaways": "eb4e7bc628f77e33529568d4912ca80a779ef92878bd4452f9303f2099ebf335",
+        "themes": "63d3d7d4fbfebc750e7d2a36a7d2945ec28781e16fe6443fcfe2876b40be2373",
+        "title": "3904e14febe9bf167b30fa4ff7c6101f145c3d51a8baa34bbf03089bf2132ef7",
+        "topics": "6ad318e3244ba5732e974cf9c0c36ba0ff2f0c3679614ffc151ba91bb4bd3eff",
+        "transcript": "61d96b4d3cb3a0a35acb779329f6af343af584bd0f2f1cbb4dd3fdc3f4e12e36"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8259",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Building Interoperable Clinical Decision Support Systems within Digital Public Infrastructure: A Roadmap for Scalable Healthcare",
+      "topics": [
+        "Interoperability & standards",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/building-interoperable-clinical-decision-support-systems-within-digita.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8259"
+    },
+    "abstract-8308": {
+      "content_hash": "831e72ab6f903904e2da9fa4d483521af0bac0f4d91a0cb838bd58d33dccec1f",
+      "date": "Thu 3 Dec 2026 · 18:45–18:50",
+      "field_hashes": {
+        "date": "ac158d5793effa8bab4af719dba65b7737b3f04d35ac36d07b54af4d6fa51812",
+        "questions": "7b57b0e6e5ac979f951c8f2599cba1d1d7cd95b974ae226660a72a2844634061",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "7707fd1c90f9d623ea39dad26ca71002e921c564e8266e9c2f3d9e18b02d94a7",
+        "summary": "96d4a692eb8e726cf39703007933def15e10401f8941ab7d0485a20a7bd0fb9f",
+        "takeaways": "23c69f99d308217721b0f231686c02618f9b98ed30b983e6e173f2df6cfcefb5",
+        "themes": "96ad2c9003eda7661e625f2d1c868e6dae89a79706e6b9814f92d7418eca0edb",
+        "title": "cd36b73ca6cc43cf541ceee0dafad222107fee3ce615dfccaccc58b837daf220",
+        "topics": "7fc92922b3ebf9b8317413128accd2a3338ed5da3d46c4fce428456aee4e6fc9",
+        "transcript": "08008f0bac9bdbd452bfdd26221009ba3de2db91fa8b53df2aeab141439980a3"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8308",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "The Excel problem: What 15 years of digital health investment didn't fix",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/the-excel-problem-what-15-years-of-digital-health-investment-didnt-fix.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8308"
+    },
+    "abstract-8380": {
+      "content_hash": "4c086ff9dc606ed2d3a4e1d13b5e6a03c401b6c120d617262fea53a7c10fe3c2",
+      "date": "Thu 3 Dec 2026 · 20:10–20:15",
+      "field_hashes": {
+        "date": "82fe371edec7ca0eec97a8485193f05b6da226b160ed253b0768b1b7c3a12663",
+        "questions": "cafb3c1eef5fe7ad57dd77e57aad01e350b3437d07db97bfbf9cb84eee94c3c7",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "4628ea5b9a58a213847d6b1fc82001e53a3f5606a29f51d390c6384c768de93b",
+        "summary": "5c34f79f84ff09c6ab1c5e301e78679ad346ef6337c9dcb7b3f69cb943333ae5",
+        "takeaways": "9d4656ddf26cd2da00eec1834fcd76dc372ebeb454ec412b85806f4521e98973",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "c02096f380c67060044e9d00cc12a6d12f46e2025df6270b7fbfbc4fb84963b4",
+        "topics": "33107a3a9bd2f242386bb10d3c07d2c9bf79fc836ff75b87b7e964138471deb9",
+        "transcript": "dae51cba1c7d53410ab6b91a345d1e29f97e00c2eb3b271b2c3871579d818ab8"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8380",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "Data Curation, Not Model Scale: Building a Culturally Grounded Clinical Knowledge Base for Substance Use Support in West African Pidgin",
+      "topics": [
+        "Chatbots & generative AI",
+        "Mental health",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/data-curation-not-model-scale-building-a-culturally-grounded-clinical.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8380"
+    },
+    "abstract-8384": {
+      "content_hash": "fb7c485b17ec15d19cd9c4cc733785903baf15fd3f57627ca3d57a841d202b42",
+      "date": "Wed 2 Dec 2026 · 18:40–18:45",
+      "field_hashes": {
+        "date": "48b8ff227e1d3431a092ddeab26294e30da10d78af770fdd5ecd81cf205945da",
+        "questions": "c3928a5875105253ae6805efee81b662e1b7260ca71f1fd21b6133abf0148337",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "93a95011c220d3dc6257571c0a8d57f43a8297b631ae49034f777f6fbb264cf6",
+        "summary": "4b00228866c0b3760336ba6b159e074b048b5c1a040980cb179d8bef9e932bc3",
+        "takeaways": "25e69f2a6b5d74dbd9ab043d627bf34639406d6480302af91c2c51db05a56367",
+        "themes": "6b0cbeaf3c57de00a8600f15905d6745b469627a1d70d34ff57a632586f6a9b8",
+        "title": "7c2e7fc45bf30257e172737a6b40b8204b99786677624a786f10f8bf2a2202f3",
+        "topics": "45620d12cf45681a97364ee5cfbca82eec5bbdadc1724609e2422bd7d00205fb",
+        "transcript": "46a21c3afc57bd86dc3a510910ad4c268cbd9798e3085b6a0ea3894a37e3e74b"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8384",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Women in Business, Women in Technology: Bridging the Digital Divide in Community-Based Pharmaceutical Access in Nigeria",
+      "topics": [
+        "Health workforce & training",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/women-in-business-women-in-technology-bridging-the-digital-divide-in-c.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8384"
+    },
+    "abstract-8509": {
+      "content_hash": "550eefc0661df5e15fac3ac4453f881153a0683aedff09f01f94da3a72a793d2",
+      "date": "Wed 2 Dec 2026 · 20:50–20:55",
+      "field_hashes": {
+        "date": "ca9bec35719b9259b1f471fd4bdaa92f0cb8b70dbc34f2b568d741bfe8490fda",
+        "questions": "4fb8c7586a292a1734e0bf25a26a50fe83131408081368aaf4f08a18e07f622e",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "aed91130825445e9614fba0cf479fdfa70ef7f0a3ce013a4d19e7e417e0e7b00",
+        "summary": "636809a667271d214d311b0ca0a1e6288f60a9d21a4c2dc2b884226f5f837855",
+        "takeaways": "15f7d4ec3278b41fb12418b41a6a94b9c0798f1c319ee5c1e1fe2f6458964d8e",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "d34d724ff68e6c2012625bdfb1a909cf4422a7a6bc9def9bc63b3217ccd89e44",
+        "topics": "4aaff4563307f59385b17f2dd3db85108ec3158dc77fe470b25e579fc621d744",
+        "transcript": "dc8fd0c138f5653878db6ca8a0c2e1d9ba84f3ed92db2811065095d709b6e4e4"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8509",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "Decoding cardiac \"languages\" with large language models",
+      "topics": [
+        "Chatbots & generative AI",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/decoding-cardiac-languages-with-large-language-models.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8509"
+    },
+    "abstract-8528": {
+      "content_hash": "aee47a8b3593067833b7690d79c7068cb151afa72e91a97eae523517c2e50452",
+      "date": "Thu 3 Dec 2026 · 17:00–17:05",
+      "field_hashes": {
+        "date": "86b2c9c8a7d9d663ae53aa323edb5d27b5a32c75ecd85249777a114e18eed6e5",
+        "questions": "bed49a429631fe3e552871683d75343904995e1c86ba97466a824a7912898ffe",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "4a1b596073c544f804248f976b54282cca89c511086862c69201655e20b0de54",
+        "summary": "cd69402425cbfb2301418418d4ee346d3bf93d2119eeda42d8b2610fee580eb4",
+        "takeaways": "67f21fc3837c33e55905b5d44c71943e24042b9209f5479ab41af10fb1f12090",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "ef0b465e11aba96f608b4fff8cec94fe36622d0cfe80071ac6246c2d4febaf01",
+        "topics": "702d321a5affcab53ce3ad519affd959a28527e448d8a31464f9a3b1e0a8ba3a",
+        "transcript": "f8678a64f4a282ab9e5b058089dbe551479fba3d1a47808bdd7bc6c0533d7914"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8528",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "‘Phone Wali Didi se Poocho’ (in Hindi it means ask the elder sister): Integrating Generative AI into Community Maternal Health Systems",
+      "topics": [
+        "Chatbots & generative AI",
+        "Maternal, child & youth health",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/phone-wali-didi-se-poocho-in-hindi-it-means-ask-the-elder-sister-integ.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8528"
+    },
+    "abstract-8530": {
+      "content_hash": "747ae58c146b5b4729eb2e550f4c603d87b78e868dfa0e4fea3a07b3df614292",
+      "date": "Wed 2 Dec 2026 · 20:55–21:00",
+      "field_hashes": {
+        "date": "ee39e1b7fcce7f50cbd584286ec0cf31f545e0792764059b3748b49a72599b0b",
+        "questions": "63ae14509395178a8a53190e13672cb42fce8b8a2070691358ab635e7430b8fd",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "99d1dfe3245c422b6bca26d1d2b3b9cc9cf1a5f2632117d1af5eb1f519a88c11",
+        "speakers": "6cb42dd4f2548d5c6833ecd632f6ed67bd9ccf2f1b0f994016f3ad4a7463b8c1",
+        "summary": "df2292871403ab6f08351bb59c1840d591e8b4e37afca091209063ac6d0fb54e",
+        "takeaways": "3d41b2b6c849e706fad6c30b0c8894a26ed7a60b974fb82aeddde15cebd2558f",
+        "themes": "e7ac97333b4ad449680fd36a8c278191d78529e6a63fef690f6ebf3d28c0ddbe",
+        "title": "5f0a0200021bef2e53d3ace758d67dc7a6f1ef8642b67690cbd013634a96b458",
+        "topics": "7881ab92b765c3ad7c46a394806cb13aa6a858e6b39c08d23a835d2a648891ae",
+        "transcript": "09d9017d66f2f9308bfdb9df32dbfa55604889e1ec9d2d6632918312a14b03bc"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8530",
+      "recording_url": "",
+      "regions": [
+        "Middle East & Central Asia"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Bridging the Maternal Care Gap Through mHealth, AI, and Provider Engagement: Insights from the GAIN MHI Experience in Lebanon",
+      "topics": [
+        "Maternal, child & youth health",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/bridging-the-maternal-care-gap-through-mhealth-ai-and-provider-engagem.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8530"
+    },
+    "abstract-8572": {
+      "content_hash": "f926e1f6cbb5b841bb0c363b326e237617861d57dc47b3302985ed11afb19e2e",
+      "date": "Thu 3 Dec 2026 · 20:35–20:40",
+      "field_hashes": {
+        "date": "5d265b44a1dfb1a6b6f55caa1fd5433165b297044e58298709f10942fd97ee68",
+        "questions": "62253d518a2efc8011084fd091e41cfb258b952f1ad9396842bf0cc108e553bb",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "9e2fddb917ab1806ea59f6fc17173aed8a3b1617f83015300762f388dbbbd04c",
+        "summary": "93230eeca6c7a380dab232d51d320c800899f87455d9eae4918a2120adfd1074",
+        "takeaways": "144f64b21a59a153c06d97bbe57a8c52e89c662b8766c81203499e85fd2efc50",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "51094845df220595130bfa2b7dad739bf7c296b5fd8020f35206968feed87ec1",
+        "topics": "79119b9d1d20bd850558ef47f43a92d8ee484854d7d662dd38c1218e53965aad",
+        "transcript": "df0d4d59d6ace75e70b270a8420db3899b1a955faea63658e475325ad5e084de"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8572",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "AI Is Listening in the Wrong Language: How Lived Experience Fixed the Dataset That Clinical AI Could Never Build",
+      "topics": [
+        "AI safety & evaluation",
+        "Mental health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/ai-is-listening-in-the-wrong-language-how-lived-experience-fixed-the-d.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8572"
+    },
+    "abstract-8574": {
+      "content_hash": "580e563014c8c9a79282e9b768864ea321c528aad6b0ef731ed443d6a142528d",
+      "date": "Wed 2 Dec 2026 · 20:10–20:15",
+      "field_hashes": {
+        "date": "0b742bb92f9b1f8cea2f2518b5f85780767e3362b1502ba5b49d060d8e3d50ed",
+        "questions": "a5a93dc5d6b1fd3de418b74026fa7776d3188c15bedcaa701a6665709809417b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "e336f7ad23ab04dcea4c5963f8bc965e88c67ec9bb5b0247b656b2a55107de47",
+        "summary": "00b2ea7a033474dd1cc3e437cc3e14338cc3f879d478a747300c625d390db324",
+        "takeaways": "da14b6168d005c2f61427385f7b9924872ecbbc13384b2ad830fdac13319c624",
+        "themes": "fbd6db1417de0a77758d263511225ee9c0ddeaf24d49054fce673ba57c8b5563",
+        "title": "358019903e0fbea85174fa9116f03a81b4ebcf2e394ea35bfe1119217382cb11",
+        "topics": "27100442dc0c606d29d3c2b0cd5dec6fd55e16b3762ed776cc2c41a9d57b1caa",
+        "transcript": "0922782d2a4f189f8ecf13db7161a6f787b54e7e7f533059304345cb1c699a5e"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8574",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Climate and Health"
+      ],
+      "title": "Integrating climate data into a digital emergency platform for maternal and newborn care in Kenya: what a null result taught us",
+      "topics": [
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/integrating-climate-data-into-a-digital-emergency-platform-for-materna.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8574"
+    },
+    "abstract-8623": {
+      "content_hash": "bc794d2c543e2806ebdc56f79e31248c3fafe2e7ad357de2b099f4eb519531c5",
+      "date": "Thu 3 Dec 2026 · 20:25–20:30",
+      "field_hashes": {
+        "date": "580ce60c6cf367cebb759ef067788cf69ba19cf3d6b819c524159a40f599babf",
+        "questions": "9d26b8cfabdbf5c78a0d6e197fe9121f2ee3ed31198f7ac35c695b1e531c95f6",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "b596fae467ca69c51be5d261325381a3781ae64244a5029c53d9756e5e22d903",
+        "summary": "29ce7e8b8482570b9faaea3be3ac4ecbdaf8b32ee1ae8d0130ddb3a0093c21d8",
+        "takeaways": "f139b07ddd4d1dd880f00cb71a384b6931a18d1a04095d1703e1b9c61b89f11a",
+        "themes": "96ad2c9003eda7661e625f2d1c868e6dae89a79706e6b9814f92d7418eca0edb",
+        "title": "badd6d8655b43f475728aa8f610ca2889ec2db889af0b8cfeb239d10ad653466",
+        "topics": "8528507f3ce6b9cd001985acd236eab77b90ff30c5b3195489bdf7c9febcc11e",
+        "transcript": "60f627f9e1f4ec7ecac8da66ee82e973ddcb18b72e8d879e221e7edc1505e0e6"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8623",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "From Registry to National Digital Infrastructure: Twelve Years of Scaling Pakistan's Electronic Immunization Registry",
+      "topics": [
+        "National platforms, data & DPI",
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-registry-to-national-digital-infrastructure-twelve-years-of-scali.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8623"
+    },
+    "abstract-8638": {
+      "content_hash": "3bf0b63d63295a5ec8e0cebd1491b792ee42e10d62790cf970e7d9ca46401e1e",
+      "date": "Thu 3 Dec 2026 · 20:50–20:55",
+      "field_hashes": {
+        "date": "92cd3275584434c504485c11448cb26abda39aa6a002532039596a2644dcd3c6",
+        "questions": "e345761dfe6ce3c7ec362e3eb83bd0b2f234cd44bcebbcf8dfcf2c85b64d42dd",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "82b3653372bb06aeb64342b5a65bbaafc03fcd0fd3965f08de8c4a29da1cbcd3",
+        "summary": "cf6500e9d697a81e5c5724d56163362b942bf4b01433582ddcfd188270a8e468",
+        "takeaways": "ce5fe4e8d041022a7bdd21d76745943af74b45825e22bc7607a5eed85c2b0dfa",
+        "themes": "4af0d9f926ff394b03b3210589d15d94cf7200b90910dadf6690c5a132e4f19b",
+        "title": "7c318f10e1a00adadc287b7dbedb1ab9481d2bea270c1dbb3343a93dab7dc531",
+        "topics": "6ba33f26543dcbfc5f1435681c148acf3b6152985cafa7fe84818c83fc32a024",
+        "transcript": "a8103eaa13ebdfc9a8495e0d66e0e7a8f806ad01756d8cdb2cff4049813a9dfc"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8638",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 2,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "From data quality to digital health intelligence: building a community health data ecosystem in Burkina Faso",
+      "topics": [
+        "National platforms, data & DPI",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-data-quality-to-digital-health-intelligence-building-a-community.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8638"
+    },
+    "abstract-8709": {
+      "content_hash": "361735c1e7b58f83d7dd6278131cb6fc16f2a2f6fac3adcfbd6e020a88fa181e",
+      "date": "Thu 3 Dec 2026 · 20:45–20:50",
+      "field_hashes": {
+        "date": "2c991c3d10db0ab26094f6932a65882807be96f989e101b126348eb81a9a9fb3",
+        "questions": "3dc82b14e0176961b03a244b809f8dbee38bce1327c7a86f65d683a69d1bd74a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "6f66a1fbf3db954d993e4d4b6478f743356f7acd44524f291ca50dad5ce200b4",
+        "summary": "aa0c457e495db10dc0a505d1e822e625f25162602aa2939f63d8f863c4ee8f39",
+        "takeaways": "da1c4ccab19def0219cab7c5f0fe7fdaa2b05a84aadfb1d42ea62cf68c4043df",
+        "themes": "820c7b29a6c9c8d3407c5c71b2bce465805ae1b413c4c5685432ffd12af2d1f9",
+        "title": "0e22baf531be8999e652325fdd3b407c2d19198a502c4a9703849cd843f2aefb",
+        "topics": "79119b9d1d20bd850558ef47f43a92d8ee484854d7d662dd38c1218e53965aad",
+        "transcript": "e5df050c2f79148fface3c7e9eddee8cb30204e8da65239bcb4cf4bcd10803e2"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "abstract-8709",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "AI for Health",
+        "Cybersecurity, Resilience, and Continuity"
+      ],
+      "title": "Securing the Signal: A Threat-Model and Safeguard Architecture for AI-Driven Trauma Detection Systems in LMIC Health Settings",
+      "topics": [
+        "AI safety & evaluation",
+        "Mental health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/securing-the-signal-a-threat-model-and-safeguard-architecture-for-ai-d.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-abstract-8709"
+    },
+    "building-ai-native-health-systems": {
+      "content_hash": "20ceafa975513583a7edfb23f5f0422152b338d9d92c77f2e8f3b190012948ed",
+      "date": "Wed 2 Dec 2026 · 09:15–10:15",
+      "field_hashes": {
+        "date": "565df6e6f9359a803fe077696a785b1cf80bb9860d9e669105d891785370a14f",
+        "questions": "d2e9ef893e44d894c4d8ee42e20458b9b281091183cb26b04b6912f8cf400259",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "dc471e8d01783fda8fbbfb2b5315a5d8e39ead9980155b3cc7a44fcc12cb4fc4",
+        "speakers": "1f244dfc6d3c475c30e278625daa4c464a3e1a17aeb78fb6a55dd9726a8a2ad2",
+        "summary": "9c3879b561eea28c985877e5cec11aedad0ee88d08697dc7d7794508227687ff",
+        "takeaways": "4c2ffa19a5fc889fb08e1d8f889a1f18b5bcbbda8d6cfbdfb4db518bee94af48",
+        "themes": "e01c7b9558ba9c09a6d29d27c4abf9bdf49aee4b0192c91957bb5438a87e1a7b",
+        "title": "4eff9e14d1469402ecc03647a69e6d8fbaf9dc64de691e75d8a59dbb581084d4",
+        "topics": "6ba33f26543dcbfc5f1435681c148acf3b6152985cafa7fe84818c83fc32a024",
+        "transcript": "31ab44d9e220a980933d249ef85c9bdf3f688ccb718d8f96613722191d214b11"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "building-ai-native-health-systems",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "South Asia"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Building AI-Native Health Systems: Lessons from Rwanda and India",
+      "topics": [
+        "National platforms, data & DPI",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/building-ai-native-health-systems-lessons-from-rwanda-and-india.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-building-ai-native-health-systems"
+    },
+    "s74": {
+      "content_hash": "e813e9f4ca030a997ebc285dd03acc79b319c1dbcf3026a354d5d9d90d54ee3f",
+      "date": "Thu 3 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "d97cfa31fc2a6d6a676386a519737eea2b234edecd80583a93388d28b500b4cf",
+        "questions": "7441eef8f56cd7c69312fea8083b29206c51a68a39969be1313b4d7b8c6518a1",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "2babca99108b9e842702b5cf14ac1127ccd3ce0967ed18bbeff73024fba4d052",
+        "summary": "52f467b689cc8d11c3c32233cef6182ac5552328be893bf6b8a0b76a77d6f05c",
+        "takeaways": "8d5f73cd3a6003bebd9ee9cd7a50d29535b215f6a26cfc603c1e94e458f1c4df",
+        "themes": "9da47d1e019c1e9b1075842db1fa2f63e37b4cdba02dac3e89825029f07f34e4",
+        "title": "620d9020d6f09ba205c401f9a1c7fcf964f579bbbee75a50729e94d3c126dbf4",
+        "topics": "8d7eeb41139cf976eb409eee0717f4eed03665ef179ec736e6f7a2c1091def14",
+        "transcript": "fb9e8e5ade4c68d6591a8bd192178302cea18f49601a2bacd931973c452d1a15"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "s74",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Financing for Sustainability"
+      ],
+      "title": "Market scoping and impact modeling for “best buys” in health innovation: an interactive workshop to validate top innovation priorities",
+      "topics": [
+        "Financing & sustainability",
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/market-scoping-and-impact-modeling-for-best-buys-in-health-innovation.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-s74"
+    },
+    "session-a-human-centered-framework-for-evaluating-voice-ai-for-healt": {
+      "content_hash": "9d139b6a7dfc6448e74e81cd4b6124deaf22c36e5488894dfe44af01c7ac57bc",
+      "date": "Thu 3 Dec 2026 · 22:30–23:30",
+      "field_hashes": {
+        "date": "fef33eb5056c2c4e64d61c0c53ac3b85867e0b86963f88e3dfcb7d6574837ea1",
+        "questions": "24a58f8c4f41a1f2884e057e4352f7a35cd2dce030479b5ef40654f5decb7e92",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "362a757bfd67fcf61dc841701c37e67ce13a6cb928baf1f525bb18397a90a714",
+        "summary": "d22109e15bc48e60fe1949bcdf76b68a382827e648bb3d670affe67f41d41825",
+        "takeaways": "5848d99414658f630a55730cf573d69b97defdad52c5d90db4ff131f5d65adef",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "e932c3d42bded589388d50a4805c3047a2fc8f0936c27c7dac0a285535f71451",
+        "topics": "844a0772cc39af5e7b871de5e040ae9deda85db6f3087564f7be5e8aaae8f2c7",
+        "transcript": "fdffed581a9ece3a9e22826ec720cf371eb2069b805195f3c72ac74151018815"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-a-human-centered-framework-for-evaluating-voice-ai-for-healt",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "A Human-Centered Framework for Evaluating Voice AI for Health in Low-Resource Settings",
+      "topics": [
+        "AI safety & evaluation",
+        "Chatbots & generative AI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/a-human-centered-framework-for-evaluating-voice-ai-for-health-in-low-r.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-a-human-centered-framework-for-evaluating-voice-ai-for-healt"
+    },
+    "session-accrediting-the-future-a-cross-country-dialogue-on-pharmacy": {
+      "content_hash": "192ad7074b63eab6ae50666b5fa254d57032c8c3dd82fcf50c38e404427ab020",
+      "date": "Wed 2 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "f7992713edd511e1682486e8764186b919d0c50bd0712889da45eefa6273eeda",
+        "questions": "64f89bc238dcfbce14e0c69992b60807d51a6ed2880873358d7ceaaf6db079bb",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "65593f0c4d9f9722c5ff546c328935179ced56137c8a1d477b73830ef40d50ea",
+        "speakers": "40fb3c015609762aa013363ce82a6aef5f5f4a9474e64058b0f18577fe01ea37",
+        "summary": "d9781aa6de971f2f8888b0206b3f56a3e0c50368f82606b1fec068d0215ab3c4",
+        "takeaways": "336468ac6df987df584e5b66c224b1f076ee14c82edd16d6ccb04c7f1c3e3f0e",
+        "themes": "da92f9cd001f80c7062075aa78b6eb4d53c0528154f7371d030af18492d48623",
+        "title": "c681928770a1dfa8c24e9c45f54e1aa88c485cc3131172b72a91ef178547153b",
+        "topics": "1aa19f093bec06ea11df67f665747ab7fa944b64d83be32be8d9a3682227ada5",
+        "transcript": "6f5cb53d5f2c3694e6dcc88fc9bf5195dceeef6eaf325df65a90d7a2041d1164"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-accrediting-the-future-a-cross-country-dialogue-on-pharmacy",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Workforce Capacity and Leadership for the Digital Future",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Accrediting the Future: A Cross-Country Dialogue on Pharmacy CPD Policy in Asia and Africa",
+      "topics": [
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/accrediting-the-future-a-cross-country-dialogue-on-pharmacy-cpd-policy.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-accrediting-the-future-a-cross-country-dialogue-on-pharmacy"
+    },
+    "session-advancing-data-sovereignty-for-equitable-digital-transformat": {
+      "content_hash": "98664a8df8e22eacc9d88e9f0b7f90e63b562dab071a0fe6c4bf97efba4215ba",
+      "date": "Thu 3 Dec 2026 · 17:30–18:30",
+      "field_hashes": {
+        "date": "40c8cb96da62bafc44eef7bd6be1917a4518c50a951b0fb034429e7bb1415b2e",
+        "questions": "7192c862ebd349f70979c53598ec56f1394f7bf3c8a6bacfd1c53783b518e612",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "5c435a5f98d0032df7fb678c874e333fcc66b9cbfd3b7d256c69c72339426c00",
+        "summary": "b5330d9c80eb99b9d627fa4f356ea98b636bf4f72bfc74b667867d123f696684",
+        "takeaways": "a50cb28376a15fd64f6f9a890aac3e3d83ea245f03a1a4d4edc1c48157403dce",
+        "themes": "e01c7b9558ba9c09a6d29d27c4abf9bdf49aee4b0192c91957bb5438a87e1a7b",
+        "title": "312fd2bda6ba2b240bfff33083ac2a2c6a3052369b39851dea726367d2260a68",
+        "topics": "df0437e5a306ba9a9c558a799f5aac4a25c9f6c16c2f7225865dd1acb69b9302",
+        "transcript": "fa28d4e3351dc9f520b8ab0792b1d1dfe567201cf8ed32421a1dddf394090b6f"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-advancing-data-sovereignty-for-equitable-digital-transformat",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Advancing Data Sovereignty for Equitable Digital Transformation in Health Systems",
+      "topics": [
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/advancing-data-sovereignty-for-equitable-digital-transformation-in-hea.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-advancing-data-sovereignty-for-equitable-digital-transformat"
+    },
+    "session-ai-for-mortality-surveillance-and-crvs-strengthening-mortali": {
+      "content_hash": "ca26f35b12839fdfe5d14a7daefb822235eafad60073de4e3aca7eba199c01b6",
+      "date": "Thu 3 Dec 2026 · 16:15–17:15",
+      "field_hashes": {
+        "date": "0521099cb348b29e77e9225d6ff7a01065d2f10f2e73f50ea36ae20cd660af55",
+        "questions": "b2f2ad9f90c7a846d943cc4c15cdcf1911bf5a2b206c4afd1c3a8a781e36e582",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "903e81012e7a897f3cf48e299578a6ae85cfa21021d34692d91eee1594e03762",
+        "speakers": "d665bf22c4faadeace0f4fe0c21e193fdcbbf3fadf7df33654f5be6dab517aba",
+        "summary": "48f5a3e363d8902a214f4e9bae8a06e76c79bee116bba58a92a0b26c4fcdcac5",
+        "takeaways": "aca61cd228a2aae7b6fb016cd10e98d47fcf90d56aa70346353d9cb3be4c23b3",
+        "themes": "0ec42b395a265efdb243879ffb25eee4c116a2071dfe61634de04760147b5e39",
+        "title": "87498f7d949effabfdb7f912d4828eb0cf56ef3d13b7f9b9d759d3f5a1632fc7",
+        "topics": "f28730e62a4a86ea88fb3998345ac228cb1c857d90f48520fe1d26686c88d5ac",
+        "transcript": "bb5a22f990c3136ccdff9cadf3067c58f4a9b1ec4015bd7fe6363bab5c1ba5fa"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-ai-for-mortality-surveillance-and-crvs-strengthening-mortali",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "South Asia",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "AI for Mortality Surveillance and CRVS: Strengthening Mortality Data Across Africa and Southeast Asia",
+      "topics": [
+        "Disease programmes & surveillance",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/ai-for-mortality-surveillance-and-crvs-strengthening-mortality-data-ac.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-ai-for-mortality-surveillance-and-crvs-strengthening-mortali"
+    },
+    "session-beyond-the-pilot-establishing-evidence-for-frontline-ai-tool": {
+      "content_hash": "365d0295b281d9551b4f1c7724ec5d96a0655e354e15fb765a6609b004ab6382",
+      "date": "Wed 2 Dec 2026 · 08:25–09:10",
+      "field_hashes": {
+        "date": "32017fd62275f2125a419fa25bc4227f5ce4c52d7982d612785f6fffc71a8fe8",
+        "questions": "f3a8881abe9c3a2515578b2a60cadaaa4454f327bf75ed9939fe61eefee06c72",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "91939b2dca3c0c9659511fd57e9607a115c0acb1c66388e7bc4d367c021d2c05",
+        "summary": "7aa2ee07c6846676b2cc8c173f81e92a05d4ea9722a801f08dfc66d14f3d72db",
+        "takeaways": "1ab7eb493b5084c5e0d10def4887d7dcf722fc335388d881b77471a0bc8f6937",
+        "themes": "4f2239da03492cc0f704b006efa8ae5fb0fc51a70de2e4dcc972500ba02a84b1",
+        "title": "5b5571d5afec396f8ddc2caf0d221ac717481c55bd32a66154641ea55a6220a5",
+        "topics": "01d88ae567674dbd28b479d29c09dde0548d56d7ae5d11a4d1f33c0d3d8fabaa",
+        "transcript": "073bf2a9cfe3cc3d360d35a0e980c03d45a2adbbfeddf48afc89264456df5637"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-beyond-the-pilot-establishing-evidence-for-frontline-ai-tool",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Beyond the Pilot: Establishing Evidence for Frontline AI Tools",
+      "topics": [
+        "AI safety & evaluation",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/beyond-the-pilot-establishing-evidence-for-frontline-ai-tools.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-beyond-the-pilot-establishing-evidence-for-frontline-ai-tool"
+    },
+    "session-bringing-mental-health-forward-african-ai-innovations-in-scr": {
+      "content_hash": "f291c0d376eca684b3d7228eab9e9f097f8f9903e1eaf596cbd60cb06ff3d852",
+      "date": "Wed 2 Dec 2026 · 21:00–22:00",
+      "field_hashes": {
+        "date": "3a26cd086a23d2bf4284de04409090240f3a6a978dd99669ac454694274206f7",
+        "questions": "1f1ac6345c0400a96f0dcc666f7762632256aec3113045481a8750ac3f2d10a8",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55439114e70ae504b6b1df19b6680e27f11d3a46b9ea9ebcb83497621f3ce54c",
+        "speakers": "60b9e1b8ff988005866a9ede52a4ee033242371ce9668add4a7f0e729fb22fd2",
+        "summary": "b30aadc9a3f9013dd11e5dc688247ef4fe4e24772a3d33fa971637635904380e",
+        "takeaways": "624a92eddac40746c3fee4863fbcbed2f3bd70161ce60e92d5d8c5c0b0e6575a",
+        "themes": "4f2239da03492cc0f704b006efa8ae5fb0fc51a70de2e4dcc972500ba02a84b1",
+        "title": "93ad7b4ac707e7d4f3c37db45ac4f454d9c35160c5f193b06857beff8b387943",
+        "topics": "9e9ae3d1aae2957ce4360e5d287771e6c57abd5cffcb2fa8235c82eb8793763d",
+        "transcript": "572545c87c3cfab6dceff5245744e1fe2630ec18925e96d046ffdd31a418a415"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-bringing-mental-health-forward-african-ai-innovations-in-scr",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "Middle East & Central Asia"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Bringing Mental Health Forward: African AI Innovations in Screening, Support and Care Pathways",
+      "topics": [
+        "Mental health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/bringing-mental-health-forward-african-ai-innovations-in-screening-sup.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-bringing-mental-health-forward-african-ai-innovations-in-scr"
+    },
+    "session-building-capacity-for-interoperability-the-aehin-community-o": {
+      "content_hash": "3ce4ee71051400bc0948f3439ee49e8c6b31a847edf612dd1c583df79999f604",
+      "date": "Thu 3 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "d97cfa31fc2a6d6a676386a519737eea2b234edecd80583a93388d28b500b4cf",
+        "questions": "f51179953eaea17037f91dc6f2a2445900011e4b69beca13a405e64582c9a20f",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "acbadc10a0f5636ed66635abb45233d5fd8706ffd910eeaaef464265fb0b92f7",
+        "speakers": "9b70299f97ccb528b9125c53406d1049a83fed2599e12618921082e4b606e983",
+        "summary": "10335261283fcbd3485d333d758297168336e5d8a64092df2b8f979702353d18",
+        "takeaways": "44a17fa9849706e90b9f65e95e1767f9bd9360d728387be2f7f59299ba62351c",
+        "themes": "e6b46ea86c229b6c93afaf24fbb12e6ab369062b0b3cfab1310206d012e77a7d",
+        "title": "d2c8db431f9c4228a62b8b0c0108454b11b684da675131ed7fae2d4119b1338c",
+        "topics": "a951e043158180fa352c5821c2c96f4f7349d2d6a805be2afc43fa463ee94ba4",
+        "transcript": "5680f09827d3aa481e3ae2258db7ceb5a9b3509f990d9b19e2f77ac8a6358eeb"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-building-capacity-for-interoperability-the-aehin-community-o",
+      "recording_url": "",
+      "regions": [
+        "South Asia",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Building Capacity for Interoperability: the AeHIN Community of Interoperability Labs",
+      "topics": [
+        "Interoperability & standards",
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/building-capacity-for-interoperability-the-aehin-community-of-interope.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-building-capacity-for-interoperability-the-aehin-community-o"
+    },
+    "session-closing-plenary": {
+      "content_hash": "4646bcfa2dc9409349ea30c3d594b581de8c33d3c71cbae3ed7a5c72b86903a5",
+      "date": "Fri 4 Dec 2026 · 15:15–16:00",
+      "field_hashes": {
+        "date": "9bad5c6ebb8f12d5fea607958ca93cac14ce8a1a0b04442aeb15a5dddfaa1e4a",
+        "questions": "40c1959b2365369c9a88595dbb6790136243bacceb95ac513f33fb1f984795e1",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "4abebbf14e177c1bb2c12406795eb9f5ac4747096f9e5447199e8ee3b3c2dfa7",
+        "summary": "bbe9b1d0eb863ff0832fac0d931d4a121a857a19336632bcbbd4f626df28585b",
+        "takeaways": "adc5c7354dbc947aa0b0c54788ba6ba62c24ef7a37144f6803a4bc5101e65424",
+        "themes": "cf061456e80c5c36f00cd033bf81f52fca4e010cfbeb2011e1f45096bca3a878",
+        "title": "1c38bdd3523da7ee8b4814cc589d5d5d7e3fb16bc8932d351affbc8567267ade",
+        "topics": "c471efa7fe53f2165e714b251d032735f8b49b0a54d235743fb3161475ed0856",
+        "transcript": "ccf40d36f4db85fb29de50a47d77257d0e8891e4ab8d29e0cbab72eedd0d96b9"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-closing-plenary",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Closing Plenary",
+      "topics": [
+        "National platforms, data & DPI",
+        "Interoperability & standards"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/closing-plenary.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-closing-plenary"
+    },
+    "session-cross-region-lessons-from-telemedicine-implementations": {
+      "content_hash": "fcdad0073c25baa0f9914a086596a4ccc824b1b5830f74fa1302d09c8ca86378",
+      "date": "Fri 4 Dec 2026 · 09:40–10:40",
+      "field_hashes": {
+        "date": "eca51e809da8fa5c2ad474b19c35b5a2c165510f1ce12394cdcefa3f085cbb09",
+        "questions": "c41e105596e38a280cb60e84328862d38cc57ab97c0c9779f415242e11783508",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "6929b37719d78de562442a95ff5352ab45172ff948d4c037bdbe4736d8bd9fd7",
+        "speakers": "d44b750afcde0bb1e99a783f7ab98d93ec4ea84a90891c770a73415aa1287c8a",
+        "summary": "77abaca6dc8274edae5f9f0548ae7758cee36ded8c0b66e3250ace2d6164b474",
+        "takeaways": "b442cc2a89007a9318f97d01c7e631edb0e5b2cd645914d959ac0bbda218e631",
+        "themes": "96ad2c9003eda7661e625f2d1c868e6dae89a79706e6b9814f92d7418eca0edb",
+        "title": "8c9afa97bda2cbf8ccd2361f324cc0be2e49cbb5eb84d9326a2e28e2ecf8a173",
+        "topics": "bb5025bfd52f42c1f5ac43adf2136799c23015285e6564428c614ba141027e34",
+        "transcript": "57fa207e9e687176316ddfa29ed17e169f5a156059a5fc13f482ef6131eb6607"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-cross-region-lessons-from-telemedicine-implementations",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "Americas",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Cross-Region Lessons from Telemedicine Implementations",
+      "topics": [
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/cross-region-lessons-from-telemedicine-implementations.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-cross-region-lessons-from-telemedicine-implementations"
+    },
+    "session-digital-governance-for-maternal-and-child-health-leveraging": {
+      "content_hash": "6d8b0c613e1abb2e94fe753b72e847b335986fe66627940ac236db5f6b8219b6",
+      "date": "Thu 3 Dec 2026 · 12:25–13:25",
+      "field_hashes": {
+        "date": "f4e57d527f14b1431968fe081587fd40de0561881d6cabfa5a40d249eb769ef3",
+        "questions": "848fb738b9ecebb570fc668abbb57c54d9f08dfa16205b2e10fa7259081dbe11",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "0345b7804b48916e9ed2ba63c87a8d432b59b7b149630cbeedfb1b879ed3121a",
+        "summary": "83fa84d95562b41aa8bb28af481de4e5bc3e2a98697dc7e7a2496e48a140b62f",
+        "takeaways": "4572ffc3c881629aedaa798050627599a5c8310f748bb2cad0dfd2b85e607c15",
+        "themes": "4af0d9f926ff394b03b3210589d15d94cf7200b90910dadf6690c5a132e4f19b",
+        "title": "d59fe2c22fd324f194c44d795434a77e7f42f7192cf0a1c658dc82bdd7759e0a",
+        "topics": "941d591fc940e5cfdf54282db8bb74d83e298daf18adee1b582e479c1140ff0d",
+        "transcript": "9bf9ed1938c262582534eeabcb2ebf65c57b99be81e6def20103f628e5adc14a"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-digital-governance-for-maternal-and-child-health-leveraging",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Digital Governance for Maternal and Child Health: Leveraging Digital Public Infrastructure for Accountable, Integrated and Scalable Government Systems",
+      "topics": [
+        "Maternal, child & youth health",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/digital-governance-for-maternal-and-child-health-leveraging-digital-pu.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-digital-governance-for-maternal-and-child-health-leveraging"
+    },
+    "session-digitally-enabled-primary-healthcare-shaping-the-future-of-h": {
+      "content_hash": "ec463f56f89d2bf58dc3e647216ea040376e037827a902958e8281ad0c211790",
+      "date": "Wed 2 Dec 2026 · 10:30–11:15",
+      "field_hashes": {
+        "date": "8eefb309a878f3648ca4f7d1851b887caedf2146be0d88055c3b4861730c4ca9",
+        "questions": "8faf568dd9984b5b38c357cf3f2d9ff710627d9c82e6813bab6e9b50c1bf00ef",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "5332ec5b1884c3025a8e50bc589f655ee750878c3b91f2834eeb689587d9dbe5",
+        "summary": "e7a62c66653cf4a6bed3588c76266f18df35584bb9f8a8ec595f3436956f4473",
+        "takeaways": "02fd9b038b0c4958d8c848159dc983c6aecfdd35d4487ff0bd057510277e6d27",
+        "themes": "9a129ceaf2a1349771e8169918115d85fe9ed77f512fea25564fc1559ca6df33",
+        "title": "4221cc3591758d0d5c09a589997d643ea5143585658689253c6445d0f4c13b3f",
+        "topics": "0eeed82182fe02ff4da547ffd8708ce36d9b23ae38363c844ba55b79d0c228af",
+        "transcript": "ecf072c3503b9b76511a917dee666e2d625eda944af6ab2229515291d472680b"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-digitally-enabled-primary-healthcare-shaping-the-future-of-h",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Digitally Enabled Primary Healthcare: Shaping the Future of Health Systems",
+      "topics": [
+        "Primary & community care",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/digitally-enabled-primary-healthcare-shaping-the-future-of-health-syst.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-digitally-enabled-primary-healthcare-shaping-the-future-of-h"
+    },
+    "session-driving-long-term-health-impact-sustainable-business-models": {
+      "content_hash": "8aa2d33a716ed55aa0bcec33692bf0ef54c79986303f05ee5b6b01e7c00ef977",
+      "date": "Wed 2 Dec 2026 · 09:15–10:15",
+      "field_hashes": {
+        "date": "565df6e6f9359a803fe077696a785b1cf80bb9860d9e669105d891785370a14f",
+        "questions": "9d4dfbe85b71ba1f41c1fcc59e90a8423bef2ba931f665ce29f1294574091d7a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "428099b3b7c3d8403e6bf408ef164f3fdf9335e4af1f083c049546afbce30db3",
+        "summary": "c748aafe12e73042c0b7d1302be1ab3701002291f89a13b9a32cb08875e8690d",
+        "takeaways": "0969d800b2b24e731749e004ded79736e364862104df4480dcd6fcf463c1599c",
+        "themes": "65da6d2d1502d2f9e5fb1ef64ddd5047fc5b1720f0288c891e7bb7dcd64bebb5",
+        "title": "2157a80da54e4b32205b586da7bd97ae9dd0c7faa9f72e74a882de5585e63537",
+        "topics": "1c2c4f95db05ecbebf2bf912eeae9f1f95429ce07986ccbef9c19e1869e9300b",
+        "transcript": "8c79c14d2f6ba7e10f60cc5ee01328ac55efaa8fd069ead7c57b5ff43b9c3e39"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-driving-long-term-health-impact-sustainable-business-models",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Financing for Sustainability",
+        "Governance and Digital Health at Scale",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Driving Long-term Health Impact: Sustainable Business Models in Digital Health",
+      "topics": [
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/driving-long-term-health-impact-sustainable-business-models-in-digital.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-driving-long-term-health-impact-sustainable-business-models"
+    },
+    "session-edge-ai-for-impact-bringing-intelligence-closer-to-people": {
+      "content_hash": "c1f0b157c5c7a1b53299c1e08307381294d316bc0af62eff51107c623a1f6e63",
+      "date": "Thu 3 Dec 2026 · 11:15–12:15",
+      "field_hashes": {
+        "date": "655bd4e6048f3f5c37a5b95db871afb1aaf770a2e0185b68358cf1c2fc21b1fc",
+        "questions": "99c84cbcb736305b187cbb6448e2b05d5eb1ffa62ce7ea95859d26fde84af464",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "acbadc10a0f5636ed66635abb45233d5fd8706ffd910eeaaef464265fb0b92f7",
+        "speakers": "758ff82d15b3b911798a8129ea49e74e94065a2b2c076194ed048036123d7c72",
+        "summary": "c13b99c02d0d994052cc38a07f1e137e83ba37f95252f92bb272ca9b627a84a8",
+        "takeaways": "53e46cf2938bbaa1f67d028cf84ed48a0d8b20a32c9c4be463e1f6c3e275ee37",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "b2a1d75196c61caa56dfa1f39262884b85bbd5b7072661341b9dab7becabe65f",
+        "topics": "bb5025bfd52f42c1f5ac43adf2136799c23015285e6564428c614ba141027e34",
+        "transcript": "e3f5168336f332a1149c66437cc64ecb7f0c3530af9c6e449e8e5c2edbe8bc3a"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-edge-ai-for-impact-bringing-intelligence-closer-to-people",
+      "recording_url": "",
+      "regions": [
+        "South Asia",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Edge AI for Impact: Bringing Intelligence Closer to People",
+      "topics": [
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/edge-ai-for-impact-bringing-intelligence-closer-to-people.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-edge-ai-for-impact-bringing-intelligence-closer-to-people"
+    },
+    "session-featured-lightning-talks-system-integral-global-health-sense": {
+      "content_hash": "ac7e91e9836a5dd67a941a7ca93be306ce2566d091d8d2777f94cc96a9207c18",
+      "date": "Wed 2 Dec 2026 · 09:15–10:15",
+      "field_hashes": {
+        "date": "565df6e6f9359a803fe077696a785b1cf80bb9860d9e669105d891785370a14f",
+        "questions": "e377034e76bf09e478719cbf0b0b42b7d45254deafe8fef471ba777edd60ce5d",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "6f41314e1aa65ec760956ce05826b7ef1d022e80832be5103798a772e37c6b4a",
+        "summary": "95dae6474a2682f150c0b9de5eba9772d39a70051d3edc7cc723a58ec71bf3ec",
+        "takeaways": "6433aceda17bb42ea99595e8f95a50a54652b70ef7a50c4507091b3c065da08d",
+        "themes": "63d3d7d4fbfebc750e7d2a36a7d2945ec28781e16fe6443fcfe2876b40be2373",
+        "title": "61199dba4bcce1de1456cb9eb0ffbaf185adba41167018f99886face61474782",
+        "topics": "5e3a31327f24a92984a34354b4a1f83a0de9f2d1e96ab8cdf31ecfb27175f3d6",
+        "transcript": "005f4add25dd7a7e01878c5bedd4afdf86bcedf39e05cd557b1db2caab162b5d"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-featured-lightning-talks-system-integral-global-health-sense",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Featured Lightning Talks: System, Integral Global Health, SenseCare",
+      "topics": [
+        "AI safety & evaluation",
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/featured-lightning-talks-system-integral-global-health-sensecare.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-featured-lightning-talks-system-integral-global-health-sense"
+    },
+    "session-fondation-pierre-fabre-lightning-talk-exhibition-opening": {
+      "content_hash": "1a2a99bbd9ecac48998bf5dc32e26be4fa1e1678c60213a79744e2c08e3db7b6",
+      "date": "Wed 2 Dec 2026 · 12:00–12:15",
+      "field_hashes": {
+        "date": "cd860172b0b7393f659b0fd95366610495b5585243011039664bc6c56422d4b4",
+        "questions": "23dd3fde408c289acdedaebe478bb050d18b4219ef43d11d5954f09cc5c6ac7f",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "e7c5791294deb73d308e53ea8f52ac3a20f981a49623e8bd30d9f104f17aee98",
+        "summary": "f8a2b9025baf9ce2de8bd769f51c5260b1be841f7caaa28fe3cdebfd39e6ed65",
+        "takeaways": "e1d4f572d96a5493bb9c264745f72832a06acb0ba4ac632308d9796dae77a774",
+        "themes": "6b0cbeaf3c57de00a8600f15905d6745b469627a1d70d34ff57a632586f6a9b8",
+        "title": "ddf4fc11339625d65a0afd7e532e10d32bb30c4dddaca14f9a1dee80790ecad4",
+        "topics": "45620d12cf45681a97364ee5cfbca82eec5bbdadc1724609e2422bd7d00205fb",
+        "transcript": "e1c810ab7730f28dd5852c10ae944f62932eeb6729dbcfcce3131652d3f24ee9"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-fondation-pierre-fabre-lightning-talk-exhibition-opening",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Fondation Pierre Fabre: Lightning Talk & Exhibition Opening",
+      "topics": [
+        "Health workforce & training",
+        "Primary & community care"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/fondation-pierre-fabre-lightning-talk-exhibition-opening.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-fondation-pierre-fabre-lightning-talk-exhibition-opening"
+    },
+    "session-from-black-box-to-open-weights-empowering-global-health-inno": {
+      "content_hash": "5fe0fe9f7219360a153a841ae18cdd50bb9e0f6b8ea7a7128c60c969f64f009e",
+      "date": "Thu 3 Dec 2026 · 12:25–13:25",
+      "field_hashes": {
+        "date": "f4e57d527f14b1431968fe081587fd40de0561881d6cabfa5a40d249eb769ef3",
+        "questions": "faad3a93c8fca73e9c91cb3ba399c8346573efceab35752f04729152b468366a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "b602b230ee6f5bbc11d2040b15747b4967f1485eac361fedc7194cc4078e45e6",
+        "summary": "ae916004b0ecca06327ac6507ef44ac76bc4e0e75a17033b7e61b4fb57e7a912",
+        "takeaways": "edc22e9c8c7286b843c97bdaffac8f67cf50e58a47cb348806569d530b527dd2",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "286386f01ac4d5b09b95d0647960480c7867851a89d017a9282e842939c65a3f",
+        "topics": "4aaff4563307f59385b17f2dd3db85108ec3158dc77fe470b25e579fc621d744",
+        "transcript": "18bfcaf22ae539618b0b0a8f3293aa0bfbb7db0820d5fac919585d33164d3a3e"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-from-black-box-to-open-weights-empowering-global-health-inno",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "From Black Box to Open Weights: Empowering Global Health Innovation with Open Models",
+      "topics": [
+        "Chatbots & generative AI",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-black-box-to-open-weights-empowering-global-health-innovation-wit.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-black-box-to-open-weights-empowering-global-health-inno"
+    },
+    "session-from-data-to-action-co-creating-climate-health-intelligence": {
+      "content_hash": "785f4fe3a2911547ce8c3b18eee935a28712028483ac2f71cb70cd9b94da80f6",
+      "date": "Thu 3 Dec 2026 · 21:00–22:00",
+      "field_hashes": {
+        "date": "429afea597b4c2538f6388a3cb43ada2cdb5be625417d22c2105f02faccdf3b2",
+        "questions": "6b6797c881451c45f7d6ae25bc8f3e3a57ad470efe62dc4709efac524c1ae997",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "c6729cc675053cd81acb80521def8c2096773bc4cfbb7b101e02172df05b20ac",
+        "summary": "c52cc914310af846eb74b9cacee675ff6904c71d00d313335203250dd221e38d",
+        "takeaways": "d46f767d0b7f29dbb2cf2efb119e715d176bbe241e56e3be1d7110c8fbe0bf65",
+        "themes": "1e58d0b4fafbfce039b214edfb48e675acad20a3ed1bf38298bfd828a5421a50",
+        "title": "9fc0f7e3726ecbba0d805e76569e8eee6a500ea2b6297f3df6a531aee900c4fc",
+        "topics": "1e91d68a54ecd7bafd3fa11f4f4d611c020eb0a95e8b3e9f392168e1cf1b1e52",
+        "transcript": "f123aebc59e64a8a48f81386b04b7e704a569fe618a91cb9c46749056507efe7"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-from-data-to-action-co-creating-climate-health-intelligence",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 2,
+      "themes": [
+        "Climate and Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "From Data to Action: Co-creating Climate-Health Intelligence for Resilient Health Systems",
+      "topics": [
+        "National platforms, data & DPI",
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-data-to-action-co-creating-climate-health-intelligence-for-resili.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-data-to-action-co-creating-climate-health-intelligence"
+    },
+    "session-from-fragmentation-to-ownership-malawi-s-digital-health-tran": {
+      "content_hash": "1faaf03aa3a6bd9178f3e6edfd9a4745d051822b5965c36289c4199827fa8412",
+      "date": "Thu 3 Dec 2026 · 08:15–09:00",
+      "field_hashes": {
+        "date": "ce6047b82df00a716cbf5b07d3b3d952268cfc8715d2e026ae842f8db9dcc092",
+        "questions": "0fc6b3278310900623203f861e10be7440fcd7efc621670ae6bef2516d821eab",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "fdeef053806a369e1f67279086182d3d66e6d5c8ca0047698a5281546cd22ea1",
+        "summary": "a300e876bcbe46e48a5f2c677d13618d047a7fbf56be66835f84b2f3c9fac7b9",
+        "takeaways": "e5579b758fa757678fbae8f1b382fb305787c8a3522ee808a3c1ddb4f1363731",
+        "themes": "f53ec8b783d40bf981e51a3129f9f0992a5b72a2e60f48c985b5dcfec4c3191c",
+        "title": "d4a0e0b33bdf5902c5513582d499bd74b657f6c77f64fb3aef7aeb6b7f6b6eca",
+        "topics": "7fc92922b3ebf9b8317413128accd2a3338ed5da3d46c4fce428456aee4e6fc9",
+        "transcript": "96e871905616bc439d9d6f3635d0f71c5b1a27916e97f4c91070fa25c8a0024f"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-from-fragmentation-to-ownership-malawi-s-digital-health-tran",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure",
+        "Workforce Capacity and Leadership for the Digital Future",
+        "Financing for Sustainability"
+      ],
+      "title": "From Fragmentation to Ownership: Malawi’s Digital Health Transformation",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-fragmentation-to-ownership-malawis-digital-health-transformation.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-fragmentation-to-ownership-malawi-s-digital-health-tran"
+    },
+    "session-from-framework-to-field-evaluating-ai-hands-on": {
+      "content_hash": "1f91fda87b3059572fcfeb537b6367291feaf0516c7c8da2dfeaecd175a60db4",
+      "date": "Wed 2 Dec 2026 · 16:00–17:00",
+      "field_hashes": {
+        "date": "6b59adeb873059c5caf2b5dde288e879647507bd788e2930a642dc2802963e81",
+        "questions": "e78475fcab934404d4d4fa0f92b3731d189b8ca3ebe32afcd95aba67e52d9494",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "d28d1d1db3a06b281c9ef05aa2e5ae05fcdc2968f5f7c28e2b58b6561c57bc5c",
+        "summary": "9e600d99dc9c79751dbd8a2dad65d5331f2a14367ef4ef902a03605689643fed",
+        "takeaways": "0a46f35d8cb6061d9bafe94fc59a5e6375bd3c3fb0043bc6ea1381de72692e38",
+        "themes": "3144b0b3318ce339a85c4b170d36443b9c60460d0703e6576d602f569a6fcafe",
+        "title": "ff93560f65a20680ccd57ac6bd09312bcedd2050d86d2e3278c494f98581179e",
+        "topics": "bfeafdc40cffdc33590b4cc40cdbc2c3aaa9d38459d9c497d7c24bae9038344f",
+        "transcript": "3d354bcc883c256e93ad2317d3c94c21b697fe165e76b5a3f8cbd4a4ad0cdb95"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-from-framework-to-field-evaluating-ai-hands-on",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "AI for Health"
+      ],
+      "title": "From Framework to Field: Evaluating AI Hands-On",
+      "topics": [
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-framework-to-field-evaluating-ai-hands-on.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-framework-to-field-evaluating-ai-hands-on"
+    },
+    "session-from-investment-to-impact-a-new-digital-health-and-ai-invest": {
+      "content_hash": "8f518133912fdcedc25a8f4d9f8ed0095b24efa3ce289629a20b8d5135bd42f6",
+      "date": "Wed 2 Dec 2026 · 16:00–17:00",
+      "field_hashes": {
+        "date": "6b59adeb873059c5caf2b5dde288e879647507bd788e2930a642dc2802963e81",
+        "questions": "100f484795ad95a6be0e224d994713e46b7d3d4f944f89506bdb533389df9c89",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "3f8e15f040b706bb16973819f57d8e93e19898adc6d4fe75f5977fe465a556bd",
+        "summary": "1135988f9ddaa9fbaee12dd43eac1f9e1493299589206690d8d8e889bd660372",
+        "takeaways": "2e4e88cb1d3f3f363302c535b8da50d0e1664c78dfeccc4c41cd921359bf7d38",
+        "themes": "f53ec8b783d40bf981e51a3129f9f0992a5b72a2e60f48c985b5dcfec4c3191c",
+        "title": "4a0c8fe79074b8738b535343325fbc8ec1ae870333bba72e76e426203986e481",
+        "topics": "1c2c4f95db05ecbebf2bf912eeae9f1f95429ce07986ccbef9c19e1869e9300b",
+        "transcript": "cc0d8f2f44be860cab1b0d4870c8b3ecfce83cdb9ab066f1f0a55aa98cc03a96"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-from-investment-to-impact-a-new-digital-health-and-ai-invest",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 9,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure",
+        "Workforce Capacity and Leadership for the Digital Future",
+        "Financing for Sustainability"
+      ],
+      "title": "From investment to impact: A new digital health and AI investment classification framework",
+      "topics": [
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-investment-to-impact-a-new-digital-health-and-ai-investment-class.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-investment-to-impact-a-new-digital-health-and-ai-invest"
+    },
+    "session-from-roadmap-to-financing-aligning-partner-investment-in-nat": {
+      "content_hash": "58de9a866a33cac9fdd4d61efd11b5359e91bdc2243ece021e5fcd8ae3b6e241",
+      "date": "Thu 3 Dec 2026 · 16:15–17:15",
+      "field_hashes": {
+        "date": "0521099cb348b29e77e9225d6ff7a01065d2f10f2e73f50ea36ae20cd660af55",
+        "questions": "e469fdeff8637769335b929ea35807d5a6b0463a2d3da6ad8c3e7b44e89a00d0",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "373d317aa776c3b380a94fcd73f7558d365e10d08597d09d5b4e125ea7cbe8ff",
+        "summary": "175a008288f772e57e2060337851b8297501983a75233db9060aa1a122ec43fa",
+        "takeaways": "4963ebec506b38b55bc6a0dfdd9888617c081a16ad2aa9daac64febea896a446",
+        "themes": "0a0c5d3f366faf435f03770add92fa61774a4cd8e2e18d5415d38fc4f1f3b43a",
+        "title": "d94f8686ab327418a329d318882a410061fb07b8ed3622a34cfe6f46bf63e142",
+        "topics": "7d311b3ca27275bbd0c36f67ccb980cc8ed47097a14538464cde221aeed3d1c2",
+        "transcript": "6e9bbfc1da805f73d0a791032a85173adb1d3a297b4e7adc04504d50ffd0811f"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-from-roadmap-to-financing-aligning-partner-investment-in-nat",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Financing for Sustainability",
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "From Roadmap to Financing: Aligning Partner Investment in National Digital Health",
+      "topics": [
+        "Financing & sustainability",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/from-roadmap-to-financing-aligning-partner-investment-in-national-digi.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-roadmap-to-financing-aligning-partner-investment-in-nat"
+    },
+    "session-high-level-policy-dialogue-what-governments-must-get-right-b": {
+      "content_hash": "400b3e6d6ebd761a53a95bdc1988204b66baaaea0a5db98e6ad8d8ea5d56f655",
+      "date": "Wed 2 Dec 2026 · 14:30–15:30",
+      "field_hashes": {
+        "date": "35cfcdd217305eda8f58d6a2cde7aab951c0e5bb64d052d20b589a4fc8c5aaf6",
+        "questions": "94431e60f1d5cddaa25b507b01a4c3b747fdea28433ec0e7bc4d0d81774a16ce",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "65593f0c4d9f9722c5ff546c328935179ced56137c8a1d477b73830ef40d50ea",
+        "speakers": "00178e339aba46ab7816596cb6d92c0d08e44c51f87f67d36e01e91cfd8ac7fb",
+        "summary": "5049f5f886dd642b59e3a5e18dac5f5dcede8aa3c5b61868aa1839afac29bb1c",
+        "takeaways": "002c3586899b60f604eb867db238540cc8ee501936dd5e3d7d2480d01c471769",
+        "themes": "d1a73833e77775c52e63dcf53d5fe4f4389cf9ca8c952c292add4dce6eb28c06",
+        "title": "702f1452af87ed40079016ac823e5fb0980de2cf8fbad083f1f62c5adb4dcf9e",
+        "topics": "7fc92922b3ebf9b8317413128accd2a3338ed5da3d46c4fce428456aee4e6fc9",
+        "transcript": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+      },
+      "has_recording": false,
+      "has_transcript": false,
+      "id": "session-high-level-policy-dialogue-what-governments-must-get-right-b",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 10,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure",
+        "Financing for Sustainability"
+      ],
+      "title": "High-Level Policy Dialogue: What Governments Must Get Right Before 2030",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-high-level-policy-dialogue-what-governments-must-get-right-b"
+    },
+    "session-inside-the-ai-commons-what-we-have-built-and-what-comes-next": {
+      "content_hash": "2679ed5feaeba2234a5322dd0a06d021180ecfbcc443d717cfc47f4658a8377a",
+      "date": "Thu 3 Dec 2026 · 09:05–09:50",
+      "field_hashes": {
+        "date": "b89cb04c1cc69a8c2efc426a82d3dc5621277362b45b50936e2f6311ca049b7b",
+        "questions": "1bd68b45eee121f399283da328bb2b4d9bc99b8b8cc24d18febbb12e21e327d0",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "5b0706746f3f0e5b966e394eb906688da5a3d503ff6e75fb4f1aca7e78f10619",
+        "summary": "90a81a7ddb91b36fb1879deb903d6f15c160d853ca9b2e77681b6ead66bd4f43",
+        "takeaways": "2408beb8e20e2ddc21cf6f9f051914ff84c3048292805ce2a3d2023f71694f15",
+        "themes": "e01c7b9558ba9c09a6d29d27c4abf9bdf49aee4b0192c91957bb5438a87e1a7b",
+        "title": "10d3e5de949a9b52ff66515ff85f8da43f51c5535fb15403a797324d3c400ded",
+        "topics": "bfeafdc40cffdc33590b4cc40cdbc2c3aaa9d38459d9c497d7c24bae9038344f",
+        "transcript": "dfe7779df883ffa19e0840092f0e9a112e7bd3d7f2a91558dbbb2edeea2ef0ad"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-inside-the-ai-commons-what-we-have-built-and-what-comes-next",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Inside the AI Commons: What We Have Built and What Comes Next",
+      "topics": [
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/inside-the-ai-commons-what-we-have-built-and-what-comes-next.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-inside-the-ai-commons-what-we-have-built-and-what-comes-next"
+    },
+    "session-integrated-digitization-of-health-campaigns-multi-country-m": {
+      "content_hash": "3af1c73db120aa419f45ab62735ac787dbb06d8d87e07e98bf82fe160ec1c434",
+      "date": "Fri 4 Dec 2026 · 09:40–10:40",
+      "field_hashes": {
+        "date": "eca51e809da8fa5c2ad474b19c35b5a2c165510f1ce12394cdcefa3f085cbb09",
+        "questions": "00320e5987245e9ba798fc9c843b7db90affd4fac4eda1dc4276ac73cd0e4e43",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "faa78297bea27b9764afa19d679c1b6fd69518ecd2da3e6fbaedac911bc27891",
+        "summary": "e2c592e6e3cfd67d46ff94151105784de24da8c82be4f777be2d7187742db8c1",
+        "takeaways": "05a5d978d066bf2b95430ada12633009d81053f1dbdf27458e2f7a9f0c9027f3",
+        "themes": "9da47d1e019c1e9b1075842db1fa2f63e37b4cdba02dac3e89825029f07f34e4",
+        "title": "6e8732d9f03366a5d3a9d18e4f42306805a282b129cca195243e8ec091257c13",
+        "topics": "f28730e62a4a86ea88fb3998345ac228cb1c857d90f48520fe1d26686c88d5ac",
+        "transcript": "3860d88b300de84f810207171d2e8211f0648523ddc8bb0c9dfd44f3d490dc25"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-integrated-digitization-of-health-campaigns-multi-country-m",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Financing for Sustainability"
+      ],
+      "title": "Integrated Digitization of Health Campaigns: Multi-Country M&E Results",
+      "topics": [
+        "Disease programmes & surveillance",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/integrated-digitization-of-health-campaigns-multi-country-m-e-results.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-integrated-digitization-of-health-campaigns-multi-country-m"
+    },
+    "session-introducing-the-open-health-stack-software-foundation-shapin": {
+      "content_hash": "ea461b0e9d4025a007f8ae11aadd1ffdd2af1e7accfe3ec5d46474b309cc5bdd",
+      "date": "Fri 4 Dec 2026 · 08:30–09:30",
+      "field_hashes": {
+        "date": "ef79c6b08d4828f49dec94b84b1c83822d99ee31c5ecbe496a434a72c64b5c0b",
+        "questions": "a9e90c987e55ce6829ed52aa67d29c39899ad92e9ab552a6d15a32b8a914c90a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "7bb57962f41cda7d876e58101607301a30579b0422d15f2c3e3a28d881dddd18",
+        "summary": "7cc891659b092c5190caadec1abc093420364048f9de5d675c344406704f196c",
+        "takeaways": "d42869b3200def8404315e3d69e7ba698db3aa1a3260d4e4ffd3ce96e0f217d0",
+        "themes": "b6c722be72c47ba8672fabdf3ed2cb671995dc8e17dfd89720643c3fa4ab3397",
+        "title": "4db2028ec9ca0270ee4e30993d433728807045dbb7047d2984ad521617e23639",
+        "topics": "2623d5dbe14690eb9b4f48ac5b58e041a45828752715609de8fc3d10793ac43d",
+        "transcript": "c64a2733f944064d64b4c7e4c8b54d49479fd12fcf962dea057faf72676f96a8"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-introducing-the-open-health-stack-software-foundation-shapin",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 9,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "AI for Health"
+      ],
+      "title": "Introducing the Open Health Stack Software Foundation: Shaping the Future of Standards-Based Global Digital Health Innovation Together",
+      "topics": [
+        "Interoperability & standards"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/introducing-the-open-health-stack-software-foundation-shaping-the-futu.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-introducing-the-open-health-stack-software-foundation-shapin"
+    },
+    "session-launching-the-ai-collaborative-health-a-new-partnership-to-a": {
+      "content_hash": "7145bb16ae23ca7686b87991ccae7a9e64a39b9d6ae128fc6de6c9a99647cee6",
+      "date": "Thu 3 Dec 2026 · 16:15–17:15",
+      "field_hashes": {
+        "date": "0521099cb348b29e77e9225d6ff7a01065d2f10f2e73f50ea36ae20cd660af55",
+        "questions": "6174362ee5e6b09856b11a9529e1cc16e20bf299321f4e9918dee1d435d94f9d",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "7af73ed37f331fb6a94dd6baef492528cf70df230430ea969337b2f94346cf9a",
+        "summary": "fd4fd4ecf7818a49b817d5882be15505bfaa108701c5d0f12968b3e46c6387a7",
+        "takeaways": "50c6013997b997748923fa6d25aa35308c2fbd15725a71d830c3651697cf0c2c",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "7f68d0914f5700c81d6841bbb32e03b364b1caf9e5253a79b78ce70450c451a1",
+        "topics": "bfeafdc40cffdc33590b4cc40cdbc2c3aaa9d38459d9c497d7c24bae9038344f",
+        "transcript": "156383ab89daf49f6306be0cec5d308a825fed9aba6b221cc45ef7ed08750500"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-launching-the-ai-collaborative-health-a-new-partnership-to-a",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 7,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Launching the AI Collaborative: Health - a new partnership to advance responsible AI for stronger health systems in sub-Saharan Africa",
+      "topics": [
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/launching-the-ai-collaborative-health-a-new-partnership-to-advance-res.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-launching-the-ai-collaborative-health-a-new-partnership-to-a"
+    },
+    "session-launching-who-smart-guidelines-implementation-support-tools": {
+      "content_hash": "2e77c2701f55cce8b1f4eb6a82f17b511e9bde48ac2e858fe80f68716e5c456e",
+      "date": "Thu 3 Dec 2026 · 11:15–12:15",
+      "field_hashes": {
+        "date": "655bd4e6048f3f5c37a5b95db871afb1aaf770a2e0185b68358cf1c2fc21b1fc",
+        "questions": "581bf05d646e8afa2e8dec29ec6532f704e67a61955dd5806d1f017689efd3e0",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "dc471e8d01783fda8fbbfb2b5315a5d8e39ead9980155b3cc7a44fcc12cb4fc4",
+        "speakers": "617386362db4f4f1684b735c88bfe59e1967b13b42839267cdbb5ef096514150",
+        "summary": "a4bae70caa4db9da4c66127515b382aa01f8f0324fc320a92abbca6042213ae3",
+        "takeaways": "96ad356b4f3e58e9a16b2329d414e285522249e790c857166b590964f60b026a",
+        "themes": "dd8f215356fdf84745356fcb0dc6571e370c72cd7810ab22001271ed6c3cfec5",
+        "title": "8aa3dab39012241b95f5bae0ef04223cbcf63f21d657320d7d8c0896e7b11000",
+        "topics": "2623d5dbe14690eb9b4f48ac5b58e041a45828752715609de8fc3d10793ac43d",
+        "transcript": "8bd15f2986f52627740a7bf5ae7ae241427b9ec89a04576411c5deecb05e600b"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-launching-who-smart-guidelines-implementation-support-tools",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "South Asia"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Workforce Capacity and Leadership for the Digital Future",
+        "AI for Health"
+      ],
+      "title": "Launching WHO SMART Guidelines Implementation Support Tools and Resources",
+      "topics": [
+        "Interoperability & standards"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/launching-who-smart-guidelines-implementation-support-tools-and-resour.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-launching-who-smart-guidelines-implementation-support-tools"
+    },
+    "session-leveraging-dpis-for-digital-health-wallets-planning-for-resi": {
+      "content_hash": "f0d1a60b68c201f48225c1c830eb8d8e76d56e30423406e93b8b8fdcf0b8b25c",
+      "date": "Fri 4 Dec 2026 · 11:25–12:25",
+      "field_hashes": {
+        "date": "3dd04fb20c38b55fcf271246fc7945bd2feb51ed0296c527f8b33dfb999e4cbb",
+        "questions": "6940caea6a909f655663472789bf94e45c3222374d686734cfd0ecaa1643b526",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "88cfacf9d37c09ea600cb2fb45d6b174dab98fb1853bda6387035504e03b8c4e",
+        "summary": "96f3ea1829914c12c43e416d30fde919744f75bc3daa0bea8cfc1c728f9b1cc0",
+        "takeaways": "33ee4b2373f3e140bc25a73147937830402b9afc70f811a1d8c47a540e9549b7",
+        "themes": "4af0d9f926ff394b03b3210589d15d94cf7200b90910dadf6690c5a132e4f19b",
+        "title": "2ca233c98c98ea62fdd3da5a662abf50148668bdb4e960f1b2734cc04b106d09",
+        "topics": "c471efa7fe53f2165e714b251d032735f8b49b0a54d235743fb3161475ed0856",
+        "transcript": "f9e008f74679b6e5d1aa89217bcdc1519eccab853aae39f6323148d080920252"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-leveraging-dpis-for-digital-health-wallets-planning-for-resi",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Interoperability and Digital Public Infrastructure",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Leveraging DPIs for Digital Health Wallets: Planning for Resilience and Interoperability",
+      "topics": [
+        "National platforms, data & DPI",
+        "Interoperability & standards"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/leveraging-dpis-for-digital-health-wallets-planning-for-resilience-and.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-leveraging-dpis-for-digital-health-wallets-planning-for-resi"
+    },
+    "session-malawi-s-digital-health-transformation-governance-and-digita": {
+      "content_hash": "1169d1dab930960c51fc289312947b35359bd8365ac615fb678300d00011b050",
+      "date": "Thu 3 Dec 2026 · 17:30–18:30",
+      "field_hashes": {
+        "date": "40c8cb96da62bafc44eef7bd6be1917a4518c50a951b0fb034429e7bb1415b2e",
+        "questions": "623afbb27b8ebfb207ecdbe99e48e740feb06caab1da9e430febfcf4bc8997ee",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "018ce48f3f4fa75a65e030c090a3766756042338df196210ab3adfeed43dc773",
+        "summary": "c50c83b02e0888140136e7af345e20d626837fbd7a27f4e1a9a5e47e5d5d6398",
+        "takeaways": "af70c10bae1ace6db2ceb89d8b70d7d0b2c8af6aaaf6514b1673b7af838c555d",
+        "themes": "f0780c9b99ee9b2ce34f47e131f0aa77211288881521e05d18a9aaa3f80d8e6c",
+        "title": "4eed0584a799efee8724ad46bfe49f72d6da82b4f045a70c44d958704ab0f7f5",
+        "topics": "5a2b7cee4146387cd8bef0565e59b1345fed36647c040651ce20b372dd2c5a56",
+        "transcript": "0e7c9b9b3ee2c016bd9d9babcfdb88963e55bba131152387a75e3f23897a15ca"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-malawi-s-digital-health-transformation-governance-and-digita",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Malawi’s Digital Health Transformation: Governance and Digital Public Infrastructure for a Sustainable Health Ecosystem in a New Development Era",
+      "topics": [
+        "National platforms, data & DPI",
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/malawis-digital-health-transformation-governance-and-digital-public-in.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-malawi-s-digital-health-transformation-governance-and-digita"
+    },
+    "session-ministerial-program-trusted-digital-health-and-ai-cooperatio": {
+      "content_hash": "ea85983fdd2484392e362ce2dc0036add1f218071226c712e9e4e398abd86eb1",
+      "date": "Wed 2 Dec 2026 · 13:30–14:30",
+      "field_hashes": {
+        "date": "439ab3876e023ec4ac3dd22f7d9c748dc346a47561f2aa4e5e7b8d6711113d88",
+        "questions": "1e14e6a7b19bea0dda67abd9809b5ff0ed2dab159cba61d1be4ea336dc5395c2",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "738d6a3e13fa4926025c0415ec5d8a3a9ee8e82e1aa0a836b68c04903badd077",
+        "summary": "abb2be4193a91372edb8b058fc90aa58d64829ef0a6f967469f6a87b1f1e3932",
+        "takeaways": "820aa75d99836db101ca8a1ed56d568b893f344c98c9256eac32a4edbc63a934",
+        "themes": "cf061456e80c5c36f00cd033bf81f52fca4e010cfbeb2011e1f45096bca3a878",
+        "title": "005f2fb95faaf2fde53b566db7eac8c6fc6baced3b0e9a5aebada5eb54f811cc",
+        "topics": "c471efa7fe53f2165e714b251d032735f8b49b0a54d235743fb3161475ed0856",
+        "transcript": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+      },
+      "has_recording": false,
+      "has_transcript": false,
+      "id": "session-ministerial-program-trusted-digital-health-and-ai-cooperatio",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 1,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Ministerial Program: Trusted Digital Health and AI Cooperation",
+      "topics": [
+        "National platforms, data & DPI",
+        "Interoperability & standards"
+      ],
+      "transcript_url": "",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-ministerial-program-trusted-digital-health-and-ai-cooperatio"
+    },
+    "session-pacific-digital-health-academy-a-regional-model-for-workforc": {
+      "content_hash": "1a459a3eeeb1b24aa773d0a8bfba94d0e0f66ad82388fbe38c65d39fb620c6c9",
+      "date": "Fri 4 Dec 2026 · 11:25–12:25",
+      "field_hashes": {
+        "date": "3dd04fb20c38b55fcf271246fc7945bd2feb51ed0296c527f8b33dfb999e4cbb",
+        "questions": "5b577f4896fc1edc0e31a39eaf95772762d77aad7a41ea6b80f0a8ff31913842",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "fd4592b2510d7abaadab74cf8b3a7603de6e0cc2d6c2d92d7ebad805d186b47e",
+        "summary": "b3c6cbf859a712695dbf3a02addf3e66cd6faa72003a0ab09659f081dee1b02a",
+        "takeaways": "3340c6b3809b2e6371ef87caf41af9dbdfd76c02b919539e319c64f1c18441db",
+        "themes": "da92f9cd001f80c7062075aa78b6eb4d53c0528154f7371d030af18492d48623",
+        "title": "21f5444120d22d58729e6af7c16a5265d0f0fca8ffe93fb87b87e9398eb0a55a",
+        "topics": "1aa19f093bec06ea11df67f665747ab7fa944b64d83be32be8d9a3682227ada5",
+        "transcript": "5a84c96a1e27fa9773f57b225d5d52ea730e9522561171779e2d80cfec5bb338"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-pacific-digital-health-academy-a-regional-model-for-workforc",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Workforce Capacity and Leadership for the Digital Future",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Pacific Digital Health Academy: A Regional Model for Workforce Development and Sustainable Digital Transformation",
+      "topics": [
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/pacific-digital-health-academy-a-regional-model-for-workforce-developm.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-pacific-digital-health-academy-a-regional-model-for-workforc"
+    },
+    "session-past-the-hype-what-does-it-take-to-run-people-centred-ai-in": {
+      "content_hash": "e8ceaaad7d5c45e4e0057d5440364dce42eaca9c122be1cb7935dbd40ac6c8e8",
+      "date": "Thu 3 Dec 2026 · 11:15–12:15",
+      "field_hashes": {
+        "date": "655bd4e6048f3f5c37a5b95db871afb1aaf770a2e0185b68358cf1c2fc21b1fc",
+        "questions": "41fa44b85356485bf2da412783a9fde8f77431a6eef21ea9b27080ed09893ebf",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "5d8178d11d4cf57609f749a504fee41e4804cea496d6baa11d1e9543de7cf890",
+        "summary": "3ca12ebd288c138f2e281b673bbbcc320e06cfe2919890a9b09dfa576bca75b3",
+        "takeaways": "6a16238ee55e9a5a02a03fca9698c915c4e8447404763cd12756c06812544633",
+        "themes": "fd81f78b73d587c57c357c2ccb69686c505a0ee0e8940a3c42b682807a3ece04",
+        "title": "f664c66306bf22fd86f1d8549464922a98b7082680313217f0df28db4f7486d5",
+        "topics": "cbc916ff7cbe2790ae2aae9c60878a7e49d450d898f8dfd49db438eb6035d253",
+        "transcript": "0e4155f699d66b7be1643fa4570d8b261204d6709935e2be79f3f2b30882e4d7"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-past-the-hype-what-does-it-take-to-run-people-centred-ai-in",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale",
+        "Financing for Sustainability"
+      ],
+      "title": "Past the Hype: What Does It Take to Run People-centred AI in Government Health Systems?",
+      "topics": [
+        "Primary & community care",
+        "Financing & sustainability",
+        "Chatbots & generative AI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/past-the-hype-what-does-it-take-to-run-people-centred-ai-in-government.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-past-the-hype-what-does-it-take-to-run-people-centred-ai-in"
+    },
+    "session-rationalising-digital-health-architecture-under-aid-cuts-a-g": {
+      "content_hash": "ff2a7ebdd446357b2c4b26338bed10cb541278e810d7dab1511493c2680d7e56",
+      "date": "Fri 4 Dec 2026 · 14:00–15:00",
+      "field_hashes": {
+        "date": "9c738bee20ff41af2bccf7ad7bd2995bc4776d094edd85679ffc8f41bbf163f7",
+        "questions": "41a306b4b49dceb8000b16998d0af415efc0a072294907b0191aace16b8ede5b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "65593f0c4d9f9722c5ff546c328935179ced56137c8a1d477b73830ef40d50ea",
+        "speakers": "8a882a91b29dbae54ddc52f14b20e084e6b05fdc8eed9504a21aa139a80ea029",
+        "summary": "25e90fd79c732984fffd9b3fa30c5539622161ab1815c264b49dd651a956773e",
+        "takeaways": "c47758a6001ef8b31f7e31e004a84316fde5e90ee1f15a1245e2b97c30b37aea",
+        "themes": "ef7c564adaf6f41ef974d551454fa9c50009c07f2ec7a8c40b4cca08cbbfe467",
+        "title": "ab36f42e031bbc8b911c3fabd0d091de6a4893591ff6c04cdc3b8d8261653ddc",
+        "topics": "7fc92922b3ebf9b8317413128accd2a3338ed5da3d46c4fce428456aee4e6fc9",
+        "transcript": "415a515779e4ac18cd3596ec757276d16b08a7b87a0c87b68c66f13c0b173642"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-rationalising-digital-health-architecture-under-aid-cuts-a-g",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Financing for Sustainability",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Rationalising digital health architecture under aid cuts: a government-owned method from Malawi, Cambodia, and Eswatini",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/rationalising-digital-health-architecture-under-aid-cuts-a-government.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-rationalising-digital-health-architecture-under-aid-cuts-a-g"
+    },
+    "session-reset-before-you-scale-re-engineering-a-digital-health-organ": {
+      "content_hash": "3bf453fb5f8e913d0572a4b8d2ed6c31e6e9ecc23f33e69be68cda52e219a466",
+      "date": "Thu 3 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "d97cfa31fc2a6d6a676386a519737eea2b234edecd80583a93388d28b500b4cf",
+        "questions": "4019030f1bc53e81f4d0f84e35b3bf23a7c0995ab89e1eb7e6aadbb4f7d32b22",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "5b82e7d468d4505432b1bbc8498af341d202629ceb7c2e4e48af66e3c0315dc3",
+        "speakers": "1d40028bd7b9d01dc913dee8ef62e5118907eb50fa5c1fb21cf71127c4b8f52a",
+        "summary": "1e3a37d25f50de743ca641fe3ab99d5bdd48a1726cf657d56b030318e47aaca3",
+        "takeaways": "e466c3e4c7ce0e1a9c973b4e1fa8126f968cda12a524df56d3ca0534e07097a9",
+        "themes": "d19e6adac7c4d69a1dc6fd1c30281fcb586ce305addea1fa38aaf436a8e09e97",
+        "title": "7e838ea3e506d6766e36c1ca67073a9e7fdc9e624a60c3886b4c9c27e5b4a8fe",
+        "topics": "1c2c4f95db05ecbebf2bf912eeae9f1f95429ce07986ccbef9c19e1869e9300b",
+        "transcript": "40ddbfe653f69eed2894851104d034201d7bfd8c000ea3717cdb5ed6b7924bc6"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-reset-before-you-scale-re-engineering-a-digital-health-organ",
+      "recording_url": "",
+      "regions": [
+        "South Asia",
+        "Middle East & Central Asia"
+      ],
+      "speaker_count": 2,
+      "themes": [
+        "Workforce Capacity and Leadership for the Digital Future",
+        "Financing for Sustainability"
+      ],
+      "title": "Reset Before You Scale: Re-Engineering a Digital Health Organization to Reduce Founder Dependence and Hold Quality",
+      "topics": [
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/reset-before-you-scale-re-engineering-a-digital-health-organization-to.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-reset-before-you-scale-re-engineering-a-digital-health-organ"
+    },
+    "session-safety-by-design-a-practical-method-for-building-responsible": {
+      "content_hash": "0c253359c86a7cb2dcb993a4685a248c6cd0f3709a2210f335868553ac8dcdcd",
+      "date": "Thu 3 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "d97cfa31fc2a6d6a676386a519737eea2b234edecd80583a93388d28b500b4cf",
+        "questions": "50666aa51fc05602965bf7cddade58e4d195db03db121494e4f226c525165bd3",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "a7e893d40055d5c2db80cacd1f4f08dae001dbf79e1a41324f409e87aaf830af",
+        "summary": "1957bfdcff320c4178c83a26ccbe02e19c6b6cacd4f66b4b06b30d0bf65700e3",
+        "takeaways": "76e6587c9ac00103eb04dbef6598462ef858a53f37ad87c4d07892412563ae6c",
+        "themes": "4f2239da03492cc0f704b006efa8ae5fb0fc51a70de2e4dcc972500ba02a84b1",
+        "title": "adfaaad07005a094aab5032503f891a4f63f75a907acbdb0a776b55712318177",
+        "topics": "4aaff4563307f59385b17f2dd3db85108ec3158dc77fe470b25e579fc621d744",
+        "transcript": "e58139668ace41ee7a0867a16e8c6b0e24283da974ce69a64b2dafa021782653"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-safety-by-design-a-practical-method-for-building-responsible",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Safety by Design: A Practical Method for Building Responsible Generative AI in Low-Resource Health Settings",
+      "topics": [
+        "Chatbots & generative AI",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/safety-by-design-a-practical-method-for-building-responsible-generativ.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-safety-by-design-a-practical-method-for-building-responsible"
+    },
+    "session-scaling-digital-claims-management-for-universal-health-cover": {
+      "content_hash": "db5dc994d594b18c424d7459e0416324afe1cca60aefe2621c0be69e9f1b2ef7",
+      "date": "Thu 3 Dec 2026 · 22:30–23:30",
+      "field_hashes": {
+        "date": "fef33eb5056c2c4e64d61c0c53ac3b85867e0b86963f88e3dfcb7d6574837ea1",
+        "questions": "508b9704290dacf7441f2a4081c56672ba6008b3db95096e0ce4d653e2e70d40",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "850f627788749692b32e2d7393b3d16db6f6a449c26ce6aeb3d200e97c381df2",
+        "summary": "c87494b159712f9a0b730e5592d60d87e7e920f87de1992879ce517ccd1bda4b",
+        "takeaways": "dba24d55d2ec39fbc0c4156c587ffad57a7f5942562cd2f1fd4f1ee209aa38d0",
+        "themes": "0a0c5d3f366faf435f03770add92fa61774a4cd8e2e18d5415d38fc4f1f3b43a",
+        "title": "c3e0c7f17cf0009417b9066932601115bea847e7a71ca7a381430f6fe0bafc9d",
+        "topics": "7d311b3ca27275bbd0c36f67ccb980cc8ed47097a14538464cde221aeed3d1c2",
+        "transcript": "4d9e7e04555d8d2c4bc02e950693c15de827909fb02d78e04eecb7a6becde2b3"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-scaling-digital-claims-management-for-universal-health-cover",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Financing for Sustainability",
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Scaling Digital Claims Management for Universal Health Coverage: Evidence and Policy Perspectives from Ghana and Rwanda",
+      "topics": [
+        "Financing & sustainability",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/scaling-digital-claims-management-for-universal-health-coverage-eviden.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-scaling-digital-claims-management-for-universal-health-cover"
+    },
+    "session-scaling-high-risk-pregnancy-care-in-india-how-a-tech-plus-to": {
+      "content_hash": "66ea7219f5a6552f9edc81403c199ea8d858d86b033a7e09295cab991b5c8dc1",
+      "date": "Thu 3 Dec 2026 · 17:30–18:30",
+      "field_hashes": {
+        "date": "40c8cb96da62bafc44eef7bd6be1917a4518c50a951b0fb034429e7bb1415b2e",
+        "questions": "08835458ed6959bf37790fd48fd893521c6edd58eb5ec467dee5ca77e9b4c642",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "e6efd5de445aeaa067544e6e046ce7e913bfc12a0db249bfe1ad07d99fb33c22",
+        "summary": "67131fe3bfdd8a212a31f88a08114d1a26fdd30bcbcc571a506e43c6f246fd17",
+        "takeaways": "ddf777c14847e5ffeab568319f09f03b482daca0f62c2b6b32b250a331e34b08",
+        "themes": "2eeb7804ad9be7d44eeafc99e7bb9d9aa670dad7dd8780b721231501a7ad5211",
+        "title": "6f956a3ebba04a88f8814bb3f171a18f3d081e9558760776f25474f1b9c138c9",
+        "topics": "527d752d2ee3eea9379c522d665417d5fa0fc6436773f71e295f4faeb982d013",
+        "transcript": "5ee58f57b6c3f06d5846fcc2ea2f96dd7048f297c5bc35cc666cc09f21e3b08f"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-scaling-high-risk-pregnancy-care-in-india-how-a-tech-plus-to",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "Workforce Capacity and Leadership for the Digital Future",
+        "AI for Health"
+      ],
+      "title": "Scaling High-Risk Pregnancy Care in India: How a ‘tech-plus-touch’ Model Combining Classroom Training, LMS and AI-Powered WhatsApp Support Strengthened Frontline Health Workers Across Two States in India",
+      "topics": [
+        "Maternal, child & youth health",
+        "Health workforce & training",
+        "Chatbots & generative AI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/scaling-high-risk-pregnancy-care-in-india-how-a-tech-plus-touch-model.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-scaling-high-risk-pregnancy-care-in-india-how-a-tech-plus-to"
+    },
+    "session-south-south-collaboration-for-digital-health-and-ai-why-it-m": {
+      "content_hash": "4f08994a85cdf69e47f40ec30a8bf5b7a93b43470597a2d3ebe966f815f4cb1e",
+      "date": "Thu 3 Dec 2026 · 09:55–10:40",
+      "field_hashes": {
+        "date": "331ad621ed83d1b0512cccc50981ef50bf9cdcbbd808d584d5316f8e2c83df4a",
+        "questions": "6542f6f89f055c3fa517a5688d913e8dc124ffc44b58fef5c1605fc19b90a914",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "acbadc10a0f5636ed66635abb45233d5fd8706ffd910eeaaef464265fb0b92f7",
+        "speakers": "117c69ab14a08d140cbc4388d09c04d69fe3a00e09b46fba5187f82682672cd4",
+        "summary": "a056cccc909cc440eb3ae720b08360a98a90dca413e865cef4ce159b738c5385",
+        "takeaways": "f7439d44e02b4dc97448655372624bd0df4f0dd45170dad3a6e048a191d356d3",
+        "themes": "cf061456e80c5c36f00cd033bf81f52fca4e010cfbeb2011e1f45096bca3a878",
+        "title": "e502e98feb33ee4010c08aa7af98dac2d1952c1f9aa2f17d0fe9d3ecada267fb",
+        "topics": "df0437e5a306ba9a9c558a799f5aac4a25c9f6c16c2f7225865dd1acb69b9302",
+        "transcript": "2a6ca08e587a2da98c394952c0b520de9818e391a0118c8bcb2d9fb80f2edff9"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-south-south-collaboration-for-digital-health-and-ai-why-it-m",
+      "recording_url": "",
+      "regions": [
+        "South Asia",
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "South-South Collaboration for Digital Health and AI: Why It Matters, How It Works, and What It Takes",
+      "topics": [
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/south-south-collaboration-for-digital-health-and-ai-why-it-matters-how.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-south-south-collaboration-for-digital-health-and-ai-why-it-m"
+    },
+    "session-strategic-pillars-to-enable-ai-scale-up-what-should-governme": {
+      "content_hash": "967513856788f50c2b8d4916c8a9fffb3e0f2ceb8fed5055a2cdc6b26c5d95a4",
+      "date": "Fri 4 Dec 2026 · 08:30–09:30",
+      "field_hashes": {
+        "date": "ef79c6b08d4828f49dec94b84b1c83822d99ee31c5ecbe496a434a72c64b5c0b",
+        "questions": "2ec63284615bcffb35786d311fc9fe9b35eeb5709aba709ab3ee08459437782a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "43c40f46d80b0899c3a4da8d6143f465863700b4e06859b457ee8751be814443",
+        "speakers": "c499ccc5057a254687d426b9aa46cea7e0839850c0fad0d211c2f830ca75e78e",
+        "summary": "5557c2ed05c495d728d43abaab95ae930326a14f35f5daa3f229058206c73dac",
+        "takeaways": "2ebc91b744ec2ffe842f2f4f9ec642420d94aa4805ba0b8abfc5cff81d0e25e9",
+        "themes": "e01c7b9558ba9c09a6d29d27c4abf9bdf49aee4b0192c91957bb5438a87e1a7b",
+        "title": "60ea52e05214c486086d95b902b699a4eef1bcefdd74ea438bf4d4c7413b372e",
+        "topics": "c1f77eb397353a5133724098875d8d7c6cecb0b20dc7589ae4b933040036b364",
+        "transcript": "19e32a65932bbde58bcd0b0593762acd9c44c5cde975460d3fe68ca4e78b4a71"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-strategic-pillars-to-enable-ai-scale-up-what-should-governme",
+      "recording_url": "",
+      "regions": [
+        "South Asia"
+      ],
+      "speaker_count": 8,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "Strategic Pillars to enable AI scale up: What should Governments and health systems get right early on?",
+      "topics": [
+        "National platforms, data & DPI",
+        "Financing & sustainability",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/strategic-pillars-to-enable-ai-scale-up-what-should-governments-and-he.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-strategic-pillars-to-enable-ai-scale-up-what-should-governme"
+    },
+    "session-surgery-global-health-s-missing-middle-how-ai-can-help-close": {
+      "content_hash": "f6104d52ff255b05be6e29fe5ebf407ff46312019782b2b6830c222d32c3fe5e",
+      "date": "Wed 2 Dec 2026 · 11:15–12:00",
+      "field_hashes": {
+        "date": "cdff37f15da57b58539861ee104efb8ef71948b8b8486b5e5ea2e25d80146f4e",
+        "questions": "918d8b4bb6de7296182e8f38f948b35da2d4a93ca241227f6eef916b582ff45c",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "1831b75641b21570e573c438002dba6623bd4d471e55fabe9112359921f709a3",
+        "summary": "59c102332805c7e445e3ab7a05d034e7b1ba1343d3d7f13bb93b20f2178d9607",
+        "takeaways": "b08cdb6b1ed9f331f9e7f99713e946ca1e18f8976552480f98a14c2a45239a50",
+        "themes": "8c9af4e934845bb964d60b512269b6c79e1e5fa52e34c70f7c9a9ac7aa3c7592",
+        "title": "5bd7eb185334ae702d0d9168ff7b783e1a9c8da80de0316662a5d1f1c155f464",
+        "topics": "1aa19f093bec06ea11df67f665747ab7fa944b64d83be32be8d9a3682227ada5",
+        "transcript": "078e9b4a84da7176ac25a574e177cd5ac3b11787a65644e4ff34eb948e79ccae"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-surgery-global-health-s-missing-middle-how-ai-can-help-close",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Surgery, Global Health’s Missing Middle: How AI Can Help Close the Training and Research Gap",
+      "topics": [
+        "Health workforce & training"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/surgery-global-healths-missing-middle-how-ai-can-help-close-the-traini.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-surgery-global-health-s-missing-middle-how-ai-can-help-close"
+    },
+    "session-welcome-opening": {
+      "content_hash": "37c2d379a689b914116dc5d98ca64f77d54de1d58cb79e67cb66db90b92fd135",
+      "date": "Wed 2 Dec 2026 · 08:00–08:25",
+      "field_hashes": {
+        "date": "5df293401977da9f07e56aeb93de334ef6f8b8ab06bdba70681d6e7f2fb5a11e",
+        "questions": "054c755face8e52793179abfcc2aa204e024b778789d29f7d612e07fa37f4c1e",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "94bcf17cef6be8fdce821e1e23df56d689a8ebb3e0e8ccc16d17d7dbd46f1859",
+        "summary": "2c7edd8b667cb43f6a989abcc6132a0f50995475834e6ff705f68b3933b54534",
+        "takeaways": "c47fac70de6ad8d2d97b7565149bdbf86441f83022c47978e7b1e7b0158c194f",
+        "themes": "c614a3eed69a3e520043642f600090b0797306f8dc3a8b068b457ee2bb1b1ff7",
+        "title": "a6a767642e44ec97d1ec906588991f2cf674d06dbb3a04f2aa642646beec12e6",
+        "topics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "transcript": "744cccbbe3c182d5f83ed7096e96f1b50f1bd1f9b69563d6300078872eb2ccc4"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-welcome-opening",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 4,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "AI for Health"
+      ],
+      "title": "Welcome & Opening",
+      "topics": [],
+      "transcript_url": "https://www.gdhf.digital/transcripts/welcome-opening.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-welcome-opening"
+    },
+    "session-what-does-it-take-to-deploy-generative-ai-safely-for-youth-m": {
+      "content_hash": "797d80794bc9966c69b6fcd80a0d3652b60f775f9331b1d74c4a55a0397c4942",
+      "date": "Wed 2 Dec 2026 · 19:00–20:00",
+      "field_hashes": {
+        "date": "f7992713edd511e1682486e8764186b919d0c50bd0712889da45eefa6273eeda",
+        "questions": "f31e682d558764f0e3237d84c9475ca544623169adb9ed5991a5539b3e6459f2",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "65455653671696b3272d3350dbf1bfa64c80a8fed7afb05e5d3daab27e813989",
+        "summary": "f856ad6a3626fafd3299e7375147e179e86e01fcb00013a6cc3dc12224070fc7",
+        "takeaways": "690f8a5e20104c5bfd18d300bbcb7a1459481512c06d8604f06d61644e558c1f",
+        "themes": "4f2239da03492cc0f704b006efa8ae5fb0fc51a70de2e4dcc972500ba02a84b1",
+        "title": "85adefd4575446f6bbf6dcc4f90e10b9eba1964e94e6119329247e83ab173de6",
+        "topics": "33107a3a9bd2f242386bb10d3c07d2c9bf79fc836ff75b87b7e964138471deb9",
+        "transcript": "2c4ee67b54174e1c50d73accf59950adc7a2381c98332d074d0988ea39249228"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-what-does-it-take-to-deploy-generative-ai-safely-for-youth-m",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "What Does It Take to Deploy Generative AI Safely for Youth Mental Health in Low-Resource Settings? Evidence and Open Questions from BraveHeart AI",
+      "topics": [
+        "Chatbots & generative AI",
+        "Mental health",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/what-does-it-take-to-deploy-generative-ai-safely-for-youth-mental-heal.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-what-does-it-take-to-deploy-generative-ai-safely-for-youth-m"
+    },
+    "session-what-does-successful-ai-adoption-look-like-in-african-health": {
+      "content_hash": "d1d033c24bb0b3cf0769f8979893cf5b5b41f4c08b5e7650f40e65478db69aa1",
+      "date": "Wed 2 Dec 2026 · 21:00–22:00",
+      "field_hashes": {
+        "date": "3a26cd086a23d2bf4284de04409090240f3a6a978dd99669ac454694274206f7",
+        "questions": "309ecffb6e21a2732144c610b596a3aa8e8fd37d1066d29673097a0d5c51c45b",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "62d40263ddad544a9f2ef253cb503e42531800bb218d7549d382e00955393092",
+        "summary": "59c898db62702b3ba51dcd4573acca25262cb29f86ec8c75b77abb0833f0da8d",
+        "takeaways": "379f0fb35075c016cfb886d4f967e1f1c1ac0bc17b356d5ffcdcec16c9659ba1",
+        "themes": "4f2239da03492cc0f704b006efa8ae5fb0fc51a70de2e4dcc972500ba02a84b1",
+        "title": "3bc4822daa50ced4241bbaf6de4aed97d01d3e02b06410d0019dad985e016398",
+        "topics": "d8352036b2efea781d7f049b9b34a3ad9365fd483e1173c7211c635a6ef7adaf",
+        "transcript": "3cdd0c971839e5eaa28bc6a48ff8cd84a06a30a6c580d3feb47c68be2310d886"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-what-does-successful-ai-adoption-look-like-in-african-health",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "What Does Successful AI Adoption Look Like in African Health Systems?",
+      "topics": [
+        "AI safety & evaluation",
+        "National platforms, data & DPI"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/what-does-successful-ai-adoption-look-like-in-african-health-systems.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-what-does-successful-ai-adoption-look-like-in-african-health"
+    },
+    "session-when-community-knowledge-becomes-the-dataset-lived-experienc": {
+      "content_hash": "b1be7c59ae558e4102f9b16f34c279274407acd1e1edd2e660371df172c47470",
+      "date": "Wed 2 Dec 2026 · 21:00–22:00",
+      "field_hashes": {
+        "date": "3a26cd086a23d2bf4284de04409090240f3a6a978dd99669ac454694274206f7",
+        "questions": "3dcde0ea24cb395605747b9ed7978441d56329eccda275e0cec579d1bd6ac46c",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "4a33c18cb3f67ce723abcbe5d1ecbf042ce6707be692f3399cbb01b19a1ecc47",
+        "speakers": "f0ded04ea43b69d31efacedb835ccb73380bc4ae14b2aa18a32100c6dfe08a75",
+        "summary": "fd7b52d8e5470808745643b7c1e8ad69aaca75425bb3db32051c8fe80a3e76aa",
+        "takeaways": "9da9d16f7da078eb899eafc43b04167ea0920bcb708ce3e833a54210dc21812d",
+        "themes": "4f2239da03492cc0f704b006efa8ae5fb0fc51a70de2e4dcc972500ba02a84b1",
+        "title": "b9a2d0780e9678c674906ac12c923b482dc9712b7f0a5b8aea6ad9e75114e18a",
+        "topics": "e7362a3e0fbf728ffc3b031036f907acaefcdcfbe290dcf2cdb43727ebbb79ea",
+        "transcript": "e8faad872680da465b70bfa6974c62df30819251e1beddf3e605cf2ddcae4660"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-when-community-knowledge-becomes-the-dataset-lived-experienc",
+      "recording_url": "",
+      "regions": [
+        "Africa"
+      ],
+      "speaker_count": 3,
+      "themes": [
+        "AI for Health",
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "When Community Knowledge Becomes the Dataset: Lived Experience as Technical Evidence in AI-Powered Digital Mental Health",
+      "topics": [
+        "Mental health",
+        "AI safety & evaluation"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/when-community-knowledge-becomes-the-dataset-lived-experience-as-techn.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-when-community-knowledge-becomes-the-dataset-lived-experienc"
+    },
+    "session-who-pays-for-digital-health-rethinking-financing-and-partner": {
+      "content_hash": "77d5d1e99dc8007a1a9eba334473403bc7f96236b973347a15523a010816f352",
+      "date": "Fri 4 Dec 2026 · 09:40–10:40",
+      "field_hashes": {
+        "date": "eca51e809da8fa5c2ad474b19c35b5a2c165510f1ce12394cdcefa3f085cbb09",
+        "questions": "61edc86f0f9c1398fdada374bbdc2ed1e342eeaf1190ffb2bb5ef0be2226cf60",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "55b132d6f924b0c8f211bcfb296e9086f7494f2d5155a3b76189bdde6bdc671f",
+        "speakers": "7ecf240b5348cda12a1c3bb0f486fe29f0d58c08a0f73746a6a357e0033ab591",
+        "summary": "81ae85c24fa3810f3c7d13ece4cf0e949b30bc6afbfb7d03fed59a40ec63d7f0",
+        "takeaways": "4a2a523984df8c5d08c03f6cb36d273b0cb9bc086dcfe32aa007247ac0b1631d",
+        "themes": "65da6d2d1502d2f9e5fb1ef64ddd5047fc5b1720f0288c891e7bb7dcd64bebb5",
+        "title": "c912d3de191aa56db55cabfa207e576f8e4fb2e6d88259ff161acd5eb4e1b681",
+        "topics": "1c2c4f95db05ecbebf2bf912eeae9f1f95429ce07986ccbef9c19e1869e9300b",
+        "transcript": "db257b1110d4897f71404fbb10adffc51f2c8f89a305ec86808b19ddeabf20ed"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-who-pays-for-digital-health-rethinking-financing-and-partner",
+      "recording_url": "",
+      "regions": [
+        "Southeast Asia & Pacific"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Financing for Sustainability",
+        "Governance and Digital Health at Scale",
+        "Workforce Capacity and Leadership for the Digital Future"
+      ],
+      "title": "Who Pays for Digital Health? Rethinking Financing and Partnerships in a Post-ODA Era",
+      "topics": [
+        "Financing & sustainability"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/who-pays-for-digital-health-rethinking-financing-and-partnerships-in-a.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-who-pays-for-digital-health-rethinking-financing-and-partner"
+    },
+    "session-world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-a": {
+      "content_hash": "498aeba8a627143beac0e5ca03d2239b0f2806daf439e7993d7e51c18be831ae",
+      "date": "Thu 3 Dec 2026 · 14:45–15:45",
+      "field_hashes": {
+        "date": "58b6d00cbdb7b1913d566ff2ba909b1d26dc24c57ffe02c3bde23ed92e5b8cb7",
+        "questions": "ff5af4cfe1997c2484f3dea59217dceec9054ddfb617817ce22c86fd64a756bd",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "dc471e8d01783fda8fbbfb2b5315a5d8e39ead9980155b3cc7a44fcc12cb4fc4",
+        "speakers": "d1004591c5ec82a8877e5f927ac6b09603bf41f6bb7b00dd80f1659737f650f7",
+        "summary": "04d4687d32d899648220804c0c20729199abf0ed10670d15e13ed564afcf22ad",
+        "takeaways": "d02172eef000b3dcd324bbebb7c7d4853211aed9bd3e22f6cff2c3691e7af494",
+        "themes": "cf061456e80c5c36f00cd033bf81f52fca4e010cfbeb2011e1f45096bca3a878",
+        "title": "78fd496faa25edd19e9f74d551809da88b1fb6c3c656857748fd43d1b8ea7b17",
+        "topics": "9ba723a5b13f71a84e88096fab0c07daf198a498d029301ad586baaa8324ce0f",
+        "transcript": "f6d2356291ef5f03cf8bda1431addef859841eac42e52bc80ec420943a9cf841"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-a",
+      "recording_url": "",
+      "regions": [
+        "Africa",
+        "South Asia"
+      ],
+      "speaker_count": 6,
+      "themes": [
+        "Governance and Digital Health at Scale",
+        "Interoperability and Digital Public Infrastructure"
+      ],
+      "title": "World Diabetes Foundation, co-hosted by the World Bank – FHIR Adoption in LMICs: Country Experiences in Connected Primary Care",
+      "topics": [
+        "Interoperability & standards",
+        "Disease programmes & surveillance"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-adoption-in.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-a"
+    },
+    "session-youth-voices-for-people-centered-digital-transformation-of-h": {
+      "content_hash": "2e3917c285a044733d5a2cbfaee3142bb4f1a814d29cac252f301efea603898a",
+      "date": "Fri 4 Dec 2026 · 08:30–09:30",
+      "field_hashes": {
+        "date": "ef79c6b08d4828f49dec94b84b1c83822d99ee31c5ecbe496a434a72c64b5c0b",
+        "questions": "b3769b5841e108f3016c3c89c7ae9649fbf7bb2a4f05b69a3fb8abb3f2b06b3a",
+        "recording": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "regions": "d19459b974d1e2c36b7de2cc9b5379f82cb09f1ced72dd720c32a1cbd846ead9",
+        "speakers": "aaeed60fd40594096b7cd30c9d6a257f4f962aa3d77f6d847e89572ecddecfac",
+        "summary": "bee5a715c78452ad2efea51ba6a15aef9bf7f490e045e7659b0a37e6b6df5825",
+        "takeaways": "48ad00fe6164617a42deb0f21d050205801ae063e121cd6e399a53de09a8d599",
+        "themes": "96ad2c9003eda7661e625f2d1c868e6dae89a79706e6b9814f92d7418eca0edb",
+        "title": "67e88b393cf9f79b3a7704f53bb211dd7cc3b2afedf6257aae481df560fb18b1",
+        "topics": "27100442dc0c606d29d3c2b0cd5dec6fd55e16b3762ed776cc2c41a9d57b1caa",
+        "transcript": "ec17bb4621d7f4353edfc1d589483829f6cb9a12c90607000b4d9862e8cf7ccd"
+      },
+      "has_recording": false,
+      "has_transcript": true,
+      "id": "session-youth-voices-for-people-centered-digital-transformation-of-h",
+      "recording_url": "",
+      "regions": [
+        "Global / multi-region"
+      ],
+      "speaker_count": 5,
+      "themes": [
+        "Governance and Digital Health at Scale"
+      ],
+      "title": "Youth Voices for People‑Centered Digital Transformation of Health Systems",
+      "topics": [
+        "Maternal, child & youth health"
+      ],
+      "transcript_url": "https://www.gdhf.digital/transcripts/youth-voices-for-people-centered-digital-transformation-of-health-syst.pdf",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-youth-voices-for-people-centered-digital-transformation-of-h"
+    }
+  },
+  "etag": "\"227c08458c97772fc3c6095af6fd957e\"",
+  "last_attempt": "2026-12-16",
+  "last_change": "2026-12-16",
+  "last_error": null,
+  "last_modified": null,
+  "last_success": "2026-12-16",
+  "schema_version": 1
+}

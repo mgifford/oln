@@ -406,6 +406,60 @@ def cmd_sources(root, args):
     return 0
 
 
+def cmd_collections(root, args):
+    from .collections import load_registry, load_state, record_collections
+    entries = load_registry(root)
+    if not entries:
+        print('No config/collections.json in this node.')
+        return 0
+    rows = [record for _path, record, error in iter_records(root)
+            if error is None and isinstance(record, dict)]
+    print(f'{len(entries)} external collection(s). Registry metadata and discovery state; '
+          'nothing is imported or published automatically.')
+    for entry in entries:
+        state = load_state(root, entry['id'])
+        members = [record['id'] for record in rows
+                   if entry['id'] in record_collections(record, entries)]
+        print(f"- {entry['id']}: {entry.get('name', '')} "
+              f"[{entry.get('review_status', 'pending')}] {entry.get('url', '')}")
+        print(f"  last successful discovery: {state.get('last_success') or 'never'}; "
+              f"last attempt: {state.get('last_attempt') or 'never'}; "
+              f"last change: {state.get('last_change') or 'never'}; "
+              f"upstream entries: {len(state.get('entries') or {})}; "
+              f"OLN records: {len(members)}")
+        if state.get('last_error'):
+            print(f"  last error: {state['last_error']}")
+    return 0
+
+
+def cmd_discover_collection(root, args):
+    from .collections import (discover, load_registry, needs_review, report_text,
+                              validate_collections)
+    entries = load_registry(root)
+    errors = validate_collections(entries)
+    if errors:
+        for message in errors:
+            print(f'error: {message}', file=sys.stderr)
+        return 2
+    wanted = list(args.id or [])
+    known = {entry.get('id') for entry in entries}
+    missing = [item for item in wanted if item not in known]
+    if missing:
+        for item in missing:
+            print(f'error: no collection {item!r} in config/collections.json', file=sys.stderr)
+        return 2
+    results = discover(root, wanted or None, write=not args.dry_run)
+    if args.json:
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+    else:
+        by_id = {entry.get('id'): entry for entry in entries}
+        for result in results:
+            print(report_text(result, by_id.get(result.get('collection'), {})))
+    if args.dry_run:
+        print('Dry run: state and reports not written.')
+    return 1 if needs_review(results) else 0
+
+
 def cmd_import_research_archive(root, args):
     from .ra_import import import_selection, write_import
     try:
@@ -1502,8 +1556,17 @@ def build_parser():
     for name, help_text in (('preview', 'build preview/ including pending candidates'),
                             ('doctor', 'node summary and validation'),
                             ('validate', 'validate every record'),
-                            ('sources', 'list configured sources')):
+                            ('sources', 'list configured sources'),
+                            ('collections', 'list external knowledge collections')):
         sub.add_parser(name, help=help_text)
+
+    discover_collection = sub.add_parser(
+        'discover-collection',
+        help='discover new or changed entries in external knowledge collections')
+    discover_collection.add_argument('id', nargs='*', help='collection id(s); default all')
+    discover_collection.add_argument('--dry-run', action='store_true',
+                                     help='fetch and report without writing state or reports')
+    discover_collection.add_argument('--json', action='store_true')
 
     build = sub.add_parser('build', help='build the site for an audience')
     build.add_argument('--audience', default='public', choices=('public', 'team', 'private'))
@@ -1928,6 +1991,7 @@ def main(argv=None):
         'changes': cmd_changes, 'questions': cmd_questions,
         'question-status': cmd_question_status,
         'tag-event': cmd_tag_event, 'photo': cmd_photo,
+        'collections': cmd_collections, 'discover-collection': cmd_discover_collection,
     }
     if args.command in ('question', 'lesson', 'experiment'):
         return _cmd_reflective(root, args, args.command)

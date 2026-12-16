@@ -9,6 +9,10 @@ Record index: https://example.org/records/index.json
 Topics: https://example.org/topics.json
 Snapshot: https://example.org/snapshot.json
 
+## External collections
+
+- [Collections](https://example.org/collections/) and [collections.json](https://example.org/collections.json): independently maintained collections that OLN links to and connects with its own records. OLN indexes limited metadata; the publisher remains authoritative.
+
 ## Read first
 
 - [Record index](https://example.org/records/index.json): every approved record with id, title, summary, topic, verification, canonical URL, JSON and Markdown links.
@@ -22,7 +26,7 @@ Snapshot: https://example.org/snapshot.json
 
 ## Browse
 
-- [Knowledge library](https://example.org/) · [Records](https://example.org/records/) · [Topics](https://example.org/topics/) · [Sources](https://example.org/sources.html)
+- [Knowledge library](https://example.org/) · [Records](https://example.org/records/) · [Topics](https://example.org/topics/) · [Sources](https://example.org/sources.html) · [Collections](https://example.org/collections/)
 - [Disagreements](https://example.org/disagreements.html) · [Claims](https://example.org/claims.html) · [Questions](https://example.org/questions.html) · [Experiments](https://example.org/experiments.html) · [Lessons](https://example.org/lessons.html) · [Gaps](https://example.org/gaps.html)
 - [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
 - [Agent instructions](https://example.org/agents.md) · [API and AI access](https://example.org/api/)

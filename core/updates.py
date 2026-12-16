@@ -30,6 +30,7 @@ STATUSES = ('pending', 'stale', 'applied', 'rejected')
 # ones no longer match.
 CONTENT_FIELDS = ('type', 'title', 'summary', 'notes', 'topics', 'sources', 'media',
                   'event', 'relationship', 'next_steps', 'related', 'licence',
+                  'collections',
                   'language', 'context', 'outcome', 'community', 'maintainer',
                   # Claim review and evidence revalidation are content changes: they must be
                   # reviewable on the staged-update path, never applied to a published record

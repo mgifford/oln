@@ -48,6 +48,9 @@
         "review_status": "approved",
         "claim": "alpha-dpg"
       }
+    ],
+    "collections": [
+      "test-collection"
     ]
   },
   {

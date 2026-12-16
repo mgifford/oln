@@ -26,6 +26,7 @@ interface PublicRecord {
   updated_at?: string;
   captured_at?: string;
   visibility?: string;
+  collections?: string[];
   [key: string]: unknown;
 }
 
@@ -252,6 +253,7 @@ function listItem(federation: Federation, record: PublicRecord): Record<string, 
     url: recordUrl(federation, record.id),
   };
   if (record.question_status) item.question_status = record.question_status;
+  if (record.collections && record.collections.length) item.collections = record.collections;
   return item;
 }
 
@@ -260,9 +262,11 @@ function filtered(rows: PublicRecord[], args: Record<string, unknown>): PublicRe
   const topic = String(args.topic ?? '').trim().toLowerCase();
   const verification = String(args.verification ?? '').trim().toLowerCase();
   const question = String(args.question_status ?? '').trim().toLowerCase();
+  const collection = String(args.collection ?? '').trim().toLowerCase();
   return rows.filter((record) => {
     if (kind && String(record.type ?? '').toLowerCase() !== kind) return false;
     if (topic && !(record.topics ?? []).some((value) => String(value).toLowerCase() === topic)) return false;
+    if (collection && !(record.collections ?? []).some((value) => String(value).toLowerCase() === collection)) return false;
     if (verification && String(record.verification ?? '').toLowerCase() !== verification) return false;
     if (question && String(record.question_status ?? '').toLowerCase() !== question) return false;
     return true;
@@ -293,8 +297,11 @@ function bundleSeeds(rows: PublicRecord[], args: Arguments, limit: number,
     return { seeds: [found], truncated: false };
   }
   const topic = String(args.topic ?? '').trim().toLowerCase();
-  let candidates = rows.filter((record) => !topic
-    || (record.topics ?? []).some((value) => String(value).toLowerCase() === topic));
+  const collection = String(args.collection ?? '').trim().toLowerCase();
+  let candidates = rows.filter((record) => (!topic
+    || (record.topics ?? []).some((value) => String(value).toLowerCase() === topic))
+    && (!collection || (record.collections ?? []).some(
+      (value) => String(value).toLowerCase() === collection)));
   const raw = terms(args.query);
   const wanted = expandedTerms(groups, args.query);
   if (wanted.length) {
@@ -409,6 +416,7 @@ function compactBundle(bundle: Record<string, any>): Record<string, unknown> {
     snapshot: bundle.snapshot,
     query: bundle.query,
     topic: bundle.topic,
+    collection: bundle.collection,
     record: bundle.record,
     limits: bundle.limits,
     counts: bundle.counts,
@@ -552,6 +560,7 @@ async function researchBundle(upstream: Upstream, args: Arguments): Promise<unkn
     snapshot: bundleSnapshot ?? claimSnapshot ?? null,
     query: String(args.query ?? ''),
     topic: String(args.topic ?? ''),
+    collection: String(args.collection ?? ''),
     record: String(args.record ?? ''),
     limits: { records: limit, depth, claims: LIMITS.claims_max },
     priority: ['reviewed_claims', 'claims', 'challenging_evidence', 'records',
@@ -684,6 +693,8 @@ export async function callTool(upstream: Upstream, name: string, rawArgs: unknow
                  url: entry.url ?? `${base}/topics/${id}.html` };
       }));
     }
+    case 'list_collections':
+      return text(await upstream.json('collections'));
     case 'list_sources':
     case 'get_source': {
       const catalogue = (await upstream.json<{ sources: SourceEntry[] }>('sources')).sources ?? [];
@@ -772,6 +783,9 @@ export async function readResource(upstream: Upstream, uri: string): Promise<{ m
     case 'oln://snapshot.json':
       return { mimeType: 'application/json',
                text: bounded(await upstream.text('snapshot'), hint) };
+    case 'oln://collections.json':
+      return { mimeType: 'application/json',
+               text: bounded(compact(await upstream.json('collections')), hint) };
     case 'oln://federation.json':
       return { mimeType: 'application/json', text: bounded(await upstream.text('federation'), hint) };
     default:

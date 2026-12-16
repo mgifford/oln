@@ -76,6 +76,11 @@
             "minimum": 0,
             "maximum": 1000,
             "description": "Number of ranked results to skip (default 0, at most 1000)."
+          },
+          "collection": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional external collection id from list_collections. Filter by collection membership inherited from an event or set on the record."
           }
         },
         "required": [
@@ -153,6 +158,11 @@
             "minimum": 0,
             "maximum": 1000,
             "description": "Number of results to skip (default 0, at most 1000)."
+          },
+          "collection": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional external collection id from list_collections. Filter by collection membership inherited from an event or set on the record."
           }
         },
         "required": []
@@ -188,6 +198,21 @@
     {
       "name": "list_topics",
       "description": "List topics with human labels, descriptions, record counts and canonical topic URLs.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "list_collections",
+      "description": "List the independently maintained external knowledge collections registered with this node, with their canonical URLs, access and reuse status, known limitations, freshness and associated OLN record ids. A collection is not copied: the publisher remains authoritative.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -457,6 +482,11 @@
           "compact": {
             "type": "boolean",
             "description": "Trim summaries, source lists and limits for a small context window. Default false."
+          },
+          "collection": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional external collection id from list_collections; limits seed records to that collection."
           }
         },
         "required": []
@@ -499,6 +529,12 @@
       "name": "snapshot.json",
       "mimeType": "application/json",
       "description": "Current dataset snapshot id, counts and content hashes."
+    },
+    {
+      "uri": "oln://collections.json",
+      "name": "collections",
+      "mimeType": "application/json",
+      "description": "External knowledge collections, freshness, limitations and associated records."
     }
   ]
 }

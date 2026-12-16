@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "node": "test-node",
-  "snapshot_id": "6009a4951a01.6d0fcaa68e1c",
+  "snapshot_id": "9cde22b9659c.6d0fcaa68e1c",
   "claim_count": 1,
   "claims": [
     {
@@ -38,7 +38,7 @@
       "review_independent": null,
       "review_history": [],
       "reconciliation": null,
-      "snapshot": "6009a4951a01.6d0fcaa68e1c"
+      "snapshot": "9cde22b9659c.6d0fcaa68e1c"
     }
   ],
   "record_level_evidence": {}

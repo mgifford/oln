@@ -55,7 +55,7 @@ def _supersedes_errors(record):
     return errors
 
 
-def validate_record(record, topic_ids=None):
+def validate_record(record, topic_ids=None, collection_ids=None):
     """Return (errors, warnings) for one record."""
     errors, warnings = [], []
     if not isinstance(record, dict):
@@ -97,6 +97,19 @@ def validate_record(record, topic_ids=None):
             errors.append('series must be a non-empty string')
         elif not ID_RE.fullmatch(record['series']):
             errors.append('series must match [a-z0-9][a-z0-9-]*')
+    if 'collections' in record:
+        collections = record.get('collections')
+        if not isinstance(collections, list) or not collections or \
+                not all(isinstance(item, str) for item in collections):
+            errors.append('collections must be a non-empty list of collection ids')
+        elif len(set(collections)) != len(collections):
+            errors.append('collections names the same collection twice')
+        else:
+            for item in collections:
+                if not ID_RE.fullmatch(item):
+                    errors.append('collections ids must match [a-z0-9][a-z0-9-]*')
+                elif collection_ids is not None and item not in collection_ids:
+                    errors.append(f'collection {item!r} is not in config/collections.json')
     if 'supersedes' in record:
         errors.extend(_supersedes_errors(record))
     if 'relations' in record:
@@ -464,11 +477,13 @@ def _validate_upstream(upstream):
         if key in upstream and not (isinstance(upstream[key], str)
                                     and DATE_RE.fullmatch(upstream[key])):
             errors.append(f'upstream.{key} must be an ISO date (YYYY-MM-DD)')
+    if 'ai_involved' in upstream and upstream['ai_involved'] not in ('yes', 'no', 'unknown'):
+        errors.append('upstream.ai_involved must be yes, no or unknown')
     if upstream.get('url') is not None and not safe_url(upstream.get('url')):
         errors.append('upstream.url must be an absolute http(s) URL')
     for key in sorted(set(upstream) - {'project', 'url', 'revision', 'license',
                                        'license_url', 'ids', 'format', 'imported_at',
-                                       'content_hash', 'note', 'status'}):
+                                       'content_hash', 'note', 'status', 'ai_involved'}):
         errors.append(f'upstream has unknown field {key!r}')
     return errors
 
@@ -519,6 +534,7 @@ def validate_tree(root):
     errors, warnings, seen = [], [], {}
     topic_ids = _topic_ids(root)
     event_ids = _event_ids(root)
+    collection_ids = _collection_ids(root)
     node_path = root / 'config/node.json'
     public_node = False
     if node_path.exists():
@@ -545,7 +561,7 @@ def validate_tree(root):
                 if isinstance(item, dict) and isinstance(item.get('path'), str):
                     if not (Path(root) / item['path']).is_file():
                         errors.append(f'{rel}: media file {item["path"]} is missing')
-        record_errors, record_warnings = validate_record(record, topic_ids)
+        record_errors, record_warnings = validate_record(record, topic_ids, collection_ids)
         errors.extend(f'{rel}: {m}' for m in record_errors)
         warnings.extend(f'{rel}: {m}' for m in record_warnings)
         rid = record.get('id') if isinstance(record, dict) else None
@@ -602,6 +618,11 @@ def validate_tree(root):
         if reaches_start(rid):
             errors.append(f'record {rid!r}: supersedes cycle')
 
+    if collection_ids is not None:
+        from .collections import load_registry, validate_collections
+        collection_errors = validate_collections(load_registry(root), event_ids)
+        errors.extend(f'config/collections.json: {message}' for message in collection_errors)
+
     errors.extend(_validate_updates(root))
     return errors, warnings
 
@@ -629,6 +650,16 @@ def _validate_updates(root):
         if not isinstance(update.get('base'), str):
             problems.append(f'{rel}: missing base content hash')
     return problems
+
+
+def _collection_ids(root):
+    import json
+    path = root / 'config/collections.json'
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding='utf-8'))
+    entries = data.get('collections') if isinstance(data, dict) else data
+    return {item.get('id') for item in entries or [] if isinstance(item, dict) and item.get('id')}
 
 
 def _event_ids(root):
@@ -674,11 +705,12 @@ def export_errors(root, preview=False):
     public site offline.
     """
     blocking = []
+    collection_ids = _collection_ids(root)
     for path, record, parse_error in iter_records(root):
         rel = path.relative_to(root).as_posix()
         if parse_error:
             continue
         if isinstance(record, dict) and is_public(record, preview):
-            record_errors, _ = validate_record(record)
+            record_errors, _ = validate_record(record, collection_ids=collection_ids)
             blocking.extend(f'{rel}: {m}' for m in record_errors)
     return blocking
