@@ -1,0 +1,41 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-cognitive-burden",
+  "title": "How can permission management avoid excessive cognitive burden?",
+  "summary": "A person may face many permissions, across many services and institutions, each with its own vocabulary and controls. This question asks how to keep a person able to understand and manage their choices without requiring constant vigilance or specialist knowledge.",
+  "notes": "What exists. Consent forms and privacy settings are often tuned for legal completeness rather than comprehension. Many separate notices and permission screens shift the burden to the person. The question is connected to plain-language and accessibility work, but the burden can remain even for people without disabilities.\n\nWhat is missing. Evidence on comprehension and recall, usable defaults, meaningful summaries and ways to reduce the number of decisions without hiding consequences. A design that requires a person to re-authorize continually may not be realistic.",
+  "topics": [
+    "data-governance",
+    "accessibility",
+    "evaluation",
+    "health"
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "A policy model; it does not specify a human interface.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "health-caregiver-proxy-access",
+    "govstack-accessibility-sustainability-question",
+    "procurement-patient-experience-criteria",
+    "health-comparison-questions"
+  ],
+  "next_steps": "Find a user study or evaluation of permission comprehension, and record the method and population rather than assuming a simpler form solved it."
+}

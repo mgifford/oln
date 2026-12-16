@@ -1,0 +1,115 @@
+{
+  "type": "resource",
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public specification page; did not independently implement or verify it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "odrl-information-model",
+  "title": "W3C ODRL Information Model 2.2: expressing usage policies",
+  "summary": "The W3C Open Digital Rights Language (ODRL) Information Model 2.2 is a W3C Recommendation dated 15 February 2018. It provides an information model and vocabulary for expressing permissions, prohibitions and duties about the use of content and services, with parties, assets, actions, constraints, conflict strategies and profiles. It is a policy expression language, not an enforcement or authorization mechanism.",
+  "notes": "What it specifies. ODRL 2.2 is a policy expression language with an information model, vocabulary and encoding mechanisms for statements about the usage of content and services. The model defines parties, assets, actions, constraints, permission, prohibition and duty rules, policy inheritance, conflict strategies and profiles.\n\nWhat it does not specify (OLN reading). It does not define how a policy is enforced, how a consent is revoked across systems, how a party's identity is proved, how a request is authorised at runtime, or how a policy maps to a particular health consent or data-protection law. A policy expression can be ignored by a system that does not implement it.\n\nPolicy or enforcement. It represents policy. Enforcement, logging and revocation propagation are outside the model.\n\nIdentity and trust. Parties and their roles are part of the model, but identity proofing and trust anchors are not.\n\nBoundaries and relations. ODRL can express constraints over an asset, including time and purpose in a profile. FHIR Consent is a health-specific resource; Verifiable Credentials express claims by issuers; Solid separates storage from applications. No combination of these specifications alone is a complete distributed authorization system.\n\nImplementation evidence. OLN cites the specification only. No policy engine, profile mapping or enforcement test is recorded here.",
+  "topics": [
+    "data-governance",
+    "interoperability",
+    "licensing"
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "W3C Recommendation, 15 February 2018.",
+      "revision": "2.2 (2018-02-15)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "status",
+      "text": "ODRL Information Model 2.2 is a W3C Recommendation published on 15 February 2018."
+    },
+    {
+      "id": "purpose",
+      "text": "The ODRL Information Model describes a policy expression language for statements about the usage of content and services, with parties, assets, actions and constraints."
+    },
+    {
+      "id": "rules",
+      "text": "The model includes Permission, Prohibition and Duty rule classes and a conflict strategy."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "status",
+      "summary": "The page header identifies ODRL Information Model 2.2 as a W3C Recommendation dated 15 February 2018.",
+      "limitations": "Recommendation status is a W3C publication status, not evidence of deployment.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "retrieval_status": "ok",
+      "revision": "2.2",
+      "locator": "Page header"
+    },
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "purpose",
+      "summary": "The abstract describes ODRL as a policy expression language with an information model, vocabulary and encoding mechanisms for representing statements about the usage of content and services.",
+      "limitations": "It describes the model, not an implemented enforcement system.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "retrieval_status": "ok",
+      "revision": "2.2",
+      "locator": "Abstract"
+    },
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "rules",
+      "summary": "The table of contents includes Permission, Prohibition and Duty classes, policy conflict strategy and profiles.",
+      "limitations": "The presence of a policy class does not mean an implementation enforces the policy.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "retrieval_status": "ok",
+      "revision": "2.2",
+      "locator": "Table of contents"
+    }
+  ],
+  "related": [
+    "fhir-consent",
+    "w3c-verifiable-credentials-2",
+    "solid-protocol",
+    "health-caregiver-proxy-access",
+    "indigenous-data-governance-standards"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "target": "fhir-consent",
+      "status": "proposed",
+      "note": "ODRL is a general policy expression model; FHIR Consent is a health-specific resource. Their mapping is not defined here."
+    },
+    {
+      "type": "complements",
+      "target": "w3c-verifiable-credentials-2",
+      "status": "proposed",
+      "note": "Credentials can carry claims; ODRL can express policies. Neither alone proves authorization or revocation."
+    }
+  ],
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public ODRL 2.2 recommendation page. No profile, mapping or policy engine was tested."
+}

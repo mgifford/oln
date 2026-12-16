@@ -1,24 +1,24 @@
 {
   "record_id": "gdhf-2026-ohs-foundation-session",
-  "status": "applied",
-  "base": "aad97f2ad9eb92b80f4d2cd1ca5af74d822acec97aeadf694e35e09b073b9e64",
+  "status": "pending",
+  "base": "acc255de455e3964a35970e20f2c82efd37d64456b06b92c6a59af831f197147",
   "base_status": "approved",
-  "created_at": "2026-12-06",
-  "origin": "add the open-health-stack and ai-commons topics, at the maintainer's request",
-  "add_sources": [],
+  "created_at": "2026-12-16",
+  "origin": "External collection discovery: add the GDHF Knowledge Hub entry and transcript link",
+  "add_sources": [
+    {
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-introducing-the-open-health-stack-software-foundation-shapin",
+      "title": "GDHF Knowledge Hub entry: Introducing the Open Health Stack Software Foundation: Shaping the Future of Standards-Based Global Digital Health Innovation Together",
+      "position": "The organizer entry for this session, discovered from the Knowledge Hub metadata. It has a summary, takeaways and questions; OLN links to it and does not replace its own notes with the organizer text.",
+      "revision": "content-sha256:ea461b0e9d4025a0"
+    },
+    {
+      "url": "https://www.gdhf.digital/transcripts/introducing-the-open-health-stack-software-foundation-shaping-the-futu.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read the transcript; the organizer says it is automatic and may contain errors."
+    }
+  ],
   "set_sources": [],
-  "set_fields": {
-    "topics": [
-      "health",
-      "interoperability",
-      "open-source",
-      "ai",
-      "accessibility",
-      "open-health-stack",
-      "ai-commons"
-    ]
-  },
-  "updated_at": "2026-12-06",
-  "applied_at": "2026-12-07",
-  "applied_by": "Mike Gifford"
+  "set_fields": {},
+  "updated_at": "2026-12-16"
 }

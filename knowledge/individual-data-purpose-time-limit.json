@@ -1,0 +1,47 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-purpose-time-limit",
+  "title": "How can permissions be limited to a purpose, a time period or a care relationship?",
+  "summary": "A permission that never expires or is not tied to a purpose becomes broader than the relationship that justified it. This question asks how purpose, time and relationship limits can be expressed and enforced without assuming one legal basis or one vendor.",
+  "notes": "What exists. ODRL has constraints, including temporal and purpose-style restrictions in profiles, and a language for permission, prohibition and duty. FHIR Consent can record a decision, but purpose and time are not by themselves enforcement. A care relationship can change while a copy remains.\n\nWhat is missing. A portable way to state the limit, a way for a relying party to check it, and evidence that the limit is honoured after the relationship ends. Consent is not the only legal basis for processing; statutory obligations and professional retention can require that some information be kept.",
+  "topics": [
+    "data-governance",
+    "health",
+    "interoperability",
+    "licensing"
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "Permission, prohibition, duty and constraints.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "url": "https://hl7.org/fhir/consent.html",
+      "title": "Consent - FHIR v5.0.0",
+      "position": "A resource for a consent decision.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "odrl-information-model",
+    "fhir-consent",
+    "health-caregiver-proxy-access",
+    "openehr-data-sovereignty-fit"
+  ],
+  "next_steps": "Find one published policy that limits a permission by purpose and time, then test whether a receiving system could check the limit."
+}

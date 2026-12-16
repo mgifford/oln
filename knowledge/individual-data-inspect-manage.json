@@ -1,0 +1,47 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-inspect-manage",
+  "title": "How can individuals inspect and manage access to their information?",
+  "summary": "A person needs to see who holds information about them, what authority each holder claims, and how to change or withdraw an access. This question asks what an inspection and management mechanism would need across systems that do not share one operator.",
+  "notes": "What exists. Patient portals expose some records and proxy accounts. Caregiver proxy research shows that scoped accounts are often replaced by shared log-ins. AuditEvent can record access events in a FHIR system. The Global Digital Health Certification Network verifies documents but does not give a person a complete view of who holds their records.\n\nWhat is missing. A cross-system view that is trustworthy and accessible, a way for a person to correct or contest an attribution, and a clear explanation of what a holder is permitted to do.",
+  "topics": [
+    "data-governance",
+    "health",
+    "accessibility",
+    "evaluation"
+  ],
+  "sources": [
+    {
+      "url": "https://hl7.org/fhir/auditevent.html",
+      "title": "AuditEvent - FHIR v5.0.0",
+      "position": "A record of events, including access events in a FHIR system.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "title": "Verifiable Credentials Data Model v2.0",
+      "position": "Claims by issuers that a person may hold.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "health-caregiver-proxy-access",
+    "fhir-audit-event",
+    "w3c-verifiable-credentials-2",
+    "health-cross-border-data-sharing"
+  ],
+  "next_steps": "Compare patient-facing access mechanisms in more than one jurisdiction and record what each lets a person see and change."
+}

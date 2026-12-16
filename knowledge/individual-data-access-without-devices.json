@@ -1,0 +1,41 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-access-without-devices",
+  "title": "How can people exercise information rights without reliable connectivity or personal devices?",
+  "summary": "A rights process that requires a smartphone, a stable connection or an individual account excludes people. This question asks what assisted, offline and shared-channel routes can make inspection, correction and withdrawal usable.",
+  "notes": "What exists. Existing OLN records document offline-first concerns and the digital divide. Health systems often have community health workers or facilities as intermediaries. A design that only works for people with personal devices and connectivity has already decided who can exercise a right.\n\nWhat is missing. Evidence on assisted routes that preserve a person's authority, a way to record a decision made in person or by phone, and safeguards against a helper becoming an unchecked delegate.",
+  "topics": [
+    "data-governance",
+    "accessibility",
+    "health",
+    "sustainability"
+  ],
+  "sources": [
+    {
+      "url": "https://www.who.int/initiatives/global-digital-health-certification-network",
+      "title": "Global Digital Health Certification Network",
+      "position": "A document-verification network, not an individual rights channel.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "health-caregiver-proxy-access",
+    "health-telehealth-accessibility-itu",
+    "gdhf-2026-pacific-digital-health-academy",
+    "health-cross-border-data-sharing"
+  ],
+  "next_steps": "Find a documented assisted or offline rights process and record who acts, what is recorded and how the person can contest it."
+}
