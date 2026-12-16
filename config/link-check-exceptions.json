@@ -89,6 +89,11 @@
       "url": "https://dcpc.info/publications/best-practices-guide-for-digital-commons-government-relations/",
       "reason": "200 in under 2 seconds from the maintainer network on 2026-12-12, but no response from GitHub Actions runners; the host appears to block or not route runner traffic. Recheck in a browser if this entry is revisited.",
       "added": "2026-12-12"
+    },
+    {
+      "url": "https://docs.scs.community/",
+      "reason": "200 in about 1 second from the maintainer network on 2026-12-16, with the checker's user agent and a browser one, but no response from GitHub Actions runners; the host appears to block or not route runner traffic. Recheck in a browser if this entry is revisited.",
+      "added": "2026-12-16"
     }
   ]
 }
