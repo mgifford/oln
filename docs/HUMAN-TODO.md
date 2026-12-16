@@ -8,6 +8,22 @@ Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 publis
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
+## Concurrent session and private notes (2026-12-16)
+
+**Another session is running in this directory.** Do not delete, reset, prune, move or overwrite
+files, branches, worktrees, stashes or `local/` content you did not create. Check `git status`,
+`git worktree list` and `git branch -vv` before cleanup. Do not run `git clean -fd`,
+`git reset --hard`, `git branch -D` or `git worktree remove` on another session's work.
+
+**Mike is pulling the two private notes for Dan out of `local/`.** The files
+`local/dan-goodwin-collaboration.md` and `local/dan-goodwin-mcp-dojo-collaboration.md` were
+gitignored and never committed or published. Do not copy them into records, issues, commits,
+handover files or public documentation, and do not recreate them. Historical handovers that name
+their paths are historical references only. The personal review is where those notes are
+handled.
+
+Details and the push state at that time: [`docs/handover/2026-12-16.md`](handover/2026-12-16.md).
+
 ## How an item closes
 
 1. Run `python3 scripts/oln.py skill-review --record <id>`.
@@ -508,3 +524,5 @@ first; do not modify his repository.
 - Tick these boxes, claim a review happened, or write the answers.
 - Attach evidence it did not read, or change `verification`.
 - Approve an update to these records.
+- Delete or overwrite another session's files, branches, worktrees, stashes or `local/` content.
+- Copy the private notes for Dan into public documentation, records or commits.
