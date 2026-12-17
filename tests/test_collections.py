@@ -83,14 +83,15 @@ def node_with_collection(directory, entries, records=(), adapter='js-array', rob
 
 
 def fake_fetcher(entries, etag='v1', robots='User-agent: *\nAllow: /\n', calls=None,
-                 status=200, raise_error=False, headers=None):
+                 status=200, raise_error=False, headers=None, robots_status=200):
     body = ('window.KH_ENTRIES = ' + json.dumps(entries) + ';').encode('utf-8')
     calls = calls if calls is not None else []
 
     def fetch(url, request_headers=None):
         calls.append((url, dict(request_headers or {})))
         if url == ROBOTS_URL:
-            return 200, {}, robots.encode('utf-8')
+            return robots_status, {}, (
+                robots.encode('utf-8') if robots_status == 200 else b'')
         if raise_error:
             raise OSError('network down')
         if status != 200:
@@ -240,6 +241,19 @@ class TestDiscovery(unittest.TestCase):
             self.assertEqual(result['status'], 'error')
             self.assertIn('robots.txt', result['error'])
             self.assertNotIn(DATA_URL, [url for url, _headers in calls])
+
+    def test_missing_robots_file_is_not_a_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = node_with_collection(directory, [ENTRY_A])
+            fetch, calls = fake_fetcher([ENTRY_A], robots_status=404)
+            result = collections.discover(root, fetcher=fetch, stamp='2026-01-01')[0]
+            self.assertEqual(result['status'], 'success')
+            self.assertIn(DATA_URL, [url for url, _headers in calls])
+
+    def test_reuse_not_applicable_is_valid(self):
+        entries = registry()
+        entries[0]['reuse']['transcript'] = 'not-applicable'
+        self.assertEqual(validate_collections(entries), [])
 
     def test_manual_adapter_is_recorded_and_does_not_fetch(self):
         with tempfile.TemporaryDirectory() as directory:

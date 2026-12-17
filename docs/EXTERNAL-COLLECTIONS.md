@@ -89,8 +89,9 @@ minimum shape is:
   does not establish that an MCP service works; verify the transport, initialization and tool
   discovery before marking one `verified`.
 - **Reuse.** Say what OLN does: `index` metadata, `reference` content, `link` a transcript or
-  download. `licence_status` stays `unverified` until a person checks the terms and records
-  where. `content-signal` headers are signals, not licences.
+  download, or `not-applicable` when the concept does not apply. `licence_status` stays
+  `unverified` until a person checks the terms and records where. `content-signal` headers
+  are signals, not licences.
 - **Topics and events.** Topics use [config/topics.json](../config/topics.json). Naming an
   event lets records with that `event` inherit membership without editing approved records.
   A record can also name `collections` explicitly.
@@ -245,3 +246,12 @@ The existing GDHF records did not need to be edited to join the collection: they
 `event: gdhf-2026`. Where an existing record described the same session as a Hub entry, the
 knowledge-hub entry and transcript link are staged as a source update, not as a duplicate
 record.
+
+`open-source-accessibility` is the second, config-only example. It registers the public GitHub
+organization for the Open Source Accessibility community and reads
+`https://api.github.com/orgs/open-source-accessibility/repos?per_page=100` with the existing
+`json` adapter (`items_path` is the top-level array; `url` maps to `html_url`). Discovery
+observed eight repositories on 2026-12-16. The GitHub API publishes no robots file; the
+configured robots URL answered 404, which discovery treats as no directives. The framework
+repository's MIT licence was read; other repository licences remain unverified. The mechanism
+needed no new adapter or Python branch for this collection.

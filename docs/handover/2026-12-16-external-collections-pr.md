@@ -12,6 +12,9 @@ Connect OLN to external knowledge collections, with GDHF as the first example
 - Registers the GDHF Knowledge Hub and documents what it actually publishes: 94 entries in
   `window.KH_ENTRIES`, fragment-based session ids, 92 transcript links, no API/feed/MCP and no
   licence statement.
+- Adds a second collection using configuration alone: the Open Source Accessibility GitHub
+  organization, read through the existing `json` adapter. Discovery observed eight repositories
+  and the framework repository's MIT licence was checked.
 - Makes collection membership derived from events or explicit ids, so existing approved GDHF
   records needed no edit.
 - Extends the record schema minimally: optional `collections`, `upstream.ai_involved` and
@@ -30,7 +33,7 @@ mechanism is configuration-driven and reusable for other domains.
 
 ## Verification
 
-- `python3 -m unittest discover -s tests -b` — 654 tests, OK.
+- `python3 -m unittest discover -s tests -b` — 656 tests, OK.
 - `python3 scripts/oln.py validate` — 0 errors, 2 pre-existing warnings.
 - `python3 scripts/oln.py build` and `python3 scripts/check_discovery.py` — OK.
 - Remote Worker: `npm run typecheck`, `npm test` — 115 tests, OK.
@@ -42,7 +45,7 @@ mechanism is configuration-driven and reusable for other domains.
 
 ## Review notes
 
-- Nothing is approved, published, deployed or merged. All 28 new records are pending and the
+- Nothing is approved, published, deployed or merged. All 29 new records are pending and the
   two source additions are staged.
 - GDHF licence and transcript reuse remain unverified. Keep linking only until a person
   confirms terms.
@@ -56,6 +59,7 @@ mechanism is configuration-driven and reusable for other domains.
 
 - [Repository and GDHF audit](../../docs/audit/2026-12-16-external-knowledge-collections-audit.md)
 - [Integration guide](../../docs/EXTERNAL-COLLECTIONS.md)
-- [Collection discovery report](../../reports/collections/gdhf-knowledge-hub.md)
+- [GDHF discovery report](../../reports/collections/gdhf-knowledge-hub.md)
+- [Second collection discovery report](../../reports/collections/open-source-accessibility.md)
 - [Handover report](../../docs/handover/2026-12-16-external-collections.md)
 - [Human review item](../../docs/HUMAN-TODO.md)

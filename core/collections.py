@@ -32,7 +32,8 @@ REVIEW_REQUIRED = (True, False)
 INTERVALS = ('daily', 'weekly', 'monthly')
 ACCESS_BOOLEAN = (True, False)
 API_STATUSES = ('verified', 'unverified', 'none-published', 'blocked', 'not-applicable')
-REUSE_STATUSES = ('link', 'index', 'reference', 'download', 'redistribute', 'unverified')
+REUSE_STATUSES = ('link', 'index', 'reference', 'download', 'redistribute', 'unverified',
+                  'not-applicable')
 LICENCE_STATUSES = ('verified', 'unverified', 'restricted', 'not-applicable')
 ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 ENTRY_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$')
@@ -236,7 +237,9 @@ def fetch(url, headers=None, timeout=25, limit=MAX_BYTES, retries=2, backoff=1.0
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(backoff * (2 ** attempt))
                 continue
-            raise OSError(last_error) from exc
+            # Return the status: a 404 robots.txt means no directives, and a caller can
+            # report a 4xx/5xx body without pretending the transport failed.
+            return exc.code, headers_out, body
         except (URLError, TimeoutError, OSError) as exc:
             last_error = str(exc)
             if attempt < retries:
@@ -626,6 +629,14 @@ def discover_one(root, collection, fetcher=None, stamp=None, write=True):
         result['content_signal'] = header(response_headers, 'content-signal') or \
             previous.get('content_signal')
         state['content_signal'] = result['content_signal']
+        # Not modified upstream still means the stored entry index can be compared with the
+        # records OLN has added since the last discovery.
+        stored = previous.get('entries') or {}
+        result['unchanged'] = len(stored)
+        result['upstream_entries'] = len(stored)
+        records = [record for _path, record, error in iter_records(root)
+                   if error is None and isinstance(record, dict)]
+        result['duplicates'] = duplicate_candidates(list(stored.values()), records)
         if write:
             save_state(root, cid, state)
             write_report(root, cid, _collection_report(result, collection))

@@ -85,6 +85,73 @@
           "recording": "recording_url"
         }
       }
+    },
+    {
+      "id": "open-source-accessibility",
+      "name": "Open Source Accessibility organization repositories",
+      "type": "external-knowledge-collection",
+      "url": "https://github.com/open-source-accessibility",
+      "publisher": {
+        "name": "Open Source Accessibility",
+        "url": "https://github.com/open-source-accessibility",
+        "note": "A public GitHub organization. Its repositories include the Open Source Accessibility Framework, an accessibility toolkit, an assistive technology hackathon and Monarch Braille-device projects."
+      },
+      "description": "The public repositories maintained by the Open Source Accessibility community. OLN indexes repository names, descriptions, topics, links and last-push dates; it does not copy repository content. The collection is a second, non-health example of the external collection mechanism.",
+      "topics": [
+        "accessibility",
+        "open-source",
+        "assistive-technology",
+        "evaluation"
+      ],
+      "languages": [
+        "en"
+      ],
+      "events": [],
+      "access": {
+        "public": true,
+        "discovery_method": "json",
+        "api_status": "verified",
+        "mcp_status": "unverified",
+        "documentation_url": "https://docs.github.com/en/rest/repos/repos#list-organization-repositories",
+        "robots_url": "https://api.github.com/robots.txt",
+        "checked_at": "2026-12-16"
+      },
+      "reuse": {
+        "metadata": "index",
+        "content": "reference",
+        "transcript": "not-applicable",
+        "licence_status": "unverified",
+        "licence_note": "Repository licences vary. The Open Source Accessibility Framework repository was checked on 2026-12-16 and its LICENSE is MIT (Copyright GitHub, Inc.). Other repositories were not checked; no licence claim is made for the organization as a whole."
+      },
+      "refresh": {
+        "interval": "monthly",
+        "review_required": true
+      },
+      "review_status": "pending",
+      "verified_at": "2026-12-16",
+      "verification_note": "The organization repository list and metadata were read through the GitHub REST API on 2026-12-16. The API returned eight repositories. The framework repository LICENSE and README were read. A person has not yet reviewed this collection metadata.",
+      "limitations": [
+        "The organization repositories are not a curated knowledge base; some have no description or licence.",
+        "Repository metadata can lag behind README content.",
+        "The discovery URL requests at most one hundred repositories and does not paginate; the organization had fewer than one hundred on the verification date.",
+        "Licences vary by repository and were not verified for every repository.",
+        "GitHub API rate limits apply to unauthenticated requests."
+      ],
+      "discovery": {
+        "adapter": "json",
+        "data_url": "https://api.github.com/orgs/open-source-accessibility/repos?per_page=100",
+        "robots_url": "https://api.github.com/robots.txt",
+        "respect_robots": true,
+        "robots_user_agent": "oln",
+        "fields": {
+          "id": "id",
+          "title": "name",
+          "date": "pushed_at",
+          "url": "html_url",
+          "summary": "description",
+          "topics": "topics"
+        }
+      }
     }
   ]
 }

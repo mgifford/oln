@@ -513,21 +513,27 @@ first; do not modify his repository.
 
 ## 20. Review the external collection integration
 
-**Finding:** `config/collections.json` registers the GDHF Knowledge Hub as a pending external
-collection. Discovery wrote `reports/collections/gdhf-knowledge-hub.json` and `.md` from the public
-`js/knowledge-hub-data.js` on 2026-12-16. The integration added pending records and questions,
-the collection overview `gdhf-knowledge-hub-overview`, and two staged source updates for existing
-GDHF records that match Hub entries. No record, collection metadata or update was approved.
+**Finding:** `config/collections.json` registers two pending external collections: the GDHF
+Knowledge Hub and the Open Source Accessibility GitHub organization. Discovery wrote
+`reports/collections/gdhf-knowledge-hub.*` and `reports/collections/open-source-accessibility.*`
+on 2026-12-16. The integration added pending records and questions, the collection overview
+`gdhf-knowledge-hub-overview`, the accessibility project `open-source-accessibility-framework`,
+and two staged source updates for existing GDHF records that match Hub entries. The second
+collection used the existing `json` adapter with configuration only. No record, collection
+metadata or update was approved.
 
 **Read:** the [repository and GDHF audit](audit/2026-12-16-external-knowledge-collections-audit.md),
 [the integration guide](EXTERNAL-COLLECTIONS.md), `gdhf-knowledge-hub-overview`, the six new
-GDHF session records, the nine standards records and the twelve `individual-data-*` questions.
-Then read the collection's public terms and the transcripts you intend to rely on.
+GDHF session records, the nine standards records, the twelve `individual-data-*` questions and
+`open-source-accessibility-framework`. Then read the collections' public terms and the
+transcripts you intend to rely on.
 
 **Decide:**
 - Is the collection metadata accurate, and may its licence status change from `unverified`? The
   Hub page has no licence statement; the response sends `content-signal: ai-train=no`. A person
-  must confirm reuse before any organizer summary or transcript is quoted or copied.
+  must confirm reuse before any organizer summary or transcript is quoted or copied. Check the
+  Open Source Accessibility organization's repository licences separately; only the framework
+  repository's MIT licence was read.
 - Which pending records support their claims? The new records distinguish organizer summaries
   from OLN readings and are explicit that the transcripts were not read.
 - Are the two staged updates correct: add the Hub entry and transcript link to

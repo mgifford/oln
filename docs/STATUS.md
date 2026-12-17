@@ -28,10 +28,10 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
 External collection change, measured 2026-12-16 with `python3 scripts/oln.py doctor` and the
-full test suite: 200 records (155 approved, 45 pending), 654 tests, 2 staged updates, one
-registered collection (`gdhf-knowledge-hub`, metadata pending), discovery state with 94
-observed upstream entries. The older rows above are the 2026-12-11 measurement and are kept
-as history where they are not refreshed.
+full test suite: 201 records (155 approved, 46 pending), 656 tests, 2 staged updates, two
+registered collections (`gdhf-knowledge-hub` and `open-source-accessibility`, both metadata
+pending), discovery state with 94 and 8 observed upstream entries. The older rows above are
+the 2026-12-11 measurement and are kept as history where they are not refreshed.
 
 ## Capability maturity
 
@@ -46,7 +46,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Local drafts and selective promotion | Implemented and tested; drafts can start from an ai-home handoff (path and hash only) |
 | Events and event summaries | Implemented, tested, used (2 events) |
 | Source monitoring (commit, file, ETag) | Implemented, tested, used (50 sources, 17 reviewed); changed sources and records with no tracked source are listed on `/gaps.html` |
-| External knowledge collections | Implemented and tested (2026-12-16): `config/collections.json`, generic `json` and `js-array` adapters, conditional HTTP, robots check, change detection, duplicate candidates, weekly workflow and reports under `reports/collections/`. One collection registered (`gdhf-knowledge-hub`, metadata pending review); discovery observed 94 upstream entries without downloading transcripts. Collection filter and `list_collections` are in the shared MCP contract; the remote Worker still needs a redeploy. See `docs/EXTERNAL-COLLECTIONS.md` and `docs/audit/2026-12-16-external-knowledge-collections-audit.md` |
+| External knowledge collections | Implemented and tested (2026-12-16): `config/collections.json`, generic `json` and `js-array` adapters, conditional HTTP, robots check, change detection, duplicate candidates, weekly workflow and reports under `reports/collections/`. Two collections registered, both with metadata pending review: `gdhf-knowledge-hub` (94 upstream entries) and `open-source-accessibility` (8 repositories, config-only reuse test). No transcripts were downloaded. Collection filter and `list_collections` are in the shared MCP contract; the remote Worker still needs a redeploy. See `docs/EXTERNAL-COLLECTIONS.md` and `docs/audit/2026-12-16-external-knowledge-collections-audit.md` |
 | Bounded diffs for changed sources | Implemented, tested; GitHub only, web pages report no diff |
 | Link checking | Implemented, tested, weekly |
 | Source titles | Implemented, tested, used (296 unique URLs in approved records) |
@@ -197,11 +197,12 @@ python3 scripts/axe_print.py --axe local/axe.min.js --theme system-dark
   general concepts were used; no code, schema, component, test or documentation was copied.
 - **The remote MCP content lags.** Its snapshot has 130 records and no `compact` bundle; it needs
   a site deploy, Worker redeploy and verification.
-- **The GDHF collection metadata and its new records await human review.** The collection
-  metadata is `pending`; the twelve new questions, nine standards records, six GDHF session
-  records and one collection overview are pending, and two source additions to approved GDHF
-  records are staged. Discovery state is committed locally; the scheduled workflow reports
-  changes but does not commit state. Licence and transcript reuse remain unverified.
+- **The two collection metadata entries and new records await human review.** Both
+  collections are `pending`; the twelve new questions, nine standards records, six GDHF
+  session records, one collection overview and one accessibility project are pending, and two
+  source additions to approved GDHF records are staged. Discovery state is committed locally;
+  the scheduled workflow reports changes but does not commit state. GDHF licence and transcript
+  reuse, and repository licences outside the framework repository, remain unverified.
 - **The collection discovery report is a proposal.** It reads linkable metadata and hashes only.
   It does not establish accuracy, relevance, session coverage or permission to reuse text.
 - **No approved evidence carries `stance: challenges`.** Every claim drawn in the public graph

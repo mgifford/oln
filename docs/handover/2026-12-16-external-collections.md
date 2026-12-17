@@ -7,8 +7,9 @@ merged. One concurrent session was active in this checkout; its files were not t
 
 **Generic collection mechanism**
 
-- [`config/collections.json`](../../config/collections.json): one registry entry,
-  `gdhf-knowledge-hub`, with publisher, topics, event, access, reuse, refresh and limitations.
+- [`config/collections.json`](../../config/collections.json): two registry entries:
+  `gdhf-knowledge-hub` (publisher, topics, event, access, reuse, refresh and limitations) and
+  `open-source-accessibility` (a config-only JSON-adapter reuse test).
 - [`core/collections.py`](../../core/collections.py): registry validation, two adapters
   (`json`, `js-array`), conditional HTTP with ETag/Last-Modified, bounded retries, robots
   checking, content and field hashes, change detection, duplicate candidates, state and
@@ -17,7 +18,9 @@ merged. One concurrent session was active in this checkout; its files were not t
 - [`.github/workflows/collection-check.yml`](../../.github/workflows/collection-check.yml):
   weekly discovery, one issue for changes or errors, no pull request, closes when clear.
 - Discovery state and report: [`reports/collections/gdhf-knowledge-hub.json`](../../reports/collections/gdhf-knowledge-hub.json)
-  and [`.md`](../../reports/collections/gdhf-knowledge-hub.md).
+  and [`.md`](../../reports/collections/gdhf-knowledge-hub.md); and
+  [`reports/collections/open-source-accessibility.json`](../../reports/collections/open-source-accessibility.json)
+  and [`.md`](../../reports/collections/open-source-accessibility.md).
 
 **Record schema and provenance**
 
@@ -104,6 +107,20 @@ Two entries matched existing approved records by title; these are the staged sou
 The discovery report lists 92 entries with no existing OLN match as proposed new records. Only
 six session records were added in this change, plus the collection overview.
 
+### Second-collection reuse test
+
+`open-source-accessibility` registers the public GitHub organization for the Open Source
+Accessibility community. Configuration was the only change to the mechanism: the existing
+`json` adapter reads `https://api.github.com/orgs/open-source-accessibility/repos?per_page=100`
+with the fields `id`, `name`, `pushed_at`, `html_url`, `description` and `topics`. Discovery
+observed eight repositories on 2026-12-16. The GitHub API publishes no robots file; the
+discovery request checks the configured URL and treats HTTP 404 as no directives. The framework
+repository's MIT `LICENSE` was read. One pending record,
+`open-source-accessibility-framework`, is associated with the collection; the other seven
+repositories are indexed metadata, not OLN records. This demonstrates the mechanism outside
+digital health without a second substantial integration. The collection does not paginate
+beyond the configured 100 repositories.
+
 Standards pages checked for the research thread: FHIR R5 Consent (Trial Use, maturity 2),
 AuditEvent (Trial Use, maturity 4), Provenance (Trial Use, maturity 4), SMART App Launch
 2.2.0, IHE PCF 1.1.0, ODRL 2.2 (Recommendation 2018), W3C Verifiable Credentials 2.0
@@ -116,6 +133,7 @@ OECD privacy pages returned HTTP 403 to the audit client; no record was created 
 All new knowledge is **pending**; nothing was approved or published.
 
 - One collection overview: `gdhf-knowledge-hub-overview`.
+- One open-source accessibility project: `open-source-accessibility-framework`.
 - Six GDHF 2026 session records: `gdhf-2026-data-sovereignty-panel`,
   `gdhf-2026-who-pays-digital-health`, `gdhf-2026-malawi-digital-health-ownership`,
   `gdhf-2026-people-centred-ai-government`, `gdhf-2026-fhir-adoption-lmics`,
@@ -160,7 +178,9 @@ record's own summary distinct from the organizer's.
 
 ## Unverified
 
-- Licence and transcript reuse for GDHF.
+- Licence and transcript reuse for GDHF. Repository licences for the Open Source
+  Accessibility organization are verified only for the framework repository; the collection
+  licence status remains unverified.
 - Accuracy, completeness and coverage of the 94 organizer entries and the automatic
   transcripts; OLN read neither the transcripts nor the sessions.
 - Whether AI was used upstream to produce the organizer summaries (`upstream.ai_involved:
@@ -168,6 +188,8 @@ record's own summary distinct from the organizer's.
 - Implementation evidence for the standards; records cite specification pages only.
 - The new standards and session claims, evidence approval and proposed relationships.
 - Accessibility of the external GDHF Knowledge Hub.
+- The GitHub API repository list beyond its configured first 100 entries and future rate
+  limits.
 - Whether OECD's current privacy guidance is reachable and what it says.
 - The deployed remote MCP contract and snapshot: still older than this build.
 
@@ -175,12 +197,12 @@ record's own summary distinct from the organizer's.
 
 Passed on 2026-12-16:
 
-- `python3 -m unittest discover -s tests -b`: **654 tests, OK** (18 new collection tests).
+- `python3 -m unittest discover -s tests -b`: **656 tests, OK** (20 new collection tests).
 - `python3 scripts/oln.py validate`: **0 errors, 2 pre-existing warnings**; 200 records
   checked.
 - `python3 scripts/oln.py build`: wrote site; 155 approved record pages, 204 sitemap URLs.
 - `python3 scripts/check_discovery.py`: OK.
-- `python3 scripts/oln.py doctor`: 200 records (155 approved, 45 pending), 2 staged updates.
+- `python3 scripts/oln.py doctor`: 201 records (155 approved, 46 pending), 2 staged updates.
 - `python3 scripts/oln.py check-reports` for each new synthesis: 0 errors, 0 warnings.
 - `python3 -m tests.mcp_fixtures` plus Python MCP contract tests: current.
 - Remote Worker: `npm run typecheck` and `npm test` (115 tests) pass.
@@ -206,8 +228,8 @@ Known failures or limits:
 - One weekly workflow, two conditional requests on a normal run (robots.txt and the metadata
   file), no transcript downloads. The committed discovery state is about 186 KB for 94
   entries and is mostly hashes.
-- One Python module, one registry entry, one page template path and one workflow. The GDHF
-  adapter is configuration; there is no source-specific Python branch.
+- One Python module, two registry entries, one page template path and one workflow. Both
+  adapters are configuration; there is no collection-specific Python branch.
 - No runtime dependency, no new hosted service, no database, no new dependency.
 - State is committed by a maintainer after review; the scheduled job reports but does not
   commit state or open pull requests.
@@ -220,15 +242,17 @@ Known failures or limits:
 
 See `docs/HUMAN-TODO.md` item 20. At minimum:
 
-1. Review the collection metadata and confirm licence/reuse before quoting or copying any
-   organizer summary or transcript.
-2. Review the 28 pending records (one overview, six sessions, nine standards, twelve
-   questions), their claims, evidence, limitations and proposed relations.
+1. Review both collection metadata entries and confirm licence/reuse before quoting or copying
+   any organizer summary or transcript.
+2. Review the 29 pending records (one overview, six GDHF sessions, nine standards, twelve
+   questions and one accessibility project), their claims, evidence, limitations and proposed
+   relations.
 3. Apply or reject the two staged source updates.
 4. Decide whether to approve the collection metadata, the new records and the proposed
    relations; none was approved here.
 5. Deploy the site, redeploy the Worker, run `npm run verify` and refresh the deployed-tool
    snapshot before advertising the 16-tool contract.
 6. Read the OECD privacy guidance directly and decide whether it belongs in the corpus.
-7. Consider a second, different collection to demonstrate reusability without a second
-   substantial integration.
+7. The second collection is the reusability test. Consider a third only if it needs a new
+   access shape, such as a sitemap or XML feed, and then decide whether that adapter is worth
+   adding.
