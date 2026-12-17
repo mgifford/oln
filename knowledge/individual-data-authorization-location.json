@@ -1,0 +1,47 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-authorization-location",
+  "title": "How can authorization change independently of where data is stored?",
+  "summary": "Information can be replicated, cached or moved while the authority to use it changes with a relationship, purpose or law. This question asks what a system would need for authorization decisions to follow the current relationship and jurisdiction rather than the location of a copy.",
+  "notes": "What exists. Solid separates storage from applications and uses access control on resources. ODRL can express constraints over an asset. FHIR Consent records a decision. None of these makes an authorization state travel with a copy across independently governed stores.\n\nWhat is missing. A way to identify the current authority, a way for a new holder to know that an earlier permission ended, and an audit trail that a person can inspect. Data localisation rules can also require that certain information stay in a jurisdiction, which is a separate constraint from authorization.",
+  "topics": [
+    "data-governance",
+    "health",
+    "interoperability",
+    "government"
+  ],
+  "sources": [
+    {
+      "url": "https://solidproject.org/TR/protocol",
+      "title": "Solid Protocol",
+      "position": "Storage and access control over external resources.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "Constraints on use of an asset.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "solid-protocol",
+    "odrl-information-model",
+    "fhir-consent",
+    "health-cross-border-data-sharing"
+  ],
+  "next_steps": "Look for implementations that keep authorization state separate from storage location, and for evidence of what happens when a copy is made."
+}

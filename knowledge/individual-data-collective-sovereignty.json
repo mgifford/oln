@@ -1,0 +1,49 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-collective-sovereignty",
+  "title": "How can collective and Indigenous data sovereignty be respected alongside individual rights?",
+  "summary": "Individual control is not the only form of authority over information. Indigenous Nations and communities hold collective rights and authority over data about them. This question asks how a system can respect both without reducing collective authority to a sum of individual consents.",
+  "notes": "What exists. OLN has records on Indigenous data governance and standards, OCAP and CARE principles, and a fit test of openEHR as a substrate for Indigenous data authority. openEHR models access control as an EHR-wide setting whose rules are supplied by implementation; it has no concept of a Nation or community as the data authority. FHIR Consent and ODRL are individual- or policy-oriented and do not by themselves represent collective authority.\n\nWhat is missing. A way for a collective body to be recognised as an authority, for its decisions to constrain use of data about its members, and for an individual's rights to be exercised without overriding the collective. Jurisdiction, consent and collective governance interact; a single global default would erase difference.",
+  "topics": [
+    "data-governance",
+    "indigenous",
+    "health",
+    "interoperability"
+  ],
+  "sources": [
+    {
+      "url": "https://specifications.openehr.org/",
+      "title": "openEHR specifications",
+      "position": "Models access control as an EHR-wide setting supplied by implementation.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "title": "Verifiable Credentials Data Model v2.0",
+      "position": "A general credential model, not a collective data-governance framework.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "indigenous-data-governance-standards",
+    "openehr-data-sovereignty-fit",
+    "openehr-indigenous-data-sovereignty-question",
+    "indigenous-health-data-evaluation-question",
+    "health-caregiver-proxy-access",
+    "w3c-verifiable-credentials-2"
+  ],
+  "next_steps": "Work with Indigenous authorities rather than inferring their requirements. Read the existing fit test, and record only what a community or cited source states."
+}

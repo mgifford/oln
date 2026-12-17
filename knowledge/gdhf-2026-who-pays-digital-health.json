@@ -1,0 +1,99 @@
+{
+  "id": "gdhf-2026-who-pays-digital-health",
+  "type": "resource",
+  "title": "Who Pays for Digital Health? Rethinking Financing and Partnerships in a Post-ODA Era",
+  "summary": "A GDHF 2026 panel, moderated by UNICEF, discussed how digital health can be financed as donor aid declines, using the Pacific Healthy Islands Transformation project as a case. Speakers from the World Bank, Fiji Ministry of Health, the Pacific Community and UNICEF Pacific argued that digital health is better funded as a part of larger health-sector investments, with government ownership, regional stewardship and sustainability planned from the start.",
+  "notes": "Why this session is linked. It connects a health financing case to OLN's cross-domain questions about maintenance, total cost of ownership, donor dependency and shared infrastructure. The Pacific project is also recorded in the existing Pacific Digital Health Academy record. This paragraph is an OLN reading, not a claim by the speakers.\n\nWhat it does not establish. The entry is an organizer summary of an automatic transcript. It does not show that the financing approach worked, that costs were measured, or that the same model transfers to other sectors. OLN has not read the transcript and licensing is unconfirmed.",
+  "topics": [
+    "health",
+    "sustainability",
+    "government",
+    "digital-public-infrastructure",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "event": "gdhf-2026",
+  "collections": [
+    "gdhf-knowledge-hub"
+  ],
+  "captured_at": "2026-12-16",
+  "sources": [
+    {
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-who-pays-for-digital-health-rethinking-financing-and-partner",
+      "title": "GDHF Knowledge Hub entry: Who Pays for Digital Health? Rethinking Financing and Partnerships in a Post-ODA Era",
+      "position": "Organizer entry with a stable id and a summary, takeaways and questions. OLN read the entry and links to it; it does not copy the organizer summary.",
+      "revision": "content-sha256:77d5d1e99dc8007a"
+    },
+    {
+      "url": "https://www.gdhf.digital/transcripts/who-pays-for-digital-health-rethinking-financing-and-partnerships-in-a.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read it; the organizer says the transcript is automatic and may contain errors."
+    }
+  ],
+  "claims": [
+    {
+      "id": "hub-entry",
+      "text": "The GDHF Knowledge Hub lists this session as \"Who Pays for Digital Health? Rethinking Financing and Partnerships in a Post-ODA Era\"."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-who-pays-for-digital-health-rethinking-financing-and-partner",
+      "type": "conference-summary",
+      "stance": "supports",
+      "claim": "hub-entry",
+      "summary": "The organizer entry lists the session, its date and format, and links either a transcript or a note explaining why one is not yet available.",
+      "limitations": "Organizer summary of an automatic transcript. OLN has not read the transcript or independently checked the session account. Reuse and licensing are unconfirmed.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "retrieval_status": "ok"
+    }
+  ],
+  "upstream": {
+    "project": "Global Digital Health Forum Knowledge Hub",
+    "url": "https://www.gdhf.digital/knowledge-hub",
+    "revision": "content-sha256:77d5d1e99dc8007a",
+    "license": "unknown",
+    "ids": {
+      "session": "session-who-pays-for-digital-health-rethinking-financing-and-partner"
+    },
+    "format": "conference-session-summary",
+    "imported_at": "2026-12-16",
+    "ai_involved": "unknown",
+    "note": "The organizer entry says it is summarised from the session transcript. Whether AI was used in that summary is not stated. OLN links to the entry and does not redistribute its summary text."
+  },
+  "related": [
+    "gdhf-2026-pacific-digital-health-academy",
+    "govstack-total-cost-question",
+    "gov-oss-usability-sustainability-sovereignty",
+    "gov-oss-digital-public-goods",
+    "who-smart-guidelines"
+  ],
+  "relations": [
+    {
+      "type": "aligns-with",
+      "target": "govstack-total-cost-question",
+      "status": "proposed",
+      "note": "Both ask how ongoing costs, not only initial implementation, are funded and measured."
+    },
+    {
+      "type": "complements",
+      "target": "gdhf-2026-pacific-digital-health-academy",
+      "status": "proposed",
+      "note": "The academy record covers skills; this session covers financing and ownership of the same regional programme."
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public organizer entry. The transcript was not read, the speaker statements were not checked and no licence was confirmed.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the independent description, links and proposed relations from the public organizer entry; did not verify the session or approve the record",
+      "at": "2026-12-16"
+    }
+  ]
+}

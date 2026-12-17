@@ -14,6 +14,7 @@ export const FILES = {
   claims: 'claims.json',
   synonyms: 'search-synonyms.json',
   sources: 'sources.json',
+  collections: 'collections.json',
   topics: 'topics.json',
   snapshot: 'snapshot.json',
   serverJson: 'server.json',

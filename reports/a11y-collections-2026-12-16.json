@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-08",
+  "axe": "4.14.0",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "theme": "light",
+  "forced_colours": false,
+  "width": "viewport",
+  "color_contrast": "enabled",
+  "pages": [
+    {
+      "url": "/collections/_axe_index.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "collections/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/collections/_axe_gdhf-knowledge-hub.html",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 0,
+      "page": "collections/gdhf-knowledge-hub.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/records/_axe_index.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "records/index.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    },
+    {
+      "url": "/events/_axe_gdhf-2026.html",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0,
+      "page": "events/gdhf-2026.html",
+      "theme": "light",
+      "forced_colours": false,
+      "width": "viewport"
+    }
+  ],
+  "summary": {
+    "pages": 4,
+    "violations": 0,
+    "pages_with_violations": 0
+  }
+}

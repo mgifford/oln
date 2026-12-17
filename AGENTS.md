@@ -18,6 +18,7 @@ not by default.
 | When you are | Read |
 |---|---|
 | Changing scope, adding a capability, a service or a scheduled job | `docs/CHARTER.md`, `docs/PRINCIPLES.md` |
+| Registering, discovering or changing an external knowledge collection | `docs/EXTERNAL-COLLECTIONS.md` |
 | Capturing, drafting or promoting | `docs/WORKFLOW.md` |
 | Preparing for review without a network | `docs/REVIEW-ON-FLIGHT.md` |
 | Writing or editing a record | `schemas/record.schema.json` |
@@ -83,13 +84,17 @@ when the record asserts something checkable. `python3 scripts/oln.py validate` m
 - **Stable pages**: every approved record has `/records/<id>/` plus `index.json` and
   `index.md`; `/records/index.json` lists them. `/api/` is the human and agent entry point.
 - **Static files** at the site root: `resources.json` (records), `sources.json` (catalogue),
-  `federation.json` (manifest), `topics.json`, `changes.json`, `snapshot.json`, `search-synonyms.json`,
+  `collections.json` (external collections), `federation.json` (manifest), `topics.json`, `changes.json`, `snapshot.json`, `search-synonyms.json`,
   `server.json`, `server-card.json`, `discovery.json`, `llms.txt` and `agents.md`.
 - **MCP**, read-only, stdio: `python3 scripts/oln_mcp.py --root .`. Tools: `search_records`,
-  `get_record`, `list_records`, `recent_changes`, `list_topics`, `list_sources`, `get_source`,
-  `get_manifest`, `get_neighbors`, `find_paths`, `find_shared_sources`, `get_graph_metrics`.
+  `get_record`, `list_records`, `recent_changes`, `list_topics`, `list_collections`,
+  `list_sources`, `get_source`, `get_manifest`, `get_neighbors`, `find_paths`,
+  `find_shared_sources`, `get_graph_metrics` (plus the claim tools listed in
+  `schemas/mcp-tools.json`). `search_records`, `list_records` and `get_research_bundle` accept
+  an optional `collection` id.
   Resources: `oln://llms.txt`, `oln://resources.json`, `oln://sources.json`,
-  `oln://topics.json`, `oln://snapshot.json`, `oln://federation.json`. Pending records and
+  `oln://collections.json`, `oln://topics.json`, `oln://snapshot.json`, `oln://federation.json`.
+  Pending records and
   drafts are invisible; there is no write API. See `docs/MCP.md` and
   `docs/DISCOVERABILITY.md`.
 - **Remote MCP** (optional, `workers/mcp/`): the same tools over Streamable HTTP, read from the

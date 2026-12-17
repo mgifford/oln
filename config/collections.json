@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "gdhf-knowledge-hub",
+      "name": "Global Digital Health Forum Knowledge Hub",
+      "type": "external-knowledge-collection",
+      "url": "https://www.gdhf.digital/knowledge-hub",
+      "publisher": {
+        "name": "Global Digital Health Forum",
+        "url": "https://www.gdhf.digital/",
+        "note": "The forum site describes GDHF as produced by TechChange in partnership with the Global Digital Health Network."
+      },
+      "description": "A collection of selected Global Digital Health Forum 2026 sessions, maintained by the forum. Each entry has a stable id, session metadata, an organizer summary, takeaways, open questions, transcript and recording links when available. OLN links to the collection and indexes limited metadata; it does not mirror the entries.",
+      "topics": [
+        "health",
+        "interoperability",
+        "digital-public-infrastructure",
+        "government",
+        "procurement",
+        "ai",
+        "sustainability",
+        "data-governance",
+        "evaluation",
+        "open-source"
+      ],
+      "languages": [
+        "en"
+      ],
+      "events": [
+        "gdhf-2026"
+      ],
+      "access": {
+        "public": true,
+        "discovery_method": "js-array",
+        "api_status": "none-published",
+        "mcp_status": "none-published",
+        "documentation_url": "https://www.gdhf.digital/llms.txt",
+        "robots_url": "https://www.gdhf.digital/robots.txt",
+        "sitemap_url": "https://www.gdhf.digital/sitemap.xml",
+        "checked_at": "2026-12-16"
+      },
+      "reuse": {
+        "metadata": "index",
+        "content": "reference",
+        "transcript": "link",
+        "licence_status": "unverified",
+        "licence_note": "No licence or reuse statement was found on the Knowledge Hub page on 2026-12-16. The response sent content-signal: search=yes, ai-input=yes, ai-train=no, which is a signal rather than a licence. OLN links and records limited metadata only until a person confirms reuse."
+      },
+      "refresh": {
+        "interval": "weekly",
+        "review_required": true
+      },
+      "review_status": "pending",
+      "verified_at": "2026-12-16",
+      "verification_note": "Registry values were checked against the public Hub page, its robots.txt, sitemap.xml, llms.txt and js/knowledge-hub-data.js on 2026-12-16. A person has not yet reviewed this collection metadata.",
+      "limitations": [
+        "The Knowledge Hub describes selected sessions, not the whole programme.",
+        "Entries are organizer summaries of automatic transcripts; they may contain errors in names, numbers and terms.",
+        "The collection has stable entry ids and fragment links, but no individual session page path and no documented permanent-URL policy.",
+        "No per-entry publication or modification date is published.",
+        "Licence and transcript reuse are unconfirmed.",
+        "Some entries have no transcript link; the Hub page says two ministerial sessions are pending confirmation."
+      ],
+      "discovery": {
+        "adapter": "js-array",
+        "data_url": "https://www.gdhf.digital/js/knowledge-hub-data.js",
+        "variable": "KH_ENTRIES",
+        "url_template": "https://www.gdhf.digital/knowledge-hub#s-{id}",
+        "robots_url": "https://www.gdhf.digital/robots.txt",
+        "respect_robots": true,
+        "robots_user_agent": "oln",
+        "fields": {
+          "id": "id",
+          "title": "title",
+          "date": "date",
+          "topics": "topic_tags",
+          "themes": "themes",
+          "regions": "regions",
+          "speakers": "speakers",
+          "summary": "summary",
+          "takeaways": "takeaways",
+          "questions": "questions",
+          "transcript": "transcript_url",
+          "recording": "recording_url"
+        }
+      }
+    }
+  ]
+}

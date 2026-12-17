@@ -14,7 +14,7 @@ Contributions can include:
 
 - Suggesting useful resources, research and open source projects.
 - Sharing practical experiences, lessons and unsuccessful approaches.
-- Identifying relationships between projects and communities.
+- Identifying relationships between projects and communities, including collections maintained by other publishers.
 - Reviewing knowledge records and supporting evidence.
 - Discovering, comparing and evaluating reusable AI skills.
 - Improving accessibility, documentation and translations.
@@ -85,6 +85,7 @@ For remote MCP development, follow the instructions in [workers/mcp/README.md](w
 | --- | --- |
 | `knowledge/` | Structured knowledge records |
 | `knowledge/updates/` | Proposed changes to approved records |
+| `config/collections.json` | Registered external knowledge collections (see `docs/EXTERNAL-COLLECTIONS.md`) |
 | `schemas/` | Data and MCP tool schemas |
 | `scripts/` | Validation, publishing and knowledge management |
 | `tests/` | Automated tests |

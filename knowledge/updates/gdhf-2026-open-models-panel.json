@@ -1,46 +1,24 @@
 {
   "record_id": "gdhf-2026-open-models-panel",
-  "status": "applied",
-  "base": "25cc7252931cda20d6b9d5398ba38f540724b55ea6f0b989594091b6c1447fa7",
+  "status": "pending",
+  "base": "9103e856be479f3f3298e301e055e91d01c712e533c15cc6b1d188874ce98d2f",
   "base_status": "approved",
-  "created_at": "2026-12-04",
-  "origin": "note MedGemma 2 on Google's page and link the open health models comparison",
-  "add_sources": [],
-  "set_sources": [
+  "created_at": "2026-12-16",
+  "origin": "External collection discovery: add the GDHF Knowledge Hub entry and transcript link",
+  "add_sources": [
     {
-      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma",
-      "position": "On 2026-12-04 the page leads with MedGemma 2, 'our most capable open model for health AI developers', built on Gemma 4 in 26B and E4B sizes; MedGemma 1 and 1.5 are named as earlier versions. Use remains under the Health AI Developer Foundations terms. (Earlier reading: Calls MedGemma 'Google's collection of open models for medical text and image comprehension, built on Gemma 3'. It lists MedGemma 1.5 (4B multimodal) and MedGemma 1 (4B multimodal, 27B text-only and 27B multimodal). Developers may pursue any use case 'as long as it adheres to the Health AI Developer Foundations terms of use'. MedGemma 'requires validation for specific use cases'.)",
-      "revision": "Re-checked 2026-12-04"
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-black-box-to-open-weights-empowering-global-health-inno",
+      "title": "GDHF Knowledge Hub entry: From Black Box to Open Weights: Empowering Global Health Innovation with Open Models",
+      "position": "The organizer entry for this session, discovered from the Knowledge Hub metadata. It has a summary, takeaways and questions; OLN links to it and does not replace its own notes with the organizer text.",
+      "revision": "content-sha256:5fe0fe9f7219360a"
+    },
+    {
+      "url": "https://www.gdhf.digital/transcripts/from-black-box-to-open-weights-empowering-global-health-innovation-wit.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read the transcript; the organizer says it is automatic and may contain errors."
     }
   ],
-  "set_fields": {
-    "related": [
-      "health-open-health-stack",
-      "health-prompts-ulizallama",
-      "gdhf-2026-exhibit-leads",
-      "gdhf-2026-open-source-repositories",
-      "gdhf-2026-ai-commons-day-two",
-      "people-led-ai-in-health",
-      "gov-oss-licensing",
-      "open-health-models"
-    ],
-    "next_steps": "Find a recording or summary of the panel. Read the Health AI Developer Foundations Prohibited Use Policy. Ask Jacaranda Health and Intelehealth which open models they use and under what terms. Ask whether 'sovereign AI' here means national hosting, national control of the weights, or both. Ask whether any of these deployments has been tested with screen reader users or with health workers who have low vision, given the panel's links to eye care. MedGemma 2 and non-Google alternatives are compared in open-health-models.",
-    "assisted_by": [
-      {
-        "tool": "Claude Code",
-        "model": "Claude",
-        "role": "read the agenda data, the MedGemma page, its terms, the Hugging Face model page and the Open Source AI Definition, transcribed the photographed slide, and drafted this record; the maintainer supplied the photograph",
-        "at": "2026-12-03"
-      },
-      {
-        "tool": "Claude Code",
-        "model": "Claude",
-        "role": "re-read Google's MedGemma page after MedGemma 2 appeared and staged this revision; did not verify or approve it",
-        "at": "2026-12-04"
-      }
-    ]
-  },
-  "updated_at": "2026-12-04",
-  "applied_at": "2026-12-05",
-  "applied_by": "Mike Gifford"
+  "set_sources": [],
+  "set_fields": {},
+  "updated_at": "2026-12-16"
 }

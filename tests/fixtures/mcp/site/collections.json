@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "test-collection",
+      "name": "Test collection",
+      "type": "external-knowledge-collection",
+      "url": "https://example.org/collection",
+      "publisher": {
+        "name": "Example publisher"
+      },
+      "description": "A fixture collection.",
+      "topics": [
+        "testing"
+      ],
+      "languages": [
+        "en"
+      ],
+      "events": [
+        "event-one"
+      ],
+      "access": {
+        "public": true,
+        "discovery_method": "manual",
+        "api_status": "none-published",
+        "mcp_status": "none-published"
+      },
+      "reuse": {
+        "metadata": "index",
+        "content": "reference",
+        "transcript": "link",
+        "licence_status": "unverified"
+      },
+      "refresh": {
+        "interval": "weekly",
+        "review_required": true
+      },
+      "limitations": [
+        "Fixture only."
+      ],
+      "review_status": "pending",
+      "verified_at": null,
+      "verification_note": null,
+      "discovery": {
+        "adapter": "manual"
+      },
+      "freshness": {
+        "last_attempt": "2026-01-01",
+        "last_success": "2026-01-01",
+        "last_change": "2026-01-01",
+        "last_error": null
+      },
+      "coverage": {
+        "upstream_entries": 0,
+        "upstream_entries_observed_at": "2026-01-01",
+        "discovery_chars": 0
+      },
+      "records": [
+        "alpha"
+      ],
+      "record_count": 1,
+      "page": "https://example.org/collections/test-collection.html"
+    }
+  ],
+  "note": "External collections are independently maintained. OLN links to them and indexes limited metadata; it does not mirror their content."
+}

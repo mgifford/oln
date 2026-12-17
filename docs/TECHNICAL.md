@@ -78,7 +78,7 @@ python3 -m unittest discover -s tests -b
 python3 scripts/oln.py doctor
 ```
 
-Edit `config/node.json` (identity, description, repository and base URL), `config/topics.json`, `config/sources.json`, `config/events.json`, `config/network.json`, and `governance/GOVERNANCE.md`. Review the generated charter and content licence. Do not assume network configuration establishes live subscriptions.
+Edit `config/node.json` (identity, description, repository and base URL), `config/topics.json`, `config/sources.json`, `config/events.json`, `config/collections.json` (external collections; see `docs/EXTERNAL-COLLECTIONS.md`), `config/network.json`, and `governance/GOVERNANCE.md`. Review the generated charter and content licence. Do not assume network configuration establishes live subscriptions.
 
 Create a new repository with the desired visibility before pushing. Do not copy personal knowledge, reports, credentials or drafts. Review generated workflows and disable public deployment for a private node until hosting and access controls are established.
 

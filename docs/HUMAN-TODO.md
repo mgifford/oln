@@ -4,7 +4,7 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
-Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, the link-check decisions in item 10, and the Research Archive and MCP Dojo decisions in items 11 to 19. Last written 2026-12-09; items 11 to 19 were numbered 10 to 18 on their own branch before it was merged with main on 2026-12-11.
+Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, the link-check decisions in item 10, the Research Archive and MCP Dojo decisions in items 11 to 19, and the external collection review in item 20. Last written 2026-12-09 (item 20 added 2026-12-16); items 11 to 19 were numbered 10 to 18 on their own branch before it was merged with main on 2026-12-11.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.
 
@@ -510,6 +510,36 @@ evaluation. Details in `docs/UPSTREAM-MCP-DOJO.md`.
 first; do not modify his repository.
 
 **Close when:** Mike has chosen one or recorded that none will be proposed this cycle.
+
+## 20. Review the external collection integration
+
+**Finding:** `config/collections.json` registers the GDHF Knowledge Hub as a pending external
+collection. Discovery wrote `reports/collections/gdhf-knowledge-hub.json` and `.md` from the public
+`js/knowledge-hub-data.js` on 2026-12-16. The integration added pending records and questions,
+the collection overview `gdhf-knowledge-hub-overview`, and two staged source updates for existing
+GDHF records that match Hub entries. No record, collection metadata or update was approved.
+
+**Read:** the [repository and GDHF audit](audit/2026-12-16-external-knowledge-collections-audit.md),
+[the integration guide](EXTERNAL-COLLECTIONS.md), `gdhf-knowledge-hub-overview`, the six new
+GDHF session records, the nine standards records and the twelve `individual-data-*` questions.
+Then read the collection's public terms and the transcripts you intend to rely on.
+
+**Decide:**
+- Is the collection metadata accurate, and may its licence status change from `unverified`? The
+  Hub page has no licence statement; the response sends `content-signal: ai-train=no`. A person
+  must confirm reuse before any organizer summary or transcript is quoted or copied.
+- Which pending records support their claims? The new records distinguish organizer summaries
+  from OLN readings and are explicit that the transcripts were not read.
+- Are the two staged updates correct: add the Hub entry and transcript link to
+  `gdhf-2026-ohs-foundation-session` and `gdhf-2026-open-models-panel`?
+- Are the proposed relations in the new records warranted, and should any become documented?
+- Should the twelve research questions remain open, or be grouped or answered?
+- The OECD privacy pages returned HTTP 403 to the audit client. A person should read the current
+  OECD Privacy Guidelines before adding a record or connecting them.
+
+**Close with:** normal review of the pending records, then `python3 scripts/oln.py updates` and
+`python3 scripts/oln.py approve <id> --update` for the staged updates, or a recorded decision not
+to publish.
 
 ## What is already done, so a reviewer does not redo it
 

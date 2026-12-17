@@ -1,0 +1,103 @@
+{
+  "type": "resource",
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public specification page; did not independently implement or verify it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "fhir-consent",
+  "title": "HL7 FHIR Consent (R5): a resource for recording a consumer's choices",
+  "summary": "The HL7 FHIR Consent resource is part of FHIR R5 5.0.0, where the page labels it Trial Use at maturity level 2. It provides a record of a healthcare consumer's choices, or choices made on their behalf by a third party, that permits or denies identified uses or disclosures. The resource is a data model for expressing a consent decision; it does not by itself enforce that decision across systems.",
+  "notes": "What it specifies. The Consent resource carries a record of a healthcare consumer's choices, or choices made on their behalf by a third party, which permits or denies identified handling of information. The R5 page is labelled Trial Use, maturity level 2.\n\nWhat it does not specify (OLN reading, not a source claim). The resource does not define a distributed enforcement protocol, a cross-system revocation mechanism, legal validity in any jurisdiction, identity proofing or a trust anchor. It expresses a decision or permission; other systems decide whether to honour it and how to audit that.\n\nPolicy or enforcement. It represents policy. The page does not claim to enforce access control; enforcement and audit belong to the systems and workflows that use the resource.\n\nIdentity and trust. Consent references actors and patients through FHIR references. It does not define how a person's identity is established or how a relying party establishes trust in the recording system.\n\nBoundaries and relations. IHE's Privacy Consent on FHIR profile uses FHIR Consent for a narrower document-sharing exchange scope. SMART App Launch addresses app authorization and ODRL addresses policy expression; neither replaces Consent or solves distributed revocation.\n\nImplementation evidence. This record cites the specification only. OLN holds no independent evidence here that a particular deployment enforces Consent faithfully. The page reports Trial Use maturity 2, which is a publication status rather than an implementation measure.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance"
+  ],
+  "sources": [
+    {
+      "url": "https://hl7.org/fhir/consent.html",
+      "title": "Consent - FHIR v5.0.0",
+      "position": "Resource page, labelled Trial Use with maturity level 2.",
+      "revision": "FHIR R5 5.0.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "r5-status",
+      "text": "The Consent page is part of FHIR R5 5.0.0 and is labelled Trial Use with maturity level 2."
+    },
+    {
+      "id": "definition",
+      "text": "The page describes Consent as a record of a healthcare consumer's choices, or choices made on their behalf by a third party, which permits or denies identified actions."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://hl7.org/fhir/consent.html",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "r5-status",
+      "summary": "The page header identifies FHIR v5.0.0 and labels Consent Trial Use at Maturity Level 2.",
+      "limitations": "This is the publication status of the specification page, not evidence of deployment or enforcement.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "retrieval_status": "ok",
+      "revision": "FHIR R5 5.0.0",
+      "locator": "Page header"
+    },
+    {
+      "url": "https://hl7.org/fhir/consent.html",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "definition",
+      "summary": "The page defines Consent as a record of a healthcare consumer's choices, or choices made on their behalf by a third party, which permits or denies identified actions.",
+      "limitations": "The definition describes the resource's purpose; it does not establish legal sufficiency or system enforcement.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "retrieval_status": "ok",
+      "revision": "FHIR R5 5.0.0",
+      "locator": "Resource definition"
+    }
+  ],
+  "related": [
+    "ihe-privacy-consent-on-fhir",
+    "smart-app-launch",
+    "odrl-information-model",
+    "w3c-verifiable-credentials-2",
+    "health-caregiver-proxy-access",
+    "health-international-patient-summary"
+  ],
+  "relations": [
+    {
+      "type": "complements",
+      "target": "ihe-privacy-consent-on-fhir",
+      "status": "proposed",
+      "note": "PCF profiles FHIR Consent for a bounded document-sharing exchange scope."
+    },
+    {
+      "type": "complements",
+      "target": "smart-app-launch",
+      "status": "proposed",
+      "note": "Consent expresses a decision; SMART App Launch governs app authorization flows."
+    },
+    {
+      "type": "complements",
+      "target": "odrl-information-model",
+      "status": "proposed",
+      "note": "Both can express permissions and prohibitions; the mappings between them are not standardised here."
+    }
+  ],
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public FHIR R5 Consent page. No implementation, legal review or independent human check was performed."
+}

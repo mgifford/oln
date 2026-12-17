@@ -108,11 +108,13 @@ def evaluate_suite(root, suite, limit):
     rows = []
     for case in suite.get('cases') or []:
         query = case['query']
+        arguments = {'query': query, 'limit': limit, 'depth': 0}
+        if case.get('collection'):
+            arguments['collection'] = case['collection']
         bundle, bundle_bytes, bundle_ms = call(
-            root, 'get_research_bundle', {'query': query, 'limit': limit, 'depth': 0})
+            root, 'get_research_bundle', arguments)
         _compact, compact_bytes, _compact_ms = call(
-            root, 'get_research_bundle',
-            {'query': query, 'limit': limit, 'depth': 0, 'compact': True})
+            root, 'get_research_bundle', dict(arguments, compact=True))
         records = [item['id'] for item in bundle.get('records') or []]
         claims = bundle.get('claims') or []
         expected_records = case.get('expect_records') or []
@@ -142,6 +144,7 @@ def evaluate_suite(root, suite, limit):
             'kind': case.get('kind', 'known-answer'),
             'question': case.get('question', ''),
             'query': query,
+            'collection': case.get('collection', ''),
             'expect_records': expected_records,
             'expect_claims': expected_claims,
             'expect_none': bool(case.get('expect_none')),

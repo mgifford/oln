@@ -26,7 +26,7 @@ REVIEW_STATUSES = ('pending', 'approved', 'rejected')
 VERIFICATIONS = ('unverified', 'partially-verified', 'verified')
 EVIDENCE_TYPES = ('standard', 'research', 'primary-documentation', 'professional-assessment',
                   'lived-experience', 'practice-guidance', 'manual-at-test',
-                  'automated-test', 'experiment')
+                  'automated-test', 'experiment', 'conference-summary')
 EVIDENCE_STANCES = ('supports', 'challenges', 'informs')
 
 # A claim's own review is independent of the record's publication approval and of the record's
@@ -76,7 +76,7 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'question_status',
                  'hypothesis', 'method', 'expected', 'observed', 'limitations',
                  'result', 'question', 'series', 'supersedes', 'needs_review',
-                 'relations', 'upstream', 'research_round')
+                 'relations', 'upstream', 'research_round', 'collections')
 
 # All fields the validator understands. Unknown keys are warnings, not errors.
 KNOWN_FIELDS = set(PUBLIC_FIELDS) | {

@@ -8,7 +8,7 @@ Approved public records can be read over the Model Context Protocol in two ways:
 | Transport | stdio JSON-RPC | Streamable HTTP at `/mcp` |
 | Reads | the repository's records, as the build does | the files the node publishes |
 | Needs | a clone and Python 3.9+, no dependencies | nothing: a URL |
-| Status | in use | deployed with 15 tools; passed `npm run verify` on 8 December 2026; published to the MCP Registry under the configured `discovery.server_name` (version 0.7.0). The contract changed on 9 December 2026 (`get_research_bundle` `compact` and enriched output), so the Worker needs a redeploy and a new verify before the deployed-tool list is refreshed |
+| Status | in use | deployed with 15 tools; passed `npm run verify` on 8 December 2026; published to the MCP Registry under the configured `discovery.server_name` (version 0.7.0). The contract later changed on 9 December 2026 (`get_research_bundle` `compact` and enriched output) and on 16 December 2026 (external collections, 16 tools), so the Worker needs a redeploy and a new verify before the deployed-tool list is refreshed |
 
 Both serve the same tools, resources, limits and answers. The interface is defined once in
 [`schemas/mcp-tools.json`](../schemas/mcp-tools.json), and both servers are tested against the
@@ -175,11 +175,12 @@ live endpoints still returned 404 while the PR was open.
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `search_records` | `query`, optional `topic`, `type`, `verification`, `limit` (10, at most 50), `offset` | ranked records with id, title, summary, type, topics, verification, review status, `updated_at` and canonical record URL |
+| `search_records` | `query`, optional `topic`, `collection`, `type`, `verification`, `limit` (10, at most 50), `offset` | ranked records with id, title, summary, type, topics, verification, review status, collection ids, `updated_at` and canonical record URL |
 | `get_record` | `id` | the full public record, canonical `url`, `citation` object and snapshot id |
-| `list_records` | optional `type`, `topic`, `verification`, `question_status`, `sort` (`recent` or `title`), `limit` (20, at most 100), `offset` | filtered records with canonical URLs |
+| `list_records` | optional `type`, `topic`, `collection`, `verification`, `question_status`, `sort` (`recent` or `title`), `limit` (20, at most 100), `offset` | filtered records with canonical URLs |
 | `recent_changes` | optional `since` (YYYY-MM-DD), `limit` (20, at most 100) | records ordered by `updated_at`/`captured_at` |
 | `list_topics` | — | topic id, label, description, record count and topic URL |
+| `list_collections` | — | registered external collections with canonical URL, access and reuse status, known limitations, freshness, upstream entry count and associated OLN record ids |
 | `list_sources` | optional `query`, `limit` (20, at most 100) | unique sources with citing records |
 | `get_source` | `id` | one source and the records citing it |
 | `get_manifest` | — | federation manifest with snapshot id, counts, licences and endpoints |
@@ -189,10 +190,13 @@ live endpoints still returned 404 while the PR was open.
 | `get_graph_metrics` | — | graph counts and content fingerprint |
 | `search_claims` | `query`, `limit` | claims and their evidence, with a canonical `#claim-…` URL |
 | `get_claim_evidence` | `id` | one claim's supporting, challenging and informing evidence |
-| `get_research_bundle` | optional `query`, `topic`, `record`, `limit` (5, at most 10), `depth` (1, at most 2), `compact` | one snapshot's reviewed claims, supporting and challenging evidence, records, source references, verification limits, questions, experiments, lessons and disagreements, with truncation flags |
+| `get_research_bundle` | optional `query`, `topic`, `collection`, `record`, `limit` (5, at most 10), `depth` (1, at most 2), `compact` | one snapshot's reviewed claims, supporting and challenging evidence, records, source references, verification limits, questions, experiments, lessons and disagreements, with truncation flags |
 
-The local server and the Worker load the 15-tool contract. The deployed Worker and the static
-`llms.txt` both list all 15 tools, including `get_research_bundle`.
+The local server and the Worker load the 16-tool contract. The deployed Worker and the static
+`llms.txt` both list all tools in the contract they serve; the deployed Worker still lists the
+earlier 15 until it is redeployed. The collection filter takes a collection id from
+`list_collections` and matches records that name the collection or inherit it from a collection
+event.
 
 Every tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true` and
 `openWorldHint: false` in the shared contract, so a client can tell from discovery that a call
@@ -251,8 +255,20 @@ conversations.
 | `oln://resources.json` | approved public records |
 | `oln://sources.json` | the source catalogue |
 | `oln://topics.json` | topic labels, descriptions, counts and URLs |
+| `oln://collections.json` | external collections, freshness, limitations and associated record ids |
 | `oln://snapshot.json` | current snapshot id, counts and hashes |
 | `oln://federation.json` | the manifest |
+
+## External collections
+
+An external collection is independently maintained by another publisher. OLN links to it,
+indexes limited metadata and associates reviewed records with it; it does not copy the
+collection or require an upstream MCP service. Use `list_collections` to discover collections,
+then pass a `collection` id to `search_records`, `list_records` or `get_research_bundle`. The
+collection response carries the original publisher URL, access and reuse status, known
+limitations, last successful and attempted discovery dates and the OLN record ids in the
+collection. The publisher remains the authoritative source for its entries. See
+[EXTERNAL-COLLECTIONS.md](EXTERNAL-COLLECTIONS.md).
 
 ## Search semantics
 

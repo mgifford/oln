@@ -1,0 +1,48 @@
+{
+  "type": "question",
+  "visibility": "public",
+  "review_status": "pending",
+  "question_status": "open",
+  "captured_at": "2026-12-16",
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "id": "individual-data-conflicting-laws",
+  "title": "How can conflicting national laws be accommodated while information remains usable?",
+  "summary": "Health information may be created in one jurisdiction and needed in another, while data-protection, professional-record and public-health rules differ. This question asks how systems can keep information available without pretending that one jurisdiction's rules apply everywhere.",
+  "notes": "What exists. Cross-border data-sharing records in OLN describe positions on localisation, trust and regional cooperation. The Global Digital Health Certification Network verifies documents across borders with WHO as a trust anchor. The International Patient Summary defines a minimal clinical summary. None resolves conflicting legal bases for access or retention.\n\nWhat is missing. A way to represent which jurisdiction's rules apply to a particular use, how a receiving system should respond to a conflict, and what a person can do when they disagree. Legal authority to process information is not the same as consent.",
+  "topics": [
+    "data-governance",
+    "health",
+    "government",
+    "interoperability"
+  ],
+  "sources": [
+    {
+      "url": "https://international-patient-summary.net/",
+      "title": "The International Patient Summary",
+      "position": "A minimal cross-border clinical summary.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "url": "https://www.who.int/initiatives/global-digital-health-certification-network",
+      "title": "Global Digital Health Certification Network",
+      "position": "A trust network for document verification across borders.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "related": [
+    "health-cross-border-data-sharing",
+    "health-international-patient-summary",
+    "who-global-digital-health-certification-network",
+    "odrl-information-model",
+    "fhir-consent"
+  ],
+  "next_steps": "Compare two jurisdictions' rules for one concrete data use, and record where they conflict and what a system cannot resolve alone."
+}

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "id": "6009a4951a01.6d0fcaa68e1c",
+  "id": "9cde22b9659c.6d0fcaa68e1c",
   "node": "test-node",
   "record_count": 4,
   "source_count": 5,
-  "resources_sha256": "6009a4951a01d4d97ee232dd2495add4e2ddf3e7b42eeeaccdde4f001fee3e9b",
+  "resources_sha256": "9cde22b9659c3830ed28bd49a84e0abbf4591b4b687d8918bde46b1789b8c217",
   "graph_fingerprint": "6d0fcaa68e1c49dd0b33794c55fea7cabab0a84dd3ca74a9be04a26009c12555",
   "software_version": "0.7.0",
   "mcp_endpoint": null,
