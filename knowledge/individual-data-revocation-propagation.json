@@ -1,7 +1,7 @@
 {
   "type": "question",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-16",
   "verification": "unverified",
@@ -50,5 +50,17 @@
     "fhir-audit-event",
     "health-cross-border-data-sharing"
   ],
-  "next_steps": "Collect implementation evidence on revocation latency, coverage and handling of copies. Distinguish revocation from deletion and legal retention."
+  "next_steps": "Collect implementation evidence on revocation latency, coverage and handling of copies. Distinguish revocation from deletion and legal retention.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

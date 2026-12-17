@@ -11,10 +11,10 @@
     "open-source"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-16",
   "sources": [
     {
       "url": "https://www.alvinmarcelo.com/",
@@ -79,6 +79,17 @@
       "model": "Claude",
       "role": "read Alvin Marcelo's public site at the maintainer's request and drafted the record around the maintainer's report of their conversation; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

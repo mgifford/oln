@@ -115,9 +115,9 @@ Accessibility community. Configuration was the only change to the mechanism: the
 with the fields `id`, `name`, `pushed_at`, `html_url`, `description` and `topics`. Discovery
 observed eight repositories on 2026-12-16. The GitHub API publishes no robots file; the
 discovery request checks the configured URL and treats HTTP 404 as no directives. The framework
-repository's MIT `LICENSE` was read. One pending record,
-`open-source-accessibility-framework`, is associated with the collection; the other seven
-repositories are indexed metadata, not OLN records. This demonstrates the mechanism outside
+repository's MIT `LICENSE` was read. One record,
+`open-source-accessibility-framework`, is associated with the collection and was published as
+Needs review; the other seven repositories are indexed metadata, not OLN records. This demonstrates the mechanism outside
 digital health without a second substantial integration. The collection does not paginate
 beyond the configured 100 repositories.
 
@@ -130,7 +130,11 @@ OECD privacy pages returned HTTP 403 to the audit client; no record was created 
 
 ## Knowledge incorporated
 
-All new knowledge is **pending**; nothing was approved or published.
+On 2026-12-16 the maintainer directed a batch publication. All 29 new records and the 17
+records that were already pending were published as **Needs review** (`needs_review: true`).
+The source, evidence, licence, attribution and AI-processing checks are still not done on any
+of them. The two collection metadata entries remain `pending`, and the two staged source
+updates were not applied.
 
 - One collection overview: `gdhf-knowledge-hub-overview`.
 - One open-source accessibility project: `open-source-accessibility-framework`.
@@ -202,7 +206,8 @@ Passed on 2026-12-16:
   checked.
 - `python3 scripts/oln.py build`: wrote site; 155 approved record pages, 204 sitemap URLs.
 - `python3 scripts/check_discovery.py`: OK.
-- `python3 scripts/oln.py doctor`: 201 records (155 approved, 46 pending), 2 staged updates.
+- `python3 scripts/oln.py doctor`: 201 records (201 approved, all new/pending records
+  published as Needs review), 2 staged updates.
 - `python3 scripts/oln.py check-reports` for each new synthesis: 0 errors, 0 warnings.
 - `python3 -m tests.mcp_fixtures` plus Python MCP contract tests: current.
 - Remote Worker: `npm run typecheck` and `npm test` (115 tests) pass.
@@ -244,9 +249,9 @@ See `docs/HUMAN-TODO.md` item 20. At minimum:
 
 1. Review both collection metadata entries and confirm licence/reuse before quoting or copying
    any organizer summary or transcript.
-2. Review the 29 pending records (one overview, six GDHF sessions, nine standards, twelve
-   questions and one accessibility project), their claims, evidence, limitations and proposed
-   relations.
+2. Review the 29 records published as Needs review (one overview, six GDHF sessions, nine
+   standards, twelve questions and one accessibility project), plus the 17 older records in
+   the same batch, their claims, evidence, limitations and proposed relations.
 3. Apply or reject the two staged source updates.
 4. Decide whether to approve the collection metadata, the new records and the proposed
    relations; none was approved here.

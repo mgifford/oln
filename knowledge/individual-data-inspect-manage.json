@@ -1,7 +1,7 @@
 {
   "type": "question",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-16",
   "verification": "unverified",
@@ -43,5 +43,17 @@
     "w3c-verifiable-credentials-2",
     "health-cross-border-data-sharing"
   ],
-  "next_steps": "Compare patient-facing access mechanisms in more than one jurisdiction and record what each lets a person see and change."
+  "next_steps": "Compare patient-facing access mechanisms in more than one jurisdiction and record what each lets a person see and change.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

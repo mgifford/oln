@@ -13,9 +13,9 @@
     "sustainability"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-16",
   "verification": "unverified",
   "verification_note": "The GovStack compliance, specification-use and requirements pages, the WHO/ITU DPI-H draft, the DPG Standard and self-assessment, WCAG 2.2, ATAG, ARRM, ACT and the Web Sustainability Guidelines were read on 2026-12-04. The eight-dimension framework, the minimum gates and the three evidence states are OLN's proposal and have not been tested in an assessment. On 2026-12-08 the record was reclassified as an OLN practice rather than a GovStack resource; the eight objects and the no-composite rule are unchanged. The framework remains untested.",
   "sources": [
@@ -206,6 +206,17 @@
       "drafted_by": "model",
       "target": "dpg-maturity-assessment",
       "note": "Product maturity is one evaluation dimension."
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

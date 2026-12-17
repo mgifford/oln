@@ -13,7 +13,7 @@
     "gender"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
   "sources": [
@@ -63,6 +63,18 @@
       "model": "Claude",
       "role": "drafted the overview from the linked records and the forum's agenda data; the maintainer captured the forum's material; did not verify or approve it",
       "at": "2026-12-04"
+    }
+  ],
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

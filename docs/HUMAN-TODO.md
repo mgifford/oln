@@ -516,11 +516,13 @@ first; do not modify his repository.
 **Finding:** `config/collections.json` registers two pending external collections: the GDHF
 Knowledge Hub and the Open Source Accessibility GitHub organization. Discovery wrote
 `reports/collections/gdhf-knowledge-hub.*` and `reports/collections/open-source-accessibility.*`
-on 2026-12-16. The integration added pending records and questions, the collection overview
+on 2026-12-16. The integration added records and questions, the collection overview
 `gdhf-knowledge-hub-overview`, the accessibility project `open-source-accessibility-framework`,
 and two staged source updates for existing GDHF records that match Hub entries. The second
-collection used the existing `json` adapter with configuration only. No record, collection
-metadata or update was approved.
+collection used the existing `json` adapter with configuration only. On 2026-12-16 the
+maintainer directed a batch publication: all 29 new records and the 17 records that were
+already pending were published as **Needs review**; both collection metadata entries remain
+`pending` and the staged updates were not applied.
 
 **Read:** the [repository and GDHF audit](audit/2026-12-16-external-knowledge-collections-audit.md),
 [the integration guide](EXTERNAL-COLLECTIONS.md), `gdhf-knowledge-hub-overview`, the six new
@@ -534,8 +536,8 @@ transcripts you intend to rely on.
   must confirm reuse before any organizer summary or transcript is quoted or copied. Check the
   Open Source Accessibility organization's repository licences separately; only the framework
   repository's MIT licence was read.
-- Which pending records support their claims? The new records distinguish organizer summaries
-  from OLN readings and are explicit that the transcripts were not read.
+- Which records published as Needs review support their claims? The new records distinguish
+  organizer summaries from OLN readings and are explicit that the transcripts were not read.
 - Are the two staged updates correct: add the Hub entry and transcript link to
   `gdhf-2026-ohs-foundation-session` and `gdhf-2026-open-models-panel`?
 - Are the proposed relations in the new records warranted, and should any become documented?
@@ -543,7 +545,7 @@ transcripts you intend to rely on.
 - The OECD privacy pages returned HTTP 403 to the audit client. A person should read the current
   OECD Privacy Guidelines before adding a record or connecting them.
 
-**Close with:** normal review of the pending records, then `python3 scripts/oln.py updates` and
+**Close with:** normal review of the records published as Needs review, then `python3 scripts/oln.py updates` and
 `python3 scripts/oln.py approve <id> --update` for the staged updates, or a recorded decision not
 to publish.
 

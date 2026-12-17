@@ -13,7 +13,7 @@
     "digital-public-infrastructure"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "collections": [
     "gdhf-knowledge-hub"
@@ -96,6 +96,18 @@
       "model": "deepseek-flash",
       "role": "drafted the independent description, links and proposed relations from the public organizer entry; did not verify the session or approve the record",
       "at": "2026-12-16"
+    }
+  ],
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

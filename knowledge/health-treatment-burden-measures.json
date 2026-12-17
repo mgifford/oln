@@ -9,9 +9,9 @@
     "evaluation"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PubMed record and abstract were read through NCBI E-utilities and the article text was read on the publisher's page; the two tables, which are images, and the cited validation studies for PETS and TBQ were not read. PMC's copy is not in the open-access subset, and no open licence was found: the issue copyright is the Society of General Internal Medicine, 2017. The Open Care Commons research catalogue lists this PMC article as 'Burden of Treatment Theory and the Cumulative Complexity Model' by May et al. and Shippee et al. in BMC Medicine and Annals of Family Medicine; the article at that link is this Perspective by Spencer-Bonilla, Quiñones, Montori and colleagues, and it does not make the catalogue's claim that adding digital tasks can increase burden.",
   "sources": [
@@ -53,6 +53,17 @@
       "model": "Claude",
       "role": "read the PubMed abstract and the publisher's article text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "type": "question",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-16",
   "verification": "unverified",
@@ -43,5 +43,17 @@
     "smart-app-launch",
     "health-caregiver-proxy-access"
   ],
-  "next_steps": "Look for a published emergency-access policy and any audit of its use. Record whether access was time-limited and reviewed."
+  "next_steps": "Look for a published emergency-access policy and any audit of its use. Record whether access was time-limited and reviewed.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

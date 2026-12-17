@@ -1,7 +1,7 @@
 {
   "type": "question",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-16",
   "verification": "unverified",
@@ -44,5 +44,17 @@
     "procurement-patient-experience-criteria",
     "solid-protocol"
   ],
-  "next_steps": "Test a real permission-management interface with keyboard and a screen reader, and record the barriers rather than only the conformance claim."
+  "next_steps": "Test a real permission-management interface with keyboard and a screen reader, and record the barriers rather than only the conformance claim.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "type": "question",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-16",
   "verification": "unverified",
@@ -43,5 +43,17 @@
     "health-caregiver-proxy-access",
     "openehr-data-sovereignty-fit"
   ],
-  "next_steps": "Find one published policy that limits a permission by purpose and time, then test whether a receiving system could check the limit."
+  "next_steps": "Find one published policy that limits a permission by purpose and time, then test whether a receiving system could check the limit.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

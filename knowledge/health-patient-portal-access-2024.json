@@ -10,9 +10,9 @@
     "government"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the data brief's web page, including its figures' notes, data sources and methods, suggested citation and appendix table, was read. The PDF version, the HINTS methodology reports and the underlying HINTS data were not read, and no figure was recomputed. The Open Care Commons research catalogue dates this brief 2024 and credits ASTP/ONC; the brief reports 2024 data, was published in mid-2025 and gives 'Richwine C' as its author in the suggested citation.",
   "sources": [
@@ -86,6 +86,17 @@
       "model": "Claude",
       "role": "read the data brief at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

@@ -9,9 +9,9 @@
     "evaluation"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "licence": "CC-BY-4.0",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PubMed record and abstract and the full text from PMC (PMC7284300, CC BY) were read, including the methods, limitations and article information. The figures were not recomputed and later OpenNotes studies were not checked. The Open Care Commons research catalogue dates the article 2020-06-02; the article gives its publication date as 9 June 2020.",
@@ -69,6 +69,17 @@
       "model": "Claude",
       "role": "read the PubMed abstract and the PMC full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

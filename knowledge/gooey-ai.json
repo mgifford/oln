@@ -11,11 +11,11 @@
     "open-source"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "verification": "unverified",
   "verification_note": "Read on 2026-12-09: the Digital Public Goods registry entry for Gooey.AI, the gooey.ai/health page, the EcoCost page and repository README, and GitHub metadata for the GooeyAI organisation, its core repository and ecocost. The DPG status, licence and repository activity were checked. No health deployment, model evaluation, privacy control or EcoCost estimate was independently verified, and the case studies on the health page were not checked against their participants. The registry entry is a DPGA review based on submitted evidence, not an OLN verification.",
   "captured_at": "2026-12-09",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-16",
   "next_steps": "Ask Gooey.AI whether the DPG entry covers the health workflows or only the platform. Test one health workflow with the languages and channels it claims. Review the EcoCost methodology and a sample estimate against its stated confidence range. Check whether the health deployments named in the case studies can be independently confirmed.",
   "sources": [
     {
@@ -143,5 +143,16 @@
       "at": "2026-12-09"
     }
   ],
-  "notes": "Limitations of this first map: The health page and registry entry are the organisations' own accounts. The multilingual performance, privacy controls, clinical workflow outcomes and EcoCost methodology were not tested. The DPG entry covers the platform, not every health deployment built on it. The health page and registry entry are the organisations' own accounts; the multilingual performance, privacy controls, clinical workflow outcomes and EcoCost methodology were not tested."
+  "notes": "Limitations of this first map: The health page and registry entry are the organisations' own accounts. The multilingual performance, privacy controls, clinical workflow outcomes and EcoCost methodology were not tested. The DPG entry covers the platform, not every health deployment built on it. The health page and registry entry are the organisations' own accounts; the multilingual performance, privacy controls, clinical workflow outcomes and EcoCost methodology were not tested.",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

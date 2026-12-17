@@ -10,9 +10,9 @@
     "evaluation"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PDF at the Open Care Commons link was read: abstract, introduction, data description, results and counterfactual summary. The appendices and the estimation details were not checked, no figure was replicated, and the later version the front page links to was not located. No licence statement was found. The Open Care Commons research catalogue credits the paper to Moran alone and calls it a Cowles Foundation working paper; the PDF lists three authors and describes itself as Kelsey Moran's job market paper, hosted on the Yale Cowles Foundation website.",
   "sources": [
@@ -71,6 +71,17 @@
       "model": "Claude",
       "role": "read the working paper at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

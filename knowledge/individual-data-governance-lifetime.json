@@ -1,7 +1,7 @@
 {
   "type": "question",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "question_status": "open",
   "captured_at": "2026-12-16",
   "verification": "unverified",
@@ -59,5 +59,17 @@
     "health-cross-border-data-sharing",
     "openehr-indigenous-data-sovereignty-question"
   ],
-  "next_steps": "Write one synthesis across the standards records, keep a list of unanswered subquestions, and look for implementation evidence that a permission can be revoked or expire across independently operated systems. Do not turn the thread into a health-specific framework."
+  "next_steps": "Write one synthesis across the standards records, keep a list of unanswered subquestions, and look for implementation evidence that a permission can be revoked or expire across independently operated systems. Do not turn the thread into a health-specific framework.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

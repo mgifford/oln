@@ -12,10 +12,10 @@
     "gender"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-16",
   "sources": [
     {
       "url": "https://www.gdhf.digital/js/agenda-2026.js",
@@ -370,6 +370,17 @@
       "model": "Claude",
       "role": "read calibrate.artpark.ai at the maintainer's request, compared it with calibrate.learning.org.ai, and drafted the changes; did not verify or approve them",
       "at": "2026-12-05"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

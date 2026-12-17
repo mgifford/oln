@@ -12,9 +12,9 @@
     "accessibility"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "verification": "unverified",
   "verification_note": "The CMS launch release, campaign page, provider guide and Interoperability Framework page, the CMS open-source reader repository, the SHL protocol specification, the SMART Health Cards framework, and the peer-reviewed case report were read on 2026-12-04. The case report's four implementations were not independently verified, no product was tested, and no clinician or patient was interviewed. The accessibility and equity reading is OLN's, not a CMS claim. On 2026-12-10 the home page and publication history of the HL7 SMART Health Cards and Links Implementation Guide v1.0.0 were read and added as a source; the guide's specification pages were not compared with the earlier SHL and SHC specification sites.",
   "sources": [
@@ -284,6 +284,17 @@
       "model": "Claude",
       "role": "read the HL7 implementation guide's home page and publication history at the maintainer's request, starting from the Open Care Commons Kill the Clipboard note, and added it as a source; did not verify or approve the record",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

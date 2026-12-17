@@ -45,8 +45,10 @@ mechanism is configuration-driven and reusable for other domains.
 
 ## Review notes
 
-- Nothing is approved, published, deployed or merged. All 29 new records are pending and the
-  two source additions are staged.
+- On 2026-12-16 the maintainer directed batch publication. All 29 new records and the 17
+  records that were already pending are now public with `needs_review: true`; the full source,
+  evidence and licence checks are not done. The two collection metadata entries remain
+  pending, and the two source additions are staged.
 - GDHF licence and transcript reuse remain unverified. Keep linking only until a person
   confirms terms.
 - The restricted Bangkok Statement draft was not used or indexed.

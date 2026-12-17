@@ -10,9 +10,9 @@
     "health"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "licence": "CC-BY-4.0",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PubMed record and the full text in PMC (PMC11671847, open access under CC BY 4.0) were read. Goondir Health Services was not contacted, the Gayaa Dhuwi declaration was not read, and no outcome data were checked. The Open Care Commons research catalogue lists this article under 'Indigenous-led virtual health services and data governance' with the publisher given as BMC; it was published in the Australian Journal of Rural Health by Wiley, and its subject is co-design and consumer perspectives, not data governance. Terminology follows docs/TERMINOLOGY.md as revised on 2026-12-10 for Australian sources: the record names Aboriginal and Torres Strait Islander peoples, while the article's own title and text use Indigenous, which the authors say they adopt respectfully. The validator flags 'Aboriginal' for a person to check; here it is the intended Australian usage.",
@@ -71,6 +71,17 @@
       "model": "Claude",
       "role": "read the PubMed record and the PMC full text at the maintainer's request, starting from the Open Care Commons research catalogue, and drafted this record following docs/TERMINOLOGY.md, then revised its terms after the maintainer's Australian guidance; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

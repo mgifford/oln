@@ -9,9 +9,9 @@
     "evaluation"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "licence": "CC-BY-4.0",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the PubMed abstract and the full text in PMC (PMC12431931, CC BY 4.0) were read, including the methods, risk-of-bias results, the study table and the conclusion. The 15 included studies were not read. The Open Care Commons note that cites this review summarises its limitations accurately, from the conclusion.",
@@ -54,6 +54,17 @@
       "model": "Claude",
       "role": "read the PubMed abstract and the PMC full text at the maintainer's request, starting from an Open Care Commons research note, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

@@ -11,9 +11,9 @@
     "accessibility"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "licence": "CC-BY-SA-4.0",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the criteria page and OCC's research catalogue were read from a clone of the repository at its commit of 2026-12-09. The criteria are a draft dated 2026-12-04 and have not been used in a procurement or piloted, as far as this reading found. OCC is the maintainer's own project, so the maintainer is reviewing their own work here; a second reviewer would be better. OCC's site footer gives content under CC BY-SA 4.0 and code under AGPL-3.0.",
@@ -49,6 +49,17 @@
       "model": "Claude",
       "role": "read the OCC criteria page and research catalogue at the maintainer's request and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

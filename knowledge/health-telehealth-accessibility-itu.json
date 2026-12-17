@@ -10,9 +10,9 @@
     "assistive-technology"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-16",
   "verification": "unverified",
   "verification_note": "On 2026-12-10 the ITU Recommendation page and the full English PDF were read, including the summary, history, scope, requirements, planning, security, Annex A and Appendix I. The WHO publication of the same text was not read. No telehealth platform was tested against it. The PDF is freely available from ITU; ITU states copyright with all rights reserved, so the text is summarised here, not reproduced. The Open Care Commons patient-experience note cites the Recommendation for the point that an assisted route must remain; the Recommendation supports that through requirements 3 and 8.",
   "sources": [
@@ -70,6 +70,17 @@
       "model": "Claude",
       "role": "read the ITU Recommendation page and the full PDF at the maintainer's request, starting from an Open Care Commons research note, and drafted this record; did not verify or approve it",
       "at": "2026-12-10"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

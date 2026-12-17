@@ -1,7 +1,7 @@
 {
   "type": "resource",
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "captured_at": "2026-12-16",
   "verification": "unverified",
   "assisted_by": [
@@ -111,5 +111,17 @@
       "note": "Both address cross-border or cross-exchange information, but one is a consent profile and the other a clinical summary."
     }
   ],
-  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public IHE PCF home page. No profile transaction or implementation was tested."
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public IHE PCF home page. No profile transaction or implementation was tested.",
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

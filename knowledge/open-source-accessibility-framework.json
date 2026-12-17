@@ -11,7 +11,7 @@
     "assistive-technology"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "collections": [
     "open-source-accessibility"
   ],
@@ -149,5 +149,17 @@
     "imported_at": "2026-12-16",
     "ai_involved": "unknown",
     "note": "The repository name, description, URL, topics and last-push date were read through the GitHub REST API. The record is OLN's reading of the README and LICENSE, not a copy of the repository description."
-  }
+  },
+  "updated_at": "2026-12-16",
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
+    }
+  ]
 }

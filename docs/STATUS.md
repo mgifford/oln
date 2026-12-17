@@ -28,10 +28,11 @@ refreshed on every push; for current counts run `python3 scripts/oln.py doctor`.
 | Content licence | CC-BY-SA-4.0 (`LICENSE-CONTENT`) |
 
 External collection change, measured 2026-12-16 with `python3 scripts/oln.py doctor` and the
-full test suite: 201 records (155 approved, 46 pending), 656 tests, 2 staged updates, two
-registered collections (`gdhf-knowledge-hub` and `open-source-accessibility`, both metadata
-pending), discovery state with 94 and 8 observed upstream entries. The older rows above are
-the 2026-12-11 measurement and are kept as history where they are not refreshed.
+full test suite: 201 records (201 approved, all of the previously pending records published as
+Needs review), 656 tests, 2 staged updates, two registered collections
+(`gdhf-knowledge-hub` and `open-source-accessibility`, both metadata pending), discovery state
+with 94 and 8 observed upstream entries. The older rows above are the 2026-12-11 measurement
+and are kept as history where they are not refreshed.
 
 ## Capability maturity
 
@@ -197,12 +198,13 @@ python3 scripts/axe_print.py --axe local/axe.min.js --theme system-dark
   general concepts were used; no code, schema, component, test or documentation was copied.
 - **The remote MCP content lags.** Its snapshot has 130 records and no `compact` bundle; it needs
   a site deploy, Worker redeploy and verification.
-- **The two collection metadata entries and new records await human review.** Both
-  collections are `pending`; the twelve new questions, nine standards records, six GDHF
-  session records, one collection overview and one accessibility project are pending, and two
-  source additions to approved GDHF records are staged. Discovery state is committed locally;
-  the scheduled workflow reports changes but does not commit state. GDHF licence and transcript
-  reuse, and repository licences outside the framework repository, remain unverified.
+- **Both collection metadata entries still await human review.** The 29 new records and the
+  17 older pending records were published as **Needs review** at the maintainer's direction on
+  2026-12-16; their source, evidence, licence, attribution and AI-processing checks are not
+  done. Two source additions to approved GDHF records remain staged. Discovery state is
+  committed locally; the scheduled workflow reports changes but does not commit state. GDHF
+  licence and transcript reuse, and repository licences outside the framework repository,
+  remain unverified.
 - **The collection discovery report is a proposal.** It reads linkable metadata and hashes only.
   It does not establish accuracy, relevance, session coverage or permission to reuse text.
 - **No approved evidence carries `stance: challenges`.** Every claim drawn in the public graph

@@ -12,10 +12,10 @@
     "digital-public-goods"
   ],
   "visibility": "public",
-  "review_status": "pending",
+  "review_status": "approved",
   "event": "gdhf-2026",
   "captured_at": "2026-12-04",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-16",
   "sources": [
     {
       "url": "https://www.gdhf.digital/js/agenda-2026.js",
@@ -329,6 +329,17 @@
       "model": "Claude",
       "role": "read Kobo's help pages, the kpi source, the GDHF agenda and the maintainer's photographs of the slides, and drafted the record. The drafting model is made by Anthropic, which also makes Claude Sonnet 4.5, the backup model named in Kobo's code. It did not verify or approve the record",
       "at": "2026-12-04"
+    }
+  ],
+  "needs_review": true,
+  "review_history": [
+    {
+      "status": "approved",
+      "at": "2026-12-16",
+      "by": "Mike Gifford",
+      "note": "Published before the full review at the maintainer's direction on 2026-12-16; the source, evidence, licence, attribution and AI-processing checks are not done. Agent executed the batch publication.",
+      "class": "batch-publication",
+      "needs_review": true
     }
   ]
 }

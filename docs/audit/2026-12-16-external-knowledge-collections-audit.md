@@ -23,7 +23,7 @@ records with it.
 | Discovery artifacts | `sitemap.xml`, `records/index.json`, `resources.json`, `sources.json`, `federation.json`, `llms.txt`, `agent` files, `discovery.json` | Reused; added `collections.json` and one MCP resource |
 | Synthesis | `reports/*.md` with `core/synthesis.py` (`check-reports`) verifying citations, numbers, quotes and stale evidence | Reused for the new synthesis report |
 | Retrieval evaluation | `scripts/retrieval_quality.py`, `config/retrieval-eval-2026-12-09.json`, MCP demonstrations and context measurement | Extended with a collection-filtered evaluation case |
-| Review workflow | Pending records, staged updates, human approval, `docs/HUMAN-TODO.md` | Unchanged. New knowledge is pending; nothing was approved or published |
+| Review workflow | Pending records, staged updates, human approval, `docs/HUMAN-TODO.md` | Unchanged by the implementation. A later maintainer-directed batch published the records as Needs review; collection metadata and staged updates remain unreviewed |
 
 There was no existing "external knowledge collection" concept. `config/sources.json` tracks
 individual URLs; `config/events.json` tracks events; the `upstream` object records provenance
@@ -93,7 +93,8 @@ complete record of the forum.
 6. Add a weekly GitHub Actions discovery job that opens or updates one issue only when a
    collection has a substantive change or an error, using the existing reporting pattern.
 7. Add pending records and research questions for human review; nothing is approved by the
-   implementation.
+   implementation. (A later maintainer-directed batch publication labelled the records Needs
+   review; it did not perform the checks.)
 
 ## Deliberately not done
 
