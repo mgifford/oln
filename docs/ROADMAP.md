@@ -4,9 +4,14 @@ Originally dated 2026-12-05; refreshed 2026-12-11 at `main` `2e18fb6`. This is a
 not a promise. The counts are measurements, not targets — run `python3 scripts/oln.py doctor`,
 `python3 scripts/oln.py graph stats` and the test suite for current figures.
 
-Two documents govern it: [ADR 0023](adr/0023-review-queue-before-capability.md), which makes the
-review queue the gate for publication, and [ADR 0024](adr/0024-evidence-centred-retrieval.md),
-which sequences the evidence-centred retrieval work until it is superseded by later evidence.
+**Historical snapshot:** this roadmap predates
+[ADR 0027](adr/0027-optional-human-review.md). The review queue is no longer a milestone or
+debts to clear: listing is the default and full human review is optional. Treat the queue
+counts and ordering below as the 2026-12-11 record, not as an instruction to clear them.
+
+The original frame was [ADR 0023](adr/0023-review-queue-before-capability.md) and
+[ADR 0024](adr/0024-evidence-centred-retrieval.md); ADR 0027 supersedes the review-queue
+milestone and intake cap in ADR 0023.
 
 ## Where the node is
 

@@ -4,10 +4,9 @@ Reflection turns a week of activity into **questions**, not a summary. The `refl
 produces a deterministic inventory; it does not claim that anything was learned. The reading,
 judgement and next question are human work.
 
-Reflection is a weekly practice, not a milestone or a stage to start. The node's active milestone
-is the human review queue
-(`docs/adr/0023-review-queue-before-capability.md`); where a review block answers a queued
-question, that counts as the week's question moved.
+Reflection is a weekly practice, not a milestone or a stage to start. Human review is optional
+under [ADR 0027](adr/0027-optional-human-review.md); a week without a review is not a failed
+week. Where a review does answer a question, record that as the week's question moved.
 
 ## Cadence
 

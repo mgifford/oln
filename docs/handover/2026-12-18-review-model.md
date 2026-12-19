@@ -19,20 +19,27 @@ Human review should be an optional elevation, not a queue that has to be cleared
   the same distinction. Publication still needs a person; review is still not verification.
 - 657 tests pass; `validate` reports 0 errors and the same 2 terminology warnings. The MCP
   fixtures were regenerated for the changed generated guidance.
+- [The lessons note](../audit/2026-12-18-human-review-lessons.md) records what the change
+  showed about review debt, labels, generated surfaces, data, branch ancestry and cleanup.
 
 ## State
 
-- The checkout is `main` at `c7f85f6`, fast-forwarded after the old
-  `feat/external-knowledge-collections-main` checkout was found to track an obsolete remote
-  branch. The review-model change is uncommitted in the working tree.
+- The review-model change is `9fb27e4` and is pushed to `origin/main`. The old
+  `feat/external-knowledge-collections-main` checkout had tracked an obsolete remote branch;
+  switching to `main` and fast-forwarding to `c7f85f6` lost no work.
 - 201 public approved records: 89 human-reviewed and 112 listed without a recorded human
   review. 0 pending records; 2 staged source updates. The two collection metadata entries
   remain pending.
-- No record, evidence item, review was approved, no staged update was applied, and nothing
-  was pushed or deployed.
+- Cleanup removed two clean worktrees whose commits are in `main`; 15 fully merged or
+  patch-equivalent remote branches and 6 local branches; and added the local `.codex/` agent
+  configuration to `.gitignore`. Four local branches and six non-main remote branches remain
+  for their unique patches; the two older stashes remain because they have not been shown to
+  be redundant. Private `local/` content was not touched.
+- The `gh-pages` branch published the site from `9fb27e4`. The remote MCP Worker was not
+  rechecked. No record, evidence item or review was approved and no staged update was applied.
 
 ## What remains
 
-The two staged updates and the optional human reviews are opportunities, not debt. The
-site/Worker deployment state was not refreshed in this session. Older open decisions in
-`docs/HUMAN-TODO.md` remain available; they are optional review work.
+The two staged updates and the optional human reviews are opportunities, not debt. Older open
+decisions in `docs/HUMAN-TODO.md` remain available; they are optional review work. The
+remaining unique branches and stashes need a human decision before deletion.

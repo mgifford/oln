@@ -236,6 +236,9 @@ to be read and its `position` and limitations recorded.
 
 ## 7. Review the roadmap and set the manual review gate
 
+**Historical sequencing decision, superseded 2026-12-18 by [ADR 0027](adr/0027-optional-human-review.md).**
+Human review is optional and there is no intake cap; the text below records the earlier choice.
+
 The capability work has run ahead of the human review queue. On 2026-12-05 `doctor` reports
 **145 records (87 approved, 58 pending) and 7 staged updates**. Issue #45 has been refreshed to
 the same figures and `docs/STATUS.md` is current; `HANDOVER.md` is the dated 2026-12-04 note, not

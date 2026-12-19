@@ -16,22 +16,21 @@ that has to be cleared.
 
 | Item | State |
 |---|---|
-| Branch | `main` at `c7f85f6`; review-model change is in the working tree (not committed) |
+| Branch | `main` at `9fb27e4`, with this cleanup follow-up committed on top; no open pull requests |
 | Records | 201 public approved: 89 human-reviewed, 112 listed without a recorded human review, 0 pending; 2 staged updates |
 | Tests | 657 |
-| Published site and remote MCP | not checked on 2026-12-18; the 2026-12-16 note found the deployed Worker behind the shared contract |
+| Published site and remote MCP | `gh-pages` published the site from `9fb27e4`; the remote MCP Worker was not rechecked on 2026-12-18 |
 | Open issues | #45 (older human-review issue; review is optional under ADR 0027), #7 (rolling source check) |
 | Scheduled checks | link check and source check, Mondays; GitHub stops them after 60 days without repository activity |
 
 ## Most important
 
-1. **Review and commit the pending review-model change.** Human review is now optional; do
-   not ask the owner to clear all 112 unreviewed listings. A model still must not approve or
-   tick a human task. See ADR 0027 and the current note.
+1. **Nothing is mandatory.** Human review is optional; do not ask the owner to clear all 112
+   unreviewed listings. A model still must not approve or tick a human task. See ADR 0027.
 2. **Review a few records only if useful:** `python3 scripts/oln.py review --sample 5`.
-3. **Redeploy and verify the Worker** if it is still behind the shared contract.
-4. **Decide the clean-up** listed in the current note: merged branches, worktrees, and private
-   note paths in public docs.
+3. **Check the remote MCP Worker** if it is still behind the shared contract.
+4. **Decide the remaining cleanup** in the current note: four local branches and six remote
+   branches with unique patches, two older stashes, and private note paths in public docs.
 
 ## Start here
 
@@ -56,7 +55,7 @@ cd workers/mcp && npm run typecheck && npm test
 
 | Date | Handover | Lessons |
 |---|---|---|
-| 2026-12-18 | [review is optional](docs/handover/2026-12-18-review-model.md) | |
+| 2026-12-18 | [review is optional](docs/handover/2026-12-18-review-model.md) | [human-review lessons](docs/audit/2026-12-18-human-review-lessons.md) |
 | 2026-12-16 | [concurrent session and private notes](docs/handover/2026-12-16.md) | |
 | 2026-12-13 | [resting state](docs/handover/2026-12-13.md) | [wind-down](docs/audit/2026-12-13-wind-down-lessons.md) |
 | 2026-12-11 | [2026-12-11](docs/handover/2026-12-11.md) | |
