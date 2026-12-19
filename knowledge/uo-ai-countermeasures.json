@@ -1,0 +1,149 @@
+{
+  "id": "uo-ai-countermeasures",
+  "type": "resource",
+  "title": "AI countermeasures and accessibility: how anti-cheating measures exclude disabled students",
+  "summary": "The University of Oregon Digital Accessibility guide 'AI Countermeasures and Accessibility' describes anti-cheating measures that assume students read content in one way and consequently also block disabled students. It covers hidden text, images of text, false alternative text, sarcastic or fake instructions, and requiring disabled students to identify themselves for accommodations. It argues that screen readers and custom display settings make hidden text visible, images of text defeat customisation, false alt text misleads screen-reader users, and literal instruction-following makes jokes a barrier. The page advises designing materials that meet digital accessibility requirements.",
+  "topics": [
+    "accessibility",
+    "ai",
+    "assistive-technology"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the University of Oregon Digital Accessibility guide on 2026-12-18. No usability or assistive-technology test was run, and the page was not checked against the current WCAG success criteria or the 2026 federal rules it mentions.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Use the guide as a checklist in an accessibility review of online assessment instructions. Check its descriptions of screen-reader and custom-display behaviour with disabled users, and check its reference to the 2026 federal web accessibility rules against the official text.",
+  "sources": [
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "title": "AI Countermeasures and Accessibility | Digital Accessibility @ UO",
+      "position": "University of Oregon Digital Accessibility guideline. Describes hidden text, images of text, incorrect alternative text, sarcastic or fake instructions and accommodation-dependent access; explains the barrier each creates and closes with a requirement to design accessible materials.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "uo-premise",
+      "text": "The guide says anti-AI measures that assume students read content in one particular way can also trap disabled students, including students who are blind, have low vision, light sensitivity, reading-related disabilities or dyslexia, and other disabled and neurodivergent students."
+    },
+    {
+      "id": "uo-hidden-text",
+      "text": "Hidden text does not hide it from screen readers, which do not announce font size or colour by default, and custom display settings can make all text look the same."
+    },
+    {
+      "id": "uo-images-of-text",
+      "text": "Replacing real text with images of text prevents students from customising colour, font and size, interferes with screen-reader highlighting and makes the content harder or impossible for blind students to navigate."
+    },
+    {
+      "id": "uo-alt-text",
+      "text": "False alternative text is all a screen-reader user receives and they have no way to know it is incorrect. The test exception for non-text content still requires descriptive identification."
+    },
+    {
+      "id": "uo-sarcasm",
+      "text": "Sarcastic, joking or fake instructions can be taken literally by neurodivergent students."
+    },
+    {
+      "id": "uo-accommodations",
+      "text": "The guide says disabled students should not have to identify themselves or request a different version to get accessible materials; needs can change and web content covered by accessibility standards should not require accommodations."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "uo-premise",
+      "summary": "The guide says AI traps are traps for anyone who interacts with content differently, and that the approaches described also catch disabled students.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The guide is a university guidance page, not a research study; its examples are not measured here.",
+      "quote": "many \"AI traps\" are actually traps for anyone (or anything) that interacts with content in a different way than expected.",
+      "locator": "General Considerations"
+    },
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "uo-hidden-text",
+      "summary": "The guide says screen readers do not distinguish or announce font size or colour changes by default, and that custom display settings override the instructor's colour and size.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Screen readers (an assistive technology) turn text into audio, and screen readers do not distinguish between or announce font size or color changes by default.",
+      "locator": "Hidden Text"
+    },
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "uo-images-of-text",
+      "summary": "The guide says images of text prevent display customisation and interfere with screen readers; blind screen-reader users need text to be fully navigable and controllable.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Students who are blind and using a screen reader need text to be fully navigable and controllable with their screen reader.",
+      "locator": "Images of Text"
+    },
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "uo-alt-text",
+      "summary": "Under Incorrect Alternative Text, the guide says screen-reader users only get the alternative text and have no way to know it is incorrect. It also says the test exception still requires descriptive identification.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Students who rely on a screen reader will only get the alternative text, and will have no way to know that it is incorrect.",
+      "locator": "Incorrect Alternative Text"
+    },
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "uo-sarcasm",
+      "summary": "Under Sarcastic or Fake Instructions the guide says many neurodivergent students may take instructions literally and miss sarcasm, jokes or implications.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Many neurodivergent students may take instructions literally, and may not recognize sarcasm, jokes, or implications.",
+      "locator": "Sarcastic or Fake Instructions"
+    },
+    {
+      "url": "https://digitalaccessibility.uoregon.edu/guidelines/ai-blocking",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "uo-accommodations",
+      "summary": "The guide says disabled students may need assistive technology without warning; requiring them to identify themselves creates a barrier and risk of discrimination, and covered web content should not require accommodations.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Requiring students to out themselves presents a barrier and opens up the potential for additional discrimination and differential treatment",
+      "locator": "Relying on Identification of Disabled Students or Accommodations"
+    }
+  ],
+  "notes": "The University of Oregon Digital Accessibility guide is written for instructors who want to discourage AI use in online assignments. It identifies five anti-cheating approaches that create accessibility barriers: hidden text, images of text, false alternative text (called alt text poisoning), sarcastic or fake instructions, and relying on disabled students to identify themselves and request accommodations.\n\nThe guide's argument is that these measures assume only an AI will read content differently, while screen readers, custom display settings, text highlighting and literal reading are ordinary ways disabled people use content. It closes by asking instructors to design materials that provide equal access and meet digital accessibility requirements. It refers to 2026 federal web accessibility rules.\n\nThis record does not test the behaviour described, review the current WCAG text, or check the federal rules. It is a resource, not an OLN assessment of a course or an institution.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

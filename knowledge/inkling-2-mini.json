@@ -1,0 +1,184 @@
+{
+  "id": "inkling-2-mini",
+  "type": "resource",
+  "title": "Inkling 2 Mini: an open-weights looped transformer and its monitorability claims",
+  "summary": "Thinking Machines Lab released Inkling 2 Mini on 20 November 2026 as an Apache-2.0 open-weights multimodal model. The model card gives 26.4B total and 3.4B active parameters (5.4B effective active per token with looping). Its 24 layers are four blocks of six; the two middle blocks run three times per token and the first and last once. The release page reports benchmark results and preliminary monitorability experiments: looping increased what the model could do without a written chain of thought, but at this scale the authors say they do not see a meaningful reduction in the monitorability of its reasoning.",
+  "topics": [
+    "ai",
+    "evaluation",
+    "open-source",
+    "licensing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the Thinking Machines Lab announcement and the Hugging Face model card on 2026-12-18. Did not download or run the model, reproduce any benchmark or monitorability experiment, or audit the training claims. Most benchmark scores shown are the lab's own runs; some are marked as independently run leaderboard results.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Check whether the looped-transformer monitorability findings are repeated independently and at larger scale. Ask what the no-CoT and controllability results mean for a deployed system. Check the Apache-2.0 licence with its acceptable use policy and model card limitations before reuse.",
+  "sources": [
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "title": "Introducing Inkling 2 Mini — Thinking Machines Lab",
+      "position": "Release announcement dated 20 November 2026. Describes the looped architecture, quantization, training, benchmark tables, and preliminary no-CoT, chain-of-thought and agentic monitorability experiments; has a Limitations section.",
+      "revision": "Published 2026-11-20; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "title": "Inkling 2 Mini model card — Thinking Machines Lab on Hugging Face",
+      "position": "Model card. Lists Thinking Machines Lab, Inc. as provider, 20 November 2026 as release date and Apache 2.0 as licence; gives 26.4B total and 3.4B active parameters, a 20GB checkpoint, hardware requirements and limitations. Links to an acceptable use policy.",
+      "revision": "Last modified 2026-12-11; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "inkling-open-weights",
+      "text": "Inkling 2 Mini is a Thinking Machines Lab open-weights model released on 20 November 2026. The Hugging Face model card lists its licence as Apache 2.0 and links a model acceptable use policy."
+    },
+    {
+      "id": "inkling-architecture",
+      "text": "Inkling 2 Mini is a 24-layer Mixture-of-Experts model with 26.4B total and 3.4B active parameters. Its 24 layers are four blocks of six; the two middle blocks run three times and the first and last once. The card counts 5.4B effective active parameters per token."
+    },
+    {
+      "id": "inkling-local",
+      "text": "The model card says the checkpoint is about 20GB in mixed NVFP4 and MXFP8 precision, and lists Apple silicon with 32GB or more memory and one NVIDIA DGX Spark as supported hardware."
+    },
+    {
+      "id": "inkling-benchmarks",
+      "text": "The release page reports that Inkling 2 Mini leads open-weights models with less than 100B total parameters on DeepSWE v1.1 (48.2%) and Vals Index v2.2 (46.5%). It marks some results as from independently run public leaderboards and leaves the rest unmarked, as its own runs."
+    },
+    {
+      "id": "inkling-monitorability",
+      "text": "The release page reports that looping increased what the models could do without a verbalized chain of thought, but says that at this scale it does not see a meaningful reduction in the monitorability of reasoning. It reports a no-CoT time horizon increase from 16 seconds at one pass to 37 seconds at three in its variable-loop research model."
+    },
+    {
+      "id": "inkling-controllability",
+      "text": "The announcement reports that both Inkling 2 Mini and the variable-loop research model had poor control over their chain of thought, following an instruction to steer it at most 0.1% of the time. It says the model was unable to perform covert side tasks in realistic agentic environments."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-open-weights",
+      "summary": "The model card header lists license: apache-2.0; the card names Thinking Machines Lab, Inc. as model provider and 20 November 2026 as release date.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The card is the publisher's page. The linked acceptable use policy was not read.",
+      "quote": "**License:** Apache 2.0",
+      "locator": "General Information"
+    },
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-architecture",
+      "summary": "The model card gives 26.4B total and 3.4B active parameters and 5.4B effective active parameters per token; the announcement explains the 24-layer, four-block loop design.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-architecture",
+      "summary": "Under Loop design, the announcement says the 24 layers are four blocks of six and that the two middle blocks run three times while the first and last run once.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Inkling 2 Mini has 24 layers, divided into four blocks of six layers each. The two middle blocks run three times, while the first and last blocks each run once.",
+      "locator": "Looping design"
+    },
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-local",
+      "summary": "The model card says the model is distributed as a single checkpoint of about 20GB in mixed NVFP4 and MXFP8 precision and lists Apple silicon devices with 32GB or more memory and one NVIDIA DGX Spark.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Required hardware"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-benchmarks",
+      "summary": "The announcement says Inkling 2 Mini leads every open-weights model with less than 100B total parameters on DeepSWE v1.1 at 48.2% and Vals Index v2.2 at 46.5%. Its tables explain that unmarked results are the lab's runs and that some cells come from independently run public leaderboards.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Publisher-reported benchmarks, not independently reproduced. Comparisons across harnesses or inference settings were not checked.",
+      "locator": "Capabilities and benchmark tables"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-monitorability",
+      "summary": "The announcement's summary says looping increases what these models can do without a verbalized chain of thought but at this scale the authors do not see a meaningful reduction in the monitorability of their reasoning. It reports the variable-loop model's no-CoT time horizon moving from 16 seconds at one pass to 37 seconds at three.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Preliminary experiments by the model publisher on a separate variable-loop research model; not an independent evaluation.",
+      "quote": "Overall, we find that looping increases what these models can do without a verbalized chain of thought, but at this scale we do not see a meaningful reduction in the monitorability of their reasoning.",
+      "locator": "CoT monitorability"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-monitorability",
+      "summary": "The announcement says the model's chain of thought grew shorter with more loops but stayed legible throughout, and that it did not trend higher on tests of agentic sabotage as loops were added.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The model’s chain of thought grew shorter with more loops but stayed legible throughout.",
+      "locator": "Capabilities"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "inkling-controllability",
+      "summary": "Under CoT monitorability the announcement says both looped models follow an instruction to steer chain of thought at most 0.1% of the time, and the model card says very little controllability over chain of thought.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "This is the publisher's own evaluation.",
+      "locator": "CoT monitorability and Agentic monitorability"
+    }
+  ],
+  "notes": "Inkling 2 Mini is a Thinking Machines Lab model released on 20 November 2026 under Apache 2.0 with an acceptable use policy. It is a Mixture-of-Experts model with 26.4B total and 3.4B active parameters. Instead of running every layer once, its 24 layers are four blocks of six: the two middle blocks run three times per token, which the announcement describes as looping that lets the model reason with fewer written tokens. The checkpoint is about 20GB in mixed precision, and the card lists local hardware including Apple silicon with 32GB or more memory.\n\nThe announcement reports benchmark results and experiments on a variable-loop research model. It says a single looped pass improves no-chain-of-thought capability, that chain-of-thought became shorter but stayed legible, and that the authors did not see a meaningful reduction in monitorability at this scale. It also reports poor control over chain of thought and no trend higher on tests of agentic sabotage as loops were added. The authors call these preliminary analyses and encourage further work on looped transformers.\n\nThe benchmark tables are mostly the lab's own runs, with some cells marked as independently run leaderboard results. This record did not download or run the model, reproduce an experiment or audit the training data; its benchmark and monitorability statements are what the publisher reported.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "licence": "Apache-2.0"
+}

@@ -1,0 +1,222 @@
+{
+  "id": "ino-learning-system",
+  "type": "project",
+  "title": "d.INO Learning System: a federated wiki for inquiry-native organising",
+  "summary": "d.INO (Distributed Inquiry-Native Organising) is a Dark Matter Labs learning system built on a wiki pattern. Each person has a wiki, and a page reaches a team commons only when its owner sends it; private pages are removed before a page travels. The project page counts 46 wikis in two federations on 11 December 2026. It describes trust marks that keep how well a page is evidenced apart from who has confirmed it, and rules that a machine cannot approve a page and that disagreements are not settled by deletion. The October first-person essay calls inquiry-native organising a hypothesis and says most commons content still came from one wiki.",
+  "topics": [
+    "ai",
+    "data-governance",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the d.INO main, trust and technical pages and the 22 October 2026 essay on 2026-12-18. Did not inspect a wiki, reproduce a figure, or evaluate whether the system changes learning. Most figures are the project's own snapshot; the technical page says some counts are typed in by hand and not yet recomputed by its script.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Ask for an independent evaluation of whether inquiry-native organising improves learning relative to a shared knowledge base. Check what the trust marks look like on real pages and how many pages a person has confirmed. Read part two's remaining refusals and the public accounts for adoption.",
+  "sources": [
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/",
+      "title": "d.INO Learning System",
+      "position": "Part one: what d.INO is, how pages move between personal wikis and team commons, the trust and privacy design, current counts and the ways in. Footer names it a Dark Matter Labs learning system built on the LLM-Wiki pattern.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/trust.html",
+      "title": "d.INO — how we're working to build trust",
+      "position": "Part two: evidence and confirmation marks, refusals (a machine cannot approve a page; no answers about what a colleague has been doing; no deletion; no settling of disagreement) and the board.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/technical.html",
+      "title": "d.INO — checking the figures",
+      "position": "Technical notes: how each figure is counted, which counts its script recomputes and which are typed in, and the date limits of the snapshot.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://civilizationaloptionality.substack.com/p/how-our-shape-of-collaboration-is",
+      "title": "How our shape of collaboration is evolving with LLMs",
+      "position": "First-person essay by Gurden Batra with Indy Johar, published 22 October 2026. Describes the shift from an app to a git-based wiki pattern, a 15 October 2026 map of 26 wikis, the inquiry-native organising hypothesis, governance rules, and what the map does not show. States Licence: CC BY-SA 4.0.",
+      "revision": "Published 2026-10-22; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ino-wikis",
+      "text": "d.INO is a Dark Matter Labs learning system built on the LLM-Wiki pattern: the wikis are plain text files in git, with an AI doing the writing and filing. Each person has a wiki, and a page reaches a shared wiki only when its owner sends it."
+    },
+    {
+      "id": "ino-scale",
+      "text": "The project page reports 46 wikis in two federations on 11 December 2026: 26 personal and 20 shared by a team or project. It also reports 5,867 pages the AI wrote, 2,206 sources people handed in and 4,103 approved changes."
+    },
+    {
+      "id": "ino-trust",
+      "text": "The trust page keeps two questions apart: how well a page is evidenced and who has confirmed it. It says a model can write a page but cannot award trust, that confirmation carries a person's name, and that a machine name is rejected."
+    },
+    {
+      "id": "ino-refusals",
+      "text": "The trust page says the system cannot delete a page and cannot settle a disagreement. Conflicting pages say so on both and are left for people to resolve. It says it will not answer questions about what a colleague has been doing."
+    },
+    {
+      "id": "ino-hypothesis",
+      "text": "The October essay calls the claim that this shape serves inquiry better than one shared knowledge base a hypothesis. It says most commons content still came from one wiki and most other links on the map had carried little or nothing."
+    },
+    {
+      "id": "ino-governance",
+      "text": "The essay says a commons keeps conflicting pages attributed and marks a page contested until evidence or recorded agreement moves it; it keeps confidence apart from validation; and a member may refuse to contribute or ask not to be attributed."
+    },
+    {
+      "id": "ino-october-count",
+      "text": "The essay reports a 15 October 2026 map of 26 wikis in two federations, with 2,757 pages built from 832 source documents and 721 pages sent up into a team commons."
+    },
+    {
+      "id": "ino-licence",
+      "text": "The essay states a CC BY-SA 4.0 licence for the article."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-wikis",
+      "summary": "The main page says the wikis are plain text in git, that an LLM does the writing and filing, and describes the flow: a person's wiki, then a shared wiki that receives what its owner sends.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The wikis are plain text in git, so you can swap the model or the host and keep the knowledge.",
+      "locator": "What exists after five months"
+    },
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-wikis",
+      "summary": "The main page says each person has their own wiki and a page reaches a team wiki only when its owner proposes it and a colleague approves; private pages never leave.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Discrete first, shared by choice"
+    },
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-scale",
+      "summary": "The stats block reports 46 wikis, 5,867 pages the AI wrote, 2,206 sources people handed in and 4,103 approved changes; the following paragraph says 26 personal and 20 team wikis in two federations on 11 December 2026.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The project's own snapshot. Its technical page says the script recomputes some counts and types others in by hand.",
+      "quote": "46\nwikis\n5,867\npages the AI wrote\n2,206\nsources people handed in\n4,103\napproved changes",
+      "locator": "What exists after five months"
+    },
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/trust.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-trust",
+      "summary": "The trust page says the two questions are kept apart and recorded on the page: how well is this evidenced, and who has confirmed it. It says a model can write a page but never award trust, and only a person can confirm with their name.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Two questions, kept apart.",
+      "locator": "Knowing what to trust"
+    },
+    {
+      "url": "https://dark-matter-labs.github.io/ino-learning-system/trust.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-refusals",
+      "summary": "The refusals include: cannot approve, will not tell you what a colleague has been doing, cannot delete a page, cannot settle a disagreement; conflicting pages carry the disagreement.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Where two pages conflict it says so, on both, and leaves it for people to resolve.",
+      "locator": "What it will not do"
+    },
+    {
+      "url": "https://civilizationaloptionality.substack.com/p/how-our-shape-of-collaboration-is",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-hypothesis",
+      "summary": "The essay says the map is generated from the wikis as of 15 October but the claim that this shape serves inquiry better than a shared knowledge base is a hypothesis; it notes most commons content came from one wiki and most other lines carried little or nothing.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "An account by the people building the system; not an independent evaluation.",
+      "quote": "That this shape serves inquiry better than one shared knowledge base is a hypothesis.",
+      "locator": "What is observed, and what is not"
+    },
+    {
+      "url": "https://civilizationaloptionality.substack.com/p/how-our-shape-of-collaboration-is",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-governance",
+      "summary": "The essay says a commons keeps conflict as a finding, marks contested pages, separates confidence from validation, and records a refusal to contribute or to be attributed as legitimate.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "It has to keep confidence apart from validation.",
+      "locator": "What a learning infrastructure does differently"
+    },
+    {
+      "url": "https://civilizationaloptionality.substack.com/p/how-our-shape-of-collaboration-is",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-october-count",
+      "summary": "The essay reports 26 wikis in two federations on 15 October 2026 with 2,757 pages from 832 source documents, 721 sent to a team commons.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A different date from the 46-wiki figure on the project page; both are the project's own counts.",
+      "quote": "2,757 pages built from 832 source documents",
+      "locator": "The map"
+    },
+    {
+      "url": "https://civilizationaloptionality.substack.com/p/how-our-shape-of-collaboration-is",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ino-licence",
+      "summary": "The article footer states Licence: CC BY-SA 4.0.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Licence: CC BY-SA 4.0.",
+      "locator": "Footer"
+    }
+  ],
+  "notes": "d.INO is a learning system from Dark Matter Labs built on an LLM-Wiki pattern over private git repositories. A personal wiki is where half-formed thinking sits; a page reaches a team commons only when its owner sends it, and a shared wiki publishes its shareable pages as one file with private pages removed. The project page says the wikis are plain text in git, so the knowledge can outlast the model or host.\n\nThe main page counted 46 wikis in two federations (26 personal, 20 team) on 11 December 2026, with 5,867 pages the AI wrote, 2,206 sources people handed in and 4,103 approved changes. The 15 October essay independently counted 26 wikis, 2,757 pages from 832 source documents, 721 sent to a team commons. The technical page says its script recomputes some figures; others are typed in from a count and have not yet been reproduced. The trust page separates evidence from confirmation: a model can write a page but cannot award trust, a person's name confirms a page, and pages cannot be deleted or a disagreement settled.\n\nThe essay calls the claim that this shape serves inquiry better than one shared knowledge base a hypothesis. It says most commons content still came from one wiki and most other links on the map carried little or nothing. This record did not inspect a wiki or reproduce a count. The essay is licensed CC BY-SA 4.0; the project pages state no content licence that was found.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0 for the linked essay; no licence found for the project pages"
+}

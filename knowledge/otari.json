@@ -1,0 +1,142 @@
+{
+  "id": "otari",
+  "type": "project",
+  "title": "Otari: Mozilla AI's self-hosted, Apache-2.0 gateway for models, keys and budgets",
+  "summary": "Otari is an Apache-2.0 AI gateway from Mozilla AI that runs between applications and model providers. Its README says it exposes one OpenAI- and Anthropic-compatible endpoint for 40+ providers, issues revocable keys, enforces budgets before spend, and records usage. Optional features include code execution, web search, MCP, inference guardrails and file understanding. The gateway runs with the operator's own database and provider keys. The submitted otari.ai URL now redirects to a Mozilla AI product page that also offers a hosted service; the source repository is github.com/mozilla-ai/otari.",
+  "topics": [
+    "ai",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the mozilla-ai/otari README, LICENSE and repository metadata on 2026-12-18, and checked that otari.ai redirects to the Mozilla AI product page. Did not install or run the gateway, review its code or security model, or use the hosted service.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Run Otari with a test key and a single provider, then check budgets, usage records and revocations. Review how provider credentials and logs are handled. Compare the self-hosted path with the hosted offer before adopting either.",
+  "sources": [
+    {
+      "url": "https://github.com/mozilla-ai/otari",
+      "title": "mozilla-ai/otari",
+      "position": "The repository. Description: \"Open-source AI gateway you run yourself. One endpoint for 40+ providers, with virtual keys, budgets, and usage tracking.\" GitHub reports Apache-2.0. The submitted otari.ai address redirects to a Mozilla AI product page.",
+      "revision": "main@3f7e20d, read 2026-12-18",
+      "role": "repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/README.md",
+      "title": "Otari README",
+      "position": "Describes the gateway: one OpenAI- and Anthropic-compatible endpoint, provider credentials behind the gateway, revocable keys, budgets, usage records, routing policies and optional tools. Mentions Python 3.13+ and Docker quickstart.",
+      "revision": "main@3f7e20d, read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/LICENSE",
+      "title": "Otari LICENSE (Apache-2.0)",
+      "position": "Apache License, Version 2.0.",
+      "revision": "main@3f7e20d, read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "otari-gateway",
+      "text": "Otari is an open-source AI gateway from Mozilla AI. Its README says it puts one OpenAI- and Anthropic-compatible endpoint in front of 40+ providers, issues revocable API keys, enforces budgets before spend, and records usage."
+    },
+    {
+      "id": "otari-control",
+      "text": "The README says provider credentials stay behind the gateway, API keys can be scoped to a user, workspace and model, and routing policies support failover, conditional selection, traffic splitting and spill-over past a rate limit."
+    },
+    {
+      "id": "otari-selfhost",
+      "text": "Otari runs with the operator's own database and provider keys. The README's Docker quickstart needs no configuration, and the project requires Python 3.13+ in source installs."
+    },
+    {
+      "id": "otari-tools",
+      "text": "Optional Otari features include code execution, web search, MCP, inference guardrails and file understanding."
+    },
+    {
+      "id": "otari-licence",
+      "text": "The mozilla-ai/otari repository is licensed under Apache 2.0."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "otari-gateway",
+      "summary": "The README opening says Otari routes one endpoint to 40+ providers, issues virtual keys, enforces budgets and tracks usage; it lists an OpenAI and Anthropic-compatible endpoint, credentials behind the gateway, scoped keys, pre-spend budget checks and post-settlement usage records.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Route one endpoint to 40+ providers, issue virtual keys, enforce budgets, and track usage.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "otari-control",
+      "summary": "The README lists scoped revocable keys, budget checks before spend, usage records after settlement and local routing policies for failover, conditional selection, traffic splitting and spill-over past a rate limit.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Local routing policies for failover, conditional selection, traffic splitting, and spill-over past a rate limit",
+      "locator": "Why Otari"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "otari-selfhost",
+      "summary": "The README says to run Otari with your own database and provider keys, shows a Docker quickstart that needs no configuration, and gives Python 3.13+ as a requirement.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Run Otari with your own database and provider keys.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "otari-tools",
+      "summary": "The README lists optional features: code execution, web search, MCP, inference guardrails and file understanding.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Optional code execution, web search, MCP, inference guardrails, and file understanding",
+      "locator": "Why Otari"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mozilla-ai/otari/main/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "otari-licence",
+      "summary": "The LICENSE file is the Apache License, Version 2.0.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "LICENSE"
+    }
+  ],
+  "notes": "Otari is a gateway from Mozilla AI that sits between applications and model providers. The README describes one OpenAI- and Anthropic-compatible endpoint for 40+ providers, virtual keys with user, workspace and model scope, budget enforcement before a request is dispatched, and usage records after settlement. It also lists local routing policies and optional code execution, web search, MCP, inference guardrails and file understanding.\n\nThe README says an operator runs Otari with their own database and provider keys and that provider credentials stay behind the gateway. It gives a Docker quickstart and requires Python 3.13+ for a source install. Provider calls go through any-llm, another Mozilla AI project. The repository is Apache-2.0.\n\nThe submitted otari.ai URL now redirects to a Mozilla AI product page that offers both self-hosted and hosted use; this record cites the README and licence, not the hosted offer. No installation, code review, security review or hosted-service test was done. The claim that the gateway enforces budgets before dispatch is the README's description, not something this record checked.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "licence": "Apache-2.0"
+}

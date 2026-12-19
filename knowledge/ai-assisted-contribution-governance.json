@@ -1,0 +1,140 @@
+{
+  "id": "ai-assisted-contribution-governance",
+  "type": "resource",
+  "title": "AI-assisted contributions need community governance, not only a policy",
+  "summary": "A Red Hat blog post by Jason Brooks argues that AI-assisted code generation shifts the bottleneck to review and that open source communities need governance for AI-assisted contributions. It cites the Kubernetes AI policy and the Fedora Project's AI-Assisted Contributions Policy as examples, and says a policy is part of the governance process, not a substitute for it. A Kubernetes community post the article links says the project's policy requires disclosure of AI assistance, keeps a human responsible for every change and says contributors must engage in review themselves. Red Hat's post is a company perspective; the Fedora policy page was behind a bot challenge when this record was read.",
+  "topics": [
+    "ai",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the Red Hat blog post and the linked Kubernetes blog post on 2026-12-18. Did not read the Fedora policy page itself: docs.fedoraproject.org returned an Anubis proof-of-work challenge to the automated request. Did not inspect Kubernetes contributor data, PR enforcement or any Fedora community discussion.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Read the Fedora AI-Assisted Contributions Policy in a browser or from its source document. Compare the Kubernetes enforcement rules with what maintainers report in practice. Ask how a community distinguishes disclosure from endorsement and how it handles AI-generated reviews.",
+  "sources": [
+    {
+      "url": "https://www.redhat.com/en/blog/trustworthy-ai-starts-community-governance",
+      "title": "Trustworthy AI starts with community governance — Red Hat",
+      "position": "Blog post by Jason Brooks, published 3 November 2026. Argues that AI-generated code makes review the new bottleneck, cites the Kubernetes AI policy and Fedora AI-Assisted Contributions Policy, and says policy is part of governance, not a substitute for it.",
+      "revision": "Published 2026-11-03; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai/",
+      "title": "Open source maintainership in the age of AI — Kubernetes",
+      "position": "Kubernetes blog post by Kevin Hannon, 26 June 2026. Describes the Kubernetes AI policy (disclosure, human accountability, a CLA check on co-authors and human engagement in review) and the community's experience with AI review tools.",
+      "revision": "Published 2026-06-26; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://docs.fedoraproject.org/en-US/council/policy/ai-contribution-policy/",
+      "title": "Fedora Council: AI-Assisted Contributions Policy",
+      "position": "Linked by the Red Hat post as the Fedora policy. Not read: on 2026-12-18 the automated request received an Anubis proof-of-work challenge. The page states no content was captured here.",
+      "revision": "Not read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "governance-argument",
+      "text": "The Red Hat post says AI makes code generation faster but has not accelerated maintenance, and that the same open source governance practices can help communities navigate AI-assisted contributions."
+    },
+    {
+      "id": "governance-policy",
+      "text": "The post says a policy is part of the governance process, not a substitute for it, and describes the Fedora policy as the outcome of public discussion, revisions and debate."
+    },
+    {
+      "id": "governance-kubernetes",
+      "text": "The Kubernetes post describes its AI policy: disclose AI assistance on a pull request, the human contributor remains responsible for every change, AI must not be listed as a co-author or given attribution trailers, and contributors cannot rely on AI to respond to review comments."
+    },
+    {
+      "id": "governance-kubernetes-review",
+      "text": "The Kubernetes post says contributors must verify AI-generated changes through code review, testing and personal understanding, and that a pull request will be closed if its author cannot personally explain AI-assisted changes."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.redhat.com/en/blog/trustworthy-ai-starts-community-governance",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "governance-argument",
+      "summary": "The post says AI makes code generation faster while maintaining codebases has not accelerated in the same way, and that AI makes the contribution signal more complicated.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A company blog post, not independent research; it cites the Kubernetes and Fedora policies as examples.",
+      "quote": "AI makes that signal more complicated.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://www.redhat.com/en/blog/trustworthy-ai-starts-community-governance",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "governance-policy",
+      "summary": "The post says a policy alone will not guarantee trustworthy AI, that a policy is part of the governance process rather than a substitute for it, and that the Fedora policy effort included public discussion, revisions and debate.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "a policy is part of the governance process, not a substitute for it.",
+      "locator": "Fedora and governance"
+    },
+    {
+      "url": "https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "governance-kubernetes",
+      "summary": "The Kubernetes post sets out the AI policy: disclose AI assistance, keep the human contributor responsible, prohibit listing AI as a co-author or using attribution trailers, and do not rely on AI to answer review comments.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The author is a Red Hat contributor writing on the Kubernetes blog; enforcement was not tested.",
+      "quote": "Contributors must disclose when AI tools have been used to assist with a pull request.",
+      "locator": "Transparency first"
+    },
+    {
+      "url": "https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "governance-kubernetes",
+      "summary": "The post says the human contributor remains fully responsible for every change, and prohibits AI co-authors and attribution trailers.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "the human contributor remains fully responsible for every change",
+      "locator": "Human accountability"
+    },
+    {
+      "url": "https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "governance-kubernetes-review",
+      "summary": "The post requires contributors to verify AI-generated changes by code review, testing and understanding, and says a PR will be closed if the author cannot personally explain AI-assisted changes.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "If you cannot personally explain changes that AI helped generate, your PR will be closed.",
+      "locator": "Human engagement required"
+    }
+  ],
+  "notes": "The Red Hat post is by Jason Brooks, Senior Manager, Community Architecture and Infrastructure in Red Hat's Open Source and AI Program Office. It argues that AI has made code generation fast while maintenance has not accelerated, and that open source communities need shared expectations, review processes and accountability for AI-assisted contributions. It points to the Kubernetes AI policy and the Fedora Project's AI-Assisted Contributions Policy, and warns that a policy alone does not guarantee trustworthy AI.\n\nThe Kubernetes post is more concrete about one policy. It says contributors must disclose AI assistance on a pull request; the human remains responsible for every change; AI must not be listed as a co-author on commits or given attribution trailers; and contributors cannot rely on AI to respond to review comments. If the author cannot personally explain AI-assisted changes, the PR will be closed. It also describes the community's experience with AI review tools.\n\nThe Red Hat post is a company perspective, not an independent evaluation. The Fedora policy page was blocked by an Anubis proof-of-work challenge when this record was read; its terms are not quoted here. No PR, contributor data or enforcement practice was examined.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "ai-potluck",
+  "type": "project",
+  "title": "AI Potluck and Alpha: Current AI's public, open-source alternative to proprietary AI",
+  "summary": "AI Potluck is a Current AI initiative bringing governments, funders, builders and communities together to assemble a public, open-source option for AI. Its Alpha assistant is built from open-source components; the 29 October 2026 v0.2 release adds language-based model choice, custom instructions and user controls to export or delete data. The site's Gap Map scores open source AI projects for openness, capability and adoption. The pages report different totals for the map — 1,351 scored projects, more than 60,000 projects in the release post and 88,427 on the roadmap.",
+  "topics": [
+    "ai",
+    "open-source",
+    "digital-public-infrastructure"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the AI Potluck home, about and roadmap pages, the Current AI Alpha v0.2 post of 29 October 2026, and the os-ai-map repository metadata and README on 2026-12-18. Did not try Alpha, verify a Gap Map score, or confirm partner counts. The pages give different Gap Map totals and different v0.3 and v0.4 dates; those discrepancies are recorded, not resolved.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Ask what the different Gap Map counts measure (scored products, candidates, records) and which is current. Try Alpha in a language with limited model coverage and check the provenance and data-export claims. Clarify the v0.3 and v0.4 dates, which differ between the post and the roadmap.",
+  "sources": [
+    {
+      "url": "https://www.aipotluck.org/",
+      "title": "AI Potluck — AI built and owned by the public",
+      "position": "Home page. Describes the potluck model, Alpha, and the Gap Map; says the map scores 1,351 projects for openness, capability and adoption. Links to the roadmap and to Current AI.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.aipotluck.org/about",
+      "title": "Instead of a race, we propose a potluck — AI Potluck",
+      "position": "About page. Lists six guiding principles and describes AI Potluck as a coalition of governments, philanthropies, industry and grassroots builders contributing models, data, compute, evaluation, safety tools and funding.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.aipotluck.org/roadmap",
+      "title": "AI Potluck Roadmap",
+      "position": "Roadmap page. Lists Alpha v0.1 and v0.2 as shipped, then v0.3 (February 2027), v0.4 (May 2027) and a v1.0 release candidate (June 2027). Says the Gap Map tracks more than 88,427 products and lists 24 partners.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.currentai.org/blogs/alphav2-makeaiyours",
+      "title": "Make AI Yours: Introducing Alpha v0.2 — Current AI",
+      "position": "Current AI blog post published 29 October 2026. Describes Alpha v0.2: language-based model choice, user instructions, data storage and export controls, and the partner and Gap Map counts. Says Alpha is not a finished product and gives v0.3/0.4 dates.",
+      "revision": "Published 2026-10-29; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://github.com/currentai-org/os-ai-map",
+      "title": "currentai-org/os-ai-map",
+      "position": "Repository for the data and scoring behind the Open Source AI Gap Map. GitHub reports MIT. README says every score cites a primary source and describes openness, capability and adoption as independent axes.",
+      "revision": "Read 2026-12-18",
+      "role": "repository"
+    }
+  ],
+  "claims": [
+    {
+      "id": "potluck-purpose",
+      "text": "AI Potluck is a Current AI initiative: a coalition of governments, philanthropies, industry and grassroots builders contributing models, data, compute, evaluation, safety tools and funding to build an open source public option for AI."
+    },
+    {
+      "id": "potluck-alpha",
+      "text": "The 29 October 2026 Current AI post introduces Alpha v0.2 with language-based model choice, user custom instructions, a choice of open model, and controls to export or delete data stored in a Hugging Face bucket. It says Alpha does not train on users' conversations."
+    },
+    {
+      "id": "potluck-gapmap",
+      "text": "The AI Potluck home page says the Gap Map scores 1,351 open source AI projects for openness, capability and adoption. The v0.2 post says the map has more than 60,000 projects and the roadmap says 88,427. The three counts differ."
+    },
+    {
+      "id": "potluck-partners",
+      "text": "The v0.2 post says the shared table grew from ten partners in July 2026 to 19; the roadmap reports 24 partners."
+    },
+    {
+      "id": "potluck-roadmap",
+      "text": "The roadmap lists Alpha v0.1 in July 2026, v0.2 in October 2026, v0.3 in February 2027, v0.4 in May 2027 and a v1.0 release candidate in June 2027. The v0.2 post dates v0.3 to FOSDEM in January 2027 and v0.4 to April 2027."
+    },
+    {
+      "id": "potluck-gapmap-repo",
+      "text": "The Gap Map data and scoring are in the currentai-org/os-ai-map repository, which GitHub reports as MIT-licensed. Its README says every score cites a primary source."
+    },
+    {
+      "id": "potluck-open",
+      "text": "The roadmap calls Alpha \"AI Potluck's first fully open source AI product\" and the about page says Alpha chat is free, not for profit and in the public domain."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.aipotluck.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-purpose",
+      "summary": "The home page says AI Potluck is a global movement to build an open source public option for AI; the About page describes the coalition and its contributors.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The site is the initiative's own description.",
+      "quote": "AI Potluck is a global movement to build an open source public option for AI that isn't owned by any one company or country.",
+      "locator": "Home page"
+    },
+    {
+      "url": "https://www.aipotluck.org/about",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-purpose",
+      "summary": "The About page says the coalition includes governments, philanthropies, industry and grassroots builders contributing models, fine-tuning, benchmarks, safety tools, funding or compute.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Potluck: a model for collective abundance"
+    },
+    {
+      "url": "https://www.currentai.org/blogs/alphav2-makeaiyours",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-alpha",
+      "summary": "The Alpha v0.2 post says the model picker uses language results to choose a model, users can set custom instructions and choose a model, and data is stored in a Hugging Face bucket; it says Alpha does not train on conversations.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Announcement post; Alpha was not tried.",
+      "quote": "Alpha shows you what data it keeps and where it's held.",
+      "locator": "Your data"
+    },
+    {
+      "url": "https://www.aipotluck.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-gapmap",
+      "summary": "The home page says the Gap Map charts the open source AI stack with 1,351 projects scored for openness, capability and adoption.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A count on the page observed 2026-12-18; not verified against the data.",
+      "quote": "The Gap Map charts the open source AI stack, with 1,351 projects scored for openness, capability and adoption.",
+      "locator": "Gap Map V0.6"
+    },
+    {
+      "url": "https://www.currentai.org/blogs/alphav2-makeaiyours",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-gapmap",
+      "summary": "The v0.2 post says the Gap Map more than doubled to more than 60,000 open source AI projects in the three months since Geneva.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "In the three months since Geneva, the Gap Map has more than doubled to more than 60,000 open source AI projects.",
+      "locator": "Your language"
+    },
+    {
+      "url": "https://www.aipotluck.org/roadmap",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-gapmap",
+      "summary": "The roadmap says the Gap Map tracks more than 88,427 open source AI products across the stack.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The three pages give different totals on the same day; this record does not decide which is current.",
+      "quote": "The Gap Map tracks more than 88,427 open source AI products across the stack and assesses them for openness, capability, and adoption.",
+      "locator": "Shipped: Gap Map"
+    },
+    {
+      "url": "https://www.currentai.org/blogs/alphav2-makeaiyours",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-partners",
+      "summary": "The post says the shared table grew from ten partners in July to 19 today.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Our shared table has grown from ten partners in July to 19 today",
+      "locator": "Make AI Yours"
+    },
+    {
+      "url": "https://www.aipotluck.org/roadmap",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-partners",
+      "summary": "The roadmap summary reports 24 partners on 18 December 2026.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Roadmap summary"
+    },
+    {
+      "url": "https://www.aipotluck.org/roadmap",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-roadmap",
+      "summary": "The roadmap times v0.3 to February 2027, v0.4 to May 2027 and the release candidate to June 2027; the v0.2 post says v0.3 at FOSDEM in January 2027 and v0.4 in April 2027.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The dates differ between the two pages read the same day.",
+      "locator": "Roadmap milestones"
+    },
+    {
+      "url": "https://github.com/currentai-org/os-ai-map",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-gapmap-repo",
+      "summary": "The repository is the data and scoring behind the Open Source AI Gap Map. Its README says every score cites a primary source and describes openness, capability and adoption as independent axes.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Read the README, not every score."
+    },
+    {
+      "url": "https://www.aipotluck.org/roadmap",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-open",
+      "summary": "The roadmap calls Alpha AI Potluck's first fully open source AI product.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Alpha is AI Potluck's first fully open source AI product",
+      "locator": "Milestones"
+    },
+    {
+      "url": "https://www.aipotluck.org/about",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "potluck-open",
+      "summary": "The About page calls Alpha chat free, not for profit and in the public domain.",
+      "quote": "Alpha chat is free, not for profit and in the public domain.",
+      "locator": "Guiding principles: We are a public utility",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The site's own description; the underlying licence or terms were not checked."
+    }
+  ],
+  "notes": "AI Potluck is an initiative of Current AI, which its footer describes as a French loi 1901 association. The site frames the Potluck as a coalition of governments, funders, builders and communities bringing models, data, compute, evaluation, safety tools and funding to build an open source public option for AI. Its Alpha assistant is built from open source components. The 29 October 2026 v0.2 post describes language-based model selection, custom instructions and a choice of model, a data export and delete flow, and storage in a Hugging Face bucket; it says Alpha does not train on users' conversations.\n\nThe Gap Map scores open source AI projects for openness, capability and adoption and its data is in the MIT-licensed currentai-org/os-ai-map repository. The pages give different totals on 18 December 2026: the home page says 1,351 projects are scored; the v0.2 post says more than 60,000 projects; the roadmap says 88,427 products. Partner counts also differ: 19 in the post and 24 on the roadmap. The post dates v0.3 to January 2027 and v0.4 to April 2027; the roadmap says February and May 2027. These are recorded as found, not resolved.\n\nThis record did not try Alpha, verify a Gap Map score, or confirm a partner count. The site calls Alpha a working model, not a finished product, and says v0.3 is planned as a version teams can fork and deploy.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

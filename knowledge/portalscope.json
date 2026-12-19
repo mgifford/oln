@@ -1,0 +1,170 @@
+{
+  "id": "portalscope",
+  "type": "project",
+  "title": "PortalScope (opendata-agent-check): checks whether an open data portal serves AI agents",
+  "summary": "PortalScope is a GPL-2.0-or-later Python command-line tool, still installed and run as opendata-agent-check, that checks how well a DKAN or CKAN open data portal serves an automated agent. It checks access (including robots.txt for AI agents and llms.txt), the machine-readable catalogue, dataset pages, the data API, and optionally an MCP server. It reports pass, fail, refused, not-applicable and not-tested findings rather than a score. Its README calls version 0.10.0 a pre-release run on a handful of installations and says a fail on another portal should be verified.",
+  "topics": [
+    "evaluation",
+    "ai",
+    "government",
+    "open-source",
+    "drupal"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the PortalScope repository page and README, docs/evidence.md and LICENSE on 2026-12-18. Did not install or run the tool, nor check a portal or its MCP server. The submitted URL github.com/dcgoodwin2112/opendata-agent-check now redirects to github.com/dcgoodwin2112/portalscope.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Run the tool against a small local DKAN or CKAN portal and read the report limits first. Compare a finding with a manual check. Ask which public portals have been run and whether any of the robot-respecting behaviour changes an operator's view of the check.",
+  "sources": [
+    {
+      "url": "https://github.com/dcgoodwin2112/portalscope",
+      "title": "dcgoodwin2112/portalscope — PortalScope",
+      "position": "The repository page. Description: \"PortalScope · AI Agent Observatory for DKAN and CKAN. Test how AI agents find and use open data.\" GitHub reports GPL-2.0 and a README describing the tool. The submitted opendata-agent-check URL redirects here.",
+      "revision": "main@5976fc2, read 2026-12-18",
+      "role": "repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/README.md",
+      "title": "PortalScope README",
+      "position": "Describes what is checked, the finding statuses, options, robots.txt behaviour, the optional MCP server and task test, the release status and licence.",
+      "revision": "main@5976fc2, read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/docs/evidence.md",
+      "title": "PortalScope: where the tool has been run",
+      "position": "Lists the DKAN demo and local CKAN/DKAN runs, MCP server walks and task tests. Says production portals have been run but are not named, SQL and --test-disallowed-api have run on local installs only, and no task run has been made on a production portal.",
+      "revision": "main@5976fc2, read 2026-12-18"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/LICENSE",
+      "title": "PortalScope LICENSE (GPL-2.0)",
+      "position": "The repository licence text is GPL version 2; the README states GPL-2.0-or-later.",
+      "revision": "main@5976fc2, read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "portalscope-purpose",
+      "text": "PortalScope checks how well an open data portal (DKAN or CKAN) serves AI agents: reachability, catalogue discovery, dataset pages, the data API and optionally an MCP server. Its README says it reports findings, not a score."
+    },
+    {
+      "id": "portalscope-status",
+      "text": "The README labels version 0.10.0 a pre-release that has been run on a handful of installations, and says a fail on another portal should be verified."
+    },
+    {
+      "id": "portalscope-layers",
+      "text": "A check covers six layers: access, catalogue, dataset pages, data API, an optional MCP server, and a separate task test. Findings are pass, fail, refused, not-applicable or not-tested."
+    },
+    {
+      "id": "portalscope-robots",
+      "text": "The README says stock CKAN's robots.txt disallows /api/ to every agent. The tool follows robots.txt and leaves the data API checks not-tested unless the tool is allowed or run with --test-disallowed-api."
+    },
+    {
+      "id": "portalscope-evidence",
+      "text": "docs/evidence.md lists test runs on a DKAN demo site and local CKAN/DKAN installs, MCP servers and task tests. It says production portals were run but are not named, and no task run had been made on a production portal."
+    },
+    {
+      "id": "portalscope-licence",
+      "text": "PortalScope is GPL-2.0-or-later."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "portalscope-purpose",
+      "summary": "The README opening says PortalScope checks whether an automated client can reach a portal, find its catalogue, read dataset pages, query its data API and optionally use its MCP server, and that it reports findings, not a score.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "It reports findings, not a score.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "portalscope-status",
+      "summary": "The README says status 0.10.0 is a pre-release, has run on a handful of installations and that a fail on another portal should be verified.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Status: 0.10.0, a pre-release.",
+      "locator": "Status"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "portalscope-layers",
+      "summary": "The README table lists the six layers: access, catalogue, dataset pages, data API, MCP server (optional) and task test (separate commands). It defines the five finding statuses.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The table is the tool description; no check was run for this record.",
+      "quote": "A finding is `pass`, `fail`, `refused`, `not-applicable` or `not-tested`.",
+      "locator": "Reading the findings"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "portalscope-robots",
+      "summary": "The README says stock CKAN ships a robots.txt that disallows /api/ to every agent; the tool follows it and reports access.robots-api fail with the API checks not-tested. The --test-disallowed-api option permits the API requests for an operator-run portal and the report says the file was not followed.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The `robots.txt` CKAN ships disallows `/api/` to every agent.",
+      "locator": "Reading the findings"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/docs/evidence.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "portalscope-evidence",
+      "summary": "The evidence page lists dated runs on the DKAN demo site and local CKAN and DKAN installs, MCP server walks and task tests. It says production portals have also been run but are not named, and no task run was made on a production portal.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "This is the project's own record of its runs; no log was inspected."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dcgoodwin2112/portalscope/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "portalscope-licence",
+      "summary": "The README licence section says GPL-2.0-or-later. The LICENSE file is GNU GPL version 2.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "GPL-2.0-or-later.",
+      "locator": "Licence"
+    }
+  ],
+  "notes": "PortalScope (the Python package and command remain opendata-agent-check) checks how a DKAN or CKAN portal serves AI agents. The submitted github.com/dcgoodwin2112/opendata-agent-check URL now redirects to github.com/dcgoodwin2112/portalscope. The README calls version 0.10.0 a pre-release and says the tool has been run on a handful of installations.\n\nThe tool has a layer for access (robots.txt and llms.txt among the checks), the machine-readable catalogue, dataset pages, the data API, an optional MCP server, and a separate task test that asks a model questions about the portal. It reports pass, fail, refused, not-applicable or not-tested findings rather than a score. It reads robots.txt first and does not retry a refusal. Stock CKAN's robots.txt disallows /api/ to every agent; the tool follows it unless given --test-disallowed-api for a portal the operator controls.\n\nThe project's docs/evidence.md lists runs on the DKAN demo site, local CKAN and DKAN installations, MCP servers and task tests. It says production portals were run but are not named, SQL and --test-disallowed-api have run only on local installs, and no task run had been made on a production portal. This record did not install or run the tool and did not inspect its code.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "licence": "GPL-2.0-or-later"
+}

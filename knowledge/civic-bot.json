@@ -1,0 +1,204 @@
+{
+  "id": "civic-bot",
+  "type": "project",
+  "title": "civic.bot: who governs this address? An MCP lookup built on Jurisdictional's open civic data",
+  "summary": "civic.bot is a Civic Studio public service that answers who governs a U.S. address. Its lookup lists every government layer on file, from the federal government down to school districts, with a Census GEOID and an Open Civic Data ID for each. The same data is exposed through an MCP server with nine tools. The quickstart says the answers come from the open data at jurisdictional.org, and the privacy notice says the address goes there for the lookup and is not saved.",
+  "topics": [
+    "government",
+    "digital-public-infrastructure",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the civic.bot home page, quickstart, privacy notice and terms on 2026-12-18. Did not call the MCP endpoint or test an address lookup, and did not assess the coverage or accuracy of the government data.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Call who_governs for an example address and compare the identifiers with the Jurisdictional API. Ask how incomplete coverage is shown, particularly where special district boundaries are not on file.",
+  "sources": [
+    {
+      "url": "https://civic.bot/",
+      "title": "civic.bot: who is my government?",
+      "position": "The public lookup page. Its example shows 17 overlapping governments at one address, says each layer carries a Census GEOID and Open Civic Data ID, and links to jurisdictional.org for its data.",
+      "revision": "Read 2026-12-18"
+    },
+    {
+      "url": "https://civic.bot/docs/quickstart",
+      "title": "civic.bot Quickstart",
+      "position": "Documents the MCP endpoint at https://civic.bot/mcp/message and lists nine tools, starting with who_governs; says no API key is needed and names the open data at jurisdictional.org as the source.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://civic.bot/privacy",
+      "title": "civic.bot Privacy",
+      "position": "Privacy notice updated 3 December 2026. Says the address goes to jurisdictional.org, civic.bot does not save the address and its server logs leave it out; names Google Tag Manager and Google Analytics.",
+      "revision": "Updated 2026-12-03; read 2026-12-18"
+    },
+    {
+      "url": "https://civic.bot/terms",
+      "title": "civic.bot Terms",
+      "position": "Terms updated 3 December 2026. Says the record is kept by people, can be out of date, and should not be relied on without checking the government itself.",
+      "revision": "Updated 2026-12-03; read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "civic-bot-stack",
+      "text": "civic.bot lists the government layers recorded for a U.S. address, from the federal government to school districts, and labels each layer with a Census GEOID and an Open Civic Data ID."
+    },
+    {
+      "id": "civic-bot-mcp",
+      "text": "The civic.bot quickstart documents an MCP endpoint at https://civic.bot/mcp/message with nine tools. who_governs is the entry tool, and no API key is needed."
+    },
+    {
+      "id": "civic-bot-data",
+      "text": "The quickstart says civic.bot's answers come from open data at jurisdictional.org: Census boundaries, the .gov registry and community edits."
+    },
+    {
+      "id": "civic-bot-privacy",
+      "text": "civic.bot's privacy notice says the lookup address is sent to jurisdictional.org and is not saved by civic.bot. It says the site uses Google Tag Manager and Google Analytics."
+    },
+    {
+      "id": "civic-bot-caveat",
+      "text": "civic.bot's terms say the jurisdictional.org record is kept by people and is sometimes out of date, and advise checking with the government itself for anything that matters."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://civic.bot/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-stack",
+      "summary": "The home page says the lookup shows every government that covers an address, from the country down to school districts, and that each layer is identified by its Census GEOID and Open Civic Data ID.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The page is the service's own description. The example address and its 17 governments were not checked.",
+      "quote": "Each layer is identified by its Census GEOID and Open Civic Data ID, so you can check it against the source.",
+      "locator": "Address lookup result"
+    },
+    {
+      "url": "https://civic.bot/docs/quickstart",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-stack",
+      "summary": "The quickstart says who_governs returns every government at an address or point, from country to school district, and names the identifier fields.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Documentation only; the endpoint was not called."
+    },
+    {
+      "url": "https://civic.bot/docs/quickstart",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-mcp",
+      "summary": "The quickstart calls civic.bot an MCP server and lists nine tools: who_governs, search_jurisdictions, get_jurisdiction, search_agencies, get_agency, search_services, get_service, search_officials and get_official.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The tool names are documented, not tested.",
+      "quote": "civic.bot is an MCP server: the protocol AI assistants use to call tools.",
+      "locator": "What it does"
+    },
+    {
+      "url": "https://civic.bot/docs/quickstart",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-mcp",
+      "summary": "The quickstart says no API key is needed and describes the JSON-RPC request to the MCP endpoint.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "No API key, and standard identifiers throughout.",
+      "locator": "Why it's worth it"
+    },
+    {
+      "url": "https://civic.bot/docs/quickstart",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-data",
+      "summary": "In the How it fits together section civic.bot stands in front of jurisdictional.org, described as open data from Census boundaries, the .gov registry and community edits.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "open data: Census boundaries, the .gov registry, community edits",
+      "locator": "How it fits together"
+    },
+    {
+      "url": "https://civic.bot/privacy",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-privacy",
+      "summary": "The privacy notice says the address goes to jurisdictional.org for the lookup and that civic.bot does not save it; it also describes Google Tag Manager and Google Analytics.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "civic.bot doesn't save the addresses you look up, and its server logs leave them out.",
+      "locator": "When you look up an address on the website"
+    },
+    {
+      "url": "https://civic.bot/privacy",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-privacy",
+      "summary": "The notice names Google Tag Manager and Google Analytics as the site analytics.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The website uses Google Tag Manager and Google Analytics to count visits and see which pages people use.",
+      "locator": "When you look up an address on the website"
+    },
+    {
+      "url": "https://civic.bot/terms",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "civic-bot-caveat",
+      "summary": "The terms warn that the record is maintained by people and may be out of date, and tell users to check with the government itself for deadlines and elections.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "That record is kept by people and is sometimes out of date.",
+      "locator": "What civic.bot provides"
+    }
+  ],
+  "related": [
+    "jurisdictional"
+  ],
+  "relations": [
+    {
+      "type": "depends-on",
+      "target": "jurisdictional",
+      "status": "documented",
+      "claim": "civic-bot-data",
+      "observed": "2026-12-18",
+      "note": "The quickstart says civic.bot's answers come from jurisdictional.org's open data; no endpoint was called to confirm the dependency."
+    }
+  ],
+  "notes": "civic.bot is a public lookup from Civic Studio. Its home page shows an example address covered by 17 overlapping layers. It labels each layer with a Census GEOID and an Open Civic Data ID so a reader can check it against the source. The quickstart says the answers come from jurisdictional.org's open data and documents an MCP endpoint at https://civic.bot/mcp/message with nine tools; exploration needs no API key.\n\nThe privacy notice (updated 3 December 2026) says addresses are sent to jurisdictional.org for the lookup, are not saved by civic.bot, and are left out of server logs. It also says the website uses Google Tag Manager and Google Analytics. The terms (also 3 December 2026) say the record is maintained by people and is sometimes out of date, and advise checking with the government itself for anything that matters.\n\nNothing here was tested: no address lookup or MCP call was made, and the coverage and accuracy of the data were not assessed. The site itself notes that some layers may be missing from the response.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

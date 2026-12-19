@@ -1,0 +1,130 @@
+{
+  "id": "atlan-ai-registry",
+  "type": "project",
+  "title": "ai-registry: an open, file-based specification for agent and skill registries",
+  "summary": "ai-registry is an Apache-2.0 draft specification (v0.1) and an accompanying CLI, aireg, for building an agent registry. The repository says the open format and open storage let a client read any registry that implements the specification, and a registry can be a set of files in a directory, a git repository or an HTTPS root. The CLI reads registries in folders and git repositories and installs skills and agents into Claude Code, Codex, Cursor and other coding agents. The README says the specification is a draft and aireg has not reached 1.0; a catalogue API and MCP server are planned.",
+  "topics": [
+    "ai",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the atlanai/ai-registry README, file specification draft, LICENSE and repository metadata on 2026-12-18. Did not install aireg, create or verify a registry, or test any client integration. The draft specification and CLI may still change.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Try aireg with the example registry and check install, update and yank behaviour with two agents. Review the draft specification for how it handles provenance, signatures, revocation and permissions. Ask what the planned MCP server will expose and whether a catalogue API exists yet.",
+  "sources": [
+    {
+      "url": "https://github.com/atlanai/ai-registry",
+      "title": "atlanai/ai-registry — An open standard for AI registries",
+      "position": "The repository page. Description: \"An open standard for AI registries\". GitHub reports Apache-2.0 and a README, CLI, spec, examples and skills directories. The latest release shown was aireg-v0.1.16, published 2026-12-15.",
+      "revision": "main@305e141, read 2026-12-18",
+      "role": "repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/README.md",
+      "title": "ai-registry README",
+      "position": "Describes the open format and open storage, the aireg CLI, target coding agents, the draft v0.1 status and planned catalogue API and MCP server. States the licence is Apache-2.0.",
+      "revision": "main@305e141, read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/spec/file-spec.md",
+      "title": "ai-registry file specification, draft v0.1",
+      "position": "Normative draft specification with format version 1. Defines registry roots (directory, git repository, HTTPS root), the file layout, and the artifacts, blobs and index model.",
+      "revision": "main@305e141, read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/LICENSE",
+      "title": "ai-registry LICENSE (Apache-2.0)",
+      "position": "Apache License 2.0.",
+      "revision": "main@305e141, read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ai-registry-spec",
+      "text": "ai-registry is an open specification for agent registries, with a normative draft v0.1 file spec and JSON Schemas. A registry is rooted in a directory, a git repository or an HTTPS root."
+    },
+    {
+      "id": "ai-registry-cli",
+      "text": "The aireg CLI reads registries in folders and git repositories, installs skills and agents into Claude Code, Codex, Cursor and other coding agents, and records exact versions in .registry/manifest.lock.yml."
+    },
+    {
+      "id": "ai-registry-status",
+      "text": "The README says the specification is a draft (v0.1) and aireg hasn't reached 1.0, so both may still make breaking changes. A catalogue API and an MCP server are planned."
+    },
+    {
+      "id": "ai-registry-licence",
+      "text": "The ai-registry repository is licensed under Apache 2.0."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/spec/file-spec.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-registry-spec",
+      "summary": "The file specification is marked normative, draft v0.1, format version 1. A root can be a directory, a git repository or an HTTPS root; the spec defines the registry layout and JSON Schemas.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A draft read at main; not tested against an implementation beyond the repository itself.",
+      "locator": "Status and section 1, Roots"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-registry-cli",
+      "summary": "The README describes aireg as a CLI that creates registries, publishes to them and installs from them into Claude Code, Codex, Cursor and other coding agents; it links installed skills and agents and records exact versions in a manifest lock file.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "README only; the CLI was not installed or run."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-registry-status",
+      "summary": "The README says the spec is a draft (v0.1) and aireg has not reached 1.0, that both may make breaking changes, and that a catalogue API and MCP server are planned.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The spec is a draft (v0.1) and aireg hasn't reached 1.0, so both may still make breaking changes.",
+      "locator": "Roadmap"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atlanai/ai-registry/main/README.md",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ai-registry-licence",
+      "summary": "The README licence section says ai-registry is licensed under the Apache License 2.0; the repository has an Apache-2.0 LICENSE file.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "License"
+    }
+  ],
+  "notes": "ai-registry describes itself as an open specification to build agent registries. The README contrasts a registry with a plain repository of skills or a marketplace: it says a registry pins and verifies every version, gives every machine identical bytes, can roll back or yank a version, and keeps coding agents in sync from one record. The file spec defines registry roots as a directory, git repository or HTTPS root and includes JSON Schemas.\n\nThe repository also contains the aireg CLI, which reads registries in folders and git repositories and installs into Claude Code, Codex, Cursor and other coding agents. The README says a client integrates once and can read any registry that implements the format. The spec is a draft (v0.1) and aireg has not reached 1.0; the README warns both may still make breaking changes, and lists a catalogue API and MCP server as planned. The repository is Apache-2.0.\n\nNo installation, registry creation, verification or client integration was tested for this record. The draft spec is the current state on 18 December 2026, not a stable standard.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "licence": "Apache-2.0"
+}

@@ -1,0 +1,267 @@
+{
+  "id": "jurisdictional",
+  "type": "project",
+  "title": "Jurisdictional: an open directory, API and agent skill for the governments covering a U.S. address",
+  "summary": "Jurisdictional is an open directory of U.S. governments. For an address it returns the boundary layers on file, from federal and state down to county, city or place and school district, and links onward to agencies, boards, seats, officials and services. The data is published under ODbL 1.0 and the API allows free reads. An MCP server and a MIT-licensed Claude Code skill let an agent explore the directory and propose sourced contributions. The site says coverage is deep in a handful of cities and thin elsewhere, and that special districts appear only when their boundaries are on file.",
+  "topics": [
+    "government",
+    "digital-public-infrastructure",
+    "ai",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read jurisdictional.org/skill, /about, /developers and the home page, plus the MIT licence in jurisdictional/jurisdictional-skill, on 2026-12-18. Did not call the API or MCP server, test the skill, submit a contribution, or verify the population of the directory. The site pages disagree about whether contributions publish in real time or after review; this was not tested.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Ask whether proposed changes publish in real time or after review: the skill page says changes appear in real time, while the About and developer pages say contributions are reviewed before publication. Try an address lookup and compare its layers with Census TIGER boundaries. Test the MCP server and whether coverage claims match a sample of jurisdictions.",
+  "sources": [
+    {
+      "url": "https://jurisdictional.org/skill",
+      "title": "Jurisdictional skill",
+      "position": "A skill and an MCP server for the governments that serve a U.S. address. Describes the address lookup, exploring, researching and submitting contributions, the data model (jurisdiction, agency, body, position, person, service), and licences. Says contributions are published under ODbL 1.0 and each record under DbCL 1.0.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://jurisdictional.org/about",
+      "title": "About Jurisdictional — an open directory of U.S. governments",
+      "position": "Says the directory spans federal, state, county, special district, city and school district governments; cites roughly 90,000 governments in the U.S. Census count; says every record carries its source and contributions are reviewed before they publish; footer names ODbL 1.0.",
+      "revision": "Read 2026-12-18"
+    },
+    {
+      "url": "https://jurisdictional.org/developers",
+      "title": "Developers — Jurisdictional API",
+      "position": "Documents the JSON API endpoints, the free read limits, the ODbL 1.0 licence, a DCAT-US 3.0 catalogue at /data.json, and the MCP server at https://jurisdictional.org/mcp. Says anonymous reads are limited to 100 a day per IP and a free token allows 2,000; proposed changes are reviewed before they publish.",
+      "revision": "Read 2026-12-18"
+    },
+    {
+      "url": "https://jurisdictional.org/",
+      "title": "Jurisdictional — a unified interface to U.S. government",
+      "position": "The home page. Gives the boundary layers, says coverage is deep in a handful of cities and thin elsewhere, and counts 98,903 jurisdictions and 156,096 agencies on 2026-12-18.",
+      "revision": "Read 2026-12-18"
+    },
+    {
+      "url": "https://github.com/jurisdictional/jurisdictional-skill",
+      "title": "jurisdictional/jurisdictional-skill",
+      "position": "The MIT-licensed Claude Code plugin for gathering civic data and contributing it to jurisdictional.org. Repository description: \"an llm skill to gather civic data and publish to jurisdictional\".",
+      "revision": "main@4d449a5, read 2026-12-18",
+      "role": "repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jurisdictional/jurisdictional-skill/main/LICENSE",
+      "title": "jurisdictional-skill LICENSE (MIT)",
+      "position": "MIT License, Copyright (c) 2026 Civic Studio LLC.",
+      "revision": "main, read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "jurisdictional-scope",
+      "text": "Jurisdictional returns the boundary layers on file for a U.S. address — federal, state, congressional and state legislative districts, county, city or place, and school district; other governments such as special districts appear only when their boundary is on file."
+    },
+    {
+      "id": "jurisdictional-data",
+      "text": "Jurisdictional publishes its data under ODbL 1.0 and describes coverage as deep in a handful of cities and thin elsewhere."
+    },
+    {
+      "id": "jurisdictional-api",
+      "text": "The developer page documents JSON endpoints for juricode lookup, jurisdictions, bodies, positions, people, agencies, meetings, nearby search and an Open Referral HSDS 3.3.1 feed. Anonymous reads are limited to 100 a day per IP; a free token allows 2,000 reads a day."
+    },
+    {
+      "id": "jurisdictional-mcp",
+      "text": "Jurisdictional runs an MCP server at https://jurisdictional.org/mcp. Read tools need no authentication; signed-in agents can propose sourced corrections through the API."
+    },
+    {
+      "id": "jurisdictional-skill",
+      "text": "The MIT-licensed jurisdictional-skill repository is a Claude Code plugin that gathers civic data and contributes it to jurisdictional.org."
+    },
+    {
+      "id": "jurisdictional-realtime",
+      "text": "The skill page says contributions submitted through the MCP API appear in real time and each returns a link to verify on the site."
+    },
+    {
+      "id": "jurisdictional-review",
+      "text": "The About and developer pages say contributions and proposed changes are reviewed before they publish."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://jurisdictional.org/developers",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-scope",
+      "summary": "The developer page lists the boundary layers returned for an address and says other governments, such as special districts, are absent until their boundaries are on file.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Documentation only; no lookup was run.",
+      "quote": "Other governments, such as special districts, may also apply and are absent from the response until their boundaries are on file.",
+      "locator": "Who governs this address?"
+    },
+    {
+      "url": "https://jurisdictional.org/about",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-data",
+      "summary": "The About page says the directory spans federal, state, county, special district, city and school district governments; the site footer names ODbL 1.0. The home page says coverage is deep in a handful of cities and thin elsewhere.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The coverage statement is the site's own and is not measured."
+    },
+    {
+      "url": "https://jurisdictional.org/about",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-data",
+      "summary": "The page footer labels the data ODbL 1.0.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Data: ODbL 1.0",
+      "locator": "Footer"
+    },
+    {
+      "url": "https://jurisdictional.org/developers",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-api",
+      "summary": "The developer page lists the endpoints and route families and its read limits: 100 reads a day per IP without a key and 2,000 with a free token.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The endpoint list was read, not called.",
+      "quote": "Without a key you get 100 reads a day per IP.",
+      "locator": "Reads and limits"
+    },
+    {
+      "url": "https://jurisdictional.org/developers",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-api",
+      "summary": "The page says every dataset and service is listed in a DCAT-US 3.0 catalogue at /data.json, and that services are also an Open Referral HSDS 3.3.1 feed.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok"
+    },
+    {
+      "url": "https://jurisdictional.org/developers",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-mcp",
+      "summary": "The developer page says the same data is an MCP server; its read tools need no auth and signed-in agents can propose corrections with a source URL.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The same data is an MCP server.",
+      "locator": "For AI agents"
+    },
+    {
+      "url": "https://jurisdictional.org/developers",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-mcp",
+      "summary": "The page gives the Streamable HTTP MCP endpoint as https://jurisdictional.org/mcp and describes OAuth 2.1 discovery, dynamic registration and bearer tokens.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "For AI agents"
+    },
+    {
+      "url": "https://github.com/jurisdictional/jurisdictional-skill",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-skill",
+      "summary": "The repository README calls it the Jurisdictional plugin for Claude Code and says it is for exploring the governments that serve an address and contributing sourced civic data to jurisdictional.org.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jurisdictional/jurisdictional-skill/main/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-skill",
+      "summary": "The licence is the MIT License, Copyright (c) 2026 Civic Studio LLC.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok"
+    },
+    {
+      "url": "https://jurisdictional.org/skill",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-realtime",
+      "summary": "The skill page says contributions go through the MCP API and that changes appear in real time, with a link returned for each contribution.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A statement on the page only; no contribution was submitted.",
+      "quote": "Changes appear in real time.",
+      "locator": "How it works"
+    },
+    {
+      "url": "https://jurisdictional.org/about",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-review",
+      "summary": "The About page says every record carries its source and contributions are reviewed before they publish.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Every record carries its source, and contributions are reviewed before they publish.",
+      "locator": "Model"
+    },
+    {
+      "url": "https://jurisdictional.org/developers",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "jurisdictional-review",
+      "summary": "The developer page says proposed changes are reviewed before they publish.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Proposed changes are reviewed before they publish.",
+      "locator": "For AI agents"
+    }
+  ],
+  "related": [
+    "civic-bot"
+  ],
+  "notes": "Jurisdictional is an open directory of U.S. governments made by Civic Studio. The About page lists federal, state, county, special district, city and school district governments, cites the U.S. Census count of roughly 90,000 governments, and says coverage is deep in a handful of cities and thin elsewhere. The developer page says boundaries come from Census TIGER and that officials, agencies and meetings are sourced from official pages, with provenance.\n\nThe developer page documents a JSON API: juricode lookup by address or coordinates, jurisdictions, bodies and positions, people, agencies, meetings, nearby search, and an Open Referral HSDS 3.3.1 feed. Reads are free: 100 a day per IP without a key and 2,000 a day with a free token. There is an MCP server at https://jurisdictional.org/mcp and a MIT-licensed skill repository for Claude Code. The home page counted 98,903 jurisdictions and 156,096 agencies on 18 December 2026, and the footer labels the data ODbL 1.0; the skill page adds that contributed records are under DbCL 1.0.\n\nOne discrepancy is left open. The skill page says changes appear in real time, while the About and developer pages say contributions and proposed changes are reviewed before they publish. Both statements were read on 18 December 2026; no contribution was submitted to see which happens. No API or MCP call, skill run, or coverage check was made for this record.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "licence": "ODbL 1.0 for the data; MIT for jurisdictional-skill"
+}

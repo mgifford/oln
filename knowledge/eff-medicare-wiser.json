@@ -1,0 +1,141 @@
+{
+  "id": "eff-medicare-wiser",
+  "type": "resource",
+  "title": "EFF records describe Medicare WISeR's rushed AI prior-authorization rollout",
+  "summary": "EFF's October 2026 article reports on more than 800 pages of records obtained through its lawsuit about Medicare's Wasteful and Inappropriate Service Reduction (WISeR) model, which uses AI and machine learning with human clinical review to evaluate prior-authorization requests for selected services. The article says CMS sent requests for information or corrective action plans to at least four of the six WISeR vendors in the program's first three months, and that the records describe late determinations, denials that appeared inaccurate or inconsistent with applicable criteria, and other performance problems. CMS's own page says licensed clinicians determine non-payment recommendations and that WISeR runs from 2026 to 2031 in six states.",
+  "topics": [
+    "health",
+    "ai",
+    "government",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the EFF article and the CMS WISeR model page on 2026-12-18. Did not read the underlying DocumentCloud records, contact CMS or the vendors, or check the clinical criteria. EFF's account is an advocacy organisation's reading of records it obtained; the CMS page is the agency's description.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Read the released records for a sample of the claims. Ask CMS for the details EFF says are missing: reviewer time and authority, model data and inputs, correction rates and error rates. Compare the article with any later CMS evaluation report.",
+  "sources": [
+    {
+      "url": "https://www.eff.org/deeplinks/2026/10/new-records-obtained-eff-expose-more-problems-medicares-ai-experiment",
+      "title": "New Records Obtained by EFF Expose More Problems with Medicare's AI Experiment",
+      "position": "EFF Deeplinks article by Lena Cohen and Matthew Guariglia, published 27 October 2026. Reports on over 800 newly released pages from its lawsuit about the WISeR model; covers vendor RFIs and corrective action plans, applications, contracts, human-in-the-loop questions and data inputs.",
+      "revision": "Published 2026-10-27; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.cms.gov/priorities/innovation/innovation-models/wiser",
+      "title": "WISeR (Wasteful and Inappropriate Service Reduction) Model — CMS",
+      "position": "CMS Innovation Center model page. Says WISeR uses enhanced technologies such as AI and machine learning with human clinical review; runs 1 January 2026 to 31 December 2031 in New Jersey, Ohio, Oklahoma, Texas, Arizona and Washington; lists six participants; says all recommendations for non-payment are determined by licensed clinicians.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "eff-wiser-program",
+      "text": "WISeR is a Medicare model that uses AI and machine learning, along with human clinical review, to assess prior-authorization requests for selected items and services. CMS says it runs from 1 January 2026 to 31 December 2031 in New Jersey, Ohio, Oklahoma, Texas, Arizona and Washington."
+    },
+    {
+      "id": "eff-wiser-records",
+      "text": "EFF says it sued in March 2026 for records about WISeR and published more than 800 new pages on 27 October 2026, including CMS requests for information or corrective action plans to four of the six vendors, applications from 66 companies, and evaluation, implementation and monitoring contracts."
+    },
+    {
+      "id": "eff-wiser-problems",
+      "text": "EFF says CMS sent requests for information or corrective action plans to at least four of the six WISeR vendors in the first three months, and that the records describe late determinations, denials that appeared inaccurate or inconsistent with applicable criteria, and inadequate customer service."
+    },
+    {
+      "id": "eff-wiser-safeguards",
+      "text": "EFF says the public still lacks information to assess whether clinician review provides meaningful oversight and whether appropriate data is used. It quotes a government description of a payment structure that gives vendors an incentive to deny as many claims as possible."
+    },
+    {
+      "id": "cms-wiser-human-review",
+      "text": "CMS says all recommendations for non-payment are determined by appropriately licensed clinicians applying standardized, transparent and evidence-based procedures."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.cms.gov/priorities/innovation/innovation-models/wiser",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "eff-wiser-program",
+      "summary": "The CMS page says WISeR uses enhanced technologies such as AI and machine learning along with human clinical review for selected items and services, and gives the six performance years from 2026 to 2031 and the six states.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The Wasteful and Inappropriate Service Reduction (WISeR) Model helps protect American taxpayers by leveraging enhanced technologies, such as Artificial Intelligence (AI) and Machine Learning (ML), along with human clinical review, to ensure timely and appropriate Medicare payment for select items and services.",
+      "locator": "Model overview"
+    },
+    {
+      "url": "https://www.eff.org/deeplinks/2026/10/new-records-obtained-eff-expose-more-problems-medicares-ai-experiment",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "eff-wiser-records",
+      "summary": "The article says EFF sued in March for WISeR records, published over 800 new pages that day, and lists RFIs or CAPs to four of six vendors, 66 company applications, and task orders and contracts for evaluation, implementation and monitoring.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "EFF is the publisher of both the article and the records; the pages were not read directly for this record.",
+      "quote": "Today, we’re publishing over 800 new pages of records, including:",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://www.eff.org/deeplinks/2026/10/new-records-obtained-eff-expose-more-problems-medicares-ai-experiment",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "eff-wiser-problems",
+      "summary": "The article says CMS sent RFIs or requests for CAPs to at least four of six vendors in the first three months and gives examples including determination turnaround times, denials that appeared inaccurate or inconsistent with applicable criteria and inadequate customer service.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "In the first three months of the program, CMS sent RFIs or requests for CAPs to at least four of the six WISeR vendors.",
+      "locator": "WISeR's rollout was rushed and rocky"
+    },
+    {
+      "url": "https://www.eff.org/deeplinks/2026/10/new-records-obtained-eff-expose-more-problems-medicares-ai-experiment",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "eff-wiser-safeguards",
+      "summary": "The article says the public still lacks the information needed to assess whether clinician review is meaningful oversight and whether appropriate data is used. It quotes the government describing a payment structure giving vendors an incentive to deny claims.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "EFF's assessment; the underlying records were not examined.",
+      "quote": "an incentive to deny as many claims as possible",
+      "locator": "More Transparency Needed About AI Safeguards"
+    },
+    {
+      "url": "https://www.cms.gov/priorities/innovation/innovation-models/wiser",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "cms-wiser-human-review",
+      "summary": "The CMS page says all recommendations for non-payment are determined by licensed clinicians applying standardized, transparent and evidence-based procedures.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A policy statement on the agency page; EFF questions whether the practice provides meaningful oversight.",
+      "quote": "All recommendations for non-payment are determined by appropriately licensed clinicians who will apply standardized, transparent and evidence-based procedures to their review.",
+      "locator": "Design"
+    }
+  ],
+  "notes": "The Wasteful and Inappropriate Service Reduction (WISeR) model is a CMS Innovation Center model that uses AI and machine learning, with human clinical review, for prior authorization of selected items and services in Original Medicare. The CMS page gives a six-year run from 1 January 2026 to 31 December 2031 in six states and lists six technology participants. CMS says recommendations for non-payment are determined by licensed clinicians and that WISeR does not change Medicare coverage or payment policy.\n\nEFF's article, published 27 October 2026, is based on more than 800 pages released under litigation. It reports CMS requests for information or corrective action plans to four of six vendors in the first three months, and quotes issues including late determinations, denials that appeared inaccurate or inconsistent with criteria, and inadequate customer service. EFF also questions whether human-in-the-loop review is meaningful, how vendors' payment incentives work, and what data informs decisions. It calls for legal limits on automated decision-making in Medicare.\n\nThe article and CMS page are each a party's account. This record did not read the underlying DocumentCloud records, verify the quoted excerpts, or inspect the model, data or review process. No clinical or legal conclusion is drawn here.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}
