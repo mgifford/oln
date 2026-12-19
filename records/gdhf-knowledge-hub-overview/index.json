@@ -1,0 +1,125 @@
+{
+  "id": "gdhf-knowledge-hub-overview",
+  "type": "resource",
+  "title": "Global Digital Health Forum Knowledge Hub: what the collection publishes and how OLN connects to it",
+  "summary": "The Global Digital Health Forum (GDHF) Knowledge Hub is the forum's own collection of selected GDHF 2026 sessions. On 2026-12-16 it published 94 session entries through a JavaScript metadata array: stable entry ids with fragment links, session date and format, themes, topic tags, regions, speakers, an organizer summary, takeaways, open questions, and transcript links for most entries. It published no individual session page paths, no per-entry modification date, no documented JSON API, feed or MCP service, and no licence statement. OLN registers it as an external collection, links to entries and transcripts, and records limited metadata and content hashes. It does not mirror the organizer summaries.",
+  "notes": "What was checked. The Knowledge Hub page, its robots.txt, sitemap.xml, llms.txt and js/knowledge-hub-data.js were read on 2026-12-16. The metadata file assigns a JSON array to window.KH_ENTRIES. The array held 94 objects. Each had an id, title, date, format, themes, topic tags, regions, speakers, summary, takeaways and questions; most had a transcript link; none had a recording link. The Hub page describes entries as summarised from the session transcript, and its transcript link calls the transcript an unedited automatic transcript that may contain errors. Whether AI was used to produce the organizer summaries is not stated.\n\nWhat the collection does not publish. No individual session page path: a session is reached by a fragment such as #s-<id> on the Knowledge Hub page. No per-entry publication or modification date. No RSS or Atom feed and no JSON-LD on the Hub page. The sitemap lists site pages, not the 94 sessions, and llms.txt lists pages rather than sessions. The response header sends content-signal: search=yes, ai-input=yes, ai-train=no, which is a signal rather than a licence. No licence or reuse statement was found.\n\nHow OLN uses it. config/collections.json records the collection, its discovery adapter, reuse status and limits. Discovery reads the metadata array and stores a small entry index with content hashes; it does not download transcripts or PDFs. Records can name the collection directly, or inherit membership through the gdhf-2026 event. The collection metadata is published at /collections/gdhf-knowledge-hub.html and collections.json, and MCP clients can use list_collections and a collection filter.\n\nWhat this is not. It is not an assessment of the sessions, their accuracy or their relevance. It does not copy the organizer summaries, takeaways or questions, and it does not treat the organiser as having approved OLN's use or interpretation. GDHF remains the authoritative source for its conference material.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "evaluation",
+    "open-source",
+    "government",
+    "ai"
+  ],
+  "next_steps": "A person should review the collection metadata, confirm reuse and licence terms, and decide whether any organizer summaries may be cited or quoted. Review the pending session records and proposed relations.",
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "gdhf-2026-overview",
+    "gdhf-2026-summary",
+    "gdhf-2026-ai-commons-day-two",
+    "gdhf-2026-open-models-panel",
+    "gdhf-2026-ohs-foundation-session",
+    "gdhf-2026-data-sovereignty-panel",
+    "gdhf-2026-who-pays-digital-health",
+    "gdhf-2026-malawi-digital-health-ownership",
+    "gdhf-2026-people-centred-ai-government",
+    "gdhf-2026-fhir-adoption-lmics",
+    "gdhf-2026-digital-health-wallets"
+  ],
+  "event": "gdhf-2026",
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public Hub page and its metadata, llms.txt, robots.txt and sitemap. No person has read the sessions, checked their accuracy or confirmed licensing.",
+  "claims": [
+    {
+      "id": "publishes-entries",
+      "text": "The Knowledge Hub publishes its session entries in js/knowledge-hub-data.js as a JavaScript array assigned to window.KH_ENTRIES."
+    },
+    {
+      "id": "no-session-api",
+      "text": "On 2026-12-16 no documented JSON API, feed, sitemap entry or MCP endpoint for individual session entries was found; the Hub uses fragment links on one page."
+    },
+    {
+      "id": "reuse-unconfirmed",
+      "text": "No licence or reuse statement was found on the Knowledge Hub page, and the site sends content-signal: search=yes, ai-input=yes, ai-train=no."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from public GDHF interfaces observed on 2026-12-16; did not verify the sessions or approve the record",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "complements",
+      "target": "gdhf-2026-overview",
+      "status": "proposed",
+      "note": "The overview synthesises sessions; this record describes the collection that publishes them."
+    },
+    {
+      "type": "complements",
+      "target": "gdhf-2026-summary",
+      "status": "proposed",
+      "note": "The day-by-day summary and the Knowledge Hub both report the forum, from different capture processes."
+    }
+  ],
+  "collections": [
+    "gdhf-knowledge-hub"
+  ],
+  "sources": [
+    {
+      "id": "src-47f76d204e",
+      "url": "https://www.gdhf.digital/knowledge-hub",
+      "title": "GDHF Knowledge Hub",
+      "position": "The collection page. It says selected Forum sessions are captured and shared, and describes entries as summarised from the session transcript.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "id": "src-f7805c20ff",
+      "url": "https://www.gdhf.digital/js/knowledge-hub-data.js",
+      "title": "GDHF Knowledge Hub session metadata (window.KH_ENTRIES)",
+      "position": "The structured session metadata: 94 entries on 2026-12-16. Read as a JSON array, not evaluated as JavaScript.",
+      "revision": "content-sha256:b60fbe2023be7714"
+    },
+    {
+      "id": "src-67b54966ee",
+      "url": "https://www.gdhf.digital/llms.txt",
+      "title": "GDHF llms.txt",
+      "position": "Lists the site pages and short descriptions, not the individual sessions.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "id": "src-3e379bcdb6",
+      "url": "https://www.gdhf.digital/robots.txt",
+      "title": "GDHF robots.txt",
+      "position": "Allows crawling except /_partials/ and declares the sitemap.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "id": "src-0a966fb0dc",
+      "url": "https://www.gdhf.digital/sitemap.xml",
+      "title": "GDHF sitemap",
+      "position": "Lists site pages, not the individual session entries.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gdhf-knowledge-hub-overview/",
+  "json_url": "https://mgifford.github.io/oln/records/gdhf-knowledge-hub-overview/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gdhf-knowledge-hub-overview/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Global Digital Health Forum Knowledge Hub: what the collection publishes and how OLN connects to it.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/gdhf-knowledge-hub-overview/",
+    "url": "https://mgifford.github.io/oln/records/gdhf-knowledge-hub-overview/",
+    "identifier": "gdhf-knowledge-hub-overview",
+    "snapshot": "1a2c1989dc31.355e7acde05f"
+  },
+  "snapshot": "1a2c1989dc31.355e7acde05f"
+}

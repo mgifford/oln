@@ -1,0 +1,100 @@
+{
+  "id": "gdhf-2026-people-centred-ai-government",
+  "type": "resource",
+  "title": "Past the Hype: What Does It Take to Run People-centred AI in Government Health Systems?",
+  "summary": "A GDHF 2026 panel brought implementing organisations together with the Government of Zanzibar to discuss what governments need in order to own and run AI tools in community health. Speakers described what had not worked as expected in their own AI programmes, how governments view AI, what partners must do to hand over ownership, and how the work is financed.",
+  "notes": "Why this session is linked. It speaks to OLN's AI governance, institutional capacity and financing questions, and to the existing AI Commons records. The emphasis on handover and government operation is a different lens from model evaluation alone. This paragraph is an OLN reading, not a claim by the speakers.\n\nWhat it does not establish. The entry is an organizer summary of an automatic transcript. It does not provide evaluation results, a cost model or evidence that any named tool improved care. OLN has not read the transcript and licensing is unconfirmed.",
+  "topics": [
+    "health",
+    "ai",
+    "government",
+    "sustainability",
+    "digital-public-infrastructure",
+    "evaluation"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "gdhf-2026-ai-commons-day-two",
+    "gdhf-2026-ai-evals-four-levels",
+    "gdhf-2026-open-models-panel",
+    "gov-oss-usability-sustainability-sovereignty",
+    "health-procurement-accessibility-ai"
+  ],
+  "event": "gdhf-2026",
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public organizer entry. The transcript was not read, the speaker statements were not checked and no licence was confirmed.",
+  "claims": [
+    {
+      "id": "hub-entry",
+      "text": "The GDHF Knowledge Hub lists this session as \"Past the Hype: What Does It Take to Run People-centred AI in Government Health Systems?\"."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the independent description, links and proposed relations from the public organizer entry; did not verify the session or approve the record",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "complements",
+      "target": "gdhf-2026-ai-evals-four-levels",
+      "status": "proposed",
+      "note": "Evaluation evidence and institutional capability to operate AI are related but separate questions."
+    },
+    {
+      "type": "aligns-with",
+      "target": "gdhf-2026-ai-commons-day-two",
+      "status": "proposed",
+      "note": "Both take up who can run and finance AI in government health systems."
+    }
+  ],
+  "upstream": {
+    "project": "Global Digital Health Forum Knowledge Hub",
+    "url": "https://www.gdhf.digital/knowledge-hub",
+    "revision": "content-sha256:e8ceaaad7d5c45e4",
+    "license": "unknown",
+    "ids": {
+      "session": "session-past-the-hype-what-does-it-take-to-run-people-centred-ai-in"
+    },
+    "format": "conference-session-summary",
+    "imported_at": "2026-12-16",
+    "ai_involved": "unknown",
+    "note": "The organizer entry says it is summarised from the session transcript. Whether AI was used in that summary is not stated. OLN links to the entry and does not redistribute its summary text."
+  },
+  "collections": [
+    "gdhf-knowledge-hub"
+  ],
+  "sources": [
+    {
+      "id": "src-47f76d204e",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-past-the-hype-what-does-it-take-to-run-people-centred-ai-in",
+      "title": "GDHF Knowledge Hub entry: Past the Hype: What Does It Take to Run People-centred AI in Government Health Systems?",
+      "position": "Organizer entry with a stable id and a summary, takeaways and questions. OLN read the entry and links to it; it does not copy the organizer summary.",
+      "revision": "content-sha256:e8ceaaad7d5c45e4"
+    },
+    {
+      "id": "src-922023548f",
+      "url": "https://www.gdhf.digital/transcripts/past-the-hype-what-does-it-take-to-run-people-centred-ai-in-government.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read it; the organizer says the transcript is automatic and may contain errors."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gdhf-2026-people-centred-ai-government/",
+  "json_url": "https://mgifford.github.io/oln/records/gdhf-2026-people-centred-ai-government/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gdhf-2026-people-centred-ai-government/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Past the Hype: What Does It Take to Run People-centred AI in Government Health Systems.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/gdhf-2026-people-centred-ai-government/",
+    "url": "https://mgifford.github.io/oln/records/gdhf-2026-people-centred-ai-government/",
+    "identifier": "gdhf-2026-people-centred-ai-government",
+    "snapshot": "1a2c1989dc31.355e7acde05f"
+  },
+  "snapshot": "1a2c1989dc31.355e7acde05f"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "individual-data-accessible-privacy-controls",
+  "type": "question",
+  "title": "How can privacy controls remain accessible to people with disabilities?",
+  "summary": "Privacy notices and permission controls often assume reading, memory, vision, motor and language abilities that not everyone has. This question asks what makes consent and access management usable by disabled people, including those who use assistive technology or rely on others.",
+  "notes": "What exists. OLN already treats accessibility as an infrastructure requirement and has records on caregiver proxy access and procurement criteria. Accessibility is not only a presentation issue: a control for withdrawal that is hard to find, keyboard-inaccessible or not announced by assistive technology makes the right unusable.\n\nWhat is missing. Evidence that specific permission controls can be operated with assistive technology, that error and status messages are announced, and that a person can understand the scope of a permission without excessive memory or reading demands.",
+  "topics": [
+    "data-governance",
+    "accessibility",
+    "health",
+    "procurement"
+  ],
+  "next_steps": "Test a real permission-management interface with keyboard and a screen reader, and record the barriers rather than only the conformance claim.",
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "health-caregiver-proxy-access",
+    "health-procurement-accessibility-ai",
+    "govstack-accessibility-sustainability-question",
+    "procurement-patient-experience-criteria",
+    "solid-protocol"
+  ],
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-2a229de2fe",
+      "url": "https://hl7.org/fhir/consent.html",
+      "title": "Consent - FHIR v5.0.0",
+      "position": "A consent resource; accessibility of the interface is not specified.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "id": "src-c36be19735",
+      "url": "https://solidproject.org/TR/protocol",
+      "title": "Solid Protocol",
+      "position": "Includes an accessibility considerations section in the report, but that is not a conformance result.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/individual-data-accessible-privacy-controls/",
+  "json_url": "https://mgifford.github.io/oln/records/individual-data-accessible-privacy-controls/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/individual-data-accessible-privacy-controls/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"How can privacy controls remain accessible to people with disabilities.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/individual-data-accessible-privacy-controls/",
+    "url": "https://mgifford.github.io/oln/records/individual-data-accessible-privacy-controls/",
+    "identifier": "individual-data-accessible-privacy-controls",
+    "snapshot": "1a2c1989dc31.355e7acde05f"
+  },
+  "snapshot": "1a2c1989dc31.355e7acde05f"
+}

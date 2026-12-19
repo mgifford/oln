@@ -1,0 +1,98 @@
+{
+  "id": "gdhf-2026-data-sovereignty-panel",
+  "type": "resource",
+  "title": "Advancing Data Sovereignty for Equitable Digital Transformation in Health Systems",
+  "summary": "A GDHF 2026 panel, moderated by the United Nations University, discussed health data sovereignty as the ability of nations and individuals to govern how health data is collected, stored, shared and used. Panellists from Asia eHealth Information Network, IT for Change, Stanford University and UNU Global Health considered national digital health planning, who hosts government health data, governing rare-disease data for AI, and tracking laws and policies that apply to AI and health data.",
+  "notes": "Why this session is linked. It is the clearest forum session in the Knowledge Hub that names both national and individual authority over health data, which makes it a starting point for OLN's research question about authorization that changes while information remains available. The panel is also relevant to the existing records on cross-border sharing and Indigenous data governance. This paragraph is an OLN reading, not a claim by the speakers.\n\nWhat it does not establish. The entry is an organizer summary of an automatic transcript. OLN has not read the transcript, checked the speakers' claims or confirmed licensing. It reports one panel's framing, not a jurisdiction's law or a settled definition.",
+  "topics": [
+    "health",
+    "data-governance",
+    "interoperability",
+    "ai"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "health-cross-border-data-sharing",
+    "indigenous-data-governance-standards",
+    "openehr-data-sovereignty-fit",
+    "openehr-indigenous-data-sovereignty-question",
+    "health-standards-map"
+  ],
+  "event": "gdhf-2026",
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public organizer entry. The transcript was not read, the speaker statements were not checked and no licence was confirmed.",
+  "claims": [
+    {
+      "id": "hub-entry",
+      "text": "The GDHF Knowledge Hub lists this session as \"Advancing Data Sovereignty for Equitable Digital Transformation in Health Systems\"."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the independent description, links and proposed relations from the public organizer entry; did not verify the session or approve the record",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "aligns-with",
+      "target": "health-cross-border-data-sharing",
+      "status": "proposed",
+      "note": "Both treat authority over data as distinct from where data is stored."
+    },
+    {
+      "type": "aligns-with",
+      "target": "indigenous-data-governance-standards",
+      "status": "proposed",
+      "note": "National and individual sovereignty in the session sit beside collective Indigenous data authority."
+    }
+  ],
+  "upstream": {
+    "project": "Global Digital Health Forum Knowledge Hub",
+    "url": "https://www.gdhf.digital/knowledge-hub",
+    "revision": "content-sha256:98664a8df8e22eac",
+    "license": "unknown",
+    "ids": {
+      "session": "session-advancing-data-sovereignty-for-equitable-digital-transformat"
+    },
+    "format": "conference-session-summary",
+    "imported_at": "2026-12-16",
+    "ai_involved": "unknown",
+    "note": "The organizer entry says it is summarised from the session transcript. Whether AI was used in that summary is not stated. OLN links to the entry and does not redistribute its summary text."
+  },
+  "collections": [
+    "gdhf-knowledge-hub"
+  ],
+  "sources": [
+    {
+      "id": "src-47f76d204e",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-advancing-data-sovereignty-for-equitable-digital-transformat",
+      "title": "GDHF Knowledge Hub entry: Advancing Data Sovereignty for Equitable Digital Transformation in Health Systems",
+      "position": "Organizer entry with a stable id and a summary, takeaways and questions. OLN read the entry and links to it; it does not copy the organizer summary.",
+      "revision": "content-sha256:98664a8df8e22eac"
+    },
+    {
+      "id": "src-b0bbe56b34",
+      "url": "https://www.gdhf.digital/transcripts/advancing-data-sovereignty-for-equitable-digital-transformation-in-hea.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read it; the organizer says the transcript is automatic and may contain errors."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "url": "https://mgifford.github.io/oln/records/gdhf-2026-data-sovereignty-panel/",
+  "json_url": "https://mgifford.github.io/oln/records/gdhf-2026-data-sovereignty-panel/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gdhf-2026-data-sovereignty-panel/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Advancing Data Sovereignty for Equitable Digital Transformation in Health Systems.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/gdhf-2026-data-sovereignty-panel/",
+    "url": "https://mgifford.github.io/oln/records/gdhf-2026-data-sovereignty-panel/",
+    "identifier": "gdhf-2026-data-sovereignty-panel",
+    "snapshot": "1a2c1989dc31.355e7acde05f"
+  },
+  "snapshot": "1a2c1989dc31.355e7acde05f"
+}
