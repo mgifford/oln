@@ -1,0 +1,148 @@
+{
+  "id": "tetralogical-ai-accessibility-governance",
+  "type": "resource",
+  "title": "Is your board getting AI accessibility governance right?",
+  "summary": "TetraLogical's Léonie Watson argues that AI accessibility sits between accessibility governance and AI governance and can fall into the gap between them. The December 2026 post asks three questions for boards: who is accountable, what evidence is needed, and how the organisation knows. It points to the EU AI Act's December 2027 accessibility requirements for high-risk AI and says accessibility laws that already apply to products and services also cover the AI in them. It recommends one accountable executive or an accessibility role in AI decisions, accessibility requirements in procurement and contracts, and ongoing testing with disabled people.",
+  "topics": [
+    "accessibility",
+    "ai",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the TetraLogical blog post by Léonie Watson, published 1 December 2026, on 2026-12-18. Did not read the EU AI Act or accessibility legislation itself; those statements are the author's summary. No organisation's governance, procurement practice or testing was examined.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Check the EU AI Act and accessibility-law references against the official texts. Use the three questions in a board, policy or procurement review. Look for published examples of accountable executives, vendor ACRs and monitoring that match the article's advice.",
+  "sources": [
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "title": "Is your board getting AI accessibility governance right? — TetraLogical",
+      "position": "Blog post by Léonie Watson, 1 December 2026, in the Strategy category. Asks who is accountable, what evidence is needed and how the organisation knows; points to the EU AI Act and existing accessibility law; recommends accountability, evidence-based oversight and active monitoring.",
+      "revision": "Published 2026-12-01; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tetra-gap",
+      "text": "The article says AI accessibility is a broader risk than any one part of the EU AI Act; it sits between accessibility governance and AI governance and can fall into the gap without clear ownership. Existing accessibility and equality laws still apply even where AI is not high risk."
+    },
+    {
+      "id": "tetra-accountability",
+      "text": "The article says organisations often have different accountable executives for AI and accessibility. A strong answer is one accountable executive for both, or an accessibility executive with a role whenever AI decisions are made."
+    },
+    {
+      "id": "tetra-evidence",
+      "text": "The article says regulators want evidence, most organisations buy more AI than they build, and accessibility should be written into AI requirements, procurement and contracts. It says known accessibility issues need a record and a fix roadmap."
+    },
+    {
+      "id": "tetra-ai-act",
+      "text": "From December 2027, the EU AI Act requires providers of high-risk AI to comply with existing EU accessibility regulations, and other AI Act obligations also have to be accessible, the article says."
+    },
+    {
+      "id": "tetra-monitoring",
+      "text": "The article says AI changes faster than traditional tools and recommends ongoing testing with disabled people, monitoring vendor accessibility conformance reports and reviewing complaints that mention accessibility. The board should be kept informed."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-gap",
+      "summary": "The post says AI accessibility sits between the two governance areas and can fall into the gap between them, while existing accessibility and equality laws still apply.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Without clear ownership, AI accessibility can easily fall into the gap between the two.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-gap",
+      "summary": "The post says most AI is not high-risk under the EU AI Act but a chatbot or employee agent still creates access failure risk.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Most AI is not considered high risk.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-accountability",
+      "summary": "Under Who is accountable?, the post contrasts separate AI and accessibility executives with one accountable executive for both or an accessibility role in AI decisions.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "A strong answer is that there is one accountable executive for both AI and accessibility",
+      "locator": "Who is accountable?"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-evidence",
+      "summary": "Under What evidence do we need?, the post says most organisations buy AI, so evidence must come from suppliers, and accessibility should be in requirements, procurement and contracts.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Most organisations purchase more AI than they build.",
+      "locator": "What evidence do we need?"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-ai-act",
+      "summary": "The post says that from December 2027 the EU AI Act requires providers of high-risk AI to comply with existing EU accessibility regulations, and other obligations must also be accessible.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The author's summary of the law; the legal text was not read here.",
+      "quote": "From December 2027, the EU AI Act requires providers of high risk AI to comply with existing EU accessibility regulations",
+      "locator": "What evidence do we need?"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/12/01/board-getting-ai-accessibility-governance-right/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-monitoring",
+      "summary": "Under How do we know?, the post recommends ongoing testing with disabled people, monitoring vendor ACRs and AI complaints that mention accessibility, and keeping the board informed.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "ongoing testing of AI systems with disabled people, monitoring updates to vendor ACR for AI products, and monitoring AI complaints for those that mention accessibility",
+      "locator": "How do we know?"
+    }
+  ],
+  "related": [
+    "health-procurement-accessibility-ai"
+  ],
+  "notes": "The post is by Léonie Watson, a TetraLogical director. It is framed around three board questions. Who is accountable: separate accountable executives for AI and accessibility can leave a gap; the strong answer is one accountable executive for both, or a clear accessibility role in AI decisions. What evidence is needed: most AI is bought rather than built, so requirements, procurement, contracts, ACRs and a record of known issues matter. How do we know: monitor changes, test with disabled people and look beyond complaint counts.\n\nThe post refers to the EU AI Act's December 2027 accessibility requirements for high-risk AI, and says existing accessibility and equality laws already cover AI used in products, services and workplaces. Those legal statements were not checked against the official texts.\n\nTetraLogical is an accessibility consultancy and this is its blog post. It is not independent research and no organisation's governance, contract or monitoring was examined.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

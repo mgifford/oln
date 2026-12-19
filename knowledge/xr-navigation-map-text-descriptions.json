@@ -1,0 +1,125 @@
+{
+  "id": "xr-navigation-map-text-descriptions",
+  "type": "resource",
+  "title": "How to make detailed map text descriptions: the landmark, route and survey method",
+  "summary": "XR Navigation's guide by Brandon Biggs explains how to write a detailed text description of a map. It recommends a synopsis, then three headings for landmark, route and survey knowledge, using clockface directions and describing each feature's sensory qualities, type, shape, orientation, topology, values, time and size. It says the goal is to let a reader who has not seen the map redraw it with 90% accuracy. It also warns that text descriptions are costly to make and maintain, and presents Audiom as an interactive alternative.",
+  "topics": [
+    "accessibility",
+    "assistive-technology"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the XR Navigation guide by Brandon Biggs, published 2 August 2024, on 2026-12-18. Did not test a text description with a reader, check the linked research or evaluate Audiom. XR Navigation makes Audiom, which the guide promotes.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Ask a reader who has not seen a map to redraw it from the description. Compare the landmark-route-survey structure with a simpler short description. Review the linked research and AudioM claims separately.",
+  "sources": [
+    {
+      "url": "https://xrnavigation.io/how-to-make-detailed-map-text-descriptions/",
+      "title": "How to Make Detailed Map Text Descriptions — XR Navigation",
+      "position": "Guide by Brandon Biggs, 2 August 2024. Defines detailed map text descriptions, lists pros and cons, describes when to use them, and gives a five-step guide based on landmark, route and survey knowledge and a UniDescription audio description guide. Links Audiom as an alternative.",
+      "revision": "Published 2024-08-02; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "xr-map-definition",
+      "text": "XR Navigation's guide defines a detailed map text description as a comprehensive description of a map, written on a single page with headings and a table of contents. It says the goal is the equivalent purpose of the visual map and that a reader who has not seen it should be able to redraw it with 90% accuracy."
+    },
+    {
+      "id": "xr-map-method",
+      "text": "The guide recommends a 2-4 sentence synopsis and three headings: Landmark, Route and Survey knowledge. Landmark entries cover sensory characteristics, type, shape, orientation, topological information, numeric values, time and size; Survey knowledge can use a grid or a single reference point."
+    },
+    {
+      "id": "xr-map-proscons",
+      "text": "The guide says detailed text descriptions are less technical and can be viewed anywhere, but are costly, static, difficult to index and maintain, hard for disabled users to find, and a separate-but-equal solution. It says companies have lost ADA lawsuits using separate-but-equal solutions."
+    },
+    {
+      "id": "xr-map-writing",
+      "text": "The guide recommends clockface directions as well as left and right, nested headings for a table of contents, and writing at an 8th-grade level or below. It presents Audiom, an interactive map viewer, as an alternative for some circumstances."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://xrnavigation.io/how-to-make-detailed-map-text-descriptions/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "xr-map-definition",
+      "summary": "The opening defines detailed map text descriptions and says they are written on one page with headings and a table of contents; the goals say a person who has not seen the map should be able to redraw it with 90% accuracy.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Can someone who has not seen the visual map, redraw the map with 90% accuracy after reading the description?",
+      "locator": "Goals"
+    },
+    {
+      "url": "https://xrnavigation.io/how-to-make-detailed-map-text-descriptions/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "xr-map-method",
+      "summary": "The guide's steps: create a 2-4 sentence synopsis, create Landmark, Route and Survey headings, fill in landmarks, then routes and survey knowledge. It lists the information to include under each landmark heading.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Guide to Detailed Text Descriptions"
+    },
+    {
+      "url": "https://xrnavigation.io/how-to-make-detailed-map-text-descriptions/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "xr-map-proscons",
+      "summary": "The pros and cons section says text descriptions are the least technical option but take time and money, are static, hard to maintain and evaluate as separate but equal; it says companies have lost ADA lawsuits using separate but equal solutions.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Companies have lost American’s With Disabilities Act (ADA) lawsuits using separate but equal solutions",
+      "locator": "Pros and Cons of Detailed Descriptions"
+    },
+    {
+      "url": "https://xrnavigation.io/how-to-make-detailed-map-text-descriptions/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "xr-map-writing",
+      "summary": "The guide says to use clockface directions alongside left and right and to write at an 8th-grade level or below; nested headings make a table of contents and screen-reader navigation easier.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Use clockface directions as well as saying “left” or “right”.",
+      "locator": "General Considerations"
+    },
+    {
+      "url": "https://xrnavigation.io/how-to-make-detailed-map-text-descriptions/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "xr-map-writing",
+      "summary": "The alternatives section calls Audiom an inclusive digital map viewer that uses interactive alternate text; the guide also says text descriptions remain useful when an interactive application or link is not possible.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The guide's author is from XR Navigation, which makes Audiom; this is its account.",
+      "quote": "Audiom is an inclusive digital map viewer",
+      "locator": "Alternatives to Detailed Map Text Descriptions"
+    }
+  ],
+  "notes": "XR Navigation's guide by Brandon Biggs explains a detailed alternative to interactive maps. The method builds on landmark, route and survey knowledge. Start with a synopsis, then write three headings: Landmark describes each feature's sensory characteristics, type, shape, orientation, topology, values, time and size; Route covers named paths; Survey covers how features relate through distance, direction, topology and location. The guide also recommends clockface directions, nested headings and an 8th-grade reading level.\n\nIts pros and cons are part of the guidance: text descriptions work on any device and are easy to explain, but are costly, static, hard to maintain, and a separate-but-equal solution. The author says the goal is for someone who has not seen the map to redraw it with 90% accuracy. It presents Audiom, an interactive map viewer from XR Navigation, as an alternative for most of those problems.\n\nThe record did not test the method with a reader, check its facts against the linked frameworks, or evaluate Audiom.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

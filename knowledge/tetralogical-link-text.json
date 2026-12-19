@@ -1,0 +1,126 @@
+{
+  "id": "tetralogical-link-text",
+  "type": "resource",
+  "title": "Foundations: link text — TetraLogical",
+  "summary": "TetraLogical's Foundations: link text, published 5 November 2026, explains that link text should tell people where a link goes or what it does, ideally without relying on surrounding context. It covers vague labels such as Click here or Read more, repetitive labels, raw URLs, over-long text and title case, and notes that links also need sufficient contrast and a visible focus style. It maps the guidance to WCAG 2.2 success criteria 2.4.4 Link Purpose (In Context) and 2.5.3 Label in Name, and includes a BSL video with transcript.",
+  "topics": [
+    "accessibility"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the TetraLogical Foundations: link text article by Niamh Madden, published 5 November 2026, on 2026-12-18. Did not use the testing video with a screen reader, check the linked standards pages, or audit any site's link text.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Run the link-text check without surrounding context on a page. Compare the linked WCAG 2.2 criteria text. Test whether fixing vague links also changes headings or content structure.",
+  "sources": [
+    {
+      "url": "https://tetralogical.com/blog/2026/11/05/foundations-link-text/",
+      "title": "Foundations: link text — TetraLogical",
+      "position": "Blog post by Niamh Madden, 5 November 2026, in Design and development. Covers the purpose of link text, who benefits, common problems, contrast and focus styles, a BSL testing video and related WCAG success criteria.",
+      "revision": "Published 2026-11-05; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tetra-link-purpose",
+      "text": "The post says each link's purpose should be clear from its link text, ideally on its own, and at least from the link with its surrounding sentence or paragraph."
+    },
+    {
+      "id": "tetra-link-problems",
+      "text": "It identifies vague labels such as Click here, Read more, Learn more and More info, repetitive labels for different destinations, raw URLs, over-long link text and title case as common problems."
+    },
+    {
+      "id": "tetra-link-visual",
+      "text": "The post says links need sufficient colour contrast and a clearly visible focus style, and should not rely on colour alone to be identifiable as links."
+    },
+    {
+      "id": "tetra-link-wcag",
+      "text": "The post says WCAG 2.2 has two success criteria directly relevant to link text: 2.4.4 Link Purpose (In Context) and 2.5.3 Label in Name."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://tetralogical.com/blog/2026/11/05/foundations-link-text/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-link-purpose",
+      "summary": "The post opens by saying link text tells people where a link will take them, and that purpose should ideally be clear from the link text alone or otherwise from its surrounding sentence or paragraph.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The purpose of each link should be clear from its link text — ideally on its own, without needing the surrounding context.",
+      "locator": "The purpose of link text"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/11/05/foundations-link-text/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-link-problems",
+      "summary": "Under Common problems with link text, the post lists vague labels, repetitive link text, URLs as link text, length and case, with examples.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Phrases like \"Click here\", \"Read more\", \"Learn more\", and \"More info\" are the most common problem.",
+      "locator": "Common problems with link text"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/11/05/foundations-link-text/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-link-visual",
+      "summary": "The post says links need sufficient colour contrast and a clearly visible focus style, and warns not to rely on colour alone.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Don't rely on colour alone to show that something is a link.",
+      "locator": "Colour contrast and focus styles"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/11/05/foundations-link-text/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-link-wcag",
+      "summary": "Under Related standards, the post names WCAG 2.2 success criteria 2.4.4 Link Purpose (In Context), Level A, and 2.5.3 Label in Name, Level A.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "2.5.3 Label in Name",
+      "locator": "Related standards"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/11/05/foundations-link-text/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "tetra-link-purpose",
+      "summary": "The post includes a testing video with a British Sign Language video and transcript that checks links without surrounding text.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Testing link text"
+    }
+  ],
+  "related": [
+    "tetralogical-accessible-components"
+  ],
+  "notes": "The TetraLogical Foundations post is a short practical guide to link text. It explains that link text should make the destination or action clear, preferably without needing the surrounding context. It gives examples of vague labels (Click here, Read more, Learn more, More info), repeated labels pointing to different pages, raw URLs, long labels and title case. It also covers colour contrast, a visible focus style and not relying on colour alone.\n\nThe post names WCAG 2.2 success criteria 2.4.4 Link Purpose (In Context) and 2.5.3 Label in Name, and includes a British Sign Language video and transcript. It is a consultancy blog post, not a standards document; the legal and standards pages it links were not re-read for this record.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

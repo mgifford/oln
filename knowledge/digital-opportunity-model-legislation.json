@@ -1,0 +1,146 @@
+{
+  "id": "digital-opportunity-model-legislation",
+  "type": "resource",
+  "title": "Digital Opportunity Model State Legislation: NDIA and AARP templates for state digital inclusion bills",
+  "summary": "The National Digital Inclusion Alliance and AARP published the Digital Opportunity Model State Legislation on 10 November 2026. The 32-page packet contains a model bill plus templates for a fact sheet, emails to elected officials, a sponsor memo, a coalition letter, an FAQ and a press release. The model bill covers Digital Opportunity Grant Programs, device ownership and affordability, administration, and funding; the guide says states should tailor it to local needs and existing structures.",
+  "topics": [
+    "accessibility",
+    "government",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the NDIA web page through web_fetch (direct automated requests returned 403) and the 32-page PDF text on 2026-12-18. Did not check the template with a legislator or lawyer, compare state laws, or confirm that any state passed it.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Ask a state digital inclusion coalition whether it has used the templates. Check which state bills have drawn on the model. Review the drafters' assumptions about existing state offices and funding sources.",
+  "sources": [
+    {
+      "url": "https://www.digitalinclusion.org/digital-opportunity-state-model-legislation/",
+      "title": "Digital Opportunity State Model Legislation — National Digital Inclusion Alliance",
+      "position": "NDIA policy page. Introduces the model legislation as a collaboration between NDIA and AARP and links the packet and templates. Says the templates are a starting point for state digital inclusion legislation.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "title": "Digital Opportunity Model State Legislation (PDF)",
+      "position": "The 32-page packet, published 10 November 2026: a model bill and templates (fact sheet, emails to elected officials, sponsor memo, coalition letter, FAQ, press release), with instructions on tailoring the language.",
+      "revision": "Published 2026-11-10; read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "do-packet",
+      "text": "The Digital Opportunity Model State Legislation is a collaboration between the National Digital Inclusion Alliance and AARP, published 10 November 2026. It is designed for digital inclusion practitioners, advocates, AARP state offices, public-interest partners and coalitions."
+    },
+    {
+      "id": "do-templates",
+      "text": "The 32-page packet includes a model bill text template, a one-pager/fact sheet, emails to elected officials, a sponsor memo, a coalition letter of support/coalition list, an FAQ and a press release template."
+    },
+    {
+      "id": "do-content",
+      "text": "The packet aims to increase access to devices, digital skills opportunities, digital navigation programs and related tools. The model bill includes Digital Opportunity Grant Programs, device ownership and affordability, administration, and funding and appropriation."
+    },
+    {
+      "id": "do-structure",
+      "text": "The packet says Sections 1-3 are common opening sections, Sections 4-8 contain optional implementation, delivery and funding provisions states can tailor, and it recommends reviewing the state plan and coalition priorities before editing."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "do-packet",
+      "summary": "The PDF cover and introduction say the document was published 10 November 2026 and is a collaboration between NDIA and AARP for digital inclusion practitioners, advocates, AARP state offices, public-interest partners and coalitions.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Published November 10, 2026",
+      "locator": "Cover"
+    },
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "do-packet",
+      "summary": "The introduction begins \"A collaboration between the National Digital Inclusion Alliance (NDIA) and AARP\".",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "A collaboration between the National Digital Inclusion Alliance (NDIA) and AARP",
+      "locator": "About this Document"
+    },
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "do-templates",
+      "summary": "The contents list names the model bill, one-pager/fact sheet, emails, sponsor memo, coalition letter/coalition list, FAQ and press release templates. The PDF has 32 pages.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Sponsor Memo Template",
+      "locator": "Contents"
+    },
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "do-content",
+      "summary": "The introduction says the packet aims to increase access to devices, digital skills opportunities, digital navigation programs and other tools. The model bill has sections on Digital Opportunity Grant Programs and Device Ownership and Affordability.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "increasing access to devices, digital skills opportunities, digital navigation programs, and other tools",
+      "locator": "About this Document"
+    },
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "do-content",
+      "summary": "The bill contains Section 4, The Digital Opportunity Grant Programs, and Section 5, Device Ownership and Affordability, followed by administration, funding and appropriation and other sections.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Section 4. The Digital Opportunity Grant Programs",
+      "locator": "Model Bill Text"
+    },
+    {
+      "url": "https://www.digitalinclusion.org/wp-content/uploads/2026/11/2026-Digital-Opportunity-Model-State-Legislation.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "do-structure",
+      "summary": "The guide says Sections 1-3 are common sections, Sections 4-8 optional implementation, delivery and funding provisions that states can tailor, and recommends reviewing state needs and coalition priorities.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Sections 1-3 are common sections included at the beginning of bills",
+      "locator": "How to use the Resources in this Packet"
+    }
+  ],
+  "notes": "The Digital Opportunity Model State Legislation is a 32-page packet from NDIA and AARP, published 10 November 2026. It provides a model bill and companion templates for a fact sheet, emails to elected officials, a sponsor memo, a coalition letter, an FAQ and a press release. The guide walks through choosing what to include, reviewing a state's digital opportunity plan and finding a legislative champion.\n\nIts model bill sections cover digital opportunity grant programs, device ownership and affordability, administration, funding and appropriation, severability and the effective date. The guide says Sections 1-3 are common opening sections and Sections 4-8 are optional implementation, delivery and funding provisions that states can tailor. The document is aimed at practitioners, advocates, AARP state offices and coalitions.\n\nThis record read the page and PDF text. It did not check whether any state has introduced a bill based on the template, or review the drafting against a state's law.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

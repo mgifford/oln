@@ -1,0 +1,141 @@
+{
+  "id": "smashing-llm-chat-accessibility",
+  "type": "resource",
+  "title": "Making immersive LLM chat experiences more accessible",
+  "summary": "Eric Bailey's November 2026 Smashing Magazine article sets out accessibility practices for immersive full-screen LLM chat experiences. It recommends a dedicated live region for completed responses and loading status, headings and landmarks, skip links, composite widgets for conversation lists, and avoiding a feed pattern. It also covers zoom, user preferences such as announcement granularity and disabling animation or sound, keyboard shortcuts, and asking disabled people what they think. The article says chat UIs are interactive experiences under WCAG, not a special category.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the Smashing Magazine article by Eric Bailey, published 5 November 2026, on 2026-12-18. Did not test its recommendations in a chat interface or with assistive technology, and did not validate every reference to WCAG or platform support.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Try the live-region pattern with a screen reader and streaming replies. Check whether current chat products use a feed pattern or a dedicated live region. Test whether user preferences persist across sessions and models.",
+  "sources": [
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "title": "Making Immersive LLM Chat Experiences More Accessible — Smashing Magazine",
+      "position": "Article by Eric Bailey, published 5 November 2026, 21-minute read. Covers live regions, headings, landmarks, skip links, composite widgets, avoiding a feed pattern, keyboard navigation, zoom, preferences, special content and user research.",
+      "revision": "Published 2026-11-05; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "smashing-scope",
+      "text": "The article treats immersive LLM chat experiences (full-screen apps such as Claude, ChatGPT, GitHub Copilot and Gemini) as interactive experiences under the Web Content Accessibility Guidelines, not a separate category."
+    },
+    {
+      "id": "smashing-live",
+      "text": "The article recommends a dedicated live region at the end of the DOM for all announcements, rather than aria-live on every response. It says to announce the completed response rather than streaming tokens, and to announce that a request is processing after about five seconds of loading."
+    },
+    {
+      "id": "smashing-structure",
+      "text": "The article recommends headings, landmarks without too many, skip links, composite widgets for conversation lists, avoiding a feed pattern and considering Control+F6 or F6 navigation."
+    },
+    {
+      "id": "smashing-preferences",
+      "text": "The article covers zoom and asks for user preferences: announcement granularity, disabling animations or sound, and rebindable keyboard shortcuts. It also covers announcing tables and code blocks and asks people what they think."
+    },
+    {
+      "id": "smashing-ariaNotify",
+      "text": "The article notes that ariaNotify has cross-browser availability but recommends holding off for now, citing assistive-technology users' upgrade hesitancy and differences in polyfill support."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "smashing-scope",
+      "summary": "Under Reframing, the article says there is nothing special about chat UIs under WCAG; they are interactive experiences built with web technologies.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "An argument in a practitioner article, not a formal standards interpretation.",
+      "quote": "There is nothing special about chat-based UIs when viewed via the lens of",
+      "locator": "Reframing"
+    },
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "smashing-live",
+      "summary": "The live regions section advises a dedicated live region area, announcing only the completed message, and announcing loading. It warns against aria-live on each response message.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "use a dedicated live region area",
+      "locator": "Use Live Region Announcements"
+    },
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "smashing-live",
+      "summary": "The article says to wait until the message has completed streaming before announcing it in full, and suggests announcing loading after five seconds.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "wait until the message has completed streaming",
+      "locator": "Usability Considerations"
+    },
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "smashing-structure",
+      "summary": "The article has sections on headings, landmarks, skip links, composite widgets and not using a feed pattern; it suggests Control+F6 or F6 navigation.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Use Headings; Use Landmarks; Don’t Use A Feed Pattern"
+    },
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "smashing-preferences",
+      "summary": "The article has sections on double-checking zoom, providing preferences for announcement granularity, animation, sound and keyboard shortcuts, special content, and asking people what they think.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Double-Check Zooming; Provide Preferences"
+    },
+    {
+      "url": "https://www.smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "smashing-ariaNotify",
+      "summary": "The article notes ariaNotify's Baseline cross-browser availability but says to hold off for a while because assistive-technology users may not upgrade quickly and polyfill support differs.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "A Note About ariaNotify()"
+    }
+  ],
+  "notes": "Eric Bailey's Smashing Magazine article is a practitioner guide to full-screen LLM chat apps such as Claude, ChatGPT, GitHub Copilot and Gemini. It treats the chat as interactive web content under WCAG. Its topics include a dedicated live region, announcing completed messages and loading status, headings, landmarks, skip links, composite widgets for conversation lists, why not to use a feed pattern, keyboard navigation and preferences for announcement granularity, animation and sound.\n\nThe article cites TetraLogical's live-region guidance and discusses ariaNotify: it notes Baseline says the method has cross-browser availability but recommends waiting for broader support. It ends by asking teams to test with disabled people rather than rely only on automated checks.\n\nThis record did not test the recommendations in a chat product or with assistive technology. The article is practitioner guidance, not a formal standard.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

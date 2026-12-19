@@ -1,0 +1,163 @@
+{
+  "id": "stm-alt-text-guide",
+  "type": "resource",
+  "title": "STM Alt Text Writing Guide for Scientific and Scholarly Images",
+  "summary": "The STM Association's Alt Text Writing Guide for Scientific and Scholarly Images (final version 1.0, November 2026) is a 115-page guide for authors, publishers and vendors writing alt text for scientific, technical and medical images. It groups examples into 15 top-level categories, from charts and equations to medical imagery, microscopy, plots and tables. It caps sample descriptions at 400 characters, recommends an accompanying long description where that is not enough, and warns that its images are not cleared for AI/LLM ingestion.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the STM document page and the 115-page PDF (text extracted with pypdf) on 2026-12-18. Did not verify the image permissions, test an alt-text workflow, or check the guidance against WCAG. The stated AI/LLM permission limit is the guide's own.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Try the taxonomy on a few research images, including a chart and a microscopy image. Check whether accompanying long descriptions fit common publishing workflows. Ask STM what reuse or model training its image permissions allow, since it says they were not confirmed for AI/LLM ingestion.",
+  "sources": [
+    {
+      "url": "https://stm-assoc.org/document/alt-text-writing-guide-for-scientific-and-scholarly-images/",
+      "title": "Alt Text Writing Guide for Scientific and Scholarly Images — STM Association",
+      "position": "Document page posted 4 November 2026. Says the guide was prepared by the STM Alt Text Task & Finish Group, final version 1.0, and links the PDF. Describes a classification system for scientific, technical and medical images with examples and alt text descriptions.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "title": "STM Alt Text Writing Guide for Scientific and Scholarly Images, v1.0 (PDF)",
+      "position": "The 115-page guide: 15 top-level categories with definitions, subcategories and specimen images; guidance on length, punctuation, sample alt text and long descriptions; statements about image permissions and AI/LLM ingestion.",
+      "revision": "Version 1.0, November 2026; read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "stm-guide",
+      "text": "The STM Association's Alt Text Writing Guide for Scientific and Scholarly Images is final version 1.0, prepared by the STM Alt Text Task & Finish Group and dated November 2026. It is a 115-page guide for authors, publishers and vendors."
+    },
+    {
+      "id": "stm-categories",
+      "text": "The guide has 15 top-level categories: Chart, Equation, Graphical Illustration, Map, Mathematical Visualization, Medical Imagery, Microscopy, Musical Notation, Photograph, Plot, Relational Diagram, Table, Technical Illustration, Text as Image and Complex or Hybrid Image."
+    },
+    {
+      "id": "stm-length",
+      "text": "The guide caps its sample image descriptions at 400 characters including spaces. Where that is not enough it recommends an accompanying long description; shorter descriptions may be appropriate when the surrounding text already describes the image."
+    },
+    {
+      "id": "stm-ai-permission",
+      "text": "The guide says permission was confirmed for reusing its example images in the guide, but that availability for AI/LLM ingestion is not confirmed and should be cleared first."
+    },
+    {
+      "id": "stm-audience",
+      "text": "The guide says it is intended to give authors self-serve guidance, provide a library of examples for service specifications, and serve as a basis for tools that draft alt text."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://stm-assoc.org/document/alt-text-writing-guide-for-scientific-and-scholarly-images/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-guide",
+      "summary": "The document page says the guide was prepared by the STM Alt Text Task & Finish Group as final version 1.0 and was posted on 4 November 2026.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Prepared by the STM Alt Text Task & Finish Group",
+      "locator": "Document summary"
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-guide",
+      "summary": "The title page and introduction give the full title, version 1.0, November 2026, the Task & Finish Group and the guide's purpose. The PDF has 115 pages.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Read the extracted text rather than laying out the PDF pages."
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-categories",
+      "summary": "The introduction lists 15 top-level categories: Chart, Equation, Graphical Illustration, Map, Mathematical Visualization, Medical Imagery, Microscopy, Musical Notation, Photograph, Plot, Relational Diagram, Table, Technical Illustration, Text as Image, Complex or Hybrid Image.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The list was read in the extracted text."
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-length",
+      "summary": "The guide says its sample descriptions are capped at 400 characters including spaces, and recommends an accompanying long description where that is not enough.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Image descriptions have been capped at 400 characters including spaces.",
+      "locator": "Sample image descriptions: approach to length and style"
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-length",
+      "summary": "The guide says the TFG recommends an accompanying long description where an image cannot be summarized adequately within 400 characters, and that a shorter description may suit where the text already describes the image.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "the TFG recommends the use of an accompanying long description",
+      "locator": "Sample image descriptions: approach to length and style"
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-ai-permission",
+      "summary": "The introduction says image permissions were confirmed for the guide but not for feeding the images into AI/LLM tools, and recommends clearing such uses first.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A statement about the guide's example images, not a general licence for all STM content.",
+      "quote": "it should not be implied or assumed that the images are available for AI/LLM ingestion.",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2026/11/04231634/STM_Alt_Text_Writing_Guide_v1-0-1_with_cover_accessible_11.4.26.pdf",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "stm-audience",
+      "summary": "The introduction lists three uses: self-serve guidance for authors, a library of examples for vendor service specifications, and a basis for tools that draft alt text.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok"
+    }
+  ],
+  "related": [
+    "apln-literary-image-description"
+  ],
+  "notes": "The STM Association's Task & Finish Group made this guide for scientific, technical and medical images. It is organised as a taxonomy: 15 top-level categories, each with definitions and subcategories, a specimen image and suggested alt text. Its sample descriptions are kept short; the guide's working convention caps them at 400 characters including spaces and recommends an accompanying long description where needed.\n\nThe guide also lists its intended uses: self-serve guidance for authors, a library of examples for service specifications, and a basis for automated drafting tools. A permissions note distinguishes reuse of the example images inside the guide from use in AI/LLM systems: diligence was done for the former, not for the latter. That is a limitation on the guide's example images, not a statement about all STM content.\n\nThis record read the document page and the PDF text. It did not check the individual image rights, test the guide on a real image, or review the guidance against WCAG.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ebay-accessibility-playbook",
+  "type": "resource",
+  "title": "eBay Playbook: accessibility foundations for designers and developers",
+  "summary": "The eBay Playbook's Accessibility overview sets out eBay's accessibility foundations for designers and developers. It says patterns and components in the eBay Evo Design System aim to conform to WCAG 2.1 AA; it lists structure and meaning, form controls, focus, colour contrast, alternative text, touch targets, reading order, content and keyboard-only use; and it says the spirit of WCAG applies to native apps even where implementations differ. It also links Include, an open-source Figma plugin for annotating accessibility requirements.",
+  "topics": [
+    "accessibility",
+    "testing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the eBay Playbook accessibility overview and the Include plugin page on 2026-12-18. Did not test the Evo Design System, the Include plugin, or any eBay interface against WCAG. eBay is describing its own design guidance.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Compare the foundational checklist with own-site practice. Look at Include and decide whether it is useful for annotation. Check current eBay pages rather than assuming the design system conforms just because it aims to.",
+  "sources": [
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility",
+      "title": "Accessibility overview — eBay Playbook",
+      "position": "Foundations page. Says eBay aims to include as many people as possible by default and that the Evo Design System aims to conform to WCAG 2.1 AA. Lists accessible foundation areas, platform differences and related resources.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility/include-plugin",
+      "title": "Include Plugin: Getting Started — eBay Playbook",
+      "position": "Describes Include, an eBay-created Figma plugin for accessibility annotations, available free to the Figma community; eBay teams use an internal version.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ebay-wcag",
+      "text": "The eBay Playbook says patterns and components defined in the eBay Evo Design System aim to conform to WCAG 2.1 AA."
+    },
+    {
+      "id": "ebay-foundation",
+      "text": "The accessibility overview lists structure and meaning, form controls, focus indication and management, colour contrast, alternative text, touch and click targets, reading and focus order, content and plain language, and keyboard-only use among its foundations."
+    },
+    {
+      "id": "ebay-platform",
+      "text": "The Playbook says there are different expectations for web and native apps, and that the spirit of WCAG still applies even if implementation methods are different."
+    },
+    {
+      "id": "ebay-include",
+      "text": "eBay created Include, an open-source Figma plugin to help designers think through accessibility requirements and annotate them; the Playbook says it is free to the Figma community and eBay teams use an internal version."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ebay-wcag",
+      "summary": "The Accessibility overview says patterns and components in the eBay Evo Design System aim to conform to WCAG 2.1 AA by being perceptible, operable, understandable and robust.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The page states an aim, not a conformance result; no audit was seen.",
+      "quote": "aim to conform to WCAG 2.1 AA",
+      "locator": "Overview"
+    },
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ebay-foundation",
+      "summary": "Under An accessible foundation, the page lists areas including landmarks and headings, visible labels, focus indication, colour contrast, alternative text, touch targets, reading order, plain language and keyboard-only operation.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "An accessible foundation"
+    },
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ebay-foundation",
+      "summary": "The page states that all functionality on web and mobile apps must be operable with keyboard-only, and that all form elements have a visible label.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "All functionality (web and mobile apps) must be operable with keyboard-only",
+      "locator": "An accessible foundation"
+    },
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ebay-platform",
+      "summary": "The Platform differences section says the spirit of WCAG applies to web and native but implementation methods are distinctly different.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "In general, the spirit of WCAG is still applicable even if the implementation methods are distinctly different.",
+      "locator": "Platform differences"
+    },
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ebay-include",
+      "summary": "The overview links Include, described as an open-source Figma plugin for accessibility requirements and annotation.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Overview"
+    },
+    {
+      "url": "https://playbook.ebay.com/foundations/accessibility/include-plugin",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "ebay-include",
+      "summary": "The Include plugin page says eBay created the Figma plugin to help designers consider accessibility early and that it is free to the Figma community; eBay teams use an internal version.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Opening"
+    }
+  ],
+  "related": [
+    "tetralogical-accessible-components"
+  ],
+  "notes": "The eBay Playbook accessibility overview is a corporate design guidance page. It states eBay's commitment to digital accessibility and its goal to include as many people as possible by default. It then lists foundational considerations grouped under structure and meaning, form controls, focus, colour contrast, alternative text, touch targets, reading and focus order, content and writing, and keyboard-only use. It says patterns and components in the Evo Design System aim to conform to WCAG 2.1 AA, and notes that native apps need different implementation methods from the web.\n\nThe page links Include, an open-source Figma plugin that helps designers annotate accessibility requirements. The record read the overview and the plugin's getting-started page. It did not test the design system, the plugin, or any eBay page; the page itself describes an aim, not an audit result.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

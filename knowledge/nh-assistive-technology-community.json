@@ -1,0 +1,111 @@
+{
+  "id": "nh-assistive-technology-community",
+  "type": "resource",
+  "title": "New Hampshire Assistive Technology Community of Practice: a free monthly online meeting",
+  "summary": "The New Hampshire Assistive Technology Community of Practice is a free monthly online gathering run by Assistive Technology New Hampshire at the University of New Hampshire Institute on Disability. It meets on the second Monday, 3:30–4:40 pm, with a 15-minute vendor demonstration, a 45-minute topic discussion and 10 minutes for questions. The page lists 2026–2027 dates and vendor demos, including an Ell-Q demo on 14 December 2026 and a Talking Books Library demo on 8 February 2027; it calls the group an open space for professionals, educators, caregivers, disabled people and anyone interested in assistive technology.",
+  "topics": [
+    "accessibility",
+    "assistive-technology"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the ATinNH event page on 2026-12-18. Did not register, attend, or confirm that the series continues after February 2027. The page text gives a time but no time zone.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Confirm the next meeting and its local time zone. Ask whether the series continues after February 2027. Check what the topic discussions cover and whether materials are posted.",
+  "sources": [
+    {
+      "url": "https://iod.unh.edu/event/2026/09/assistive-technology-community-practice-new-hampshire",
+      "title": "Assistive Technology (AT) Community of Practice in New Hampshire — ATinNH",
+      "position": "Event page for the monthly online AT Community of Practice. Lists 2026–2027 dates, a 15-minute vendor demo, a 45-minute topic discussion and 10 minutes for questions. Says meetings are free and open to the public.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "nh-at-community",
+      "text": "The Assistive Technology (AT) Community of Practice in New Hampshire is a monthly online gathering for professionals, educators, caregivers, people with disabilities and anyone interested in assistive technology."
+    },
+    {
+      "id": "nh-at-format",
+      "text": "Each meeting has a 15-minute vendor demonstration, a 45-minute topic-specific discussion and 10 minutes for individual questions."
+    },
+    {
+      "id": "nh-at-open",
+      "text": "Meetings are free and open to the public and take place online on the second Monday of the month, listed as 3:30–4:40 pm."
+    },
+    {
+      "id": "nh-at-schedule",
+      "text": "The page lists dates from 14 September 2026 to 8 February 2027 with vendor demos, including Ell-Q on 14 December 2026 and Talking Books Library on 8 February 2027."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://iod.unh.edu/event/2026/09/assistive-technology-community-practice-new-hampshire",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "nh-at-community",
+      "summary": "The page calls the group an open, inclusive space for professionals, educators, caregivers, individuals with disabilities and anyone interested in assistive technology.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The Assistive Technology (AT) Community of Practice in New Hampshire is an open, inclusive space for professionals, educators, caregivers, individuals with disabilities, and anyone interested in assistive technology.",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://iod.unh.edu/event/2026/09/assistive-technology-community-practice-new-hampshire",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "nh-at-format",
+      "summary": "The page describes each meeting as a 15-minute vendor demonstration, a 45-minute topic-specific discussion and the last 10 minutes for individual questions.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "15-minute vendor demonstration",
+      "locator": "Meeting format"
+    },
+    {
+      "url": "https://iod.unh.edu/event/2026/09/assistive-technology-community-practice-new-hampshire",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "nh-at-open",
+      "summary": "The page says meetings are free and open to the public, online only, on the second Monday of the month, 3:30–4:40 pm.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Second Monday of the Month 3:30-4:40",
+      "locator": "Event details"
+    },
+    {
+      "url": "https://iod.unh.edu/event/2026/09/assistive-technology-community-practice-new-hampshire",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "nh-at-schedule",
+      "summary": "The page lists dates from 14 September 2026 through 8 February 2027 and a vendor demo for each, including Ell-Q and Talking Books Library.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "February 8 – Vendor demo by Talking Books Library",
+      "locator": "Upcoming meetings"
+    }
+  ],
+  "notes": "This is the event page for the Assistive Technology Community of Practice in New Hampshire, run by Assistive Technology New Hampshire (ATinNH) at the University of New Hampshire Institute on Disability. The group meets online on the second Monday of the month, 3:30–4:40 pm, and says the meetings are free and open to the public. Each meeting has a short vendor demonstration, a longer topic discussion and time for individual questions.\n\nThe page lists meetings from September 2026 through February 2027 with a different vendor demo each month. It says the group is for professionals, educators, caregivers, people with disabilities and anyone interested in assistive technology. This record read the page only; it did not register or attend, and the page text gives no time zone.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "wagtail-shift-left-accessibility",
+  "type": "resource",
+  "title": "Time to rethink Shift Left accessibility with agentic AI",
+  "summary": "Wagtail core team member Thibaud Colas argues that agentic AI makes the accessibility 'shift left' approach more relevant: accessibility should move from audits and QA to product engineering, AI research and community practice. He reports that average accessibility scores of Wagtail websites rose five points since May, while the 2026 WebAIM Million reports a 10% year-over-year increase in detected issues. The post calls for redirecting audit and QA capacity to upstream product changes, evaluation and research, ethics and user conversations, and notes agent-ready publishing on Wagtail's roadmap.",
+  "topics": [
+    "accessibility",
+    "ai",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the Wagtail blog post by Thibaud Colas, published 20 October 2026, on 2026-12-18. Did not check the HTTPArchive data, the WebAIM Million report, or the author's automation estimate; no Wagtail site or accessibility work was tested.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Check the HTTPArchive and WebAIM figures at source. Test the claim that most WCAG 2.2 AA audits can be automated with LLMs since it is described as anecdotal. See which shift-left changes Wagtail has made since the post.",
+  "sources": [
+    {
+      "url": "https://wagtail.org/blog/time-to-rethink-shift-left-accessibility-with-agentic-ai/",
+      "title": "Time to rethink Shift Left accessibility with agentic AI — Wagtail CMS",
+      "position": "Blog post by Thibaud Colas, Wagtail core team, published 20 October 2026. Discusses accessibility indicators, the shift-left approach, agentic AI, product engineering, QA research, ethics and user conversations.",
+      "revision": "Published 2026-10-20; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wagtail-data",
+      "text": "The post says average accessibility scores of Wagtail websites rose five points since May, based on HTTPArchive data. It contrasts that with the 2026 WebAIM Million report of a 10% increase in detected issues year-over-year."
+    },
+    {
+      "id": "wagtail-shift-left",
+      "text": "The post calls for a shift-left approach: move from audits to product engineering, from QA automation to AI research and development, invest in intellectual community and ethics, and talk to users."
+    },
+    {
+      "id": "wagtail-automation",
+      "text": "From anecdotal experience, the author says WCAG 2.2 AA audits that do not involve assistive tech can be 90% automated with LLMs today. He says the remaining 10% is about trust, legal compliance and business context."
+    },
+    {
+      "id": "wagtail-agent-ready",
+      "text": "The post says agent-ready publishing is on Wagtail's roadmap and that CMS user interfaces versus APIs designed for agents is worth discussing."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://wagtail.org/blog/time-to-rethink-shift-left-accessibility-with-agentic-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "wagtail-data",
+      "summary": "The post says average accessibility scores of Wagtail websites went up five points since May, and that the 2026 WebAIM Million reports a 10% increase in detected issues year over year; it notes these are different datasets.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The figures are the author's reading of HTTPArchive and WebAIM Million; this record did not check them.",
+      "quote": "The average accessibility scores of Wagtail websites went up 5 points since May",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://wagtail.org/blog/time-to-rethink-shift-left-accessibility-with-agentic-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "wagtail-shift-left",
+      "summary": "The post has sections calling to move from audits to product engineering, switch from QA automation to AI R&D, invest in intellectual community and ethics, and talk to users.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Adaptation tactics"
+    },
+    {
+      "url": "https://wagtail.org/blog/time-to-rethink-shift-left-accessibility-with-agentic-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "wagtail-automation",
+      "summary": "The author says from anecdotal experience WCAG 2.2 AA audits that do not involve assistive tech can be 90% automated with LLMs today, and says the remaining 10% concerns trust, legal compliance and business context.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Clearly labelled anecdotal experience, not a measured benchmark.",
+      "quote": "90% automated with LLMs today",
+      "locator": "Move from audits to product engineering"
+    },
+    {
+      "url": "https://wagtail.org/blog/time-to-rethink-shift-left-accessibility-with-agentic-ai/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "wagtail-agent-ready",
+      "summary": "The closing Wagtail section says agent-ready publishing is on Wagtail's roadmap and raises CMS interfaces versus CMS APIs designed for agents.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "agent-ready publishing on our roadmap",
+      "locator": "Bringing this back to Wagtail"
+    }
+  ],
+  "notes": "Thibaud Colas, Wagtail core team, writes that average accessibility scores of Wagtail websites rose five points since May, based on HTTPArchive data, in contrast to a 10% year-over-year increase in detected issues reported by the 2026 WebAIM Million. The post argues for going further upstream: move from one-off audits to product engineering, switch from QA automation to AI research and development, invest in community and ethics, and talk to users.\n\nThe article discusses agentic AI as both a driver of change and a reason to adapt. It describes WCAG 2.2 AA audits that do not involve assistive tech as up to 90% automatable with LLMs, explicitly from anecdotal experience. It also notes agent-ready publishing on Wagtail's roadmap and asks about CMS user interfaces versus CMS APIs designed for agents.\n\nThis record read the post; it did not check the HTTPArchive or WebAIM data, test the automation estimate or assess any Wagtail website.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}
