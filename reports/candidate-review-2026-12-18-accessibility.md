@@ -2,6 +2,9 @@
 
 Read the 23 submitted links and screened them against OLN's inclusion and source rules.
 Seventeen new pending records cover 18 of the links. Five links were not recorded.
+
+Lessons: [candidate review lessons](../docs/audit/2026-12-18-candidate-review-lessons.md).
+
 Nothing was approved, published or verified; every new record is public, pending and
 `verification: unverified`.
 
