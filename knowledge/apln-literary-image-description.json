@@ -1,0 +1,148 @@
+{
+  "id": "apln-literary-image-description",
+  "type": "resource",
+  "title": "Literary Image Description Best Practices Guide: describing art and literature accessibly",
+  "summary": "The APLN Literary Image Description Best Practices Guide (LID Guide, 2023) is the outcome of a Canadian project funded by the Department of Canadian Heritage and led by eBOUND Canada with partners including AMI, CNIB, CELA, Diaspora Dialogues and Toronto Metropolitan University. It presents Literary Image Description as an adaptation of image-description principles for narrative books, with chapters on picture books, graphic novels, scripts and conversion to audiobook, EPUB and braille. The guide's English and French versions are free to circulate.",
+  "topics": [
+    "accessibility",
+    "assistive-technology"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the APLN resource page and the 150-page English PDF from the linked ZIP on 2026-12-18. Did not read the EPUB, compare the French edition, test any image description with readers, or review all examples.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Read the picture-book and graphic-novel examples alongside a book. Ask readers who use image descriptions whether the expressive or interpretive passages help. Check whether the guide is being updated after 2023.",
+  "sources": [
+    {
+      "url": "https://apln.ca/literary-image-description-best-practices-guide/",
+      "title": "Literary Image Description Best Practices Guide — APLN",
+      "position": "Resource page. Says the LID best practices guide came from a collaborative project funded by the Department of Canadian Heritage and led by eBOUND Canada with AMI, CNIB, CELA, Diaspora Dialogues and TMU. Links free English and French downloads and lists the next steps in the guide.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://apln.ca/wp-content/uploads/2023/09/APLN-LID-Best-Practices-Guide-EN.zip",
+      "title": "Literary Image Description Best Practices Guide — English PDF and EPUB download",
+      "position": "The ZIP contains the 150-page LID Best Practices Guide PDF and an EPUB. The guide is dated 2023 and covers universal principles, literary image description, picture books, graphic novels, script format and conversion.",
+      "revision": "Downloaded and read the PDF, 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "apln-guide",
+      "text": "The Literary Image Description Best Practices Guide is a 2023 APLN guide produced by the LID Project with eBOUND Canada and partners. It was funded by the Department of Canadian Heritage; partners include AMI, CNIB, CELA, Diaspora Dialogues and Toronto Metropolitan University."
+    },
+    {
+      "id": "apln-lid",
+      "text": "Literary Image Description adapts image-description principles for narrative books. The guide covers universal principles, literary image descriptions, picture books, graphic novels, script formats and conversion to audiobook, EPUB and braille."
+    },
+    {
+      "id": "apln-origin",
+      "text": "The approach began at CNIB in 2019 with accessible graphic novels and illustrated books. The LID Project was created in 2022 by eBOUND and partners to develop the guide and help convert 13 illustrated books."
+    },
+    {
+      "id": "apln-readers",
+      "text": "The guide says print-disabled readers chose the term Literary Image Description in a survey; Phase One included a survey and interviews with them at Toronto Metropolitan University's Inclusive Media and Design Centre."
+    },
+    {
+      "id": "apln-free",
+      "text": "The APLN page says the English and French versions of the guide are free to circulate and provides downloads in PDF and EPUB formats."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://apln.ca/literary-image-description-best-practices-guide/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "apln-guide",
+      "summary": "The resource page says the LID guide is the outcome of a collaborative project funded by the Department of Canadian Heritage and led by eBOUND Canada, with AMI, CNIB, CELA, Diaspora Dialogues and TMU as partners.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://apln.ca/wp-content/uploads/2023/09/APLN-LID-Best-Practices-Guide-EN.zip",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "apln-guide",
+      "summary": "The guide PDF says the LID Project was created in 2022 by eBOUND and partners and funded by the Department of Canadian Heritage. Its contents page lists chapters on universal principles, literary image description, picture books, graphic novels, script format and conversion formats.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "A 150-page PDF in the ZIP; the EPUB was not read."
+    },
+    {
+      "url": "https://apln.ca/wp-content/uploads/2023/09/APLN-LID-Best-Practices-Guide-EN.zip",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "apln-lid",
+      "summary": "Chapter 2 says LID is an adaptation of the universal tenets of image description and applies to narrative books, not business or educational texts.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "LID is an adaptation of the universal tenets of image description",
+      "locator": "Chapter 2, Literary Image Descriptions"
+    },
+    {
+      "url": "https://apln.ca/wp-content/uploads/2023/09/APLN-LID-Best-Practices-Guide-EN.zip",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "apln-origin",
+      "summary": "The introduction says CNIB has produced accessible graphic novels and illustrated books since 2019, the LID Project began in 2022, and the project converted 13 illustrated books (10 English and 3 French).",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://apln.ca/wp-content/uploads/2023/09/APLN-LID-Best-Practices-Guide-EN.zip",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "apln-readers",
+      "summary": "The introduction says Phase One included a survey and interviews with print-disabled readers at Toronto Metropolitan University's Inclusive Media and Design Centre, and that readers chose the name Literary Image Description.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The term Literary Image Description (LID) was selected by print-disabled readers through an in-depth survey of illustrated books and graphic novels.",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://apln.ca/literary-image-description-best-practices-guide/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "apln-free",
+      "summary": "The page says the English and French versions of the guide are free to circulate and links ZIP downloads containing PDF and EPUB files.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The page was retrieved through the web_fetch tool; its automated direct fetch was refused."
+    }
+  ],
+  "related": [
+    "stm-alt-text-guide"
+  ],
+  "notes": "The LID Guide is about describing art and literature in ways that are more vivid than a compliance-oriented alt text, while staying true to the author's intent and the book's narrative. The guide has chapters on universal principles, literary image descriptions, picture books, graphic novels, script formats and conversion to audiobook, EPUB and braille.\n\nIts introduction says the approach grew from CNIB's work on accessible graphic novels since 2019. The LID Project began in 2022 with eBOUND and partners, was funded by the Department of Canadian Heritage, and helped convert 13 illustrated books. It says print-disabled readers helped choose the name and Phase One included a survey and interviews with them.\n\nThis record read the English PDF; it did not read the EPUB, compare the French edition, or test any description with readers. APLN's page calls the resource type Standards and Best Practices; that is its label for the guide, not an OLN assessment.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

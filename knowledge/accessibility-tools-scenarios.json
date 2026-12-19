@@ -1,0 +1,146 @@
+{
+  "id": "accessibility-tools-scenarios",
+  "type": "resource",
+  "title": "Accessibility Scenarios: ready answers for common objections about accessibility",
+  "summary": "Accessibility Scenarios is a free accessibility.tools resource that matches a stated objection to a written answer and to the research, tool or documentation behind it. Its 49 published scenarios cover topics including the business case, legislation, testing, typography, content, wayfinding, colour and dyslexia. The page says most answers were written and reviewed by a human; an optional generated response uses Google's generative AI models and may be wrong. accessibility.tools describes itself as a free and open platform built by cognitive psychologists for designers.",
+  "topics": [
+    "accessibility",
+    "ai",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the Scenarios page, its CSV data, the accessibility.tools about page and the site homepage on 2026-12-18. Did not use the generated answer feature, test a scenario in conversation, or check every linked source. The site says its answers are starting points, not legal advice.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Use a scenario in a real design discussion and check the linked documentation. Test whether the generated answers cite sources accurately. Ask how the scenario data and generated responses are reviewed and updated.",
+  "sources": [
+    {
+      "url": "https://accessibility.tools/tools/scenarios/",
+      "title": "Accessibility Scenarios — accessibility.tools",
+      "position": "The Scenarios page. Describes finding an objection, getting a ready answer and using the linked research, tools and documentation. Says most scenarios were human-written and reviewed; describes the optional LLM-generated answer from Google generative AI models and warns it can be wrong.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://accessibility.tools/tools/scenarios/scenarios.csv",
+      "title": "Accessibility Scenarios data (CSV)",
+      "position": "The scenario data: 49 rows with quote, topics, response, tool name, tool, documentation title and documentation path. Topics include business case, legislation, testing, typography, content, wayfinding, brand and aesthetics, colour and dyslexia.",
+      "revision": "Read 2026-12-18",
+      "role": "data"
+    },
+    {
+      "url": "https://accessibility.tools/about/",
+      "title": "About — accessibility.tools",
+      "position": "Says accessibility.tools is a free and open platform for anyone interested in accessibility, built with designers in mind and by cognitive psychologists. Describes the tools, Scenarios and referenced documentation.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://accessibility.tools/",
+      "title": "Accessibility tools for designers",
+      "position": "The site homepage: research-backed tools and documentation for designers, a Scenarios tool and documentation with referenced articles. Says the site is open and free to everyone.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "at-scenarios-purpose",
+      "text": "Accessibility Scenarios matches an objection about accessibility to a ready answer and links the research, testing tool or documentation behind it. It is a free accessibility.tools resource."
+    },
+    {
+      "id": "at-scenarios-data",
+      "text": "The published scenario CSV has 49 rows and topic labels including business case, legislation, testing, typography, content, wayfinding, brand and aesthetics, colour and dyslexia."
+    },
+    {
+      "id": "at-scenarios-ai",
+      "text": "The page says most scenarios were written and reviewed by a human. Its optional \"Generate a better answer\" feature uses an LLM with Google generative AI models and the site data; the page says the model can be wrong and the answers are starting points, not legal advice."
+    },
+    {
+      "id": "at-scenarios-sources",
+      "text": "accessibility.tools describes itself as a free and open platform built with designers in mind by cognitive psychologists; its about page says the tools and scenarios rest on more than 200 referenced articles."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://accessibility.tools/tools/scenarios/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "at-scenarios-purpose",
+      "summary": "The page invites a visitor to describe an objection and get a ready answer backed by research and tools on the site; it says these answers summarise documentation and are starting points for a conversation.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Facing a hard conversation with a client or a team? Find the objection you are hearing and get a ready answer, backed by the research and the tools on this site.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://accessibility.tools/tools/scenarios/scenarios.csv",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "at-scenarios-data",
+      "summary": "The CSV has 49 data rows with fields for objection quote, topics, response, a tool and documentation links. Topic counts in the file include 13 business case, 11 legislation, 9 testing, 8 typography, 6 content and 6 wayfinding.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Counts are from the downloaded CSV on 2026-12-18; the page may change."
+    },
+    {
+      "url": "https://accessibility.tools/tools/scenarios/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "at-scenarios-ai",
+      "summary": "The page says most scenarios were written and reviewed by a human, but that \"Generate a better answer\" uses an LLM equipped with site data and Google generative AI models. It warns the model can be wrong and answers are not legal advice.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Although most scenarios on this page were written and reviewed by a human",
+      "locator": "How was this answer written?"
+    },
+    {
+      "url": "https://accessibility.tools/tools/scenarios/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "at-scenarios-ai",
+      "summary": "The page warns that the AI-generated answer can be wrong or over-confident and should not be relied on for legal or compliance decisions.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The way we do this is with Google’s generative AI models.",
+      "locator": "How was this answer written?"
+    },
+    {
+      "url": "https://accessibility.tools/about/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "at-scenarios-sources",
+      "summary": "The about page describes accessibility.tools as a free and open platform for anyone interested in accessibility, built with designers in mind and by cognitive psychologists. It says the tools rest on over 200 referenced articles.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Accessibility Tools is a free and open platform for anyone interested in accessibility, built with designers in mind.",
+      "locator": "Introduction"
+    }
+  ],
+  "notes": "Accessibility Scenarios is one tool on accessibility.tools, a free site built by cognitive psychologists for designers. The scenario page takes an objection a designer might hear, such as a claim that small companies are exempt from accessibility law, and offers a short answer plus links to the relevant tool and documentation. The CSV has 49 scenario rows; its topics include business case, legislation, testing, typography, content, wayfinding, brand and aesthetics, colour and dyslexia.\n\nThe page says most scenarios were human-written and reviewed. A visitor can also press \"Generate a better answer\", which sends the objection and some context, including the country, to Google generative AI models and the site data. The page warns that model can be wrong and says the answers summarise documentation and are not legal advice. That generated path was not tested for this record, and the linked sources were not individually checked.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

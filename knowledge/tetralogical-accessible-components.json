@@ -1,0 +1,140 @@
+{
+  "id": "tetralogical-accessible-components",
+  "type": "project",
+  "title": "Introducing the Accessible Components Library",
+  "summary": "TetraLogical has open-sourced its Accessible Components Library, version 1.0.0, with eight components: accordion, breadcrumbs, dialog, disclosure, pagination, tabs, text input and textarea. Each includes HTML, CSS and JavaScript, documentation of WCAG 2.2 A, AA and AAA requirements, test scenarios and assistive-technology notes. The tests use Gherkin and Cucumber with Playwright; 97% of the scenarios are automated and all assistive-technology testing is manual. TetraLogical warns the components are opinionated and not a production-ready design system and says they should be tested in context. The repository is ISC-licensed.",
+  "topics": [
+    "accessibility",
+    "testing",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the TetraLogical introduction by Craig Abbott, published 14 October 2026, the repository README and LICENSE on 2026-12-18. Did not install the components, run the test suite or test any component with assistive technology.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Clone the library and run the automated test suite. Try two components with a screen reader and keyboard. Check the repository's version, issues and whether pull requests are open before planning reuse.",
+  "sources": [
+    {
+      "url": "https://tetralogical.com/blog/2026/10/14/accessible-components-library/",
+      "title": "Introducing the Accessible Components Library — TetraLogical",
+      "position": "Blog post by Craig Abbott, published 14 October 2026. Introduces version 1.0.0 of the library, the eight components, documentation of requirements and test scenarios, the Gherkin/Cucumber/Playwright approach, automation figures and the limits.",
+      "revision": "Published 2026-10-14; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://github.com/TetraLogical/accessible-components-library",
+      "title": "TetraLogical/accessible-components-library",
+      "position": "Repository for the library. GitHub reports the ISC licence. README covers the components, requirements, test scenarios, getting started and the caveat that this is not a production-ready design system; it says issues are welcome and pull requests are not being accepted at the moment.",
+      "revision": "main@c764afe, read 2026-12-18",
+      "role": "repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TetraLogical/accessible-components-library/main/LICENSE",
+      "title": "Accessible Components Library LICENSE (ISC)",
+      "position": "ISC License, Copyright (c) 2026 TetraLogical.",
+      "revision": "main@c764afe, read 2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "acl-release",
+      "text": "TetraLogical open-sourced the Accessible Components Library version 1.0.0, with eight components: accordion, breadcrumbs, dialog, disclosure, pagination, tabs, text input and textarea."
+    },
+    {
+      "id": "acl-docs",
+      "text": "Each component ships with HTML, CSS and JavaScript examples, documentation of its problem, use and accessibility requirements, test scenarios and assistive-technology compatibility notes. The requirements cover WCAG 2.2 A, AA and AAA success criteria."
+    },
+    {
+      "id": "acl-tests",
+      "text": "The library uses Gherkin scenarios and working Cucumber tests that control a real browser with Playwright. It says 97% of its scenarios are fully automated; the remaining 3% produce a manual checklist, and all assistive-technology testing is manual."
+    },
+    {
+      "id": "acl-caveat",
+      "text": "TetraLogical says the components are opinionated, built for its own needs and not a production-ready design system. It says to test them in your product before relying on them. The repository is ISC-licensed."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://tetralogical.com/blog/2026/10/14/accessible-components-library/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "acl-release",
+      "summary": "The introduction says TetraLogical open-sourced the Accessible Components Library version 1.0.0 with eight components: Accordion, Breadcrumbs, Dialog, Disclosure, Pagination, Tabs, Text input and Textarea.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "we've released version 1.0.0, which includes eight components",
+      "locator": "What we've released"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/10/14/accessible-components-library/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "acl-docs",
+      "summary": "The post says each component ships with working examples, HTML/CSS/JS and documentation of the problem, when to use it, accessibility requirements, test scenarios and assistive-technology compatibility; requirements cover WCAG 2.2 levels A, AA and AAA.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "What we've released"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/10/14/accessible-components-library/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "acl-tests",
+      "summary": "The post says requirements were converted into Gherkin scenarios and working Cucumber tests with Playwright; 97% of scenarios are automated, the remainder generates a manual checklist, and all assistive-technology testing is manual.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "97% of our scenarios are fully automated",
+      "locator": "Things which can't be automated"
+    },
+    {
+      "url": "https://tetralogical.com/blog/2026/10/14/accessible-components-library/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "acl-caveat",
+      "summary": "The post says these components are opinionated and built for TetraLogical's needs, are not a production-ready design system, and should be tested in the reader's product.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "They're not a production-ready design system.",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TetraLogical/accessible-components-library/main/LICENSE",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "acl-caveat",
+      "summary": "The LICENSE file is the ISC License, Copyright (c) 2026 TetraLogical.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok"
+    }
+  ],
+  "related": [
+    "ebay-accessibility-playbook",
+    "tetralogical-link-text"
+  ],
+  "notes": "TetraLogical released its Accessible Components Library at version 1.0.0 with eight components: accordion, breadcrumbs, dialog, disclosure, pagination, tabs, text input and textarea. Each has HTML, CSS and JavaScript, working examples, documentation of accessibility requirements, test scenarios and notes on assistive-technology compatibility. The requirements cover WCAG 2.2 levels A, AA and AAA and group criteria into themes.\n\nThe tests are part of the contribution: requirements become Gherkin scenarios and working Cucumber tests that drive a browser with Playwright. TetraLogical says 97% of scenarios are fully automated; the remaining 3% generate a manual checklist, and all assistive-technology testing is manual. It is explicit that the components are opinionated, built for its own needs and not a production-ready design system; users should test them in context. The repository is ISC-licensed.\n\nThis record read the blog post, README and licence but did not install the library, run the tests or test the components with assistive technology.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

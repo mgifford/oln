@@ -1,0 +1,128 @@
+{
+  "id": "24a11y-joy",
+  "type": "resource",
+  "title": "24 Accessibility Things That Bring Me Joy (2026)",
+  "summary": "Eric Bailey's 24 Accessibility post of 1 December 2026 lists 24 things he finds hopeful for digital accessibility. They include the European Accessibility Act, the approaching April 2027 ADA Title II date for WCAG 2.1 AA, ARIA 1.3, inert, invoker commands, headingoffset, contrast-color(), view transitions, the Accessibility Compat Data project and the a11yTOConf community. The post is a short curated list of people, resources, standards and platform changes, not an evaluation of them.",
+  "topics": [
+    "accessibility",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the 24 Accessibility post by Eric Bailey, published 1 December 2026, on 2026-12-18. Did not follow every linked item, verify the legal and standards statements, or test any tool or platform feature it mentions.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Check the EAA and ADA Title II statements against official sources. Follow the Accessibility Compat Data project and other linked items that matter to OLN. Ask whether a later 24A11y post updates or corrects the list.",
+  "sources": [
+    {
+      "url": "https://www.24a11y.com/2026/24-accessibility-things-that-bring-me-joy/",
+      "title": "24 Accessibility Things That Bring Me Joy — 24 Accessibility",
+      "position": "End-of-year post by Eric Bailey, 1 December 2026. Lists 24 things in accessibility and includes a short read-time note; part of the 24 Accessibility series.",
+      "revision": "Published 2026-12-01; read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "24a11y-list",
+      "text": "Eric Bailey published \"24 Accessibility Things That Bring Me Joy\" on 1 December 2026. The post says the end-of-year digital accessibility blog is back and describes the list as the quiet, invisible and vital work of making the web better."
+    },
+    {
+      "id": "24a11y-law",
+      "text": "The post says the European Accessibility Act has gone into effect and that ADA Title II is set to establish WCAG 2.1 AA as the legal definition of done in April 2027."
+    },
+    {
+      "id": "24a11y-platform",
+      "text": "The list points to ARIA 1.3, the inert attribute, invoker commands, headingoffset, the contrast-color() function and view transitions as platform changes to watch."
+    },
+    {
+      "id": "24a11y-community",
+      "text": "The list highlights accessibility newsletters and books, the Accessibility Compat Data project, the a11yTOConf conference, a digital accessibility practitioners webring and writing from disabled people."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.24a11y.com/2026/24-accessibility-things-that-bring-me-joy/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "24a11y-list",
+      "summary": "The page is dated 1 December 2026, by Eric Bailey, 3-minute read, and opens by saying the end-of-year digital accessibility blog is back.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "This end-of-year digital accessibility blog is back!",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://www.24a11y.com/2026/24-accessibility-things-that-bring-me-joy/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "24a11y-law",
+      "summary": "The post says the European Accessibility Act has gone into effect and that ADA Title II is set to make WCAG 2.1 AA the legal definition of done in April next year.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The post's legal statements were not checked against legislation.",
+      "quote": "The European Accessibility Act has gone into effect.",
+      "locator": "List entries"
+    },
+    {
+      "url": "https://www.24a11y.com/2026/24-accessibility-things-that-bring-me-joy/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "24a11y-law",
+      "summary": "The post says Title II of the ADA is still alive and set to make WCAG 2.1 AA the legal definition of done in April of next year.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Title II of the Americans with Disabilities Act is still alive, and set to establish meeting WCAG 2.1 AA as the legal definition of done in April of next year.",
+      "locator": "List entries"
+    },
+    {
+      "url": "https://www.24a11y.com/2026/24-accessibility-things-that-bring-me-joy/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "24a11y-platform",
+      "summary": "The list names ARIA 1.3, inert, invoker commands, headingoffset, contrast-color() and view transitions among its 24 items.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "List entries"
+    },
+    {
+      "url": "https://www.24a11y.com/2026/24-accessibility-things-that-bring-me-joy/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "24a11y-community",
+      "summary": "The list includes newsletters, books, the Accessibility Compat Data project, the a11yTOConf conference and the accessibility practitioners webring.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "My digital accessibility practitioners webring has over 100 members",
+      "locator": "List entries"
+    }
+  ],
+  "related": [
+    "a11y-project"
+  ],
+  "notes": "Eric Bailey's 24 Accessibility end-of-year post is a list of 24 people, resources, standards and platform changes that he says bring him joy. It is a short tour of the field at the end of 2026, not a research report. Among the items are the European Accessibility Act, ADA Title II, ARIA 1.3, the inert attribute, invoker commands, headingoffset, contrast-color(), view transitions, the Accessibility Compat Data project, a11yTOConf, the practitioners webring and writing from disabled people.\n\nThe record quotes the post's own statements about laws and standards; they were not checked against the primary legal or standards texts. The links in the list were not all followed for this record.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

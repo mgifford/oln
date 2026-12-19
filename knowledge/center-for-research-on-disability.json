@@ -1,0 +1,130 @@
+{
+  "id": "center-for-research-on-disability",
+  "type": "resource",
+  "title": "Center for Research on Disability: accessible disability data and statistics at the University of New Hampshire",
+  "summary": "The Center for Research on Disability is part of the University of New Hampshire Institute on Disability. Its site offers the Annual Disability Statistics Compendium, a Build Your Own Statistics tool for county and state data, a monthly nTIDE webinar on disability employment, a collection archive and training. It says its tools put more than 16 years of disability data at your fingertips and that every chart, table and trend is designed with accessibility in mind. The next State-of-the-Science Conference is on 17–18 March 2027 at the Rubell Museum in Washington, D.C.",
+  "topics": [
+    "accessibility",
+    "data-governance",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the Center for Research on Disability home page on 2026-12-18. Did not download or check the data, test the Build Your Own Statistics tool, or assess whether the site meets its accessibility commitment.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Download the 2026 compendium and check how disability is defined and measured. Test Build Your Own Statistics with a screen reader. Ask what evidence supports the claim that every chart, table and trend is designed with accessibility in mind.",
+  "sources": [
+    {
+      "url": "https://www.researchondisability.org/",
+      "title": "Center for Research on Disability — University of New Hampshire",
+      "position": "Home page. Offers the Annual Disability Statistics Compendium, Build Your Own Statistics, monthly nTIDE webinars, training and reports. Describes the center as part of the University of New Hampshire Institute on Disability and lists the 2027 State-of-the-Science Conference.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "crd-center",
+      "text": "The Center for Research on Disability is part of the University of New Hampshire Institute on Disability. Its site offers research, analysis and tools for making data on disability more accessible and actionable."
+    },
+    {
+      "id": "crd-data",
+      "text": "The site offers the Annual Disability Statistics Compendium, a Build Your Own Statistics tool for county- and state-level data visualization, a collection archive and training modules."
+    },
+    {
+      "id": "crd-accessibility",
+      "text": "The site says its tools put more than 16 years of disability data at your fingertips and that every chart, table and trend is designed with accessibility in mind."
+    },
+    {
+      "id": "crd-ntide",
+      "text": "The site hosts a monthly nTIDE webinar on national Trends in Disability Employment, aligned with the US jobs report."
+    },
+    {
+      "id": "crd-conference",
+      "text": "The next Disability Statistics State-of-the-Science Conference is scheduled for 17–18 March 2027 at the Rubell Museum in Washington, D.C., online and in person."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.researchondisability.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "crd-center",
+      "summary": "The page identifies the Center for Research on Disability at the University of New Hampshire Institute on Disability and describes its aim as trusted research, analysis and tools for disability data.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Access trusted research, analysis, and tools that make data on disability more accessible and actionable.",
+      "locator": "Home page"
+    },
+    {
+      "url": "https://www.researchondisability.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "crd-data",
+      "summary": "The home page links the 2026 Disability Statistics Compendium, Build Your Own Statistics for county- and state-level data, the collection archive and training modules.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Home page"
+    },
+    {
+      "url": "https://www.researchondisability.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "crd-accessibility",
+      "summary": "The page says its tools put more than 16 years of disability data at your fingertips and that every chart, table and trend is designed with accessibility in mind.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The accessibility claim is the site's own; no audit or AT test was seen.",
+      "quote": "Every chart, table, and trend is designed with accessibility in mind",
+      "locator": "Home page"
+    },
+    {
+      "url": "https://www.researchondisability.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "crd-ntide",
+      "summary": "The page describes nTIDE as a monthly live webinar on national Trends in Disability Employment, aligned with the US jobs report.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Monthly expert analysis of national Trends in Disability Employment (nTIDE)",
+      "locator": "nTIDE"
+    },
+    {
+      "url": "https://www.researchondisability.org/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "crd-conference",
+      "summary": "The page gives 17–18 March 2027 at the Rubell Museum, Washington D.C., online and in-person, and says it is hosted by the Center for Research on Disability at the University of New Hampshire Institute on Disability.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "March 17–18, 2027 | Rubell Museum, Washington D.C. | Online and In-Person",
+      "locator": "Event notice"
+    }
+  ],
+  "notes": "The Center for Research on Disability is part of the University of New Hampshire Institute on Disability. Its site is a data hub: the Annual Disability Statistics Compendium, a Build Your Own Statistics tool, an archive, monthly nTIDE webinars on employment data, training and conference material. The page says its tools put more than 16 years of disability data at your fingertips and that every chart, table and trend is designed with accessibility in mind.\n\nThe site also advertises the 2027 Disability Statistics State-of-the-Science Conference for 17–18 March 2027 at the Rubell Museum in Washington, D.C., online and in person. The record did not download the data, test the interactive tool or test the accessibility claim.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

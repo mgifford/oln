@@ -1,0 +1,168 @@
+{
+  "id": "system-color-study",
+  "type": "project",
+  "title": "System Color Study: testing whether CSS system colors work together",
+  "summary": "System Color Study is a repeatable, client-side study of CSS system colors across browsers, operating systems, and light, dark, forced-color and more-contrast settings. It records keyword support, resolved values and alpha-aware contrast for intended foreground and background pairs, and shares 34 saved snapshots plus a JSON dataset. The author's article reports that HighlightText on Highlight reaches only 1.98:1 contrast in Chrome dark mode on Android, and asks browser and operating-system teams to fix system colors that do not work together.",
+  "topics": [
+    "accessibility",
+    "testing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read Aaron Gustafson's article, the study page, the protocol page and the repository README on 2026-12-18. Did not run the capture page, recompute the contrast data, or inspect the repository code. No licence was found in the repository metadata read; the site's own terms were not read.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Run the capture page on a browser and OS combination missing from the 34 snapshots. Check whether the stated colour pairs behave the same in a component. Ask the author to add Linux, mobile or other builds; the study invites contributions.",
+  "sources": [
+    {
+      "url": "https://www.aaron-gustafson.com/notebook/system-colors-need-to-work-together/",
+      "title": "System Colors Need to Work Together — Aaron Gustafson",
+      "position": "Notebook entry published 9 November 2026. Reports the author's Android dark-mode contrast failure, describes the System Color Study and its pair tables, comments on the evidence, and lists requested fixes by browser and OS.",
+      "revision": "Published 2026-11-09; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://aarongustafson.github.io/system-color-study/",
+      "title": "System colors, in practice — System Color Study",
+      "position": "The live study. Explains its scope, the 34 saved snapshots, individual and paired color tables, contrast thresholds in five categories, and the starting pairs that pass normal-text AA in every recorded observation.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://aarongustafson.github.io/system-color-study/protocol.html",
+      "title": "Study protocol — System colors, in practice",
+      "position": "How observations are collected and compared: what the study is trying to learn, how to take a comparable snapshot, its limits, and what it does not claim.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://github.com/aarongustafson/system-color-study",
+      "title": "aarongustafson/system-color-study",
+      "position": "The repository. Description: \"Repeatable cross-browser study of CSS system colors, contrast, and forced palettes.\" README says it is a research page, has no runtime dependencies, external scripts, uploads or telemetry, and is not an argument against system colors.",
+      "revision": "main@46c1c70, read 2026-12-18",
+      "role": "repository"
+    }
+  ],
+  "claims": [
+    {
+      "id": "system-color-study",
+      "text": "System Color Study records CSS system-color keyword support, resolved values and alpha-aware contrast for intended foreground/background pairs across browsers, operating systems and light, dark, forced-color and more-contrast settings."
+    },
+    {
+      "id": "system-color-problem",
+      "text": "The article reports a 1.98:1 contrast for HighlightText on Highlight in Chrome dark mode on Android, failing all five WCAG contrast thresholds. It says a user had also reported trouble with a tabbed interface in Windows forced-color mode."
+    },
+    {
+      "id": "system-color-count",
+      "text": "The study page says 34 saved snapshots are shown, each measuring two requested schemes; counts are scheme observations, not independent setups."
+    },
+    {
+      "id": "system-color-recommend",
+      "text": "The study lists starting pairs that meet normal-text AA contrast in every recorded observation in each of light, dark, forced colors and more contrast. It warns that text contrast alone does not establish control boundaries, focus visibility or distinguishable states."
+    },
+    {
+      "id": "system-color-scope",
+      "text": "The study is limited to default browser and operating-system color schemes, including built-in light, dark and contrast themes, not custom user palettes. It says it is not an argument against system colors."
+    },
+    {
+      "id": "system-color-ask",
+      "text": "The article asks browser and operating-system implementers to fix bad system-color pairings and lists cases in Chrome, Edge, Firefox and Safari."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://aarongustafson.github.io/system-color-study/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "system-color-study",
+      "summary": "The study page explains that CSS system colors have jobs but the browser supplies values that change with browser, OS and user preference; the page brings together observations from real browsers.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Why this study?"
+    },
+    {
+      "url": "https://www.aaron-gustafson.com/notebook/system-colors-need-to-work-together/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "system-color-problem",
+      "summary": "The article says Chrome dark mode on Android produced HighlightText on Highlight contrast of 1.98:1, failing all five WCAG thresholds; it also mentions a user report about a tabbed interface in Windows forced-color mode.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The 1.98:1 observation is the author's single recorded case, not a claim about all Chrome or Android configurations.",
+      "quote": "The contrast was abysmal—a mere 1.98:1, failing all five contrast thresholds in the Web Content Accessibility Guidelines (WCAG).",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://aarongustafson.github.io/system-color-study/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "system-color-count",
+      "summary": "The study page says 34 snapshots are shown as saved observations comparing light, dark, forced-color and high-contrast settings; a later note says each capture measures two requested schemes and that counts are scheme observations, not independent setups.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The 34 snapshots below are saved observations.",
+      "locator": "Why this study?"
+    },
+    {
+      "url": "https://aarongustafson.github.io/system-color-study/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "system-color-recommend",
+      "summary": "The study lists starting pairs that meet normal-text AA in every recorded observation in each of four categories and warns that text contrast alone is not enough for controls, focus or states.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "These are starting points from the collected setups, not a guarantee.",
+      "quote": "Text contrast alone doesn’t establish control boundaries, focus visibility, or distinguishable states.",
+      "locator": "Which pairs held up across these captures?"
+    },
+    {
+      "url": "https://aarongustafson.github.io/system-color-study/protocol.html",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "system-color-scope",
+      "summary": "The protocol limits the study to default browser and OS schemes including built-in light, dark and contrast themes, excludes custom palettes, and says the aim is to inform rather than discourage system-color use.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "What we're trying to learn"
+    },
+    {
+      "url": "https://www.aaron-gustafson.com/notebook/system-colors-need-to-work-together/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "system-color-ask",
+      "summary": "The article asks browser and OS teams to fix unsuitable pairings and lists specific observations for Chrome, Edge, Firefox and Safari.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "I’m not asking every platform to adopt identical hues. I’m asking for the colors supplied for complementary roles to work together, without requiring authors to guess which browser’s defaults need repairing.",
+      "locator": "A request for browser and OS implementers"
+    }
+  ],
+  "notes": "The study came out of a component-building problem: CSS system colors have job-based names, but the browser supplies the actual value. The author expected paired foreground and background names to work together and found that in some contexts they did not. The fixed study compares accepted keywords, resolved values and contrast for intended pairs.\n\nIts scope is default browser and OS schemes, including built-in light, dark, forced-color and more-contrast themes, not custom palettes. The study page says 34 snapshots are saved observations, each measuring two requested schemes. It lists starting pairs that meet normal-text AA contrast in every recorded observation in each of four categories, with the warning that text contrast alone cannot establish control boundaries, focus visibility or distinguishable states. The accompanying article asks browser and OS implementers to fix mispaired default colors.\n\nNo capture was taken and no contrast value was recomputed for this record. No licence was found in the repository metadata read; that is an absence of metadata, not a statement that reuse is forbidden.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

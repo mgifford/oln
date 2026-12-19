@@ -1,0 +1,165 @@
+{
+  "id": "craig-abbott-voiceover-testing",
+  "type": "resource",
+  "title": "Automated screen reader testing with Claude Code, VoiceOver and Gherkin",
+  "summary": "Craig Abbott's October 2026 article describes a method for driving macOS VoiceOver with AppleScript from Claude Code and writing expected announcements as Gherkin scenarios. It covers required macOS permissions, VoiceOver settings, a smoke test and a repository of examples. The conclusion says the method found common issues such as missing labels, heading structure, focus handling and hidden content, but warns that Claude reads a text string from the VoiceOver API rather than the audio, is not deterministic, is VoiceOver-only and does not replace testing with people who use screen readers.",
+  "topics": [
+    "accessibility",
+    "ai",
+    "testing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read Craig Abbott's article, published 19 October 2026, and the repository metadata on 2026-12-18. Did not run Claude Code, VoiceOver or the example tests, and did not repeat the author's results.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Try the example repository on a small page and read the captured phrases rather than only the pass/fail. Compare with Guidepup for deterministic tests. Test whether the method catches problems that a static scanner misses and whether it introduces false confidence.",
+  "sources": [
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "title": "Automated screen reader testing with Claude Code, VoiceOver and Gherkin — Craig Abbott",
+      "position": "Article published 19 October 2026, 28-minute read. Gives a step-by-step method, permission and VoiceOver settings, example Gherkin scenarios, a test repository, results and a candid limitations section.",
+      "revision": "Published 2026-10-19; read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://github.com/abbott567/voiceover-testing-with-claude",
+      "title": "abbott567/voiceover-testing-with-claude",
+      "position": "The example repository named in the article. GitHub describes it as automated screen reader testing with Claude Code, VoiceOver, AppleScript and Gherkin and reports MIT. It includes a dummy sign-in page and a small server.",
+      "revision": "Read 2026-12-18",
+      "role": "repository"
+    }
+  ],
+  "claims": [
+    {
+      "id": "abbott-method",
+      "text": "The article describes driving macOS VoiceOver with AppleScript from Claude Code and writing the expected announcements as Gherkin Given/When/Then scenarios. It says VoiceOver has an AppleScript dictionary so it can be controlled from the terminal."
+    },
+    {
+      "id": "abbott-setup",
+      "text": "The method needs a Mac, Claude Code and a URL to test, plus macOS Accessibility and Automation permissions and some VoiceOver setting changes. Most setup time is for approving permissions."
+    },
+    {
+      "id": "abbott-results",
+      "text": "The author found the method good at finding common problems including missing or incorrect labels, heading structure, reading order, focus handling, hidden content being announced and decorative images that are not hidden."
+    },
+    {
+      "id": "abbott-limits",
+      "text": "The article warns that Claude reads a text string from the VoiceOver API, not the audio, so it can miss pronunciation, grammar, pauses or rhythm problems. It says the method is flaky, non-deterministic, VoiceOver-only and does not replace testing with real screen reader users; for deterministic CI tests it suggests Guidepup."
+    },
+    {
+      "id": "abbott-repo",
+      "text": "The article points to the voiceover-testing-with-claude repository, which GitHub reports is MIT-licensed and includes a dummy sign-in page and a small server."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-method",
+      "summary": "The article explains that VoiceOver on macOS can be driven by AppleScript and that Claude Code can write and run these scripts from Gherkin scenarios.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "VoiceOver on macOS has an AppleScript dictionary, and we can drive it from the terminal",
+      "locator": "Opening"
+    },
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-setup",
+      "summary": "The article lists what you need (a Mac, Claude Code, a URL, about twenty minutes), then gives steps for AppleScript control, terminal permissions, VoiceOver configuration and a smoke test.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "What you’ll need; Steps 1–4"
+    },
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-results",
+      "summary": "The conclusion lists common problems the method found: missing or incorrect labels, heading structure, reading order, focus handling, hidden content being announced and decorative images not hidden.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "The author's reported experience; not independently reproduced."
+    },
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-limits",
+      "summary": "The conclusion says Claude does not actually hear the audio; it captures a text string from the VoiceOver API and can miss pronunciation, pauses and rhythm problems. It is VoiceOver-only, not a replacement for testing with people, and non-deterministic.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Claude doesn’t actually hear anything.",
+      "locator": "Conclusion: does it work?"
+    },
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-limits",
+      "summary": "The author warns that none of this replaces testing with real people who use screen readers every day and that Claude is interpreting the Gherkin, not executing it.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "none of this replaces testing with real people who use screen readers every day",
+      "locator": "Conclusion: does it work?"
+    },
+    {
+      "url": "https://www.craigabbott.co.uk/blog/2026/automated-screen-reader-testing-with-claude-code-voiceover-and-gherkin/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-limits",
+      "summary": "The article recommends Guidepup if a truly robust and repeatable set of deterministic tests for CI is needed.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "If you want a truly robust and repeatable set of deterministic tests",
+      "locator": "Conclusion: does it work?"
+    },
+    {
+      "url": "https://github.com/abbott567/voiceover-testing-with-claude",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "abbott-repo",
+      "summary": "GitHub describes the repository as automated screen reader testing with Claude Code, VoiceOver, AppleScript and Gherkin and reports an MIT licence.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "limitations": "Repository metadata read 2026-12-18; code not run."
+    }
+  ],
+  "related": [
+    "guidepup"
+  ],
+  "notes": "Craig Abbott's article describes a lightweight way to automate some macOS VoiceOver testing. VoiceOver has an AppleScript dictionary, so Claude Code can drive it, move focus and capture the phrases VoiceOver announces. The expected phrases are written as Gherkin scenarios. The article covers permissions, VoiceOver settings, a smoke test, a script template, the test scenario vocabulary and a GitHub example repository.\n\nThe author reports it works fairly well for common problems such as missing labels, heading structure, reading order, focus and hidden content. The limitations are part of the article: Claude reads API text, not audio, so pronunciation, pauses and rhythm may be missed. It is flaky to set up, non-deterministic because Claude interprets Gherkin rather than executing test code, and VoiceOver-only. The author explicitly says it does not replace testing with people who use screen readers every day and mentions Guidepup for deterministic CI tests.\n\nThis record read the article and repository metadata but did not run the method or reproduce the findings.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ]
+}

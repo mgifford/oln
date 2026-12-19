@@ -1,0 +1,148 @@
+{
+  "id": "a11y-project",
+  "type": "project",
+  "title": "The A11Y Project: a community-driven effort to make digital accessibility easier",
+  "summary": "The A11Y Project is a community-driven site and open-source project that publishes accessibility posts, resources and a WCAG-referenced checklist. Its checklist targets many but not all WCAG A and AA concerns and says it does not guarantee accessibility. The site also explains the term a11y and hosts author spotlights. Its code is on GitHub and the repository is Apache-2.0.",
+  "topics": [
+    "accessibility",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "verification": "unverified",
+  "verification_note": "Read the A11Y Project home, about and checklist pages and the GitHub repository metadata on 2026-12-18. Did not test the checklist, check every resource link or review the site's recent activity.",
+  "captured_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "next_steps": "Use the checklist on a small site and see which items lead to clear guidance. Check whether the community and content are still active. Compare its checklist with the WCAG 2.2 success criteria.",
+  "sources": [
+    {
+      "url": "https://www.a11yproject.com/",
+      "title": "The A11Y Project",
+      "position": "Home page. Describes the A11Y Project as a community-driven effort to make digital accessibility easier; links posts, a spotlight series, resources and a checklist. Explains contribution and sponsorship paths.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.a11yproject.com/about/",
+      "title": "About — The A11Y Project",
+      "position": "About page. Explains why accessibility matters (disability, inclusion, law, opportunity), what a11y means and that the site is open source software built with Eleventy.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://www.a11yproject.com/checklist/",
+      "title": "Checklist — The A11Y Project",
+      "position": "A WCAG-referenced checklist grouped into content, global code, keyboard, images, headings, lists, controls, tables, forms, media, appearance, animation, colour contrast and mobile/touch. Says it targets many but not all Level A and AA concerns and does not guarantee accessibility.",
+      "revision": "Read 2026-12-18",
+      "role": "documentation"
+    },
+    {
+      "url": "https://github.com/a11yproject/a11yproject.com",
+      "title": "a11yproject/a11yproject.com",
+      "position": "Repository for the site. GitHub reports Apache-2.0 and describes the project as a community-driven effort to make digital accessibility easier.",
+      "revision": "Read 2026-12-18",
+      "role": "repository"
+    }
+  ],
+  "claims": [
+    {
+      "id": "a11y-project",
+      "text": "The A11Y Project is a community-driven effort to make digital accessibility easier. It publishes posts, a spotlight series, resources and a checklist."
+    },
+    {
+      "id": "a11y-project-checklist",
+      "text": "The A11Y Project checklist uses WCAG as a reference and targets many but not all level A and AA concerns. It says the checklist helps but does not guarantee accessibility, and warns against claims of perfect accessibility."
+    },
+    {
+      "id": "a11y-project-sections",
+      "text": "The checklist is grouped into content, global code, keyboard, images, headings, lists, controls, tables, forms, media (video and audio), appearance, animation, colour contrast, and mobile and touch."
+    },
+    {
+      "id": "a11y-project-open",
+      "text": "The A11Y Project says its site is open source software with code on GitHub. The repository is Apache-2.0."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.a11yproject.com/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "a11y-project",
+      "summary": "The home page describes the project as a community-driven effort to make digital accessibility easier and links its posts, resources and checklist.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "The A11Y Project is a community-driven effort to make digital accessibility easier.",
+      "locator": "Intro"
+    },
+    {
+      "url": "https://www.a11yproject.com/checklist/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "a11y-project-checklist",
+      "summary": "The checklist says it targets many but not all level A and AA concerns and that addressing its items helps but does not guarantee accessibility.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "This checklist targets many, but not all level A and AA concerns.",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://www.a11yproject.com/checklist/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "a11y-project-checklist",
+      "summary": "The page asks \"Does this checklist guarantee my site is accessible?\" and answers No; it warns against companies that promise perfect accessibility.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "Does this checklist guarantee my site is accessible? No.",
+      "locator": "Introduction"
+    },
+    {
+      "url": "https://www.a11yproject.com/checklist/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "a11y-project-sections",
+      "summary": "The table of contents lists the checklist groups from Content and Global code through Keyboard, Images, Headings, Lists, Controls, Tables, Forms, Media, Appearance, Animation, Color contrast and Mobile and touch.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "locator": "Table of Contents"
+    },
+    {
+      "url": "https://www.a11yproject.com/about/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "a11y-project-open",
+      "summary": "The About page says the site is open source software stored on GitHub and built with Eleventy. The repository metadata reports Apache-2.0.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-18",
+      "last_checked": "2026-12-18",
+      "retrieval_status": "ok",
+      "quote": "This site is Open Source software",
+      "locator": "About this site"
+    }
+  ],
+  "notes": "The A11Y Project is a long-running community site that aims to make digital accessibility easier. Its home page leads to posts, author spotlights, a resource collection and a checklist. The about page explains the abbreviation a11y and connects accessibility to disability, inclusion, law and opportunity.\n\nThe checklist is grouped into content, keyboard, images, forms, media, appearance, animation, colour contrast and other areas. It says it uses WCAG as a reference, targets many but not all level A and AA concerns, and does not guarantee that a site is accessible. The site says it is open source software; its repository is Apache-2.0.\n\nThis record did not test the checklist or review every linked resource. Its description comes from the project's own pages and repository metadata.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "read the cited pages on 2026-12-18 and drafted this pending record; did not verify it or approve publication",
+      "at": "2026-12-18"
+    }
+  ],
+  "related": [
+    "24a11y-joy"
+  ]
+}

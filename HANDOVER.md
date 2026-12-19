@@ -55,7 +55,7 @@ cd workers/mcp && npm run typecheck && npm test
 
 | Date | Handover | Lessons |
 |---|---|---|
-| 2026-12-18 | [review is optional](docs/handover/2026-12-18-review-model.md) | [human-review lessons](docs/audit/2026-12-18-human-review-lessons.md) |
+| 2026-12-18 | [review is optional](docs/handover/2026-12-18-review-model.md) | [human-review lessons](docs/audit/2026-12-18-human-review-lessons.md); [candidate-review lessons](docs/audit/2026-12-18-candidate-review-lessons.md) |
 | 2026-12-16 | [concurrent session and private notes](docs/handover/2026-12-16.md) | |
 | 2026-12-13 | [resting state](docs/handover/2026-12-13.md) | [wind-down](docs/audit/2026-12-13-wind-down-lessons.md) |
 | 2026-12-11 | [2026-12-11](docs/handover/2026-12-11.md) | |

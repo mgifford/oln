@@ -4,6 +4,8 @@ Read the 16 submitted links, fetched the pages and a few linked primary document
 checked them against OLN's inclusion rules. Twelve new pending records cover 14 of the
 16 links. One link is already covered by an existing record. One link was not recorded.
 
+Lessons: [candidate review lessons](../docs/audit/2026-12-18-candidate-review-lessons.md).
+
 Nothing here was approved, published, verified or passed through a full human review.
 All 12 records have `visibility: public`, `review_status: pending` and
 `verification: unverified`. Fetch copies and link-check JSON are in
