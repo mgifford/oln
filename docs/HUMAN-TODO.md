@@ -4,6 +4,12 @@ Things only a person can do. An agent may generate a worksheet, run the commands
 wording; it must not tick these items, supply evidence, or approve an update. The procedure is
 in `docs/SKILL-REVIEW.md`.
 
+These are optional review opportunities, not a backlog that has to be cleared. Since
+2026-12-18 a source-linked listing may be public without a recorded human review; reviewing a
+few records is an elevation, not a weekly obligation. See
+[ADR 0027](adr/0027-optional-human-review.md). Some items below still name figures from when
+the queue was treated as a milestone; those figures are historical.
+
 Open: **3 skill reviews**, the surface typing in item 4, reviewing the 30 published GovStack records and clearing `needs_review` in item 5, the Open Contracting resources in item 6, the cluster order and confidence gate in item 7, the US spelling policy in item 8, the accessible clinical authoring demonstrator in item 9, the link-check decisions in item 10, the Research Archive and MCP Dojo decisions in items 11 to 19, and the external collection review in item 20. Last written 2026-12-09 (item 20 added 2026-12-16); items 11 to 19 were numbered 10 to 18 on their own branch before it was merged with main on 2026-12-11.
 
 Reviewing without a network, for example on a flight: `docs/REVIEW-ON-FLIGHT.md`.

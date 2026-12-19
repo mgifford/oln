@@ -47,6 +47,7 @@ Cite the record page (for example https://example.org/records/<record-id>/), not
 ## Review and verification
 
 - `review_status: approved` means a person published the record; it does not mean the content was independently verified.
+- `needs_review: true` means the record is listed without a recorded full human review. Listing is a normal public state, not a queue failure or a draft.
 - `verification`: `unverified`, `partially-verified` or `verified`; read `verification_note` and evidence limitations.
 - `evidence[].stance` keeps a source position separate from OLN's reading.
 - `relations[].status`: `documented` has a claim with supporting evidence; `proposed` and `hypothesis` are not findings.

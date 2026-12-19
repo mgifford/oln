@@ -162,7 +162,9 @@ class TestReviewWorkflow(unittest.TestCase):
             self.assertIs(saved['review_history'][-1]['needs_review'], True)
             self.assertEqual(main(['--root', str(root), 'build']), 0)
             html = (root / 'site/index.html').read_text(encoding='utf-8')
-            self.assertIn('Needs review.', html)
+            self.assertIn('Not yet reviewed.', html)
+            self.assertIn('Review: not yet reviewed', html)
+            self.assertNotIn('Reviewed public knowledge', html)
             exported = json.loads((root / 'site/resources.json').read_text(encoding='utf-8'))
             items = exported if isinstance(exported, list) else exported.get('records', exported.get('resources', []))
             self.assertTrue(any(r.get('id') == 'early' and r.get('needs_review') is True
@@ -174,7 +176,8 @@ class TestReviewWorkflow(unittest.TestCase):
             self.assertIs(saved['review_history'][-1]['needs_review'], False)
             self.assertEqual(main(['--root', str(root), 'build']), 0)
             html = (root / 'site/index.html').read_text(encoding='utf-8')
-            self.assertNotIn('Needs review.', html)
+            self.assertNotIn('Not yet reviewed.', html)
+            self.assertIn('Review: human-reviewed', html)
 
     def test_needs_review_must_be_boolean(self):
         from core.validate import validate_record
@@ -233,6 +236,21 @@ class TestReviewWorkflow(unittest.TestCase):
             root = node(d, [record(id='pending')])
             self.assertEqual(main(['--root', str(root), 'review']), 0)
             self.assertEqual(main(['--root', str(root), 'review', '--strict']), 1)
+
+    def test_review_sample_is_small_and_strict_ignores_optional_review(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [
+                record(id='listed-one', review_status='approved', needs_review=True),
+                record(id='listed-two', review_status='approved', needs_review=True),
+            ])
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                status = main(['--root', str(root), 'review', '--sample', '1',
+                               '--seed', 'fixed'])
+            self.assertEqual(status, 0)
+            self.assertIn('Sample of 1 (seed', out.getvalue())
+            self.assertEqual(
+                sum(name in out.getvalue() for name in ('listed-one', 'listed-two')), 1)
+            self.assertEqual(main(['--root', str(root), 'review', '--strict']), 0)
 
     def test_validate_command_exit_codes(self):
         with tempfile.TemporaryDirectory() as d:

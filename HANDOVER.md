@@ -1,33 +1,36 @@
 # Handover
 
-The dated note is the record; this page is the entry point. The project is at rest since
-2026-12-13. Current note: [`docs/handover/2026-12-16.md`](docs/handover/2026-12-16.md); the
-resting-state figures are in [`docs/handover/2026-12-13.md`](docs/handover/2026-12-13.md).
+The dated note is the record; this page is the entry point. Current note:
+[`docs/handover/2026-12-18-review-model.md`](docs/handover/2026-12-18-review-model.md). Earlier
+notes include [`docs/handover/2026-12-16.md`](docs/handover/2026-12-16.md) and the
+[resting state](docs/handover/2026-12-13.md).
 Lessons from the whole active phase:
 [`docs/audit/2026-12-13-wind-down-lessons.md`](docs/audit/2026-12-13-wind-down-lessons.md).
 
-Read `AGENTS.md` first, then this page, then the current note, then
-[`docs/HUMAN-TODO.md`](docs/HUMAN-TODO.md). [`docs/STATUS.md`](docs/STATUS.md) holds the measured
-maturity table; it was last fully measured at `2e18fb6` on 2026-12-11, and the current note has
-newer figures where they differ.
+Read `AGENTS.md` first, then this page, then the current note. [`docs/STATUS.md`](docs/STATUS.md)
+holds the measured maturity table and has a 2026-12-18 review-model measurement.
+[`docs/HUMAN-TODO.md`](docs/HUMAN-TODO.md) lists optional review opportunities, not a queue
+that has to be cleared.
 
 ## At rest
 
 | Item | State |
 |---|---|
-| Branch | `main` at `7bc06d1`; no open pull requests |
-| Records | 172: 155 approved, 17 pending; 66 approved carry `needs_review` |
-| Tests | 636 |
-| Published site and remote MCP | both serve snapshot `6babe5d6df3a.e70db27fb7d7`; the Worker code lacks the `compact` bundle |
-| Open issues | #45 (human review queue), #7 (rolling source check) |
+| Branch | `main` at `c7f85f6`; review-model change is in the working tree (not committed) |
+| Records | 201 public approved: 89 human-reviewed, 112 listed without a recorded human review, 0 pending; 2 staged updates |
+| Tests | 657 |
+| Published site and remote MCP | not checked on 2026-12-18; the 2026-12-16 note found the deployed Worker behind the shared contract |
+| Open issues | #45 (older human-review issue; review is optional under ADR 0027), #7 (rolling source check) |
 | Scheduled checks | link check and source check, Mondays; GitHub stops them after 60 days without repository activity |
 
 ## Most important
 
-1. **Clear the human review queue.** A model must not approve records or evidence, or tick a
-   human task. See the current note and `docs/HUMAN-TODO.md`.
-2. **Redeploy and verify the Worker** so it serves the current contract.
-3. **Decide the clean-up** listed in the current note: merged branches, worktrees, and private
+1. **Review and commit the pending review-model change.** Human review is now optional; do
+   not ask the owner to clear all 112 unreviewed listings. A model still must not approve or
+   tick a human task. See ADR 0027 and the current note.
+2. **Review a few records only if useful:** `python3 scripts/oln.py review --sample 5`.
+3. **Redeploy and verify the Worker** if it is still behind the shared contract.
+4. **Decide the clean-up** listed in the current note: merged branches, worktrees, and private
    note paths in public docs.
 
 ## Start here
@@ -53,6 +56,7 @@ cd workers/mcp && npm run typecheck && npm test
 
 | Date | Handover | Lessons |
 |---|---|---|
+| 2026-12-18 | [review is optional](docs/handover/2026-12-18-review-model.md) | |
 | 2026-12-16 | [concurrent session and private notes](docs/handover/2026-12-16.md) | |
 | 2026-12-13 | [resting state](docs/handover/2026-12-13.md) | [wind-down](docs/audit/2026-12-13-wind-down-lessons.md) |
 | 2026-12-11 | [2026-12-11](docs/handover/2026-12-11.md) | |

@@ -211,7 +211,8 @@
         "pending",
         "approved",
         "rejected"
-      ]
+      ],
+      "description": "Publication decision: approved means a person approved the record for public listing. It does not mean the content was reviewed or verified; needs_review records that distinction."
     },
     "language": {
       "type": "string"
@@ -477,7 +478,7 @@
           },
           "needs_review": {
             "type": "boolean",
-            "description": "True when this decision published the record before the full review; false when a later approval cleared the label."
+            "description": "True when this decision listed the record without recording a full human review; false when a later approval recorded that review. Review is optional and never verification."
           }
         }
       }
@@ -535,7 +536,7 @@
     },
     "needs_review": {
       "type": "boolean",
-      "description": "True when the maintainer published the record before the full review in GOVERNANCE (source, summary, licence and sharing checks). Set by approve --needs-review and cleared by approving again without it. Exported and shown on the page; it says nothing about verification."
+      "description": "True when the record is publicly listed without a recorded full human review in GOVERNANCE (source, summary, licence and sharing checks). Set by approve --needs-review and cleared by approving again without it. Listing is a normal public state, not a queue failure or a draft. Exported and shown on the page; it says nothing about verification."
     },
     "summary_status": {
       "type": "string",

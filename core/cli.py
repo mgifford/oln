@@ -2,7 +2,7 @@
 
 Kept import-safe (no work at import time) so tests can call main() directly.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, random, re, sys
 from pathlib import Path
 
 from .model import (ROOT, ID_RE, TYPES, iter_records, normalise_url,
@@ -251,11 +251,13 @@ def _publish_records(root, ids, args):
         return 2
     if not args.yes:
         if len(ids) == 1:
-            prompt = ('Publish before the full review, labelled "Needs review" [yes/no]: '
+            prompt = ('Publish as a listing without a full human review, labelled '
+                      '"Not yet reviewed" [yes/no]: '
                       if getattr(args, 'needs_review', False) else
                       'Confirm source, accuracy, licensing and public sharing review [yes/no]: ')
         else:
-            label = ' as "Needs review"' if getattr(args, 'needs_review', False) else ''
+            label = ' as a listing (not yet reviewed)' \
+                if getattr(args, 'needs_review', False) else ''
             print(f'Publishing {len(ids)} records{label}:')
             for record_id, _path, _record, _warnings in prepared:
                 print(f'  {record_id}')
@@ -277,7 +279,7 @@ def _publish_records(root, ids, args):
         write_record(path, record)
         for message in warnings:
             print(f'warning: {message}', file=sys.stderr)
-        label = ' (published as needing review)' if record.get('needs_review') else ''
+        label = ' (listed; not yet reviewed)' if record.get('needs_review') else ''
         print(f'Approved {record_id}{label}.')
     return 0
 
@@ -291,15 +293,34 @@ def cmd_review(root, args):
     needing = [(p, r) for p, r, _e in iter_records(root)
                if isinstance(r, dict) and r.get('review_status') == 'approved'
                and r.get('needs_review') is True]
-    if not pending and not updates and not needing:
-        print('No review debt: nothing unpublished, nothing staged, nothing labelled '
-              '"Needs review".')
-        return 0
-    print(f'Review debt: {len(needing)} published as "Needs review", '
-          f'{len(pending)} unpublished, {len(updates)} staged update(s).')
+    print(f'Review status: {len(needing)} listed without a recorded human review '
+          f'(optional); {len(pending)} unpublished; '
+          f'{len(updates)} staged update(s) awaiting a decision.')
     if needing:
-        print('Published as needing review:')
-        print('  ' + ', '.join(sorted(str(r.get('id', '')) for _p, r in needing)))
+        print('Reviewing them is optional. Listing does not require a review or a cleared '
+              'queue.')
+        if getattr(args, 'all', False):
+            print('Listed without a recorded human review:')
+            print('  ' + ', '.join(sorted(str(r.get('id', '')) for _p, r in needing)))
+        sample = getattr(args, 'sample', 0)
+        if sample:
+            if sample < 1:
+                print('error: --sample must be a positive integer', file=sys.stderr)
+                return 2
+            chosen = sorted(needing, key=lambda item: str(item[1].get('id', '')))
+            seed = getattr(args, 'seed', '') or today()
+            count = min(sample, len(chosen))
+            chosen = random.Random(seed).sample(chosen, count)
+            print(f'Sample of {count} (seed {seed!r}):')
+            for _path, record in chosen:
+                sources = len(record.get('sources') or [])
+                date = record.get('captured_at') or 'undated'
+                print(f'- {record.get("id", "")}: {record.get("title", "")} '
+                      f'[{record.get("type", "record")}, {sources} source(s), '
+                      f'captured {date}]')
+        elif not getattr(args, 'all', False):
+            print('  python3 scripts/oln.py review --sample 5   # read a few, opt in')
+            print('  python3 scripts/oln.py review --all         # list every id')
     if pending:
         print(f'{len(pending)} public record(s) pending review:')
         for _path, record in pending:
@@ -319,10 +340,15 @@ def cmd_review(root, args):
                   f' (from {update.get("origin", "unknown")})')
             for line in describe(update, record):
                 print(f'    {line}')
-    print('\nApprove a record with: python3 scripts/oln.py approve <id>')
+    if needing:
+        print('\nRecord a full human review with: python3 scripts/oln.py approve <id> '
+              '--reviewer "<name>" --note "what you checked"')
+        print('That clears the "not yet reviewed" label; it does not mark the record verified.')
+    elif pending:
+        print('\nApprove a record with: python3 scripts/oln.py approve <id>')
     if updates:
         print('Apply a staged update with: python3 scripts/oln.py approve <id> --update')
-    return 1 if args.strict else 0
+    return 1 if args.strict and (pending or updates) else 0
 
 
 def cmd_review_log(root, args):
@@ -358,7 +384,7 @@ def cmd_review_log(root, args):
     for name in sorted(set(counts) - set(REVIEW_CLASSES)):
         print(f'  {name:18} {counts[name]}')
     if unread:
-        print(f'  {len(unread)} record(s) among these still labelled "Needs review"')
+        print(f'  {len(unread)} record(s) among these still without a recorded human review')
     entries.sort(reverse=True)
     shown = entries[:max(args.limit, 0)]
     print(f'\nMost recent {len(shown)} of {len(entries)}:')
@@ -1803,8 +1829,17 @@ def build_parser():
     review_packet.add_argument('--include-prior', action='store_true',
                                help='include an earlier review note')
 
-    review = sub.add_parser('review', help='list public records pending review')
-    review.add_argument('--strict', action='store_true', help='exit 1 when anything is pending')
+    review = sub.add_parser('review',
+                            help='show optional human-review opportunities and pending decisions')
+    review.add_argument('--strict', action='store_true',
+                        help='exit 1 only when unpublished records or staged updates await a '
+                             'decision; optional human review does not count')
+    review.add_argument('--all', action='store_true',
+                        help='list every record without a recorded human review')
+    review.add_argument('--sample', type=int, default=0, metavar='N',
+                        help='show N unreviewed records worth considering')
+    review.add_argument('--seed', default='',
+                        help='with --sample, the seed for a repeatable selection (default: date)')
 
     review_log = sub.add_parser('review-log', help='review decisions by class, for sampling')
     review_log.add_argument('--class', dest='review_class', choices=REVIEW_CLASSES,

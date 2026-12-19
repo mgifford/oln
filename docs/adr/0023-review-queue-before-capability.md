@@ -3,6 +3,10 @@
 Date: 2026-12-05
 Status: accepted (owner decision, 2026-12-05); narrowed by the amendment below
 
+The review-queue milestone and the intake cap below are superseded by
+[ADR 0027](0027-optional-human-review.md): listing is the default and full human review is
+optional. This decision is otherwise kept as written.
+
 ## Context
 
 Two current documents say different things about what comes next.

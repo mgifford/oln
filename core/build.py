@@ -216,6 +216,8 @@ CSS = TOKENS_CSS + (
     '.record-main img{max-width:100%;height:auto;border-radius:.7rem}'
     '.needs-review{border:2px solid var(--warn-text);background:var(--warn);'
     'color:var(--warn-text);border-radius:.6rem;padding:.7rem .9rem}'
+    '.review-note{border:1px solid var(--line);background:var(--soft);'
+    'color:var(--text);border-radius:.6rem;padding:.7rem .9rem}'
     '.library,.library *{min-width:0}'
     '.library,.library h2,.library h3,.library p,.library a,.library li,'
     '.record-list,.record-list li,.record-list a{overflow-wrap:anywhere}'
@@ -616,7 +618,8 @@ def _footer(cfg, current, preview, prefix, repo, note):
 
 
 AUDIENCE_NOTE = {
-    'public': 'Reviewed public knowledge. Open questions are not established findings.',
+    'public': 'Public knowledge. Records show whether a person has reviewed them; open '
+              'questions are not established findings.',
     'team': 'Team view: includes team-scoped records. Not for public distribution.',
     'private': 'Private view: includes private records. Never publish this directory.',
 }
@@ -812,14 +815,25 @@ def _neighborhood_html(data, prefix, sub, record_base=None):
     return ''.join(parts)
 
 
-NEEDS_REVIEW_NOTE = ('Published at the maintainer\'s request before a full review of its '
-                     'sources, summary and sharing. Treat it as a draft.')
+NEEDS_REVIEW_NOTE = ('This source-linked listing was published without a full human review '
+                     'of its sources, summary, licensing and sharing. Its sources are shown '
+                     'so a reader can judge it; it is not verified.')
 
 
-def _needs_review_html(r):
+def _review_label(r):
+    """Public-facing review state. Separate from publication and from verification."""
+    if r.get('review_status') != 'approved':
+        return 'not published'
+    if r.get('needs_review') is True:
+        return 'not yet reviewed'
+    return 'human-reviewed'
+
+
+def _review_note_html(r):
     if r.get('needs_review') is not True or r.get('review_status') != 'approved':
         return ''
-    return f'<p class="meta needs-review"><strong>Needs review.</strong> {NEEDS_REVIEW_NOTE}</p>'
+    return (f'<p class="meta review-note"><strong>Not yet reviewed.</strong> '
+            f'{NEEDS_REVIEW_NOTE}</p>')
 
 
 def _record_href(prefix, record_id, record_base=None):
@@ -835,7 +849,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
 
     head, sub = f'h{level}', f'h{level + 1}'
     verification = r.get('verification', 'unverified')
-    meta = [f'Type: {esc(r["type"])}', f'Status: {esc(r["review_status"])}',
+    meta = [f'Type: {esc(r["type"])}', f'Review: {esc(_review_label(r))}',
             f'Verification: {esc(verification.replace("-", " "))}']
     if r.get('relationship'):
         meta.append(f'Relationship: {esc(r["relationship"])}')
@@ -904,7 +918,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         return (f'<article id="{esc(r["id"])}" data-type="{esc(r["type"])}">'
                 f'<{head}><a href="{href}">{esc(r["title"])}</a></{head}>'
                 f'<p class="meta">{". ".join(card_meta)}.</p>'
-                f'{_needs_review_html(r)}'
+                f'{_review_note_html(r)}'
                 f'<p>{esc(r["summary"])}</p>{topics}'
                 f'<p class="meta"><a href="{href}">Read the record</a></p>'
                 '</article>')
@@ -1110,7 +1124,7 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
             f'<p class="meta">{". ".join(meta)}.</p>'
             + (f'<p class="meta"><a href="{prefix}records/{esc(r["id"])}/">Permanent page</a></p>'
                if record_base is None else '')
-            + f'{superseded}{_needs_review_html(r)}'
+            + f'{superseded}{_review_note_html(r)}'
             f'<p>{esc(r["summary"])}</p>{notes}{provenance}{figures}{topics}{related}{supersedes_html}'
             f'{_neighborhood_html(neighborhood, prefix, sub, record_base=record_base)}'
             f'<{sub}>Sources and positions</{sub}><ul>{links}</ul>'
@@ -1144,7 +1158,7 @@ def _record_markdown(cfg, record, snapshot=None):
     lines = [f'# {_md_escape(record.get("title", record["id"]))}', '']
     lines += [f'- Record: `{record["id"]}`',
               f'- Type: {_md_escape(record.get("type", ""))}',
-              f'- Review status: {_md_escape(record.get("review_status", ""))}',
+              f'- Review: {_md_escape(_review_label(record))}',
               f'- Verification: {_md_escape(record.get("verification", "unverified"))}']
     if record.get('captured_at'):
         lines.append(f'- Captured: {_md_escape(record["captured_at"])}')
@@ -1247,7 +1261,7 @@ def _record_page(cfg, record, prefix, registry, events, titles, neighborhood, ed
               f'</ol></nav>')
     verification = record.get('verification', 'unverified')
     updated = record.get('updated_at') or record.get('captured_at') or ''
-    lede = (f'{esc(record.get("type", "record"))} · {esc(record.get("review_status", ""))}'
+    lede = (f'{esc(record.get("type", "record"))} · {esc(_review_label(record))}'
             f' · {esc(verification.replace("-", " "))}'
             + (f' · updated {esc(updated)}' if updated else ''))
     citation = _citation_text(cfg, record)
@@ -1397,6 +1411,8 @@ def _agents_markdown(cfg, contract, snapshot):
               '## Status semantics', '',
               '- `review_status: approved` means a person published the record. It does not '
               'mean the content was independently verified.',
+              '- `needs_review: true` means the record is listed without a recorded full human '
+              'review. That is a normal public state, not a queue failure or a draft.',
               '- `verification: unverified` means the claims were not checked beyond the '
               'recorded sources.',
               '- `verification: partially-verified` means some claims were checked; read '
@@ -1776,8 +1792,11 @@ _SEARCH_SCRIPT = """
       item.appendChild(link);
       var meta = document.createElement('p');
       meta.className = 'meta';
+      var reviewed = record.review_status === 'approved'
+        ? (record.needs_review === true ? 'not yet reviewed' : 'human-reviewed')
+        : record.review_status;
       meta.textContent = [record.type, (record.topics || []).join(', '),
-        record.updated_at || record.captured_at, record.review_status].filter(Boolean).join(' · ');
+        record.updated_at || record.captured_at, reviewed].filter(Boolean).join(' · ');
       item.appendChild(meta);
       // Explain a match with the field that contains it: a term only in the notes or a
       // source URL must not be illustrated with an unrelated summary.
@@ -2954,6 +2973,8 @@ def llms_text(cfg, rows, root=ROOT):
               '## Review and verification', '',
               '- `review_status: approved` means a person published the record; it does not '
               'mean the content was independently verified.',
+              '- `needs_review: true` means the record is listed without a recorded full human '
+              'review. Listing is a normal public state, not a queue failure or a draft.',
               '- `verification`: `unverified`, `partially-verified` or `verified`; read '
               '`verification_note` and evidence limitations.',
               '- `evidence[].stance` keeps a source position separate from OLN\'s reading.',
@@ -3047,7 +3068,7 @@ def _guide_item(record, prefix):
         + esc(str(record.get('type', 'practice')).capitalize())
         + f' | approved {esc(_approved_edition(record))}'
         + f' | verification: {esc(record.get("verification", "unverified"))}'
-        + (' | needs review' if record.get('needs_review') is True else '') + '</p>',
+        + f' | {esc(_review_label(record))}</p>',
     ]
     if record.get('summary'):
         parts.append(f'<p>{esc(record["summary"])}</p>')

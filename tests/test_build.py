@@ -129,7 +129,7 @@ class TestBuild(unittest.TestCase):
             html = (root / 'site/index.html').read_text(encoding='utf-8')
             self.assertIn('2 records', html)
             self.assertIn('tabindex="-1"', html)
-            self.assertIn('Type: resource. Status: approved.', html)
+            self.assertIn('Type: resource. Review: human-reviewed.', html)
             self.assertIn('Relationship: contextual-difference', html)
             self.assertIn('<section data-type="resource"><h2>Resources</h2>', html)
             self.assertIn('<section data-type="question"><h2>Questions</h2>', html)

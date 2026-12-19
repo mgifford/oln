@@ -34,6 +34,12 @@ Needs review), 656 tests, 2 staged updates, two registered collections
 with 94 and 8 observed upstream entries. The older rows above are the 2026-12-11 measurement
 and are kept as history where they are not refreshed.
 
+Review model, measured 2026-12-18 at `c7f85f6` after ADR 0027: 201 public approved records,
+89 human-reviewed, 112 listed without a recorded human review, 0 unpublished, 2 staged
+updates, 657 tests. Listing is the normal public state; review is optional and is recorded
+separately from verification. Full review is no longer treated as a queue that has to reach
+zero.
+
 ## Capability maturity
 
 Maturity only. Architectural alignment, limitations and recommended action are in
@@ -52,6 +58,7 @@ Maturity only. Architectural alignment, limitations and recommended action are i
 | Link checking | Implemented, tested, weekly |
 | Source titles | Implemented, tested, used (296 unique URLs in approved records) |
 | Verification and evidence | Implemented, tested; verification recorded on 89 approved records (18 partially verified), evidence on 77 approved records |
+| Human review | Optional elevation (ADR 0027): `review --sample N` offers a small reading list; `review --all` lists every unreviewed id; `review --strict` counts only unpublished records and staged updates. 112 of 201 public records are listed without a recorded human review. No obligation to clear them; approval and verification remain separate |
 | Question lifecycle | Implemented and tested, 20 questions (20 approved); the 12 GovStack questions remain open |
 | Experiments | Implemented and tested, 2 experiments (both approved) |
 | Reflection inventory | Implemented, deterministic, no synthesis; weekly practice in `docs/REFLECTION.md` |

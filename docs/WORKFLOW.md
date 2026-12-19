@@ -37,9 +37,10 @@ python3 scripts/oln.py approve <record-id> --reviewer "Mike Gifford" \
 
 Steps 1 and 3 are the only ones that touch data; step 4 is the same gate as everything else.
 
-To publish a record before the full review, add `--needs-review` to `approve`. The page then
-says "Needs review" until you approve the record again without the flag. See
-`governance/GOVERNANCE.md`.
+To publish a record as a listing before a full review, add `--needs-review` to `approve`.
+The page says "Not yet reviewed" until you approve the record again without the flag.
+That is a normal public state, not a draft or a debt; see
+`docs/adr/0027-optional-human-review.md`.
 
 ## The draft format
 
@@ -175,11 +176,18 @@ Editing a record by hand is still allowed, but it changes the base hash: any sta
 prepared before the edit becomes stale and has to be re-staged. That is the intended cost of
 keeping the published version usable.
 
-## Reviewing in batches
+## Listing and reviewing
 
-Reviewing every change one at a time does not scale, and the gate is not there to make each URL
-correction a separate decision. It exists so that publication, licensing and claims are decided
-by a person. `approve` therefore takes more than one target:
+Listing and reviewing are different acts. A **listing** is a public record with sources and
+positions: useful to find and cite, but not a claim that someone checked it in depth. A
+**human-reviewed** record has a later decision recording that its sources, summary, licensing
+and sharing were checked. Publishing still needs a person; having a full review recorded does
+not. See `docs/adr/0027-optional-human-review.md`.
+
+Review is optional. One person can keep adding sources at the rate they arrive without
+acquiring a queue that must be cleared. Reviewing a few records is an elevation; it is not a
+condition for keeping the rest. `approve` takes more than one target because publication is
+often a batch:
 
 ```sh
 python3 scripts/oln.py approve --staged --reviewer "You" --note "Five link corrections"
@@ -189,7 +197,20 @@ python3 scripts/oln.py approve record-a record-b record-c --needs-review \
 
 Both forms print the list and ask once. Batching does not change what the decision means: the
 reviewer's name and note go into every `review_history` entry, and a batch note should say what
-the batch was, not imply that every item was read.
+the batch was, not imply that every item was read. A batch published with `--needs-review`
+stays listed without a full review until someone reviews it.
+
+To record a full review when you have read the source, approve the record again without the
+flag:
+
+```sh
+python3 scripts/oln.py approve <record-id> --reviewer "You" \
+  --note "Read the linked source; summary, licence and sharing checked"
+```
+
+The wording does not change. The decision records who, when and what was checked in
+`review_history`, and clears the "not yet reviewed" label. It does not set `verification` or
+make the record a finding.
 
 What still deserves a per-item read:
 
@@ -199,13 +220,20 @@ What still deserves a per-item read:
 
 Record what kind of decision it was with `--class`: `mechanical`, `batch-publication`,
 `editorial` or `full` (the default). Then `python3 scripts/oln.py review-log --class mechanical`
-lists those decisions with the note and whether the record is still labelled "Needs review", so
+lists those decisions with the note and whether the record is still labelled "not yet reviewed", so
 a sample can be read later instead of everything now.
 
-Everything else can be published with `needs_review` and read later. That label is a statement
-to readers and agents that the checks are not done, not a queue failure. `review` reports the
-debt — how many records are published as needing review, how many are unpublished, and how many
-updates are staged — and `doctor` counts it.
+Everything else can be listed with `needs_review` and read later. That label is a statement to
+readers and agents that a full human review is not recorded; it is not a queue failure.
+
+```sh
+python3 scripts/oln.py review --sample 5   # a few unreviewed records to consider
+python3 scripts/oln.py review --all        # every unreviewed id
+python3 scripts/oln.py review --strict     # exit 1 only for an unpublished record or staged update
+```
+
+`review` reports unreviewed listings as optional. The decisions that really wait on a person
+are unpublished public records and staged updates; `review --strict` counts only those.
 
 ## Reviewing a skill record
 

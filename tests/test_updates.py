@@ -246,7 +246,7 @@ class TestApplyingUpdates(unittest.TestCase):
             self.assertEqual(load_update(root, 'platform-list')['status'], 'applied')
             self.assertEqual(load_update(root, 'second-list')['status'], 'applied')
 
-    def test_review_reports_the_debt(self):
+    def test_review_reports_optional_unreviewed_listings(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='first-record', review_status='pending',
                                    sources=[{'url': 'https://example.org/a',
@@ -256,7 +256,12 @@ class TestApplyingUpdates(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 status = main(['--root', str(root), 'review'])
             self.assertEqual(status, 0)
-            self.assertIn('Review debt: 1 published as "Needs review"', out.getvalue())
+            self.assertIn('Review status: 1 listed without a recorded human review', out.getvalue())
+            self.assertIn('Reviewing them is optional', out.getvalue())
+            self.assertIn('review --sample 5', out.getvalue())
+            self.assertNotIn('first-record', out.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                main(['--root', str(root), 'review', '--all'])
             self.assertIn('first-record', out.getvalue())
 
     def test_review_class_is_recorded_and_listed(self):

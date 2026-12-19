@@ -1,7 +1,8 @@
 # Working in this repository
 
-Open Learning Network (OLN) is a review-gated knowledge node: JSON records in `knowledge/`,
-a static site in `site/`, no server and no runtime AI. Read this before changing anything.
+Open Learning Network (OLN) is a public knowledge node with a publication gate: JSON records
+in `knowledge/`, a static site in `site/`, no server and no runtime AI. Read this before
+changing anything.
 
 ## If you also work in ai-home
 
@@ -39,6 +40,9 @@ python3 scripts/oln.py doctor            # counts and warnings
 
 - **Nothing is published by writing a file.** A record is public only with
   `visibility: public` and `review_status: approved`. New records start `pending`.
+- **Listing is not review.** A public record with `needs_review: true` is a source-linked
+  listing without a recorded full human review. That is a normal state, not a draft or a debt;
+  do not press the owner to clear it. Review is optional and is recorded by a person (ADR 0027).
 - **Approved records are immutable.** Change one through `knowledge/updates/<id>.json`
   (`python3 scripts/oln.py approve <id> --update`), never by editing the record.
 - **Evidence comes from a source.** Never invent a URL, quote, date, author, licence or result.
