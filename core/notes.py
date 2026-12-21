@@ -27,8 +27,9 @@ from pathlib import Path
 from .model import (ID_RE, banned_host, contact_hits, record_file, safe_url, slug,
                     today, write_record)
 
-KEY_RE = re.compile(r'^(?P<key>[a-z_]+):\s*(?P<value>.*)$')
+KEY_RE = re.compile(r'^(?P<key>[a-z_][a-z_0-9]*):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
+              'public_title', 'public_id', 'public_context',
               'topics', 'event', 'series', 'handoff', 'handoff_sha256')
 PUBLIC_SECTION = 'Public notes'
 SKELETON = """## Context
@@ -169,6 +170,12 @@ def promote(root, draft_id, cfg=None):
     draft = read_draft(root, draft_id, cfg)
     meta = draft['meta']
     errors = []
+    linked = bool(meta.get('handoff') or meta.get('handoff_sha256'))
+    title = meta.get('public_title') or draft['title']
+    if linked and not meta.get('public_title'):
+        errors.append('set public_title above ## Context to keep the handoff heading private')
+    if meta.get('series') and not ID_RE.fullmatch(meta['series']):
+        errors.append('series must match [a-z0-9][a-z0-9-]*')
     if not draft['title'].strip():
         errors.append('draft has no title')
     summary = (meta.get('public_summary') or '').strip()
@@ -182,14 +189,15 @@ def promote(root, draft_id, cfg=None):
         errors.append('these domains are not linked from this node: ' + ', '.join(banned))
     if meta.get('published_as'):
         errors.append(f'already promoted as {meta["published_as"]!r}')
-    public_bits = ' '.join(str(meta.get(key, '')) for key in ('public_summary',)) + ' ' + public_section(draft['body'])
+    public_bits = ' '.join((title, summary, meta.get('public_context', ''),
+                            public_section(draft['body'])))
     if contact_hits(public_bits):
         errors.append('the public text looks like it contains an email address or phone '
                       'number; remove contact details before promoting')
     if meta.get('public_notes'):
         errors.append('use a "## Public notes" section in the draft instead of a '
                       'public_notes field, so the text is kept')
-    record_id = meta.get('public_id') or meta.get('id') or slug(draft['title'])
+    record_id = meta.get('public_id') or (slug(title) if linked else meta.get('id') or slug(title))
     if not ID_RE.fullmatch(record_id):
         errors.append(f'{record_id!r} is not a valid record id')
     existing_path = record_file(root, record_id)
@@ -205,7 +213,9 @@ def promote(root, draft_id, cfg=None):
     if existing:
         # A published record is never rewritten by a draft: stage a reviewable update.
         from . import updates as update_store
-        fields = {'title': draft['title'], 'summary': summary}
+        fields = {'title': title, 'summary': summary}
+        if meta.get('public_context'):
+            fields['context'] = meta['public_context']
         if meta.get('topics'):
             fields['topics'] = meta['topics']
         if meta.get('event'):
@@ -220,7 +230,7 @@ def promote(root, draft_id, cfg=None):
         recorded = {source.get('url') for source in existing.get('sources') or []}
         add_sources = [{'url': url} for url in sources if url not in recorded]
         update_store.stage(root, record_id, add_sources=add_sources, set_fields=fields,
-                           origin=f'draft: {draft_id}')
+                           origin='handoff draft' if linked else f'draft: {draft_id}')
         meta['published_as'] = record_id
         draft_file(root, draft_id, cfg).write_text(render_draft(draft), encoding='utf-8')
         return record_id, []
@@ -228,7 +238,7 @@ def promote(root, draft_id, cfg=None):
     record = {
         'id': record_id,
         'type': meta.get('type', 'lesson'),
-        'title': draft['title'],
+        'title': title,
         'summary': summary,
         'topics': meta['topics'],
         'visibility': 'public',
@@ -237,6 +247,8 @@ def promote(root, draft_id, cfg=None):
         'sources': [{'url': url} for url in sources],
         'evidence': [],
     }
+    if meta.get('public_context'):
+        record['context'] = meta['public_context']
     if meta.get('relationship'):
         record['relationship'] = meta['relationship']
     notes = public_section(draft['body'])

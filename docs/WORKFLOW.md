@@ -9,7 +9,7 @@ detailed local note  ──promote──▶  public record (pending)  ──appr
 ```
 
 The public record is a **reduction**, not a copy. `promote` refuses to run until you write
-`public_summary`, and it never copies the body of the note. That is the no-redundancy rule:
+`public_summary`, and the only body section it copies is `## Public notes`. That is the no-redundancy rule:
 one document holds the detail, one holds the claim, and the link runs only from private to
 public, so a published file never points at a private path.
 
@@ -110,9 +110,20 @@ Two approved records carry this problem most heavily — `gdhf-2026-exhibit-lead
 
 ## Where the detail lives
 
-`local/drafts/` is the default. If you keep the fuller version in a private repository such
-as `ai-home`, put a pointer in the draft body (`Handoff: ai-home/handoffs/... 2026-11-27`)
-rather than copying it. The public record never carries that pointer.
+For a private session checkpoint, use `draft --from-handoff PATH`.
+The path and hash stay in the local draft. Enter these fields above the first
+second-level heading, one per line.
+
+- `public_title:` is required for linked drafts, including older ones. An explicit
+  title on the draft command fills it in. Without one, the inferred heading remains local.
+- `public_id:` optionally chooses a public ID. Linked drafts otherwise derive it from
+  the public title. Check for an existing approved ID, which stages an update instead.
+- `public_context:` optionally supplies the record's context. The private `## Context`
+  section stays local. Write a separate description that is safe to share.
+- `series:` optionally groups the record into a guide. Use a lowercase ID such as
+  `working-with-ai`. No series is inferred from a private reflection.
+
+Review the title, ID, sources, topics, other metadata and public text before promotion.
 
 Do not put in a draft's `public_summary` anything that names a patient, a participant, a
 colleague or an unannounced partner. If the learning only exists because of a private

@@ -799,6 +799,8 @@ def cmd_draft(root, args):
                                          else getattr(args, 'event', '') or current_event(root)))
     if handoff:
         draft = read_draft(root, draft_id, cfg)
+        if (args.title or '').strip():
+            draft['meta']['public_title'] = title
         draft['meta']['handoff'] = str(handoff[0])
         draft['meta']['handoff_sha256'] = handoff[1]
         draft['body'] = (f'Handoff: {handoff[0]}\nsha256: {handoff[1]}\n\n'
@@ -807,9 +809,11 @@ def cmd_draft(root, args):
     print(f'Created local draft {path.relative_to(root)} (not public, not committed).')
     if handoff:
         print(f'Linked handoff {handoff[0]} (sha256 {handoff[1]}).')
-        print('The handoff stays private; only the summary you write is ever promoted.')
+        print('The handoff stays local. Check public_title before promotion.')
+        if not draft['meta'].get('public_title'):
+            print('Add public_title: above ## Context in the draft before promoting.')
     print('Fill in the detail, then promote the parts that are safe to publish.')
-    print('Only public_summary and a "## Public notes" section are copied when you promote.')
+    print('Review the title, metadata, public_summary and ## Public notes before promotion.')
     return 0
 
 
@@ -1886,7 +1890,7 @@ def build_parser():
     draft = sub.add_parser('draft', help='start a detailed local (private) note')
     draft.add_argument('title', nargs='?', default='')
     draft.add_argument('--from-handoff', default='',
-                       help='point at a private handoff; only a pointer and hash are stored')
+                       help='link a private handoff locally, with an optional explicit public title')
     draft.add_argument('--source', action='append', default=[])
     draft.add_argument('--topic', action='append', default=[])
     draft.add_argument('--type', default='lesson', choices=TYPES)
