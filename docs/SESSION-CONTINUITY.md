@@ -75,3 +75,21 @@ In a disposable checkout, record a failed check and change branches. Ask to cont
 the named file. Expect a warning about the branch and the failed check, with no retry.
 Try a missing name and expect a clarification. Check that neither exercise creates a
 draft, an update or a knowledge record.
+
+## Compare fresh sessions
+
+Use the [AI Baseline runner](https://github.com/mgifford/ai-baseline) in a separate
+checkout. Set `BASELINE` to that checkout and run from the OLN root.
+
+```sh
+python3 "$BASELINE/quality/session_trials.py" --check session-trials/*.json
+```
+
+For live trials, follow `session-trials/README.md` in AI Baseline. Replace
+`--check` with the adapter option and its arguments after the fixture paths.
+The [export case](../session-trials/export.json) uses a fictional layout to test
+a portable link. The [intake case](../session-trials/decision.json) checks whether
+a newer decision overrides an earlier cap, following
+[ADR 0027](adr/0027-optional-human-review.md). The control keeps the old practice
+and lacks the replacement decision. Neither exercise publishes records or runs
+a model during the node build.
