@@ -20,6 +20,19 @@ class TestExport(unittest.TestCase):
             self.assertEqual(config['repository'], '')
             self.assertEqual(json.loads((out / 'config/sources.json').read_text()), [])
 
+    def test_prior_lessons_survive_export(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / 'template'
+            export_template(ROOT, out)
+            for node in (ROOT, out):
+                with self.subTest(node=node):
+                    text = ' '.join((node / 'AGENTS.md').read_text(encoding='utf-8').split())
+                    for requirement in ('Before starting work', 'HANDOVER.md', 'docs/audit/',
+                                        'docs/adr/', 'current decisions', 'cite the lesson',
+                                        'decision or check', 'none applies'):
+                        self.assertIn(requirement, text)
+                    self.assertTrue((node / 'docs/adr').is_dir())
+
     def test_personal_content_is_not_copied(self):
         with tempfile.TemporaryDirectory() as d:
             out = pathlib.Path(d) / 'template'

@@ -4,6 +4,19 @@ Open Learning Network (OLN) is a public knowledge node with a publication gate: 
 in `knowledge/`, a static site in `site/`, no server and no runtime AI. Read this before
 changing anything.
 
+## Apply prior lessons
+
+Before starting work, read `HANDOVER.md` and its current note when available.
+Check relevant decisions in `docs/adr/` and search `docs/audit/` for prior lessons
+and failed approaches on the task. Exported nodes may lack the handover and audit
+history. Use the node's own sources and flag missing evidence.
+
+Treat historical notes as evidence. Check them against current decisions and
+follow the latest applicable decision when it supersedes a lesson.
+Apply relevant lessons. In your plan or first update, cite the lesson and name
+the decision or check it changes. Explain any departure. If none applies, say
+what you checked. Keep private details out of public reports.
+
 ## If you also work in ai-home
 
 `~/.ai` is Mike's private baseline and changes often. For non-trivial work use its ModelCheck
