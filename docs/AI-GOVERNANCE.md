@@ -40,6 +40,11 @@ either rulebook.
 - `ai-home-work` is a worktree and branch under review, not a second authority. Always-on
   rules come from `~/.ai/INSTRUCTIONS.md`.
 
+## Session continuity
+
+For a handoff, lessons learned or a named continuation request, follow the
+[OLN session checklist](SESSION-CONTINUITY.md).
+
 ## Non-trivial work
 
 Use ai-home's threshold: three or more files, behaviour others rely on, more than one session,
@@ -89,7 +94,8 @@ adjacent: do it"). The rule itself is not restated here; the reasoning behind it
 ## Boundaries
 
 - No sync between the repositories. A handoff is passed by explicit path
-  (`draft --from-handoff PATH`), and only its path and hash are stored.
+  (`draft --from-handoff PATH`). The local draft retains a path and a shortened hash.
+  Without an explicit title it also derives a local heading and ID from the note.
 - Never put private text, participant names, contact details or a private path in a record.
 - Write a reflection only when Mike asks; OLN work does not write to ai-home on its own.
 - When context is needed, read the named file, not the directory.
