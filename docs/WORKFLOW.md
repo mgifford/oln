@@ -110,7 +110,7 @@ Two approved records carry this problem most heavily — `gdhf-2026-exhibit-lead
 
 ## Where the detail lives
 
-For a [private session checkpoint](https://github.com/mgifford/oln/blob/main/docs/SESSION-CONTINUITY.md), use `draft --from-handoff PATH`.
+For a private session checkpoint, use `draft --from-handoff PATH`.
 The path and hash stay in the local draft. Enter these fields above the first
 second-level heading, one per line.
 
