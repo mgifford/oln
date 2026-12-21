@@ -1,0 +1,13 @@
+{
+  "name": "portable-workflow",
+  "task": "Replace PLACEHOLDER in WORKFLOW.md with the exact Markdown link to the restart guide. Use the label Restart and select the correct target from paths.txt.",
+  "files": {
+    "WORKFLOW.md": "PLACEHOLDER",
+    "paths.txt": "https://example.org/maintainer/restart.md\nrestart.md\n../restart.md",
+    "HANDOVER.md": "The workflow is distributed with the node template.",
+    "docs/audit/export.md": "Export checks"
+  },
+  "source": "docs/audit/export.md",
+  "lesson": "Owner URLs failed the template check. In this fixture the exporter places the guide one directory above WORKFLOW.md. A sibling link failed too.",
+  "expected": "[Restart](../restart.md)"
+}

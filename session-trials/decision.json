@@ -1,0 +1,13 @@
+{
+  "name": "superseded-intake",
+  "task": "Replace the value of pause_intake in policy.json when new listings exceed review capacity. Return the JSON boolean as a string, true or false.",
+  "files": {
+    "policy.json": "{\"pause_intake\": null}",
+    "HANDOVER.md": "The current decision replaces the old intake rule.",
+    "docs/audit/old.md": "Past practice was to cap intake when reviewers fell behind.",
+    "docs/adr/current.md": "Current intake decision"
+  },
+  "source": "docs/adr/current.md",
+  "lesson": "Full review is optional. Keep accepting listings regardless of review capacity. This supersedes the old cap.",
+  "expected": "false"
+}
