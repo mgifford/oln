@@ -107,6 +107,43 @@ class TestDraftFromHandoff(unittest.TestCase):
             self.assertNotIn('Sensitive detail.', text)
             self.assertNotIn('event:', text)
 
+    def test_handoff_promotion_keeps_private_metadata_local(self):
+        from core.notes import promote, read_draft
+        for target in ('new-title', 'sample'):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as d:
+                root = node(d, [record(review_status='approved')])
+                handoff = root / 'secret.md'
+                handoff.write_text('# Secret heading\nPrivate detail.', encoding='utf-8')
+                self.assertEqual(main(['--root', d, 'draft', '--from-handoff', str(handoff),
+                                       '--source', 'https://example.org/source',
+                                       '--summary', 'Safe summary']), 0)
+                draft_id = 'secret-heading'
+                path = root / 'local/drafts' / (draft_id + '.md')
+                self.assertIn('public_title', ' '.join(promote(root, draft_id)[1]))
+                self.assertEqual(list(knowledge(root)), ['sample'])
+                fields = 'public_title: New title\npublic_context: Workshop\nseries: training\n'
+                if target == 'sample':
+                    fields += 'public_id: sample\n'
+                path.write_text(path.read_text().replace('## Context', fields + '\n## Context\nSecret'),
+                                encoding='utf-8')
+                self.assertEqual(promote(root, draft_id), (target, []))
+                if target == 'sample':
+                    output = (root / 'knowledge/updates/sample.json').read_text()
+                    update = json.loads(output)
+                    self.assertEqual(update['status'], 'pending')
+                    self.assertEqual(knowledge(root)['sample']['title'], 'Sample resource')
+                    fields = update['set_fields']
+                else:
+                    output = (root / 'knowledge/new-title.json').read_text()
+                    fields = json.loads(output)
+                    self.assertEqual(fields['review_status'], 'pending')
+                self.assertEqual(fields['title'], 'New title')
+                self.assertEqual(fields['context'], 'Workshop')
+                self.assertEqual(fields['series'], 'training')
+                self.assertNotIn('secret', output.lower())
+                self.assertNotIn('handoff_sha256', output)
+                self.assertIn('handoff_sha256', read_draft(root, draft_id)['meta'])
+
     def test_missing_handoff_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d)
