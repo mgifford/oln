@@ -39,6 +39,7 @@ PAGES = (
     'questions.html',
     'experiments.html',
     'lessons.html',
+    'how-oln-works.html',
     'authoring.html',
     'records/index.html',
     'records/occ-terminology-architecture/index.html',

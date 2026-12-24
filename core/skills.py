@@ -277,6 +277,10 @@ def index_body_html(cfg, records, licences=None):
              '<p>Reviewed notes about skills that other projects maintain. A sheet names the '
              'upstream source, its licence and the revision the guidance was read at. '
              'Nothing here is a package: read the sheet, then get the skill from upstream.</p>']
+    parts.append('<p class="meta">New to OLN? '
+                 '<a href="../how-oln-works.html">How OLN works</a> explains the shared '
+                 'learning commons. A skill note is a source-linked description, not an '
+                 'evaluation.</p>')
     if not records:
         parts.append('<p>No skill records yet. A record of type <code>skill</code> gets a '
                      'sheet once it is approved.</p>')

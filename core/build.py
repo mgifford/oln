@@ -271,6 +271,24 @@ CSS = TOKENS_CSS + (
     'th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:start;vertical-align:top}'
     '@media (max-width:36rem){th,td{padding:.35rem .4rem}}'
     'th{background:var(--soft)}'
+    'tbody th[scope=rowgroup]{font-weight:700}'
+    '.work-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));'
+    'gap:1rem;margin:1rem 0 1.25rem}'
+    '.work-panels>section{padding:1rem;border:1px solid var(--line);border-radius:.8rem;'
+    'background:var(--surface)}'
+    '.work-panels h3{margin:0 0 .35rem}'
+    '.work-panels p{margin:.25rem 0}'
+    '.how-cycle{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:.8rem;'
+    'background:var(--surface)}'
+    '.how-cycle svg{display:block;width:100%;height:auto}'
+    '.how-cycle .step{fill:var(--soft);stroke:var(--border);stroke-width:1.5}'
+    '.how-cycle .step-label{fill:var(--text);font-size:15px;font-weight:700}'
+    '.how-cycle .arrow{stroke:var(--border);stroke-width:2}'
+    '.how-cycle .arrow-head{fill:var(--border)}'
+    '@media (max-width:55rem){.how-cycle{display:none}}'
+    '@media (forced-colors:active){.how-cycle .step{fill:Canvas;stroke:CanvasText}'
+    '.how-cycle .step-label{fill:CanvasText}.how-cycle .arrow{stroke:CanvasText}'
+    '.how-cycle .arrow-head{fill:CanvasText}}'
     'blockquote{margin:1.5rem 0;padding:.6rem 1rem;border-inline-start:.3rem solid var(--teal);'
     'color:var(--muted)}'
     'hr{border:0;border-block-start:1px solid var(--line);margin-block:2rem}'
@@ -569,7 +587,8 @@ def _with_contents(body):
 
 def _nav(cfg, current, preview, prefix=''):
     current = NAV_GROUPS.get(current, current)
-    items = [('index.html', 'Home'), ('search.html', 'Search'),
+    items = [('index.html', 'Home'), ('how-oln-works.html', 'How OLN works'),
+             ('search.html', 'Search'),
              ('explore.html', 'Explore'), ('learning.html', 'Learning'),
              ('contribute.html', 'Contribute'), ('about.html', 'About')]
     links = ''.join(
@@ -727,7 +746,9 @@ def _about_page(cfg, preview, audience='public'):
     repo = esc(cfg.get('repository', ''))
     about = esc(cfg.get('about') or cfg.get('description', ''))
     note = esc(cfg.get('licence_note', ''))
-    links = [('api/index.html', 'MCP, API and data access',
+    links = [('how-oln-works.html', 'How OLN works',
+              'the one-minute explanation, what works today and a short walkthrough'),
+             ('api/index.html', 'MCP, API and data access',
               'read-only tools, JSON and HTML for people and agents'),
              ('governance.html', 'Governance and review',
               'review, evidence, privacy and the rules this node holds itself to')]
@@ -1347,6 +1368,8 @@ def _home_overview(cfg, guides, has_status):
             'Broader collaboration between independently governed communities, and '
             'more systematic cross-agent skill evaluation, remain goals rather than '
             'established adoption.' + status + '</p>'
+            '<p><a href="how-oln-works.html"><strong>How OLN works</strong></a> — '
+            'the one-minute explanation, what works today and how to take part.</p>'
             '<ul><li><a href="events/index.html">Learn from events and sources</a> '
             'or <a href="topics/index.html">browse by topic</a>.</li>'
             '<li><a href="learning.html">Learn by doing</a>: questions, experiments, '
@@ -1372,6 +1395,320 @@ def _home_learning():
             'source-linked learning for others to reuse, compare and challenge. '
             'It does not replace project repositories or prescribe an AI provider.</p>'
             '</section>')
+
+
+HOW_OLN_WORKS_FILE = 'config/how-oln-works.json'
+HOW_STAGES = (
+    ('available', 'Available now',
+     'Demonstrated in this public implementation. The links give examples.'),
+    ('prototype', 'Prototype or pilot',
+     'Works in a bounded test or context. The limits are named.'),
+    ('planned', 'Planned',
+     'Not implemented or demonstrated yet. Each link names the work that is planned.'),
+    ('not-objective', 'Not an objective',
+     'Something OLN does not try to do.'),
+)
+HOW_STAGE_LABELS = {key: label for key, label, _description in HOW_STAGES}
+
+
+def load_how_oln_works(root):
+    """The node's dated, reviewed capability table and worked example, if configured.
+
+    This is one source for the public "How OLN works" page: the build writes the table
+    and the page does not duplicate it by hand. A missing file means no capability
+    claims are published for this node.
+    """
+    path = Path(root) / HOW_OLN_WORKS_FILE
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        raise ValueError(f'{HOW_OLN_WORKS_FILE}: {error}') from error
+    if not isinstance(data, dict):
+        raise ValueError(f'{HOW_OLN_WORKS_FILE}: expected a JSON object')
+    for field in ('owner', 'checked_at', 'review_reference', 'review_reference_label'):
+        if not isinstance(data.get(field), str) or not data[field].strip():
+            raise ValueError(f'{HOW_OLN_WORKS_FILE}: {field} must be a non-empty string')
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', data['checked_at']):
+        raise ValueError(f'{HOW_OLN_WORKS_FILE}: checked_at must be YYYY-MM-DD')
+    capabilities = data.get('capabilities')
+    if not isinstance(capabilities, list) or not capabilities:
+        raise ValueError(f'{HOW_OLN_WORKS_FILE}: capabilities must be a non-empty list')
+    for item in capabilities:
+        if not isinstance(item, dict):
+            raise ValueError(f'{HOW_OLN_WORKS_FILE}: every capability must be an object')
+        if item.get('stage') not in HOW_STAGE_LABELS:
+            raise ValueError(f'{HOW_OLN_WORKS_FILE}: unknown stage {item.get("stage")!r}')
+        for field in ('title', 'detail'):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                raise ValueError(f'{HOW_OLN_WORKS_FILE}: capability needs a non-empty {field}')
+        links = item.get('links')
+        if not isinstance(links, list) or not links:
+            raise ValueError(f'{HOW_OLN_WORKS_FILE}: capability {item["title"]!r} needs links')
+        for link in links:
+            if not isinstance(link, dict) or not isinstance(link.get('label'), str):
+                raise ValueError(f'{HOW_OLN_WORKS_FILE}: every link needs a label')
+            if not any(isinstance(link.get(key), str) and link[key].strip()
+                       for key in ('href', 'record', 'doc')):
+                raise ValueError(f'{HOW_OLN_WORKS_FILE}: link {link["label"]!r} needs a target')
+            href = link.get('href', '')
+            if href.lower().startswith(('javascript:', 'data:')):
+                raise ValueError(f'{HOW_OLN_WORKS_FILE}: unsafe link target {href!r}')
+    return data
+
+
+def _how_link(link, rows_by_id, cfg):
+    """Resolve one configured link. Missing/non-public record targets are omitted."""
+    label = link.get('label') if isinstance(link, dict) else None
+    if not isinstance(label, str) or not label:
+        return ''
+    href = link.get('href') if isinstance(link, dict) else None
+    if not href and link.get('record'):
+        if link['record'] not in rows_by_id:
+            return ''
+        href = f'records/{link["record"]}/'
+    if not href and link.get('doc'):
+        repo = (cfg.get('repository') or '').rstrip('/')
+        if not repo:
+            return ''
+        href = f'{repo}/blob/main/{link["doc"].lstrip("/")}'
+    if not isinstance(href, str) or not href:
+        return ''
+    return f'<a href="{esc(href)}">{esc(label)}</a>'
+
+
+def _how_links(links, rows_by_id, cfg):
+    rendered = [text for text in (_how_link(link, rows_by_id, cfg) for link in links or []) if text]
+    return ' · '.join(rendered) if rendered else 'Not linked'
+
+
+def _how_cycle_svg():
+    labels = ('Source', 'Experiment', 'Reflection', 'Review', 'Reuse')
+    parts = ['<svg viewBox="0 0 628 70" focusable="false" aria-hidden="true">',
+             '<defs><marker id="how-arrow" viewBox="0 0 10 10" refX="8" refY="5" '
+             'markerWidth="6" markerHeight="6" orient="auto">'
+             '<path d="M 0 0 L 10 5 L 0 10 z" class="arrow-head"/></marker></defs>']
+    for index, label in enumerate(labels):
+        x = index * 130
+        parts.append(
+            f'<rect class="step" x="{x}" y="6" width="108" height="54" rx="12"/>'
+            f'<text class="step-label" x="{x + 54}" y="38" text-anchor="middle">'
+            f'{esc(label)}</text>')
+        if index < len(labels) - 1:
+            parts.append(
+                f'<line class="arrow" x1="{x + 108}" y1="33" x2="{x + 126}" y2="33" '
+                f'marker-end="url(#how-arrow)"/>')
+    parts.append('</svg>')
+    return ''.join(parts)
+
+
+def _how_oln_works_page(cfg, data, rows, guides, preview, audience):
+    """One shared explanation, status table and tour, generated for every node."""
+    rows_by_id = {row['id']: row for row in rows}
+    repo = (cfg.get('repository') or '').rstrip('/')
+    guide = next((g for g in guides or [] if g.get('series') == 'working-with-ai'), None)
+    guide_link = ('<a href="guides/working-with-ai/index.html">Working with AI guide</a>'
+                  if guide else '<a href="guides/index.html">learning guides</a>')
+    baseline_url = data.get('ai_baseline_url') if isinstance(data, dict) else None
+    baseline_link = (f'<a href="{esc(baseline_url)}">AI Baseline</a>'
+                     if isinstance(baseline_url, str) and baseline_url else 'AI Baseline')
+    status = ''
+    if data:
+        grouped = {key: [] for key, _label, _description in HOW_STAGES}
+        for item in data['capabilities']:
+            grouped[item['stage']].append(item)
+        sections = []
+        for key, label, description in HOW_STAGES:
+            rows_html = ''.join(
+                '<tr><th scope="row">{title}</th><td>{detail}</td>'
+                '<td>{links}</td></tr>'.format(
+                    title=esc(item['title']), detail=esc(item['detail']),
+                    links=_how_links(item['links'], rows_by_id, cfg))
+                for item in grouped[key])
+            if not rows_html:
+                rows_html = ('<tr><td colspan="3">No entries are recorded for this '
+                             'stage.</td></tr>')
+            sections.append(
+                f'<tbody><tr><th scope="rowgroup" colspan="3">{esc(label)}</th></tr>'
+                f'{rows_html}</tbody>')
+        feedback = ''
+        if repo:
+            feedback = (f' Full measurements and limits are in the '
+                        f'<a href="{esc(repo)}/blob/main/docs/STATUS.md">measured node '
+                        f'status</a>.')
+        status = (
+            '<section aria-labelledby="what-works-now">'
+            '<h2 id="what-works-now">What works now</h2>'
+            '<p>This table separates working software from adoption. The stage names '
+            'describe what has been shown, not what is hoped for.</p>'
+            '<dl class="how-stage-criteria">'
+            + ''.join(f'<dt>{esc(label)}</dt><dd>{esc(description)}</dd>'
+                      for _key, label, description in HOW_STAGES)
+            + '</dl>'
+            '<p class="meta">Status owner: {owner}. Last checked: {date}. '
+            'Review reference: <a href="{review}">{review_label}</a>.'
+            '{feedback}</p>'
+            '<div class="table-scroll" role="region" aria-labelledby="capability-caption" '
+            'tabindex="0">'
+            '<table><caption id="capability-caption">Capability status for this OLN '
+            'node</caption>'
+            '<thead><tr><th scope="col">Capability</th><th scope="col">What is true '
+            'today</th><th scope="col">Evidence or limit</th></tr></thead>'
+            '{sections}</table></div>'
+            '<p>The page is generated from <code>config/how-oln-works.json</code>. '
+            'Maintainers update that file through a pull request and normal review; '
+            'they do not edit the built page.</p>'
+            '</section>').format(
+                owner=esc(data['owner']), date=esc(data['checked_at']),
+                review=esc(data['review_reference']),
+                review_label=esc(data['review_reference_label']), feedback=feedback,
+                sections=''.join(sections))
+    else:
+        status = ('<section aria-labelledby="what-works-now">'
+                  '<h2 id="what-works-now">What works now</h2>'
+                  '<p>This node has not published a dated capability table yet.</p>'
+                  '</section>')
+
+    example = data.get('example') if data else None
+    example_html = ''
+    if isinstance(example, dict):
+        steps = []
+        for step in example.get('steps') or []:
+            record = rows_by_id.get(step.get('record'))
+            if not record:
+                continue
+            # The step's label is the record's title, so the link text describes the
+            # page that opens even without the surrounding sentence.
+            label = record.get('title', step['record'])
+            href = f'records/{step["record"]}/'
+            note = step.get('note', '')
+            steps.append(
+                f'<li><a href="{esc(href)}">{esc(label)}</a>'
+                + (f' — {esc(note)}' if note else '') + '</li>')
+        if len(steps) >= 2:
+            planned = example.get('planned') or {}
+            planned_html = ''
+            if planned.get('href') and planned.get('label'):
+                planned_html = (
+                    f'<p><strong>Planned next work:</strong> '
+                    f'<a href="{esc(planned["href"])}">{esc(planned["label"])}</a>.</p>')
+            example_html = (
+                '<section aria-labelledby="intended-workflow">'
+                f'<h2 id="intended-workflow">{esc(example.get("label", "Example of the intended workflow"))}</h2>'
+                f'<p>{esc(example.get("intro", ""))}</p>'
+                f'<ol>{"".join(steps)}</ol>{planned_html}</section>')
+
+    walkthrough = data.get('walkthrough') if data else None
+    walkthrough_html = ''
+    if isinstance(walkthrough, list):
+        entries = []
+        for item in walkthrough:
+            if not isinstance(item, dict):
+                continue
+            link = _how_link({'label': item.get('label', ''), **item}, rows_by_id, cfg)
+            if not link:
+                continue
+            text = item.get('text', '')
+            entries.append(f'<li>{link}' + (f' — {esc(text)}' if text else '') + '</li>')
+        if entries:
+            walkthrough_html = (
+                '<section aria-labelledby="two-minute-walkthrough">'
+                '<h2 id="two-minute-walkthrough">The two-minute walkthrough</h2>'
+                '<p>These links open real public pages. Follow them in order to see how '
+                'a source, a question, a method and a correction fit together.</p>'
+                f'<ol>{"".join(entries)}</ol></section>')
+
+    panels = (
+        '<section aria-labelledby="where-learning-lives">'
+        '<h2 id="where-learning-lives">Three places where learning lives</h2>'
+        '<div class="work-panels">'
+        '<section><h3>Private working context</h3>'
+        '<p>Your notes, reflections, instructions and handoffs stay with you. This '
+        'space is private by default and is not mirrored into OLN.</p></section>'
+        '<section><h3>AI Baseline</h3>'
+        '<p>' + baseline_link + ' is an '
+        'optional public template for setting up your own working context with files '
+        'such as AGENTS.md and CLAUDE.md. You adapt it for yourself. OLN does not '
+        'require it.</p></section>'
+        '<section><h3>OLN</h3>'
+        '<p>OLN is selectively shared, source-linked learning. People choose what to '
+        'publish, and each node decides what to endorse. You can use it with several '
+        'AI tools, a local model, or no AI at all.</p></section>'
+        '</div>'
+        '<p>Domain and project repositories remain the canonical owners of code, '
+        'standards, tests and implementation decisions. OLN links to them; it does not '
+        'replace them.</p></section>')
+
+    flow = (
+        '<section aria-labelledby="source-to-reuse">'
+        '<h2 id="source-to-reuse">From a source to reuse</h2>'
+        f'<div class="how-cycle" aria-hidden="true">{_how_cycle_svg()}</div>'
+        '<p class="meta">The ordered list below gives the same five steps as the '
+        'diagram.</p>'
+        '<ol class="how-steps">'
+        '<li><strong>Source.</strong> Start with a book, event, standard or public '
+        'project artifact. Record what it says separately from your own view.</li>'
+        '<li><strong>Experiment.</strong> Try a small change or run a test. Record the '
+        'method, what you expected and what you observed.</li>'
+        '<li><strong>Reflection.</strong> Name the transferable lesson, its limits and '
+        'what you might try next.</li>'
+        '<li><strong>Review.</strong> Propose a public record with its sources. A person '
+        'decides whether to publish it. Human review is optional and is not the same as '
+        'verification.</li>'
+        '<li><strong>Reuse.</strong> Other people and their AI tools can use the '
+        'learning, test it in their context and propose a correction. The cycle starts '
+        'again.</li></ol></section>')
+
+    if repo:
+        contribute = (
+            '<h3>Contribute a correction or propose a node</h3>'
+            '<p><a href="contribute.html">Find out how to contribute or challenge a '
+            'claim</a>. You can suggest a source or correction without Git or AI. If you '
+            'run a repository, the <a href="' + esc(repo) + '/blob/main/docs/FEDERATION.md">'
+            'federation guide</a> explains how another node exchanges selected public '
+            'learning.</p>')
+    else:
+        contribute = (
+            '<h3>Contribute a correction or propose a node</h3>'
+            '<p><a href="contribute.html">Find out how to contribute or challenge a '
+            'claim</a>. You can suggest a source or correction without Git or AI.</p>')
+    actions = (
+        '<section aria-labelledby="start-here">'
+        '<h2 id="start-here">Start where you are</h2>'
+        '<h3>Browse an event or topic</h3>'
+        '<p>Open the <a href="events/index.html">event index</a> or pick a '
+        '<a href="topics/index.html">topic</a> to see the records behind it, or '
+        '<a href="records/index.html">browse all records</a>.</p>'
+        '<h3>Use learning with or without AI</h3>'
+        '<ul>'
+        '<li>Read the ' + guide_link + ' or one of the '
+        '<a href="learning.html">learning views</a>. No JavaScript is needed to read '
+        'them.</li>'
+        '<li>Follow the <a href="api/index.html">API and AI access page</a> to use the '
+        'published files or the read-only MCP server. There is no account and you do '
+        'not need a particular AI tool.</li>'
+        '</ul>' + contribute + '</section>')
+
+    body = (
+        '<section aria-labelledby="one-minute">'
+        '<h2 id="one-minute">OLN in one minute</h2>'
+        '<p>OLN is an early working prototype of a shared learning commons. It connects '
+        'what people discover, what they try, and what they can support with evidence, '
+        'so that other people and their own AI tools can build on it. You can '
+        'participate with several AI tools, a local model, or no AI at all.</p>'
+        '<p>OLN is not a private notebook, a personal agent configuration, a skill '
+        'directory or a central policy service. It is where selected learning becomes '
+        'public with its sources, its limits and a way to challenge it.</p>'
+        '</section>' + panels + flow + example_html + status + walkthrough_html + actions)
+    return _page(cfg, 'How OLN works | ' + cfg['name'], body, 'How OLN works', preview, '',
+                 audience, heading='How OLN works',
+                 lede='What this shared learning commons is for, what works today and '
+                      'how to take part.',
+                 description='A one-minute explanation of OLN, the learning cycle, a '
+                             'dated capability status and a short walkthrough.',
+                 canonical=None if preview else discovery.site_url(cfg, 'how-oln-works.html'),
+                 noindex=preview)
 
 
 def _home_intro(cfg, rows, registry):
@@ -1443,6 +1780,9 @@ def _agents_markdown(cfg, contract, snapshot):
              f'- {discovery.site_url(cfg, "changes.json")} — recent record changes.',
              f'- {discovery.site_url(cfg, "snapshot.json")} — the current snapshot and counts.',
              f'- {discovery.site_url(cfg, "llms.txt")} — a short map for clients that consume it.',
+             f'- {discovery.site_url(cfg, "how-oln-works.html")} — what this shared learning '
+             'commons is, what this node has demonstrated and what is still planned or out '
+             'of scope. People can take part with several AI tools, a local model, or no AI.',
              '']
     if endpoint:
         lines += ['## MCP', '',
@@ -2951,6 +3291,10 @@ def llms_text(cfg, rows, root=ROOT):
                   'collections that OLN links to and connects with its own records. '
                   'OLN indexes limited metadata; the publisher remains authoritative.', '']
     lines += ['## Read first', '',
+              f'- [How OLN works]({path("how-oln-works.html")}): what this shared '
+              'learning commons is, what this node has demonstrated and what is still '
+              'planned or out of scope. People can take part with several AI tools, a '
+              'local model, or no AI.',
               f'- [Record index]({path("records/index.json")}): every approved record with id, '
               'title, summary, topic, verification, canonical URL, JSON and Markdown links.',
               f'- [Full records]({path("resources.json")}): sources, claims, evidence, '
@@ -3172,6 +3516,9 @@ def _guide_page(cfg, guide, records, edition, preview, prefix, audience,
     body = (f'<h2>{esc(guide["title"])}</h2>'
             f'<p>{label}. {esc(guide.get("description", ""))}</p>'
             + _paragraphs(guide.get('intro', ''))
+            + (f'<p class="meta">New to OLN? '
+               f'<a href="{prefix}how-oln-works.html">How OLN works</a> explains the '
+               f'shared learning commons and how this guide is made.</p>')
             + citation
             + _edition_links(editions or [])
             + (f'<nav aria-label="In this edition"><h3>In this edition</h3>'
@@ -3368,6 +3715,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     blocking = export_errors(root, preview)
     if blocking:
         raise ValueError('Refusing to publish invalid records: ' + '; '.join(blocking))
+    how_oln_works = load_how_oln_works(root)
 
     # Local, optional brand assets; never copy arbitrary media or another node's brand.
     brand_dir = root / 'brand'
@@ -3586,6 +3934,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         canonical=None if preview else discovery.site_url(cfg, 'accessibility.html'),
         noindex=preview), encoding='utf-8')
     (out / 'about.html').write_text(_about_page(cfg, preview, audience), encoding='utf-8')
+    (out / 'how-oln-works.html').write_text(
+        _how_oln_works_page(cfg, how_oln_works, rows, guides, preview, audience),
+        encoding='utf-8')
     (out / 'contribute.html').write_text(_contribute(cfg, preview, audience), encoding='utf-8')
     (out / 'disagreements.html').write_text(
         _disagreements(cfg, rows, preview, '', audience), encoding='utf-8')
@@ -3756,6 +4107,7 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         latest = _latest_date(rows)
         entries = [(discovery.site_url(cfg), latest),
                    (discovery.site_url(cfg, 'records/'), latest),
+                   (discovery.site_url(cfg, 'how-oln-works.html'), latest),
                    (discovery.api_url(cfg), latest),
                    (discovery.site_url(cfg, 'topics/'), latest),
                    (discovery.site_url(cfg, 'sources.html'), latest),

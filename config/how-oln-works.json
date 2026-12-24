@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "owner": "Mike Gifford",
+  "checked_at": "2026-12-24",
+  "review_reference": "https://github.com/mgifford/oln/issues/155",
+  "review_reference_label": "Roadmap issue #155",
+  "ai_baseline_url": "https://github.com/mgifford/ai-baseline",
+  "capabilities": [
+    {
+      "stage": "available",
+      "title": "Source-linked records and stable pages",
+      "detail": "Each approved record names its public sources and keeps publication, human review and verification separate. Listing is not verification. Corrections go through a staged update.",
+      "links": [
+        {"label": "Browse the record index", "href": "records/"},
+        {"label": "Example: openEHR record", "href": "records/openehr/"},
+        {"label": "Sources and knowledge gaps", "href": "sources.html"}
+      ]
+    },
+    {
+      "stage": "available",
+      "title": "Claims, questions, experiments and lessons",
+      "detail": "Readers can follow what was claimed, what was tested, what was observed and what remains open.",
+      "links": [
+        {"label": "Learning views", "href": "learning.html"},
+        {"label": "Claims and evidence", "href": "claims.html"}
+      ]
+    },
+    {
+      "stage": "available",
+      "title": "Read-only data and local MCP access",
+      "detail": "Static JSON and a read-only stdio MCP server expose approved public records. There is no account, write API or runtime AI.",
+      "links": [
+        {"label": "API and AI access", "href": "api/"},
+        {"label": "Record index (JSON)", "href": "records/index.json"}
+      ]
+    },
+    {
+      "stage": "available",
+      "title": "Guide editions and skill guidance notes",
+      "detail": "Guide editions compile approved records. Skill notes name the upstream source, its revision when recorded, and its licence. Nothing is installed.",
+      "links": [
+        {"label": "Working with AI guide", "href": "guides/working-with-ai/index.html"},
+        {"label": "Skill guidance", "href": "skills/"}
+      ]
+    },
+    {
+      "stage": "prototype",
+      "title": "File-based federation and annotations",
+      "detail": "Bundle export and import preserve origin, record id and revision. Imported records stay pending, and a receiving node can annotate or challenge the origin without overwriting it. Tested between local nodes only.",
+      "links": [
+        {"label": "Federation guide (GitHub)", "doc": "docs/FEDERATION.md"},
+        {"label": "Federation manifest", "href": "federation.json"}
+      ]
+    },
+    {
+      "stage": "prototype",
+      "title": "External knowledge collections",
+      "detail": "Two collections are registered with limited metadata indexed. Their metadata is pending review, and the publisher remains authoritative.",
+      "links": [
+        {"label": "Collections", "href": "collections/"},
+        {"label": "Collections data", "href": "collections.json"}
+      ]
+    },
+    {
+      "stage": "prototype",
+      "title": "Hosted read-only MCP endpoint",
+      "detail": "A hosted MCP endpoint serves the published files. It is read-only and can lag the current site snapshot. The local stdio server reads the current checkout.",
+      "links": [
+        {"label": "API and AI access", "href": "api/"},
+        {"label": "Server manifest", "href": "server.json"}
+      ]
+    },
+    {
+      "stage": "planned",
+      "title": "Independent community nodes",
+      "detail": "This node has no independent community peer yet. The network and its onboarding process are Phase 5.",
+      "links": [
+        {"label": "Phase 5: onboard independent communities", "href": "https://github.com/mgifford/oln/issues/160"}
+      ]
+    },
+    {
+      "stage": "planned",
+      "title": "A repeatable event workflow",
+      "detail": "Preparation, capture, synthesis and follow-up are not yet a reusable workflow. FOSDEM 2027 is the first prospective pilot.",
+      "links": [
+        {"label": "Phase 3: pilot the before, during and after event workflow", "href": "https://github.com/mgifford/oln/issues/158"}
+      ]
+    },
+    {
+      "stage": "planned",
+      "title": "Cross-agent capture and safe promotion",
+      "detail": "A manual draft path exists. A reusable protocol and a two-agent demonstration are not built.",
+      "links": [
+        {"label": "Phase 4: capture, reflection and safe knowledge promotion", "href": "https://github.com/mgifford/oln/issues/159"}
+      ]
+    },
+    {
+      "stage": "planned",
+      "title": "Systematic skill evaluation",
+      "detail": "Skill notes describe upstream guidance. Comparative checks of how guidance performs in different tools or models are not available.",
+      "links": [
+        {"label": "Roadmap: make OLN an explainable learning commons", "href": "https://github.com/mgifford/oln/issues/155"}
+      ]
+    },
+    {
+      "stage": "planned",
+      "title": "A lightweight recurring learning cycle",
+      "detail": "The node has reflection and review commands. A recurring maintenance cycle with scoped public signals is not yet demonstrated.",
+      "links": [
+        {"label": "Phase 6: maintain OLN with evidence and review", "href": "https://github.com/mgifford/oln/issues/161"}
+      ]
+    },
+    {
+      "stage": "not-objective",
+      "title": "Autonomous publishing or self-approval",
+      "detail": "A person decides publication. A model must not approve its own contribution or supply evidence.",
+      "links": [
+        {"label": "Governance", "href": "governance.html"}
+      ]
+    },
+    {
+      "stage": "not-objective",
+      "title": "One universal policy, model or AI provider",
+      "detail": "Each community governs its own node. OLN does not require a particular AI tool, provider or shared policy.",
+      "links": [
+        {"label": "Charter (GitHub)", "doc": "docs/CHARTER.md"}
+      ]
+    },
+    {
+      "stage": "not-objective",
+      "title": "Replacing project repositories or private workspaces",
+      "detail": "Project repositories remain the owners of software, standards and decisions. Personal working context stays private and is not mirrored.",
+      "links": [
+        {"label": "Principles (GitHub)", "doc": "docs/PRINCIPLES.md"}
+      ]
+    },
+    {
+      "stage": "not-objective",
+      "title": "Model training or weight changes",
+      "detail": "OLN shares text for people and tools to read. It does not claim that reading it retrains a model or changes model weights.",
+      "links": [
+        {"label": "Charter (GitHub)", "doc": "docs/CHARTER.md"}
+      ]
+    }
+  ],
+  "example": {
+    "label": "Example of the intended workflow, not a completed evidence chain",
+    "intro": "These public records show four pieces of a possible thread. OLN has not yet recorded an experiment that joins them from end to end.",
+    "steps": [
+      {"record": "gdhf-2026-ohs-foundation-session",
+       "note": "Domain learning from a public event source."},
+      {"record": "openehr",
+       "note": "A source-linked explanation of the openEHR model."},
+      {"record": "occ-terminology-architecture",
+       "note": "A question that uses OCC's own public sources."},
+      {"record": "attributed-learning-lesson",
+       "note": "A separate transferable method lesson, not a health claim."}
+    ],
+    "planned": {
+      "label": "Phase 2: connect domain learning to experiments, AI methods and evidence",
+      "href": "https://github.com/mgifford/oln/issues/157"
+    }
+  },
+  "walkthrough": [
+    {"label": "Start at the GDHF 2026 overview lesson", "record": "gdhf-2026-overview",
+     "text": "A summary of what a public event covered, with links to its sources."},
+    {"label": "Open the openEHR record", "record": "openehr",
+     "text": "See a domain explanation with source positions and its own verification state."},
+    {"label": "Follow the OCC terminology question", "record": "occ-terminology-architecture",
+     "text": "OCC's public sources set out the question. The record keeps it open."},
+    {"label": "Read the transferable method lesson", "record": "attributed-learning-lesson",
+     "text": "A lesson about adapting a method, separate from the health topic."},
+    {"label": "Check what supports a claim", "href": "claims.html",
+     "text": "See what supports a claim and where evidence is still missing."},
+    {"label": "Propose a correction", "href": "contribute.html",
+     "text": "You do not need an AI tool or an account to take part."}
+  ]
+}
