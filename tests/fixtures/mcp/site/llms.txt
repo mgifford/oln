@@ -15,6 +15,7 @@ Snapshot: https://example.org/snapshot.json
 
 ## Read first
 
+- [How OLN works](https://example.org/how-oln-works.html): what this shared learning commons is, what this node has demonstrated and what is still planned or out of scope. People can take part with several AI tools, a local model, or no AI.
 - [Record index](https://example.org/records/index.json): every approved record with id, title, summary, topic, verification, canonical URL, JSON and Markdown links.
 - [Full records](https://example.org/resources.json): sources, claims, evidence, relations and provenance. This is the single public knowledge export.
 - [Topic index](https://example.org/topics.json): labels, descriptions and counts.

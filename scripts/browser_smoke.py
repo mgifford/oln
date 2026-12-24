@@ -287,6 +287,7 @@ def run(site, chrome, json_out=None):
         for name, body in probes.items():
             if name == 'reflow':
                 candidates = ['index.html', 'search.html',
+                              'how-oln-works.html',
                               'records/occ-terminology-architecture/', 'records/govstack/',
                               'events/gdhf-2026.html', 'topics/health.html',
                               'claims.html', 'questions.html', 'experiments.html',
