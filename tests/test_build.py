@@ -140,6 +140,41 @@ class TestBuild(unittest.TestCase):
             self.assertIn('Targets WCAG 2.2 AA. No conformance claim is made.', html)
             self.assertNotIn('checks pass', html)
 
+    def test_home_introduces_the_learning_commons_before_the_library(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='listed', review_status='approved',
+                                   needs_review=True)])
+            page = build(root) / 'index.html'
+            text = page.read_text(encoding='utf-8')
+            self.assertLess(text.index('Learning together in an age of AI'),
+                            text.index('Search the library'))
+            self.assertIn('Stage: early working prototype.', text)
+            self.assertIn('remain goals rather than established adoption.', text)
+            self.assertIn('File-based federation is a prototype.', text)
+            self.assertIn('Apply ideas with or without AI.', text)
+            self.assertIn('A reusable setup such as AI Baseline', text)
+            self.assertIn('Human review is an additional check, not verification.', text)
+            self.assertIn('AI can assist drafting, but cannot approve a record.', text)
+            self.assertIn('href="learning.html">Learn by doing', text)
+            self.assertIn('href="contribute.html">Contribute or challenge a claim', text)
+            self.assertIn('href="guides/index.html">Learning guides', text)
+            self.assertNotIn('href="guides/working-with-ai/index.html"', text)
+            self.assertNotIn('docs/STATUS.md', text)
+
+    def test_home_links_existing_guide_and_node_status(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d)
+            (root / 'config/guides.json').write_text(json.dumps({'guides': [
+                {'series': 'working-with-ai', 'title': 'Working with AI',
+                 'description': 'Monthly notes.'}]}), encoding='utf-8')
+            (root / 'docs').mkdir()
+            (root / 'docs/STATUS.md').write_text('# Status', encoding='utf-8')
+            site = build(root)
+            html = (site / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('href="guides/working-with-ai/index.html">Working with AI', html)
+            self.assertTrue((site / 'guides/working-with-ai/index.html').is_file())
+            self.assertIn('https://example.org/node/blob/main/docs/STATUS.md', html)
+
     def test_long_unbroken_text_wraps_at_320px(self):
         # WCAG 1.4.10 Reflow: paths, URNs and bare URLs in record text must wrap, not
         # force horizontal scrolling. Links already break anywhere; body text breaks words.
