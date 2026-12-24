@@ -462,7 +462,7 @@ def mcp_client_config(cfg):
 
 def records_index(rows, cfg):
     keys = ('id', 'title', 'type', 'summary', 'topics', 'verification',
-            'review_status', 'captured_at', 'updated_at')
+            'review_status', 'needs_review', 'learning_kinds', 'captured_at', 'updated_at')
     index = []
     for row in sorted(rows, key=lambda item: (item.get('title') or '').lower()):
         entry = {key: row[key] for key in keys if key in row}
@@ -496,6 +496,11 @@ def changes_json(cfg, rows, limit=None):
         'updated_at': _iso_date(row),
         'url': record_url(cfg, row['id']),
     } for row in ordered]
+    for entry, row in zip(entries, ordered):
+        if row.get('needs_review') is True:
+            entry['needs_review'] = True
+        if row.get('learning_kinds'):
+            entry['learning_kinds'] = row['learning_kinds']
     return {'schema_version': 1, 'count': len(entries), 'records': entries}
 
 

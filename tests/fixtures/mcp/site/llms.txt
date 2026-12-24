@@ -29,6 +29,7 @@ Snapshot: https://example.org/snapshot.json
 
 - [Knowledge library](https://example.org/) · [Records](https://example.org/records/) · [Topics](https://example.org/topics/) · [Sources](https://example.org/sources.html) · [Collections](https://example.org/collections/)
 - [Disagreements](https://example.org/disagreements.html) · [Claims](https://example.org/claims.html) · [Questions](https://example.org/questions.html) · [Experiments](https://example.org/experiments.html) · [Lessons](https://example.org/lessons.html) · [Gaps](https://example.org/gaps.html)
+- [Learning threads](https://example.org/learning-threads.html) · [Research rounds](https://example.org/rounds.html) · [Learning views by kind](https://example.org/learning.html)
 - [Connections](https://example.org/connections.html) · [Contribute](https://example.org/contribute.html)
 - [Agent instructions](https://example.org/agents.md) · [API and AI access](https://example.org/api/)
 
@@ -52,6 +53,8 @@ Cite the record page (for example https://example.org/records/<record-id>/), not
 - `verification`: `unverified`, `partially-verified` or `verified`; read `verification_note` and evidence limitations.
 - `evidence[].stance` keeps a source position separate from OLN's reading.
 - `relations[].status`: `documented` has a claim with supporting evidence; `proposed` and `hypothesis` are not findings.
+
+- `learning_kinds`: learning views derived from the optional `learning` field or a legacy default. They are not a verification or evidence finding.
 
 ## Governance and licensing
 

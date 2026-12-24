@@ -1,0 +1,82 @@
+{
+  "id": "occ-terminology-evidence-question",
+  "type": "question",
+  "title": "What evidence would show whether OCC needs one terminology server or two?",
+  "summary": "OCC's public catalogue lists OCL and Snowstorm as candidate terminology services but records no conformance evaluation. A useful check would run OCC's required FHIR terminology operations against both candidates with the same versions and test data, then record what was observed. The question is about evidence for OCC's choice, not about which general-purpose terminology server is better.",
+  "topics": [
+    "health",
+    "interoperability",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-24",
+  "question_status": "open",
+  "learning": [
+    "synthesis"
+  ],
+  "research_round": {
+    "name": "OCC terminology verification",
+    "question": "What evidence would show whether OCC needs one terminology server or two?",
+    "scope": "Run the same FHIR terminology operations against OCL and Snowstorm once OCC's required operations and a test data set are fixed.",
+    "exclusions": [
+      "Comparing licence cost",
+      "General SNOMED CT history",
+      "Patient data"
+    ],
+    "existing_knowledge": [
+      "occ-terminology-architecture",
+      "terminology-server-comparison"
+    ],
+    "status": "open",
+    "started": "2026-12-24"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons",
+      "revision": "read 2026-12-04",
+      "position": "OCC is a discussion draft v0.3. It makes openEHR the required clinical information foundation, uses FHIR for exchange, and treats OCL and Snowstorm as candidate terminology services. It says it is not an official initiative of any referenced organisation."
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/blocks.json",
+      "title": "OCC building blocks",
+      "revision": "read 2026-12-04",
+      "position": "The terminology block requires FHIR $lookup, $validate-code and $expand, pinned SNOMED CT editions and extensions, and content licensing. It lists OCL and Snowstorm as software."
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "read 2026-12-04",
+      "position": "OCC lists OCL and Snowstorm as candidate terminology services with no conformance evaluation."
+    },
+    {
+      "url": "https://openconceptlab.org/blog/ocl-fhir-core-beta",
+      "title": "Announcing the OCL FHIR Core (beta)",
+      "revision": "read 2026-12-04",
+      "position": "OCL supports $lookup, $validate-code, $expand and $translate; no $subsumes or ECL."
+    },
+    {
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "title": "IHTSDO/snowstorm",
+      "revision": "read 2026-12-04",
+      "position": "Snowstorm supports FHIR R4 terminology, ECL v2.0, $subsumes and ConceptMap translate."
+    }
+  ],
+  "related": [
+    "occ-terminology-architecture",
+    "terminology-server-comparison",
+    "ehrbase",
+    "openehr",
+    "attributed-learning-lesson"
+  ],
+  "next_steps": "Fix the required operation set and a small test data set, run both candidates, and record the server versions, observed results and limits separately from this plan.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted from existing public records and their sources; no person has reviewed it",
+      "at": "2026-12-24"
+    }
+  ]
+}

@@ -23,6 +23,8 @@ interface PublicRecord {
   verification?: string;
   review_status?: string;
   question_status?: string;
+  needs_review?: boolean;
+  learning_kinds?: string[];
   updated_at?: string;
   captured_at?: string;
   visibility?: string;
@@ -253,6 +255,10 @@ function listItem(federation: Federation, record: PublicRecord): Record<string, 
     url: recordUrl(federation, record.id),
   };
   if (record.question_status) item.question_status = record.question_status;
+  if (record.needs_review === true) item.needs_review = true;
+  if (record.learning_kinds && record.learning_kinds.length) {
+    item.learning_kinds = record.learning_kinds;
+  }
   if (record.collections && record.collections.length) item.collections = record.collections;
   return item;
 }
@@ -263,12 +269,15 @@ function filtered(rows: PublicRecord[], args: Record<string, unknown>): PublicRe
   const verification = String(args.verification ?? '').trim().toLowerCase();
   const question = String(args.question_status ?? '').trim().toLowerCase();
   const collection = String(args.collection ?? '').trim().toLowerCase();
+  const learning = String(args.learning ?? '').trim().toLowerCase();
   return rows.filter((record) => {
     if (kind && String(record.type ?? '').toLowerCase() !== kind) return false;
     if (topic && !(record.topics ?? []).some((value) => String(value).toLowerCase() === topic)) return false;
     if (collection && !(record.collections ?? []).some((value) => String(value).toLowerCase() === collection)) return false;
     if (verification && String(record.verification ?? '').toLowerCase() !== verification) return false;
     if (question && String(record.question_status ?? '').toLowerCase() !== question) return false;
+    if (learning && !(record.learning_kinds ?? []).some(
+      (value) => String(value).toLowerCase() === learning)) return false;
     return true;
   });
 }
