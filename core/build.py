@@ -1321,6 +1321,59 @@ def _records_index(cfg, rows, preview, registry, snapshot=None,
                  jsonld=jsonld, noindex=preview)
 
 
+def _home_overview(cfg, guides, has_status):
+    """Explain OLN before the library, without assuming a particular node or AI tool."""
+    repo = cfg.get('repository', '').rstrip('/')
+    status = ''
+    if repo:
+        status = f' <a href="{esc(repo)}#readme">Project vision and README</a>.'
+        if has_status:
+            status += (f' <a href="{esc(repo)}/blob/main/docs/STATUS.md">'
+                       'Measured capability status and limitations</a>.')
+    guide = next((g for g in guides if g['series'] == 'working-with-ai'), None)
+    practices = ('<a href="guides/working-with-ai/index.html">Working with AI</a>: '
+                 'evidence-linked experiences of planning, reviewing and testing with AI.'
+                 if guide else '<a href="guides/index.html">Learning guides</a>: '
+                 'practices and experiences shared by this node.')
+    return ('<section aria-labelledby="what-this-is">'
+            '<h2 id="what-this-is">Learning together in an age of AI</h2>'
+            '<p>OLN is an open learning commons. We connect what people learn from books, '
+            'events, standards and practitioners with what they learn by researching, '
+            'building and testing. People and communities can share what worked, what '
+            'failed and the evidence behind it, whether they use several AI tools or none.</p>'
+            '<p><strong>Stage: early working prototype.</strong> The software supports '
+            'source-linked records, publication decisions, source monitoring, learning '
+            'views and read-only data access. File-based federation is a prototype. '
+            'Broader collaboration between independently governed communities, and '
+            'more systematic cross-agent skill evaluation, remain goals rather than '
+            'established adoption.' + status + '</p>'
+            '<ul><li><a href="events/index.html">Learn from events and sources</a> '
+            'or <a href="topics/index.html">browse by topic</a>.</li>'
+            '<li><a href="learning.html">Learn by doing</a>: questions, experiments, '
+            'claims, evidence, lessons and disagreements.</li>'
+            '<li>' + practices + '</li>'
+            '<li><a href="contribute.html">Contribute or challenge a claim</a>. '
+            'You do not need an AI tool.</li></ul></section>')
+
+
+def _home_learning():
+    return ('<section aria-labelledby="learning-cycle">'
+            '<h2 id="learning-cycle">How we learn together</h2>'
+            '<ol><li>Discover knowledge and ask questions.</li>'
+            '<li>Compare independent sources and guidance.</li>'
+            '<li>Apply ideas with or without AI.</li>'
+            '<li>Capture successes, failures and limitations.</li>'
+            '<li>Investigate and validate evidence.</li>'
+            '<li>Improve knowledge and reusable practices or skills.</li>'
+            '<li>Share selectively, contribute upstream and start the cycle again.</li></ol>'
+            '<p>Personal agent instructions, working notes and reflections stay in the '
+            'owner’s private workspace. A reusable setup such as AI Baseline can help '
+            'people carry context between their own agents. OLN shares selected, '
+            'source-linked learning for others to reuse, compare and challenge. '
+            'It does not replace project repositories or prescribe an AI provider.</p>'
+            '</section>')
+
+
 def _home_intro(cfg, rows, registry):
     repo = cfg.get('repository', '')
     topics = []
@@ -1348,17 +1401,16 @@ def _home_intro(cfg, rows, registry):
                  f'<a href="{esc(repo)}/blob/main/docs/FEDERATION.md">federation</a> and '
                  f'<a href="{esc(repo)}/blob/main/docs/TECHNICAL.md">the technical guide</a> '
                  f'for how another organisation can establish its own node.</p>')
-    return (f'<section aria-labelledby="what-this-is"><h2 id="what-this-is">What this is</h2>'
+    return (f'<section aria-labelledby="this-node"><h2 id="this-node">About this node</h2>'
             f'<p>{esc(cfg.get("about") or cfg.get("description", ""))}</p>'
-            f'<p>It is an open knowledge commons and a federated knowledge network node: '
-            f'structured knowledge with source provenance, explicit review status and typed '
-            f'relationships, not a feed of conclusions. The collection spans {topic_text}.</p>'
+            f'<p>The collection spans {topic_text}.</p>'
             f'<h2>How knowledge is collected and reviewed</h2>'
-            f'<p>Records are captured from public sources, drafted with human and AI-assisted '
-            f'research, and published only after a person approves them. A published record '
-            f'is not a verified finding: each record says how far its claims were checked, '
-            f'which source says what, and where the sources disagree. Approved records are '
-            f'not silently rewritten; changes are staged and reviewed.</p>'
+            f'<p>People approve publication of source-linked records. A record may be '
+            f'listed without a full human review; that is a normal public state. Human '
+            f'review is an additional check, not verification. Each record says how far '
+            f'its claims were checked, which source says what, and where sources '
+            f'disagree. Changes to published records are staged and reviewed. AI can '
+            f'assist drafting, but cannot approve a record.</p>'
             f'<h2>Explore</h2><ul>'
             f'<li><a href="records/index.html">All records</a>, each with a stable URL, JSON '
             f'and Markdown representation</li>'
@@ -1567,7 +1619,8 @@ def _api_page(cfg, contract, rows, topics, snapshot, preview):
 
 
 def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=None,
-           audience='public', edges=None, neighborhoods=None, topic_defs=None):
+           audience='public', edges=None, neighborhoods=None, topic_defs=None,
+           guides=(), has_status=False):
     rows = _sorted_rows(rows)
     by_type = {}
     for r in rows:
@@ -1661,9 +1714,11 @@ def _index(cfg, rows, preview, registry=None, prefix='', events=None, titles=Non
                f'<p>Every record names its public sources. Positions are recorded per '
                f'source; they are not merged into a single conclusion.</p>{body_records}'
                '</section>')
-    body = (stats +
+    body = (_home_overview(cfg, guides, has_status) +
+            stats +
             search_form +
             discovery_strip +
+            _home_learning() +
             topic_nav +
             library +
             _home_intro(cfg, rows, registry or {}) +
@@ -3458,9 +3513,11 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         # dot-directories, so without it .well-known/ would not be published.
         (out / '.nojekyll').write_text('', encoding='utf-8')
 
+    guides = load_guides(root)
     (out / 'index.html').write_text(
         _index(cfg, rows, preview, registry, '', events, titles, audience,
-               edges=edges, neighborhoods=neighborhoods, topic_defs=topic_defs),
+               edges=edges, neighborhoods=neighborhoods, topic_defs=topic_defs,
+               guides=guides, has_status=(root / 'docs/STATUS.md').is_file()),
         encoding='utf-8')
     if claims_payload is None:
         claims_payload = build_claims(cfg['id'], rows, cfg.get('base_url', ''), snapshot_id)
@@ -3638,7 +3695,6 @@ def build(root=ROOT, preview=False, audience='public', out=None):
                              titles, audience, edges=edges, neighborhoods=neighborhoods),
             encoding='utf-8')
 
-    guides = load_guides(root)
     guides_dir = out / 'guides'
     guides_dir.mkdir()
     counts, by_series = {}, {}
