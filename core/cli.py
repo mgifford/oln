@@ -742,6 +742,29 @@ def cmd_reflect(root, args):
     return 0
 
 
+def cmd_maintain(root, args):
+    """Read-only review list from existing maintenance signals."""
+    import json as _json
+    from .maintenance import collect, render
+    report = collect(root, since=args.since or None, stale_days=args.stale_days,
+                     limit=args.limit)
+    text = render(report)
+    if args.json:
+        path = Path(root) / args.json
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_json.dumps(report, indent=2, ensure_ascii=False) + '\n',
+                        encoding='utf-8')
+        print(f'Maintenance list written to {args.json}')
+    if args.write:
+        path = Path(root) / args.write
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding='utf-8')
+        print(f'Maintenance list written to {args.write}')
+    if not args.write and not args.json:
+        print(text, end='')
+    return 0
+
+
 def cmd_doctor(root, args):
     records = [r for _, r, _e in iter_records(root) if isinstance(r, dict)]
     by_status, by_type = {}, {}
@@ -1608,6 +1631,17 @@ def build_parser():
     reflect.add_argument('--write', default='', help='write Markdown to this path')
     reflect.add_argument('--json', default='', help='write structured JSON to this path')
 
+    maintain = sub.add_parser('maintain',
+                              help='read-only prioritised maintenance review list')
+    maintain.add_argument('--since', default='', help='date for new observations '
+                           '(default: seven days ago)')
+    maintain.add_argument('--stale-days', type=int, default=180,
+                          help='reviewed records older than this are flagged (default 180)')
+    maintain.add_argument('--limit', type=int, default=50,
+                          help='maximum number of items to show (default 50)')
+    maintain.add_argument('--write', default='', help='write Markdown to this path')
+    maintain.add_argument('--json', default='', help='write structured JSON to this path')
+
     questions = sub.add_parser('questions', help='list research questions by status')
     questions.add_argument('--status', default='',
                            choices=('', 'open', 'testing', 'answered', 'abandoned'))
@@ -2001,7 +2035,8 @@ def main(argv=None):
         print(f'Wrote {out.relative_to(root) if str(out).startswith(str(root)) else out}')
         return 0
     handlers = {
-        'doctor': cmd_doctor, 'reflect': cmd_reflect, 'validate': cmd_validate,
+        'doctor': cmd_doctor, 'reflect': cmd_reflect, 'maintain': cmd_maintain,
+        'validate': cmd_validate,
         'sources': cmd_sources, 'review': cmd_review, 'approve': cmd_approve,
         'review-log': cmd_review_log,
         'reject': cmd_reject, 'updates': cmd_updates,

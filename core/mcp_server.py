@@ -230,6 +230,8 @@ def _list_item(root, record):
         item['ai_processing'] = record['ai_processing']
     if record.get('redistribution'):
         item['redistribution'] = record['redistribution']
+    if record.get('origin'):
+        item['origin'] = record['origin']
     if record.get('collections'):
         item['collections'] = record['collections']
     return item

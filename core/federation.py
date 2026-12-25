@@ -26,8 +26,11 @@ RESOURCES_NAME = 'resources.json'
 EXPORT_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics', 'relationship',
                  'next_steps', 'review_status', 'language', 'licence', 'captured_at',
                  'updated_at', 'related', 'event', 'verification', 'verification_note',
-                 'question_status', 'hypothesis', 'method', 'expected', 'observed',
-                 'limitations', 'result', 'question', 'claims')
+                 'question_status', 'learning', 'assisted_by', 'ai_processing',
+                 'redistribution', 'outcome', 'context', 'community', 'maintainer',
+                 'hypothesis', 'method', 'expected', 'observed', 'limitations', 'result',
+                 'question', 'upstream', 'relations', 'research_round', 'supersedes',
+                 'claims')
 
 
 def bundle_records(root):
@@ -115,6 +118,9 @@ def _peer_record(record, manifest, local_node):
         'revision': _sha256(json.dumps(record, sort_keys=True, ensure_ascii=False)
                             .encode('utf-8'))[:16],
         'imported_at': today(),
+        'review_status': record.get('review_status', ''),
+        'needs_review': record.get('needs_review') is True,
+        'verification': record.get('verification', 'unverified'),
     }
     # The repository becomes a link on this node's pages, so only an http(s) URL is kept.
     if safe_url(manifest.get('repository')):
@@ -160,7 +166,7 @@ def import_bundle(root, directory, records=None, dry_run=False):
     local_node = load(root / 'config/node.json').get('id', '')
     manifest, received, errors = read_bundle(directory)
     report = {'peer': (manifest or {}).get('id', ''), 'imported': [], 'skipped': [],
-              'rejected': [], 'errors': errors, 'dry_run': dry_run}
+              'changed': [], 'rejected': [], 'errors': errors, 'dry_run': dry_run}
     if errors:
         return report
     if manifest and manifest.get('id') == local_node:
@@ -209,8 +215,27 @@ def import_bundle(root, directory, records=None, dry_run=False):
                     and origin.get('revision') == local['origin']['revision']:
                 report['skipped'].append((rid, 'already imported at this revision'))
             elif origin.get('node'):
-                report['skipped'].append((rid, f'already imported from {origin["node"]}; '
-                                               f'peer revision differs, review manually'))
+                peer_revision = local['origin']['revision']
+                report['changed'].append({
+                    'id': rid, 'node': origin['node'],
+                    'local_revision': origin.get('revision', ''),
+                    'peer_revision': peer_revision,
+                })
+                report['skipped'].append(
+                    (rid, f'already imported from {origin["node"]}; peer revision '
+                           f'{peer_revision} differs from local '
+                           f'{origin.get("revision", "")}, review manually'))
+                if not dry_run:
+                    changed_origin = dict(origin)
+                    changed_origin['available_revision'] = peer_revision
+                    changed_origin['available_at'] = today()
+                    if current.get('review_status') == 'approved':
+                        from .updates import stage
+                        stage(root, rid, set_fields={'origin': changed_origin},
+                              origin='federation: peer revision available')
+                    else:
+                        current['origin'] = changed_origin
+                        write_record(root / 'knowledge' / f'{rid}.json', current)
             else:
                 report['skipped'].append((rid, 'a local record already uses this id'))
             continue
@@ -257,6 +282,12 @@ def report_text(report):
         lines.append(f"Sources already cited here: {len(report['shared_sources'])}")
         for url, owner, imported in report['shared_sources'][:5]:
             lines.append(f'  ~ {url} (also cited by {owner})')
+    if report.get('changed'):
+        lines.append(f"Changed peer revisions: {len(report['changed'])}")
+        for item in report['changed']:
+            lines.append(f"  ~ {item['id']}: {item['node']} "
+                         f"{item['local_revision']} -> {item['peer_revision']} "
+                         '(left unchanged; review required)')
     if report['rejected']:
         lines.append(f'Rejected: {len(report["rejected"])}')
         for rid, why in report['rejected']:

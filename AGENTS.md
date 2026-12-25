@@ -35,6 +35,8 @@ not by default.
 | Registering, discovering or changing an external knowledge collection | `docs/EXTERNAL-COLLECTIONS.md` |
 | Capturing, drafting, reflecting or promoting | `docs/WORKFLOW.md`, `docs/CAPTURE-AND-REUSE.md` |
 | Preparing, capturing or synthesising an event | `docs/EVENTS.md`, `docs/EVENT-CHECKLIST.md` |
+| Starting a node or exchanging public records with a peer | `docs/COMMUNITY-NODES.md`, `docs/FEDERATION.md` |
+| Maintaining or reviewing the node | `docs/MAINTENANCE.md`, `docs/MAINTENANCE-CHECKLIST.md` |
 | Preparing for review without a network | `docs/REVIEW-ON-FLIGHT.md` |
 | Writing or editing a record | `schemas/record.schema.json` |
 | Reviewing, approving, or handling privacy, images, licences or AI assistance | `governance/GOVERNANCE.md` |

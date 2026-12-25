@@ -463,7 +463,7 @@ def mcp_client_config(cfg):
 def records_index(rows, cfg):
     keys = ('id', 'title', 'type', 'summary', 'topics', 'verification',
             'review_status', 'needs_review', 'learning_kinds', 'ai_processing',
-            'redistribution', 'captured_at', 'updated_at')
+            'redistribution', 'origin', 'captured_at', 'updated_at')
     index = []
     for row in sorted(rows, key=lambda item: (item.get('title') or '').lower()):
         entry = {key: row[key] for key in keys if key in row}

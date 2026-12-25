@@ -1353,7 +1353,22 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         source = (f'<a href="{esc(origin["repository"])}">{node}</a>'
                   if origin.get('repository') else node)
         meta.append(f'Imported from {source}, record {esc(origin.get("record", ""))}'
+                    f' at revision {esc(origin.get("revision", ""))}'
                     f' on {esc(origin.get("imported_at", ""))}')
+        origin_bits = []
+        if origin.get('review_status'):
+            review = origin['review_status']
+            if origin.get('needs_review') is True:
+                review += ', listed without a full human review'
+            origin_bits.append(f'review {review}')
+        if origin.get('verification'):
+            origin_bits.append(f'verification '
+                               f'{str(origin["verification"]).replace("-", " ")}')
+        if origin_bits:
+            meta.append('Origin record: ' + '; '.join(origin_bits))
+        if origin.get('available_revision'):
+            meta.append(f'Remote revision {esc(origin["available_revision"])} is '
+                        'available and needs review')
     if r.get('event'):
         events = events or {}
         label = events.get(r['event'], {}).get('name', r['event'])
@@ -1657,6 +1672,25 @@ def _record_markdown(cfg, record, snapshot=None):
         lines.append(f'- AI processing: {_md_escape(record["ai_processing"])}')
     if record.get('redistribution'):
         lines.append(f'- Redistribution: {_md_escape(record["redistribution"])}')
+    if record.get('origin'):
+        origin = record['origin']
+        lines.append(
+            f'- Imported from {_md_escape(str(origin.get("node", "")))}, record '
+            f'{_md_escape(str(origin.get("record", "")))}, revision '
+            f'{_md_escape(str(origin.get("revision", "")))}, on '
+            f'{_md_escape(str(origin.get("imported_at", "")))}')
+        if origin.get('review_status'):
+            review = str(origin['review_status'])
+            if origin.get('needs_review') is True:
+                review += ', listed without a full human review'
+            lines.append(f'- Origin review: {_md_escape(review)}')
+        if origin.get('verification'):
+            lines.append(f'- Origin verification: '
+                         f'{_md_escape(str(origin["verification"]))}')
+        if origin.get('available_revision'):
+            lines.append(f'- Remote revision available: '
+                         f'{_md_escape(str(origin["available_revision"]))} '
+                         '(local text unchanged; review required)')
     for item in record.get('assisted_by') or []:
         label = item.get('tool', '')
         if item.get('model'):
@@ -2652,7 +2686,7 @@ _SEARCH_SCRIPT = """
     var parts = [record.title, record.id, record.summary, record.notes,
       (record.topics || []).join(' '), (record.learning_kinds || []).join(' '),
       record.type, record.review_status, record.ai_processing || '',
-      record.redistribution || ''];
+      record.redistribution || '', JSON.stringify(record.origin || {})];
     (record.claims || []).forEach(function (claim) { parts.push(claim.text || ''); });
     (record.evidence || []).forEach(function (item) {
       parts.push(item.summary || '', item.limitations || '');
@@ -2701,6 +2735,7 @@ _SEARCH_SCRIPT = """
         : record.review_status;
       meta.textContent = [record.type, (record.topics || []).join(', '),
         (record.learning_kinds || []).join(', '),
+        record.origin && record.origin.node ? 'imported from ' + record.origin.node : '',
         record.updated_at || record.captured_at, reviewed].filter(Boolean).join(' · ');
       item.appendChild(meta);
       // Explain a match with the field that contains it: a term only in the notes or a

@@ -176,6 +176,12 @@ def validate_record(record, topic_ids=None, collection_ids=None):
                     errors.append(f'origin.{key} must be a non-empty string')
             if 'repository' in origin and not safe_url(origin['repository']):
                 errors.append('origin.repository must be an absolute http(s) URL')
+            if 'review_status' in origin and origin['review_status'] not in REVIEW_STATUSES:
+                errors.append('origin.review_status must be a known review state')
+            if 'needs_review' in origin and not isinstance(origin['needs_review'], bool):
+                errors.append('origin.needs_review must be true or false')
+            if 'verification' in origin and origin['verification'] not in VERIFICATIONS:
+                errors.append('origin.verification must be a known verification state')
 
     for field in ('annotations', 'readings'):
         items = record.get(field)
