@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "threads": [
+    {
+      "id": "health-standards-to-occ-terminology",
+      "title": "From EHRcon and GDHF to OCC's terminology layer",
+      "status": "Example of the intended workflow. It is not a completed evidence chain.",
+      "intro": "This thread links approved public records about health interoperability standards and OCC's terminology question. The records are the evidence; this sequence is editorial navigation. No completed experiment in OLN yet joins every step.",
+      "steps": [
+        {"label": "Event learning: EHRcon26", "record": "ehrcon26-summary"},
+        {"label": "Event learning: GDHF 2026", "record": "gdhf-2026-ohs-foundation-session"},
+        {"label": "Standards map question", "record": "health-standards-map"},
+        {"label": "Domain explanation", "record": "openehr"},
+        {"label": "Open question", "record": "occ-terminology-architecture"},
+        {"label": "Implementation candidate", "record": "ehrbase"},
+        {"label": "Transferable method lesson", "record": "attributed-learning-lesson"},
+        {"label": "Proposed method lesson (pending review)", "record": "learning-thread-evidence-lesson"},
+        {"label": "Follow-up open question (pending review)", "record": "occ-terminology-evidence-question"},
+        {"label": "Working-with-AI practice", "record": "practice-version-the-tool"}
+      ],
+      "try_next": {
+        "record": "occ-terminology-architecture",
+        "note": "Run the same five FHIR terminology operations against both candidate servers and record what was observed"
+      },
+      "limitations": "The records are approved and source-linked, but approval is not verification. The link from a standard to an implementation decision is not a finding that OCC implements it. The method lesson and the versioning practice transfer; the health claims stay with their sources."
+    }
+  ]
+}

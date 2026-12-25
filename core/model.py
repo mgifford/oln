@@ -74,6 +74,7 @@ PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'verification', 'verification_note', 'origin', 'annotations',
                  'readings', 'reconciliation', 'claims', 'assisted_by',
                  'question_status',
+                 'learning',
                  'hypothesis', 'method', 'expected', 'observed', 'limitations',
                  'result', 'question', 'series', 'supersedes', 'needs_review',
                  'relations', 'upstream', 'research_round', 'collections')

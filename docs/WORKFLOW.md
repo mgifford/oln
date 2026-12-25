@@ -81,6 +81,8 @@ Two or three paragraphs that can stand alone in public.
   `topics/<id>.html`.
 - `type:` defaults to `lesson`. `resource`, `question`, `experiment` and `practice` work too.
 - `outcome:` accepts `worked`, `failed`, `mixed`, `unknown` for lessons.
+- `learning:` optionally lists how the record teaches: `domain`, `research`, `ai` or
+  `synthesis`. Omit it for the legacy type-based defaults described in ADR 0028.
 - `relationship:` accepts the vocabulary in `schemas/record.schema.json`.
 
 The section names match the handoff format you already use in `ai-home` (Context,

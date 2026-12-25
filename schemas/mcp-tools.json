@@ -81,6 +81,11 @@
             "type": "string",
             "maxLength": 64,
             "description": "Optional external collection id from list_collections. Filter by collection membership inherited from an event or set on the record."
+          },
+          "learning": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Optional learning view: domain, research, ai or synthesis. A record can serve more than one."
           }
         },
         "required": [
@@ -163,6 +168,11 @@
             "type": "string",
             "maxLength": 64,
             "description": "Optional external collection id from list_collections. Filter by collection membership inherited from an event or set on the record."
+          },
+          "learning": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Optional learning view: domain, research, ai or synthesis. A record can serve more than one."
           }
         },
         "required": []

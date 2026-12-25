@@ -5,6 +5,10 @@ system. OLN already has the record types a round needs: `question`, `experiment`
 `evidence`, `disagreement` and typed `relations`. A round is an optional block on those records,
 not a new record type and not a separate workflow.
 
+The built site shows public rounds at `/rounds.html`. It also groups each round's records by
+learning view and can include records that link to the round's question or to a record carrying
+the block. Pending and private records are never included.
+
 The shape adapts the research-round practice in the Research Archive Template (see
 `docs/ATTRIBUTION.md` entry A5). The upstream tooling and note format are not copied.
 

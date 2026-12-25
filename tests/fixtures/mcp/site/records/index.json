@@ -13,6 +13,9 @@
       ],
       "verification": "partially-verified",
       "review_status": "approved",
+      "learning_kinds": [
+        "domain"
+      ],
       "url": "https://example.org/records/alpha/",
       "json": "https://example.org/records/alpha/index.json",
       "markdown": "https://example.org/records/alpha/index.md"
@@ -26,6 +29,10 @@
         "health"
       ],
       "review_status": "approved",
+      "needs_review": true,
+      "learning_kinds": [
+        "domain"
+      ],
       "url": "https://example.org/records/beta/",
       "json": "https://example.org/records/beta/index.json",
       "markdown": "https://example.org/records/beta/index.md"
@@ -39,6 +46,9 @@
         "testing"
       ],
       "review_status": "approved",
+      "learning_kinds": [
+        "domain"
+      ],
       "url": "https://example.org/records/delta/",
       "json": "https://example.org/records/delta/index.json",
       "markdown": "https://example.org/records/delta/index.md"
@@ -52,6 +62,9 @@
         "accessibility"
       ],
       "review_status": "approved",
+      "learning_kinds": [
+        "synthesis"
+      ],
       "url": "https://example.org/records/gamma/",
       "json": "https://example.org/records/gamma/index.json",
       "markdown": "https://example.org/records/gamma/index.md"

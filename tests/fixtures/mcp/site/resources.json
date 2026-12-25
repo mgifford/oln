@@ -49,6 +49,9 @@
         "claim": "alpha-dpg"
       }
     ],
+    "learning_kinds": [
+      "domain"
+    ],
     "collections": [
       "test-collection"
     ]
@@ -62,6 +65,7 @@
       "health"
     ],
     "review_status": "approved",
+    "needs_review": true,
     "sources": [
       {
         "id": "src-3686bdd646",
@@ -76,7 +80,10 @@
       }
     ],
     "media": [],
-    "evidence": []
+    "evidence": [],
+    "learning_kinds": [
+      "domain"
+    ]
   },
   {
     "id": "delta",
@@ -94,7 +101,10 @@
       }
     ],
     "media": [],
-    "evidence": []
+    "evidence": [],
+    "learning_kinds": [
+      "domain"
+    ]
   },
   {
     "id": "gamma",
@@ -116,6 +126,9 @@
       }
     ],
     "media": [],
-    "evidence": []
+    "evidence": [],
+    "learning_kinds": [
+      "synthesis"
+    ]
   }
 ]

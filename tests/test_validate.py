@@ -146,6 +146,7 @@ class TestSchemaAlignment(unittest.TestCase):
             id='full', type='lesson', title='Title', summary='Summary', notes='Notes',
             topics=['a'], related=['sample'], relationship='agreement', next_steps='Next',
             context='Context', outcome='worked', language='en', licence='MIT',
+            learning=['domain', 'research'],
             captured_at='2026-01-01', updated_at='2026-01-02', community='Community',
             maintainer='Maintainer', ai_processing='deny', redistribution='unknown',
             sources=[{'url': 'https://example.org/a', 'position': 'p', 'revision': 'abc'}],

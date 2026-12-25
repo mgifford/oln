@@ -16,6 +16,7 @@ from .model import (ID_RE, DATE_RE, TYPES, VISIBILITIES, REVIEW_STATUSES,
                     PERMISSIONS, KNOWN_FIELDS, SOURCE_ROLES, is_public, iter_records, slug,
                     contact_hits, banned_host, safe_url)
 from .terminology import term_hits
+from .learning import LEARNING_IDS
 
 
 def _is_text(value):
@@ -137,9 +138,25 @@ def validate_record(record, topic_ids=None, collection_ids=None):
         elif record.get('type') != 'question':
             errors.append('question_status only applies to a record of type question')
 
+    if 'learning' in record:
+        learning = record['learning']
+        if not isinstance(learning, list):
+            errors.append('learning must be a list of learning view ids')
+        else:
+            unknown = [kind for kind in learning if kind not in LEARNING_IDS]
+            if unknown:
+                errors.append('learning values must be one of '
+                              f'{", ".join(LEARNING_IDS)}')
+            if len(learning) != len(set(learning)):
+                errors.append('learning must not repeat a value')
+
     if record.get('type') == 'experiment':
         if 'result' in record and record['result'] not in EXPERIMENT_RESULTS:
             errors.append(f'result must be one of {", ".join(EXPERIMENT_RESULTS)}')
+        if record.get('result') in ('supported', 'refuted', 'mixed') \
+                and not _is_text(record.get('observed')):
+            errors.append('a completed experiment result needs an observed field; use '
+                          'result incomplete while the check has not run')
         if 'question' in record and not (isinstance(record['question'], str)
                                          and ID_RE.fullmatch(record['question'])):
             errors.append('question must be the id of a question record')

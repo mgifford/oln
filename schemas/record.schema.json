@@ -19,6 +19,20 @@
       "pattern": "^[a-z0-9][a-z0-9-]*$",
       "description": "Optional guide this record belongs to, for example working-with-ai. A monthly guide is generated from the records that share the value."
     },
+    "learning": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "domain",
+          "research",
+          "ai",
+          "synthesis"
+        ]
+      },
+      "description": "Optional learning views this record serves (ADR 0028): learning about a domain (domain); learning through research, building and testing (research); working with AI (ai); synthesised understanding and unresolved questions (synthesis). A record may serve several. When absent, the build derives conservative defaults from the record type and related fields; an empty list explicitly marks the record unclassified."
+    },
     "supersedes": {
       "type": "array",
       "description": "Practices this record replaces (ADR 0015). The old record is not edited; the build shows the reverse edge and a Superseded label.",

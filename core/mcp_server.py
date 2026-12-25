@@ -222,6 +222,10 @@ def _list_item(root, record):
             'updated_at': record.get('updated_at'), 'url': _url(root, record['id'])}
     if record.get('question_status'):
         item['question_status'] = record['question_status']
+    if record.get('needs_review') is True:
+        item['needs_review'] = True
+    if record.get('learning_kinds'):
+        item['learning_kinds'] = record['learning_kinds']
     if record.get('collections'):
         item['collections'] = record['collections']
     return item
@@ -233,6 +237,7 @@ def _filtered(rows, args):
     verification = str(args.get('verification') or '').strip().lower()
     question = str(args.get('question_status') or '').strip().lower()
     collection = str(args.get('collection') or '').strip().lower()
+    learning = str(args.get('learning') or '').strip().lower()
     for record in rows:
         if kind and str(record.get('type', '')).lower() != kind:
             continue
@@ -244,6 +249,9 @@ def _filtered(rows, args):
         if verification and str(record.get('verification', '')).lower() != verification:
             continue
         if question and str(record.get('question_status', '')).lower() != question:
+            continue
+        if learning and learning not in [
+                str(value).lower() for value in record.get('learning_kinds') or []]:
             continue
         yield record
 

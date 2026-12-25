@@ -1,0 +1,55 @@
+{
+  "id": "learning-thread-evidence-lesson",
+  "type": "lesson",
+  "title": "A source claim, a design choice and an observed test are different evidence",
+  "summary": "An event recap or a standard says what someone reported or specified. A project choosing an openEHR foundation is a design decision. Neither shows that the choice was tested. Keep the source claim, the design decision and the observed result separate, and name the version checked before calling any of them implementation evidence.",
+  "topics": [
+    "evaluation",
+    "interoperability",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-24",
+  "learning": [
+    "research",
+    "synthesis"
+  ],
+  "sources": [
+    {
+      "url": "https://openehr.org/ehrcon26/programme/",
+      "title": "EHRcon26 programme and recap",
+      "revision": "read 2026-12-04",
+      "position": "Reports conference sessions and positions. These are reported positions, not an OLN check."
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons",
+      "revision": "read 2026-12-04",
+      "position": "OCC is a discussion draft v0.3. It makes openEHR the required clinical information foundation, uses FHIR for exchange, and treats OCL and Snowstorm as candidate terminology services. It says it is not an official initiative of any referenced organisation."
+    },
+    {
+      "url": "https://github.com/mgifford/occ/blob/main/data/software.json",
+      "title": "OCC software catalogue",
+      "revision": "read 2026-12-04",
+      "position": "OCC lists OCL and Snowstorm as candidate terminology services with no conformance evaluation."
+    }
+  ],
+  "related": [
+    "ehrcon26-summary",
+    "openehr",
+    "occ-terminology-architecture",
+    "occ-terminology-evidence-question",
+    "attributed-learning-lesson",
+    "practice-version-the-tool"
+  ],
+  "next_steps": "Use the lesson when linking a source to a project decision: add the method, version and observed result, or label the claim as untested.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted from existing public records and their sources; no person has reviewed it",
+      "at": "2026-12-24"
+    }
+  ]
+}
