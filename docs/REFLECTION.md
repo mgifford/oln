@@ -7,6 +7,9 @@ judgement and next question are human work.
 Reflection is a weekly practice, not a milestone or a stage to start. Human review is optional
 under [ADR 0027](adr/0027-optional-human-review.md); a week without a review is not a failed
 week. Where a review does answer a question, record that as the week's question moved.
+For the narrower "what deserves attention first?" list, use the read-only
+[maintenance review](MAINTENANCE.md) command after the inventory; it does not replace this
+reflection practice or add a scheduled job.
 
 ## Cadence
 
