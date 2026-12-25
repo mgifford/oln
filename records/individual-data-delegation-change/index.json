@@ -1,0 +1,58 @@
+{
+  "id": "individual-data-delegation-change",
+  "type": "question",
+  "title": "How can delegated permissions change as care relationships change?",
+  "summary": "People often rely on someone else to act for them. The authority to do so may change when a care relationship begins, changes or ends. This question asks how delegation can be scoped, revised and ended without sharing a person's credentials.",
+  "notes": "What exists. Research on caregiver proxy access found that when no usable proxy route exists, people share passwords, and the caregiver then sees the whole record. Portal proxy accounts and scoped views are proposals or partial implementations. SMART App Launch can authorize an application, not a human delegate.\n\nWhat is missing. A way to identify a delegate, limit what they can see or do, change that limit as the relationship changes and end it. The question is relevant to disability and accessibility: a person may need assistance to use digital services without giving away all access.",
+  "topics": [
+    "data-governance",
+    "health",
+    "accessibility"
+  ],
+  "next_steps": "Look for evidence on scoped proxy accounts, time-limited delegation and the experience of disabled people who use assistance.",
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "health-caregiver-proxy-access",
+    "smart-app-launch",
+    "health-patient-portal-access-2024",
+    "fhir-consent",
+    "openehr-data-sovereignty-fit"
+  ],
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-ab0c9652c1",
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "title": "SMART App Launch v2.2.0",
+      "position": "Authorizes an application; not a human delegate.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "synthesis"
+  ],
+  "url": "https://mgifford.github.io/oln/records/individual-data-delegation-change/",
+  "json_url": "https://mgifford.github.io/oln/records/individual-data-delegation-change/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/individual-data-delegation-change/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"How can delegated permissions change as care relationships change.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/individual-data-delegation-change/",
+    "url": "https://mgifford.github.io/oln/records/individual-data-delegation-change/",
+    "identifier": "individual-data-delegation-change",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

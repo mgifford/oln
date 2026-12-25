@@ -1,0 +1,65 @@
+{
+  "id": "individual-data-emergency-access",
+  "type": "question",
+  "title": "How can emergency access be authorized and audited without permanently widening access?",
+  "summary": "Emergency care may require access to information before a normal permission can be obtained. This question asks how an emergency override can be bounded, recorded and reviewed so it does not become a lasting exception.",
+  "notes": "What exists. FHIR Consent, AuditEvent and Provenance can record a decision, an event and its lineage. SMART App Launch can authorize an application. None of these alone defines who may invoke an emergency override, what they may see, how long the access lasts or who reviews it. Break-glass access is a common design pattern, but evidence about misuse and review is uneven.\n\nWhat is missing. A bounded emergency rule, a record of the justification and the reviewer, and a way to ensure that access after the emergency ends is not automatic.",
+  "topics": [
+    "data-governance",
+    "health",
+    "interoperability"
+  ],
+  "next_steps": "Look for a published emergency-access policy and any audit of its use. Record whether access was time-limited and reviewed.",
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "fhir-consent",
+    "fhir-audit-event",
+    "fhir-provenance",
+    "smart-app-launch",
+    "health-caregiver-proxy-access"
+  ],
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-acab79e9ce",
+      "url": "https://hl7.org/fhir/auditevent.html",
+      "title": "AuditEvent - FHIR v5.0.0",
+      "position": "Can record access events; does not define emergency rules.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "id": "src-35323998a0",
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "Can express exceptions or prohibitions in a policy, but does not enforce them.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "synthesis"
+  ],
+  "url": "https://mgifford.github.io/oln/records/individual-data-emergency-access/",
+  "json_url": "https://mgifford.github.io/oln/records/individual-data-emergency-access/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/individual-data-emergency-access/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"How can emergency access be authorized and audited without permanently widening access.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/individual-data-emergency-access/",
+    "url": "https://mgifford.github.io/oln/records/individual-data-emergency-access/",
+    "identifier": "individual-data-emergency-access",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "open-source-accessibility-framework",
+  "type": "project",
+  "title": "Open Source Accessibility Framework: public, trackable accessibility actions for open source projects",
+  "summary": "The Open Source Accessibility Framework is a repository maintained by the Open Source Accessibility organization. Its README describes an improvement framework that helps open source projects turn accessibility goals into public, trackable progress through phased actions for documentation, workflows, testing and community practices. The README says it is not a certification, score or ranking. The repository is MIT licensed. The organization also lists an accessibility toolkit, an assistive technology hackathon and Monarch Braille-device projects.",
+  "notes": "What it is. The README sets out four phases: Foundational, Workflow, Testing and Community. The Foundational phase includes creating an ACCESSIBILITY.md file and using an accessibility label to track work. The project asks participants to register a public tracking issue and work through actions at a pace that fits the project. The README calls it an improvement framework, not a certification, score or ranking, and says the goal is sustained progress and accountability.\n\nWhat it is not. It is not a conformance test, an audit, a ranking or a guarantee that a project is accessible. This record cites the repository README and LICENSE; OLN did not run the framework, inspect a participating project or test the tracking issues.\n\nWhy it is linked. It is the first record associated with the Open Source Accessibility organization collection, a second collection outside digital health. The framework also names ACCESSIBILITY.md, which OLN already tracks, in its foundational phase. That is a proposed relationship, not evidence that the two projects coordinate.\n\nLimits. The organization repository metadata can lag behind the README, some repositories have no description or licence, and only the framework repository licence was checked. The repository is one of the organization repositories indexed by discovery; the collection is not the project itself.",
+  "topics": [
+    "accessibility",
+    "open-source",
+    "evaluation",
+    "assistive-technology"
+  ],
+  "next_steps": "Read the phase documents and test the framework on one project. Record what the framework measures and what remains a human judgement; it is not a certification.",
+  "review_status": "approved",
+  "licence": "MIT",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "accessibility-md",
+    "accessibility-skills",
+    "wai-users",
+    "govstack-accessibility-sustainability-question",
+    "health-procurement-accessibility-ai"
+  ],
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public repository README and LICENSE. The LICENSE and license metadata were read; no project using the framework, tracking issue or phase document was independently tested.",
+  "claims": [
+    {
+      "id": "purpose",
+      "text": "The framework README says it helps open source projects turn accessibility goals into public, trackable progress through phased actions, and that it is an improvement framework, not a certification, score or ranking."
+    },
+    {
+      "id": "phases",
+      "text": "The README lists four framework phases: Foundational, Workflow, Testing and Community."
+    },
+    {
+      "id": "licence",
+      "text": "The framework repository LICENSE is the MIT License, Copyright GitHub, Inc."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public README and LICENSE; did not verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "complements",
+      "target": "accessibility-md",
+      "status": "proposed",
+      "note": "The framework foundational phase asks projects to create an ACCESSIBILITY.md; OLN tracks ACCESSIBILITY.md as a practice."
+    },
+    {
+      "type": "complements",
+      "target": "accessibility-skills",
+      "status": "proposed",
+      "note": "Both support practical accessibility work in open source projects; no coordination is established here."
+    },
+    {
+      "type": "aligns-with",
+      "target": "govstack-accessibility-sustainability-question",
+      "status": "proposed",
+      "note": "Both ask how accessibility becomes an actionable requirement rather than a late checklist."
+    }
+  ],
+  "upstream": {
+    "project": "Open Source Accessibility organization repositories",
+    "url": "https://github.com/open-source-accessibility",
+    "revision": "main, read 2026-12-16",
+    "license": "MIT",
+    "ids": {
+      "repository": 1334324524
+    },
+    "format": "github-repository-metadata",
+    "imported_at": "2026-12-16",
+    "ai_involved": "unknown",
+    "note": "The repository name, description, URL, topics and last-push date were read through the GitHub REST API. The record is OLN's reading of the README and LICENSE, not a copy of the repository description."
+  },
+  "collections": [
+    "open-source-accessibility"
+  ],
+  "sources": [
+    {
+      "id": "src-4f29459fdb",
+      "url": "https://github.com/open-source-accessibility/Open-Source-Accessibility-Framework",
+      "title": "Open Source Accessibility Framework repository",
+      "position": "The project repository and its README. The organization collection indexes its name, description and last-push date.",
+      "revision": "main, read 2026-12-16"
+    },
+    {
+      "id": "src-9f637e32f3",
+      "url": "https://raw.githubusercontent.com/open-source-accessibility/Open-Source-Accessibility-Framework/main/README.md",
+      "title": "Open Source Accessibility Framework README",
+      "position": "Describes the four phases, the improvement-framework scope and the statement that it is not a certification, score or ranking.",
+      "revision": "main, read 2026-12-16"
+    },
+    {
+      "id": "src-1898d42095",
+      "url": "https://raw.githubusercontent.com/open-source-accessibility/Open-Source-Accessibility-Framework/main/LICENSE",
+      "title": "Open Source Accessibility Framework LICENSE (MIT)",
+      "position": "MIT License, Copyright GitHub, Inc.",
+      "revision": "main, read 2026-12-16"
+    },
+    {
+      "id": "src-67085a16a1",
+      "url": "https://github.com/open-source-accessibility",
+      "title": "Open Source Accessibility organization",
+      "position": "The publisher page for the collection: eight public repositories on 2026-12-16.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain",
+    "research"
+  ],
+  "url": "https://mgifford.github.io/oln/records/open-source-accessibility-framework/",
+  "json_url": "https://mgifford.github.io/oln/records/open-source-accessibility-framework/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/open-source-accessibility-framework/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"Open Source Accessibility Framework: public, trackable accessibility actions for open source projects.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/open-source-accessibility-framework/",
+    "url": "https://mgifford.github.io/oln/records/open-source-accessibility-framework/",
+    "identifier": "open-source-accessibility-framework",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

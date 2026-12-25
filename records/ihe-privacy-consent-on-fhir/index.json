@@ -1,0 +1,85 @@
+{
+  "id": "ihe-privacy-consent-on-fhir",
+  "type": "resource",
+  "title": "IHE Privacy Consent on FHIR (PCF) 1.1.0: consent and access control for document-sharing exchanges",
+  "summary": "The IHE IT Infrastructure Privacy Consent on FHIR (PCF) profile is version 1.1.0, a publication based on FHIR R4, active as of 23 February 2024. It supports patient privacy consents and access control where a FHIR API is used to access Document Sharing Health Information Exchanges, refining consent handling from MHDS. Its own scope statement says it does not cover all consent use cases, such as consent within an organisation or more advanced consent use cases.",
+  "notes": "What it specifies. The PCF profile provides support for patient privacy consents and access control where a FHIR API is used to access Document Sharing Health Information Exchanges, and refines the consent handling defined in MHDS. Its guide includes an Access Consent transaction [ITI-108] and Consent Patterns.\n\nWhat it does not specify. The guide's scope statement explicitly says it does not intend to cover all consent use cases, such as consent inside one organisation or more advanced consent use cases. It is not a general cross-jurisdiction authorization framework, and it does not by itself prove identity or settle legal validity.\n\nPolicy or enforcement. The profile defines actors, transactions and content that exchange consent information. Enforcement remains the responsibility of the systems and policy decisions that use the profile.\n\nIdentity and trust. The profile is based on FHIR R4 and the IHE actor model. It does not supply a cross-border identity trust anchor.\n\nBoundaries and relations. FHIR Consent is the underlying resource; PCF narrows it to a document-sharing exchange context. It complements AuditEvent and Provenance, which record events and lineage.\n\nImplementation evidence. OLN cites the profile guide only. No transaction test, actor conformance test or deployment is recorded here.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "fhir-consent",
+    "fhir-audit-event",
+    "fhir-provenance",
+    "health-international-patient-summary",
+    "health-cross-border-data-sharing"
+  ],
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public IHE PCF home page. No profile transaction or implementation was tested.",
+  "claims": [
+    {
+      "id": "version",
+      "text": "The PCF home page identifies version 1.1.0, based on FHIR R4, active as of 23 February 2024."
+    },
+    {
+      "id": "scope",
+      "text": "The profile says it supports patient privacy consents and access control where a FHIR API is used to access Document Sharing Health Information Exchanges, refining consent handling in MHDS."
+    },
+    {
+      "id": "scope-limit",
+      "text": "The profile's scope statement says it does not intend to cover all consent use cases, such as consent within an organisation or more advanced consent use cases."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public specification page; did not independently implement or verify it",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "depends-on",
+      "target": "fhir-consent",
+      "status": "proposed",
+      "note": "PCF profiles the FHIR Consent resource for a narrower exchange scope."
+    },
+    {
+      "type": "complements",
+      "target": "health-international-patient-summary",
+      "status": "proposed",
+      "note": "Both address cross-border or cross-exchange information, but one is a consent profile and the other a clinical summary."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-da2728afc0",
+      "url": "https://profiles.ihe.net/ITI/PCF/",
+      "title": "Privacy Consent on FHIR (PCF) v1.1.0",
+      "position": "Profile home page, version 1.1.0, based on FHIR R4, active as of 2024-02-23.",
+      "revision": "v1.1.0"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain"
+  ],
+  "url": "https://mgifford.github.io/oln/records/ihe-privacy-consent-on-fhir/",
+  "json_url": "https://mgifford.github.io/oln/records/ihe-privacy-consent-on-fhir/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/ihe-privacy-consent-on-fhir/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"IHE Privacy Consent on FHIR (PCF) 1.1.0: consent and access control for document-sharing exchanges.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/ihe-privacy-consent-on-fhir/",
+    "url": "https://mgifford.github.io/oln/records/ihe-privacy-consent-on-fhir/",
+    "identifier": "ihe-privacy-consent-on-fhir",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

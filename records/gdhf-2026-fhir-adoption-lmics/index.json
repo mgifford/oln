@@ -1,0 +1,104 @@
+{
+  "id": "gdhf-2026-fhir-adoption-lmics",
+  "type": "resource",
+  "title": "World Diabetes Foundation, co-hosted by the World Bank – FHIR Adoption in LMICs: Country Experiences in Connected Primary Care",
+  "summary": "A GDHF 2026 plenary, co-hosted by the World Diabetes Foundation and the World Bank, presented country experience with FHIR adoption in low- and middle-income primary care. Officials from Sri Lanka, Buenos Aires Province and Ethiopia described their implementations; the Open Health Stack Software Foundation described its open-source building blocks; and the World Bank moderated discussion of blueprints, testing, scale and costing.",
+  "notes": "Why this session is linked. It connects interoperability standards to conformance, procurement and institutional capacity, which OLN already treats as separate questions. It is also a country-experience counterpart to the existing standards map and the Open Health Stack record. This paragraph is an OLN reading, not a claim by the speakers.\n\nWhat it does not establish. The entry is an organizer summary of an automatic transcript. It reports implementations and aspirations, not independent conformance tests, clinical outcomes or long-term cost. OLN has not read the transcript and licensing is unconfirmed.",
+  "topics": [
+    "health",
+    "interoperability",
+    "procurement",
+    "government",
+    "open-source",
+    "digital-public-infrastructure"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "health-standards-map",
+    "health-open-health-stack",
+    "gdhf-2026-ohs-foundation-session",
+    "sparked-csiro",
+    "govstack-health-standards-division-question",
+    "govstack-adapter-conformance-question"
+  ],
+  "event": "gdhf-2026",
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public organizer entry. The transcript was not read, the speaker statements were not checked and no licence was confirmed.",
+  "claims": [
+    {
+      "id": "hub-entry",
+      "text": "The GDHF Knowledge Hub lists this session as \"World Diabetes Foundation, co-hosted by the World Bank – FHIR Adoption in LMICs: Country Experiences in Connected Primary Care\"."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the independent description, links and proposed relations from the public organizer entry; did not verify the session or approve the record",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "aligns-with",
+      "target": "health-standards-map",
+      "status": "proposed",
+      "note": "Country implementation experience sits beside OLN's comparison of what standards start from."
+    },
+    {
+      "type": "complements",
+      "target": "gdhf-2026-ohs-foundation-session",
+      "status": "proposed",
+      "note": "One session covers the shared foundation; this one covers country adoption."
+    }
+  ],
+  "upstream": {
+    "project": "Global Digital Health Forum Knowledge Hub",
+    "url": "https://www.gdhf.digital/knowledge-hub",
+    "revision": "content-sha256:498aeba8a627143b",
+    "license": "unknown",
+    "ids": {
+      "session": "session-world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-a"
+    },
+    "format": "conference-session-summary",
+    "imported_at": "2026-12-16",
+    "ai_involved": "unknown",
+    "note": "The organizer entry says it is summarised from the session transcript. Whether AI was used in that summary is not stated. OLN links to the entry and does not redistribute its summary text."
+  },
+  "collections": [
+    "gdhf-knowledge-hub"
+  ],
+  "sources": [
+    {
+      "id": "src-47f76d204e",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-a",
+      "title": "GDHF Knowledge Hub entry: World Diabetes Foundation, co-hosted by the World Bank – FHIR Adoption in LMICs: Country Experiences in Connected Primary Care",
+      "position": "Organizer entry with a stable id and a summary, takeaways and questions. OLN read the entry and links to it; it does not copy the organizer summary.",
+      "revision": "content-sha256:498aeba8a627143b"
+    },
+    {
+      "id": "src-9e9bcbd6ed",
+      "url": "https://www.gdhf.digital/transcripts/world-diabetes-foundation-co-hosted-by-the-world-bank-fhir-adoption-in.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read it; the organizer says the transcript is automatic and may contain errors."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain"
+  ],
+  "url": "https://mgifford.github.io/oln/records/gdhf-2026-fhir-adoption-lmics/",
+  "json_url": "https://mgifford.github.io/oln/records/gdhf-2026-fhir-adoption-lmics/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gdhf-2026-fhir-adoption-lmics/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"World Diabetes Foundation, co-hosted by the World Bank – FHIR Adoption in LMICs: Country Experiences in Connected Primary Care.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/gdhf-2026-fhir-adoption-lmics/",
+    "url": "https://mgifford.github.io/oln/records/gdhf-2026-fhir-adoption-lmics/",
+    "identifier": "gdhf-2026-fhir-adoption-lmics",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "individual-data-cognitive-burden",
+  "type": "question",
+  "title": "How can permission management avoid excessive cognitive burden?",
+  "summary": "A person may face many permissions, across many services and institutions, each with its own vocabulary and controls. This question asks how to keep a person able to understand and manage their choices without requiring constant vigilance or specialist knowledge.",
+  "notes": "What exists. Consent forms and privacy settings are often tuned for legal completeness rather than comprehension. Many separate notices and permission screens shift the burden to the person. The question is connected to plain-language and accessibility work, but the burden can remain even for people without disabilities.\n\nWhat is missing. Evidence on comprehension and recall, usable defaults, meaningful summaries and ways to reduce the number of decisions without hiding consequences. A design that requires a person to re-authorize continually may not be realistic.",
+  "topics": [
+    "data-governance",
+    "accessibility",
+    "evaluation",
+    "health"
+  ],
+  "next_steps": "Find a user study or evaluation of permission comprehension, and record the method and population rather than assuming a simpler form solved it.",
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "health-caregiver-proxy-access",
+    "govstack-accessibility-sustainability-question",
+    "procurement-patient-experience-criteria",
+    "health-comparison-questions"
+  ],
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-35323998a0",
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "A policy model; it does not specify a human interface.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "synthesis"
+  ],
+  "url": "https://mgifford.github.io/oln/records/individual-data-cognitive-burden/",
+  "json_url": "https://mgifford.github.io/oln/records/individual-data-cognitive-burden/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/individual-data-cognitive-burden/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"How can permission management avoid excessive cognitive burden.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/individual-data-cognitive-burden/",
+    "url": "https://mgifford.github.io/oln/records/individual-data-cognitive-burden/",
+    "identifier": "individual-data-cognitive-burden",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

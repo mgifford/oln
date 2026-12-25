@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.mgifford/oln",
+  "version": "0.7.0",
+  "title": "Mike Gifford | Open Learning Network",
+  "description": "Read-only MCP access to approved public records, sources and relationships in this OLN node.",
+  "websiteUrl": "https://mgifford.github.io/oln/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+      "supportedProtocolVersions": [
+        "2024-11-05",
+        "2025-06-18",
+        "2025-11-25"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/mgifford/oln",
+    "source": "github"
+  }
+}

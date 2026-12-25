@@ -1,0 +1,65 @@
+{
+  "id": "individual-data-purpose-time-limit",
+  "type": "question",
+  "title": "How can permissions be limited to a purpose, a time period or a care relationship?",
+  "summary": "A permission that never expires or is not tied to a purpose becomes broader than the relationship that justified it. This question asks how purpose, time and relationship limits can be expressed and enforced without assuming one legal basis or one vendor.",
+  "notes": "What exists. ODRL has constraints, including temporal and purpose-style restrictions in profiles, and a language for permission, prohibition and duty. FHIR Consent can record a decision, but purpose and time are not by themselves enforcement. A care relationship can change while a copy remains.\n\nWhat is missing. A portable way to state the limit, a way for a relying party to check it, and evidence that the limit is honoured after the relationship ends. Consent is not the only legal basis for processing; statutory obligations and professional retention can require that some information be kept.",
+  "topics": [
+    "data-governance",
+    "health",
+    "interoperability",
+    "licensing"
+  ],
+  "next_steps": "Find one published policy that limits a permission by purpose and time, then test whether a receiving system could check the limit.",
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "odrl-information-model",
+    "fhir-consent",
+    "health-caregiver-proxy-access",
+    "openehr-data-sovereignty-fit"
+  ],
+  "verification": "unverified",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the question and its links from the cited public sources; did not answer, verify or approve it",
+      "at": "2026-12-16"
+    }
+  ],
+  "question_status": "open",
+  "needs_review": true,
+  "sources": [
+    {
+      "id": "src-35323998a0",
+      "url": "https://www.w3.org/TR/odrl-model/",
+      "title": "ODRL Information Model 2.2",
+      "position": "Permission, prohibition, duty and constraints.",
+      "revision": "Read 2026-12-16"
+    },
+    {
+      "id": "src-2a229de2fe",
+      "url": "https://hl7.org/fhir/consent.html",
+      "title": "Consent - FHIR v5.0.0",
+      "position": "A resource for a consent decision.",
+      "revision": "Read 2026-12-16"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "synthesis"
+  ],
+  "url": "https://mgifford.github.io/oln/records/individual-data-purpose-time-limit/",
+  "json_url": "https://mgifford.github.io/oln/records/individual-data-purpose-time-limit/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/individual-data-purpose-time-limit/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"How can permissions be limited to a purpose, a time period or a care relationship.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/individual-data-purpose-time-limit/",
+    "url": "https://mgifford.github.io/oln/records/individual-data-purpose-time-limit/",
+    "identifier": "individual-data-purpose-time-limit",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

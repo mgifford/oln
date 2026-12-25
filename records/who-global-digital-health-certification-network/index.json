@@ -1,0 +1,85 @@
+{
+  "id": "who-global-digital-health-certification-network",
+  "type": "resource",
+  "title": "WHO Global Digital Health Certification Network (GDHCN): a trust network for health documents",
+  "summary": "The WHO Global Digital Health Certification Network is a WHO initiative described as an open-source platform and trust network built on standards. It enables Member States to verify the authenticity of digital health records and certificates bilaterally through an interoperable trust architecture, with WHO acting as a trust anchor rather than verifying individual documents. WHO lists possible uses including vaccination certificates, prescriptions across borders, the International Patient Summary and certification of public health professionals.",
+  "notes": "What it specifies. The WHO page describes GDHCN as an open-source platform and a trust network that reflects WHO's trust relationship with Member States. It grew from digital COVID-19 test and vaccination certificates and the regional certificate networks, and can be a building block for other use cases. WHO says it is designed to be interoperable with existing regional networks, naming ICAO VSD-NC, DIVOC, LACPass and SMART Health Cards. WHO describes itself as a trust anchor, not a participant in each verification.\n\nWhat it does not specify (OLN reading). The page is about authenticating documents and certificates. It does not establish a person's ongoing right to access records, a cross-jurisdiction consent or revocation protocol, or rules for sharing clinical data beyond the listed use cases. Being verified by the network is not the same as being authorised for every purpose.\n\nPolicy or enforcement. WHO describes technical and governance procedures for onboarding and trust. The page does not claim to decide individual access permissions or clinical appropriateness.\n\nIdentity and trust. The design relies on WHO as trust anchor and on Member State participation. It is not a global identity proofing service for individuals.\n\nBoundaries and relations. GDHCN can carry an International Patient Summary or certificate claims; it is not a substitute for FHIR Consent, an audit trail or a person-controlled authorization system. WHO SMART Guidelines are a separate authoring and implementation programme.\n\nImplementation evidence. OLN cites the WHO page only. No onboarding, certificate or cross-border verification test is recorded here.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "government"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "health-international-patient-summary",
+    "who-smart-guidelines",
+    "health-cross-border-data-sharing",
+    "fhir-consent",
+    "gdhf-2026-digital-health-wallets"
+  ],
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public WHO GDHCN page. No WHO onboarding, certificate or cross-border verification test was run.",
+  "claims": [
+    {
+      "id": "trust-network",
+      "text": "WHO describes the Global Digital Health Certification Network as an open-source platform and a trust network that enables Member States to verify digital health documents bilaterally, with WHO acting as a trust anchor."
+    },
+    {
+      "id": "use-cases",
+      "text": "WHO lists possible uses including vaccination certificates, prescriptions across borders, the International Patient Summary and certification of public health professionals."
+    },
+    {
+      "id": "interoperable",
+      "text": "WHO says GDHCN is designed to be interoperable with existing regional networks, naming ICAO VSD-NC, DIVOC, LACPass and SMART Health Cards."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public specification page; did not independently implement or verify it",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "complements",
+      "target": "health-international-patient-summary",
+      "status": "proposed",
+      "note": "GDHCN can carry an International Patient Summary; the summary defines clinical content, not authorization."
+    },
+    {
+      "type": "complements",
+      "target": "health-cross-border-data-sharing",
+      "status": "proposed",
+      "note": "Both concern cross-border verification and trust, with different scope."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-b5faccdd55",
+      "url": "https://www.who.int/initiatives/global-digital-health-certification-network",
+      "title": "Global Digital Health Certification Network",
+      "position": "WHO initiative page, read 2026-12-16."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain"
+  ],
+  "url": "https://mgifford.github.io/oln/records/who-global-digital-health-certification-network/",
+  "json_url": "https://mgifford.github.io/oln/records/who-global-digital-health-certification-network/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/who-global-digital-health-certification-network/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"WHO Global Digital Health Certification Network (GDHCN): a trust network for health documents.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/who-global-digital-health-certification-network/",
+    "url": "https://mgifford.github.io/oln/records/who-global-digital-health-certification-network/",
+    "identifier": "who-global-digital-health-certification-network",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

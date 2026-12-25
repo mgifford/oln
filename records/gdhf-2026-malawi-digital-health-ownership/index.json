@@ -1,0 +1,103 @@
+{
+  "id": "gdhf-2026-malawi-digital-health-ownership",
+  "type": "resource",
+  "title": "From Fragmentation to Ownership: Malawi’s Digital Health Transformation",
+  "summary": "A GDHF 2026 plenary, moderated by the World Health Organization, discussed how Malawi moved from many donor-funded, disease-specific systems to a government-led, integrated digital health system. Ministry of Health and Sanitation officials and their implementing partner described governance, patient safety, integration onto the Malawi Health Information System, and what they would protect if external funding fell sharply.",
+  "notes": "Why this session is linked. It is a country example of the institutional ownership and vendor-dependency questions that recur across OLN's digital public goods, procurement and open-source governance records. It also bears on the distinction between a system being open and a government being able to run it. This paragraph is an OLN reading, not a claim by the speakers.\n\nWhat it does not establish. The entry is an organizer summary of an automatic transcript. It does not establish procurement outcomes, the licence status of the named systems, or that the approach is sustainable beyond the period described. OLN has not read the transcript and licensing is unconfirmed.",
+  "topics": [
+    "health",
+    "government",
+    "digital-public-infrastructure",
+    "open-source",
+    "procurement",
+    "sustainability"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "gov-oss-digital-public-goods",
+    "govstack-open-source-stewardship",
+    "health-open-health-stack",
+    "gdhf-2026-open-source-repositories",
+    "gdhf-2026-pacific-clinical-data-workshop"
+  ],
+  "event": "gdhf-2026",
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public organizer entry. The transcript was not read, the speaker statements were not checked and no licence was confirmed.",
+  "claims": [
+    {
+      "id": "hub-entry",
+      "text": "The GDHF Knowledge Hub lists this session as \"From Fragmentation to Ownership: Malawi’s Digital Health Transformation\"."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the independent description, links and proposed relations from the public organizer entry; did not verify the session or approve the record",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "aligns-with",
+      "target": "govstack-open-source-stewardship",
+      "status": "proposed",
+      "note": "Both distinguish ownership and governance from the licence attached to code."
+    },
+    {
+      "type": "complements",
+      "target": "health-open-health-stack",
+      "status": "proposed",
+      "note": "A government-led integration example beside a shared infrastructure foundation."
+    }
+  ],
+  "upstream": {
+    "project": "Global Digital Health Forum Knowledge Hub",
+    "url": "https://www.gdhf.digital/knowledge-hub",
+    "revision": "content-sha256:1faaf03aa3a6bd91",
+    "license": "unknown",
+    "ids": {
+      "session": "session-from-fragmentation-to-ownership-malawi-s-digital-health-tran"
+    },
+    "format": "conference-session-summary",
+    "imported_at": "2026-12-16",
+    "ai_involved": "unknown",
+    "note": "The organizer entry says it is summarised from the session transcript. Whether AI was used in that summary is not stated. OLN links to the entry and does not redistribute its summary text."
+  },
+  "collections": [
+    "gdhf-knowledge-hub"
+  ],
+  "sources": [
+    {
+      "id": "src-47f76d204e",
+      "url": "https://www.gdhf.digital/knowledge-hub#s-session-from-fragmentation-to-ownership-malawi-s-digital-health-tran",
+      "title": "GDHF Knowledge Hub entry: From Fragmentation to Ownership: Malawi’s Digital Health Transformation",
+      "position": "Organizer entry with a stable id and a summary, takeaways and questions. OLN read the entry and links to it; it does not copy the organizer summary.",
+      "revision": "content-sha256:1faaf03aa3a6bd91"
+    },
+    {
+      "id": "src-a9165d3139",
+      "url": "https://www.gdhf.digital/transcripts/from-fragmentation-to-ownership-malawis-digital-health-transformation.pdf",
+      "title": "Session transcript (PDF, automatic)",
+      "position": "Linked from the organizer entry. OLN did not download or read it; the organizer says the transcript is automatic and may contain errors."
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain"
+  ],
+  "url": "https://mgifford.github.io/oln/records/gdhf-2026-malawi-digital-health-ownership/",
+  "json_url": "https://mgifford.github.io/oln/records/gdhf-2026-malawi-digital-health-ownership/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/gdhf-2026-malawi-digital-health-ownership/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"From Fragmentation to Ownership: Malawi’s Digital Health Transformation.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/gdhf-2026-malawi-digital-health-ownership/",
+    "url": "https://mgifford.github.io/oln/records/gdhf-2026-malawi-digital-health-ownership/",
+    "identifier": "gdhf-2026-malawi-digital-health-ownership",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

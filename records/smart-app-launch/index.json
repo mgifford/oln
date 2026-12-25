@@ -1,0 +1,83 @@
+{
+  "id": "smart-app-launch",
+  "type": "resource",
+  "title": "SMART App Launch 2.2.0 (STU 2.2): client authorization for FHIR apps",
+  "summary": "SMART App Launch is an HL7 implementation guide at version 2.2.0, STU 2.2, based on FHIR R4 and described as compatible with FHIR releases from DSTU2 onward. It specifies how a user-facing client discovers a server's authorization capabilities and obtains scoped access through standalone and EHR launch patterns, plus backend services. It governs app authorization, not the underlying consent policy or legal authority.",
+  "notes": "What it specifies. The guide describes discovery of server authorization capabilities at .well-known/smart-configuration relative to a FHIR server base URL, standalone and EHR launch patterns, authorization code and token requests, scopes and launch context, backend services, token introspection and client authentication. The page states that the publication is based on FHIR R4 and is compatible with any version of FHIR from DSTU2 onward.\n\nWhat it does not specify (OLN reading). It does not define a person's consent, a legal basis for processing, a cross-system permission-revocation protocol, identity proofing or a trust framework between institutions. Scopes describe what an app may request; they are not a complete account of what a person or law allows.\n\nPolicy or enforcement. It is an authorization protocol. A server may issue a token within a scope, but the policy deciding whether that scope should be available sits outside the guide.\n\nIdentity and trust. It relies on OAuth client identity, tokens and launch context. It does not establish that a token holder is the person whose record is accessed.\n\nBoundaries and relations. FHIR Consent expresses a decision about uses and disclosures; AuditEvent records events; SMART App Launch governs how an app gets and uses an access token. Implementing more than one does not automatically produce distributed authorization or meaningful revocation.\n\nImplementation evidence. OLN cites the specification page only. No live launch, token-flow test or server conformance test is recorded here.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "ai"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "fhir-consent",
+    "fhir-audit-event",
+    "health-international-patient-summary",
+    "health-caregiver-proxy-access",
+    "gdhf-2026-digital-health-wallets"
+  ],
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public SMART App Launch overview page. No server, client or conformance test was run.",
+  "claims": [
+    {
+      "id": "version",
+      "text": "The SMART App Launch overview page identifies version 2.2.0 (STU 2.2), based on FHIR R4, and says the guide is compatible with FHIR from DSTU2 onward."
+    },
+    {
+      "id": "discovery",
+      "text": "The guide says a server publishes authorization endpoint URLs and supported features at .well-known/smart-configuration, and defines standalone and EHR launch patterns."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public specification page; did not independently implement or verify it",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "complements",
+      "target": "fhir-consent",
+      "status": "proposed",
+      "note": "Authorization of an app does not settle the consent decision or the legal basis."
+    },
+    {
+      "type": "complements",
+      "target": "health-caregiver-proxy-access",
+      "status": "proposed",
+      "note": "Scoped app access and proxy access both raise who is acting for whom."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-ab0c9652c1",
+      "url": "https://hl7.org/fhir/smart-app-launch/",
+      "title": "Overview - SMART App Launch v2.2.0",
+      "position": "Implementation guide overview, version 2.2.0, STU 2.2, based on FHIR R4.",
+      "revision": "v2.2.0"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain",
+    "ai"
+  ],
+  "url": "https://mgifford.github.io/oln/records/smart-app-launch/",
+  "json_url": "https://mgifford.github.io/oln/records/smart-app-launch/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/smart-app-launch/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"SMART App Launch 2.2.0 (STU 2.2): client authorization for FHIR apps.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/smart-app-launch/",
+    "url": "https://mgifford.github.io/oln/records/smart-app-launch/",
+    "identifier": "smart-app-launch",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}

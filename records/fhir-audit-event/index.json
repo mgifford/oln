@@ -1,0 +1,81 @@
+{
+  "id": "fhir-audit-event",
+  "type": "resource",
+  "title": "HL7 FHIR AuditEvent (R5): a record of an event for privacy, security and operations",
+  "summary": "The HL7 FHIR AuditEvent resource is part of FHIR R5 5.0.0, labelled Trial Use at maturity level 4. It records an event relevant to purposes such as operations, privacy, security and maintenance. It is an event record, not an access-control decision or a complete audit infrastructure.",
+  "notes": "What it specifies. AuditEvent is a FHIR resource that records an event relevant to operations, privacy, security, maintenance and related purposes. The R5 page labels it Trial Use, maturity level 4.\n\nWhat it does not specify (OLN reading). It does not define who may read or change audit records, how long they are retained, whether they are tamper-evident, how events from independently operated systems are aggregated, or whether they are admissible in a legal process.\n\nPolicy or enforcement. It records that an event occurred. It is not itself the rule that allowed or denied the event; that policy sits elsewhere.\n\nIdentity and trust. The resource can reference agents and entities, but does not establish their identity assurance or the trustworthiness of the logging system.\n\nBoundaries and relations. AuditEvent and FHIR Provenance both record aspects of what happened. Provenance describes entities and processes involved in a resource; AuditEvent records an event. A system can record either, both or neither. Neither guarantees that the record is complete or independently verifiable.\n\nImplementation evidence. OLN cites the specification page only. No audit deployment, retention test or tamper-resistance test is recorded here.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance"
+  ],
+  "review_status": "approved",
+  "captured_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "related": [
+    "fhir-provenance",
+    "fhir-consent",
+    "health-caregiver-proxy-access",
+    "health-cross-border-data-sharing",
+    "w3c-verifiable-credentials-2"
+  ],
+  "verification": "unverified",
+  "verification_note": "Drafted by an AI agent on 2026-12-16 from the public FHIR R5 AuditEvent page. No implementation or independent human check was performed.",
+  "claims": [
+    {
+      "id": "r5-status",
+      "text": "The AuditEvent page is part of FHIR R5 5.0.0 and is labelled Trial Use with maturity level 4."
+    },
+    {
+      "id": "event-record",
+      "text": "The page describes AuditEvent as a record of an event relevant for purposes such as operations, privacy, security and maintenance."
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted the record from the public specification page; did not independently implement or verify it",
+      "at": "2026-12-16"
+    }
+  ],
+  "needs_review": true,
+  "relations": [
+    {
+      "type": "complements",
+      "target": "fhir-provenance",
+      "status": "proposed",
+      "note": "AuditEvent records an event; Provenance describes entities and processes behind a resource."
+    },
+    {
+      "type": "complements",
+      "target": "fhir-consent",
+      "status": "proposed",
+      "note": "Consent states a permission; AuditEvent can record an access event, but neither guarantees the other."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-acab79e9ce",
+      "url": "https://hl7.org/fhir/auditevent.html",
+      "title": "AuditEvent - FHIR v5.0.0",
+      "position": "Resource page, labelled Trial Use with maturity level 4.",
+      "revision": "FHIR R5 5.0.0"
+    }
+  ],
+  "media": [],
+  "evidence": [],
+  "learning_kinds": [
+    "domain"
+  ],
+  "url": "https://mgifford.github.io/oln/records/fhir-audit-event/",
+  "json_url": "https://mgifford.github.io/oln/records/fhir-audit-event/index.json",
+  "markdown_url": "https://mgifford.github.io/oln/records/fhir-audit-event/index.md",
+  "citation": {
+    "text": "Mike Gifford. \"HL7 FHIR AuditEvent (R5): a record of an event for privacy, security and operations.\" Mike Gifford | Open Learning Network, 2026-12-16. https://mgifford.github.io/oln/records/fhir-audit-event/",
+    "url": "https://mgifford.github.io/oln/records/fhir-audit-event/",
+    "identifier": "fhir-audit-event",
+    "snapshot": "4200ca9f8f54.355e7acde05f"
+  },
+  "snapshot": "4200ca9f8f54.355e7acde05f"
+}
