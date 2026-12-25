@@ -640,9 +640,40 @@
         "repository": {
           "type": "string"
         },
-        "manifest_version": {
-          "type": "integer"
-        }
+              "manifest_version": {
+                "type": "integer"
+              },
+              "review_status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected"
+                ],
+                "description": "The review state the originating node had at export. Local review is separate."
+              },
+              "needs_review": {
+                "type": "boolean",
+                "description": "Whether the originating node listed the record without a recorded full human review."
+              },
+              "verification": {
+                "type": "string",
+                "enum": [
+                  "unverified",
+                  "partially-verified",
+                  "verified"
+                ],
+                "description": "The origin record's verification state at export; local verification is separate."
+              },
+              "available_revision": {
+                "type": "string",
+                "description": "A newer revision reported by a later bundle import. The local record text is not replaced; review the change."
+              },
+              "available_at": {
+                "type": "string",
+                "format": "date",
+                "description": "Date the newer peer revision was reported."
+              }
       }
     },
     "annotations": {
