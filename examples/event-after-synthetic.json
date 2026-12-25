@@ -1,0 +1,234 @@
+{
+  "note": "Synthetic past-event fixture. It is explicitly labelled and is not a real event, person, artifact, observation or finding.",
+  "event": {
+    "id": "synthetic-past-event",
+    "name": "Synthetic past event (fixture)",
+    "start": "2026-01-01",
+    "end": "2026-01-02",
+    "location": "Fixture only",
+    "status": "completed",
+    "summary_record": "synthetic-synthesis-v2"
+  },
+  "records": [
+    {
+      "id": "synthetic-question",
+      "type": "question",
+      "title": "Synthetic: can the after-event check be followed?",
+      "summary": "A synthetic fixture question used only by tests. It is not a real research question.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-01",
+      "event": "synthetic-past-event",
+      "question_status": "answered",
+      "learning": [
+        "synthesis"
+      ],
+      "research_round": {
+        "name": "Synthetic past event round",
+        "scope": "Synthetic scope only.",
+        "exclusions": [
+          "Not a real finding"
+        ],
+        "existing_knowledge": [
+          "synthetic-project"
+        ],
+        "status": "complete",
+        "started": "2026-01-01",
+        "ended": "2026-01-02"
+      },
+      "related": [
+        "synthetic-project",
+        "synthetic-check",
+        "synthetic-lesson"
+      ],
+      "next_steps": "Run the synthetic check again only as a test fixture.",
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-fixture",
+          "title": "Synthetic fixture source",
+          "position": "Not a real source: this is labelled synthetic test data.",
+          "revision": "fixture-v1"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-project",
+      "type": "project",
+      "title": "Synthetic project artifact",
+      "summary": "A synthetic public artifact used by the fixture; it is not a real project.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-01",
+      "event": "synthetic-past-event",
+      "related": [
+        "synthetic-question"
+      ],
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-fixture",
+          "title": "Synthetic fixture source",
+          "position": "Not a real source: this is labelled synthetic test data.",
+          "revision": "fixture-v1"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-check",
+      "type": "experiment",
+      "title": "Synthetic failed check",
+      "summary": "A synthetic observation that failed; it is a fixture, not a finding.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-02",
+      "event": "synthetic-past-event",
+      "question": "synthetic-question",
+      "related": [
+        "synthetic-project"
+      ],
+      "hypothesis": "The synthetic fixture passes.",
+      "method": "Run the fixture check.",
+      "expected": "Pass.",
+      "observed": "The synthetic check failed on its first step.",
+      "result": "refuted",
+      "limitations": "Synthetic one-run fixture only.",
+      "evidence": [
+        {
+          "url": "https://example.org/synthetic-fixture/check",
+          "type": "experiment",
+          "stance": "challenges",
+          "summary": "The synthetic check failed.",
+          "visibility": "public",
+          "review_status": "approved",
+          "claim": "synthetic-check-failed"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-fixture",
+          "title": "Synthetic fixture source",
+          "position": "Not a real source: this is labelled synthetic test data.",
+          "revision": "fixture-v1"
+        }
+      ],
+      "claims": [
+        {
+          "id": "synthetic-check-failed",
+          "text": "The synthetic fixture check fails on its first step."
+        }
+      ]
+    },
+    {
+      "id": "synthetic-lesson",
+      "type": "lesson",
+      "title": "Synthetic transferable lesson",
+      "summary": "A synthetic lesson that points to the fixture check; it is not a finding.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-02",
+      "event": "synthetic-past-event",
+      "outcome": "failed",
+      "learning": [
+        "research",
+        "synthesis"
+      ],
+      "related": [
+        "synthetic-check",
+        "synthetic-question"
+      ],
+      "next_steps": "Try the synthetic check again in another fixture.",
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-fixture",
+          "title": "Synthetic fixture source",
+          "position": "Not a real source: this is labelled synthetic test data.",
+          "revision": "fixture-v1"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-synthesis-v1",
+      "type": "lesson",
+      "title": "Synthetic synthesis v1",
+      "summary": "The earlier synthetic synthesis. It is a fixture, not a real conclusion.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-02",
+      "event": "synthetic-past-event",
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-fixture",
+          "title": "Synthetic fixture source",
+          "position": "Not a real source: this is labelled synthetic test data.",
+          "revision": "fixture-v1"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-synthesis-v2",
+      "type": "lesson",
+      "title": "Synthetic synthesis v2",
+      "summary": "The newer synthetic synthesis. It is a fixture, not a real conclusion.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-03",
+      "event": "synthetic-past-event",
+      "supersedes": [
+        {
+          "id": "synthetic-synthesis-v1",
+          "at": "2026-01-03",
+          "note": "Synthetic revised fixture."
+        }
+      ],
+      "related": [
+        "synthetic-lesson",
+        "synthetic-check"
+      ],
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-fixture",
+          "title": "Synthetic fixture source",
+          "position": "Not a real source: this is labelled synthetic test data.",
+          "revision": "fixture-v2"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-unrelated",
+      "type": "resource",
+      "title": "Synthetic unrelated record",
+      "summary": "A synthetic record outside the event workspace.",
+      "topics": [
+        "testing"
+      ],
+      "visibility": "public",
+      "review_status": "approved",
+      "captured_at": "2026-01-01",
+      "sources": [
+        {
+          "url": "https://example.org/synthetic-unrelated",
+          "title": "Unrelated synthetic source",
+          "position": "Not a real source: labelled synthetic fixture.",
+          "revision": "fixture-v1"
+        }
+      ]
+    }
+  ]
+}

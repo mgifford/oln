@@ -1,0 +1,82 @@
+{
+  "id": "fosdem-2027-energy-evidence-question",
+  "type": "question",
+  "title": "How can a measured energy change be distinguished from a modelled estimate for a website change?",
+  "summary": "A proposed FOSDEM 2027 check: on the same page and version, record resource measurements, observed client-side browser energy where a tool can measure it, and any modelled carbon estimate as separate results. A claim that a change saves energy is disconfirmed if the method does not separate those measures, if the browser and version are not named, or if a modelled change is reported as a measurement.",
+  "topics": [
+    "accessibility",
+    "sustainability",
+    "testing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-24",
+  "event": "fosdem-2027",
+  "question_status": "open",
+  "learning": [
+    "synthesis"
+  ],
+  "context": "Prepared for the FOSDEM 2027 talk 'From Accessibility Scanning to Sustainable Websites'. The event has not happened and this question records a proposed distinction, not a measurement.",
+  "research_round": {
+    "name": "FOSDEM 2027: reproducible accessibility and sustainability evidence",
+    "question": "Which reproducible checks can a participant run before, during and after FOSDEM 2027?",
+    "scope": "Define two checks from public talk abstracts and existing public tools; record observations only after the event.",
+    "exclusions": [
+      "Private meeting notes",
+      "Attributing views to people beyond the public schedule",
+      "Treating a proposed check as an executed experiment"
+    ],
+    "existing_knowledge": [
+      "wsg",
+      "vital-core",
+      "open-scans",
+      "practice-version-the-tool",
+      "axe"
+    ],
+    "status": "open",
+    "started": "2026-12-24"
+  },
+  "sources": [
+    {
+      "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12380-from-accessibility-scanning-to-sustainable-websites/",
+      "title": "FOSDEM 2027: From Accessibility Scanning to Sustainable Websites",
+      "revision": "fetched 2026-12-24",
+      "position": "Public schedule page for Saturday 30 January 2027, 12:30-13:00, room AY2.114, Green & Ethical Tech track. The abstract says the talk will distinguish resource measurements, observed browser energy consumption and modelled carbon emissions."
+    },
+    {
+      "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+      "title": "Web Sustainability Guidelines",
+      "revision": "linked from the public talk abstract on 2026-12-24",
+      "position": "The W3C guidelines the talk names as its framework."
+    },
+    {
+      "url": "https://github.com/mgifford/vital-core",
+      "title": "Vital Core",
+      "revision": "linked from the public talk abstract on 2026-12-24",
+      "position": "A project named in the talk abstract for monitoring and resource measurements."
+    },
+    {
+      "url": "https://github.com/mgifford/open-scans",
+      "title": "Open Scans",
+      "revision": "linked from the public talk abstract on 2026-12-24",
+      "position": "A project named in the talk abstract for multiple testing engines and reproducible evidence."
+    }
+  ],
+  "related": [
+    "wsg",
+    "vital-core",
+    "open-scans",
+    "axe",
+    "practice-version-the-tool",
+    "govstack-accessibility-sustainability-question"
+  ],
+  "next_steps": "Define one page change, name the browser and tool versions, and record resource measurements, observed energy and modelled estimates separately. Do not publish a result before a person reviews the check.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted from the public FOSDEM schedule and existing OLN records; no person has reviewed it",
+      "at": "2026-12-24"
+    }
+  ]
+}

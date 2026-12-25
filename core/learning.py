@@ -84,3 +84,52 @@ def group_rows(rows):
         for kind in kinds:
             groups[kind].append(row)
     return groups, unclassified
+
+
+EVENT_VIEWS = (
+    ('source-reading', 'Public-source reading',
+     'Sources, explanations and comparisons that prepare the event.'),
+    ('preparation', 'Project and presentation preparation',
+     'Projects, demonstrations and practices readied before the event.'),
+    ('observations', 'Observations',
+     'Experiments and checks that record what happened, including failed checks.'),
+    ('transferable-learning', 'Transferable learning',
+     'Lessons, practices and skills that can be reused beyond the event.'),
+    ('synthesis-open-questions', 'Synthesis and open questions',
+     'Synthesised understanding, disagreements and questions still open.'),
+)
+EVENT_VIEW_IDS = tuple(item[0] for item in EVENT_VIEWS)
+EVENT_VIEW_LABELS = {item[0]: item[1] for item in EVENT_VIEWS}
+EVENT_VIEW_DESCRIPTIONS = {item[0]: item[2] for item in EVENT_VIEWS}
+
+
+def event_views(record):
+    """Return the event-workspace filters a record can serve.
+
+    These are derived from the same record type and learning view as the rest of the site.
+    They are filters, not claims: one record can appear in several, and a record in no
+    event filter is simply outside this event's workspace.
+    """
+    kinds = learning_kinds(record)
+    kind = record.get('type')
+    views = set()
+    if 'domain' in kinds:
+        views.add('source-reading')
+    if kind == 'project' or ('research' in kinds and kind != 'experiment'):
+        views.add('preparation')
+    if kind == 'experiment':
+        views.add('observations')
+    if kind in ('lesson', 'practice', 'skill'):
+        views.add('transferable-learning')
+    if kind in ('question', 'disagreement') or 'synthesis' in kinds:
+        views.add('synthesis-open-questions')
+    return [view for view in EVENT_VIEW_IDS if view in views]
+
+
+def group_event_rows(rows):
+    """Group rows by event-workspace filter, keeping one row per filter."""
+    groups = {view: [] for view in EVENT_VIEW_IDS}
+    for row in rows:
+        for view in event_views(row):
+            groups[view].append(row)
+    return groups

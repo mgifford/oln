@@ -19,7 +19,7 @@ from . import discovery
 from . import collections as external_collections
 from . import skills as skill_sheets
 from . import learning as learning_views
-from .events import load_events, describe
+from .events import load_events, describe, event_status, EVENT_STATUS_LABELS, EVENT_STATUS_NOTES
 from .federation import MANIFEST_VERSION
 from .sources import source_change_gaps, load_registry as load_source_registry
 from .validate import export_errors
@@ -501,6 +501,56 @@ def _learning_group_sections(rows, prefix='', record_base=None, heading_level=3,
         + '<p>The same record can appear in more than one view. A record absent from one '
         'view is not related to that kind of learning; it is not therefore '
         'unclassified. Unclassified records are listed separately.</p>'
+        + ''.join(blocks))
+
+
+def _event_workspace_sections(rows, prefix='', heading_level=4, include_summary=False):
+    """Records grouped by what they contribute to an event's before/during/after work.
+
+    These are filters derived from the record type and learning views. A record can be in
+    more than one filter; within one filter it is listed once.
+    """
+    record_base = prefix + 'records/'
+    heading = f'h{heading_level}'
+    groups = learning_views.group_event_rows(rows)
+    blocks = []
+    nav = []
+    for view, label, description in learning_views.EVENT_VIEWS:
+        items = groups[view]
+        anchor = f'event-{view}'
+        nav.append(f'<li><a href="#{anchor}">{esc(label)}</a> '
+                   f'<span class="meta">({len(items)})</span></li>')
+        if not items:
+            blocks.append(
+                f'<section class="event-view" aria-labelledby="{anchor}">'
+                f'<{heading} id="{anchor}">{esc(label)} (0)</{heading}>'
+                f'<p>{esc(description)}</p>'
+                f'<p>No records in this filter yet. '
+                f'<a href="{prefix}contribute.html">Propose a source or learning</a> '
+                f'for the event; it appears after review.</p></section>')
+            continue
+        items_html = []
+        for row in items:
+            meta = (f'{esc(row.get("type", "record"))} · {esc(_review_label(row))} · '
+                    f'{esc(str(row.get("verification", "unverified")).replace("-", " "))}')
+            summary = (f'<p>{esc(row["summary"])}</p>'
+                       if include_summary and row.get('summary') else '')
+            items_html.append(
+                f'<li><a href="{esc(record_base + row["id"])}/">'
+                f'{esc(row.get("title", row["id"]))}</a> '
+                f'<span class="meta">({meta})</span>{summary}</li>')
+        blocks.append(
+            f'<section class="event-view" aria-labelledby="{anchor}">'
+            f'<{heading} id="{anchor}">{esc(label)} ({len(items)})</{heading}>'
+            f'<p>{esc(description)}</p>'
+            f'<ul class="record-list">{"".join(items_html)}</ul></section>')
+    if not rows:
+        return ''
+    return (
+        '<nav aria-label="Event workspace filters"><h4>Event workspace filters</h4>'
+        f'<ul>{"".join(nav)}</ul></nav>'
+        '<p>A record can appear in more than one filter. These are views of the same '
+        'records, not a second knowledge store.</p>'
         + ''.join(blocks))
 
 
@@ -1376,11 +1426,13 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         related += render_relations(r, prefix, esc, titles, record_base=record_base)
 
     links = ''.join(
-        '<li>{role}<a href="{url}">{label}</a>{position}</li>'.format(
+        '<li>{role}<a href="{url}">{label}</a>{position}{revision}</li>'.format(
             role=(f'<span class="meta">{esc(s["role"])}</span> ' if s.get('role') else ''),
             url=esc(s['url']),
             label=esc(s.get('title') or s['url']),
-            position=': ' + esc(s['position']) if s.get('position') else '')
+            position=': ' + esc(s['position']) if s.get('position') else '',
+            revision=(f' <span class="meta">Revision: {esc(s["revision"])}</span>'
+                      if s.get('revision') else ''))
         for s in r['sources'])
     if not links:
         links = '<li>No public source recorded.</li>'
@@ -1672,6 +1724,8 @@ def _record_markdown(cfg, record, snapshot=None):
             lines.append(f'- {_md_link(label, source["url"])}')
             if source.get('position'):
                 lines.append(f'  - {_md_escape(source["position"])}')
+            if source.get('revision'):
+                lines.append(f'  - Revision: {_md_escape(source["revision"])}')
         lines.append('')
     if record.get('related'):
         lines += ['## Related records', '']
@@ -3104,9 +3158,11 @@ def _events_index(cfg, rows, events, preview, audience='public'):
         records = _sorted_rows(by_event.get(event_id, []))
         count = _plural(len(records), 'record', 'records')
         when = esc(describe(event))
+        status = event_status(event)
+        status_text = f' · {esc(EVENT_STATUS_LABELS[status])}' if status else ''
         items.append(
             f'<li><a href="{event_id}.html">{esc(event.get("name", event_id))}</a>'
-            f' ({when}) — {count}</li>')
+            f' ({when}) — {count}{status_text}</li>')
     unknown = sorted(set(by_event) - set(events))
     for event_id in unknown:
         items.append(f'<li><a href="{event_id}.html">{esc(event_id)}</a> '
@@ -3123,22 +3179,91 @@ def _events_index(cfg, rows, events, preview, audience='public'):
 
 
 def _event_page(cfg, event_id, event, records, registry, events, preview, titles=None,
-                audience='public', edges=None, neighborhoods=None, collections_payload=None):
+                audience='public', edges=None, neighborhoods=None, collections_payload=None,
+                records_by_id=None):
     name = event.get('name', event_id) if event else event_id
+    event = event or {}
     details = []
+    status = event_status(event)
     if event:
         if event.get('start'):
             details.append(esc(describe(event)))
         if event.get('url'):
             details.append(f'<a href="{esc(event["url"])}">Event website</a>')
+        if status:
+            details.append(f'<strong>{esc(EVENT_STATUS_LABELS[status])}</strong>')
         if event.get('note'):
             details.append(esc(event['note']))
     intro = f'<p>{" · ".join(details)}</p>' if details else ''
+    status_note = (f'<p class="meta event-status">{esc(EVENT_STATUS_NOTES[status])}</p>'
+                   if status else '')
+    repository = (cfg.get('repository') or '').rstrip('/')
+    workflow_links = ''
+    if repository:
+        workflow_links = (
+            f'<p class="meta"><a href="{esc(repository)}/blob/main/docs/EVENTS.md">'
+            'Event workflow guide</a> · '
+            f'<a href="{esc(repository)}/blob/main/docs/EVENT-CHECKLIST.md">'
+            'Event checklist</a></p>')
+    all_rows = records_by_id or {}
+    extra_links = []
+    for item in event.get('links') or []:
+        if isinstance(item, dict) and item.get('label') and item.get('url'):
+            extra_links.append((item['label'], item['url']))
+    if event.get('schedule_url'):
+        extra_links.append(('Public schedule', event['schedule_url']))
+    if event.get('speaker_url'):
+        extra_links.append(('Speaker page', event['speaker_url']))
+    public_links = ''
+    if extra_links:
+        public_links = ('<p class="meta">Public links: '
+                        + ' · '.join(f'<a href="{esc(url)}">{esc(label)}</a>'
+                                     for label, url in extra_links)
+                        + '</p>')
+    public_talks = ''
+    talks = [item for item in event.get('public_talks') or []
+             if isinstance(item, dict) and item.get('title') and item.get('url')]
+    if talks:
+        talk_items = ''.join(
+            f'<li><a href="{esc(item["url"])}">{esc(item["title"])}</a> '
+            + ' · '.join(esc(item[key]) for key in ('when', 'room', 'track') if item.get(key))
+            + '</li>'
+            for item in talks)
+        checked = (f' Schedule details checked {esc(event["schedule_checked"])}.'
+                   if event.get('schedule_checked') else '')
+        public_talks = (
+            '<section aria-labelledby="public-talks"><h3 id="public-talks">Public talks</h3>'
+            f'<p class="meta">Linked from the public schedule.{checked} This is a preview '
+            'of the speaker page, not the full programme schedule.</p>'
+            f'<ul>{talk_items}</ul></section>')
+    starting = []
+    for field, title, description in (
+            ('baseline_records', 'Existing baseline',
+             'Public records that frame the starting point. They are not event findings.'),
+            ('demonstration_records', 'Prepared demonstrations and projects',
+             'Existing public artifacts to show or test; they are not results from the event.')):
+        found = []
+        for record_id in event.get(field) or []:
+            row = all_rows.get(record_id)
+            if not row:
+                continue
+            meta = (f'{esc(row.get("type", "record"))} · {esc(_review_label(row))} · '
+                    f'{esc(str(row.get("verification", "unverified")).replace("-", " "))}')
+            found.append(
+                f'<li><a href="../records/{esc(record_id)}/">'
+                f'{esc(row.get("title", record_id))}</a> '
+                f'<span class="meta">({meta})</span></li>')
+        if found:
+            starting.append(
+                f'<section aria-labelledby="event-{field}"><h3 id="event-{field}">'
+                f'{esc(title)}</h3><p class="meta">{esc(description)}</p>'
+                f'<ul class="record-list">{"".join(found)}</ul></section>')
     summary_id = (event or {}).get('summary_record', '')
     ordered = _sorted_rows(records)
     summary = [r for r in ordered if r['id'] == summary_id]
     rest = [r for r in ordered if r['id'] != summary_id]
-    parts = [f'<h2>{esc(name)}</h2>{intro}']
+    parts = [f'<h2>{esc(name)}</h2>{intro}{status_note}{workflow_links}{public_links}{public_talks}'
+             + ''.join(starting)]
     linked_collections = [item for item in (collections_payload or {}).get('collections', [])
                           if event_id in (item.get('events') or [])]
     if linked_collections:
@@ -3160,10 +3285,15 @@ def _event_page(cfg, event_id, event, records, registry, events, preview, titles
     elif not summary:
         parts.append('<p>No published records from this event yet. Records appear here '
                      'after review.</p>')
+    if rest:
+        parts.append('<h3 id="event-workspace">Event workspace</h3>')
+        parts.append(_event_workspace_sections(rest, '../', heading_level=4,
+                                               include_summary=False))
     body = ''.join(parts)
     return _page(cfg, f'{name} | {cfg["name"]}', body, 'Events', preview, '../', audience,
                  heading=name,
-                 description=f'Records captured at {name}.',
+                 description=f'Public-schedule details, preparation and public records '
+                             f'linked to {name}.',
                  canonical=None if preview else discovery.site_url(cfg, f'events/{event_id}.html'),
                  noindex=preview)
 
@@ -4488,7 +4618,9 @@ def build(root=ROOT, preview=False, audience='public', out=None):
         (events_dir / f'{event_id}.html').write_text(
             _event_page(cfg, event_id, events.get(event_id), by_event.get(event_id, []),
                         registry, events, preview, titles, audience,
-                        edges=edges, collections_payload=collections_payload),
+                        edges=edges, neighborhoods=neighborhoods,
+                        collections_payload=collections_payload,
+                        records_by_id=records_by_id),
             encoding='utf-8')
 
     collections_dir = out / 'collections'

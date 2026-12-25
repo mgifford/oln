@@ -13,7 +13,8 @@ TEMPLATE_ID = 'example-node'
 COPY_DIRS = ('core', 'scripts', 'schemas', 'tests', 'examples')
 COPY_FILES = ('LICENSE', 'LICENSE-CONTENT', '.gitignore', 'VERSION', 'AGENTS.md')
 COPY_DOCS = ('PRINCIPLES.md', 'WORKFLOW.md', 'FEDERATION.md', 'TERMINOLOGY.md',
-             'ENGAGE.md', 'MCP.md', 'NODE-DISCOVERABILITY.md')
+             'ENGAGE.md', 'MCP.md', 'NODE-DISCOVERABILITY.md', 'EVENTS.md',
+             'EVENT-CHECKLIST.md')
 COPY_WORKFLOWS = ('pages.yml', 'link-check.yml', 'source-check.yml')
 
 NODE_CONFIG = {

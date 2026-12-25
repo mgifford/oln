@@ -18,6 +18,10 @@ reads it.
 
 ## At a conference: the loop
 
+The reusable before/during/after guide is [EVENTS.md](EVENTS.md), with a one-page
+[checklist](EVENT-CHECKLIST.md) and a copyable
+[capture template](../examples/event-capture-template.md).
+
 ```sh
 # 1. Capture while it is fresh (offline, no network call)
 python3 scripts/oln.py draft "Session: accessible forms in health services" \

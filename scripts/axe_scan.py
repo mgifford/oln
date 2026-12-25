@@ -48,6 +48,7 @@ PAGES = (
     'records/govstack/index.html',
     'topics/health.html',
     'events/gdhf-2026.html',
+    'events/fosdem-2027.html',
     'api/index.html',
     'governance.html',
 )
