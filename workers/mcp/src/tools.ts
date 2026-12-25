@@ -25,6 +25,8 @@ interface PublicRecord {
   question_status?: string;
   needs_review?: boolean;
   learning_kinds?: string[];
+  ai_processing?: string;
+  redistribution?: string;
   updated_at?: string;
   captured_at?: string;
   visibility?: string;
@@ -259,6 +261,8 @@ function listItem(federation: Federation, record: PublicRecord): Record<string, 
   if (record.learning_kinds && record.learning_kinds.length) {
     item.learning_kinds = record.learning_kinds;
   }
+  if (record.ai_processing) item.ai_processing = record.ai_processing;
+  if (record.redistribution) item.redistribution = record.redistribution;
   if (record.collections && record.collections.length) item.collections = record.collections;
   return item;
 }

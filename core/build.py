@@ -1328,6 +1328,10 @@ def _render_record(r, prefix='', registry=None, events=None, level=3, titles=Non
         meta.append(f'Captured: {esc(r["captured_at"])}')
     if r.get('licence') and r['licence'] != 'unknown':
         meta.append(f'Licence: {esc(r["licence"])}')
+    if r.get('ai_processing'):
+        meta.append(f'AI processing: {esc(r["ai_processing"])}')
+    if r.get('redistribution'):
+        meta.append(f'Redistribution: {esc(r["redistribution"])}')
     if r.get('assisted_by'):
         labels = []
         for item in r['assisted_by']:
@@ -1649,6 +1653,10 @@ def _record_markdown(cfg, record, snapshot=None):
         lines.append(f'- Updated: {_md_escape(record["updated_at"])}')
     if record.get('licence'):
         lines.append(f'- Licence: {_md_escape(record["licence"])}')
+    if record.get('ai_processing'):
+        lines.append(f'- AI processing: {_md_escape(record["ai_processing"])}')
+    if record.get('redistribution'):
+        lines.append(f'- Redistribution: {_md_escape(record["redistribution"])}')
     for item in record.get('assisted_by') or []:
         label = item.get('tool', '')
         if item.get('model'):
@@ -2643,7 +2651,8 @@ _SEARCH_SCRIPT = """
   function textOf(record) {
     var parts = [record.title, record.id, record.summary, record.notes,
       (record.topics || []).join(' '), (record.learning_kinds || []).join(' '),
-      record.type, record.review_status];
+      record.type, record.review_status, record.ai_processing || '',
+      record.redistribution || ''];
     (record.claims || []).forEach(function (claim) { parts.push(claim.text || ''); });
     (record.evidence || []).forEach(function (item) {
       parts.push(item.summary || '', item.limitations || '');
