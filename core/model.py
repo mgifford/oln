@@ -71,6 +71,7 @@ PERMISSIONS = ('allow', 'deny', 'unknown')
 PUBLIC_FIELDS = ('id', 'type', 'title', 'summary', 'notes', 'topics',
                  'relationship', 'next_steps', 'review_status', 'language',
                  'licence', 'captured_at', 'updated_at', 'related', 'event',
+                 'ai_processing', 'redistribution',
                  'verification', 'verification_note', 'origin', 'annotations',
                  'readings', 'reconciliation', 'claims', 'assisted_by',
                  'question_status',

@@ -226,6 +226,10 @@ def _list_item(root, record):
         item['needs_review'] = True
     if record.get('learning_kinds'):
         item['learning_kinds'] = record['learning_kinds']
+    if record.get('ai_processing'):
+        item['ai_processing'] = record['ai_processing']
+    if record.get('redistribution'):
+        item['redistribution'] = record['redistribution']
     if record.get('collections'):
         item['collections'] = record['collections']
     return item

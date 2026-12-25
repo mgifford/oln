@@ -41,6 +41,8 @@ person decides.
 
 A read-only MCP server is available for tools that speak it: `python3 scripts/oln_mcp.py`.
 It exposes approved public records only and has no write tools. See `docs/MCP.md`.
+For a copyable start-of-task reuse prompt, an end-of-task reflection prompt and the
+no-file-access path, see [CAPTURE-AND-REUSE.md](CAPTURE-AND-REUSE.md).
 
 ## Reading a skill sheet
 

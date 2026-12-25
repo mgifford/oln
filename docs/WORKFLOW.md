@@ -16,6 +16,10 @@ public, so a published file never points at a private path.
 `local/` is gitignored. Nothing in it is committed or deployed, and the public build never
 reads it.
 
+For sharing learning from any agent or manual workflow, see the
+[capture, reduce, review, reuse protocol](CAPTURE-AND-REUSE.md) and its copyable
+start-of-task and end-of-task prompts.
+
 ## At a conference: the loop
 
 The reusable before/during/after guide is [EVENTS.md](EVENTS.md), with a one-page

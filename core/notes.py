@@ -25,12 +25,15 @@ import hashlib, json, re
 from pathlib import Path
 
 from .model import (ID_RE, banned_host, contact_hits, record_file, safe_url, slug,
-                    today, write_record)
+                    today, write_record, PERMISSIONS)
 
 KEY_RE = re.compile(r'^(?P<key>[a-z_][a-z_0-9]*):\s*(?P<value>.*)$')
 FRONT_KEYS = ('id', 'type', 'captured_at', 'outcome', 'relationship', 'public_summary',
               'public_title', 'public_id', 'public_context',
-              'topics', 'event', 'series', 'handoff', 'handoff_sha256')
+              'topics', 'event', 'series', 'source_revision', 'assisted_by',
+              'ai_processing', 'redistribution', 'licence', 'limitations',
+              'hypothesis', 'method', 'expected', 'observed', 'result', 'question',
+              'handoff', 'handoff_sha256')
 PUBLIC_SECTION = 'Public notes'
 SKELETON = """## Context
 
@@ -165,6 +168,38 @@ def _hash(value):
                           .encode('utf-8')).hexdigest()
 
 
+def _parse_assisted_by(value):
+    """Turn the draft's JSON/YAML-like string into a validated assisted_by list."""
+    if value in (None, ''):
+        return None, []
+    if isinstance(value, dict):
+        items = [value]
+    elif isinstance(value, list):
+        items = value
+    elif isinstance(value, str):
+        try:
+            decoded = json.loads(value)
+        except ValueError:
+            return None, ['assisted_by must be a JSON object or list of objects']
+        items = [decoded] if isinstance(decoded, dict) else decoded
+        if not isinstance(items, list):
+            return None, ['assisted_by must be a JSON object or list of objects']
+    else:
+        return None, ['assisted_by must be a JSON object or list of objects']
+    errors, cleaned = [], []
+    for index, item in enumerate(items, 1):
+        if not isinstance(item, dict):
+            errors.append(f'assisted_by[{index}] must be an object')
+            continue
+        tool = item.get('tool')
+        if not isinstance(tool, str) or not tool.strip():
+            errors.append(f'assisted_by[{index}].tool is required')
+            continue
+        cleaned.append({key: item[key] for key in ('tool', 'model', 'role', 'at')
+                        if isinstance(item.get(key), str) and item[key].strip()})
+    return cleaned or None, errors
+
+
 def promote(root, draft_id, cfg=None):
     """Condense a draft into a pending public record. Returns (record_id, errors)."""
     draft = read_draft(root, draft_id, cfg)
@@ -197,6 +232,22 @@ def promote(root, draft_id, cfg=None):
     if meta.get('public_notes'):
         errors.append('use a "## Public notes" section in the draft instead of a '
                       'public_notes field, so the text is kept')
+    for blocked in ('review_status', 'visibility'):
+        if meta.get(blocked):
+            errors.append(f'{blocked} is not a draft field; promotion always creates a '
+                          'pending public record and a person approves it')
+    assisted_by, assisted_errors = _parse_assisted_by(meta.get('assisted_by'))
+    errors.extend(assisted_errors)
+    for field in ('ai_processing', 'redistribution'):
+        if meta.get(field) and meta[field] not in PERMISSIONS:
+            errors.append(f'{field} must be one of {", ".join(PERMISSIONS)}')
+    source_revision = (meta.get('source_revision') or '').strip()
+    source_entries = [
+        {'url': url, **({'revision': source_revision} if source_revision else {})}
+        for url in sources]
+    extra_fields = {field: meta[field] for field in (
+        'licence', 'limitations', 'hypothesis', 'method', 'expected', 'observed',
+        'result', 'question', 'ai_processing', 'redistribution') if meta.get(field)}
     record_id = meta.get('public_id') or (slug(title) if linked else meta.get('id') or slug(title))
     if not ID_RE.fullmatch(record_id):
         errors.append(f'{record_id!r} is not a valid record id')
@@ -224,11 +275,14 @@ def promote(root, draft_id, cfg=None):
             fields['series'] = meta['series']
         if meta.get('relationship'):
             fields['relationship'] = meta['relationship']
+        fields.update(extra_fields)
+        if assisted_by:
+            fields['assisted_by'] = assisted_by
         notes_body = public_section(draft['body'])
         if notes_body:
             fields['notes'] = notes_body
         recorded = {source.get('url') for source in existing.get('sources') or []}
-        add_sources = [{'url': url} for url in sources if url not in recorded]
+        add_sources = [entry for entry in source_entries if entry['url'] not in recorded]
         update_store.stage(root, record_id, add_sources=add_sources, set_fields=fields,
                            origin='handoff draft' if linked else f'draft: {draft_id}')
         meta['published_as'] = record_id
@@ -244,7 +298,7 @@ def promote(root, draft_id, cfg=None):
         'visibility': 'public',
         'review_status': 'pending',
         'captured_at': meta.get('captured_at') or today(),
-        'sources': [{'url': url} for url in sources],
+        'sources': source_entries,
         'evidence': [],
     }
     if meta.get('public_context'):
@@ -260,6 +314,9 @@ def promote(root, draft_id, cfg=None):
         record['series'] = meta['series']
     if meta.get('outcome'):
         record['outcome'] = meta['outcome']
+    record.update(extra_fields)
+    if assisted_by:
+        record['assisted_by'] = assisted_by
 
     path = Path(root) / 'knowledge' / f'{record_id}.json'
     write_record(path, record)
