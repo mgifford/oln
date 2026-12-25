@@ -1,0 +1,75 @@
+{
+  "id": "fosdem-2027-before-after-question",
+  "type": "question",
+  "title": "How can a before/after Drupal accessibility fix be made independently reproducible?",
+  "summary": "A proposed FOSDEM 2027 check: for one public Drupal accessibility fix, put the unmodified code and the proposed patch in separate environments and record the page, browser, assistive technology, keyboard path and observations needed to reproduce the difference. The claim would be disconfirmed if another person following the record cannot reproduce the difference, or if the result changes when the environment is named.",
+  "topics": [
+    "accessibility",
+    "drupal",
+    "testing"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "captured_at": "2026-12-24",
+  "event": "fosdem-2027",
+  "question_status": "open",
+  "learning": [
+    "synthesis"
+  ],
+  "context": "Prepared for the FOSDEM 2027 talk 'Before and After: Making Accessibility Fixes Easier to Validate'. The event has not happened and this question records a proposed check, not an observation.",
+  "research_round": {
+    "name": "FOSDEM 2027: reproducible accessibility and sustainability evidence",
+    "question": "Which reproducible checks can a participant run before, during and after FOSDEM 2027?",
+    "scope": "Define two checks from public talk abstracts and existing public tools; record observations only after the event.",
+    "exclusions": [
+      "Private meeting notes",
+      "Attributing views to people beyond the public schedule",
+      "Treating a proposed check as an executed experiment"
+    ],
+    "existing_knowledge": [
+      "drupal-core-lab",
+      "drupal-accessibility",
+      "practice-pair-axe-with-a-tab-walk",
+      "practice-version-the-tool",
+      "oln-automated-checks-experiment"
+    ],
+    "status": "open",
+    "started": "2026-12-24"
+  },
+  "sources": [
+    {
+      "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12370-before-and-after-making-accessibility-fixes-easier-to-validate/",
+      "title": "FOSDEM 2027: Before and After: Making Accessibility Fixes Easier to Validate",
+      "revision": "fetched 2026-12-24",
+      "position": "Public schedule page for Saturday 30 January 2027, 12:00-12:25, room K.4.401, Accessibility track. The abstract describes reproducible before-and-after comparisons of accessibility fixes; it is a talk plan, not an observed result."
+    },
+    {
+      "url": "https://github.com/mgifford/drupal-core-lab",
+      "title": "Drupal Core Lab",
+      "revision": "linked from the public talk abstract on 2026-12-24",
+      "position": "The public project linked by the talk abstract as a before-and-after Drupal environment."
+    },
+    {
+      "url": "https://www.drupal.org/about/features/accessibility",
+      "title": "Drupal accessibility",
+      "revision": "listed by the existing approved record on 2026-12-04",
+      "position": "Drupal's public accessibility overview, used as domain context rather than as a test result."
+    }
+  ],
+  "related": [
+    "drupal-core-lab",
+    "drupal-accessibility",
+    "practice-pair-axe-with-a-tab-walk",
+    "practice-version-the-tool",
+    "oln-automated-checks-experiment"
+  ],
+  "next_steps": "Choose one public Drupal issue and patch, name the environments and versions, and run the same check before and after. Record a failure as an observation; do not promote this question until a person reviews it.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted from the public FOSDEM schedule and existing OLN records; no person has reviewed it",
+      "at": "2026-12-24"
+    }
+  ]
+}

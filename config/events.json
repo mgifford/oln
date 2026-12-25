@@ -1,5 +1,5 @@
 {
-  "current": "gdhf-2026",
+  "current": "fosdem-2027",
   "events": [
     {
       "id": "gdhf-2026",
@@ -9,6 +9,7 @@
       "end": "2026-12-04",
       "location": "Bangkok, Thailand",
       "format": "hybrid",
+      "status": "completed",
       "note": "The forum's first convening in Asia.",
       "summary_record": "gdhf-2026-summary"
     },
@@ -19,8 +20,54 @@
       "start": "2026-09-22",
       "end": "2026-09-23",
       "location": "Amsterdam, Netherlands",
+      "format": "in-person",
+      "status": "completed",
       "note": "openEHR International conference at the Meervaart Theatre. Modelling workshop on 21 September.",
       "summary_record": "ehrcon26-summary"
+    },
+    {
+      "id": "fosdem-2027",
+      "name": "FOSDEM 2027",
+      "url": "https://fosdem.org/2027/",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "location": "ULB Solbosch Campus, Brussels, Belgium",
+      "format": "in-person",
+      "status": "planned",
+      "note": "FOSDEM 2027 is on 30 and 31 January 2027. The public schedule lists two talks by Mike Gifford on Saturday 30 January. This is a planned event: no FOSDEM observation or outcome is recorded yet.",
+      "schedule_url": "https://fosdem.org/2027/schedule/",
+      "speaker_url": "https://fosdem.org/2027/schedule/speaker/89n3fa/",
+      "schedule_checked": "2026-12-24",
+      "public_talks": [
+        {
+          "title": "Before and After: Making Accessibility Fixes Easier to Validate",
+          "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12370-before-and-after-making-accessibility-fixes-easier-to-validate/",
+          "when": "Saturday 30 January 2027, 12:00-12:25",
+          "room": "K.4.401",
+          "track": "Accessibility"
+        },
+        {
+          "title": "From Accessibility Scanning to Sustainable Websites",
+          "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-12380-from-accessibility-scanning-to-sustainable-websites/",
+          "when": "Saturday 30 January 2027, 12:30-13:00",
+          "room": "AY2.114",
+          "track": "Green & Ethical Tech"
+        }
+      ],
+      "baseline_records": [
+        "drupal-accessibility",
+        "practice-pair-axe-with-a-tab-walk",
+        "practice-version-the-tool",
+        "oln-automated-checks-experiment",
+        "oln-automated-checks-question"
+      ],
+      "demonstration_records": [
+        "drupal-core-lab",
+        "vital-core",
+        "open-scans",
+        "wsg",
+        "axe"
+      ]
     }
   ]
 }

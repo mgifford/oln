@@ -52,3 +52,28 @@ def describe(event):
     when = start if start == end else f'{start} to {end}'
     where = event.get('location', '')
     return ', '.join(part for part in (when, where) if part)
+
+EVENT_STATUSES = ('planned', 'active', 'completed', 'archived')
+EVENT_STATUS_LABELS = {
+    'planned': 'Planned',
+    'active': 'Active',
+    'completed': 'Completed',
+    'archived': 'Archived',
+}
+EVENT_STATUS_NOTES = {
+    'planned': 'This event has not happened yet. The page can show public-schedule facts, '
+               'preparation and source reading; observations and outcomes appear only after '
+               'they are recorded and reviewed.',
+    'active': 'This event is under way. Observations appear only after someone records and '
+              'reviews them.',
+    'completed': 'This event has finished. Records here can include observations, learning '
+                 'and synthesis, with their review and verification states.',
+    'archived': 'This event is archived. Its records remain available and can still be '
+                'corrected through the normal review path.',
+}
+
+
+def event_status(event):
+    """Return an allowed status, or '' for an older event without one."""
+    value = (event or {}).get('status')
+    return value if value in EVENT_STATUSES else ''
