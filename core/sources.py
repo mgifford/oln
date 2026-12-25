@@ -205,10 +205,15 @@ def check(root, fetcher=fetch, dry_run=False, diffs=True):
             revision, detail = revision_for(entry, fetcher)
         except Exception as exc:  # noqa: BLE001 - a broken source is data, not a crash
             report['errors'].append((entry['id'], str(exc)))
+            failed = dict(known.get(entry['id'], {}))
+            failed.update({'last_error': str(exc), 'last_error_at': stamp})
+            known[entry['id']] = failed
             continue
         report['checked'] += 1
         previous = known.get(entry['id'], {})
         entry_state = dict(previous)
+        entry_state.pop('last_error', None)
+        entry_state.pop('last_error_at', None)
         entry_state.update({'detected': revision, 'detected_at': stamp, 'detail': detail})
         changed_now = False
         if not previous:
