@@ -1,0 +1,127 @@
+{
+  "id": "dhcf-role-of-custodians",
+  "type": "resource",
+  "title": "DHCF: The Role of the Custodians — sustainable capacity and capability",
+  "summary": "DHCF publication 3 (2 May 2026, David Jobling) argues that shared digital health assets need a funded stewardship layer for governance, assurance and continuity beyond initial projects. It describes several funding models, says funding a custodian should not mean controlling it, and names Apperta as a practitioner example and NLnet as an adjacent open-commons funder.",
+  "notes": "Author: David Jobling; 2 May 2026; 41 pages. It says funding is often allocated to build products and short-term programmes, leaving long-term stewardship underfunded (PDF pp. 19–21). Suggested sources include public-interest grants and seed funding, coalition funding from adopters, subscriptions or memberships, ecosystem participation agreements, philanthropy and research, and commercial services; it says no single model is universally correct. It cites NLnet at PDF p. 7 and describes Apperta’s roles at p. 11. These examples are the report’s descriptions, not an audited financial account. No reuse licence was found in the PDF or publication page reviewed.",
+  "topics": [
+    "health",
+    "sustainability",
+    "open-source",
+    "data-governance",
+    "digital-public-infrastructure"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "The Role of the Custodians: Building Sustainable Capacity and Capability",
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "revision": "2 May 2026; PDF read 2026-12-26",
+      "position": "Primary document: custodian roles, stewardship and funding models."
+    },
+    {
+      "title": "DHCF publication page: The Role of the Custodians",
+      "url": "https://dhcf.eu/publications/the-role-of-the-custodians",
+      "revision": "read 2026-12-26",
+      "position": "Publication metadata: author, date and summary."
+    },
+    {
+      "url": "https://nlnet.nl/foundation/",
+      "title": "NLnet: About NLnet foundation",
+      "revision": "read 2026-12-26",
+      "position": "Independent funder’s own description: microgrants and advice for open-internet projects, with developments published as libre and open source."
+    }
+  ],
+  "claims": [
+    {
+      "id": "stewardship-not-funded",
+      "text": "Initial funding often pays to build a product but not for the ongoing governance, assurance, release management and stewardship that shared infrastructure needs."
+    },
+    {
+      "id": "funding-models-and-control",
+      "text": "DHCF lists several possible long-term funding sources and says no single model is universally correct; funding a custodian should not mean controlling it."
+    },
+    {
+      "id": "apperta-and-nlnet",
+      "text": "DHCF names Apperta as a working custodian example and NLnet as an adjacent open-commons funder that does not own or control the projects it supports."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "type": "primary-documentation",
+      "claim": "stewardship-not-funded",
+      "stance": "supports",
+      "summary": "The report says funding is frequently allocated to build products or deliver short programmes while long-term governance and stewardship receive less attention.",
+      "locator": "PDF pp. 19–20 (printed pp. 16–17), section 5",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "The report cites examples but gives no multi-year budget data or measured survival rate after a contract ends.",
+      "content_hash": "c461b183e9437f269e1f3f2f4dc96f042650e4d12239b8e028f6e04cb74b080c"
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "type": "primary-documentation",
+      "claim": "funding-models-and-control",
+      "stance": "supports",
+      "summary": "It lists grants, coalition funding, memberships, ecosystem agreements, philanthropy and commercial ecosystems, and says funding a custodian is not meant to transfer control.",
+      "locator": "PDF pp. 20–21 (printed pp. 17–18), sections 5.2–5.3",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "No single funding model is universally correct.",
+      "limitations": "A menu of possible models, not evidence that any one is sufficient or sustainable."
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "type": "primary-documentation",
+      "claim": "apperta-and-nlnet",
+      "stance": "supports",
+      "summary": "The document describes Apperta’s technical custodian, accredited contributors and professional-services partners, and separately cites NLnet’s values-led funding as an adjacent example.",
+      "locator": "PDF pp. 7 and 11 (printed pp. 4 and 8), sections 2, 3.3 and 3.4",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "Descriptions supplied by DHCF; the report says these are observed examples, not a comparative evaluation."
+    },
+    {
+      "url": "https://nlnet.nl/foundation/",
+      "type": "primary-documentation",
+      "claim": "apperta-and-nlnet",
+      "stance": "supports",
+      "summary": "NLnet describes independent support, microgrants and open-source publication and says it does not directly benefit from the projects it supports; this corroborates the adjacent-example role DHCF assigns it.",
+      "locator": "“About NLnet foundation”, mission and cooperation sections",
+      "visibility": "public",
+      "review_status": "pending",
+      "quote": "NLnet does not directly benefit from the undertaken projects, and all developments are published as libre and open source.",
+      "accessed": "2026-12-26",
+      "limitations": "This is NLnet’s self-description and is not healthcare-specific; DHCF says NLnet is not a digital-health custodian in the same sense as Apperta."
+    }
+  ],
+  "related": [
+    "apperta-custodian-model",
+    "dhcf-defining-open-digital-health-commons",
+    "dhcf-digital-health-landscape",
+    "health-commons-funding-after-launch"
+  ],
+  "next_steps": "Use this as a funding question to ask of a software steward; seek actual budgets or audited accounts before treating a model as financially proven.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

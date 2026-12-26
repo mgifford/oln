@@ -1,0 +1,110 @@
+{
+  "id": "dhcf-digital-health-landscape",
+  "type": "resource",
+  "title": "DHCF: The Digital Health Landscape — what is broken and why",
+  "summary": "DHCF publication 2 (10 April 2026) argues that digital-health fragmentation and lock-in come from procurement, governance and standards structures, not only technology. It says open standards can still leave operational lock-in, and cites OpenUK’s NHS guidance and Apperta’s coPHR blueprint as earlier work.",
+  "notes": "Authors: Hanna Pohjonen and David Jobling; dated Friday 10 April 2026; 33 pages. Published by DHCF as publication 2. Its references at PDF p. 32 (printed p. 30) include OpenUK’s “An Open Digital Approach for the NHS” (reference 1) and Apperta’s coPHR blueprint (reference 2). The report calls the OpenUK work 2019; the OpenUK PDF cover says 10 October 2018. These are shared/earlier proposals and analyses, not independent evaluations of the claims. No reuse licence was found in the PDF or publication page reviewed.",
+  "topics": [
+    "health",
+    "procurement",
+    "sustainability",
+    "interoperability",
+    "open-source",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "The Digital Health Landscape: what is broken and why",
+      "url": "https://dhcf.eu/publications/files/the-digital-health-landscape.pdf",
+      "revision": "10 April 2026; PDF read 2026-12-26",
+      "position": "Primary document: diagnosis of fragmentation, lock-in and governance gaps, with references."
+    },
+    {
+      "title": "DHCF publication page: The Digital Health Landscape",
+      "url": "https://dhcf.eu/publications/the-digital-health-landscape",
+      "revision": "read 2026-12-26",
+      "position": "Publication metadata: authors, date and summary."
+    }
+  ],
+  "claims": [
+    {
+      "id": "fragmentation-governance",
+      "text": "Digital-health fragmentation is structural: procurement, governance and standards practices can reproduce lock-in even when components use open standards."
+    },
+    {
+      "id": "portability-operational-limit",
+      "text": "Data may be technically portable while the applications and operational environment remain difficult to migrate."
+    },
+    {
+      "id": "shared-sources-not-replication",
+      "text": "The report cites OpenUK and Apperta as earlier work; a shared reference is not independent confirmation of either source."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dhcf.eu/publications/files/the-digital-health-landscape.pdf",
+      "type": "primary-documentation",
+      "claim": "fragmentation-governance",
+      "stance": "supports",
+      "summary": "The report says procurement is often organised around software licences or complete systems rather than shared infrastructure, and that governance can shift lock-in from software to semantics.",
+      "locator": "PDF p. 8 (printed p. 6) and pp. 19–20 (printed pp. 17–18)",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "procurement is structured around the purchase of software licences",
+      "limitations": "A diagnostic position paper drawing on selected references, not a systematic review or causal estimate.",
+      "content_hash": "1e33dee1fb2c05c952ecef7e9f7cd1b59d03cedaaf31ef4ec903f33cb178803b"
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-digital-health-landscape.pdf",
+      "type": "primary-documentation",
+      "claim": "portability-operational-limit",
+      "stance": "supports",
+      "summary": "The report cautions that standards-compliant data can remain technically portable while the surrounding application environment becomes hard to migrate.",
+      "locator": "PDF p. 20 (printed p. 18), section 5.2.1",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Different tools may implement standards differently, introduce their own configuration models",
+      "limitations": "An argument and examples, not a measured portability test."
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-digital-health-landscape.pdf",
+      "type": "primary-documentation",
+      "claim": "shared-sources-not-replication",
+      "stance": "supports",
+      "summary": "The reference list names OpenUK and Apperta as sources 1 and 2; those documents should be read separately and are not an independent validation of this report.",
+      "locator": "PDF p. 32 (printed p. 30), references 1–2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "Lineage observation from the reference list; it does not show how much the report relies on each source."
+    }
+  ],
+  "related": [
+    "openuk-open-digital-approach-nhs",
+    "apperta-coproduction-personal-health-record",
+    "dhcf-role-of-custodians",
+    "health-public-implementations"
+  ],
+  "next_steps": "When tracing a claim, follow the shared reference to the original; do not count repeated citations as independent evidence.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

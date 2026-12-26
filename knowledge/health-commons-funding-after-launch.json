@@ -1,0 +1,165 @@
+{
+  "id": "health-commons-funding-after-launch",
+  "type": "lesson",
+  "title": "Shared software needs funded stewardship after the initial build",
+  "summary": "Shared digital health software needs money after the first build. DHCF describes a funding gap for governance, assurance, release management and continuity, and lists several possible long-term models rather than one proven answer. Apperta’s 2016 model routes customer payments through partner suppliers to the Foundation; OpenUK recommended including a custodian technical services role in project cost; Drupal’s October 2026 credit changes raise weights for core and security work and expand sponsorships. None of these sources reports audited multi-year funding or measured survival after a contract ends, so treat them as models and incentives, not proof of sustainability.",
+  "notes": "A policy synthesis, not a financial audit. It distinguishes funding and stewardship from service delivery, and proposals from current practice. The Apperta slide is from 2016; the OpenUK recommendation is from 2018; DHCF (2026) explicitly says no single funding model is universal. Drupal contribution credits recognise work and incentivise participation; the announcement does not say credits are money, voting power or a budget. For a specific software assessment, OCC is the destination; this OLN lesson only records what the sources establish and what they leave open.",
+  "topics": [
+    "health",
+    "sustainability",
+    "procurement",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "outcome": "mixed",
+  "learning": [
+    "domain",
+    "research",
+    "synthesis"
+  ],
+  "sources": [
+    {
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "title": "DHCF: The Role of the Custodians",
+      "revision": "2 May 2026; read 2026-12-26",
+      "position": "Proposed long-term funding models and the case for a stewardship layer."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "title": "Apperta Custodian Model",
+      "revision": "2016; read 2026-12-26",
+      "position": "A historical example of supplier funding and design authority."
+    },
+    {
+      "url": "https://openuk.uk/wp-content/uploads/2019/12/An-Open-Digital-Approach-for-the-NHS-Part-one-Policies-Principles-Practices-1.0-PUBLISHED.pdf",
+      "title": "OpenUK: An Open Digital Approach for the NHS",
+      "revision": "revision 1.0.13, 10 October 2018; read 2026-12-26",
+      "position": "A policy recommendation to include a custodian technical services role in project cost."
+    },
+    {
+      "url": "https://www.drupal.org/association/blog/contribution-credit-updates-higher-weights-for-core-and-core-security-work",
+      "title": "Drupal Association: contribution credit updates",
+      "revision": "21 October 2026; read 2026-12-26",
+      "position": "Current recognition weights for core and core-security work and an expanded sponsorship table."
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons",
+      "revision": "discussion draft, linked from issue #154; read 2026-12-26",
+      "position": "The place to apply these findings to a software assessment; not a source of funding evidence."
+    }
+  ],
+  "claims": [
+    {
+      "id": "funding-gap",
+      "text": "Initial project funding can pay to build a product while leaving governance, assurance, release management and long-term stewardship unfunded."
+    },
+    {
+      "id": "multiple-models",
+      "text": "DHCF lists several long-term funding models and says no single model is universally correct; funding a custodian should not be a route to control."
+    },
+    {
+      "id": "apperta-route",
+      "text": "Apperta’s 2016 model routes the customer’s contract and payment through a partner supplier, which in turn funds the Foundation."
+    },
+    {
+      "id": "openuk-maintenance-cost",
+      "text": "OpenUK recommended that the price of a digital technology project include the cost of maintaining a custodian technical services role."
+    },
+    {
+      "id": "drupal-credit-incentive",
+      "text": "Drupal’s October 2026 contribution-credit update raises weights for core and core-security work and expands a sponsorship table; the announcement describes incentives, not budgets or voting rights."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "type": "primary-documentation",
+      "claim": "funding-gap",
+      "stance": "supports",
+      "summary": "The report says funding often goes to building products or delivering short programmes, while the long-term governance and assurance structures receive less attention.",
+      "locator": "PDF pp. 19–20 (printed pp. 16–17), section 5",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "A diagnosis of a funding pattern, not measured national spending or an outcome study.",
+      "content_hash": "c461b183e9437f269e1f3f2f4dc96f042650e4d12239b8e028f6e04cb74b080c"
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-role-of-the-custodians.pdf",
+      "type": "primary-documentation",
+      "claim": "multiple-models",
+      "stance": "supports",
+      "summary": "DHCF lists public-interest grants, coalition funding, memberships, ecosystem agreements, philanthropy and commercial service ecosystems, and says no single funding model is universally correct.",
+      "locator": "PDF pp. 20–21 (printed pp. 17–18), sections 5.2–5.3",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "No single funding model is universally correct.",
+      "limitations": "Options proposed by DHCF; no comparative test or audited results."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "type": "primary-documentation",
+      "claim": "apperta-route",
+      "stance": "supports",
+      "summary": "The Apperta slide says the customer contract is directly with a partner supplier who in turn funds the Foundation; pooled resources commission product development.",
+      "locator": "PDF p. 2 (second slide)",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The financial and contractual arrangement is directly between the customer and the partner supplier",
+      "limitations": "A two-page 2016 model, not current financial statements or evidence of sufficiency.",
+      "content_hash": "6d1a001c0517ae28302c0d678b0b99b1cbc767692a4b60fe4faf8942bde6189b"
+    },
+    {
+      "url": "https://openuk.uk/wp-content/uploads/2019/12/An-Open-Digital-Approach-for-the-NHS-Part-one-Policies-Principles-Practices-1.0-PUBLISHED.pdf",
+      "type": "primary-documentation",
+      "claim": "openuk-maintenance-cost",
+      "stance": "supports",
+      "summary": "OpenUK recommends that project prices make allowance for maintaining a custodian technical services role.",
+      "locator": "PDF p. 26 (printed p. 26), Recommendation 2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "A 2018 policy recommendation; no evidence of adoption or resulting funding.",
+      "content_hash": "0efd05cab01c72c7a26673a355b7988d4b043f3e2fd7b899c982b955f7a848b5"
+    },
+    {
+      "url": "https://www.drupal.org/association/blog/contribution-credit-updates-higher-weights-for-core-and-core-security-work",
+      "type": "primary-documentation",
+      "claim": "drupal-credit-incentive",
+      "stance": "supports",
+      "summary": "The announcement sets core issues at 15 credits and core security advisories at a 10x multiplier (150 credits), expands sponsorship for maintainer roles, and asks whether credits are incentives rather than money.",
+      "locator": "Sections “Contributions credit updates” and core sponsorship, 21 October 2026",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Core issues are now worth a baseline of 15 credits each (previously 10).",
+      "limitations": "A Drupal Association announcement about recognition credits; it gives no budget, revenue or formal governance powers."
+    }
+  ],
+  "related": [
+    "dhcf-role-of-custodians",
+    "apperta-custodian-model",
+    "openuk-open-digital-approach-nhs",
+    "drupal-apperta-contribution-credit-is-not-authority",
+    "occ-terminology-architecture"
+  ],
+  "next_steps": "Use OCC for the software assessment and ask for actual budgets or audited accounts. Distinguish an incentive credit or proposed funding model from evidence that maintenance is funded over a contract’s full life.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending lesson and its evidence links from public source documents; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

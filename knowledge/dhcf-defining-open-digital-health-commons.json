@@ -1,0 +1,93 @@
+{
+  "id": "dhcf-defining-open-digital-health-commons",
+  "type": "resource",
+  "title": "DHCF: Defining the Open Digital Health Commons (version 1.0.0)",
+  "summary": "DHCF publication 1 (24 October 2025, version 1.0.0) defines the Digital Health Commons as a shared approach of openly licensed artefacts with transparent governance and stewardship, not a product, platform or standard. It argues that open source alone does not deliver integration, safety or sustainability.",
+  "notes": "Authors listed on the DHCF publication page: Bert Verdonck, Jaana Sinipuro and Stuart Mackintosh. PDF cover: Release Date 24.10.2025, Version 1.0.0; 26 pages. The report distinguishes the Commons from a product and from open source by itself. It discusses examples including Apperta and other custodianship models; those examples are the report’s claims and may need independent verification. No reuse licence was found in the PDF or publication page reviewed.",
+  "topics": [
+    "health",
+    "open-source",
+    "digital-public-infrastructure",
+    "sustainability",
+    "data-governance"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "Defining the Open Digital Health Commons",
+      "url": "https://dhcf.eu/publications/files/defining-the-open-digital-health-commons.pdf",
+      "revision": "Version 1.0.0, 24 October 2025; PDF read 2026-12-26",
+      "position": "Primary document: definition, principles and functions of a Digital Health Commons."
+    },
+    {
+      "title": "DHCF publication page: Defining the Open Digital Health Commons",
+      "url": "https://dhcf.eu/publications/defining-the-open-digital-health-commons",
+      "revision": "read 2026-12-26",
+      "position": "Publication metadata: authors, publication number, date and summary."
+    }
+  ],
+  "claims": [
+    {
+      "id": "open-source-not-enough",
+      "text": "Open source improves access and reduces licensing costs, but does not by itself deliver integration, sustainability or safety."
+    },
+    {
+      "id": "commons-definition",
+      "text": "The Digital Health Commons is a shared approach of openly licensed digital artefacts and transparent governance, not a product, platform or new standard."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dhcf.eu/publications/files/defining-the-open-digital-health-commons.pdf",
+      "type": "primary-documentation",
+      "claim": "open-source-not-enough",
+      "stance": "supports",
+      "summary": "The report says open source is not enough without structures to govern, support and maintain it.",
+      "locator": "PDF p. 5",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Yet open source is not enough.",
+      "limitations": "An argument by the forum, not a controlled comparison of open and closed systems.",
+      "content_hash": "685120cd3fd404810bebe37021a9c9d0585768a836089440132a4b5b80b4071a"
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/defining-the-open-digital-health-commons.pdf",
+      "type": "primary-documentation",
+      "claim": "commons-definition",
+      "stance": "supports",
+      "summary": "The definition says the Commons is a shared approach rather than a product, platform or new standard, and lists openly licensed artefacts and Commons-aligned organisations.",
+      "locator": "PDF p. 8, section 2.1",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The Digital Health Commons is a shared approach to digital infrastructure.",
+      "limitations": "A proposed definition for the forum; no adoption or conformance assessment is presented."
+    }
+  ],
+  "related": [
+    "dhcf-digital-health-landscape",
+    "dhcf-role-of-custodians",
+    "health-public-implementations",
+    "apperta-defining-an-open-platform"
+  ],
+  "next_steps": "Use the distinction between open licensing and governance when assessing a software proposal; OCC is the place to apply it to a software decision.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

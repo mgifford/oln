@@ -1,0 +1,85 @@
+{
+  "id": "openuk-open-digital-approach-nhs",
+  "type": "resource",
+  "title": "OpenUK: An Open Digital Approach for the NHS (2018)",
+  "summary": "OpenUK’s 48-page NHS report applies open-source, open-data and open-standards principles to health IT. It recommends funding a custodian technical services role in project costs and recommends Apperta for that governance and maintenance role. The DHCF Landscape cites it as prior policy work.",
+  "notes": "Author: Stuart J Mackintosh. PDF cover: Document revision 1.0.13, published 10 October 2018; 48 pages. DHCF Landscape reference 1 calls it 2019, while the PDF cover says 2018 — record the edition by its cover date and revision. This is a policy recommendation from 2018, not an evaluation of NHS adoption. No explicit reuse licence was found.",
+  "topics": [
+    "health",
+    "procurement",
+    "open-source",
+    "government",
+    "sustainability"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "An Open Digital Approach for the NHS: Policies, Principles & Practices",
+      "url": "https://openuk.uk/wp-content/uploads/2019/12/An-Open-Digital-Approach-for-the-NHS-Part-one-Policies-Principles-Practices-1.0-PUBLISHED.pdf",
+      "revision": "Revision 1.0.13, 10 October 2018; PDF read 2026-12-26",
+      "position": "Primary policy report cited by the DHCF Digital Health Landscape."
+    }
+  ],
+  "claims": [
+    {
+      "id": "maintenance-in-project-cost",
+      "text": "OpenUK recommends project prices make allowance for the cost of maintaining a custodian technical services role."
+    },
+    {
+      "id": "apperta-for-governance",
+      "text": "The report recommends engaging Apperta to provide suitable governance and management of software and a custodian technical services function for NHS open systems."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://openuk.uk/wp-content/uploads/2019/12/An-Open-Digital-Approach-for-the-NHS-Part-one-Policies-Principles-Practices-1.0-PUBLISHED.pdf",
+      "type": "primary-documentation",
+      "claim": "maintenance-in-project-cost",
+      "stance": "supports",
+      "summary": "The 2018 report recommends building the cost of maintaining a custodian technical services role into the price of a digital technology project.",
+      "locator": "PDF p. 26 (printed p. 26), Recommendation 2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "A 2018 policy recommendation, not evidence that the NHS adopted or funded it.",
+      "content_hash": "0efd05cab01c72c7a26673a355b7988d4b043f3e2fd7b899c982b955f7a848b5"
+    },
+    {
+      "url": "https://openuk.uk/wp-content/uploads/2019/12/An-Open-Digital-Approach-for-the-NHS-Part-one-Policies-Principles-Practices-1.0-PUBLISHED.pdf",
+      "type": "primary-documentation",
+      "claim": "apperta-for-governance",
+      "stance": "supports",
+      "summary": "It lists custodian services including requirements curation, supplier management and ongoing maintenance, and recommends engaging Apperta for the role.",
+      "locator": "PDF p. 25 (printed p. 25), section 5.4; p. 26, Recommendation 1",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Engage Apperta to ensure suitable governance and management of software throughout the UK public",
+      "limitations": "From 2018; does not establish current NHS or Apperta practice."
+    }
+  ],
+  "related": [
+    "dhcf-digital-health-landscape",
+    "health-commons-funding-after-launch",
+    "dhcf-role-of-custodians"
+  ],
+  "next_steps": "Use its recommendation as policy evidence about funding maintenance, not as evidence of adopted funding or outcomes.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

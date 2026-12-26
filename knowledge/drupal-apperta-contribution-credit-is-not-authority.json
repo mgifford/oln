@@ -1,0 +1,147 @@
+{
+  "id": "drupal-apperta-contribution-credit-is-not-authority",
+  "type": "lesson",
+  "title": "Contribution credit and funding are not the same as decision rights",
+  "summary": "Drupal’s community page distinguishes strategic initiatives identified by its official leader from initiatives organised by community members. Its October 2026 contribution-credit update raises weights for core and core-security work and expands a sponsor table; the post presents incentives for support, not a voting or approval rule. Apperta’s 2016 model instead ties admission to a product Design Authority to using a partner supplier or subscribing to custodianship services. The transferable lesson is to publish the funding route, proposal route, review route and final decision-maker separately; a credit, payment or contribution is not a vote or approval by default.",
+  "notes": "A comparison of public descriptions, not a complete governance audit. The Apperta source is a 2016 slide and may not reflect current program terms; the Drupal page does not describe every decision rule. The point is to avoid inferring authority from a contribution-credit total or from the existence of a funder. Check present program documents before relying on a specific rule. Apply the matrix in OCC’s software assessment, not as an OLN endorsement of Drupal or Apperta. The Apperta slide also places warranty, safety cases and medical-device registration with a contracted partner supplier. Drupal’s community/credit pages include no comparable clinical safety role; contribution credit cannot substitute for local clinical assurance. Verify current program terms and applicable medical-device rules before relying on either.",
+  "topics": [
+    "health",
+    "procurement",
+    "open-source",
+    "digital-public-infrastructure"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "outcome": "mixed",
+  "learning": [
+    "domain",
+    "research",
+    "synthesis"
+  ],
+  "sources": [
+    {
+      "url": "https://www.drupal.org/community-initiatives",
+      "title": "Drupal Community Initiatives",
+      "revision": "read 2026-12-26",
+      "position": "Distinguishes strategic initiatives identified by Drupal’s official leader from community-organised initiatives."
+    },
+    {
+      "url": "https://www.drupal.org/association/blog/contribution-credit-updates-higher-weights-for-core-and-core-security-work",
+      "title": "Drupal Association: contribution credit updates",
+      "revision": "21 October 2026; read 2026-12-26",
+      "position": "Describes recognition weights and a sponsor table; does not give a voting rule."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "title": "Apperta Custodian Model (2016)",
+      "revision": "2016; read 2026-12-26",
+      "position": "Says admission to the relevant product Design Authority is tied to a partner-supplier or custodianship relationship."
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons",
+      "revision": "discussion draft; read 2026-12-26",
+      "position": "The destination for a software-governance assessment; not evidence for the comparison itself."
+    }
+  ],
+  "claims": [
+    {
+      "id": "drupal-initiative-types",
+      "text": "Drupal’s community page says its official leader identifies some strategic initiatives, while other initiatives are organised by community members."
+    },
+    {
+      "id": "credits-are-incentive",
+      "text": "The Drupal contribution-credit announcement raises weights for core and core-security work and expands sponsorship for maintainer roles, but does not say credits confer voting or approval power."
+    },
+    {
+      "id": "apperta-design-authority",
+      "text": "Apperta’s 2016 slide admits only customers using a partner supplier for implementation and support, or subscribing to custodianship services, to the relevant product Design Authority."
+    },
+    {
+      "id": "separate-funding-and-authority",
+      "text": "Funding and contribution recognition should be recorded separately from who can propose, review and approve changes."
+    },
+    {
+      "id": "clinical-safety-route",
+      "text": "Apperta’s 2016 slide places warranty, safety cases and medical-device registration with a contracted partner supplier; contribution credit is not clinical assurance."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.drupal.org/community-initiatives",
+      "type": "primary-documentation",
+      "claim": "drupal-initiative-types",
+      "stance": "supports",
+      "summary": "The page describes Drupal’s official leader identifying strategic initiatives and community members organising other initiatives.",
+      "locator": "“Community Initiatives” page, opening section",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Dries, the official leader of the Drupal project, has identified some initiatives that he feels are particularly important as Strategic Initiatives.",
+      "limitations": "A descriptive page; it does not list every governance rule or decision."
+    },
+    {
+      "url": "https://www.drupal.org/association/blog/contribution-credit-updates-higher-weights-for-core-and-core-security-work",
+      "type": "primary-documentation",
+      "claim": "credits-are-incentive",
+      "stance": "supports",
+      "summary": "The announcement sets higher credit weights for core and core-security work and expands the sponsorship table; its stated purpose is to encourage and recognise that work.",
+      "locator": "Opening section and core sponsorship paragraph, 21 October 2026",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Core security advisories now carry a 10x multiplier on top of that baseline, so a single core security issue is worth 150 credits (previously 50).",
+      "limitations": "Does not state that credits are money, voting rights or a formal approval role."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "type": "primary-documentation",
+      "claim": "apperta-design-authority",
+      "stance": "supports",
+      "summary": "The last bullet on the second slide limits who is admitted to the relevant product Design Authority.",
+      "locator": "PDF p. 2 (second slide), final bullet",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Only customers who use a partner supplier for implementation and support or subscribe for custodianship services will be admitted to the relevant product Design Authority.",
+      "limitations": "A 2016 model; current terms were not verified here.",
+      "content_hash": "6d1a001c0517ae28302c0d678b0b99b1cbc767692a4b60fe4faf8942bde6189b"
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "type": "primary-documentation",
+      "claim": "clinical-safety-route",
+      "stance": "supports",
+      "summary": "The second slide says warranty, safety cases, CE marking and medical-device registration are provided when a partner supplier is contracted to implement and support the software.",
+      "locator": "PDF p. 2 (second slide), warranty/safety bullet",
+      "visibility": "public",
+      "review_status": "pending",
+      "quote": "Warranty/Safety cases/CE marking and medical device registration (if applicable) are provided when a partner supplier is contracted to implement & support the software.",
+      "accessed": "2026-12-26",
+      "limitations": "A 2016 slide; current contractual and regulatory practice is not verified here.",
+      "content_hash": "6d1a001c0517ae28302c0d678b0b99b1cbc767692a4b60fe4faf8942bde6189b"
+    }
+  ],
+  "related": [
+    "apperta-custodian-model",
+    "drupal-core-lab",
+    "drupal-accessibility",
+    "health-commons-funding-after-launch",
+    "occ-terminology-architecture"
+  ],
+  "next_steps": "Use a matrix in OCC’s assessment with rows for proposal influence, review, release authority, funding and conflicts. Verify current Apperta and Drupal rules before describing present practice; a credit total alone measures neither money nor authority.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending lesson and its evidence links from public source documents; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

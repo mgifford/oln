@@ -1,0 +1,138 @@
+{
+  "id": "dhcf-manifesto-missing-information-denominator",
+  "type": "lesson",
+  "title": "Check the denominator: the DHCF manifesto’s missing-information harm estimate",
+  "summary": "DHCF manifesto thesis 13 says the right data prevents thousands of avoidable harms. The cited Burnett et al. (2011) study directly observed 1,161 surgical outpatients at three UK teaching hospitals: 175 (15%) had missing clinical information; 55 of those 175 (about 32%) had an impact on care and 35 of those 175 (20.5%) a perceived risk of harm. It is doctor-reported and limited to those clinics. The “nearly 2 million” national figure is a tentative extrapolation to 66 million outpatient attendances, not an observed count.",
+  "notes": "The 2011 study was a prospective descriptive study in general, gastrointestinal, colorectal and vascular surgical clinics at three UK teaching hospitals, with data from July to September 2009. Its authors note under-reporting risk, reliance on doctors’ perceptions of risk and care impact, and limited generalisability. The Manifesto’s thesis 13 carries footnote 9, which points to the study’s Table 4 extrapolation. Thesis 11 (“Locked data slows cures … costs lives”) sits nearby with footnote 8, which mixes sepsis references and missing-information findings; the study does not establish that all those deaths are caused by locked data. This lesson records the denominator, not a claim about national outcomes.",
+  "topics": [
+    "health",
+    "data-governance",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "outcome": "mixed",
+  "learning": [
+    "domain",
+    "research",
+    "synthesis"
+  ],
+  "sources": [
+    {
+      "url": "https://dhcf.eu/publications/files/citizens-own-their-health.pdf",
+      "title": "DHCF manifesto: Citizens Own Their Health",
+      "revision": "version 7, September 2026; read 2026-12-26",
+      "position": "Thesis 13 and footnote 9 carry the harm-prevention claim and the study link."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3118108/",
+      "title": "Burnett et al., Missing Clinical Information in NHS hospital outpatient clinics",
+      "revision": "BMC Health Services Research 11:114, 23 May 2011; read 2026-12-26",
+      "position": "Original prospective study; results, denominators, limits and Table 4 extrapolation."
+    }
+  ],
+  "claims": [
+    {
+      "id": "prevalence",
+      "text": "15% of 1,161 surgical outpatients had one or more pieces of clinical information missing in the study."
+    },
+    {
+      "id": "risk-denominator",
+      "text": "35 of 1,161 patients (3% overall; 20.5% of the 175 with missing information) had a doctor-perceived risk of harm."
+    },
+    {
+      "id": "manifesto-claim",
+      "text": "DHCF manifesto thesis 13 says the right data at the right time prevents thousands of avoidable harms and points to an extrapolation of this study."
+    },
+    {
+      "id": "tentative-extrapolation",
+      "text": "The study calls its national estimate tentative: it applied the 3% risk rate to 66 million all-outpatient attendances, producing nearly 2 million, rather than observing those patients."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3118108/",
+      "type": "research",
+      "claim": "prevalence",
+      "stance": "supports",
+      "summary": "The results report 175 of 1,161 patients with missing clinical information and 18 with an entire record missing.",
+      "locator": "Results — Prevalence of missing information; Table 2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "From the total sample of 1,161 patients across three organisations, 18 (1.5%) had their entire medical record missing and 175 (15%) had one or more pieces of clinical information missing",
+      "limitations": "Three UK teaching hospitals, surgical clinics, data collected July–September 2009; doctors reported missing items."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3118108/",
+      "type": "research",
+      "claim": "risk-denominator",
+      "stance": "supports",
+      "summary": "The authors report 55 patients with an impact on care and 35 with a perceived risk of harm; those are subsets of the 175 with missing information, not the whole sample.",
+      "locator": "Results — Impact on patient care",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "In 35 patients (3% of the whole sample; 20.5% of those with missing information), doctors perceived there to be a risk of harm associated with the missing information.",
+      "limitations": "Perceived rather than adjudicated harm; possible under-reporting; no patients involved."
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/citizens-own-their-health.pdf",
+      "type": "primary-documentation",
+      "claim": "manifesto-claim",
+      "stance": "supports",
+      "summary": "Thesis 13 carries the harm-prevention claim; the footnote points to a national extrapolation from the outpatient study.",
+      "locator": "PDF p. 2, thesis 13 and footnote 9",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The right data in the right place at the right time prevents thousands of avoidable harms.",
+      "limitations": "A manifesto claim; its cited evidence is an extrapolation from one study.",
+      "content_hash": "248f87b399832259838e8e39bc31b77c4cba5876767f117b370c4b46216ef7ed"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3118108/",
+      "type": "research",
+      "claim": "tentative-extrapolation",
+      "stance": "informs",
+      "summary": "The authors describe their national estimates as tentative and Table 4 applies the study percentages to 66 million all-outpatient attendances.",
+      "locator": "Extrapolation of the findings; Table 4",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Despite the limitations of this study, we can make some tentative estimates",
+      "limitations": "The 66 million denominator and 3% rate are assumptions applied across all outpatient attendances, not a measured national incidence."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3118108/",
+      "type": "research",
+      "claim": "risk-denominator",
+      "stance": "informs",
+      "summary": "A limitation section says the data relied on collection by busy doctors, may be subject to under-reporting, and risk scores reflect clinicians’ perceptions.",
+      "locator": "Limitations",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "Authors’ own caveats; not an independent critique."
+    }
+  ],
+  "related": [
+    "dhcf-citizens-own-their-health",
+    "health-public-implementations"
+  ],
+  "next_steps": "Repeat the study’s denominator and setting with any figure. Seek current NHS data or a systematic review before generalising. Do not attribute all sepsis mortality or all harm to fragmented or locked data.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending lesson and its evidence links from public source documents; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

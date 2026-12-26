@@ -1,0 +1,122 @@
+{
+  "id": "apperta-coproduction-personal-health-record",
+  "type": "resource",
+  "title": "Apperta coPHR blueprint: a co-produced personal health record ecosystem",
+  "summary": "Apperta’s October 2018 request-for-comments blueprint proposes a co-produced personal health record with nine principles. It says a patient can transfer all data and data definitions to another accredited coPHR provider or download the record, and draft provider terms mention transfer within seven days. This is a proposed design and contractual model, not evidence that a transfer has been demonstrated.",
+  "notes": "Published by Apperta Foundation, October 2018; 44 pages; explicitly a request for comments. The nine principles are at PDF p. 8 (printed p. 8); section 6.2 at p. 14 (printed p. 14) says patients may choose and move between data repositories; the Apperta–DRP draft accreditation term at p. 35 (printed p. 35) refers to failure to transfer within 7 days of a patient request; the Data Subject–DRP agreement at p. 38 (printed p. 38) requires facilitation of transfer when instructed and deletion after confirmed transfer. The Apperta coPHR page says the approach “guarantees record portability”; that is the proposal’s claim. No reuse licence was found in the PDF or page reviewed.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "A Blueprint for a Co-produced Personal Health Record (coPHR) Ecosystem",
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "revision": "Published October 2018; PDF read 2026-12-26",
+      "position": "Primary document: proposed coPHR model, principles, roles and draft agreements; request for comments."
+    },
+    {
+      "title": "Apperta coPHR page",
+      "url": "https://apperta.org/coPHR/",
+      "revision": "read 2026-12-26",
+      "position": "Apperta’s request-for-comments page says the approach is intended to guarantee record portability."
+    }
+  ],
+  "claims": [
+    {
+      "id": "patient-transfer-right",
+      "text": "The blueprint proposes that a patient can transfer all of the data and data definitions to another accredited coPHR provider or download their coPHR."
+    },
+    {
+      "id": "seven-day-transfer",
+      "text": "Draft provider terms treat failure to transfer a coPHR within seven days of a patient request as a ground for Apperta to act, and require a repository to facilitate transfer when instructed."
+    },
+    {
+      "id": "proposal-not-result",
+      "text": "The coPHR blueprint is a request for comments; it reports no executed patient transfer or independent evaluation."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "patient-transfer-right",
+      "stance": "supports",
+      "summary": "Principle 8 says a patient can transfer all data and definitions to another accredited provider or download the coPHR; section 6.2 makes the same claim for moving between repositories.",
+      "locator": "PDF p. 8 (printed p. 8), principle 8; p. 14 (printed p. 14), section 6.2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The patient can transfer all of the data and data definitions to another accredited coPHR provider or download their coPHR for their own purposes.",
+      "limitations": "A proposed principle, not a report of a completed transfer or of receiving-system import.",
+      "content_hash": "a5d7cd003a6f24bc5086a8f1812db8e4e2ba12a35c4f23e941244fdfc72b2da8"
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "seven-day-transfer",
+      "stance": "supports",
+      "summary": "The draft Apperta–DRP accreditation term refers to a failure to process a transfer within 7 days of a patient request; the draft patient agreement requires facilitation of transfer on instruction.",
+      "locator": "PDF p. 35 (printed p. 35), clause 6; p. 38 (printed p. 38), clause 3",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "within 7 days of a request for such a transfer by the patient",
+      "limitations": "Draft contract terms in a request-for-comments document; not evidence of implementation or adoption."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "proposal-not-result",
+      "stance": "supports",
+      "summary": "The document identifies itself as a request for comments; the full document describes a proposed ecosystem and draft agreements rather than reported transfer outcomes.",
+      "locator": "PDF p. 1 and running header; e.g. p. 8",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "This document is published as a request for comments",
+      "limitations": "Absence of a result in this document does not prove no implementation exists elsewhere."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "patient-transfer-right",
+      "stance": "supports",
+      "summary": "The draft data-subject agreement says a repository must facilitate transfer to another approved repository when instructed and delete its copy after confirmed transfer.",
+      "locator": "PDF p. 38 (printed p. 38), clauses 3 and 7",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "DRP agrees to facilitate the transfer of the Data Subject",
+      "limitations": "A draft contractual obligation, not evidence that it has been performed."
+    }
+  ],
+  "related": [
+    "apperta-defining-an-open-platform",
+    "dhcf-digital-health-landscape",
+    "patient-record-portability-evidence-gap",
+    "dhcf-role-of-custodians"
+  ],
+  "next_steps": "Treat the transfer principle and draft contracts as a testable claim. Seek observed transfer results with data, permissions and a receiving-provider check; a mock fixture is not evidence of independent supplier portability.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

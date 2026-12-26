@@ -1,0 +1,102 @@
+{
+  "id": "apperta-custodian-model",
+  "type": "resource",
+  "title": "Apperta Custodian Model (2016)",
+  "summary": "A two-page 2016 Apperta slide deck describes its custodian and funding model: customers contract with a partner supplier, the supplier funds Apperta, and only customers using a partner supplier for implementation/support or subscribing to custodianship services are admitted to the relevant product Design Authority. It is a historical high-level model, not a current governance or audited finance report.",
+  "notes": "PDF says “Copyright Apperta Foundation CIC 2016”; two pages. Page 1 is a flow diagram linking customers, partner suppliers, the Foundation, community management, technical services and product design authority. Page 2 lists the model’s terms, including direct customer–partner contractual arrangements, funding of Apperta by partner suppliers, pooled resources, an OSI-recognised software licence without warranty or support, and the Design Authority restriction. This 2016 description does not establish Apperta’s current governance, budgets or whether current programs follow it. No reuse licence was stated beyond copyright notices.",
+  "topics": [
+    "health",
+    "procurement",
+    "sustainability",
+    "open-source",
+    "digital-public-infrastructure"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "Custodian Model (2016)",
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "revision": "Copyright 2016; PDF read 2026-12-26",
+      "position": "Primary document: a two-slide Apperta model of supplier funding, stewardship and design authority."
+    }
+  ],
+  "claims": [
+    {
+      "id": "partner-funded-model",
+      "text": "In Apperta’s 2016 model, the customer’s contract is with a partner supplier, which funds Apperta; the Foundation pools resources and commissions product development."
+    },
+    {
+      "id": "design-authority-limit",
+      "text": "Only customers that use a partner supplier for implementation and support, or subscribe to custodianship services, are admitted to the relevant product Design Authority."
+    },
+    {
+      "id": "osi-license-only",
+      "text": "Software from the Apperta GitHub repository is offered under an OSI-recognised licence without warranty, support or liability; warranty, safety cases and medical-device registration come through contracted partners."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "type": "primary-documentation",
+      "claim": "partner-funded-model",
+      "stance": "supports",
+      "summary": "The slide says the financial and contractual arrangement is directly between customer and partner supplier, who in turn fund Apperta.",
+      "locator": "PDF p. 2 (second slide), funding bullets",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The financial and contractual arrangement is directly between the customer and the partner supplier",
+      "limitations": "A high-level 2016 diagram; no amounts, accounts or assessment of long-term sufficiency.",
+      "content_hash": "6d1a001c0517ae28302c0d678b0b99b1cbc767692a4b60fe4faf8942bde6189b"
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "type": "primary-documentation",
+      "claim": "design-authority-limit",
+      "stance": "supports",
+      "summary": "The slide says participation in a product Design Authority is tied to using a partner supplier or subscribing to custodianship services.",
+      "locator": "PDF p. 2 (second slide), final bullet",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Only customers who use a partner supplier for implementation and support or subscribe for custodianship services will be admitted to the relevant product Design Authority.",
+      "limitations": "The model may have changed since 2016; verify current terms before treating this as present practice."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Custodian_Model.pdf",
+      "type": "primary-documentation",
+      "claim": "osi-license-only",
+      "stance": "supports",
+      "summary": "The slide distinguishes the OSI-recognised license and its lack of warranty/support from services supplied by a contracted partner.",
+      "locator": "PDF p. 2 (second slide), licence and warranty bullets",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "It does not name a particular OSI licence or confirm current repository terms."
+    }
+  ],
+  "related": [
+    "apperta-defining-an-open-platform",
+    "dhcf-role-of-custodians",
+    "drupal-apperta-contribution-credit-is-not-authority"
+  ],
+  "next_steps": "For current governance, check present Apperta pages and program terms; do not present this 2016 slide as current fact or a complete funding account.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}
