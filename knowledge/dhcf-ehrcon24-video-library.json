@@ -1,0 +1,111 @@
+{
+  "id": "dhcf-ehrcon24-video-library",
+  "type": "resource",
+  "title": "DHCF EHRCON24 video library: public interviews and missing transcripts",
+  "summary": "DHCF’s public video index links recorded conversations with clinicians, architects and builders around open health records. It labels entries EHRCON24, London 2024 and Cardiff 2026; one example says it was recorded at EHRCON24 on 5 November 2024 in Reading, UK. The index and example pages provide titles, summaries and speaker bios, but the pages reviewed show no transcript or timestamp index.",
+  "notes": "Publication page says the EHRCON24 video library has “Eleven conversations recorded at EHRCON24”; the video index read on 2026-12-26 contains 20 interview links whose visible labels are EHRCON24 (10), London 2024 (1) and Cardiff 2026 (9). The count/date labels need a human check rather than being reconciled by guesswork. The Jordi Piera Jimenez page explicitly says “recorded at EHRCON24 on 5 November 2024 in Reading, UK”; the DHCF publications page dates EHRCON24 5–6 November 2024. This inventory does not claim attendance, endorsement, view counts or full session coverage. No transcript, timestamps or duration were found in the reviewed pages; the embedded player was not transcribed.",
+  "topics": [
+    "health",
+    "interoperability",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "learning": [
+    "domain",
+    "research"
+  ],
+  "sources": [
+    {
+      "url": "https://dhcf.eu/videos/",
+      "title": "DHCF video library",
+      "revision": "read 2026-12-26",
+      "position": "Public index of interviews with role and subject filters and year/location labels."
+    },
+    {
+      "url": "https://dhcf.eu/videos/jordi-piera-jimenez",
+      "title": "DHCF: Jordi Piera Jimenez interview",
+      "revision": "recorded 5 November 2024; page read 2026-12-26",
+      "position": "Example EHRCON24 page: date/place, speaker bio, interview summary and topic filters."
+    },
+    {
+      "url": "https://dhcf.eu/publications/",
+      "title": "DHCF Publications: EHRCON24 video library entry",
+      "revision": "read 2026-12-26",
+      "position": "The publication page calls EHRCON24 a video library and dates it 5–6 November 2024."
+    }
+  ],
+  "claims": [
+    {
+      "id": "library-scope",
+      "text": "DHCF’s video index exposes interviews labelled EHRCON24, London 2024 and Cardiff 2026."
+    },
+    {
+      "id": "ehrcon24-date-example",
+      "text": "The Jordi Piera Jimenez page says the interview was recorded at EHRCON24 on 5 November 2024 in Reading, UK."
+    },
+    {
+      "id": "materials-gap",
+      "text": "The reviewed DHCF video pages provide titles, summaries and bios but no transcript or timestamp index."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dhcf.eu/videos/",
+      "type": "primary-documentation",
+      "claim": "library-scope",
+      "stance": "informs",
+      "summary": "The index labels visible on the page include EHRCON24, London 2024 and Cardiff 2026; no private notes were used.",
+      "locator": "Video library index, visible year/location labels",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "The index shows 20 interview links on the review date; this is not a count of all videos or speakers."
+    },
+    {
+      "url": "https://dhcf.eu/videos/jordi-piera-jimenez",
+      "type": "primary-documentation",
+      "claim": "ehrcon24-date-example",
+      "stance": "informs",
+      "summary": "The page states where/when this interview was recorded and includes a summary, bio and topic filters.",
+      "locator": "Opening paragraph and “About” section",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "recorded at EHRCON24 on 5 November 2024 in Reading, UK.",
+      "limitations": "One example, not proof of the date of every interview."
+    },
+    {
+      "url": "https://dhcf.eu/videos/",
+      "type": "primary-documentation",
+      "claim": "materials-gap",
+      "stance": "informs",
+      "summary": "The index and example page show no linked transcript, timestamps or duration; the page includes an embedded video.",
+      "locator": "Video index and example page, read 2026-12-26",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "Absence in the pages reviewed; page media or YouTube may contain captions not linked here. Not checked."
+    }
+  ],
+  "related": [
+    "ehrcon25-public-materials",
+    "ehrcon26-public-materials",
+    "dhcf-citizens-own-their-health"
+  ],
+  "next_steps": "If quoting a video, record the speaker, date, page URL and where in the recording the statement occurs. Seek or create a transcript only with permission; do not infer quotes from the title or summary.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending public-event material inventory from the named public pages; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

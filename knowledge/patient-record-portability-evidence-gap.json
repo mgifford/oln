@@ -1,0 +1,136 @@
+{
+  "id": "patient-record-portability-evidence-gap",
+  "type": "lesson",
+  "title": "A proposed right to transfer a record is not evidence that transfer works",
+  "summary": "Apperta’s coPHR blueprint says a patient can transfer all data and data definitions to another accredited provider, and its draft provider agreement gives a seven-day transfer expectation. But the blueprint is a request for comments and reports no executed transfer, receiving-provider import or independent evaluation. DHCF’s landscape adds that data may be technically portable while the operational environment is hard to migrate. In the primary documents reviewed, this establishes a proposed right and design requirement, not observed patient portability between providers.",
+  "notes": "Evidence gap, not a claim that no deployment exists elsewhere: the reviewed documents do not report a patient-level transfer outcome. Apperta’s coPHR blueprint is from October 2018 and labels itself a request for comments; its transport and contract terms are proposals. A positive answer would need a named receiving provider, complete data and definitions, permissions, a failure path and an independent observation. A synthetic fixture or round trip cannot by itself establish independent supplier portability. OCC issue #198 is the linked place to design that test.",
+  "topics": [
+    "health",
+    "interoperability",
+    "data-governance",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "outcome": "unknown",
+  "learning": [
+    "domain",
+    "research",
+    "synthesis"
+  ],
+  "sources": [
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "title": "Apperta coPHR blueprint",
+      "revision": "October 2018 request for comments; read 2026-12-26",
+      "position": "Proposes the patient transfer principle, seven-day term and draft agreements."
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-digital-health-landscape.pdf",
+      "title": "DHCF: The Digital Health Landscape",
+      "revision": "10 April 2026; read 2026-12-26",
+      "position": "Notes that data portability remains restricted and operational portability can lag technical portability."
+    },
+    {
+      "url": "https://github.com/mgifford/occ",
+      "title": "Open Care Commons issue #198: transfer fixture",
+      "revision": "linked from issue #154; read 2026-12-26",
+      "position": "A proposed synthetic transfer test; not evidence of a real transfer."
+    }
+  ],
+  "claims": [
+    {
+      "id": "proposed-transfer",
+      "text": "Apperta’s coPHR blueprint proposes that a patient can transfer all data and definitions to another accredited provider or download the record."
+    },
+    {
+      "id": "seven-day-expectation",
+      "text": "Draft Apperta terms give a seven-day transfer expectation and require a repository to facilitate a transfer when instructed."
+    },
+    {
+      "id": "no-reported-result",
+      "text": "The coPHR blueprint is a request for comments and reports no executed patient transfer or independent evaluation."
+    },
+    {
+      "id": "operational-limit",
+      "text": "DHCF warns that data can be technically portable while the surrounding applications and operational environment remain difficult to migrate."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "proposed-transfer",
+      "stance": "supports",
+      "summary": "Principle 8 says a patient can transfer all data and data definitions to another accredited provider or download the coPHR; section 6.2 says patients can move records between repositories.",
+      "locator": "PDF p. 8 (printed p. 8), principle 8; p. 14 (printed p. 14), section 6.2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The patient can transfer all of the data and data definitions to another accredited coPHR provider or download their coPHR for their own purposes.",
+      "limitations": "A proposed principle, not a report of a completed transfer.",
+      "content_hash": "a5d7cd003a6f24bc5086a8f1812db8e4e2ba12a35c4f23e941244fdfc72b2da8"
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "seven-day-expectation",
+      "stance": "supports",
+      "summary": "The draft Apperta–DRP accreditation term refers to a failure to process a transfer within 7 days of a patient request; the draft patient agreement requires facilitation on instruction.",
+      "locator": "PDF p. 35 (printed p. 35), clause 6; p. 38 (printed p. 38), clause 3",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "within 7 days of a request for such a transfer by the patient",
+      "limitations": "Draft contractual terms in a request-for-comments document; not evidence of implementation."
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_A_Blueprint_for_a_Co-produced_Personal_Health_Record_Ecosystem.pdf",
+      "type": "primary-documentation",
+      "claim": "no-reported-result",
+      "stance": "informs",
+      "summary": "The document labels itself a request for comments; its full text describes a proposed ecosystem and draft agreements, not observed transfer results.",
+      "locator": "PDF p. 1 and running header; e.g. p. 8",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "This document is published as a request for comments",
+      "limitations": "Absence of a result in this document does not prove no implementation exists elsewhere."
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/the-digital-health-landscape.pdf",
+      "type": "primary-documentation",
+      "claim": "operational-limit",
+      "stance": "challenges",
+      "summary": "The landscape report warns that systems built on standards may remain difficult to migrate because of their applications and operational environment.",
+      "locator": "PDF p. 20 (printed p. 18), section 5.2.1",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Different tools may implement standards differently, introduce their own configuration models",
+      "limitations": "A diagnostic argument, not a patient-transfer test.",
+      "content_hash": "1e33dee1fb2c05c952ecef7e9f7cd1b59d03cedaaf31ef4ec903f33cb178803b"
+    }
+  ],
+  "related": [
+    "apperta-coproduction-personal-health-record",
+    "dhcf-digital-health-landscape",
+    "health-comparison-questions",
+    "health-cross-border-data-sharing"
+  ],
+  "next_steps": "Do not turn the Apperta principle into a claim that patients can currently move records between real providers. Ask for observed transfer evidence, including the receiving system and a failure path; use OCC #198 for a synthetic test.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending lesson and its evidence links from public source documents; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

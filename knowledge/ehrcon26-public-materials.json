@@ -1,0 +1,124 @@
+{
+  "id": "ehrcon26-public-materials",
+  "type": "resource",
+  "title": "EHRCON26 public materials: Amsterdam 2026 recordings and programme",
+  "summary": "openEHR’s official EHRCON26 page records Amsterdam on 22–23 September 2026, 70+ presentations, and more than 60 recordings on its YouTube channel. It features six talks with named speakers and gives a playlist; the full programme page retains session times. The page provides no transcript or per-talk timestamp index, and some panel titles name organisations rather than people.",
+  "notes": "The official page says 70+ presentations, 20+ countries represented by speakers and 5 continents, and says “More than 60 recordings are on our YouTube channel. Here are six to start with.” Six featured links name: Aloha McBride (US Department of Veterans Affairs), Chinemerem Eyetan (WHO), Walter Kraan (Nictiz), an Interoperability panel with openEHR, OMOP, IHE and vitagroup, Martin Koch (CatSalut), and a “What’s next?” panel with the Dutch health ministry, Nictiz, HSE Ireland and WHO. The current schedule is at /ehrcon26/welcome-to-ehrcon26/ (the /ehrcon26/programme/ URL redirects there) and includes dated sessions with times from 21–23 September, including a pre-conference workshop on 21 September. The talk page lists no transcript link and no timestamp index; I did not transcribe the videos. Speakers list: https://openehr.org/ehrcon26/speakers/ (not fully enumerated here).",
+  "topics": [
+    "health",
+    "interoperability",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "learning": [
+    "domain",
+    "research"
+  ],
+  "sources": [
+    {
+      "url": "https://openehr.org/ehrcon26/",
+      "title": "EHRCON26",
+      "revision": "read 2026-12-26",
+      "position": "Official event recap with six featured talks and links to the YouTube playlist, photos and speakers page."
+    },
+    {
+      "url": "https://openehr.org/ehrcon26/programme/",
+      "title": "EHRCON26 schedule",
+      "revision": "redirects to /ehrcon26/welcome-to-ehrcon26/; read 2026-12-26",
+      "position": "Session schedule with dated times for 21–23 September 2026."
+    },
+    {
+      "url": "https://www.youtube.com/playlist?list=PLDqkxMW1a6Gg",
+      "title": "openEHR YouTube playlist linked by EHRCON26",
+      "revision": "linked 2026-12-26; playlist not downloaded",
+      "position": "The official page says more than 60 recordings are there; not enumerated or transcribed here."
+    }
+  ],
+  "claims": [
+    {
+      "id": "event-scale",
+      "text": "The official EHRCON26 page reports Amsterdam on 22–23 September 2026, 70+ presentations, 20+ countries represented and five continents."
+    },
+    {
+      "id": "recordings-featured",
+      "text": "The page says more than 60 recordings are on YouTube and features six talks with named speakers and a playlist."
+    },
+    {
+      "id": "materials-gap",
+      "text": "The reviewed EHRCON26 pages do not provide a transcript link or per-talk timestamp index; several panel entries name organisations rather than individual speakers."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://openehr.org/ehrcon26/",
+      "type": "primary-documentation",
+      "claim": "event-scale",
+      "stance": "informs",
+      "summary": "The official page gives dates, venue, scale figures and themes; these are the organisers’ claims.",
+      "locator": "“Two days in Amsterdam” and statistics",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Clinicians, modellers, developers, researchers, vendors and policymakers met at the Meervaart Theatre on 22 and 23 September.",
+      "limitations": "Organiser-reported scale; no independent attendance audit."
+    },
+    {
+      "url": "https://openehr.org/ehrcon26/",
+      "type": "primary-documentation",
+      "claim": "recordings-featured",
+      "stance": "informs",
+      "summary": "The Watch the talks section links six recordings by title/speaker and a playlist, and says more than 60 recordings exist.",
+      "locator": "“Watch the talks” section",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "More than 60 recordings are on our YouTube channel. Here are six to start with.",
+      "limitations": "Only six featured items were reviewed; the full playlist and individual video captions were not checked."
+    },
+    {
+      "url": "https://openehr.org/ehrcon26/programme/",
+      "type": "primary-documentation",
+      "claim": "recordings-featured",
+      "stance": "informs",
+      "summary": "The schedule page lists dated session blocks and times, including 21–23 September 2026.",
+      "locator": "EHRCON26 schedule page; redirects to /ehrcon26/welcome-to-ehrcon26/",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "Scheduled session times are not video timestamps."
+    },
+    {
+      "url": "https://openehr.org/ehrcon26/",
+      "type": "primary-documentation",
+      "claim": "materials-gap",
+      "stance": "informs",
+      "summary": "The official event page has no transcript link or timestamp index for the featured videos in the text reviewed.",
+      "locator": "“Watch the talks” section, 2026-12-26 read",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "Absence in this page; YouTube captions may exist but were not checked."
+    }
+  ],
+  "related": [
+    "dhcf-ehrcon24-video-library",
+    "ehrcon25-public-materials",
+    "ehrcon26-summary"
+  ],
+  "next_steps": "Before citing a talk, open its recording, verify the speaker and time, and record whether a transcript exists. Do not treat the event page’s “70+” claim or a video count as independent evidence of quality or attendance.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending public-event material inventory from the named public pages; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

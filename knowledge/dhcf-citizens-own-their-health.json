@@ -1,0 +1,92 @@
+{
+  "id": "dhcf-citizens-own-their-health",
+  "type": "resource",
+  "title": "DHCF manifesto: Citizens Own Their Health (version 7)",
+  "summary": "The Digital Health Commons Forum manifesto uses 95 short theses to argue that citizens own their health but not yet their health data. It is an advocacy and framing document by Stuart Mackintosh, Bert Verdonck and Alexander Inchbald, version 7 draft, September 2026; not an evaluation of an implemented system.",
+  "notes": "Authors and byline from the PDF: Stuart Mackintosh, Bert Verdonck, Alexander Inchbald; UNITED; September 2026; V7 draft. The DHCF publication page dates it 15 September 2026. The eight-page PDF says its 95 theses each stand alone and that claims carry footnotes. This is a normative manifesto, not a study. For example, thesis 13 says the right data prevents thousands of avoidable harms; its footnote points to an extrapolation from Burnett et al. (2011). The separate check dhcf-manifesto-missing-information-denominator records the denominators and limits. No reuse licence was found on the PDF or publication page reviewed; copyright/attribution terms must be checked before quotation or redistribution.",
+  "topics": [
+    "health",
+    "data-governance",
+    "digital-public-infrastructure",
+    "open-source"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "Citizens Own Their Health - but not yet their health data",
+      "url": "https://dhcf.eu/publications/files/citizens-own-their-health.pdf",
+      "revision": "Version 7 draft, September 2026; PDF read 2026-12-26",
+      "position": "Primary document: 95 theses arguing for citizen ownership and control of health data."
+    },
+    {
+      "title": "DHCF publication page: the manifesto",
+      "url": "https://dhcf.eu/publications/citizens-own-their-health",
+      "revision": "read 2026-12-26",
+      "position": "Publication metadata: authors, version, date and the 15 September 2026 listing."
+    }
+  ],
+  "claims": [
+    {
+      "id": "citizens-own-health",
+      "text": "Citizens own their health, but do not yet own their health data; the record should follow the citizen, not the institution."
+    },
+    {
+      "id": "missing-information-harms",
+      "text": "The right data at the right time prevents thousands of avoidable harms."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://dhcf.eu/publications/files/citizens-own-their-health.pdf",
+      "type": "primary-documentation",
+      "claim": "citizens-own-health",
+      "stance": "supports",
+      "summary": "The manifesto opens with the ownership claim and its title distinction between health and health data.",
+      "locator": "PDF p. 2, theses 1–2",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Citizens own their health. They do not yet own their health data.",
+      "limitations": "Normative manifesto language, not empirical evidence about ownership or data access.",
+      "content_hash": "248f87b399832259838e8e39bc31b77c4cba5876767f117b370c4b46216ef7ed"
+    },
+    {
+      "url": "https://dhcf.eu/publications/files/citizens-own-their-health.pdf",
+      "type": "primary-documentation",
+      "claim": "missing-information-harms",
+      "stance": "supports",
+      "summary": "Thesis 13 states the harm-prevention claim and carries footnote 9, which points to an extrapolation from a 2011 UK outpatient study.",
+      "locator": "PDF p. 2, thesis 13 and footnote 9",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The right data in the right place at the right time prevents thousands of avoidable harms.",
+      "limitations": "The extrapolation is tentative and the study is about missing clinical information, not all harm or all health data. See dhcf-manifesto-missing-information-denominator."
+    }
+  ],
+  "related": [
+    "dhcf-defining-open-digital-health-commons",
+    "dhcf-digital-health-landscape",
+    "health-public-implementations",
+    "dhcf-manifesto-missing-information-denominator"
+  ],
+  "next_steps": "Do not cite a thesis as a verified fact. Follow its footnote to the original source and record the study design, denominator and limits.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

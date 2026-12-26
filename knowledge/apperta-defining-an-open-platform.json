@@ -1,0 +1,86 @@
+{
+  "id": "apperta-defining-an-open-platform",
+  "type": "resource",
+  "title": "Apperta: Defining an Open Platform (October 2017)",
+  "summary": "Apperta’s October 2017 blueprint proposes a vendor-neutral definition of an open health platform based on open standards, shared information models, data and application portability, and open APIs. It proposes eight principles; it is a design position, not an evaluation of existing products.",
+  "notes": "Published by Apperta Foundation; foreword by Bill Aylward and Rebecca Wassall; document dated October 2017 (the PDF was generated in 2018); 48 pages. It names HL7 FHIR, SNOMED CT, openEHR and IHE-XDS among the core standards (PDF p. 8). Existing record health-public-implementations already cites this document as public case-study material; this is a dedicated source record. No reuse licence was found in the PDF; copyright notices appear. Apperta’s later coPHR blueprint cites this definition (coPHR p. 14).",
+  "topics": [
+    "health",
+    "interoperability",
+    "open-source",
+    "procurement"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "title": "Defining an Open Platform",
+      "url": "https://apperta.org/assets/Apperta_Defining_an_Open_Platform.pdf",
+      "revision": "October 2017; PDF read 2026-12-26",
+      "position": "Primary document: Apperta’s proposed definition and eight principles of an open health platform."
+    }
+  ],
+  "claims": [
+    {
+      "id": "open-platform-portability",
+      "text": "An open platform is based on open standards, shared common information models and open APIs so data and applications can be portable across implementations."
+    },
+    {
+      "id": "eight-principles",
+      "text": "Apperta’s proposed eight principles include application portability, federatability, vendor and technology neutrality, open data and open APIs."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://apperta.org/assets/Apperta_Defining_an_Open_Platform.pdf",
+      "type": "primary-documentation",
+      "claim": "open-platform-portability",
+      "stance": "supports",
+      "summary": "The report contrasts proprietary platforms with open platforms that make data and applications portable and interoperable across implementations.",
+      "locator": "PDF p. 7 (printed p. 6) and p. 8 (printed p. 7)",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Open platforms liberate both data and applications",
+      "limitations": "A proposal and rationale, not an evaluation of whether implementing standards delivers portability.",
+      "content_hash": "245b94c9905943ef92918e714181e08265697fcf1bf347a6a2f1e3287af5bc80"
+    },
+    {
+      "url": "https://apperta.org/assets/Apperta_Defining_an_Open_Platform.pdf",
+      "type": "primary-documentation",
+      "claim": "eight-principles",
+      "stance": "supports",
+      "summary": "It displays eight principles and lists core standards for a minimum viable platform, including HL7 FHIR, SNOMED CT, openEHR and IHE-XDS.",
+      "locator": "PDF p. 8 (printed p. 7)",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "The 8 principles of an open platform",
+      "limitations": "A definition proposed by Apperta; it does not show conformance by any particular product."
+    }
+  ],
+  "related": [
+    "apperta-coproduction-personal-health-record",
+    "apperta-custodian-model",
+    "health-public-implementations",
+    "dhcf-defining-open-digital-health-commons"
+  ],
+  "next_steps": "Use as a design claim to test against implementation evidence. For a software assessment, link to OCC and record which principles are demonstrated versus proposed.",
+  "learning": [
+    "research"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record and claim/evidence mapping from the named public PDF; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

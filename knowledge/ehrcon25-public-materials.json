@@ -1,0 +1,172 @@
+{
+  "id": "ehrcon25-public-materials",
+  "type": "resource",
+  "title": "EHRCON25 public materials: Barcelona 2025, a partial record",
+  "summary": "Public EHRCON25 material is scattered. openEHR’s past-events listing dates the conference in Barcelona on 16–17 October 2025; its old ehrcon25 and programme URLs now redirect to a wrap-up post naming some speakers and themes. One independently documented session is a Region Stockholm presentation by Erik Sundvall and Ian McNicoll, dated 17 October 2025, with a 44-slide PDF and a linked YouTube recording. I did not find a current official full programme, speaker index, transcript or per-talk timestamps.",
+  "notes": "The old https://openehr.org/ehrcon25/ URL redirects to https://openehr.org/ehrcon25-its-a-wrap/; /ehrcon25/programme/ also redirects there (checked 2026-12-26). The wrap-up page names speakers and panel themes but no session-by-session schedule or recording links were visible in the reviewed text. The openEHR events listing gives the date/place. The Region Stockholm repository README links a slide PDF at 17 Oct 2025 (44 pages; author metadata Erik Sundvall; first slide named Erik Sundvall and Ian McNicoll) plus a YouTube recording and a later paper. This record does not claim all talks are covered, that speakers attended, or that an informal event summary is an official programme. The Catalan government news item at https://salutweb.gencat.cat/ca/detalls/Noticies/2025-10-25-barcelona-acull-segona-conferencia-internacional-openehr-consolida-lideratge-catalunya-salut-digital says 23–24 October 2025, while openEHR’s events list says 16–17 October and the Region Stockholm slide is dated 17 October. Record the date conflict and prefer a primary event source/registration record before citing dates.",
+  "topics": [
+    "health",
+    "interoperability",
+    "evaluation"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "series": "health-commons",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "learning": [
+    "domain",
+    "research"
+  ],
+  "sources": [
+    {
+      "url": "https://openehr.org/events/list/?tribe-bar-date=2026-01-01&eventDisplay=past",
+      "title": "openEHR past events list",
+      "revision": "read 2026-12-26",
+      "position": "Says EHRCON25 took place in Barcelona on 16–17 October 2025."
+    },
+    {
+      "url": "https://openehr.org/ehrcon25-its-a-wrap/",
+      "title": "EHRCON25 – it’s a wrap!",
+      "revision": "read 2026-12-26",
+      "position": "Official recap: theme, some named speakers and speakers/delegates count; not a programme."
+    },
+    {
+      "url": "https://github.com/regionstockholm/poc_tc2openEHR",
+      "title": "Region Stockholm: poc_tc2openEHR",
+      "revision": "README read 2026-12-26",
+      "position": "Links an EHRCON2025 English presentation PDF and a YouTube recording."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/regionstockholm/poc_tc2openEHR/main/EHRCON2025-10-17-Store-legacy-EHR-content-openEHR-Sundvall%2BMcNicoll.pdf",
+      "title": "Store legacy EHR content using openEHR and FHIR",
+      "revision": "17 October 2025; PDF read 2026-12-26",
+      "position": "44 slides, Erik Sundvall and Ian McNicoll; public EHRCON25 presentation."
+    },
+    {
+      "url": "https://salutweb.gencat.cat/ca/detalls/Noticies/2025-10-25-barcelona-acull-segona-conferencia-internacional-openehr-consolida-lideratge-catalunya-salut-digital",
+      "title": "Generalitat de Catalunya: Barcelona acull la segona conferència internacional openEHR",
+      "revision": "25 October 2025; read 2026-12-26",
+      "position": "A government news item that dates EHRCON25 to 23–24 October 2025, conflicting with the openEHR events listing."
+    }
+  ],
+  "claims": [
+    {
+      "id": "event-date",
+      "text": "openEHR’s past-events listing dates EHRCON25 in Barcelona on 16–17 October 2025."
+    },
+    {
+      "id": "wrap-not-programme",
+      "text": "The current openEHR EHRCON25 link is a wrap-up post naming speakers and themes, not a session-by-session programme."
+    },
+    {
+      "id": "one-public-session",
+      "text": "A Region Stockholm EHRCON25 presentation by Erik Sundvall and Ian McNicoll is documented by a public slide PDF and linked YouTube recording."
+    },
+    {
+      "id": "materials-gap",
+      "text": "I did not find a current official full programme, speaker index, transcript or per-talk timestamp for EHRCON25 in the reviewed public pages."
+    },
+    {
+      "id": "date-conflict",
+      "text": "Public sources disagree on EHRCON25 dates: the openEHR events list says 16–17 October 2025, while a Catalan government news item says 23–24 October 2025."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://openehr.org/events/list/?tribe-bar-date=2026-01-01&eventDisplay=past",
+      "type": "primary-documentation",
+      "claim": "event-date",
+      "stance": "informs",
+      "summary": "The events listing names EHRCON25 in Barcelona on 16–17 October 2025 and links the event page, which now redirects to the wrap-up.",
+      "locator": "Past events listing, EHRCON25 entry",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "A listing snippet read through a text proxy; verify on the current events page."
+    },
+    {
+      "url": "https://openehr.org/ehrcon25-its-a-wrap/",
+      "type": "primary-documentation",
+      "claim": "wrap-not-programme",
+      "stance": "informs",
+      "summary": "The official wrap-up says two days in Barcelona’s CCCB, describes keynotes and a panel, and says there were over 60 speakers and four panels. It does not list a full programme.",
+      "locator": "Opening and middle sections, 2026-12-26 read",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "over 60 speakers and four engaging panel discussions",
+      "limitations": "A recap from the organisers; attendance is not independently verified here."
+    },
+    {
+      "url": "https://github.com/regionstockholm/poc_tc2openEHR",
+      "type": "primary-documentation",
+      "claim": "one-public-session",
+      "stance": "informs",
+      "summary": "The repository README links the EHRCON2025 slide PDF, a YouTube recording and a journal paper for the presentation.",
+      "locator": "Presentations section",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "An English presentation from EHRCON2025 in Barcelona",
+      "limitations": "A participant repository; its claim that a recording is public was not independently verified beyond the link."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/regionstockholm/poc_tc2openEHR/main/EHRCON2025-10-17-Store-legacy-EHR-content-openEHR-Sundvall%2BMcNicoll.pdf",
+      "type": "conference-summary",
+      "claim": "one-public-session",
+      "stance": "informs",
+      "summary": "The slide deck is dated 17 October 2025 and names Erik Sundvall and Ian McNicoll; 44 pages.",
+      "locator": "PDF p. 1 title slide; file metadata",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "quote": "Store legacy EHR content using openEHR and",
+      "limitations": "A slide deck is a presentation record, not an independent evaluation of the project or the conference.",
+      "content_hash": "a866184f0316755bc51475a1072bf4ea0e12ed04a364f1bff68b00052878a99b"
+    },
+    {
+      "url": "https://openehr.org/ehrcon25-its-a-wrap/",
+      "type": "primary-documentation",
+      "claim": "materials-gap",
+      "stance": "informs",
+      "summary": "The wrap-up page contains no speaker-by-speaker schedule, transcript or timestamped talk index in the text reviewed.",
+      "locator": "Whole page, 2026-12-26 read",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "limitations": "This is an absence in this page, not proof that no other public material exists."
+    },
+    {
+      "url": "https://salutweb.gencat.cat/ca/detalls/Noticies/2025-10-25-barcelona-acull-segona-conferencia-internacional-openehr-consolida-lideratge-catalunya-salut-digital",
+      "type": "primary-documentation",
+      "claim": "date-conflict",
+      "stance": "informs",
+      "summary": "The Generalitat de Catalunya news item says EHRCON25 took place on 23–24 October at the CCCB in Barcelona; this conflicts with the openEHR events listing (16–17 October).",
+      "locator": "Opening paragraphs, published 25 October 2025",
+      "visibility": "public",
+      "review_status": "pending",
+      "quote": "23 i 24 d’octubre",
+      "accessed": "2026-12-26",
+      "limitations": "A government news item, not the organiser’s programme; the discrepancy is unresolved."
+    }
+  ],
+  "related": [
+    "dhcf-ehrcon24-video-library",
+    "dhcf-digital-health-landscape",
+    "dhcf-role-of-custodians",
+    "ehrcon26-public-materials"
+  ],
+  "next_steps": "Seek the official programme/recordings before citing a session. Record year, session title, speaker names, time if verified, link and missing transcript separately; do not infer attendance or endorsement from a speaker list.",
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending public-event material inventory from the named public pages; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}
