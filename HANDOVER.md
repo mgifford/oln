@@ -1,14 +1,15 @@
 # Handover
 
 The dated note is the record; this page is the entry point. Current note:
-[`docs/handover/2026-12-18-review-model.md`](docs/handover/2026-12-18-review-model.md). Earlier
-notes include [`docs/handover/2026-12-16.md`](docs/handover/2026-12-16.md) and the
-[resting state](docs/handover/2026-12-13.md).
-Lessons from the whole active phase:
-[`docs/audit/2026-12-13-wind-down-lessons.md`](docs/audit/2026-12-13-wind-down-lessons.md).
+[`docs/handover/2026-12-26-wrap-up.md`](docs/handover/2026-12-26-wrap-up.md). Earlier
+notes include [`docs/handover/2026-12-18-review-model.md`](docs/handover/2026-12-18-review-model.md),
+[`docs/handover/2026-12-16.md`](docs/handover/2026-12-16.md) and the
+[resting state](docs/handover/2026-12-13.md). Latest reflections:
+[`docs/audit/2026-12-26-roadmap-and-health-commons-lessons.md`](docs/audit/2026-12-26-roadmap-and-health-commons-lessons.md).
 
 Read `AGENTS.md` first, then this page, then the current note. [`docs/STATUS.md`](docs/STATUS.md)
-holds the measured maturity table and has a 2026-12-18 review-model measurement.
+holds the measured maturity narrative; its full summary table still dates from 2026-12-11,
+so run `python3 scripts/oln.py doctor` for current counts.
 [`docs/HUMAN-TODO.md`](docs/HUMAN-TODO.md) lists optional review opportunities, not a queue
 that has to be cleared.
 
@@ -16,21 +17,26 @@ that has to be cleared.
 
 | Item | State |
 |---|---|
-| Branch | `main` at `9fb27e4`, with this cleanup follow-up committed on top; no open pull requests |
-| Records | 201 public approved: 89 human-reviewed, 112 listed without a recorded human review, 0 pending; 2 staged updates |
-| Tests | 657 |
-| Published site and remote MCP | `gh-pages` published the site from `9fb27e4`; the remote MCP Worker was not rechecked on 2026-12-18 |
-| Open issues | #45 (older human-review issue; review is optional under ADR 0027), #7 (rolling source check) |
-| Scheduled checks | link check and source check, Mondays; GitHub stops them after 60 days without repository activity |
+| Branch | `main` at `8730be20`; the three merged feature branches from this sequence were deleted; no open feature pull requests |
+| Records | 249 (201 approved public: 89 human-reviewed, 112 listed without a recorded human review; 48 pending); 2 staged updates; 0 peers |
+| Tests | 725 passing; validation 0 errors and 2 terminology warnings; discovery OK (201 pages, 256 sitemap URLs) |
+| Published site and remote MCP | Publish public knowledge succeeded for `8730be20` on 2026-12-26; the live remote MCP Worker was not rechecked |
+| Open issues | #155 (roadmap outcomes still to demonstrate), #45 (optional human review), #7 (source check), #149 (link check), #152 (collection discovery) |
+| Scheduled checks | link check and source check on Mondays; no new schedule was added |
 
 ## Most important
 
-1. **Nothing is mandatory.** Human review is optional; do not ask the owner to clear all 112
-   unreviewed listings. A model still must not approve or tick a human task. See ADR 0027.
-2. **Review a few records only if useful:** `python3 scripts/oln.py review --sample 5`.
-3. **Check the remote MCP Worker** if it is still behind the shared contract.
-4. **Decide the remaining cleanup** in the current note: four local branches and six remote
-   branches with unique patches, two older stashes, and private note paths in public docs.
+1. **Nothing is mandatory.** Review is optional; do not ask the owner to clear all 48 pending
+   proposals or 112 unreviewed listings. A model still must not approve or tick a human task.
+   See ADR 0027.
+2. **Review a few records only if useful:** `python3 scripts/oln.py review --sample 5` and
+   `python3 scripts/oln.py maintain --since <date>` (read-only).
+3. **The roadmap issues are merged, not the definition of success.** Independent-node,
+   completed-event and measured-reuse outcomes still need real evidence.
+4. **Check current terms and independent evidence** before relying on Apperta/DHCF proposals;
+   the health-commons records are pending and the live remote MCP Worker was not rechecked.
+5. **Only known merged branches were removed.** Other branches, worktrees and stashes were
+   left untouched.
 
 ## Start here
 
@@ -55,6 +61,7 @@ cd workers/mcp && npm run typecheck && npm test
 
 | Date | Handover | Lessons |
 |---|---|---|
+| 2026-12-26 | [roadmap closeout](docs/handover/2026-12-26-wrap-up.md) | [roadmap and health-commons reflections](docs/audit/2026-12-26-roadmap-and-health-commons-lessons.md) |
 | 2026-12-18 | [review is optional](docs/handover/2026-12-18-review-model.md) | [human-review lessons](docs/audit/2026-12-18-human-review-lessons.md); [candidate-review lessons](docs/audit/2026-12-18-candidate-review-lessons.md) |
 | 2026-12-16 | [concurrent session and private notes](docs/handover/2026-12-16.md) | |
 | 2026-12-13 | [resting state](docs/handover/2026-12-13.md) | [wind-down](docs/audit/2026-12-13-wind-down-lessons.md) |
@@ -79,9 +86,9 @@ and `dan-goodwin-mcp-dojo-collaboration.md`). They were gitignored and never com
 published. Do not copy them into records, issues, commits or public documents, and do not
 recreate them. Historical handovers that name those paths are historical references only.
 
-At the time of this note the checkout is on `docs/wind-down-2026-12-13`; its tree matches
-`origin/main` (`6f44fe3`). The only local change is this documentation. Nothing else is waiting to
-be pushed unless the owner commits it.
+At the time of this note the checkout is on `main` at `8730be20` (before this docs-only
+change), with a clean worktree. The three feature branches created by this sequence are
+removed; other local branches, worktrees and stashes remain untouched.
 
 ## Safety
 
