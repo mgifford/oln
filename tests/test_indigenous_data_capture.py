@@ -140,9 +140,32 @@ class TestIndigenousDataCapture(unittest.TestCase):
             health = (out / 'topics/health.html').read_text(encoding='utf-8')
             self.assertIn('href="indigenous-data.html">Indigenous data</a>', health)
             topic = (out / 'topics/indigenous-data.html').read_text(encoding='utf-8')
-            self.assertIn('18 records tagged Indigenous data', topic)
+            self.assertIn('19 records tagged Indigenous data', topic)
             for record_id in NEW_RECORDS:
                 self.assertIn(f'records/{record_id}/', topic)
+            threads = (out / 'learning-threads.html').read_text(encoding='utf-8')
+            self.assertIn('Indigenous data sovereignty: from rights to infrastructure',
+                          threads)
+            self.assertIn('records/indigenous-data-sovereignty-synthesis/',
+                          threads)
+
+    def test_cross_source_synthesis_stays_pending_and_keeps_claims_pending(self):
+        record = json.loads(
+            (ROOT / 'knowledge/indigenous-data-sovereignty-synthesis.json').read_text(
+                encoding='utf-8'))
+        self.assertEqual(record['review_status'], 'pending')
+        self.assertEqual(record['visibility'], 'public')
+        self.assertIn('synthesis', record['learning'])
+        self.assertIn('indigenous-data', record['topics'])
+        self.assertGreaterEqual(len(record['sources']), 20)
+        claim_ids = {claim['id'] for claim in record['claims']}
+        self.assertTrue(claim_ids)
+        self.assertTrue(record['evidence'])
+        for evidence in record['evidence']:
+            self.assertIn(evidence['claim'], claim_ids)
+            self.assertEqual(evidence['review_status'], 'pending')
+        for source in record['sources']:
+            self.assertTrue(source.get('position'), source['url'])
 
 
 if __name__ == '__main__':
