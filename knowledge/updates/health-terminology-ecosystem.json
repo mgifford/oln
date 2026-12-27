@@ -1,0 +1,210 @@
+{
+  "record_id": "health-terminology-ecosystem",
+  "status": "pending",
+  "base": "3bfbdc418c732910217426f190a351a63d019e055b64ec765a95a73a941cc8da",
+  "base_status": "approved",
+  "created_at": "2026-12-26",
+  "origin": "Issue #149 link check: WHO moved the ICD-11 licence page",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "sources": [
+      {
+        "url": "https://loinc.org/kb/license/",
+        "title": "LOINC License",
+        "revision": "read 2026-12-04",
+        "position": "LOINC is free to use, copy and distribute with attribution; it forbids changing LOINC content or creating another vocabulary standard from it."
+      },
+      {
+        "url": "https://icd.who.int/docs/icd-api/license/",
+        "title": "ICD-11 License",
+        "revision": "moved; read 2026-12-26",
+        "position": "ICD-11 is CC BY-ND 3.0 IGO."
+      },
+      {
+        "url": "https://ucum.org/license",
+        "title": "UCUM License",
+        "revision": "read 2026-12-04",
+        "position": "UCUM is free of charge but forbids derivatives and modification; attribution is required."
+      },
+      {
+        "url": "https://ohie.org/practice-area/clinical-terminology/",
+        "title": "OpenHIE Clinical Terminology Services",
+        "revision": "read 2026-12-04",
+        "position": "OpenHIE has a clinical terminology practice area, terminology service workflows and a Terminology Clearinghouse; the site is CC BY 4.0."
+      },
+      {
+        "url": "https://ohie.org/architecture-specification/",
+        "title": "OpenHIE Architecture Specification",
+        "revision": "read 2026-12-04",
+        "position": "OpenHIE specifies a terminology service alongside client, facility and health worker registries, an interoperability layer and a shared health record."
+      },
+      {
+        "url": "https://openmrs.org/",
+        "title": "OpenMRS",
+        "revision": "read 2026-12-04",
+        "position": "OpenMRS is a global community building electronic medical records; its core is MPL-2.0 and it uses concept dictionaries such as CIEL."
+      },
+      {
+        "url": "https://dhis2.org/",
+        "title": "DHIS2",
+        "revision": "read 2026-12-04",
+        "position": "DHIS2 is a health information management platform for collection, validation, analysis and reporting; its core is BSD-3-Clause."
+      },
+      {
+        "url": "https://opensrp.io/",
+        "title": "OpenSRP",
+        "revision": "read 2026-12-04",
+        "position": "OpenSRP describes itself as an open-source, FHIR-native platform for frontline health workers; the server core is Apache-2.0."
+      },
+      {
+        "url": "https://specifications.openehr.org/",
+        "title": "openEHR specifications",
+        "revision": "read 2026-12-04",
+        "position": "openEHR specifications are CC BY-ND 3.0; archetypes are CC BY-SA."
+      },
+      {
+        "url": "https://github.com/ehrbase/ehrbase",
+        "title": "ehrbase/ehrbase",
+        "revision": "read 2026-12-04",
+        "position": "EHRbase is an Apache-2.0 openEHR server."
+      },
+      {
+        "url": "https://govstack.global/",
+        "title": "GovStack",
+        "revision": "read 2026-12-04",
+        "position": "GovStack develops reusable digital government building blocks and specifications."
+      },
+      {
+        "url": "https://www.digitalpublicgoods.net/",
+        "title": "Digital Public Goods Alliance",
+        "revision": "read 2026-12-04",
+        "position": "The DPGA maintains the DPG Standard and registry."
+      },
+      {
+        "url": "https://github.com/openmrs/openmrs-core",
+        "title": "openmrs/openmrs-core",
+        "revision": "read 2026-12-04",
+        "position": "GitHub reports the OpenMRS core under the Mozilla Public License 2.0 and active development in December 2026."
+      },
+      {
+        "url": "https://github.com/dhis2/dhis2-core",
+        "title": "dhis2/dhis2-core",
+        "revision": "read 2026-12-04",
+        "position": "GitHub reports the DHIS2 core under BSD-3-Clause and active development in December 2026."
+      },
+      {
+        "url": "https://github.com/opensrp/opensrp-server-core",
+        "title": "opensrp/opensrp-server-core",
+        "revision": "read 2026-12-04",
+        "position": "The OpenSRP server core LICENSE is Apache-2.0."
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11604742/",
+        "title": "The interface between information, terminology, and inference models",
+        "revision": "Rector AL, Studies in Health Technology and Informatics 84(Pt 1):246-50, 2001; abstract read 2026-12-05",
+        "position": "Argues that information, terminology and inference models overlap and need principled criteria for allocating information among them, the resulting choices forming an interface that lets each be developed independently. Supplied by the maintainer; the PubMed page showed a browser check, so the abstract was read through NCBI's E-utilities. The full text was not read."
+      },
+      {
+        "url": "https://obofoundry.org/",
+        "title": "The OBO Foundry",
+        "revision": "read 2026-12-05",
+        "position": "A community developing interoperable, openly licensed ontologies for biology and biomedicine; recorded in obo-foundry."
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://ohie.org/architecture-specification/",
+        "type": "primary-documentation",
+        "stance": "informs",
+        "claim": "ecosystem-roles",
+        "summary": "The architecture specification lists the terminology service, registries, interoperability layer and shared health record as components.",
+        "limitations": "The guide is large; only the component list was checked.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://loinc.org/kb/license/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ecosystem-licences",
+        "summary": "LOINC permits use and redistribution with attribution but forbids modification and competing standards.",
+        "limitations": "The licence PDF was not read in full.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://ucum.org/license",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ecosystem-licences",
+        "summary": "UCUM forbids derivatives and modification.",
+        "limitations": "A custom licence, not OSI-approved.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://icd.who.int/docs/icd-api/license/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ecosystem-licences",
+        "summary": "ICD-11 is CC BY-ND 3.0 IGO.",
+        "limitations": "The full licence PDF was not read.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://opensrp.io/",
+        "type": "primary-documentation",
+        "stance": "informs",
+        "claim": "ecosystem-integration",
+        "summary": "OpenSRP describes itself as FHIR-native; no OCL/SNOMED integration was found on the site.",
+        "limitations": "Absence of evidence on the home page is not proof of no integration.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://github.com/openmrs/openmrs-core",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ecosystem-licences",
+        "summary": "GitHub identifies MPL-2.0 for OpenMRS core.",
+        "limitations": "The licence file was read via GitHub metadata/raw LICENSE; the whole repository was not audited.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://github.com/dhis2/dhis2-core",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ecosystem-licences",
+        "summary": "GitHub identifies BSD-3-Clause for DHIS2 core.",
+        "limitations": "The licence file was not read in full.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://github.com/opensrp/opensrp-server-core",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "ecosystem-licences",
+        "summary": "The OpenSRP server core LICENSE is Apache-2.0.",
+        "limitations": "Only the server core was checked; OpenSRP 3 components may differ.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11604742/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "information-terminology-interface",
+        "summary": "The abstract states the argument in these terms.",
+        "limitations": "Abstract only; the criteria and notation in the full paper were not read.",
+        "revision": "abstract read 2026-12-05",
+        "visibility": "public",
+        "review_status": "pending"
+      }
+    ]
+  },
+  "updated_at": "2026-12-26"
+}
