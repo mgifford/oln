@@ -1,0 +1,1590 @@
+[
+  {
+    "source": "oln:mgifford-oln:record:axe",
+    "target": "oln:mgifford-oln:record:oln-automated-checks-experiment",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 2.563094,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-ffda5b0730",
+        "label": "axe-core",
+        "frequency": 2,
+        "weight": 5.2097,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:accessibility",
+        "label": "Accessibility",
+        "frequency": 45,
+        "weight": 2.4796,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): axe-core"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-authorization-location",
+    "target": "oln:mgifford-oln:record:individual-data-governance-lifetime",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 2.068379,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-c36be19735",
+        "label": "Solid Protocol",
+        "frequency": 4,
+        "weight": 4.6988,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2, Solid Protocol"
+  },
+  {
+    "source": "oln:mgifford-oln:record:drupal-accessibility",
+    "target": "oln:mgifford-oln:record:drupal-core-lab",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.92232,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:accessibility",
+        "label": "Accessibility",
+        "frequency": 45,
+        "weight": 2.4796,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:drupal",
+        "label": "Drupal",
+        "frequency": 2,
+        "weight": 5.2097,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Drupal"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-fhir-adoption-lmics",
+    "target": "oln:mgifford-oln:record:gdhf-2026-malawi-digital-health-ownership",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.59161,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 21,
+        "weight": 3.2172,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 73,
+        "weight": 2.0042,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-governance-lifetime",
+    "target": "oln:mgifford-oln:record:individual-data-purpose-time-limit",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.58457,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-2a229de2fe",
+        "label": "Consent - FHIR v5.0.0",
+        "frequency": 5,
+        "weight": 4.5165,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Consent - FHIR v5.0.0, ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:indigenous-virtual-health-goondir",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.536953,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 11,
+        "weight": 3.8234,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-digital-health-wallets",
+    "target": "oln:mgifford-oln:record:gdhf-2026-who-pays-digital-health",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.46875,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 21,
+        "weight": 3.2172,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-compliance-model-disagreement",
+    "target": "oln:mgifford-oln:record:govstack-interchangeability-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.454859,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-0b45003ecd",
+        "label": "5.5 Specification Use",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-f792a9bbb6",
+        "label": "ARCH-ADR-7: Core and extensions",
+        "frequency": 5,
+        "weight": 4.5165,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 37,
+        "weight": 2.6707,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.5 Specification Use, ARCH-ADR-7: Core and extensions"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-malawi-digital-health-ownership",
+    "target": "oln:mgifford-oln:record:gdhf-2026-who-pays-digital-health",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.451267,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 21,
+        "weight": 3.2172,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 16,
+        "weight": 3.4751,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-people-centred-ai-government",
+    "target": "oln:mgifford-oln:record:gdhf-2026-who-pays-digital-health",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.451267,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 21,
+        "weight": 3.2172,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 16,
+        "weight": 3.4751,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-adapter-conformance-question",
+    "target": "oln:mgifford-oln:record:govstack-requirements-traceability-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.406051,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-c8d164ecfb",
+        "label": "5.3 Requirements Model",
+        "frequency": 4,
+        "weight": 4.6988,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 37,
+        "weight": 2.6707,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.3 Requirements Model"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-authorization-location",
+    "target": "oln:mgifford-oln:record:individual-data-emergency-access",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.392089,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-emergency-access",
+    "target": "oln:mgifford-oln:record:individual-data-purpose-time-limit",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.392089,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-emergency-access",
+    "target": "oln:mgifford-oln:record:odrl-information-model",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.376106,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-adapter-conformance-question",
+    "target": "oln:mgifford-oln:record:govstack-compliance-model-disagreement",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.359051,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-0b45003ecd",
+        "label": "5.5 Specification Use",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 37,
+        "weight": 2.6707,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 5.5 Specification Use"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-malawi-digital-health-ownership",
+    "target": "oln:mgifford-oln:record:gdhf-2026-people-centred-ai-government",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.319333,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 21,
+        "weight": 3.2172,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 16,
+        "weight": 3.4751,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-virtual-health-goondir",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.317389,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 11,
+        "weight": 3.8234,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:medplum",
+    "target": "oln:mgifford-oln:record:openlmis",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.297827,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3a875b7f6c",
+        "label": "Digital Public Goods registry API",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 38,
+        "weight": 2.6447,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 73,
+        "weight": 2.0042,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Digital Public Goods registry API, OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-accessible-privacy-controls",
+    "target": "oln:mgifford-oln:record:individual-data-governance-lifetime",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.288446,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-2a229de2fe",
+        "label": "Consent - FHIR v5.0.0",
+        "frequency": 5,
+        "weight": 4.5165,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-c36be19735",
+        "label": "Solid Protocol",
+        "frequency": 4,
+        "weight": 4.6988,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Consent - FHIR v5.0.0, Solid Protocol"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-digital-health-wallets",
+    "target": "oln:mgifford-oln:record:gdhf-2026-fhir-adoption-lmics",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.275076,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:digital-public-infrastructure",
+        "label": "Digital public infrastructure",
+        "frequency": 21,
+        "weight": 3.2172,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-data-sovereignty-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.263249,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-access-without-devices",
+    "target": "oln:mgifford-oln:record:who-global-digital-health-certification-network",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.227299,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b5faccdd55",
+        "label": "Global Digital Health Certification Network",
+        "frequency": 3,
+        "weight": 4.922,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Global Digital Health Certification Network"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-authorization-location",
+    "target": "oln:mgifford-oln:record:individual-data-purpose-time-limit",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.218078,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:hapi-fhir",
+    "target": "oln:mgifford-oln:record:openlmis",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.189674,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3a875b7f6c",
+        "label": "Digital Public Goods registry API",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 38,
+        "weight": 2.6447,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 73,
+        "weight": 2.0042,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Digital Public Goods registry API, OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ehrbase",
+    "target": "oln:mgifford-oln:record:medplum",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.176042,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 38,
+        "weight": 2.6447,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 73,
+        "weight": 2.0042,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:fhir-consent",
+    "target": "oln:mgifford-oln:record:individual-data-accessible-privacy-controls",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.169375,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-2a229de2fe",
+        "label": "Consent - FHIR v5.0.0",
+        "frequency": 5,
+        "weight": 4.5165,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Consent - FHIR v5.0.0"
+  },
+  {
+    "source": "oln:mgifford-oln:record:indigenous-data-sovereignty-in-practice",
+    "target": "oln:mgifford-oln:record:nsch-aian-childrens-health-2022-2024",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.152715,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 11,
+        "weight": 3.8234,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-cognitive-burden",
+    "target": "oln:mgifford-oln:record:individual-data-emergency-access",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.147354,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-collective-sovereignty",
+    "target": "oln:mgifford-oln:record:individual-data-revocation-propagation",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.120122,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b7c1263b6b",
+        "label": "Verifiable Credentials Data Model v2.0",
+        "frequency": 4,
+        "weight": 4.6988,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Verifiable Credentials Data Model v2.0"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-adapter-conformance-question",
+    "target": "oln:mgifford-oln:record:govstack-compliance-evidence-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.105913,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b219a973da",
+        "label": "How to Submit Software",
+        "frequency": 5,
+        "weight": 4.5165,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 37,
+        "weight": 2.6707,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): How to Submit Software"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-purpose-time-limit",
+    "target": "oln:mgifford-oln:record:individual-data-revocation-propagation",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.099864,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-2a229de2fe",
+        "label": "Consent - FHIR v5.0.0",
+        "frequency": 5,
+        "weight": 4.5165,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Consent - FHIR v5.0.0"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-emergency-access",
+    "target": "oln:mgifford-oln:record:individual-data-governance-lifetime",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.082736,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-35323998a0",
+        "label": "ODRL Information Model 2.2",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): ODRL Information Model 2.2"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-access-without-devices",
+    "target": "oln:mgifford-oln:record:individual-data-conflicting-laws",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.073887,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-b5faccdd55",
+        "label": "Global Digital Health Certification Network",
+        "frequency": 3,
+        "weight": 4.922,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Global Digital Health Certification Network"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-emergency-access",
+    "target": "oln:mgifford-oln:record:individual-data-inspect-manage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.073887,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-acab79e9ce",
+        "label": "AuditEvent - FHIR v5.0.0",
+        "frequency": 3,
+        "weight": 4.922,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): AuditEvent - FHIR v5.0.0"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ehrbase",
+    "target": "oln:mgifford-oln:record:hapi-fhir",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.069129,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-3cba13ccbb",
+        "label": "OCC software catalogue",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:licensing",
+        "label": "Licensing",
+        "frequency": 38,
+        "weight": 2.6447,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 73,
+        "weight": 2.0042,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): OCC software catalogue"
+  },
+  {
+    "source": "oln:mgifford-oln:record:gdhf-2026-data-sovereignty-panel",
+    "target": "oln:mgifford-oln:record:gdhf-2026-digital-health-wallets",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.067899,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-47f76d204e",
+        "label": "GDHF Knowledge Hub",
+        "frequency": 7,
+        "weight": 4.2288,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): GDHF Knowledge Hub"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-marketplace",
+    "target": "oln:mgifford-oln:record:govstack-total-cost-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.041051,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-19d7662ac1",
+        "label": "2. Collect Market Insights",
+        "frequency": 3,
+        "weight": 4.922,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 37,
+        "weight": 2.6707,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:open-source",
+        "label": "Open source",
+        "frequency": 73,
+        "weight": 2.0042,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 2. Collect Market Insights"
+  },
+  {
+    "source": "oln:mgifford-oln:record:govstack-accessibility-sustainability-question",
+    "target": "oln:mgifford-oln:record:govstack-total-cost-question",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.032397,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:source:src-a1266f95b6",
+        "label": "3. Evaluate Software and Service Providers",
+        "frequency": 6,
+        "weight": 4.3624,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:evaluation",
+        "label": "Evaluation",
+        "frequency": 37,
+        "weight": 2.6707,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:government",
+        "label": "Government",
+        "frequency": 66,
+        "weight": 2.1036,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:procurement",
+        "label": "Procurement",
+        "frequency": 30,
+        "weight": 2.8743,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:sustainability",
+        "label": "Sustainability",
+        "frequency": 16,
+        "weight": 3.4751,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): 3. Evaluate Software and Service Providers"
+  },
+  {
+    "source": "oln:mgifford-oln:record:ihs-health-information-systems",
+    "target": "oln:mgifford-oln:record:indigenous-virtual-health-goondir",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.024636,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 11,
+        "weight": 3.8234,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous-health",
+        "label": "Indigenous health",
+        "frequency": 10,
+        "weight": 3.9104,
+        "specific": true
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous, Indigenous health"
+  },
+  {
+    "source": "oln:mgifford-oln:record:individual-data-collective-sovereignty",
+    "target": "oln:mgifford-oln:record:openehr-indigenous-lineage",
+    "type": "candidate-association",
+    "origin": "shared-features",
+    "status": "suggested",
+    "score": 1.022848,
+    "reasons": [
+      {
+        "id": "oln:mgifford-oln:topic:data-governance",
+        "label": "Data governance",
+        "frequency": 61,
+        "weight": 2.1811,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:health",
+        "label": "Health",
+        "frequency": 123,
+        "weight": 1.488,
+        "specific": false
+      },
+      {
+        "id": "oln:mgifford-oln:topic:indigenous",
+        "label": "Indigenous",
+        "frequency": 11,
+        "weight": 3.8234,
+        "specific": true
+      },
+      {
+        "id": "oln:mgifford-oln:topic:interoperability",
+        "label": "Interoperability",
+        "frequency": 98,
+        "weight": 1.7131,
+        "specific": false
+      }
+    ],
+    "explanation": "Shared uncommon feature(s): Indigenous"
+  }
+]

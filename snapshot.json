@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "60c914aa8649.6413a23166fb",
+  "node": "mgifford-oln",
+  "record_count": 201,
+  "source_count": 758,
+  "resources_sha256": "60c914aa8649397cfe5f49b0402ee6c2178f4d0592dedb2f6dfa1de24c621b7f",
+  "graph_fingerprint": "6413a23166fbfe3ba1c969cb0855f48bbc062e1ffb98be09a20ed1733d175bf9",
+  "software_version": "0.7.0",
+  "mcp_endpoint": "https://oln-mcp.mike-gifford.workers.dev/mcp",
+  "files": {
+    "records": "resources.json",
+    "record_index": "records/index.json",
+    "sources": "sources.json",
+    "topics": "topics.json",
+    "changes": "changes.json",
+    "graph": "graph/manifest.json",
+    "federation": "federation.json"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "groups": [
+    [
+      "fhir",
+      "fast healthcare interoperability resources"
+    ],
+    [
+      "wcag",
+      "web content accessibility guidelines"
+    ],
+    [
+      "atag",
+      "authoring tool accessibility guidelines"
+    ],
+    [
+      "dpg",
+      "digital public good",
+      "digital public goods"
+    ],
+    [
+      "dpi",
+      "digital public infrastructure"
+    ],
+    [
+      "gps",
+      "global patient set"
+    ],
+    [
+      "occ",
+      "open care commons"
+    ],
+    [
+      "ocl",
+      "open concept lab"
+    ],
+    [
+      "mcp",
+      "model context protocol"
+    ],
+    [
+      "ehr",
+      "electronic health record",
+      "electronic health records"
+    ],
+    [
+      "snomed",
+      "snomed ct"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mgifford-oln": {
+      "type": "http",
+      "url": "https://oln-mcp.mike-gifford.workers.dev/mcp"
+    }
+  }
+}

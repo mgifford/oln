@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "gdhf-knowledge-hub",
+      "name": "Global Digital Health Forum Knowledge Hub",
+      "type": "external-knowledge-collection",
+      "url": "https://www.gdhf.digital/knowledge-hub",
+      "publisher": {
+        "name": "Global Digital Health Forum",
+        "url": "https://www.gdhf.digital/",
+        "note": "The forum site describes GDHF as produced by TechChange in partnership with the Global Digital Health Network."
+      },
+      "description": "A collection of selected Global Digital Health Forum 2026 sessions, maintained by the forum. Each entry has a stable id, session metadata, an organizer summary, takeaways, open questions, transcript and recording links when available. OLN links to the collection and indexes limited metadata; it does not mirror the entries.",
+      "topics": [
+        "health",
+        "interoperability",
+        "digital-public-infrastructure",
+        "government",
+        "procurement",
+        "ai",
+        "sustainability",
+        "data-governance",
+        "evaluation",
+        "open-source"
+      ],
+      "languages": [
+        "en"
+      ],
+      "events": [
+        "gdhf-2026"
+      ],
+      "access": {
+        "public": true,
+        "discovery_method": "js-array",
+        "api_status": "none-published",
+        "mcp_status": "none-published",
+        "documentation_url": "https://www.gdhf.digital/llms.txt",
+        "robots_url": "https://www.gdhf.digital/robots.txt",
+        "sitemap_url": "https://www.gdhf.digital/sitemap.xml",
+        "checked_at": "2026-12-16"
+      },
+      "reuse": {
+        "metadata": "index",
+        "content": "reference",
+        "transcript": "link",
+        "licence_status": "unverified",
+        "licence_note": "No licence or reuse statement was found on the Knowledge Hub page on 2026-12-16. The response sent content-signal: search=yes, ai-input=yes, ai-train=no, which is a signal rather than a licence. OLN links and records limited metadata only until a person confirms reuse."
+      },
+      "refresh": {
+        "interval": "weekly",
+        "review_required": true
+      },
+      "limitations": [
+        "The Knowledge Hub describes selected sessions, not the whole programme.",
+        "Entries are organizer summaries of automatic transcripts; they may contain errors in names, numbers and terms.",
+        "The collection has stable entry ids and fragment links, but no individual session page path and no documented permanent-URL policy.",
+        "No per-entry publication or modification date is published.",
+        "Licence and transcript reuse are unconfirmed.",
+        "Some entries have no transcript link; the Hub page says two ministerial sessions are pending confirmation."
+      ],
+      "review_status": "pending",
+      "verified_at": "2026-12-16",
+      "verification_note": "Registry values were checked against the public Hub page, its robots.txt, sitemap.xml, llms.txt and js/knowledge-hub-data.js on 2026-12-16. A person has not yet reviewed this collection metadata.",
+      "discovery": {
+        "adapter": "js-array",
+        "data_url": "https://www.gdhf.digital/js/knowledge-hub-data.js",
+        "robots_url": "https://www.gdhf.digital/robots.txt"
+      },
+      "freshness": {
+        "last_attempt": "2026-12-16",
+        "last_success": "2026-12-16",
+        "last_change": "2026-12-16",
+        "last_error": null
+      },
+      "coverage": {
+        "upstream_entries": 94,
+        "upstream_entries_observed_at": "2026-12-16",
+        "discovery_chars": 401304
+      },
+      "records": [
+        "alvin-marcelo-capacity-building",
+        "beda-software",
+        "gdhf-2026-ai-commons-day-two",
+        "gdhf-2026-ai-evals-four-levels",
+        "gdhf-2026-conversations",
+        "gdhf-2026-data-sovereignty-panel",
+        "gdhf-2026-digital-health-wallets",
+        "gdhf-2026-dpg-presence",
+        "gdhf-2026-exhibit-leads",
+        "gdhf-2026-fhir-adoption-lmics",
+        "gdhf-2026-gender-digital-health",
+        "gdhf-2026-india-nha-abdm",
+        "gdhf-2026-malawi-digital-health-ownership",
+        "gdhf-2026-ohs-foundation-session",
+        "gdhf-2026-open-models-panel",
+        "gdhf-2026-open-source-repositories",
+        "gdhf-2026-open-source-status",
+        "gdhf-2026-overview",
+        "gdhf-2026-pacific-clinical-data-workshop",
+        "gdhf-2026-pacific-digital-health-academy",
+        "gdhf-2026-people-centred-ai-government",
+        "gdhf-2026-policy-dialogue",
+        "gdhf-2026-poster-leads",
+        "gdhf-2026-summary",
+        "gdhf-2026-who-pays-digital-health",
+        "gdhf-knowledge-hub-overview",
+        "health-bangladesh-core-fhir",
+        "health-community-health-fhir-bangladesh",
+        "health-open-health-stack",
+        "health-prompts-ulizallama",
+        "kobotoolbox-qualitative-ai-workflows",
+        "open-health-models",
+        "people-led-ai-in-health",
+        "sparked-csiro",
+        "who-smart-guidelines"
+      ],
+      "record_count": 35,
+      "page": "https://mgifford.github.io/oln/collections/gdhf-knowledge-hub.html"
+    },
+    {
+      "id": "open-source-accessibility",
+      "name": "Open Source Accessibility organization repositories",
+      "type": "external-knowledge-collection",
+      "url": "https://github.com/open-source-accessibility",
+      "publisher": {
+        "name": "Open Source Accessibility",
+        "url": "https://github.com/open-source-accessibility",
+        "note": "A public GitHub organization. Its repositories include the Open Source Accessibility Framework, an accessibility toolkit, an assistive technology hackathon and Monarch Braille-device projects."
+      },
+      "description": "The public repositories maintained by the Open Source Accessibility community. OLN indexes repository names, descriptions, topics, links and last-push dates; it does not copy repository content. The collection is a second, non-health example of the external collection mechanism.",
+      "topics": [
+        "accessibility",
+        "open-source",
+        "assistive-technology",
+        "evaluation"
+      ],
+      "languages": [
+        "en"
+      ],
+      "events": [],
+      "access": {
+        "public": true,
+        "discovery_method": "json",
+        "api_status": "verified",
+        "mcp_status": "unverified",
+        "documentation_url": "https://docs.github.com/en/rest/repos/repos#list-organization-repositories",
+        "robots_url": "https://api.github.com/robots.txt",
+        "checked_at": "2026-12-16"
+      },
+      "reuse": {
+        "metadata": "index",
+        "content": "reference",
+        "transcript": "not-applicable",
+        "licence_status": "unverified",
+        "licence_note": "Repository licences vary. The Open Source Accessibility Framework repository was checked on 2026-12-16 and its LICENSE is MIT (Copyright GitHub, Inc.). Other repositories were not checked; no licence claim is made for the organization as a whole."
+      },
+      "refresh": {
+        "interval": "monthly",
+        "review_required": true
+      },
+      "limitations": [
+        "The organization repositories are not a curated knowledge base; some have no description or licence.",
+        "Repository metadata can lag behind README content.",
+        "The discovery URL requests at most one hundred repositories and does not paginate; the organization had fewer than one hundred on the verification date.",
+        "Licences vary by repository and were not verified for every repository.",
+        "GitHub API rate limits apply to unauthenticated requests."
+      ],
+      "review_status": "pending",
+      "verified_at": "2026-12-16",
+      "verification_note": "The organization repository list and metadata were read through the GitHub REST API on 2026-12-16. The API returned eight repositories. The framework repository LICENSE and README were read. A person has not yet reviewed this collection metadata.",
+      "discovery": {
+        "adapter": "json",
+        "data_url": "https://api.github.com/orgs/open-source-accessibility/repos?per_page=100",
+        "robots_url": "https://api.github.com/robots.txt"
+      },
+      "freshness": {
+        "last_attempt": "2026-12-16",
+        "last_success": "2026-12-16",
+        "last_change": "2026-12-16",
+        "last_error": null
+      },
+      "coverage": {
+        "upstream_entries": 8,
+        "upstream_entries_observed_at": "2026-12-16",
+        "discovery_chars": 54170
+      },
+      "records": [
+        "open-source-accessibility-framework"
+      ],
+      "record_count": 1,
+      "page": "https://mgifford.github.io/oln/collections/open-source-accessibility.html"
+    }
+  ],
+  "note": "External collections are independently maintained. OLN links to them and indexes limited metadata; it does not mirror their content."
+}
