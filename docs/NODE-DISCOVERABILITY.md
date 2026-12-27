@@ -29,6 +29,10 @@ Add a `description` to each entry in `config/topics.json`. These are shown on to
 exported in `topics.json`; they should describe what the records actually cover, not a keyword
 list.
 
+A topic can also name `related_topics`, a list of topic ids. These appear in its
+Related subjects list even when the record counts alone would not put them in the top eight.
+Use them for a curated entry point, not to claim that a topic is populated.
+
 ## 3. Build
 
 ```sh

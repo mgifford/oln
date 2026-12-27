@@ -1,0 +1,42 @@
+{
+  "id": "cchl-indigenous-data-sovereignty-webinar",
+  "type": "resource",
+  "title": "Healthcare Management Forum: From Commitment to Practice — Advancing Indigenous Data Sovereignty in Health Systems (CCHL webinar)",
+  "summary": "A Canadian College of Health Leaders webinar on 22 September 2026 with Harmony Johnson of Providence Health Care. It describes the 'freezing effect' in Indigenous health data and practical paths through rights frameworks, Indigenous-led governance, data stewardship and access processes. Ewan Affleck moderates.",
+  "notes": "This is an event page, not the article or a recording. The session draws on the Healthcare Management Forum article already recorded as indigenous-data-sovereignty-in-practice. No recording or slides were reviewed.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://cchl-ccls.ca/event/healthcare-management-forum-from-commitment-to-practice-advancing-indigenous-data-sovereignty-in-health-systems/",
+      "title": "Healthcare Management Forum – From Commitment to Practice: Advancing Indigenous Data Sovereignty in Health Systems",
+      "position": "Canadian College of Health Leaders event page for a webinar on 22 September 2026. The page lists Harmony Johnson, Vice President of Indigenous Wellness & Reconciliation at Providence Health Care, as speaker and Dr Ewan Affleck as moderator. It describes the \"freezing effect\" and the session's coverage of OCAP®, CARE and UNDRIP, Indigenous-led governance, data stewardship and access processes, and cultural safety indicators.",
+      "revision": "Webinar listed for 2026-09-22; page read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the event page through a text-rendering proxy on 2026-12-26; checked the date, speaker and description in the page metadata. Did not register for or view the webinar.",
+  "related": [
+    "indigenous-data-sovereignty-in-practice"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

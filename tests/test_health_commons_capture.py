@@ -113,7 +113,8 @@ class TestHealthCommonsCapture(unittest.TestCase):
                 self.assertEqual(evidence['review_status'], 'pending', record_id)
         errors, warnings = validate_tree(ROOT)
         self.assertEqual(errors, [])
-        self.assertEqual(len(warnings), 2)
+        for record_id in NEW_RECORDS:
+            self.assertFalse(any(record_id in warning for warning in warnings), record_id)
 
     def test_source_map_has_mermaid_and_text_equivalent(self):
         text = (ROOT / 'docs/health-commons/SOURCE-MAP.md').read_text(encoding='utf-8')

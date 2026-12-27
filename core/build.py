@@ -2985,7 +2985,8 @@ def _topics_index(cfg, buckets, registry, preview, audience='public', topic_defs
 
 
 def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=None,
-                audience='public', edges=None, neighborhoods=None, description=''):
+                audience='public', edges=None, neighborhoods=None, description='',
+                topic_defs=None, topic_counts=None):
     label = registry.get(topic_id, bucket['label'])
     records = _sorted_rows(bucket['records'])
     if records:
@@ -3003,14 +3004,27 @@ def _topic_page(cfg, topic_id, bucket, registry, preview, events=None, titles=No
         for topic in {slug(item) for item in (row.get('topics') or [])}:
             if topic != topic_id:
                 related[topic] = related.get(topic, 0) + 1
+    # A topic definition may name a related topic explicitly. This keeps an entry point
+    # visible when the record counts alone would push it out of the top eight.
+    curated = []
+    for topic in ((topic_defs or {}).get(topic_id) or {}).get('related_topics') or []:
+        if isinstance(topic, str) and topic != topic_id and topic in registry:
+            if topic not in curated:
+                curated.append(topic)
+            related.setdefault(topic, (topic_counts or {}).get(topic, 0))
     related_html = ''
     if related:
+        ordered = curated + [
+            topic for topic, _ in sorted(related.items(),
+                                         key=lambda item: (-item[1], item[0]))
+            if topic not in curated]
         links = ''.join(
             f'<li><a href="{esc(topic)}.html">'
             f'{esc((registry or {}).get(topic, topic.replace("-", " ").capitalize()))}</a>'
-            f' <span class="meta">({_plural(topic_count, "record", "records")})</span></li>'
-            for topic, topic_count in sorted(
-                related.items(), key=lambda item: (-item[1], item[0]))[:8])
+            f' <span class="meta">'
+            f'({_plural(related[topic], "record", "records") if related[topic] else "no records yet"})'
+            f'</span></li>'
+            for topic in ordered[:8])
         related_html = f'<h2>Related subjects</h2><ul class="related-topics">{links}</ul>'
     questions = [row for row in records
                  if row.get('type') == 'question'
@@ -4647,7 +4661,10 @@ def build(root=ROOT, preview=False, audience='public', out=None):
     for topic_id, bucket in buckets.items():
         (topics_dir / f'{topic_id}.html').write_text(
             _topic_page(cfg, topic_id, bucket, registry, preview, events, titles, audience,
-                        edges=edges, description=topic_defs.get(topic_id, {}).get('description', '')),
+                        edges=edges, description=topic_defs.get(topic_id, {}).get('description', ''),
+                        topic_defs=topic_defs,
+                        topic_counts={key: len(value['records'])
+                                      for key, value in buckets.items()}),
             encoding='utf-8')
 
     by_event = {}

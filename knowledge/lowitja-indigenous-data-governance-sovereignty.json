@@ -1,0 +1,43 @@
+{
+  "id": "lowitja-indigenous-data-governance-sovereignty",
+  "type": "resource",
+  "title": "Indigenous Data Governance and Sovereignty (Lowitja Institute)",
+  "summary": "A Lowitja Institute information sheet for Aboriginal and Torres Strait Islander peoples and organisations doing research. It explains Indigenous data governance and sovereignty, including free, prior and informed consent, secure storage, interpretation by Indigenous experts, and use only in agreed ways to advance self-determination.",
+  "notes": "This is a short information sheet, not a detailed protocol. It explains how historical research practices harmed Aboriginal and Torres Strait Islander peoples and frames data governance as a route to self-determination. The PDF is published under a 2023 URL path but carries a 2021 copyright notice.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://lowitja.org.au/wp-content/uploads/2023/10/328550_data-governance-and-sovereignty.pdf",
+      "title": "Indigenous Data Governance and Sovereignty (Lowitja Institute)",
+      "position": "Lowitja Institute Research Pathways information sheet, © 2021, four pages. It defines Indigenous data and data governance; describes Indigenous data sovereignty as the right of Aboriginal and Torres Strait Islander peoples, communities and organisations to maintain, control, protect, develop and use data as it relates to them; and sets out expectations for consent, storage, interpretation and use of data in research.",
+      "revision": "© Lowitja Institute 2021; four-page PDF read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Downloaded and read the four-page PDF on 2026-12-26. Checked the copyright notice and the definitions of data governance and sovereignty.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-health-data-evaluation-question"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

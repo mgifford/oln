@@ -1,0 +1,42 @@
+{
+  "id": "uoft-indigenous-data-sovereignty-guide",
+  "type": "resource",
+  "title": "Indigenous Data Sovereignty (University of Toronto Libraries)",
+  "summary": "A University of Toronto Libraries research guide on Indigenous data sovereignty. It defines the concept, explains Canadian Tri-Agency research data management requirements, and lists protocols, statistics, books and community resources. It also quotes the Nindokiikayencikewin protocol's relational definition of Indigenous data.",
+  "notes": "This is a university library guide, not a primary policy document. It quotes the Nindokiikayencikewin protocol to explain that Indigenous data include languages, knowledges, customs, traditions, intellectual property and ideas, and are relational and reciprocal. Some linked books are restricted to University of Toronto users.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://guides.library.utoronto.ca/indigenousstudies/datasovereignty",
+      "title": "Indigenous Data Sovereignty (University of Toronto Libraries)",
+      "position": "Research guide last updated 3 December 2025. It defines Indigenous data sovereignty as the ability of Indigenous peoples, communities and Nations to participate in, steward and control data created with or about themselves. It summarises the Canadian Tri-Agency research data management policy and the Indigenous Research Protocol, and links the Nindokiikayencikewin protocol, the ITK National Inuit Strategy on Research, the Open North primer, an Indigenous data sovereignty book and other resources.",
+      "revision": "Last updated 2025-12-03; read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the guide page on 2026-12-26; checked the page date and the linked definition. Did not follow every external link.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "jansen-indigenous-data-sovereignty-maori-health",
+  "type": "resource",
+  "title": "Indigenous data sovereignty: a Māori health perspective",
+  "summary": "Rawiri Jansen's 2016 chapter in Indigenous Data Sovereignty: Toward an agenda, from a Māori primary health care practitioner's perspective. It grounds data rights in the Treaty of Waitangi and UNDRIP and uses National Hauora Coalition examples, including rheumatic fever prevention and cardiovascular risk management, to show how access to and control of Māori health data can support equity and accountability.",
+  "notes": "This is an open-access book chapter written from a practitioner's perspective. It gives a New Zealand/Māori context and case examples, not a systematic review. The user-supplied JSTOR link is an access route to the same chapter. The chapter was read in the open-access ANU Press HTML edition; the supplied JSTOR link presented a client challenge.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.jstor.org/content/oa_chapter_edited/j.ctt1q1crgf.18?seq=1",
+      "title": "Indigenous data sovereignty: a Māori health perspective",
+      "position": "Chapter by Rawiri Jansen in Indigenous Data Sovereignty: Toward an agenda, edited by Tahu Kukutai and John Taylor (ANU Press, 2016), pp. 193–212. It starts from Treaty of Waitangi and UNDRIP rights and uses examples from the National Hauora Coalition, including rheumatic fever prevention, cardiovascular risk management and education, to show how access to, control over and use of Māori health data can inform interventions and accountability.",
+      "revision": "2016 chapter, pp. 193–212; ANU Press HTML read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the open-access ANU Press HTML edition of the chapter on 2026-12-26. The JSTOR link presented a client challenge. DOI: 10.22459/CAEPR38.11.2016.11.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "openehr-indigenous-lineage"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

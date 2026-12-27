@@ -1,0 +1,44 @@
+{
+  "id": "sfu-indigenous-data-sovereignty-guide",
+  "type": "resource",
+  "title": "Indigenous Data Sovereignty (SFU Library)",
+  "summary": "An SFU Library guide to Indigenous data sovereignty for researchers in Canada. It covers UNDRIP, the CARE principles, OCAP®, Métis data principles, Inuit Qaujimajatuqangit and the National Inuit Strategy on Research, and links them to research data management policy and practice.",
+  "notes": "This is a librarian-written guide, not a source of binding rules. It notes that the word \"data\" is contested and that data can mean knowledge, information or materials. The guide points readers to the underlying frameworks instead of restating them in full. The live page was blocked by a bot challenge on 2026-12-26; the account is from the Internet Archive snapshot of 10 December 2025.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.lib.sfu.ca/help/publish/research-data-management/indigenous-data-sovereignty",
+      "title": "Indigenous Data Sovereignty (SFU Library)",
+      "position": "Research guide by Keshav Mukunda, last revised 5 December 2025. It describes Indigenous data sovereignty as the rights of Indigenous Peoples to control, access, interpret, manage and collectively own data about their communities, lands and cultures. It links those rights to UNDRIP Article 31 and explains CARE, OCAP®, Métis data principles, Inuit Qaujimajatuqangit, the National Inuit Strategy on Research and the Canadian Tri-Agency research data management policy. It also describes data about individuals, collectives and non-human relations.",
+      "revision": "Last revised 2025-12-05; archived snapshot 2025-12-10 read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "The live page returned a bot challenge on 2026-12-26. Read the Internet Archive snapshot of 10 December 2025 after finding the page title and author. The live wording may have changed since that snapshot.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards",
+    "indigenous-health-data-evaluation-question"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

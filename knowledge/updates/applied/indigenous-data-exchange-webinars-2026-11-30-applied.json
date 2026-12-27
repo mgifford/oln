@@ -1,0 +1,23 @@
+{
+  "record_id": "indigenous-data-exchange-webinars",
+  "status": "applied",
+  "base": "cc7339b7ed1c3616944bf3b958b55684c29875072c8a8d8afb34d3f69b317d72",
+  "base_status": "approved",
+  "created_at": "2026-11-30",
+  "origin": "correction: import auto-tagged the current event and kept a list dash",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "event": null,
+    "sources": [
+      {
+        "url": "https://indigenousdatalab.org/2026-indigenous-data-exchange-idx-webinars/",
+        "title": "Indigenous Data Exchange spring 2026 recordings",
+        "position": "Recordings of the spring 2026 Indigenous Data Exchange sessions, including AI and Indigenous interests and IEEE 2890-2025. Use the recordings for context on how the speakers describe the issues; use the IEEE entry for the standard itself."
+      }
+    ]
+  },
+  "updated_at": "2026-11-30",
+  "applied_at": "2026-11-30",
+  "applied_by": "Mike Gifford"
+}

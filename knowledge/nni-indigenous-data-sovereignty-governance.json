@@ -1,0 +1,43 @@
+{
+  "id": "nni-indigenous-data-sovereignty-governance",
+  "type": "resource",
+  "title": "Indigenous Data Sovereignty & Governance (Native Nations Institute)",
+  "summary": "The University of Arizona's Native Nations Institute gathers publications, briefs, talks and networks on Indigenous data sovereignty and governance. It defines Indigenous data sovereignty as a nation's right to govern the collection, ownership and application of its own data, derived from its inherent right to govern its peoples, lands and resources.",
+  "notes": "This is an organisational hub for publications and talks. It also links the Collaboratory for Indigenous Data Governance and names Stephanie Russo Carroll as lead contact. Health is one of several data domains on the page; the page does not evaluate a health intervention.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://nni.arizona.edu/our-work/research-policy-analysis/indigenous-data-sovereignty-governance",
+      "title": "Indigenous Data Sovereignty & Governance",
+      "position": "A program hub, not a single study. It defines Indigenous data sovereignty as a nation's right to govern the collection, ownership and application of its own data, and says the right comes from tribes' inherent right to govern their peoples, lands and resources. It links policy briefs and chapters on open data, good data practice and climate resilience, and names the Global Indigenous Data Alliance, Te Mana Raraunga and Maiam nayri Wingara.",
+      "revision": "Read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the source page on 2026-12-26; no human review yet.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards",
+    "indigenous-data-exchange-webinars"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}
