@@ -1,0 +1,44 @@
+{
+  "id": "iwgia-indigenous-world-2026-data-sovereignty",
+  "type": "resource",
+  "title": "The Indigenous World 2026: Indigenous Data Sovereignty (IWGIA)",
+  "summary": "IWGIA's 2026 overview chapter on Indigenous data sovereignty reviews 2025 developments: UN work, a WIPO treaty, the IEEE provenance standard, the risks of surveillance and AI, and changing national policy. It argues that the right to own, control, access and possess data remains contested and must be exercised through governance.",
+  "notes": "This is an annual overview and advocacy-informed survey of developments, not a systematic review. Its national examples are selective. The chapter says surveillance and AI can intensify colonial harms, and reports organizing and policy responses through a rights framework.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.iwgia.org/en/news/iw-2026-indigenous-data-sovereignty",
+      "title": "The Indigenous World 2026: Indigenous Data Sovereignty",
+      "position": "Chapter in The Indigenous World 2026 (40th edition), written by David Berger on 22 April 2026. It reviews 2025 developments: UN Expert Mechanism and special rapporteur work, the WIPO treaty on genetic resources and traditional knowledge, IEEE 2890-2025 on data provenance, the Global Indigenous Data Alliance communiqué, surveillance and AI risks, and national measures. Examples include Western Australia's Aboriginal Data Governance Policy (effective May 2025), FNIGC's data governance strategy in Canada, and developments in Aotearoa, Asia and Africa.",
+      "revision": "Written 2026-04-22; read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the article through a text-rendering proxy on 2026-12-26 after the direct page returned only its title. The title and author are visible in the article text outside the proxy.",
+  "related": [
+    "indigenous-data-governance-standards",
+    "indigenous-data-exchange-webinars",
+    "indigenous-data-rights-foundations"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

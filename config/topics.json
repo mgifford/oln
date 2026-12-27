@@ -60,7 +60,11 @@
     {
       "id": "health",
       "label": "Health",
-      "description": "Digital health systems, clinical data, standards and the organisations that build them."
+      "description": "Digital health systems, clinical data, standards and the organisations that build them.",
+      "related_topics": [
+        "indigenous-data",
+        "indigenous-health"
+      ]
     },
     {
       "id": "html",
@@ -72,6 +76,11 @@
       "id": "indigenous",
       "label": "Indigenous",
       "description": "Indigenous knowledge, rights, terminology and data sovereignty."
+    },
+    {
+      "id": "indigenous-data",
+      "label": "Indigenous data",
+      "description": "Indigenous data sovereignty in health and public services: rights, governance, consent, ownership, access and practical tools for working with Indigenous data."
     },
     {
       "id": "indigenous-health",

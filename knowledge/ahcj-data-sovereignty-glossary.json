@@ -1,0 +1,43 @@
+{
+  "id": "ahcj-data-sovereignty-glossary",
+  "type": "resource",
+  "title": "Data sovereignty (Association of Health Care Journalists)",
+  "summary": "An Association of Health Care Journalists glossary entry on data sovereignty, with a focus on Indigenous health data. It explains that communities should have a central role in deciding who can access their data, how it is interpreted, and whether research aligns with community priorities.",
+  "notes": "This is a glossary definition for journalists, not original research or a full framework. It explains why accurate and appropriate use of Indigenous data matters in health reporting.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://healthjournalism.org/glossary-terms/data-sovereignty/",
+      "title": "Data sovereignty (Association of Health Care Journalists)",
+      "position": "Association of Health Care Journalists glossary entry. It defines data sovereignty as the right of individuals, communities or governments to control how their data are collected, stored, shared and used. In health care it focuses on Indigenous data sovereignty and the authority of Indigenous Peoples over health records, genomic data, biological samples and public health information. It notes past misuse of data and says communities should have a central role in decisions about access, interpretation and research priorities.",
+      "revision": "Read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the glossary page text through a text-rendering proxy on 2026-12-26 after the direct fetch was truncated.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

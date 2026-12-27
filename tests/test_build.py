@@ -303,6 +303,23 @@ class TestBuild(unittest.TestCase):
             html = (root / 'site/index.html').read_text(encoding='utf-8')
             self.assertLess(html.index('Newer'), html.index('Older'))
 
+    def test_curated_related_topic_is_shown_when_it_has_no_records(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = node(d, [record(id='health-one', review_status='approved',
+                                   topics=['health'], title='Health record')])
+            (root / 'config/topics.json').write_text(json.dumps({'topics': [
+                {'id': 'health', 'label': 'Health',
+                 'description': 'Health systems and clinical data.',
+                 'related_topics': ['indigenous-data']},
+                {'id': 'indigenous-data', 'label': 'Indigenous data',
+                 'description': 'Indigenous rights and authority over data.'}]}))
+            build(root)
+            health = (root / 'site/topics/health.html').read_text(encoding='utf-8')
+            self.assertIn('href="indigenous-data.html">Indigenous data</a>', health)
+            self.assertIn('(no records yet)', health)
+            page = (root / 'site/topics/indigenous-data.html').read_text(encoding='utf-8')
+            self.assertIn('Indigenous rights and authority over data.', page)
+
     def test_notes_lists_are_rendered_as_lists(self):
         with tempfile.TemporaryDirectory() as d:
             root = node(d, [record(id='listed', review_status='approved',

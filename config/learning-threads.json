@@ -23,6 +23,25 @@
         "note": "Run the same five FHIR terminology operations against both candidate servers and record what was observed"
       },
       "limitations": "The records are approved and source-linked, but approval is not verification. The link from a standard to an implementation decision is not a finding that OCC implements it. The method lesson and the versioning practice transfer; the health claims stay with their sources."
+    },
+    {
+      "id": "indigenous-data-rights-to-infrastructure",
+      "title": "Indigenous data sovereignty: from rights to infrastructure",
+      "status": "An editorial reading path, not a finding. The synthesis record is pending review.",
+      "intro": "Start with a rights framework, see the governance and labelling tools that try to make it real, read one health system's account, then step back into a synthesis and the record-system decisions that shape what data authority can mean in practice.",
+      "steps": [
+        {"label": "Rights foundation", "record": "indigenous-data-rights-foundations"},
+        {"label": "Standards and provenance tools", "record": "indigenous-data-governance-standards"},
+        {"label": "One health system's account", "record": "indigenous-data-sovereignty-in-practice"},
+        {"label": "Five ways to order the field", "record": "indigenous-data-sovereignty-synthesis"},
+        {"label": "Federal record-system choices", "record": "health-us-federal-ehr"},
+        {"label": "IHS information systems", "record": "ihs-health-information-systems"}
+      ],
+      "try_next": {
+        "record": "indigenous-data-learning-health-systems",
+        "note": "Compare the survey evidence and limits with the practice account"
+      },
+      "limitations": "The sequence is editorial navigation, not a causal claim. The synthesis and the health-learning record are pending and appear in preview only. Several records describe practice by the organisations involved; that is not an independent evaluation of outcomes."
     }
   ]
 }

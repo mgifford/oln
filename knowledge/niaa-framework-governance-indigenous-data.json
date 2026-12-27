@@ -1,0 +1,43 @@
+{
+  "id": "niaa-framework-governance-indigenous-data",
+  "type": "resource",
+  "title": "Framework for Governance of Indigenous Data (NIAA)",
+  "summary": "An Australian Government framework published on 30 May 2024 and co-designed with Aboriginal and Torres Strait Islander and non-government partners. It sets out how Australian Public Service agencies can give Aboriginal and Torres Strait Islander peoples greater agency over their data and move towards Indigenous data sovereignty.",
+  "notes": "This is an Australian Government policy framework, not evidence that agencies have implemented it. Its focus is the Australian Public Service, so it does not apply directly to Canadian or other health systems. The page provides the abstract and download links.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "government"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.niaa.gov.au/resource-centre/framework-governance-indigenous-data",
+      "title": "Framework for Governance of Indigenous Data (NIAA)",
+      "position": "National Indigenous Australians Agency resource page, dated 30 May 2024. It says the Framework for Governance of Indigenous Data was co-designed by Australian Public Service agencies and Aboriginal and Torres Strait Islander and non-government partners. It aims to give Aboriginal and Torres Strait Islander peoples greater agency over how their data are governed in the Australian Public Service. The page links the framework, a one-page version and a co-design lessons report.",
+      "revision": "Published 2024-05-30; read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the NIAA resource page and its publication abstract on 2026-12-26. Did not download or read the full framework PDF.",
+  "related": [
+    "indigenous-data-governance-standards",
+    "indigenous-data-rights-foundations"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "healthinfonet-data-governance-sovereignty",
+  "type": "resource",
+  "title": "Data Governance and Sovereignty (Australian Indigenous HealthInfoNet)",
+  "summary": "An Australian Indigenous HealthInfoNet Cultural Ways page on data governance and sovereignty. It quotes a rights-based definition for Aboriginal and Torres Strait Islander peoples, notes the 2015 international definition by First Nations scholars and leaders, and frames consent in health research as an ethical and legal responsibility.",
+  "notes": "This is a brief health-information overview rather than a standalone study. It links to publications, policies and resources on the same site.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://healthinfonet.ecu.edu.au/learn/cultural-ways/data-sovereignty/",
+      "title": "Data Governance and Sovereignty (Australian Indigenous HealthInfoNet)",
+      "position": "Australian Indigenous HealthInfoNet Cultural Ways page. It quotes data sovereignty as the right of Aboriginal and Torres Strait Islander peoples to maintain, control, protect and develop their cultural heritage, traditional knowledge, traditional cultural expressions and their intellectual property rights. It notes that First Nations scholars and leaders from Australia, Aotearoa/New Zealand, Canada and the United States defined data sovereignty in 2015, and says non-Indigenous people need meaningful consent before publishing data about First Peoples, their livelihoods, lands and waters.",
+      "revision": "Read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the full page text through a text-rendering proxy on 2026-12-26 after the direct fetch was truncated. Checked the quotations and the 2015 reference.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "openehr-indigenous-lineage"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

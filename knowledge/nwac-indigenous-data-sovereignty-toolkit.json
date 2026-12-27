@@ -1,0 +1,43 @@
+{
+  "id": "nwac-indigenous-data-sovereignty-toolkit",
+  "type": "resource",
+  "title": "Indigenous Data Sovereignty Toolkit (Native Women's Association of Canada)",
+  "summary": "A March 2026 NWAC toolkit for applying Indigenous data sovereignty and culturally relevant gender-based analysis. It covers governance, free, prior and informed consent, trauma-informed collection, accountability and equitable outcomes, using Missing and Murdered Indigenous Women, Girls, Two-Spirit and gender-diverse people's data as its running case study. It ends with an assessment worksheet.",
+  "notes": "This is a practical toolkit from NWAC, not a peer-reviewed study. Its MMIWG2S+ case study is illustrative and the worksheet asks readers to assess their own practice. The toolkit says data are not neutral and calls for community control, consent and benefit.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "gender"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://nwac-afac.ca/assets-documents/Indigenous-Data-Sovereignty-Toolkit-EN.pdf",
+      "title": "Indigenous Data Sovereignty Toolkit (NWAC)",
+      "position": "Native Women's Association of Canada toolkit, March 2026, 18 pages. It combines Indigenous data sovereignty with culturally relevant gender-based analysis (CRGBA) and uses Missing and Murdered Indigenous Women, Girls, Two-Spirit and gender-diverse people (MMIWG2S+) data as a running case study. It covers data governance and sharing, free, prior and informed consent, community-led design, transparency, trauma-informed collection, data minimisation, accountability, privacy and equitable outcomes. It ends with a five-part worksheet for research, data and policy decisions.",
+      "revision": "March 2026; 18-page PDF read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Downloaded the linked 18-page PDF and extracted its text on 2026-12-26. Read the opening sections, principles and worksheet; did not read every page in detail.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-sovereignty-in-practice"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

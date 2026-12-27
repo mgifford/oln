@@ -1,0 +1,80 @@
+{
+  "id": "indigenous-data-sovereignty-right-health-canada",
+  "type": "resource",
+  "title": "The right to health: indigenous data sovereignty in Canada during and beyond the COVID-19 pandemic",
+  "summary": "A Lancet Regional Health – Americas policy paper on how divided jurisdictions, individual-only privacy law and missing or inconsistent identity data weakened Canada's COVID-19 response for Indigenous Peoples. Focusing on British Columbia, it argues that Indigenous data sovereignty is essential to self-determination and health equity and makes four policy recommendations.",
+  "notes": "This is a policy paper that interprets existing law and data in British Columbia; it is not an evaluation of a data-governance intervention. It describes fragmented authority, privacy and access law that recognises only individual rights, and missing or inconsistent Indigenous identifiers. The ScienceDirect link shared with this item is the same article. The paper is CC BY-NC-ND 4.0.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.thelancet.com/journals/lanam/article/PIIS2667-193X(25)00346-1/fulltext",
+      "title": "The right to health: indigenous data sovereignty in Canada during and beyond the COVID-19 pandemic",
+      "position": "Policy paper by Alya Govorchin, Maëve Leduc, Clifford G. Atleo, Dawn Hoogeveen, Irina Borgos and Lyana Patrick. Lancet Regional Health – Americas 54:101335. Published online 12 December 2025 in the February 2026 issue. It examines health data management during COVID-19 in British Columbia and Canada, and recommends Indigenous-led research, ethical responsibilities for non-Indigenous researchers, anti-racism policies, and Indigenous data management frameworks.",
+      "revision": "Online 2025-12-12; volume 54, article 101335; PMC full text read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the full text on PMC (PMC12765168) on 2026-12-26. The Lancet page returned 403 to this client. DOI: 10.1016/j.lana.2025.101335.",
+  "related": [
+    "indigenous-data-sovereignty-in-practice",
+    "indigenous-data-rights-foundations",
+    "openehr-indigenous-data-sovereignty-question"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ],
+  "claims": [
+    {
+      "id": "covid-data-gaps",
+      "text": "During COVID-19, divided federal and provincial authority, individual-only privacy and access law, and inconsistent Indigenous identifiers produced incomplete and often unreliable health data for Indigenous Peoples in Canada."
+    },
+    {
+      "id": "sovereignty-and-health-equity",
+      "text": "The paper argues that Indigenous data sovereignty is essential to self-determination and health equity, and recommends Indigenous-led research and data management, ethical responsibilities for non-Indigenous researchers, and anti-racism policies."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12765168/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "covid-data-gaps",
+      "summary": "The paper describes divided federal, provincial and territorial responsibility, privacy law limited to individual rights, and missing or inconsistent Indigenous identity data during the pandemic.",
+      "limitations": "A policy paper focused on British Columbia that interprets existing laws and data; it does not evaluate a new data-governance intervention.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Background and Data issues during COVID-19"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12765168/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "sovereignty-and-health-equity",
+      "summary": "The paper argues that Indigenous data sovereignty is essential to self-determination and improved health outcomes, and sets out four recommendations for research, ethics, anti-racism and data management.",
+      "limitations": "Recommendations are the authors’ policy proposals, not evidence that they have been adopted or shown to work.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Recommendations: decolonizing indigenous data"
+    }
+  ]
+}

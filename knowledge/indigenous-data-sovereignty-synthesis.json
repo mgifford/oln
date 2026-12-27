@@ -1,0 +1,400 @@
+{
+  "id": "indigenous-data-sovereignty-synthesis",
+  "type": "resource",
+  "title": "Indigenous data sovereignty: rights, governance and the systems that hold data",
+  "summary": "Indigenous data sovereignty is a right held by Indigenous Peoples, not a request for improved privacy or an exception to open data. The foundation is self-determination and UNDRIP Article 31; the shared frameworks include OCAP, CARE and place-specific laws and protocols; the working tools include consent, data-sharing agreements, community oversight, access rules, benefit-sharing and labels. Health, open data, land and AI raise the same question in different settings: who has authority over data, and over the systems that hold it. Most accounts describe practice; independent evidence of outcomes remains thin.",
+  "notes": "There are five useful ways to hold the material together.\n\n1. A rights-to-practice ladder. Start with the right of Indigenous Peoples to govern data about their peoples, lands, cultures and knowledges. UNDRIP Article 31 and self-determination ground that right. OCAP, CARE and the Maiam nayri Wingara principles are different adaptations, not interchangeable checklists. Sovereignty names the authority; data governance names the rules, practices and relationships that put it to use.\n\n2. A data-lifecycle lens. Ask who decides what is collected, where it is stored, who may access or interpret it, when it is shared or published, how benefits return, and what happens at disposal. Consent is ongoing. Data-sharing agreements can set limits, cultural restrictions, ownership, attribution and benefit-sharing. Local Contexts Labels add provenance, protocol and permission signals; institutional Notices disclose interests. These complement copyright and Creative Commons, but they are not licences and they do not enforce themselves.\n\n3. A domain lens. Health makes the stakes concrete: who is counted, how Indigenous identity is recorded, who analyses the data and who can act on it. The Providence Health Care account describes Indigenous-led governance and self-identification; the Lancet and Annals papers describe policy and survey evidence. These are mostly accounts by the teams involved, not independent outcome evaluations. Land, cultural heritage, open data and AI raise the same questions in different settings.\n\n4. An institution-and-infrastructure lens. Nations, urban Indigenous organizations, hospitals, universities, archives, governments, vendors and funders hold different parts of the data and the systems. An urban organization may practise community data governance without a Nation's legal jurisdiction. Control of servers, software, records systems and AI models matters as much as control of a dataset. Procurement, vendor lock-in and patient-safety disputes are therefore governance questions too.\n\n5. An evidence-quality lens. Separate legal rights, normative frameworks, reported practice and observed effects. Many useful sources are guidance, advocacy, a vendor's account or one organization's experience. No independent evaluation of the Providence data-sovereignty approach was found; claims that a label, board or platform improved equity still need a baseline and a follow-up measure.\n\nThe strongest connecting question is not whether data should be open. It is who has the authority to decide, and who controls the system that carries the decision.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health",
+    "ai"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "learning": [
+    "synthesis"
+  ],
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html",
+      "title": "United Nations Declaration on the Rights of Indigenous Peoples",
+      "position": "Article 31 recognises the right to maintain, control, protect and develop cultural heritage, traditional knowledge, sciences, technologies and intellectual property. It grounds data sovereignty in the wider right of self-determination."
+    },
+    {
+      "url": "https://www.gida-global.org/careprinciples",
+      "title": "CARE Principles for Indigenous Data Governance",
+      "position": "The Global Indigenous Data Alliance's Collective Benefit, Authority to Control, Responsibility and Ethics principles, intended to complement FAIR."
+    },
+    {
+      "url": "https://fnigc.ca/ocap-training/",
+      "title": "First Nations principles of OCAP®",
+      "position": "The First Nations Information Governance Centre explains ownership, control, access and possession for First Nations data governance in Canada. The four principles are intertwined, not a compliance certificate."
+    },
+    {
+      "url": "https://localcontexts.org/indigenous-data-sovereignty/",
+      "title": "Indigenous Data Sovereignty Agreement (Local Contexts)",
+      "position": "The agreement between the Local Contexts Hub and users. Communities retain ownership, control and governance of their customised Labels; the Hub is a portal, not an authorising or policing body."
+    },
+    {
+      "url": "https://localcontexts.org/labels/about-the-labels/",
+      "title": "About the Labels (Local Contexts)",
+      "position": "Explains the Traditional Knowledge and Biocultural Label groups: provenance, protocol and permission. Communities customise Labels through the Hub; icons cannot be altered and community decision-making comes first."
+    },
+    {
+      "url": "https://localcontexts.org/support/frequently-asked-questions/",
+      "title": "Local Contexts FAQ",
+      "position": "Says Labels and Notices are 'extra-legal' and complement Creative Commons and other rights tools. A copyright holder is not required; they are not certification or enforcement."
+    },
+    {
+      "url": "https://creativeworkplaces.gov.au/first-nations-relations/indigenous-data",
+      "title": "Indigenous Data (Creative Workplaces)",
+      "position": "Australian Government guidance on Indigenous data sovereignty and governance for creative workplaces. Sets out control, context, equitable access, do no harm and accountability; consent, access controls, secure storage, benefit-sharing and labelling."
+    },
+    {
+      "url": "https://www.terrijanke.com.au/post/indigenous-data-sovereignty-the-legal-and-cultural-considerations",
+      "title": "Indigenous Data Sovereignty: the legal and cultural considerations",
+      "position": "Terri Janke, Clare McKenzie and Neane Carter explain data sovereignty and data-sharing agreements: consent, limits on use, cultural restrictions, ownership, attribution and benefit-sharing."
+    },
+    {
+      "url": "https://ssir.org/articles/entry/indigenous-data-governance",
+      "title": "Governing Our Data on Our Own Terms",
+      "position": "Dylan Baysa, Melodie A. Lopez and Lana Fred describe the Tucson Indian Center's community-governed data work. They distinguish Tribal data sovereignty from data governance, and explain how an urban Indian organization can govern data through relationships and accountability without legal jurisdiction."
+    },
+    {
+      "url": "https://everyone.plos.org/2023/10/10/indigenous-data-sovereignty-and-open-data/",
+      "title": "Indigenous Data Sovereignty and Open Data",
+      "position": "Teresa Diviacchi explains UNDRIP, OCAP and CARE in relation to open data. Blanket openness without attention to power, history and consent can cause harm; CARE is meant to work alongside FAIR."
+    },
+    {
+      "url": "https://doi.org/10.1016/j.oneear.2026.101813",
+      "title": "Why environmental and ecological researchers who use models should CARE",
+      "position": "Sedran-Price and colleagues argue that environmental and ecological modelling using Indigenous data should apply CARE. A Perspective about modelling, not a health study."
+    },
+    {
+      "url": "https://doi.org/10.1177/08404704261444735",
+      "title": "From Commitment to Practice: Advancing Indigenous Data Sovereignty in Health Systems",
+      "position": "Johnson, Lemchuk-Favel and Beck describe how Providence Health Care used Indigenous-led governance, data stewardship and improved self-identification. A practice account by leaders of the approach, not an independent evaluation."
+    },
+    {
+      "url": "https://doi.org/10.1016/j.lana.2025.101335",
+      "title": "The right to health: indigenous data sovereignty in Canada during and beyond the COVID-19 pandemic",
+      "position": "A Lancet Regional Health – Americas policy paper on fragmented authority, individual-only privacy law and missing Indigenous identifiers in British Columbia. Read via the open PMC full text."
+    },
+    {
+      "url": "https://doi.org/10.1370/afm.240336",
+      "title": "Integrating Indigenous Data Sovereignty Principles Into Learning Health Systems",
+      "position": "A survey of 11 of 15 Canadian practice-based research and learning network leaders, plus a scan of nine frameworks. The authors note that the survey did not elicit Indigenous community perspectives."
+    },
+    {
+      "url": "https://niiwin.app/blog/who-controls-the-data-controls-the-story-inside-databack-day",
+      "title": "Who Controls the Data Controls the Story: Inside #DataBack Day",
+      "position": "A Niiwin event report on data governance and data recovery. Speakers distinguish data, network and digital sovereignty; stress that data control needs control of servers, software and hardware; and discuss scraped data and community-led governance. A vendor blog, not a research report."
+    },
+    {
+      "url": "https://spectrum.library.concordia.ca/id/eprint/986506/",
+      "title": "Indigenous Protocol and Artificial Intelligence Position Paper",
+      "position": "A 2020 collection edited by Jason Edward Lewis and many co-authors. It says there is no single Indigenous perspective and offers design guidance, essays, poetry and prototypes for AI. A project report, not an empirical study."
+    },
+    {
+      "url": "https://abundant-intelligences.net/",
+      "title": "Abundant Intelligences",
+      "position": "An Indigenous-led research program on AI based on Indigenous knowledge systems. It is a distributed partnership across Canadian, US and Aotearoa New Zealand institutions and community organisations."
+    },
+    {
+      "url": "https://openrpms.org",
+      "title": "OpenRPMS",
+      "position": "An independent project packaging IHS RPMS from FOIA releases for open-source use. It offers YottaDB and InterSystems IRIS paths, states it is not affiliated with IHS, and says its YottaDB path is not certified."
+    },
+    {
+      "url": "https://github.com/CivicActions/vista-rpms-archive",
+      "title": "CivicActions/vista-rpms-archive",
+      "position": "An archive, search index and MCP server for VistA and RPMS documents and source code, built from VA, IHS, WorldVistA and other public sources. Access is by request; README says some files were not indexed and no licence was detected."
+    },
+    {
+      "url": "https://www.ihs.gov/newsroom/ihs-blog/september-2026-blogs/path-ehr-go-live-lawton-service-unit-prepares-to-lead-the-way/",
+      "title": "IHS PATH EHR: Lawton Service Unit prepares to lead the way",
+      "position": "IHS blog of 21 September 2026 on preparation for the first PATH EHR go-live at Lawton. An agency progress account, not an evaluation."
+    },
+    {
+      "url": "https://nativeland.info/about/data-sovereignty/",
+      "title": "Data Sovereignty (Native Land Information System)",
+      "position": "The Native Lands Advocacy Project explains its data-sovereignty position: Tribes should control data about their lands and citizens, federal data should be available to them, and they should be able to opt out of collection, including remote sensing."
+    },
+    {
+      "url": "https://missoulian.com/news/state-regional/government-politics/article_ad86e6b7-f21d-41fe-b94e-b914f5cc285c.html",
+      "title": "Medicaid work rules don't apply to Native Americans. They could still lose coverage.",
+      "position": "KFF Health News reporting of 13 November 2026, republished by the Missoulian, on inconsistent state checks for the Native American Medicaid work-requirement exemption and limited data-sharing with Tribes. News reporting, not a study."
+    },
+    {
+      "url": "https://www.militarytimes.com/veterans/2026/11/18/safety-warnings-went-unresolved-during-va-health-record-modernization-former-employee-claims/",
+      "title": "Safety warnings went unresolved during VA health record modernization, former employee claims",
+      "position": "Military Times reporting on a former Oracle employee's allegations, a VA response, and oversight findings. It shows why record-system procurement and patient-safety oversight are data-governance questions."
+    }
+  ],
+  "claims": [
+    {
+      "id": "rights-foundation",
+      "text": "Indigenous data sovereignty is a right of Indigenous Peoples to control how data about them, their lands, cultures and knowledges are collected, accessed, used and governed. It is grounded in self-determination and UNDRIP Article 31."
+    },
+    {
+      "id": "sovereignty-governance",
+      "text": "Data sovereignty and data governance are related but distinct: sovereignty is the authority to govern; governance is the rules, practices and relationships that exercise it. An organization without a Tribal nation's legal jurisdiction can still adopt community-based data governance."
+    },
+    {
+      "id": "practice-tools",
+      "text": "Common implementation tools are free, prior and informed consent, data-sharing agreements, community review, controls on access and storage, benefit-sharing, and provenance, protocol and permission labels. These tools complement copyright, privacy law and Creative Commons licences; they are not enforceable licences."
+    },
+    {
+      "id": "open-data-not-neutral",
+      "text": "Open data and FAIR do not settle Indigenous data rights. Blanket openness can ignore power, history, consent and unequal access; CARE is meant to work alongside FAIR rather than replace it."
+    },
+    {
+      "id": "health-data-authority",
+      "text": "Health data governance decides who is counted, how Indigenous identity is recorded, who may analyse data and how inequities are acted on. Reports from Providence Health Care describe Indigenous-led governance, data stewardship and self-identification, but they are not an independent evaluation of outcomes."
+    },
+    {
+      "id": "infrastructure-and-ai",
+      "text": "Data authority also depends on control of the systems that hold and model data: servers, software, record systems and AI models. Procurement, vendor lock-in, access to computing and consent for AI training are therefore governance questions."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "rights-foundation",
+      "summary": "Article 31 recognises rights to maintain, control, protect and develop cultural heritage, traditional knowledge and intellectual property.",
+      "limitations": "A declaration of rights, not a data-specific statute or an implementation study.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Article 31"
+    },
+    {
+      "url": "https://www.gida-global.org/careprinciples",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "rights-foundation",
+      "summary": "CARE sets out collective benefit, authority to control, responsibility and ethics for Indigenous data.",
+      "limitations": "Principles, not a legal instrument or a compliance scheme.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "CARE Principles"
+    },
+    {
+      "url": "https://fnigc.ca/ocap-training/",
+      "type": "standard",
+      "stance": "supports",
+      "claim": "rights-foundation",
+      "summary": "OCAP explains ownership, control, access and possession for First Nations data governance in Canada.",
+      "limitations": "A First Nations framework in Canada; it is not a universal checklist.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "OCAP training page"
+    },
+    {
+      "url": "https://ssir.org/articles/entry/indigenous-data-governance",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "sovereignty-governance",
+      "summary": "The Tucson Indian Center authors distinguish Indigenous data sovereignty from data governance and describe community governance without legal jurisdiction.",
+      "limitations": "A practitioner essay from one urban Indian organization, not a peer-reviewed study.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Sovereignty, Governance, and the Urban Distinction"
+    },
+    {
+      "url": "https://creativeworkplaces.gov.au/first-nations-relations/indigenous-data",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "sovereignty-governance",
+      "summary": "Australian Government guidance describes Indigenous data governance as the practical measures by which data sovereignty is enacted.",
+      "limitations": "General guidance for creative workplaces in Australia, not a legal determination.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Indigenous Data Governance"
+    },
+    {
+      "url": "https://www.terrijanke.com.au/post/indigenous-data-sovereignty-the-legal-and-cultural-considerations",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "practice-tools",
+      "summary": "The article explains data-sharing agreements and lists consent, use restrictions, cultural restrictions, ownership, attribution and benefit-sharing as key terms.",
+      "limitations": "General legal commentary for Australia, not legal advice for a particular Nation.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "What is an Indigenous Data Sharing Agreement?"
+    },
+    {
+      "url": "https://localcontexts.org/labels/about-the-labels/",
+      "type": "primary-documentation",
+      "stance": "supports",
+      "claim": "practice-tools",
+      "summary": "Local Contexts explains the provenance, protocol and permission Label groups and community customization.",
+      "limitations": "A reference page about a rights-expression tool, not evidence of outcomes.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "What are the Labels?"
+    },
+    {
+      "url": "https://localcontexts.org/support/frequently-asked-questions/",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "practice-tools",
+      "summary": "The FAQ says Labels and Notices are extra-legal mechanisms that complement Creative Commons; a copyright holder is not required and they are not enforcement.",
+      "limitations": "A self-description by the organisation that runs the Hub.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "How do the Labels and Notices fit in with copyright?"
+    },
+    {
+      "url": "https://everyone.plos.org/2023/10/10/indigenous-data-sovereignty-and-open-data/",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "open-data-not-neutral",
+      "summary": "The article explains CARE alongside FAIR and warns that blanket openness can perpetuate inequities without historical context and consent.",
+      "limitations": "A PLOS EveryONE blog explainer, not peer-reviewed research.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "CARE Principles and Open Data"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.oneear.2026.101813",
+      "type": "research",
+      "stance": "supports",
+      "claim": "open-data-not-neutral",
+      "summary": "The One Earth Perspective argues that models using Indigenous data should operationalise CARE, including attention to consent, provenance and governance.",
+      "limitations": "A Perspective about environmental and ecological modelling, not a systematic evaluation of outcomes.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Summary"
+    },
+    {
+      "url": "https://doi.org/10.1177/08404704261444735",
+      "type": "research",
+      "stance": "supports",
+      "claim": "health-data-authority",
+      "summary": "The Providence Health Care account describes the freezing effect and Indigenous-led governance, data stewardship and self-identification as ways to enable ethical data use.",
+      "limitations": "A practice account by leaders of the approach; the full text was not available here. It is not an independent evaluation.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Abstract"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.lana.2025.101335",
+      "type": "research",
+      "stance": "supports",
+      "claim": "health-data-authority",
+      "summary": "The Lancet Regional Health – Americas paper says divided authority, individual-only privacy law and missing or inconsistent Indigenous identifiers undermined health data during COVID-19.",
+      "limitations": "A policy paper focused on British Columbia; it interprets law and data rather than evaluating a data-governance intervention.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Background and Data issues during COVID-19"
+    },
+    {
+      "url": "https://doi.org/10.1370/afm.240336",
+      "type": "research",
+      "stance": "informs",
+      "claim": "health-data-authority",
+      "summary": "The survey of 11 of 15 network leaders found limited Indigenous engagement and identified seven principles for PBRLNs.",
+      "limitations": "The authors note that the survey did not elicit Indigenous community perspectives.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Results"
+    },
+    {
+      "url": "https://niiwin.app/blog/who-controls-the-data-controls-the-story-inside-databack-day",
+      "type": "conference-summary",
+      "stance": "supports",
+      "claim": "infrastructure-and-ai",
+      "summary": "Niiwin event participants say that sovereignty over data means little without control of servers, devices and software.",
+      "limitations": "A vendor blog reporting an event, not a transcript or independent research.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "What does data sovereignty require?"
+    },
+    {
+      "url": "https://abundant-intelligences.net/",
+      "type": "practice-guidance",
+      "stance": "supports",
+      "claim": "infrastructure-and-ai",
+      "summary": "Abundant Intelligences is an Indigenous-led research program on AI that centres Indigenous knowledge systems and data sovereignty.",
+      "limitations": "A programme website; it describes its approach, not evaluated outcomes.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Home page"
+    },
+    {
+      "url": "https://openrpms.org",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "infrastructure-and-ai",
+      "summary": "OpenRPMS packages RPMS from IHS FOIA releases and offers open-source and licensed database paths; it says it is not affiliated with IHS and its YottaDB path is not certified.",
+      "limitations": "A project site and working implementation notes, not an evaluation or a guarantee of fitness.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Home page"
+    },
+    {
+      "url": "https://github.com/CivicActions/vista-rpms-archive",
+      "type": "primary-documentation",
+      "stance": "informs",
+      "claim": "infrastructure-and-ai",
+      "summary": "The repository describes a roughly 2 TB VistA and RPMS archive and search index built from public sources, with access by request.",
+      "limitations": "README only; access was not requested and no licence was detected.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "README"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "A synthesis written from the listed sources, read on 2026-12-26. It connects sources and makes editorial interpretations; it is not a new empirical finding and has not had human review.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards",
+    "indigenous-data-sovereignty-in-practice",
+    "health-indigenous-data-governance",
+    "indigenous-health-data-evaluation-question",
+    "individual-data-collective-sovereignty",
+    "openehr-indigenous-data-sovereignty-question",
+    "indigenous-data-exchange-webinars",
+    "indigenous-data-learning-health-systems",
+    "indigenous-data-sovereignty-right-health-canada",
+    "nni-indigenous-data-sovereignty-governance",
+    "sfu-indigenous-data-sovereignty-guide",
+    "ihs-health-information-systems",
+    "health-us-federal-ehr"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending cross-source synthesis; no human review",
+      "at": "2026-12-26"
+    }
+  ]
+}

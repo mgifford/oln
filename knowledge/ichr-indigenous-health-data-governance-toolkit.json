@@ -1,0 +1,43 @@
+{
+  "id": "ichr-indigenous-health-data-governance-toolkit",
+  "type": "resource",
+  "title": "Pathway for Community Dialogue on Indigenous Health Data Governance: Final Report",
+  "summary": "The Institute for Circumpolar Health Research's final report and toolkit for community dialogue on Indigenous health data governance, prepared by The Firelight Group and dated 24 October 2022. It covers health data basics, benefits and barriers, governance, community vision and wellness indicators, asset mapping, partnerships and promising models.",
+  "notes": "This is a 2022 community-dialogue toolkit rather than current law or a systematic review. It is written for communities and their partners in the circumpolar context. Dates and examples in it should be checked against current governance.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://cpcrn-rcrsp.ca/wp-content/uploads/2024/01/ICHR_Toolkit_IndigenousHealthDataGovernance.pdf",
+      "title": "Pathway for Community Dialogue on Indigenous Health Data Governance: Final Report",
+      "position": "Final report from the Institute for Circumpolar Health Research, prepared by The Firelight Group and dated 24 October 2022, 66 pages. Its nine numbered sections cover what health data is, types of data and collection, benefits and barriers, health data governance, developing a community vision and wellness indicators, asset mapping, partnerships, and promising models. The document is a community-dialogue toolkit.",
+      "revision": "Final report dated 2022-10-24; 66-page PDF read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Downloaded the 66-page PDF and extracted its text on 2026-12-26. Read the title page, table of contents and opening sections; did not independently review every page.",
+  "related": [
+    "indigenous-data-governance-standards",
+    "indigenous-health-data-evaluation-question"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

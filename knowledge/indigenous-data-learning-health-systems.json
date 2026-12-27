@@ -1,0 +1,80 @@
+{
+  "id": "indigenous-data-learning-health-systems",
+  "type": "resource",
+  "title": "Integrating Indigenous Data Sovereignty Principles Into Learning Health Systems: Survey of Canadian PBRLNs and Framework Analysis",
+  "summary": "A 2026 survey and framework analysis of Canadian practice-based research and learning networks. Eleven of 15 network leaders responded; the authors identify nine Indigenous data sovereignty frameworks and seven principles for networks. They report that no participating network regularly engaged Indigenous leaders, community members or knowledge holders.",
+  "notes": "This study surveyed network leaders. The authors say surveys and scans are not Indigenous methodologies, and they did not elicit the perspectives of Indigenous community members. They present this as a next step. The survey was conducted in December 2020–February 2021. It reports one of 11 networks definitely applied Indigenous data sovereignty principles.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.annfammed.org/content/annalsfm/24/2/88.full.pdf",
+      "title": "Integrating Indigenous Data Sovereignty Principles Into Learning Health Systems: Survey of Canadian PBRLNs and Framework Analysis",
+      "position": "By Brianne Wood, Barbara Zelek, Roya Daneshemand, Maxwell Kennel, Sophia Myles, Robyn O’Loughlin and Darrel Manitowabi. The Annals of Family Medicine 24(2):88–96, March–April 2026. Mixed survey and framework analysis: 11 of 15 Canadian PBRLN leaders responded, and the authors scanned nine Indigenous data sovereignty frameworks. They set out seven principles for PBRLNs: relationships; collective benefits and action; respect for Indigenous ways of knowing and co-learning; relevance to communities and places; data governance; capacity; and ethical sustainability.",
+      "revision": "2026; 24(2):88–96; PMC full text read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the full text on PMC (PMC13008809) on 2026-12-26. The Annals PDF link returned 403 to this client. DOI: 10.1370/afm.240336.",
+  "related": [
+    "indigenous-data-sovereignty-in-practice",
+    "indigenous-data-governance-standards",
+    "indigenous-health-data-evaluation-question"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ],
+  "claims": [
+    {
+      "id": "pbrln-survey",
+      "text": "Eleven of 15 Canadian practice-based research and learning network leaders responded to the survey; none reported regularly engaging Indigenous leaders, community members or knowledge holders."
+    },
+    {
+      "id": "pbrln-principles",
+      "text": "A scan of nine Indigenous data sovereignty frameworks identified seven principles for PBRLNs: fostering relationships, collective benefits and action, respecting Indigenous ways of knowing, relevance to communities and places, data governance, capacity, and ethical sustainability."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13008809/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "pbrln-survey",
+      "summary": "Table 2 reports that no participating PBRLN regularly engaged Indigenous leaders, community members or knowledge holders. The results say one network reported definitely applying Indigenous data sovereignty principles.",
+      "limitations": "Eleven of 15 invited leaders responded; the survey did not elicit Indigenous community perspectives and was not an Indigenous methodology.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Results: Participant Characteristics and Table 2"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13008809/",
+      "type": "research",
+      "stance": "supports",
+      "claim": "pbrln-principles",
+      "summary": "The authors identified nine frameworks and seven categories of principles for PBRLNs, summarised in Table 4.",
+      "limitations": "The scan was limited to academic publications and does not capture all Indigenous knowledge or community practice; the principles are a synthesis, not a tested intervention.",
+      "visibility": "public",
+      "review_status": "pending",
+      "accessed": "2026-12-26",
+      "locator": "Results: Frameworks Addressing Indigenous Data Governance and Sovereignty; Principles for Supporting Indigenous Data Governance and Table 4"
+    }
+  ]
+}

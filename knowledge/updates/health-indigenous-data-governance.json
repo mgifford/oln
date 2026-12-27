@@ -1,0 +1,18 @@
+{
+  "record_id": "health-indigenous-data-governance",
+  "status": "pending",
+  "base": "c3aee2b3cef0e457703dc03499e09b93e52ebff36c880cf9c295ca93747cc6c4",
+  "base_status": "approved",
+  "created_at": "2026-12-26",
+  "origin": "Link this existing Indigenous data record to the new indigenous-data topic.",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "topics": [
+      "indigenous-data",
+      "health",
+      "data-governance"
+    ]
+  },
+  "updated_at": "2026-12-26"
+}

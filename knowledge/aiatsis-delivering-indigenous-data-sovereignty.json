@@ -1,0 +1,42 @@
+{
+  "id": "aiatsis-delivering-indigenous-data-sovereignty",
+  "type": "resource",
+  "title": "Delivering Indigenous Data Sovereignty (AIATSIS)",
+  "summary": "The AIATSIS record for a 2 July 2019 panel at the National Indigenous Research Conference with Gawaian Bodkin-Andrews, Maggie Walter, Vanessa Lee, Tahu Kukutai and Ray Lovett. The abstract defines Indigenous data sovereignty and governance and describes discussion of ethics, genomics, big and open data and policy in Australia and Aotearoa New Zealand.",
+  "notes": "This is a publication record for a presentation, not a paper or recording. The page carries only the abstract. It does not establish what speakers said beyond that abstract. Direct access was blocked on 2026-12-26; the account is from the Internet Archive snapshot of 29 November 2026.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://aiatsis.gov.au/publication/116530",
+      "title": "Delivering Indigenous Data Sovereignty (AIATSIS)",
+      "position": "AIATSIS catalogue record for a presentation at the 2019 National Indigenous Research Conference on 2 July 2019. It lists Associate Prof Gawaian Bodkin-Andrews, Prof Maggie Walter, Dr Vanessa Lee, Prof Tahu Kukutai and Dr Ray Lovett. The abstract says Indigenous data sovereignty is the right of Indigenous peoples to govern the collection, ownership and application of data about Indigenous communities, peoples, lands and resources. It lists discussion of data ethics, genomics, big data, open data and policy participation in Australia and Aotearoa New Zealand.",
+      "revision": "Presentation, 2019-07-02; archived snapshot 2026-11-29 read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Direct access returned 403 on 2026-12-26. Read the Internet Archive snapshot of 29 November 2026 and checked the publication date, authors, event and abstract.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

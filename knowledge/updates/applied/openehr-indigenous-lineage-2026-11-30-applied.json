@@ -1,0 +1,23 @@
+{
+  "record_id": "openehr-indigenous-lineage",
+  "status": "applied",
+  "base": "2d7a30bc52d4e713f2107dd50a671bb77b257f1d694e3db25d19878becad7337",
+  "base_status": "approved",
+  "created_at": "2026-11-30",
+  "origin": "editorial: disclose AI assistance",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "assisted_by": [
+      {
+        "tool": "DeepSeek Harness",
+        "model": "deepseek-flash",
+        "role": "drafting",
+        "at": "2026-11-30"
+      }
+    ]
+  },
+  "updated_at": "2026-11-30",
+  "applied_at": "2026-11-30",
+  "applied_by": "Mike Gifford"
+}

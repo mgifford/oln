@@ -1,0 +1,20 @@
+{
+  "record_id": "individual-data-collective-sovereignty",
+  "status": "pending",
+  "base": "dea4223df8e46fcb8e97aafb8c8398f12d53f926e01a68789f13fa27510d45f9",
+  "base_status": "approved",
+  "created_at": "2026-12-26",
+  "origin": "Link this existing Indigenous data record to the new indigenous-data topic.",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "topics": [
+      "indigenous-data",
+      "data-governance",
+      "indigenous",
+      "health",
+      "interoperability"
+    ]
+  },
+  "updated_at": "2026-12-26"
+}

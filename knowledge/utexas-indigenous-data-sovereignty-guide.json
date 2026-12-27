@@ -1,0 +1,43 @@
+{
+  "id": "utexas-indigenous-data-sovereignty-guide",
+  "type": "resource",
+  "title": "Indigenous Data Sovereignty (University of Texas Libraries)",
+  "summary": "A University of Texas Libraries Indigenous Health guide page that defines Indigenous data sovereignty and gathers books, protocols, organisations and networks for researchers. It quotes the Nindokiikayencikewin protocol and credits the UC Berkeley Native American Studies guide.",
+  "notes": "This is a library guide, not a primary source about a health system. It includes several links that go through university proxy access. It is licensed CC BY-NC 4.0, as shown on the page.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://guides.lib.utexas.edu/c.php?g=1443122&p=10725077",
+      "title": "Indigenous Data Sovereignty (University of Texas Libraries)",
+      "position": "A page in the University of Texas Libraries Indigenous Health guide, last updated 10 December 2026. It defines Indigenous data sovereignty and lists resources including the open-access book Indigenous Data Sovereignty: Toward an agenda, chapters on open data and good data practice, the Nindokiikayencikewin protocol and CARE principles, plus organisations and networks in the United States, Aotearoa and Canada. It credits the UC Berkeley Native American Studies guide and is licensed CC BY-NC 4.0.",
+      "revision": "Last updated 2026-12-10; read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the guide page on 2026-12-26 and checked its date, attribution and licence. Did not follow every external link.",
+  "related": [
+    "indigenous-data-rights-foundations",
+    "indigenous-data-governance-standards"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

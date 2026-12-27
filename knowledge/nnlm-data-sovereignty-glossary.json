@@ -1,0 +1,42 @@
+{
+  "id": "nnlm-data-sovereignty-glossary",
+  "type": "resource",
+  "title": "Data Sovereignty (NNLM Data Glossary)",
+  "summary": "A short glossary entry from the Network of the National Library of Medicine. It defines data sovereignty as a group's or individual's right to control their own data and explains Indigenous data sovereignty in relation to oral traditions, genomics, community health data and self-determination.",
+  "notes": "This is a glossary definition, not a full governance framework. It is written for health-information audiences and gives examples of Indigenous data including oral traditions, genomics and community health data. It includes links to further reading and tools.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://www.nnlm.gov/resources/data/data-glossary/data-sovereignty",
+      "title": "Data Sovereignty (NNLM Data Glossary)",
+      "position": "Network of the National Library of Medicine Data Glossary entry. It defines data sovereignty as a group or individual's right to control and maintain their own data, including collection, storage and interpretation. It describes Indigenous data sovereignty as control over many data types, including oral traditions, DNA and genomics, and community health data, and links to the CARE principles, the RDA Indigenous data sovereignty interest group and further reading.",
+      "revision": "Page last updated 08/12/26; read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the glossary page on 2026-12-26. The page displays its last-updated date as 08/12/26; this record does not interpret the day-month order.",
+  "related": [
+    "indigenous-data-rights-foundations"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "bcfn-trustworthy-data-relationships",
+  "type": "resource",
+  "title": "Trustworthy Data Relationships: Why Better Indigenous Data Depend on Trust",
+  "summary": "Part 3 of the BC First Nations Regional Information Governance Centre's Indigenous Data Stewardship series, by Harmony Johnson (1 December 2026). It retells the Nuu-chah-nulth blood samples case and argues that trustworthy data relationships need clear purposes, recognition of First Nations authority, written agreements and accountability. It cites Nation-led censuses at Tla'amin and Tsawwassen.",
+  "notes": "This is a blog post in a series, not a peer-reviewed study. Its account of the Nuu-chah-nulth case is the post's own summary of a widely reported history; this record does not independently verify that history. The post draws lessons for relationships, governance and accountability.",
+  "topics": [
+    "indigenous-data",
+    "indigenous",
+    "data-governance",
+    "health",
+    "indigenous-health"
+  ],
+  "visibility": "public",
+  "review_status": "pending",
+  "language": "en",
+  "captured_at": "2026-12-26",
+  "updated_at": "2026-12-26",
+  "ai_processing": "unknown",
+  "redistribution": "unknown",
+  "sources": [
+    {
+      "url": "https://bcfnrigc.ca/blog/trustworthy-data-relationships",
+      "title": "Trustworthy Data Relationships: Why Better Indigenous Data Depend on Trust",
+      "position": "Blog post by Harmony Johnson for the British Columbia First Nations Regional Information Governance Centre, published 1 December 2026 and updated 15 December 2026. It is part 3 of the Indigenous Data Stewardship series. It describes the Nuu-chah-nulth blood samples taken in 1982–1985, used for research without community approval, and returned in 2004. It argues that trust is the responsibility of people who collect and use data, and cites Nation-led censuses at Tla'amin and Tsawwassen with response rates of about 64% and more than 80%.",
+      "revision": "Published 2026-12-01, updated 2026-12-15; read 2026-12-26"
+    }
+  ],
+  "verification": "unverified",
+  "verification_note": "Read the blog post on 2026-12-26 and checked the byline, publication date and updated date from the page metadata. Did not independently investigate the historical case it recounts.",
+  "related": [
+    "indigenous-data-sovereignty-in-practice",
+    "indigenous-data-rights-foundations"
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "drafted a pending source record from the named public source; no human review yet",
+      "at": "2026-12-26"
+    }
+  ]
+}
