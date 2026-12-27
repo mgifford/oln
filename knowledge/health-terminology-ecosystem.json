@@ -22,9 +22,9 @@
       "position": "LOINC is free to use, copy and distribute with attribution; it forbids changing LOINC content or creating another vocabulary standard from it."
     },
     {
-      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "url": "https://icd.who.int/docs/icd-api/license/",
       "title": "ICD-11 License",
-      "revision": "read 2026-12-04",
+      "revision": "moved; read 2026-12-26",
       "position": "ICD-11 is CC BY-ND 3.0 IGO."
     },
     {
@@ -168,7 +168,7 @@
       "review_status": "pending"
     },
     {
-      "url": "https://icd.who.int/icdapi/docs2/license/",
+      "url": "https://icd.who.int/docs/icd-api/license/",
       "type": "primary-documentation",
       "stance": "supports",
       "claim": "ecosystem-licences",
@@ -269,13 +269,20 @@
     }
   ],
   "verification_note": "Read the official pages and licences on 2026-12-04. Some licence PDFs and the full OpenHIE guide were not read. Integration claims are limited to what the sources state. On 2026-12-05 the abstract of Rector (2001) was read through NCBI's E-utilities and the OBO Foundry pages directly (see obo-foundry). Licence status carries some uncertainty: the licence was not read at source for this approval on 2026-12-07, so treat the licence claim as provisional and re-check it before relying on it for redistribution.",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-27",
   "review_history": [
     {
       "status": "approved",
       "at": "2026-12-07",
       "by": "Mike Gifford",
       "note": "Owner decision 2026-12-07: approve with the licence-uncertainty caveat recorded in the record; not a verified licence finding."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-27",
+      "by": "Mike Gifford",
+      "note": "WHO moved the ICD-11 licence page to /docs/icd-api/license/",
+      "change": "update"
     }
   ]
 }

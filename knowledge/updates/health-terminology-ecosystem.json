@@ -1,6 +1,6 @@
 {
   "record_id": "health-terminology-ecosystem",
-  "status": "pending",
+  "status": "applied",
   "base": "3bfbdc418c732910217426f190a351a63d019e055b64ec765a95a73a941cc8da",
   "base_status": "approved",
   "created_at": "2026-12-26",
@@ -206,5 +206,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-26"
+  "updated_at": "2026-12-26",
+  "applied_at": "2026-12-27",
+  "applied_by": "Mike Gifford"
 }

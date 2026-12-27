@@ -1,6 +1,6 @@
 {
   "record_id": "terminology-content-licensing",
-  "status": "pending",
+  "status": "applied",
   "base": "d2eed106226d80e8a3c7e403102200d6147204df36c8eff62c0d505279def477",
   "base_status": "approved",
   "created_at": "2026-12-26",
@@ -139,5 +139,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-26"
+  "updated_at": "2026-12-26",
+  "applied_at": "2026-12-27",
+  "applied_by": "Mike Gifford"
 }
