@@ -1,0 +1,143 @@
+{
+  "record_id": "terminology-content-licensing",
+  "status": "pending",
+  "base": "d2eed106226d80e8a3c7e403102200d6147204df36c8eff62c0d505279def477",
+  "base_status": "approved",
+  "created_at": "2026-12-26",
+  "origin": "Issue #149 link check: WHO moved the ICD-11 licence page",
+  "add_sources": [],
+  "set_sources": [],
+  "set_fields": {
+    "sources": [
+      {
+        "url": "https://github.com/OpenConceptLab/.github/blob/main/DIGITAL-PUBLIC-GOOD.md",
+        "title": "The OCL Digital Public Good",
+        "revision": "read 2026-12-04",
+        "position": "OCL code is MPL-2.0 with the OCL Healthcare Disclaimer; documentation is CC BY 4.0; OCL Online paid services are proprietary; content is licensed by its publishers."
+      },
+      {
+        "url": "https://openconceptlab.org/terms-of-use",
+        "title": "OCL Terms of Use",
+        "revision": "read 2026-12-04",
+        "position": "OCL hosts content; publishers own it and their stated licences govern use; absent a licence, permission should not be assumed."
+      },
+      {
+        "url": "https://github.com/IHTSDO/snowstorm/blob/master/LICENSE.md",
+        "title": "Snowstorm LICENSE.md",
+        "revision": "read 2026-12-04",
+        "position": "Snowstorm is Apache-2.0."
+      },
+      {
+        "url": "https://www.snomed.org/licensing",
+        "title": "Licensing | SNOMED",
+        "revision": "read 2026-12-04",
+        "position": "Full SNOMED CT in non-member territories needs an annual licence and statement of usage; fees are by World Bank income band."
+      },
+      {
+        "url": "https://www.snomed.org/gps",
+        "title": "GPS | SNOMED International",
+        "revision": "read 2026-12-04",
+        "position": "The GPS is CC BY-ND 4.0 and free worldwide, without membership or affiliate licence."
+      },
+      {
+        "url": "https://app.digitalpublicgoods.net/a/11053",
+        "title": "CIEL terminology | Digital Public Goods Alliance",
+        "revision": "read 2026-12-04",
+        "position": "CIEL is listed as CC BY 4.0; third-party lexical codes are excluded."
+      },
+      {
+        "url": "https://loinc.org/kb/license/",
+        "title": "LOINC License",
+        "revision": "read 2026-12-04",
+        "position": "LOINC is free to use, copy and distribute for commercial or non-commercial purposes, with attribution and a prohibition on changing LOINC content or creating another vocabulary standard from it."
+      },
+      {
+        "url": "https://icd.who.int/docs/icd-api/license/",
+        "title": "ICD-11 License",
+        "revision": "moved; read 2026-12-26",
+        "position": "ICD-11 is licensed CC BY-ND 3.0 IGO."
+      },
+      {
+        "url": "https://ucum.org/license",
+        "title": "UCUM Copyright Notice and License",
+        "revision": "read 2026-12-04",
+        "position": "UCUM is free of charge but forbids derivatives, modification and use to create a different units standard; attribution is required."
+      },
+      {
+        "url": "https://specifications.openehr.org/",
+        "title": "openEHR specifications",
+        "revision": "read 2026-12-04",
+        "position": "openEHR specifications are published under CC BY-ND 3.0; archetypes use CC BY-SA (per openEHR licensing policy)."
+      },
+      {
+        "url": "https://discourse.openehr.org/t/community-consultation-openehr-licensing-changes-policy/11688/5",
+        "title": "openEHR licensing changes policy (community consultation)",
+        "revision": "read 2026-12-04",
+        "position": "The openEHR Foundation says it uses CC BY-SA for archetypes and CC BY-ND for specifications and other technical documentation."
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/OpenConceptLab/.github/blob/main/DIGITAL-PUBLIC-GOOD.md",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "licensing-separation",
+        "summary": "The OCL DPG rule separates MPL-2.0 code, CC BY 4.0 docs and publisher-licensed content, and calls OCL Online paid services proprietary.",
+        "limitations": "A project policy, not a legal opinion.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://www.snomed.org/licensing",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "licensing-member",
+        "summary": "The licensing page states the annual licence, statement of usage and fee bands for non-member territories.",
+        "limitations": "Fees can change; web and mobile uses are quoted separately.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://www.snomed.org/gps",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "licensing-nd",
+        "summary": "The GPS page states CC BY-ND 4.0 and the no-modification condition.",
+        "limitations": "SNOMED International's own description; the release files were not downloaded.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://loinc.org/kb/license/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "licensing-separation",
+        "summary": "LOINC permits free use and redistribution with attribution but forbids changing LOINC or creating another vocabulary standard from it.",
+        "limitations": "The licence page was fetched through a documentation mirror; the PDF was not read.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://icd.who.int/docs/icd-api/license/",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "licensing-nd",
+        "summary": "The ICD-11 API licence page states CC BY-ND 3.0 IGO.",
+        "limitations": "The full licence PDF was not read.",
+        "visibility": "public",
+        "review_status": "pending"
+      },
+      {
+        "url": "https://ucum.org/license",
+        "type": "primary-documentation",
+        "stance": "supports",
+        "claim": "licensing-nd",
+        "summary": "The UCUM licence forbids derivatives, modification and competing units standards.",
+        "limitations": "The licence is a custom text, not an OSI licence.",
+        "visibility": "public",
+        "review_status": "pending"
+      }
+    ]
+  },
+  "updated_at": "2026-12-26"
+}
