@@ -9,7 +9,7 @@ a claim that two communities are already federating.
 python3 scripts/oln.py federate-export --out /tmp/oln-bundle
 ```
 
-That writes two files:
+The export writes three files.
 
 | File | Contents |
 |---|---|
@@ -17,8 +17,11 @@ That writes two files:
 | `resources.json` | Approved public records in their exported shape, including `origin` where a record itself came from elsewhere, and `claims` with their evidence |
 | `sources.json` | The source catalogue: one entry per unique source with the records citing it |
 
-The manifest's hash covers `resources.json` exactly, so a bundle that has been edited in
-transit is refused rather than imported.
+A published site can supply the manifest and records directly. Keep both files from
+the same build, including the final newline. The site's v2 manifest has a
+`snapshot_id`, and its `resources_sha256` covers the UTF-8 JSON including that
+newline. The v2 command-line exporter hashes the JSON before appending the newline.
+The reader checks the format indicated by the manifest before importing records.
 
 ## What import guarantees
 

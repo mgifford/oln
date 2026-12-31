@@ -98,8 +98,9 @@ def read_bundle(directory):
         errors.append(f'unsupported manifest version {manifest.get("schema_version")!r}; '
                       f'this node reads version {MANIFEST_VERSION}')
     raw = resources_path.read_text(encoding='utf-8')
-    if manifest.get('resources_sha256') and _sha256(raw.rstrip('\n').encode('utf-8')) \
-            != manifest['resources_sha256']:
+    # The site builder hashes the final LF. The v2 CLI exporter appends it after hashing.
+    payload = raw if manifest.get('snapshot_id') else raw.rstrip('\n')
+    if manifest.get('resources_sha256') and _sha256(payload.encode('utf-8')) != manifest['resources_sha256']:
         errors.append('resources.json does not match the hash in the manifest')
     try:
         records = json.loads(raw)
