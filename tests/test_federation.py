@@ -49,6 +49,16 @@ class TestExport(unittest.TestCase):
             manifest = json.loads((root / 'site/federation.json').read_text())
             self.assertEqual(manifest['schema_version'], 2)
             self.assertIn('resources_sha256', manifest)
+            loaded, records, errors = read_bundle(root / 'site')
+            self.assertEqual(errors, [])
+            self.assertEqual(loaded['id'], 'node-a')
+            self.assertEqual({row['id'] for row in records}, {'alpha', 'beta'})
+
+            peer = make_node(pathlib.Path(d) / 'b', 'node-b', [])
+            report = import_bundle(peer, root / 'site', dry_run=True)
+            self.assertEqual(report['errors'], [])
+            self.assertEqual(sorted(report['imported']), ['alpha', 'beta'])
+            self.assertEqual(list((peer / 'knowledge').glob('*.json')), [])
 
 
 class TestImport(unittest.TestCase):
