@@ -211,6 +211,8 @@ Run both MCP test suites and follow the verification procedures in [MCP.md](docs
 
 Federation changes must verify that imported records remain pending until reviewed and that local publication policies are respected.
 
+A receiving node may validate, inspect, preview or reject an imported proposal under its local policies. Importing or previewing must not publish a record. Publication remains a decision of the receiving node’s maintainers under its approval process.
+
 ## Responsible use of AI
 
 AI-assisted contributions are welcome, but AI use is entirely optional.
@@ -223,6 +225,8 @@ AI-assisted contributions are welcome, but AI use is entirely optional.
 - Do not expose private information to unauthorized AI services.
 - Do not allow AI agents to approve records or bypass human review.
 - Minimize unnecessary model calls, context consumption and environmental impact.
+- A person or organization submitting a contribution is accountable for its content, even when an AI agent or other contributor prepared it. Pull requests should identify the responsible contact and briefly describe any substantive AI or agent assistance.
+- Contributors should distinguish what they directly checked from what an AI tool suggested. Do not claim tests, source checks or other verification unless they were actually performed.
 
 AI should support collective learning rather than replace professional expertise, lived experience or community governance.
 
@@ -234,9 +238,9 @@ AI should support collective learning rather than replace professional expertise
 4. Follow applicable schemas, governance and documentation requirements.
 5. Update relevant documentation and tests.
 6. Run appropriate validation and verification.
-7. Submit a pull request explaining the change, rationale, evidence and known limitations.
-8. Link related issues and upstream work.
-9. Respond to review feedback.
+8. Submit a pull request identifying the accountable person or organization, explaining the change and its rationale, and summarizing the evidence, checks performed and known limitations.
+9. Link related issues and upstream work.
+10. Respond to review feedback.
 
 Small documentation corrections and straightforward fixes do not require a separate issue.
 
@@ -258,6 +262,8 @@ Reviewers may request clarification, additional evidence or revisions.
 Merging a contribution must not bypass the established knowledge approval and publication process.
 
 Feedback should be constructive, specific and respectful. Conflicting evidence and different interpretations are valuable opportunities for collective learning.
+
+For contributions from unfamiliar accounts or federated nodes, maintainers may ask who is accountable for the submission and request enough evidence to reproduce or independently assess the change. Unfamiliarity alone is not a reason to reject a contribution.
 
 ## Community and communication
 
